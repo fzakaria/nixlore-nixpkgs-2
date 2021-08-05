@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "tesq0" <tesq0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] chromium.withPackages/chromium-extensions: init
-Date: Mon, 19 Jul 2021 19:05:14 +0000
-Message-ID: <98014.c882787050@nixpkgs.nixlore.dev>
-In-Reply-To: <98014@nixpkgs.nixlore.dev>
-References: <98014@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: network not working
+Date: Thu, 05 Aug 2021 07:24:03 +0000
+Message-ID: <97610.c893229788@nixpkgs.nixlore.dev>
+In-Reply-To: <97610@nixpkgs.nixlore.dev>
+References: <97610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98014#issuecomment-882787050
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97610#issuecomment-893229788
+X-GitHub-Login: tesq0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Made a PR for @sgillespie change. Did it fix it for you guys and we can close the issue?
