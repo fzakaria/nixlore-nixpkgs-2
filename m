@@ -1,24 +1,35 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catt: relax click dependency
-Date: Thu, 05 Aug 2021 21:11:48 +0000
-Message-ID: <132817.rc683790625@nixpkgs.nixlore.dev>
-In-Reply-To: <132817.rc683784232@nixpkgs.nixlore.dev>
-References: <132817@nixpkgs.nixlore.dev> <132817.rc683784232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ballerburg: init at 1.2.0
+Date: Thu, 05 Aug 2021 21:27:26 +0000
+Message-ID: <132824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132817#discussion_r683790625
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132824
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/catt/default.nix b/pkgs/applications/video/catt/default.nix
-> @@ -19,6 +19,11 @@ buildPythonApplication rec {
->      youtube-dl
->    ];
-> 
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace 'Click>=7.1.2,<8' 'click' \
+###### Motivation for this change
 
-opened an issue https://github.com/skorokithakis/catt/issues/354
+Package a port of a classic game to NixOS
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132824
+base-commit: 88e451423f6ed220190edb026ed7ef453e9c0fa7
