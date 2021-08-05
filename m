@@ -1,35 +1,31 @@
-From: "chrispickard" <chrispickard@users.noreply.github.com>
+From: "Chris Pickard" <chrispickard9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.better-mouse-mode: fixed broken install path
-Date: Thu, 05 Aug 2021 15:01:35 +0000
-Message-ID: <132795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.better-mouse-mode: fixed broken install path
+Date: Thu, 05 Aug 2021 15:01:36 +0000
+Message-ID: <132795.patch.62ba64d5129b@nixpkgs.nixlore.dev>
+In-Reply-To: <132795@nixpkgs.nixlore.dev>
+References: <132795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132795/commits/62ba64d5129b473d39080ead434b33f05683d87e
 X-GitHub-Login: chrispickard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-the prior install path failed to source the correct file on startup
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the prior install path did not source the correct path without manual intervention
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132795
-base-commit: fd2bb8574e7b16cf716d2ad1e654a5ba83555ab7
+ pkgs/misc/tmux-plugins/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 826feace271c..b04a54874571 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -72,6 +72,7 @@ in rec {
+       rev = "aa59077c635ab21b251bd8cb4dc24c415e64a58e";
+       sha256 = "06346ih3hzwszhkj25g4xv5av7292s6sdbrdpx39p0n3kgf5mwww";
+     };
++    rtpFilePath = "scroll_copy_mode.tmux";
+     meta = {
+       homepage = "https://github.com/NHDaly/tmux-better-mouse-mode";
+       description = "better mouse support for tmux";
