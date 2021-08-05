@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdev-python: 5.6.1 -> 5.6.2
-Date: Thu, 05 Aug 2021 02:00:10 +0000
-Message-ID: <111941.merged.1628128810@nixpkgs.nixlore.dev>
-In-Reply-To: <111941@nixpkgs.nixlore.dev>
-References: <111941@nixpkgs.nixlore.dev>
+Subject: Re: Alternative solutions to building ghc compiler from scratch?
+Date: Thu, 05 Aug 2021 15:11:57 +0000
+Message-ID: <111721.c893539064@nixpkgs.nixlore.dev>
+In-Reply-To: <111721@nixpkgs.nixlore.dev>
+References: <111721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111941
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111721#issuecomment-893539064
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4aaf52423efdb7dacf209ad0ce3e5eb109069dfe.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
