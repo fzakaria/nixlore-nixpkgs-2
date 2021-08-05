@@ -1,36 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing: 1.18.0 -> 1.18.1
-Date: Thu, 05 Aug 2021 00:45:01 +0000
-Message-ID: <132724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncthing: 1.18.0 -> 1.18.1
+Date: Thu, 05 Aug 2021 00:45:02 +0000
+Message-ID: <132724.patch.9ea912f6d447@nixpkgs.nixlore.dev>
+In-Reply-To: <132724@nixpkgs.nixlore.dev>
+References: <132724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132724/commits/9ea912f6d4478faaf0931c1232fbadf9752d0d3f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 https://github.com/syncthing/syncthing/releases/tag/v1.18.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132724
-base-commit: 5a82107589e6ba78a14b9a00c9ba268f1329a13f
+ pkgs/applications/networking/syncthing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 9db0abd0cb01..a0ab6304e34a 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -4,13 +4,13 @@ let
+   common = { stname, target, postInstall ? "" }:
+     buildGoModule rec {
+       pname = stname;
+-      version = "1.18.0";
++      version = "1.18.1";
+ 
+       src = fetchFromGitHub {
+         owner  = "syncthing";
+         repo   = "syncthing";
+         rev    = "v${version}";
+-        sha256 = "0hrdlc1dxbxvqxylk0i2f110c6bfp9azsnzqzmjj2b29xxbrmwca";
++        sha256 = "1sm4d0pjgk0spz9pddqb3i8hli10pibd5xs18mhcwrhnxj2xky1y";
+       };
+ 
+       vendorSha256 = "1qqpxm4s1s2yp1zmi4m25y1a6r7kxc5rmvfsg50jmqsfnwligpz6";
