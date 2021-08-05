@@ -1,36 +1,36 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "D Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zim: 0.73.1 -> 0.73.5
-Date: Thu, 05 Aug 2021 23:58:47 +0000
-Message-ID: <132838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zim: 0.73.1 -> 0.73.5
+Date: Thu, 05 Aug 2021 23:58:48 +0000
+Message-ID: <132838.patch.3d61c9350300@nixpkgs.nixlore.dev>
+In-Reply-To: <132838@nixpkgs.nixlore.dev>
+References: <132838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132838/commits/3d61c93503008f96a62bb825d047bbe654f4b5cc
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/zim-desktop-wiki/zim-desktop-wiki/releases/tag/0.73.5
-
-Current version (0.73.1) is broken when running under python3.9 (ie in master) (see zim commit [feba6b2c](https://github.com/zim-desktop-wiki/zim-desktop-wiki/commit/feba6b2cf2b23c4c019a7bc770da44064cc6dd42))
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132838
-base-commit: 88e451423f6ed220190edb026ed7ef453e9c0fa7
+ pkgs/applications/office/zim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/zim/default.nix b/pkgs/applications/office/zim/default.nix
+index 4cf3c3d78cec..abbc0c8a5484 100644
+--- a/pkgs/applications/office/zim/default.nix
++++ b/pkgs/applications/office/zim/default.nix
+@@ -9,11 +9,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "zim-${version}";
+-  version = "0.73.1";
++  version = "0.73.5";
+ 
+   src = fetchurl {
+     url = "https://zim-wiki.org/downloads/${name}.tar.gz";
+-    sha256 = "13vhwsgv6mscgixypc0ixkgj0y7cpcm7z7wn1vmdrwp7kn8m3xgx";
++    sha256 = "sha256-o28V2Sw5lMDVWwf4MlOz2LgmvrNxSGXturwU8cyR1jo=";
+   };
+ 
+   buildInputs = [ gtk3 gobject-introspection wrapGAppsHook gnome.adwaita-icon-theme ];
