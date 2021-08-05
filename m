@@ -1,55 +1,49 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] unifont: 13.0.05 -> 13.0.06
-Date: Thu, 05 Aug 2021 22:18:15 +0000
-Message-ID: <132828.patch.1c0efcdd7d9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] unifont_upper: 13.0.05 -> 13.0.06
+Date: Thu, 05 Aug 2021 22:18:16 +0000
+Message-ID: <132828.patch.67eb2beae9ce@nixpkgs.nixlore.dev>
 In-Reply-To: <132828@nixpkgs.nixlore.dev>
 References: <132828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132828/commits/1c0efcdd7d9ebd096000cdad049b817415b9e0d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132828/commits/67eb2beae9cef0b01943619d042f06a47301d07c
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/unifont/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/data/fonts/unifont_upper/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/data/fonts/unifont/default.nix b/pkgs/data/fonts/unifont/default.nix
-index 7fb7387179a9..f7cb84f285ac 100644
---- a/pkgs/data/fonts/unifont/default.nix
-+++ b/pkgs/data/fonts/unifont/default.nix
-@@ -4,16 +4,16 @@
+diff --git a/pkgs/data/fonts/unifont_upper/default.nix b/pkgs/data/fonts/unifont_upper/default.nix
+index 04480aaeec72..40799fafab79 100644
+--- a/pkgs/data/fonts/unifont_upper/default.nix
++++ b/pkgs/data/fonts/unifont_upper/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchzip }:
  
- stdenv.mkDerivation rec {
-   pname = "unifont";
+ let
 -  version = "13.0.05";
 +  version = "13.0.06";
+ in fetchzip rec {
+   name = "unifont_upper-${version}";
  
-   ttf = fetchurl {
-     url = "mirror://gnu/unifont/${pname}-${version}/${pname}-${version}.ttf";
--    sha256 = "0ff7zbyqi45q0171rl9ckj6lpfhcj8a9850d8j89m7wbwky32isf";
-+    sha256 = "0hp72lcj8q8cw490lxl5y1ygw9mcicryjwqr1mmkdz8zh4jh8g6p";
-   };
+@@ -9,14 +9,14 @@ in fetchzip rec {
  
-   pcf = fetchurl {
-     url = "mirror://gnu/unifont/${pname}-${version}/${pname}-${version}.pcf.gz";
--    sha256 = "16n666p6rs6l4r8grh67gy4ls33qfnbb5xk7cksywzjwdh42js0r";
-+    sha256 = "0y030km1x8mai8zrk661dqsb0yq8rpx6akl7p2sw5ijkcdsfm85f";
-   };
+   postFetch = "install -Dm644 $downloadedFile $out/share/fonts/truetype/unifont_upper.ttf";
  
-   nativeBuildInputs = [ libfaketime fonttosfnt mkfontscale ];
-@@ -43,10 +43,10 @@ stdenv.mkDerivation rec {
+-  sha256 = "1cpi44fzsiq3yqg38763awgri1ma46421c3v8167bsxzsx7vzlkp";
++  sha256 = "0bqw30h5b787dw8bn1dj8shz22mlxr1zmcfp68fpyll5vg02540n";
  
    meta = with lib; {
-     description = "Unicode font for Base Multilingual Plane";
+     description = "Unicode font for glyphs above the Unicode Basic Multilingual Plane";
 -    homepage = "http://unifoundry.com/unifont.html";
 +    homepage = "https://unifoundry.com/unifont/";
  
      # Basically GPL2+ with font exception.
 -    license = "http://unifoundry.com/LICENSE.txt";
 +    license = "https://unifoundry.com/LICENSE.txt";
-     maintainers = [ maintainers.rycee maintainers.vrthra ];
+     maintainers = [ maintainers.mathnerd314 maintainers.vrthra ];
      platforms = platforms.all;
    };
