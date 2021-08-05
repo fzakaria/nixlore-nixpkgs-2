@@ -1,31 +1,31 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] keybase: buildFlags -> tags
-Date: Thu, 05 Aug 2021 23:10:45 +0000
-Message-ID: <132833.patch.bc486653750a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] kbfs: buildFlags -> tags
+Date: Thu, 05 Aug 2021 23:10:46 +0000
+Message-ID: <132833.patch.e5af91f77929@nixpkgs.nixlore.dev>
 In-Reply-To: <132833@nixpkgs.nixlore.dev>
 References: <132833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132833/commits/bc486653750a247cd83d424e3f3a9286531a97aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132833/commits/e5af91f7792976531ffe7181259566e0791010eb
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/keybase/default.nix | 2 +-
+ pkgs/tools/security/keybase/kbfs.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index ec240a7c7156..8b65d3b8b00d 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -29,7 +29,7 @@ buildGoPackage rec {
-   ];
+diff --git a/pkgs/tools/security/keybase/kbfs.nix b/pkgs/tools/security/keybase/kbfs.nix
+index 67abb57394cd..dc49f9d9e77d 100644
+--- a/pkgs/tools/security/keybase/kbfs.nix
++++ b/pkgs/tools/security/keybase/kbfs.nix
+@@ -10,7 +10,7 @@ buildGoPackage {
  
-   buildInputs = lib.optionals stdenv.isDarwin [ AVFoundation AudioToolbox ImageIO CoreMedia Foundation CoreGraphics MediaToolbox ];
+   dontRenameImports = true;
+ 
 -  buildFlags = [ "-tags production" ];
 +  tags = [ "production" ];
  
    meta = with lib; {
-     homepage = "https://www.keybase.io/";
+     homepage = "https://keybase.io/docs/kbfs";
