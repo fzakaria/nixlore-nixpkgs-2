@@ -1,31 +1,31 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] interlock: buildFlags -> tags
-Date: Thu, 05 Aug 2021 23:10:41 +0000
-Message-ID: <132833.patch.f42e9dd877dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] remote-touchpad: buildFlags -> tags
+Date: Thu, 05 Aug 2021 23:10:42 +0000
+Message-ID: <132833.patch.34f40bba7aed@nixpkgs.nixlore.dev>
 In-Reply-To: <132833@nixpkgs.nixlore.dev>
 References: <132833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132833/commits/f42e9dd877ddc228da5bab2694f058471b56f82b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132833/commits/34f40bba7aed90443173ffc6e49539c575d70e9f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/interlock/default.nix | 2 +-
+ pkgs/tools/inputmethods/remote-touchpad/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/interlock/default.nix b/pkgs/servers/interlock/default.nix
-index 9823a36d7545..e151c9ec45e3 100644
---- a/pkgs/servers/interlock/default.nix
-+++ b/pkgs/servers/interlock/default.nix
-@@ -21,7 +21,7 @@ buildGoPackage rec {
-   goDeps = ./deps.nix;
+diff --git a/pkgs/tools/inputmethods/remote-touchpad/default.nix b/pkgs/tools/inputmethods/remote-touchpad/default.nix
+index a4dc6a1c4632..90a438adb73a 100644
+--- a/pkgs/tools/inputmethods/remote-touchpad/default.nix
++++ b/pkgs/tools/inputmethods/remote-touchpad/default.nix
+@@ -19,7 +19,7 @@ buildGoModule rec {
+   };
  
-   nativeBuildInputs = [ sudo ];
--  buildFlags = [ "-tags textsecure" ];
-+  tags = [ "textsecure" ];
-   postPatch = ''
-     grep -lr '/s\?bin/' | xargs sed -i \
-       -e 's|/bin/mount|${mount}/bin/mount|' \
+   buildInputs = [ libX11 libXi libXt libXtst ];
+-  buildFlags = [ "-tags" "portal,x11" ];
++  tags = [ "portal,x11" ];
+ 
+   vendorSha256 = "1pgj0m67g759mcs4s34h4pq3mc7gni643z5cp6ffq4rrn8mdi060";
+ 
