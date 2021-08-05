@@ -1,26 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tesq0" <tesq0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Elemen desktop location fix
-Date: Thu, 05 Aug 2021 10:39:11 +0000
-Message-ID: <132765.rc683337288@nixpkgs.nixlore.dev>
-In-Reply-To: <132765.patch.9e97704b7873@nixpkgs.nixlore.dev>
-References: <132765@nixpkgs.nixlore.dev> <132765.patch.9e97704b7873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unityhub: add a .desktop item
+Date: Thu, 05 Aug 2021 10:42:47 +0000
+Message-ID: <132745.rc683339541@nixpkgs.nixlore.dev>
+In-Reply-To: <132745.rc683335703@nixpkgs.nixlore.dev>
+References: <132745@nixpkgs.nixlore.dev> <132745.rc683335703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132765#discussion_r683337288
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132745#discussion_r683339541
+X-GitHub-Login: tesq0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-> @@ -54,6 +60,7 @@ in mkYarnPackage rec {
->      cp -r './deps/element-desktop/res/img' "$out/share/element"
->      rm "$out/share/element/electron/node_modules"
->      cp -r './node_modules' "$out/share/element/electron"
-> +    cp $out/share/element/electron/lib/i18n/strings/en_EN.json $out/share/element/electron/lib/i18n/strings/en.json
->      cp $out/share/element/electron/lib/i18n/strings/en_EN.json $out/share/element/electron/lib/i18n/strings/en-us.json
+> diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
+> @@ -2,8 +2,14 @@
+>  
+>  let
+>    version = "2.3.2";
+> -in appimageTools.wrapType2 rec {
+> +  src = fetchurl {
+> +    # mirror of https://public-cdn.cloud.unity3d.com/hub/prod/UnityHub.AppImage
+> +    url = "https://archive.org/download/unity-hub-${version}/UnityHub.AppImage";
 
-```suggestion
-    cp $out/share/element/electron/lib/i18n/strings/en_EN.json $out/share/element/electron/lib/i18n/strings/en-us.json
-    ln -s $out/share/element/electron/lib/i18n/strings/en{,-us}.json
-```
+Isn't archive.org the same thing?
