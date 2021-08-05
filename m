@@ -1,34 +1,145 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nzbget: add settings option
-Date: Thu, 05 Aug 2021 00:11:40 +0000
-Message-ID: <132722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nzbget: add settings option
+Date: Thu, 05 Aug 2021 00:11:41 +0000
+Message-ID: <132722.patch.0798ed1abf5c@nixpkgs.nixlore.dev>
+In-Reply-To: <132722@nixpkgs.nixlore.dev>
+References: <132722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132722/commits/0798ed1abf5ccf993111696601c946d363c0db0c
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-While the configuration file of `nzbget` is managed by the application itself, `nzbget` allows you to specify overrides of configuration file options via the command line. All things declarative! ...at least when it makes sense :+1:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132722
-base-commit: 7f972a2f9505b8514a3e945837227333d491d947
+ nixos/modules/services/misc/nzbget.nix | 54 +++++++++++++++++---------
+ nixos/tests/nzbget.nix                 | 18 ++++++++-
+ 2 files changed, 53 insertions(+), 19 deletions(-)
+
+diff --git a/nixos/modules/services/misc/nzbget.nix b/nixos/modules/services/misc/nzbget.nix
+index 715ec891cd68..27c5f2e395f6 100644
+--- a/nixos/modules/services/misc/nzbget.nix
++++ b/nixos/modules/services/misc/nzbget.nix
+@@ -7,24 +7,12 @@ let
+   pkg = pkgs.nzbget;
+   stateDir = "/var/lib/nzbget";
+   configFile = "${stateDir}/nzbget.conf";
+-  configOpts = concatStringsSep " " (mapAttrsToList (name: value: "-o ${name}=${value}") nixosOpts);
+-
+-  nixosOpts = {
+-    # allows nzbget to run as a "simple" service
+-    OutputMode = "loggable";
+-    # use journald for logging
+-    WriteLog = "none";
+-    ErrorTarget = "screen";
+-    WarningTarget = "screen";
+-    InfoTarget = "screen";
+-    DetailTarget = "screen";
+-    # required paths
+-    ConfigTemplate = "${pkg}/share/nzbget/nzbget.conf";
+-    WebDir = "${pkg}/share/nzbget/webui";
+-    # nixos handles package updates
+-    UpdateCheck = "none";
+-  };
+-
++  configOpts = concatStringsSep " " (mapAttrsToList (name: value: "-o ${name}=${escapeShellArg (toStr value)}") cfg.settings);
++  toStr = v:
++    if v == true then "yes"
++    else if v == false then "no"
++    else if isInt v then toString v
++    else v;
+ in
+ {
+   imports = [
+@@ -50,12 +38,41 @@ in
+         default = "nzbget";
+         description = "Group under which NZBGet runs";
+       };
++
++      settings = mkOption {
++        type = with types; attrsOf (oneOf [ bool int str ]);
++        default = {};
++        description = ''
++          NZBGet configuration, passed via command line using switch -o. Refer to
++          <link xlink:href="https://github.com/nzbget/nzbget/blob/master/nzbget.conf"/>
++          for details on supported values.
++        '';
++        example = {
++          MainDir = "/data";
++        };
++      };
+     };
+   };
+ 
+   # implementation
+ 
+   config = mkIf cfg.enable {
++    services.nzbget.settings = {
++      # allows nzbget to run as a "simple" service
++      OutputMode = "loggable";
++      # use journald for logging
++      WriteLog = "none";
++      ErrorTarget = "screen";
++      WarningTarget = "screen";
++      InfoTarget = "screen";
++      DetailTarget = "screen";
++      # required paths
++      ConfigTemplate = "${pkg}/share/nzbget/nzbget.conf";
++      WebDir = "${pkg}/share/nzbget/webui";
++      # nixos handles package updates
++      UpdateCheck = "none";
++    };
++
+     systemd.services.nzbget = {
+       description = "NZBGet Daemon";
+       after = [ "network.target" ];
+@@ -64,6 +81,7 @@ in
+         unrar
+         p7zip
+       ];
++
+       preStart = ''
+         if [ ! -f ${configFile} ]; then
+           ${pkgs.coreutils}/bin/install -m 0700 ${pkg}/share/nzbget/nzbget.conf ${configFile}
+diff --git a/nixos/tests/nzbget.nix b/nixos/tests/nzbget.nix
+index d6111ba079c8..fe5a4bc3df91 100644
+--- a/nixos/tests/nzbget.nix
++++ b/nixos/tests/nzbget.nix
+@@ -8,13 +8,21 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+     server = { ... }: {
+       services.nzbget.enable = true;
+ 
++      # provide some test settings
++      services.nzbget.settings = {
++        "MainDir" = "/var/lib/nzbget";
++        "DirectRename" = true;
++        "DiskSpace" = 0;
++        "Server1.Name" = "this is a test";
++      };
++
+       # hack, don't add (unfree) unrar to nzbget's path,
+       # so we can run this test in CI
+       systemd.services.nzbget.path = pkgs.lib.mkForce [ pkgs.p7zip ];
+     };
+   };
+ 
+-  testScript = ''
++  testScript = { nodes, ... }: ''
+     start_all()
+ 
+     server.wait_for_unit("nzbget.service")
+@@ -26,5 +34,13 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+     server.succeed(
+         "${pkgs.nzbget}/bin/nzbget -n -o Control_iP=127.0.0.1 -o Control_port=6789 -o Control_password=tegbzn6789 -V"
+     )
++
++    config = server.succeed("${nodes.server.config.systemd.services.nzbget.serviceConfig.ExecStart} --printconfig")
++
++    # confirm the test settings are applied
++    assert 'MainDir = "/var/lib/nzbget"' in config
++    assert 'DirectRename = "yes"' in config
++    assert 'DiskSpace = "0"' in config
++    assert 'Server1.Name = "this is a test"' in config
+   '';
+ })
