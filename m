@@ -1,21 +1,35 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/boot-media: soft-force entire fs layout
-Date: Thu, 05 Aug 2021 12:23:24 +0000
-Message-ID: <132583.c893416176@nixpkgs.nixlore.dev>
-In-Reply-To: <132583@nixpkgs.nixlore.dev>
-References: <132583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 14.1.1 -> 14.1.2
+Date: Thu, 05 Aug 2021 12:23:39 +0000
+Message-ID: <132780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132583#issuecomment-893416176
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132780
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks like a decent enough approach, if you could document in `nixos/doc/manual/development/building-nixos.chapter.md`:
- - the possibility to derive image from a host config
- - how to use the right priorities for filesystems
- - difference between netboot and cd in this regard
- - how to invoke nix to build such an image
+###### Motivation for this change
 
-Without docs, it wouldn't be nearly as valuable to the community.
+https://about.gitlab.com/releases/2021/08/03/security-release-gitlab-14-1-2-released/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132780
+base-commit: bcc6cb737a0f95ae91ddc8d8e99ddeb822b762d2
