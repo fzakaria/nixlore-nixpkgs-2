@@ -1,34 +1,39 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <laszlo.vasko@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonPackages.pyunbound: 1.9.3 -> 1.13.1 and fix build
-Date: Thu, 05 Aug 2021 19:38:01 +0000
-Message-ID: <132811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.pyunbound: fix build
+Date: Thu, 05 Aug 2021 19:38:02 +0000
+Message-ID: <132811.patch.92b4e8324556@nixpkgs.nixlore.dev>
+In-Reply-To: <132811@nixpkgs.nixlore.dev>
+References: <132811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132811/commits/92b4e8324556fef6350fa29daa64cdde6b9121ef
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I have started playing around with the `unbound` resolver and accidentally found why this package was broken.
-
-###### Things done
-
-- [ x Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`_unbound.so` references `libunbound.so.8` in its RPATH
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132811
-base-commit: 439b1605227b8adb1357b55ce8529d541abbe9eb
+ pkgs/tools/networking/unbound/python.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/unbound/python.nix b/pkgs/tools/networking/unbound/python.nix
+index fcfd93be4d67..77c1e02c045c 100644
+--- a/pkgs/tools/networking/unbound/python.nix
++++ b/pkgs/tools/networking/unbound/python.nix
+@@ -51,7 +51,7 @@ in stdenv.mkDerivation rec {
+     $out/bin/unbound-anchor -l | tail --lines=+2 - > $out/etc/${pname}/root.key
+     # We don't need anything else
+     rm -fR $out/bin $out/share $out/include $out/etc/unbound
+-    patchelf --replace-needed libunbound.so.2 $out/${python.sitePackages}/libunbound.so.2 $out/${python.sitePackages}/_unbound.so
++    patchelf --replace-needed libunbound.so.8 $out/${python.sitePackages}/libunbound.so.8 $out/${python.sitePackages}/_unbound.so
+     '';
+ 
+   meta = with lib; {
+@@ -60,6 +60,5 @@ in stdenv.mkDerivation rec {
+     homepage = "http://www.unbound.net";
+     maintainers = with maintainers; [ leenaars ];
+     platforms = lib.platforms.unix;
+-    broken = true;
+   };
+ }
