@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_setup-hooks:_separate-debug-info.sh:_Remove_ext?= =?utf-8?q?raneous_local_variable=E2=80=A6?=
-Date: Thu, 05 Aug 2021 15:58:24 +0000
-Message-ID: <132800.r723534129@nixpkgs.nixlore.dev>
-In-Reply-To: <132800@nixpkgs.nixlore.dev>
-References: <132800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] gitlab: 14.1.1 -> 14.1.2
+Date: Thu, 05 Aug 2021 16:01:55 +0000
+Message-ID: <132789.r723537970@nixpkgs.nixlore.dev>
+In-Reply-To: <132789@nixpkgs.nixlore.dev>
+References: <132789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132800#pullrequestreview-723534129
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132789#pullrequestreview-723537970
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-(for `staging` branch)
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
