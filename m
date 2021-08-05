@@ -1,25 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jakefwoods" <jakefwoods@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pikepdf: 2.12.2 -> 2.16.1 fixes #132394
-Date: Wed, 04 Aug 2021 23:40:25 +0000
-Message-ID: <132459.c893046602@nixpkgs.nixlore.dev>
-In-Reply-To: <132459@nixpkgs.nixlore.dev>
-References: <132459@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Tuxedo Control Center
+Date: Thu, 05 Aug 2021 04:14:37 +0000
+Message-ID: <132206.c893150458@nixpkgs.nixlore.dev>
+In-Reply-To: <132206@nixpkgs.nixlore.dev>
+References: <132206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132459#issuecomment-893046602
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132206#issuecomment-893150458
+X-GitHub-Login: jakefwoods
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+Not sure if it's helpful but I had this packaged privately a while ago and working for my clevo-based laptop:
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-132459-to-release-21.05 origin/release-21.05
-cd .worktree/backport-132459-to-release-21.05
-git checkout -b backport-132459-to-release-21.05
-ancref=$(git merge-base 16851a19a606858091cad14a6461c23be395d5e3 8508cada6d4c293057dd3780569e00cd741ad730)
-git cherry-pick -x $ancref..8508cada6d4c293057dd3780569e00cd741ad730
+- module: https://github.com/Vodurden/devbox/blob/f06f565286e069ec5c58c222c97e37f0f7c5b551/nix/modules/nixos/tuxedo-control-center.nix
+- `tuxedo-cc-wmi`: https://github.com/Vodurden/devbox/blob/f06f565286e069ec5c58c222c97e37f0f7c5b551/nix/pkgs/tuxedo-cc-wmi/default.nix
+- `tuxedo-control-center`: https://github.com/Vodurden/devbox/blob/f06f565286e069ec5c58c222c97e37f0f7c5b551/nix/pkgs/tuxedo-control-center/default.nix
+
+Using the module looked like this:
+
 ```
+  services.tuxedo-control-center = {
+    enable = true;
+    acProfile = "NixOS";
+    batteryProfile = "NixOS";
+    profiles."NixOS" = {
+      cpuGovernor = "powersave";
+      cpuEnergyPerformancePreference = "balance_performance";
+      fanProfile = "Silent";
+    };
+  };
+```
+
+I'm not willing to submit it upstream since I no longer use the module and I _think_ tuxedo control center has been re-organised since I wrote the package, but I figure this might help someone in building a new derivation \:)
