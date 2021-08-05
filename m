@@ -1,31 +1,40 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] hugo: buildFlags -> tags
-Date: Thu, 05 Aug 2021 23:10:35 +0000
-Message-ID: <132833.patch.c435524d15de@nixpkgs.nixlore.dev>
-In-Reply-To: <132833@nixpkgs.nixlore.dev>
-References: <132833@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] consul: buildFlagsArray -> ldflags
+Date: Thu, 05 Aug 2021 23:10:36 +0000
+Message-ID: <132832.patch.6a53e5a9593c@nixpkgs.nixlore.dev>
+In-Reply-To: <132832@nixpkgs.nixlore.dev>
+References: <132832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132833/commits/c435524d15de48a7f367d70aba8d877c2098f691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132832/commits/6a53e5a9593c3b3e4e16bcb9869309d296825577
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/hugo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/consul/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 42d3985244b1..a539542867c5 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -17,7 +17,7 @@ buildGoModule rec {
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+index da0e7364e95a..0b94528164c1 100644
+--- a/pkgs/servers/consul/default.nix
++++ b/pkgs/servers/consul/default.nix
+@@ -32,12 +32,11 @@ buildGoModule rec {
  
-   runVend = true;
+   deleteVendor = true;
  
--  buildFlags = [ "-tags" "extended" ];
-+  tags = [ "extended" ];
+-  preBuild = ''
+-    buildFlagsArray+=("-ldflags"
+-                      "-X github.com/hashicorp/consul/version.GitDescribe=v${version}
+-                       -X github.com/hashicorp/consul/version.Version=${version}
+-                       -X github.com/hashicorp/consul/version.VersionPrerelease=")
+-  '';
++  ldflags = [
++    "-X github.com/hashicorp/consul/version.GitDescribe=v${version}"
++    "-X github.com/hashicorp/consul/version.Version=${version}"
++    "-X github.com/hashicorp/consul/version.VersionPrerelease="
++  ];
  
-   subPackages = [ "." ];
- 
+   meta = with lib; {
+     description = "Tool for service discovery, monitoring and configuration";
