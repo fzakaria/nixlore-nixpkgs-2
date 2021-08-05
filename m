@@ -1,93 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.pyunbound: 1.9.3 -> 1.13.1 and fix build
-Date: Thu, 05 Aug 2021 20:06:13 +0000
-Message-ID: <132811.c893762031@nixpkgs.nixlore.dev>
-In-Reply-To: <132811@nixpkgs.nixlore.dev>
-References: <132811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tfsec: 0.55.1 -> 0.56.0
+Date: Thu, 05 Aug 2021 20:07:53 +0000
+Message-ID: <132812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132811#issuecomment-893762031
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132812
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132811` at 5fe5522a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.56.0
 
-  2 packages built successfully:
+Change log: https://github.com/aquasecurity/tfsec/releases/tag/v0.56.0
 
-- python38Packages.pyunbound
-- python39Packages.pyunbound
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 132811` at 5fe5522a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- hash-slinger
-- python38Packages.pyunbound
-- python39Packages.pyunbound
-
-  6 suggestions:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-swig is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/tools/networking/unbound/python.nix:14:3:
-```
-   |
-14 |   buildInputs = [ openssl expat libevent swig python ];
-   |   ^
-```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/tools/networking/unbound/python.nix:16:3:
-```
-   |
-16 |   patchPhase = ''substituteInPlace Makefile.in \
-   |   ^
-```
-- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
-
-`configureFlags` cannot contain spaces, please use `configureFlagsArray` in Bash.
-
-Near pkgs/tools/networking/unbound/python.nix:23:3:
-```
-   |
-23 |   configureFlags = [
-   |   ^
-```
-- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
-
-`installFlags` cannot contain spaces, please use `installFlagsArray` in Bash.
-
-Near pkgs/tools/networking/unbound/python.nix:44:3:
-```
-   |
-44 |   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf pyunbound-install lib" ];
-   |   ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern 'libdir=\'/build/unbound-1.13.1/lib/python3.9/site-packages\'' doesn't match anything in file '_unbound.la'
-Near pkgs/tools/networking/unbound/python.nix:58:0:
-```
-   |
-58 |     description = "Python library for Unbound, the validating, recursive, and caching DNS resolver";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern 'libdir=\'/build/unbound-1.13.1/lib/python3.8/site-packages\'' doesn't match anything in file '_unbound.la'
-Near pkgs/tools/networking/unbound/python.nix:58:0:
-```
-   |
-58 |     description = "Python library for Unbound, the validating, recursive, and caching DNS resolver";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132812
+base-commit: 7de613db995c79685c216524b8b6f73a2521dc46
