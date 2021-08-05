@@ -1,36 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.open-garage: init at 0.1.5
-Date: Thu, 05 Aug 2021 20:46:23 +0000
-Message-ID: <132821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.open-garage: init at 0.1.5
+Date: Thu, 05 Aug 2021 20:46:24 +0000
+Message-ID: <132821.patch.817ce7b3886c@nixpkgs.nixlore.dev>
+In-Reply-To: <132821@nixpkgs.nixlore.dev>
+References: <132821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132821/commits/817ce7b3886c7f8ba54b6505b2109f1cb56f4af6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to communicate with opengarage.io
-
-https://github.com/Danielhiversen/pyOpenGarage
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132821
-base-commit: c89430bed41d5669eeda17577a92b504b61a15b7
+ .../python-modules/open-garage/default.nix    | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/open-garage/default.nix
+
+diff --git a/pkgs/development/python-modules/open-garage/default.nix b/pkgs/development/python-modules/open-garage/default.nix
+new file mode 100644
+index 000000000000..cbf9ee308713
+--- /dev/null
++++ b/pkgs/development/python-modules/open-garage/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, aiohttp
++, async-timeout
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "open-garage";
++  version = "0.1.5";
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "Danielhiversen";
++    repo = "pyOpenGarage";
++    rev = version;
++    sha256 = "1iqcqkbb1ik5lmsvwgy6i780x6y3wlm1gx257anxyvp1b21gm24p";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    async-timeout
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "opengarage" ];
++
++  meta = with lib; {
++    description = "Python module to communicate with opengarage.io";
++    homepage = "https://github.com/Danielhiversen/pyOpenGarage";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ebbf5b5e76ef..01f2b0b6dab7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4984,6 +4984,8 @@ in {
+ 
+   onnx = callPackage ../development/python-modules/onnx { };
+ 
++  open-garage = callPackage ../development/python-modules/open-garage { };
++
+   openant = callPackage ../development/python-modules/openant { };
+ 
+   openapi-schema-validator = callPackage ../development/python-modules/openapi-schema-validator { };
