@@ -1,34 +1,47 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megapixels: 1.1.0 -> 1.2.0
-Date: Thu, 05 Aug 2021 20:11:25 +0000
-Message-ID: <132814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megapixels: 1.1.0 -> 1.2.0
+Date: Thu, 05 Aug 2021 20:11:26 +0000
+Message-ID: <132814.patch.f2eef8fab041@nixpkgs.nixlore.dev>
+In-Reply-To: <132814@nixpkgs.nixlore.dev>
+References: <132814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132814/commits/f2eef8fab0418b15dd397fcd5eca5996d590a608
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://git.sr.ht/~martijnbraam/megapixels/refs/1.2.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS (only building on x86_64, no functionality)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132814
-base-commit: 7de613db995c79685c216524b8b6f73a2521dc46
+ pkgs/applications/graphics/megapixels/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/megapixels/default.nix b/pkgs/applications/graphics/megapixels/default.nix
+index 1e9540ef95e1..9b1377e520c2 100644
+--- a/pkgs/applications/graphics/megapixels/default.nix
++++ b/pkgs/applications/graphics/megapixels/default.nix
+@@ -26,13 +26,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "megapixels";
+-  version = "1.1.0";
++  version = "1.2.0";
+ 
+   src = fetchFromSourcehut {
+     owner = "~martijnbraam";
+     repo = "megapixels";
+     rev = version;
+-    sha256 = "0y56c6vchlzidfmp3a3bdc228vbhy7zaxvmhkyxchfb752yzr0n3";
++    sha256 = "0jnfzwvq58p4ksyifma10i158r2fb7fv72ymibgcxbnx596xpjb2";
+   };
+ 
+   nativeBuildInputs = [ meson ninja pkg-config wrapGAppsHook ];
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "GTK3 camera application using raw v4l2 and media-requests";
++    description = "GTK4 camera application that knows how to deal with the media request api";
+     homepage = "https://sr.ht/~martijnbraam/Megapixels";
+     changelog = "https://git.sr.ht/~martijnbraam/megapixels/refs/${version}";
+     license = licenses.gpl3Only;
