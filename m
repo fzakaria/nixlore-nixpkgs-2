@@ -1,18 +1,22 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Konsole's default profile is read-only
-Date: Thu, 05 Aug 2021 01:52:32 +0000
-Message-ID: <132715.c893101313@nixpkgs.nixlore.dev>
-In-Reply-To: <132715@nixpkgs.nixlore.dev>
-References: <132715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: support darwin
+Date: Thu, 05 Aug 2021 01:57:00 +0000
+Message-ID: <132716.c893102781@nixpkgs.nixlore.dev>
+In-Reply-To: <132716@nixpkgs.nixlore.dev>
+References: <132716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132715#issuecomment-893101313
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132716#issuecomment-893102781
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you by chance change the default profile in settings -> manage profiles? Select the profile you want and say "Set as default"
-![Screenshot from 2021-08-04 21-44-20](https://user-images.githubusercontent.com/53281855/128277959-a5b99b6a-6cd8-4349-bf89-46a2d9a48f03.png)
+Result of `nixpkgs-review pr 132716` at 02b32550 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-PS: while testing this I had a few issues (I think its how kde programs manage settings and I have similar problems with kde programs). My steps to reliably change any settings (including krunner's) is to change the settings and then close the application and reopen. Just opening a new instance upon changing the settings never seems to work for me
+  1 package failed to build:
+
+- cargo-tarpaulin <https://gist.github.com/6f540549bbabbe085dfb47127067ee71>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
