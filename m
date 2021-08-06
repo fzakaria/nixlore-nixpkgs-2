@@ -1,17 +1,28 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 21.1.5 -> 21.2.0
-Date: Fri, 06 Aug 2021 22:16:16 +0000
-Message-ID: <132914.c894545411@nixpkgs.nixlore.dev>
-In-Reply-To: <132914@nixpkgs.nixlore.dev>
-References: <132914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.twisted: 20.3.0 -> 21.7.0
+Date: Fri, 06 Aug 2021 22:17:09 +0000
+Message-ID: <132900.c894545690@nixpkgs.nixlore.dev>
+In-Reply-To: <132900@nixpkgs.nixlore.dev>
+References: <132900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132914#issuecomment-894545411
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132900#issuecomment-894545690
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not an expert in mesa, but considering that every `.0` release has a "this is a development release" notice, maybe it'd be better if we bumped to `21.1.6` until `21.2.1` becomes available, as suggested by upstream? While I'm keen to stay on latest for many things on my own systems, I don't love the idea of bumping everyone to a dev release :sweat_smile:
+`python3Packages.klein` was already broken but now the tests fail earlier with:
+```
+builder for '/nix/store/kh4q0m6gwq0p0bvb3wmrn4hn6v5gds92-python3.9-klein-17.10.0.drv' failed with exit code 1; last 10 log lines:
+      raise excValue.with_traceback(excTraceback)
+    File "/nix/store/ivyddgcrkm01y46s9wg1mrhgmshb87hv-python3.9-klein-17.10.0/lib/python3.9/site-packages/klein/test/test_resource.py", line 13, in <module>
+      from twisted.python.compat import _PY3, unicode
+  builtins.ImportError: cannot import name '_PY3' from 'twisted.python.compat' (unknown location)
 
-Relatedly, there's #130259 open
+  klein.test.test_resource
+  -------------------------------------------------------------------------------
+  Ran 27 tests in 0.044s
+
+  FAILED (errors=2, successes=25)
+```
