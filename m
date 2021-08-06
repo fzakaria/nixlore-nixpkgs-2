@@ -1,54 +1,36 @@
-From: "figsoda" <figsoda@pm.me>
+From: "orthros" <orthros@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.nvim_context_vt: init at 2021-08-03
-Date: Fri, 06 Aug 2021 03:31:42 +0000
-Message-ID: <132846.patch.8ddb05701fe6@nixpkgs.nixlore.dev>
-In-Reply-To: <132846@nixpkgs.nixlore.dev>
-References: <132846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] jiri: init at unstable-2022-07-26
+Date: Fri, 06 Aug 2021 03:33:10 +0000
+Message-ID: <132847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132846/commits/8ddb05701fe62ff13bd27b1661d15441aa5b9359
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132847
+X-GitHub-Login: orthros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 4d4a5d97ea35..d55d2ed060dc 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3982,6 +3982,18 @@ final: prev:
-     meta.homepage = "https://github.com/roxma/nvim-yarp/";
-   };
- 
-+  nvim_context_vt = buildVimPluginFrom2Nix {
-+    pname = "nvim_context_vt";
-+    version = "2021-08-03";
-+    src = fetchFromGitHub {
-+      owner = "haringsrob";
-+      repo = "nvim_context_vt";
-+      rev = "7e93fc59c2af9e36d64a230ec77c1ef1ebe47c57";
-+      sha256 = "0mgafpcx5mz9hw7pv3a4v74kdikcrf9mv10mqnp5pg71m0f6sjmn";
-+    };
-+    meta.homepage = "https://github.com/haringsrob/nvim_context_vt/";
-+  };
-+
-   nvimdev-nvim = buildVimPluginFrom2Nix {
-     pname = "nvimdev-nvim";
-     version = "2019-10-09";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index d74ebb3601d5..5f75e705cbff 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -194,6 +194,7 @@ guns/vim-clojure-highlight
- guns/vim-clojure-static
- guns/vim-sexp
- guns/xterm-color-table.vim
-+haringsrob/nvim_context_vt
- hashivim/vim-packer
- hashivim/vim-terraform
- hashivim/vim-vagrant
+###### Motivation for this change
+
+Adding the jiri tool to nixpkgs
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132847
+base-commit: b51c6283517692ee28ed70208cf5d01484d9663b
