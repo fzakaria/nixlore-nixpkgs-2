@@ -1,21 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "critbase" <critbase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gdal: 3.2.2 -> 3.3.1
-Date: Fri, 06 Aug 2021 21:26:26 +0000
-Message-ID: <132852.c894526938@nixpkgs.nixlore.dev>
-In-Reply-To: <132852@nixpkgs.nixlore.dev>
-References: <132852@nixpkgs.nixlore.dev>
+Subject: Re: yabridge 32-bit bitbridge support
+Date: Fri, 06 Aug 2021 21:27:04 +0000
+Message-ID: <132935.c894527165@nixpkgs.nixlore.dev>
+In-Reply-To: <132935@nixpkgs.nixlore.dev>
+References: <132935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132852#issuecomment-894526938
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132935#issuecomment-894527165
+X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This causes the build of `python3Packages.fiona` to fail its tests with among other errors:
-
-```
-fiona.errors.DriverError: Driver GTM is considered for removal in GDAL 3.5. You are invited to convert any dataset in that format to another more common one .If you need this driver in future GDAL versions, create a ticket at https://github.com/OSGeo/gdal (look first for an existing one first) to explain how critical it is for you (but the GDAL project may still remove it), and to enable it now, set the GDAL_ENABLE_DEPRECATED_DRIVER_GTM configuration option / environment variable to YES
-```
-
-Not a deprecation mechanism I'm used to seeing...
+Attached are my modifications to the current yabridge definition.
+It is *very* hacky, but it seems to build... all up until it gets to the part where it links stuff. There, ld fails (see attached error log).
+[yabridge.txt](https://github.com/NixOS/nixpkgs/files/6948017/yabridge.txt)
+[yabridge-build-log.txt](https://github.com/NixOS/nixpkgs/files/6948025/yabridge-build-log.txt)
