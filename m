@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
-Date: Fri, 06 Aug 2021 08:15:00 +0000
-Message-ID: <126141.c894088710@nixpkgs.nixlore.dev>
-In-Reply-To: <126141@nixpkgs.nixlore.dev>
-References: <126141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Refactor alsa-project programs
+Date: Fri, 06 Aug 2021 12:47:03 +0000
+Message-ID: <126440.c894235553@nixpkgs.nixlore.dev>
+In-Reply-To: <126440@nixpkgs.nixlore.dev>
+References: <126440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-894088710
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126440#issuecomment-894235553
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, the issue only happens if you attempt to copy a fixed output derivation from a substituter into a chroot store. It's kind of rare but very unpleasant for people who try to do this thing that *should* work during installation.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/missing-alsa-headers-in-custom-package/14425/4
