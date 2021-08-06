@@ -1,28 +1,22 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildImage on macOS
-Date: Thu, 05 Aug 2021 23:55:55 +0000
-Message-ID: <132492.c893900685@nixpkgs.nixlore.dev>
-In-Reply-To: <132492@nixpkgs.nixlore.dev>
-References: <132492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGo{Module,Package}: add `tags` argument
+Date: Fri, 06 Aug 2021 02:15:37 +0000
+Message-ID: <132190.rc683898836@nixpkgs.nixlore.dev>
+In-Reply-To: <132190.rc682674946@nixpkgs.nixlore.dev>
+References: <132190@nixpkgs.nixlore.dev> <132190.rc682674946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132492#issuecomment-893900685
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132190#discussion_r683898836
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's great, thanks! Didn't know about `pkgs.pkgsCross`, that's very convenient. Just one note:
-```diff
-{ pkgs ? import <nixpkgs> { }
-- , pkgsLinux = import <nixpkgs> { system = "x86_64-linux"; }
-+ , pkgsLinux ? import <nixpkgs> { system = "x86_64-linux"; }
-}:
+> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+> @@ -112,16 +112,6 @@ done
+>  
+>  Both `buildGoModule` and `buildGoPackage` can be tweaked to behave slightly differently, if the following attributes are used:
+>  
+> -### `buildFlagsArray` and `buildFlags`: {#ex-goBuildFlags-noarray}
 
-pkgs.dockerTools.buildImage {
-  name = "hello-docker";
-  config = {
-    Cmd = [ "${pkgsLinux.hello}/bin/hello" ];
-  };
-}
-```
+https://github.com/NixOS/nixpkgs/pull/132845
