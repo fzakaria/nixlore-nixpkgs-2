@@ -1,23 +1,34 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Konsole's default profile is read-only
-Date: Fri, 06 Aug 2021 15:54:53 +0000
-Message-ID: <132715.c894354211@nixpkgs.nixlore.dev>
-In-Reply-To: <132715@nixpkgs.nixlore.dev>
-References: <132715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/octoprint: add package option
+Date: Fri, 06 Aug 2021 15:56:57 +0000
+Message-ID: <132910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132715#issuecomment-894354211
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132910
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> "Default" is marked read-only and it should not be
+###### Motivation for this change
+Add a package option so that you can change what package octoprint uses.
 
-I believe that "Default" should be read only as it is the template (however, I believe that the naming is bad)
+###### Things done
 
-I also went through other distros in VMs to see how they handle it. This is what was observed
-- Debian distributions (debian 10 and kubuntu 20.10) both didnt have the "Default" profile listed (there was actually none listed)
-- Arch, Fedora (with gnome) and tumbleweed all had a read-only "Default" profile.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Edit: I changed my opinion on this as there is no reason why a the *template* should be visible and you're correct, it likely shouldn't be marked as read-only.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132910
+base-commit: 87fa42c9378b29112875fa0beb85bb505a911315
