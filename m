@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linux: kernels update 2021-07-28
-Date: Fri, 06 Aug 2021 10:49:03 +0000
-Message-ID: <131845.c894176063@nixpkgs.nixlore.dev>
-In-Reply-To: <131845@nixpkgs.nixlore.dev>
-References: <131845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] vscode-extensions.ms-vscode-remote.remote-ssh: 0.50.0 -> 0.65.7
+Date: Fri, 06 Aug 2021 14:06:33 +0000
+Message-ID: <131903.merged.1628258793@nixpkgs.nixlore.dev>
+In-Reply-To: <131903@nixpkgs.nixlore.dev>
+References: <131903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131845#issuecomment-894176063
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131903
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz 4.4/4.9 are up to date, 4.14/4.19/5.10/5.4 should be updated to the latest patch-level release. Unfortunately, for 4.14-5.10 the hardened patches don't seem to exist for the latest release. Thus I guess it's best to split this PR to do 4.4/4.9, 5.12 removal in a PR we can merge right away and the rest in a draft PR to await hardened patches.
+Merged into release-21.05 as a1ce5194529bdf0a3fcac600b051f9b3a32889e5.
