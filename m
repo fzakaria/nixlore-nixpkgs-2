@@ -1,60 +1,68 @@
-From: "thirusk86" <thirusk86@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error install poetry with pythonPackages39
-Date: Fri, 06 Aug 2021 09:09:59 +0000
-Message-ID: <132874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgrss: pname + version
+Date: Fri, 06 Aug 2021 09:11:51 +0000
+Message-ID: <132868.c894122749@nixpkgs.nixlore.dev>
+In-Reply-To: <132868@nixpkgs.nixlore.dev>
+References: <132868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132874
-X-GitHub-Login: thirusk86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132868#issuecomment-894122749
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Result of `nixpkgs-review pr 132868` at b924d35a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Getting error when install poetry package to python39 packages.
+  1 package failed to build:
 
+- gnome.gnome-documents <https://gist.github.com/121cdb659109517374f0b9b8ad2784b4>
 
-### Steps to reproduce
+  15 packages built successfully:
 
-Add poetry to python39 package as below
+- dropbox-cli
+- gnome-photos (gnome.gnome-photos)
+- gnome.file-roller
+- gnome.gnome-books
+- gnome.gnome-boxes
+- gnome.gnome-control-center (gnome.gnome_control_center)
+- gnome.gnome-terminal (gnome.gnome_terminal)
+- gnome.gnome-user-share
+- gnome.nautilus
+- gnome.nautilus-python
+- tracker-miners (gnome.tracker-miners)
+- kgx
+- libgrss
+- pantheon.extra-elementary-contracts
+- phosh
 
-```
-(python39.withPackages (ps: with ps; [
-        pip
-        powerline
-        pygments
-        pylint
-        pynvim
-        poetry
-      ]))
-```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
+--------
 
-## Technical details
+Result of `nixpkgs-review pr 132868` at b924d35a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-error: builder for '/nix/store/xij5kz6bq36snz14w4s0d70h6vxs4azk-python3-3.9.4-env.drv' failed with exit code 25;
-       last 1 log lines:
-       > collision between `/nix/store/9wv5yqw8g8yx2wyzjnn530rdqb0swm1p-python3.9-poetry-core-1.0.3/lib/python3.9/site-packages/poetry/__pycache__/__init__.cpython-39.pyc' and `/nix/store/4lhfsjvkndjcvkf2rcmzg83y1z1p98m4-python3.9-poetry-1.1.6/lib/python3.9/site-packages/poetry/__pycache__/__init__.cpython-39.pyc'
-       For full logs, run 'nix log /nix/store/xij5kz6bq36snz14w4s0d70h6vxs4azk-python3-3.9.4-env.drv'.
-error: 1 dependencies of derivation '/nix/store/566pgyiwz96k1xzap9wpyrp9l190xyhm-home-manager-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/wl1yarilmx6smbnh692r5qcrx77xkg7g-python3-3.9.4-env-fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/cq37nrfrayk5613la16mlnaqvc95rvwg-home-manager-generation.drv' failed to build
-```
+  1 package failed to build:
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.52, NixOS, 21.05.20210804.465daf7 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
- - channels(USER): `"home-manager-21.05"`
- - channels(root): `"nixos-21.05.1790.382039c05a1"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- gnome.gnome-documents <https://gist.github.com/4f94ebf9807658665076b9481da876d1>
 
-```
+  14 packages built successfully:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132874
+- gnome-photos (gnome.gnome-photos)
+- gnome.file-roller
+- gnome.gnome-books
+- gnome.gnome-boxes
+- gnome.gnome-control-center (gnome.gnome_control_center)
+- gnome.gnome-terminal (gnome.gnome_terminal)
+- gnome.gnome-user-share
+- gnome.nautilus
+- gnome.nautilus-python
+- tracker-miners (gnome.tracker-miners)
+- kgx
+- libgrss
+- pantheon.extra-elementary-contracts
+- phosh
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
