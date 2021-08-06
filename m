@@ -1,34 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomad-driver-podman: set platforms to linux
-Date: Fri, 06 Aug 2021 07:40:49 +0000
-Message-ID: <132864.patch.332418c27d22@nixpkgs.nixlore.dev>
-In-Reply-To: <132864@nixpkgs.nixlore.dev>
-References: <132864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [WIP] fragments: init at 2.0-unstable
+Date: Fri, 06 Aug 2021 08:03:04 +0000
+Message-ID: <132819.rc684032662@nixpkgs.nixlore.dev>
+In-Reply-To: <132819.patch.667abc6bdfbb@nixpkgs.nixlore.dev>
+References: <132819@nixpkgs.nixlore.dev> <132819.patch.667abc6bdfbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132864/commits/332418c27d222889812f87af9166681b588072e8
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132819#discussion_r684032662
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hashicorp/nomad-driver-podman#runtime-dependencies
+> diff --git a/pkgs/applications/networking/p2p/fragments/find_library.patch b/pkgs/applications/networking/p2p/fragments/find_library.patch
+> @@ -0,0 +1,26 @@
+> +--- a/meson.build	2020-09-14 20:27:52.539520481 +0200
+> ++++ b/meson.build	2020-09-14 20:27:59.023657234 +0200
+> +@@ -21,7 +21,7 @@
+> + gio_dep = dependency('gio-2.0')
+> + gio_unix_dep = dependency('gio-unix-2.0')
+> + gtk_dep = dependency('gtk+-3.0', version : '>=3.20.10')
+> +-handy_dep = dependency('libhandy-1')
+> ++#handy_dep = dependency('libglade-handy')
 
-> Linux host with podman installed
----
- .../networking/cluster/nomad-driver-podman/default.nix          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix b/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
-index cfa8d6fc674b..8d470af513e7 100644
---- a/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
-@@ -21,7 +21,7 @@ buildGoModule rec {
-   meta = with lib; {
-     homepage = "https://www.github.com/hashicorp/nomad-driver-podman";
-     description = "Podman task driver for Nomad";
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-     license = licenses.mpl20;
-     maintainers = with maintainers; [ cpcloud ];
-   };
+```suggestion
+```
