@@ -1,29 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Haunt update
-Date: Fri, 06 Aug 2021 06:41:07 +0000
-Message-ID: <132856.rc683985899@nixpkgs.nixlore.dev>
-In-Reply-To: <132856.patch.b1948e56bef3@nixpkgs.nixlore.dev>
-References: <132856@nixpkgs.nixlore.dev> <132856.patch.b1948e56bef3@nixpkgs.nixlore.dev>
+Date: Fri, 06 Aug 2021 06:41:25 +0000
+Message-ID: <132856.rc683986026@nixpkgs.nixlore.dev>
+In-Reply-To: <132856.patch.730fdc4a4b6f@nixpkgs.nixlore.dev>
+References: <132856@nixpkgs.nixlore.dev> <132856.patch.730fdc4a4b6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132856#discussion_r683985899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132856#discussion_r683986026
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/guile/1.8.nix b/pkgs/development/interpreters/guile/1.8.nix
-> @@ -1,13 +1,22 @@
-> [...]
->  stdenv.mkDerivation rec {
-> -  name = "guile-1.8.8";
-> +  pname = "guile";
-> +  version = "1.8.8";
+> diff --git a/pkgs/applications/misc/haunt/default.nix b/pkgs/applications/misc/haunt/default.nix
+> @@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+>      guile-reader
+>    ];
 >  
->    src = fetchurl {
-> -    url = "mirror://gnu/guile/${name}.tar.gz";
-> +    url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+> -  doCheck = true;
+> +  doCheck = false; # Tests are failing
 
-```suggestion
-    url = "mirror://gnu/guile/guile-${version}.tar.gz";
-```
+How? Why?
