@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.14.5 -> 1.14.6
-Date: Fri, 06 Aug 2021 11:32:32 +0000
-Message-ID: <132878.c894198190@nixpkgs.nixlore.dev>
-In-Reply-To: <132878@nixpkgs.nixlore.dev>
-References: <132878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.05] Kernels 2021-08-04
+Date: Fri, 06 Aug 2021 11:36:55 +0000
+Message-ID: <132741.merged.1628249815@nixpkgs.nixlore.dev>
+In-Reply-To: <132741@nixpkgs.nixlore.dev>
+References: <132741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132878#issuecomment-894198190
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132741
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the hassle... but thanks for the cleanup!
+Merged into release-21.05 as cdc1d0f436d917dc326dcec5657565ce0909c9a4.
