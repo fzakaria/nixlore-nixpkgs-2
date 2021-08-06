@@ -1,35 +1,40 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.envisage: unbreak package by adding setuptools dependency
-Date: Fri, 06 Aug 2021 17:23:33 +0000
-Message-ID: <132919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.envisage: unbreak package by adding setuptools dependency
+Date: Fri, 06 Aug 2021 17:23:34 +0000
+Message-ID: <132919.patch.b2cbaa235e53@nixpkgs.nixlore.dev>
+In-Reply-To: <132919@nixpkgs.nixlore.dev>
+References: <132919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132919/commits/b2cbaa235e5300ffb5f03fd8aaa18e0cc1a85cf6
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`import envisage.api` fails at runtime.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132919
-base-commit: 3717131c56c6b06ff1864f973420699741c6c30a
+ pkgs/development/python-modules/envisage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/envisage/default.nix b/pkgs/development/python-modules/envisage/default.nix
+index f53184a8166c..b1c5170100b1 100644
+--- a/pkgs/development/python-modules/envisage/default.nix
++++ b/pkgs/development/python-modules/envisage/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchPypi, isPy27
+ , buildPythonPackage
+ , traits, apptools, pytestCheckHook
+-, ipykernel, ipython
++, ipykernel, ipython, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     sha256 = "0zrxlq4v3091727vf10ngc8418sp26raxa8q83i4h0sydfkh2dic";
+   };
+ 
+-  propagatedBuildInputs = [ traits apptools ];
++  propagatedBuildInputs = [ traits apptools setuptools ];
+ 
+   preCheck = ''
+     export HOME=$PWD/HOME
