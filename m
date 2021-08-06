@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tinygo does not contain files from gen-device
-Date: Mon, 02 Aug 2021 19:11:50 +0000
-Message-ID: <94793.c891266124@nixpkgs.nixlore.dev>
-In-Reply-To: <94793@nixpkgs.nixlore.dev>
-References: <94793@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gitea: starts with a installation wizzard instead of beeing fully provisioned.
+Date: Fri, 06 Aug 2021 17:49:30 +0000
+Message-ID: <94751.c894419137@nixpkgs.nixlore.dev>
+In-Reply-To: <94751@nixpkgs.nixlore.dev>
+References: <94751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94793#issuecomment-891266124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94751#issuecomment-894419137
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
