@@ -1,29 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.twisted: 20.3.0 -> 21.7.0
-Date: Fri, 06 Aug 2021 21:59:49 +0000
-Message-ID: <132900.c894539474@nixpkgs.nixlore.dev>
-In-Reply-To: <132900@nixpkgs.nixlore.dev>
-References: <132900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gjs: 1.68.1 -> 1.69.1
+Date: Fri, 06 Aug 2021 21:59:59 +0000
+Message-ID: <132924.c894539521@nixpkgs.nixlore.dev>
+In-Reply-To: <132924@nixpkgs.nixlore.dev>
+References: <132924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132900#issuecomment-894539474
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132924#issuecomment-894539521
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `thrift` because that tries to build its own python 2.7 version of twisted, and:
-```
-builder for '/nix/store/a2knnv0ma7nj5sairyn3y5n32apyinlk-python2.7-Twisted-21.7.0.drv' failed with exit code 1; last 10 log lines:
-  configuring
-  no configure script, doing nothing
-  building
-  Executing setuptoolsBuildPhase
-  Traceback (most recent call last):
-    File "nix_run_setup", line 8, in <module>
-      exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
-    File "setup.py", line 10, in <module>
-      import pathlib
-  ImportError: No module named pathlib
-```
-Seems 20.3.0 was the last 2.7-supporting release.
+@jtojnar Does `gjs` not follow the usual odd unstable rule? It feels like `1.68.2` should be the correct bump but I'm not entirely sure here...
