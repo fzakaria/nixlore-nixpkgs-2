@@ -1,38 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/48] python3Packages.pyatv: 0.8.1 -> 0.8.2
-Date: Fri, 06 Aug 2021 23:18:01 +0000
-Message-ID: <132946.patch.e8d4359bfc3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/48] python3Packages.soco: 0.23.1 -> 0.23.2
+Date: Fri, 06 Aug 2021 23:18:02 +0000
+Message-ID: <132946.patch.8f3cb847ac67@nixpkgs.nixlore.dev>
 In-Reply-To: <132946@nixpkgs.nixlore.dev>
 References: <132946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/e8d4359bfc3a5742bec5c2e49525b91b749054dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/8f3cb847ac67aa8621ec1a5eef8bd01856c6f7d3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyatv/default.nix | 4 ++--
+ pkgs/development/python-modules/soco/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
-index cef64c084f2f..eaeda0ed3417 100644
---- a/pkgs/development/python-modules/pyatv/default.nix
-+++ b/pkgs/development/python-modules/pyatv/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
+index af2226741301..d45540ba85eb 100644
+--- a/pkgs/development/python-modules/soco/default.nix
++++ b/pkgs/development/python-modules/soco/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "pyatv";
--  version = "0.8.1";
-+  version = "0.8.2";
+   pname = "soco";
+-  version = "0.23.1";
++  version = "0.23.2";
+   disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "postlund";
-     repo = pname;
+     owner = "SoCo";
+     repo = "SoCo";
      rev = "v${version}";
--    sha256 = "sha256-/ccmYNOYE+RkJiJbGkQgdYE8/X4xzyRT4dkMa/qSZEc=";
-+    sha256 = "035cjm78xakvfi7k8zahjk0xr23p9my67d8jvq5bqrd506awrl0f";
+-    sha256 = "15q82fq10d162xanypn1k51y15r38l7sj0417jzbjx40zz6c93f7";
++    sha256 = "0qq2k0xy8a5b54nk7h4ipkvq8dpzklhgcwcffhnlcnl1vhq2dh33";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
