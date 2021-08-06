@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.hfs: remove from Libsystem and mark broken
-Date: Thu, 05 Aug 2021 15:11:48 +0000
-Message-ID: <111468.c893538947@nixpkgs.nixlore.dev>
-In-Reply-To: <111468@nixpkgs.nixlore.dev>
-References: <111468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wakeonlan: add types
+Date: Fri, 06 Aug 2021 10:35:35 +0000
+Message-ID: <111442.c894169908@nixpkgs.nixlore.dev>
+In-Reply-To: <111442@nixpkgs.nixlore.dev>
+References: <111442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111468#issuecomment-893538947
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111442#issuecomment-894169908
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@SuperSandro2000
