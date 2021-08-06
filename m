@@ -1,27 +1,33 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add desktopitems for some classic games
+Subject: [PATCH 0/1] zim: format, cleanup
 Date: Fri, 06 Aug 2021 07:20:48 +0000
-Message-ID: <132826.rc684005793@nixpkgs.nixlore.dev>
-In-Reply-To: <132826.rc683997910@nixpkgs.nixlore.dev>
-References: <132826@nixpkgs.nixlore.dev> <132826.rc683997910@nixpkgs.nixlore.dev>
+Message-ID: <132862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132826#discussion_r684005793
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132862
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
-> @@ -55,6 +55,15 @@ let
-> [...]
-> +        exec = "gzdoom";
-> +        desktopName = "GZDoom";
-> +        categories = "Game;";
-> +      })
-> +    ];
-> +
->      installPhase = ''
->        install -Dm755 gzdoom "$out/lib/gzdoom/gzdoom"
+###### Motivation for this change
 
-Ah, I made this change locally, but forgot to commit
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132862
+base-commit: f48eda66dc399213df101b21fa869f28294c209a
