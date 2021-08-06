@@ -1,85 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/48] python3Packages.aioswitcher: 1.2.5 -> 2.0.4
-Date: Fri, 06 Aug 2021 23:18:23 +0000
-Message-ID: <132946.patch.01c146d4c501@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/48] python3Packages.roonapi: 0.0.37 -> 0.0.38
+Date: Fri, 06 Aug 2021 23:18:24 +0000
+Message-ID: <132946.patch.41670243c3b9@nixpkgs.nixlore.dev>
 In-Reply-To: <132946@nixpkgs.nixlore.dev>
 References: <132946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/01c146d4c5015b1fb925303a44200d4689f583f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/41670243c3b962d2360cf7ecafe1fb7a21e1bbc8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioswitcher/default.nix    | 31 +++++++++++++------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/roonapi/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioswitcher/default.nix b/pkgs/development/python-modules/aioswitcher/default.nix
-index 2535253dc2a3..2682b1365645 100644
---- a/pkgs/development/python-modules/aioswitcher/default.nix
-+++ b/pkgs/development/python-modules/aioswitcher/default.nix
-@@ -1,41 +1,52 @@
- { lib
--, aiohttp
--, asynctest
-+, assertpy
- , buildPythonPackage
- , fetchFromGitHub
- , poetry-core
--, pytest-aiohttp
- , pytest-asyncio
-+, pytest-mockservers
-+, pytest-resource-path
- , pytest-sugar
- , pytestCheckHook
-+, time-machine
- }:
+diff --git a/pkgs/development/python-modules/roonapi/default.nix b/pkgs/development/python-modules/roonapi/default.nix
+index 677483e8823b..aded311feab0 100644
+--- a/pkgs/development/python-modules/roonapi/default.nix
++++ b/pkgs/development/python-modules/roonapi/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "aioswitcher";
--  version = "1.2.5";
-+  version = "2.0.4";
+   pname = "roonapi";
+-  version = "0.0.37";
++  version = "0.0.38";
    format = "pyproject";
+   disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "TomerFi";
-     repo = pname;
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "pavoni";
+     repo = "pyroon";
      rev = version;
--    sha256 = "sha256-eiWmB2DVNAYHPHfnVwv0+4A/wYLgtAa1ReGsmwiIvAk=";
-+    sha256 = "sha256-n4JvtShs2/shJxAzxm6qyipVQ7e3QfeVwhnqu6RWZss=";
+-    sha256 = "1hxr473z9h3kb91m3ygina58pfwfyjsv1yb29spxmnbzvk34rzzz";
++    sha256 = "sha256-vXx7MgoGjBPdx7uKUtAVqlXphPJYt5SyuTo2JlKia60=";
    };
  
    nativeBuildInputs = [
-     poetry-core
+@@ -34,15 +34,6 @@ buildPythonPackage rec {
+     websocket-client
    ];
  
--  propagatedBuildInputs = [
--    aiohttp
+-  patches = [
+-    # Switch to poetry-core, https://github.com/pavoni/pyroon/pull/43
+-    (fetchpatch {
+-      name = "use-peotry-core.patch";
+-      url = "https://github.com/pavoni/pyroon/commit/16f890314683a6c2700fa4da5c937559e2e24bea.patch";
+-      sha256 = "047bhimr72rwqqyjy7jkfzacdc2ycy81wbmgnvf7xyhgjw1jyvh5";
+-    })
 -  ];
-+  preCheck = ''
-+    export TZ=Asia/Jerusalem
-+  '';
+-
+   # Tests require access to the Roon API
+   doCheck = false;
  
-   checkInputs = [
--    asynctest
--    pytest-aiohttp
-+    assertpy
-     pytest-asyncio
-+    pytest-mockservers
-+    pytest-resource-path
-     pytest-sugar
-     pytestCheckHook
-+    time-machine
-+  ];
-+
-+  disabledTests = [
-+    # AssertionError: Expected <14:00> to be equal to <17:00>, but was not.
-+    "test_schedule_parser_with_a_weekly_recurring_enabled_schedule_data"
-+    "test_schedule_parser_with_a_daily_recurring_enabled_schedule_data"
-+    "test_schedule_parser_with_a_partial_daily_recurring_enabled_schedule_data"
-+    "test_schedule_parser_with_a_non_recurring_enabled_schedule_data"
-   ];
- 
-   pythonImportsCheck = [ "aioswitcher" ];
