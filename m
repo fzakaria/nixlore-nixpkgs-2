@@ -1,53 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/48] python3Packages.systembridge: 1.2.4 -> 2.0.4
-Date: Fri, 06 Aug 2021 23:17:49 +0000
-Message-ID: <132946.patch.f5d3419121d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/48] python3Packages.gios: 1.0.2 -> 2.0.0
+Date: Fri, 06 Aug 2021 23:17:50 +0000
+Message-ID: <132946.patch.e04e21c8df5e@nixpkgs.nixlore.dev>
 In-Reply-To: <132946@nixpkgs.nixlore.dev>
 References: <132946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/f5d3419121d7d1e4b92227d6952dfeec8e1df579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/e04e21c8df5e39524aae24326164326f349a6bc8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/systembridge/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/gios/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/systembridge/default.nix b/pkgs/development/python-modules/systembridge/default.nix
-index 2c7328c50d6f..62dbc118a997 100644
---- a/pkgs/development/python-modules/systembridge/default.nix
-+++ b/pkgs/development/python-modules/systembridge/default.nix
-@@ -1,19 +1,19 @@
- { lib
+diff --git a/pkgs/development/python-modules/gios/default.nix b/pkgs/development/python-modules/gios/default.nix
+index 3c5de1295c26..00e67e40ee17 100644
+--- a/pkgs/development/python-modules/gios/default.nix
++++ b/pkgs/development/python-modules/gios/default.nix
+@@ -2,6 +2,7 @@
  , aiohttp
--, websockets
+ , aioresponses
  , buildPythonPackage
++, dacite
  , fetchFromGitHub
-+, websockets
- }:
+ , pytest-asyncio
+ , pytest-error-for-skips
+@@ -11,18 +12,19 @@
  
  buildPythonPackage rec {
-   pname = "systembridge";
--  version = "1.2.4";
-+  version = "2.0.4";
+   pname = "gios";
+-  version = "1.0.2";
++  version = "2.0.0";
+   disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "timmo001";
-     repo = "system-bridge-connector-py";
-     rev = "v${version}";
--    sha256 = "sha256-dZOtvJXBXMKC+VOyQRMyaWAXg8lHjLcM2Zz9P0/ILT8=";
-+    sha256 = "03scbn6khvw1nj73j8kmvyfrxnqcc0wh3ncck4byby6if1an5dvd";
+     owner = "bieniu";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-7+np1lUbBFSTJNAD6OT5k89MM+kzEj90JlulXGm36k8=";
++    sha256 = "1xbbp08ssan0b9j6s3vzg8cn421avc0xvahx5fvrb8kcbzkg8ssl";
    };
  
    propagatedBuildInputs = [
-@@ -23,6 +23,7 @@ buildPythonPackage rec {
+     aiohttp
++    dacite
+   ];
  
-   # Project has no tests
-   doCheck = false;
-+
-   pythonImportsCheck = [ "systembridge" ];
- 
-   meta = with lib; {
+   checkInputs = [
