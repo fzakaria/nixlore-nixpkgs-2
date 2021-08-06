@@ -1,35 +1,64 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.loca: init at 2.0.1
-Date: Fri, 06 Aug 2021 07:39:05 +0000
-Message-ID: <132863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.loca: init at 2.0.1
+Date: Fri, 06 Aug 2021 07:39:06 +0000
+Message-ID: <132863.patch.8a31d7840f45@nixpkgs.nixlore.dev>
+In-Reply-To: <132863@nixpkgs.nixlore.dev>
+References: <132863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132863/commits/8a31d7840f45af4ad569566a1929eab2f2fd5f45
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Loca is a redesign of appdirs.  It is one of the forks of the latter as its development has slowed down for the last few years.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132863
-base-commit: 3fb8895514b85bc13acab06282d994e67f898817
+ .../python-modules/loca/default.nix           | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/loca/default.nix
+
+diff --git a/pkgs/development/python-modules/loca/default.nix b/pkgs/development/python-modules/loca/default.nix
+new file mode 100644
+index 000000000000..8ad0a4adbe74
+--- /dev/null
++++ b/pkgs/development/python-modules/loca/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, pythonOlder, fetchFromSourcehut }:
++
++buildPythonPackage rec {
++  pname = "loca";
++  version = "2.0.1";
++  format = "flit";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromSourcehut {
++    owner = "~cnx";
++    repo = pname;
++    rev = version;
++    sha256 = "1l6jimw3wd81nz1jrzsfw1zzsdm0jm998xlddcqaq0h38sx69w8g";
++  };
++
++  doCheck = false; # all checks are static analyses
++  pythonImportsCheck = [ "loca" ];
++
++  meta = with lib; {
++    description = "Local locations";
++    homepage = "https://pypi.org/project/loca";
++    license = licenses.lgpl3Plus;
++    maintainers = [ maintainers.McSinyx ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b4e475075a12..eb83940f4d7d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4230,6 +4230,8 @@ in {
+ 
+   lmtpd = callPackage ../development/python-modules/lmtpd { };
+ 
++  loca = callPackage ../development/python-modules/loca { };
++
+   localimport = callPackage ../development/python-modules/localimport { };
+ 
+   localzone = callPackage ../development/python-modules/localzone { };
