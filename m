@@ -1,33 +1,40 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nomad, vault: buildFlagsArray -> tags
-Date: Fri, 06 Aug 2021 01:02:57 +0000
-Message-ID: <132842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nomad: buildFlagsArray -> tags
+Date: Fri, 06 Aug 2021 01:02:58 +0000
+Message-ID: <132842.patch.ed9a086c0d3a@nixpkgs.nixlore.dev>
+In-Reply-To: <132842@nixpkgs.nixlore.dev>
+References: <132842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132842/commits/ed9a086c0d3a19e59f5a217d82778f0ca33bf847
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132842
-base-commit: 09138462c8395ff02b76087a671031dd53b7733f
+ .../applications/networking/cluster/nomad/generic.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nomad/generic.nix b/pkgs/applications/networking/cluster/nomad/generic.nix
+index f4ddc038d2b6..586308dd424f 100644
+--- a/pkgs/applications/networking/cluster/nomad/generic.nix
++++ b/pkgs/applications/networking/cluster/nomad/generic.nix
+@@ -29,16 +29,7 @@ buildGoPackage rec {
+   # ui:
+   #  Nomad release commits include the compiled version of the UI, but the file
+   #  is only included if we build with the ui tag.
+-  preBuild =
+-    let
+-      tags = [ "ui" ] ++ lib.optional (!nvidiaGpuSupport) "nonvidia";
+-      tagsString = lib.concatStringsSep " " tags;
+-    in
+-    ''
+-      export buildFlagsArray=(
+-        -tags="${tagsString}"
+-      )
+-    '';
++  tags = [ "ui" ] ++ lib.optional (!nvidiaGpuSupport) "nonvidia";
+ 
+   # The dependency on NVML isn't explicit. We have to make it so otherwise the
+   # binary will not know where to look for the relevant symbols.
