@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodi.packages.steam-library: init at 0.8.0
-Date: Fri, 06 Aug 2021 06:33:13 +0000
-Message-ID: <132837.rc683982293@nixpkgs.nixlore.dev>
-In-Reply-To: <132837.patch.9ad291281098@nixpkgs.nixlore.dev>
-References: <132837@nixpkgs.nixlore.dev> <132837.patch.9ad291281098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add desktopitems for some classic games
+Date: Fri, 06 Aug 2021 06:34:04 +0000
+Message-ID: <132826.r724023878@nixpkgs.nixlore.dev>
+In-Reply-To: <132826@nixpkgs.nixlore.dev>
+References: <132826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132837#discussion_r683982293
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132826#pullrequestreview-724023878
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/steam-library/default.nix b/pkgs/applications/video/kodi-packages/steam-library/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    requests
-> +    requests-cache
-> +    routing
-> +  ];
-> +
+Approved.
 
-Is this missing passthru?
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
