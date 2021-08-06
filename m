@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-tools: 1.21.0 -> 1.22.0
-Date: Fri, 06 Aug 2021 08:06:27 +0000
-Message-ID: <132851.merged.1628237187@nixpkgs.nixlore.dev>
-In-Reply-To: <132851@nixpkgs.nixlore.dev>
-References: <132851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad-driver-podman: set platforms to linux
+Date: Fri, 06 Aug 2021 08:06:39 +0000
+Message-ID: <132864.merged.1628237199@nixpkgs.nixlore.dev>
+In-Reply-To: <132864@nixpkgs.nixlore.dev>
+References: <132864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132864
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56e075540aa281201a75545fe89737e203ab2a63.
+Merged into master as 55a4c4f426180fb7356666785d628e5ea00f9f65.
