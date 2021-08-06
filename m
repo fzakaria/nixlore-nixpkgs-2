@@ -1,17 +1,15 @@
-From: "luna-spirito" <luna-spirito@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: add smartcard support through opensc
-Date: Fri, 06 Aug 2021 22:32:24 +0000
-Message-ID: <132797.c894549874@nixpkgs.nixlore.dev>
-In-Reply-To: <132797@nixpkgs.nixlore.dev>
-References: <132797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib-networking: 2.68.1 -> 2.68.2
+Date: Fri, 06 Aug 2021 22:33:58 +0000
+Message-ID: <132923.merged.1628289238@nixpkgs.nixlore.dev>
+In-Reply-To: <132923@nixpkgs.nixlore.dev>
+References: <132923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132797#issuecomment-894549874
-X-GitHub-Login: luna-spirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132923
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
-
-Please, don't ask any questions... I want to forget about this nightmare and my incompetence.
+Merged into staging as 97b04f2f2008b1b2a84c39db2c6253f390d2fc0e.
