@@ -1,27 +1,16 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: init module
-Date: Fri, 06 Aug 2021 15:39:13 +0000
-Message-ID: <132841.rc684330481@nixpkgs.nixlore.dev>
-In-Reply-To: <132841.rc684160208@nixpkgs.nixlore.dev>
-References: <132841@nixpkgs.nixlore.dev> <132841.rc684160208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] prosody: 0.11.9 -> 0.11.10
+Date: Fri, 06 Aug 2021 15:44:41 +0000
+Message-ID: <132898.c894348030@nixpkgs.nixlore.dev>
+In-Reply-To: <132898@nixpkgs.nixlore.dev>
+References: <132898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132841#discussion_r684330481
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132898#issuecomment-894348030
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +      default = true;
-> +      type = types.bool;
-> +      description = ''
-> +        Whether to enable Zsh integration.
-> +      '';
-> +    };
-> +
-> +    enableFishIntegration = mkOption {
-
-May I ask why? :)
+The xmpp/prosody test fails, but it already does so on release-21.05.
+Contrary to master xmpp/prosody-mysql succeeds though. jitsi-meet also succeeds.
