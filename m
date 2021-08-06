@@ -1,25 +1,18 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] tdesktop: fix calls and voice chat and clean up tg_owt
-Date: Fri, 06 Aug 2021 02:16:15 +0000
-Message-ID: <130827.rc683899057@nixpkgs.nixlore.dev>
-In-Reply-To: <130827.patch.27585b98971f@nixpkgs.nixlore.dev>
-References: <130827@nixpkgs.nixlore.dev> <130827.patch.27585b98971f@nixpkgs.nixlore.dev>
+Date: Fri, 06 Aug 2021 02:28:42 +0000
+Message-ID: <130827.c893956353@nixpkgs.nixlore.dev>
+In-Reply-To: <130827@nixpkgs.nixlore.dev>
+References: <130827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130827#discussion_r683899057
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130827#issuecomment-893956353
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-> @@ -1,11 +1,11 @@
->  { mkDerivation, lib, fetchFromGitHub, callPackage, fetchpatch
-> -, pkg-config, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook, removeReferencesTo
-> +, pkg-config, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook
->  , qtbase, qtimageformats, gtk3, libsForQt5, lz4, xxHash
+> What do you mean as "UI broken"?
 
-```diff
-- , qtbase, qtimageformats, gtk3, libsForQt5, lz4, xxHash
-+ , qtbase, qtimageformats, gtk3, kwayland, libdbusmenu, lz4, xxHash
-```
+![изображение](https://user-images.githubusercontent.com/17829319/128446809-8a70d4e4-c4a2-4fef-a226-d8847655ef3b.png)
+(it's somewhere from tdesktop issues)
