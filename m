@@ -1,33 +1,35 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] haskellPackages: misc fixes for darwin
-Date: Fri, 06 Aug 2021 01:05:06 +0000
-Message-ID: <132844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskellPackages.GLHUI: fix build on darwin
+Date: Fri, 06 Aug 2021 01:05:07 +0000
+Message-ID: <132844.patch.46de37aac1e5@nixpkgs.nixlore.dev>
+In-Reply-To: <132844@nixpkgs.nixlore.dev>
+References: <132844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132844/commits/46de37aac1e58442299f296d95fade22acc28107
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132844
-base-commit: 2b5949d67d2fb882fd09d8b2fbe534ce3af9dc5a
+ pkgs/development/haskell-modules/configuration-darwin.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 48484dec9b30..4e60e0b8814d 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -179,4 +179,12 @@ self: super: {
+   # We are lacking pure pgrep at the moment for tests to work
+   tmp-postgres = dontCheck super.tmp-postgres;
+ 
++  # On darwin librt doesn't exist and will fail to link against,
++  # however linking against it is also not necessary there
++  GLHUI = overrideCabal super.GLHUI (drv: {
++    postPatch = ''
++      substituteInPlace GLHUI.cabal --replace " rt" ""
++    '' + (drv.postPatch or "");
++  });
++
+ }
