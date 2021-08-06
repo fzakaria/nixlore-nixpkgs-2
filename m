@@ -1,24 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.notmuch2: fix build
-Date: Fri, 06 Aug 2021 02:29:26 +0000
-Message-ID: <132829.r723932333@nixpkgs.nixlore.dev>
-In-Reply-To: <132829@nixpkgs.nixlore.dev>
-References: <132829@nixpkgs.nixlore.dev>
+Subject: Re: Konsole's default profile is read-only
+Date: Fri, 06 Aug 2021 02:30:15 +0000
+Message-ID: <132715.c893956825@nixpkgs.nixlore.dev>
+In-Reply-To: <132715@nixpkgs.nixlore.dev>
+References: <132715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132829#pullrequestreview-723932333
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132715#issuecomment-893956825
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Did you by chance change the default profile in settings -> manage profiles? Select the profile you want and say "Set as default"
 
-LGTM
+Yes, that's a valid work-around, but as you can see in that screenshot, "Default" is marked read-only and it should not be.
 
-Result of nixpkgs-review pr 132829 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+>  My steps to reliably change any settings (including krunner's) is to change the settings and then close the application and reopen. Just opening a new instance upon changing the settings never seems to work for me
 
-- python38Packages.notmuch2
-- python39Packages.notmuch2
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Yes, I did that.
