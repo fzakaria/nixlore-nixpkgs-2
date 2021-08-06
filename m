@@ -1,35 +1,38 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitea: 1.14.5 -> 1.14.6
-Date: Fri, 06 Aug 2021 09:36:55 +0000
-Message-ID: <132878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: 1.14.5 -> 1.14.6
+Date: Fri, 06 Aug 2021 09:36:56 +0000
+Message-ID: <132878.patch.b15a7c718e12@nixpkgs.nixlore.dev>
+In-Reply-To: <132878@nixpkgs.nixlore.dev>
+References: <132878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132878/commits/b15a7c718e127d6046328c474244a40e70b9e317
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.14.6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.14.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132878
-base-commit: 3a3f82631fa60bece8a7d499eee29e522c770fd8
+ pkgs/applications/version-management/gitea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index bd61d984c620..65c85261cd4f 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -16,12 +16,12 @@ with lib;
+ 
+ buildGoPackage rec {
+   pname = "gitea";
+-  version = "1.14.5";
++  version = "1.14.6";
+ 
+   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
+   src = fetchurl {
+     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
+-    sha256 = "sha256-8nwLVpe/5IjXJqO179lN80B/3WGUL3LKM8OWdh/bYOE=";
++    sha256 = "sha256-IIoOJlafMD6Kg8Zde3LcoK97PKLmqOUMQN3nmIgqe1o=";
+   };
+ 
+   unpackPhase = ''
