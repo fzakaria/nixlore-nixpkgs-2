@@ -1,17 +1,29 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib-networking: 2.68.1 -> 2.68.2
-Date: Fri, 06 Aug 2021 21:58:46 +0000
-Message-ID: <132923.r724734243@nixpkgs.nixlore.dev>
-In-Reply-To: <132923@nixpkgs.nixlore.dev>
-References: <132923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.twisted: 20.3.0 -> 21.7.0
+Date: Fri, 06 Aug 2021 21:59:49 +0000
+Message-ID: <132900.c894539474@nixpkgs.nixlore.dev>
+In-Reply-To: <132900@nixpkgs.nixlore.dev>
+References: <132900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132923#pullrequestreview-724734243
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132900#issuecomment-894539474
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+This breaks `thrift` because that tries to build its own python 2.7 version of twisted, and:
+```
+builder for '/nix/store/a2knnv0ma7nj5sairyn3y5n32apyinlk-python2.7-Twisted-21.7.0.drv' failed with exit code 1; last 10 log lines:
+  configuring
+  no configure script, doing nothing
+  building
+  Executing setuptoolsBuildPhase
+  Traceback (most recent call last):
+    File "nix_run_setup", line 8, in <module>
+      exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+    File "setup.py", line 10, in <module>
+      import pathlib
+  ImportError: No module named pathlib
+```
+Seems 20.3.0 was the last 2.7-supporting release.
