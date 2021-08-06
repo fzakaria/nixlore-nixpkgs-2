@@ -1,39 +1,38 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "FadenB" <fadenb@utzutzutz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Graylog: 3.3.9 -> 3.3.14 (after reverting bump to 4.x version)
-Date: Fri, 06 Aug 2021 14:59:31 +0000
-Message-ID: <132907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "graylog: 3.3.9 -> 4.0.7"
+Date: Fri, 06 Aug 2021 14:59:32 +0000
+Message-ID: <132907.patch.7d95e837448e@nixpkgs.nixlore.dev>
+In-Reply-To: <132907@nixpkgs.nixlore.dev>
+References: <132907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132907/commits/7d95e837448ed88f3d73f42a8b834d526b21f43c
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-* Revert the commit introducing Graylog 4.x which is differently (unfree) licensed
-* Updating to the newest release in the 3.x branch (old license)
-
-Some context is available in the discussions of #127384 and #105645
-
-/cc @Ma27 (sorry, took me quite a while to find time for this tiny PR :) )
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit b1d42dbe6d5e079be7453241c7a4b539366feff4.
+The 4.x versions of Graylog have a different license (unfree) than the 3.x branch.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132907
-base-commit: b626776ab2e9c4389e8f7717193dc15b0f337bb5
+ pkgs/tools/misc/graylog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
+index 8d18d654c72f..b41cc9cb0699 100644
+--- a/pkgs/tools/misc/graylog/default.nix
++++ b/pkgs/tools/misc/graylog/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "graylog";
+-  version = "4.0.7";
++  version = "3.3.9";
+ 
+   src = fetchurl {
+     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
+-    sha256 = "sha256-sZn/ug4oh/SHbICbiQeAmtEIwT3++DBWbT2XBkYGYUc=";
++    sha256 = "1wl9j2jgjg5gwcsh92qr5f68wx12nvwadc9xkaa9wwd7x3z825jq";
+   };
+ 
+   dontBuild = true;
