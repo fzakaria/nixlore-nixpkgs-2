@@ -1,34 +1,36 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "Lana Black" <lanablack@amok.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] latte-dock: 0.9.12 -> 0.10.0
-Date: Fri, 06 Aug 2021 22:44:33 +0000
-Message-ID: <132943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] latte-dock: 0.9.12 -> 0.10.0
+Date: Fri, 06 Aug 2021 22:44:34 +0000
+Message-ID: <132943.patch.15b0a5917d3e@nixpkgs.nixlore.dev>
+In-Reply-To: <132943@nixpkgs.nixlore.dev>
+References: <132943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132943/commits/15b0a5917d3e07c0935aad3d47f1daa56c69aa07
 X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update latte-dock to the latest tag.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132943
-base-commit: 2a30953d297b5ea0f0f748984004966ecbfedbe0
+ pkgs/applications/misc/latte-dock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/latte-dock/default.nix b/pkgs/applications/misc/latte-dock/default.nix
+index 1840804ce739..43e3014db3a1 100644
+--- a/pkgs/applications/misc/latte-dock/default.nix
++++ b/pkgs/applications/misc/latte-dock/default.nix
+@@ -3,11 +3,11 @@
+ 
+ mkDerivation rec {
+   pname = "latte-dock";
+-  version = "0.9.12";
++  version = "0.10.0";
+ 
+   src = fetchurl {
+     url = "https://download.kde.org/stable/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-srivjGnrEizLvph7AP/02dOsnMyTnL3a6f0xm8oGML4=";
++    sha256 = "04kq86qmrjbzidrkknj000pv1b5z0r7nfidhy2zv67ks8fdi4zln";
+     name = "${pname}-${version}.tar.xz";
+   };
+ 
