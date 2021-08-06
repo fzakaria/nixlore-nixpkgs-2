@@ -1,22 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracker-miners: drop libgrss
-Date: Fri, 06 Aug 2021 09:35:23 +0000
-Message-ID: <131697.rc684097063@nixpkgs.nixlore.dev>
-In-Reply-To: <131697.rc684094716@nixpkgs.nixlore.dev>
-References: <131697@nixpkgs.nixlore.dev> <131697.rc684094716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] python3Packages.tensorflow: 2.4.0 -> 2.4.2
+Date: Fri, 06 Aug 2021 10:02:17 +0000
+Message-ID: <131984.merged.1628244137@nixpkgs.nixlore.dev>
+In-Reply-To: <131984@nixpkgs.nixlore.dev>
+References: <131984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131697#discussion_r684097063
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131984
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
-> @@ -108,6 +106,7 @@ stdenv.mkDerivation rec {
->    mesonFlags = [
->      # TODO: tests do not like our sandbox
->      "-Dfunctional_tests=false"
-> +    "-Dminer_rss=false"
-
-Will do, good point.
+Merged into release-21.05 as 8704644df173fb7f7d9f9d35077eaf820c0b4972.
