@@ -1,31 +1,30 @@
-From: "yaitskov" <yaitskov@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Refering Python derivation results in non deterministic build failure
-Date: Fri, 06 Aug 2021 20:03:26 +0000
-Message-ID: <132927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] prosody: 0.11.9 -> 0.11.10
+Date: Fri, 06 Aug 2021 20:13:19 +0000
+Message-ID: <132898.c894495057@nixpkgs.nixlore.dev>
+In-Reply-To: <132898@nixpkgs.nixlore.dev>
+References: <132898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132927
-X-GitHub-Login: yaitskov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132898#issuecomment-894495057
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-shell --check` fails on the following nix file:
+Ok, I finally understand what's happening here.
+
+The self-signed cert is generated through a derivation resulting in the `/nix/store/a4q68bamnmls238a6izfyma1ymsn2b0g-selfSignedCerts` store path. This derivation is only depending on openssl and stdenv. It's also cached by the nixos cache. Meaning it's only rebuilt on a openssl (and its deps) or stdenv update.
+
+If this don't get updated before the certificate EOL, we'll get a certificate expiration error. That's precisely what's happening here.
+
+See
 
 ```
-{ pkgs ? import (builtins.fetchTarball { url = "https://github.com/NixOS/nixpkgs/archive/refs/heads/nixpkgs-21.05-darwin.tar.gz"; }) {} }:
-let   x = 1;
-in pkgs.python39.withPackages (p: with p; [ toml ])
+openssl x509 -enddate -noout -in /nix/store/a4q68bamnmls238a6izfyma1ymsn2b0g-selfSignedCerts/cert.pem
+notAfter=Jul  1 20:15:01 2021 GMT
 ```
 
-> strip is /nix/store/xv566cag619p8yfy1qj1cpgir6v2ysrx-bootstrap-stage0-clang/bin/strip
-> warning: rewriting hashes in '/nix/store/z58gy7qh5iyfyb355ssyjjwprm8hf2nm-bash-4.4-p23-dev'; cross fingers
-> warning: rewriting hashes in '/nix/store/ax60cqfr9j8srci948igzd5g8mb38n32-bash-4.4-p23-doc'; cross fingers
-> warning: rewriting hashes in '/nix/store/19l454hcqfdhcxwsw3xqdqrgdk11vlyp-bash-4.4-p23-info'; cross fingers
-> warning: rewriting hashes in '/nix/store/7cbkyxs859sii3njh5d7daikwyxbkxrs-bash-4.4-p23-man'; cross fingers
-> warning: rewriting hashes in '/nix/store/c9cxq1583a85bsq76q2rbnbiwwp7ygxr-bash-4.4-p23'; cross fingers
-> derivation '/nix/store/7d8cfy7h96q27fz461fz3srvjczzw5b8-bash-4.4-p23.drv' may not be deterministic: output '/nix/store/c9cxq1583a85bsq76q2rbnbiwwp7ygxr-bash-4.4-p23' differs
-> error: build of '/nix/store/16pb5gwzsyxy8k8irgbb1747xi3p9hhc-bash-interactive-4.4-p23.drv', '/nix/store/3zkfj7fg55hzhlv4h9z02rc2ri7i2f0v-python3.9-toml-0.10.2.drv', '/nix/store/4brydlxhxxgfqqdv0rqyv157g4gh86jp-builder.pl.drv', '/nix/store/6wbf413ady46q446yfaqw8x24bbzyiy6-stdenv-darwin.drv', '/nix/store/7d8cfy7h96q27fz461fz3srvjczzw5b8-bash-4.4-p23.drv', '/nix/store/7gak719ai2xv9vipg3dr8cfrdkdfp55h-perl-5.32.1.drv', '/nix/store/80a2vim3g6l2gzzi5d8rzyv86hcb2gl7-python3-3.9.4.drv', '/nix/store/j0h7ffk2jcf0zq41d0q08v9dk7lpps36-hook.drv' failed
+We can fix that by setting a really long expiration date during the cert generation. I'll post a PR doing that shortly.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132927
+In the meantime, LGTM. The issue is definitely not related with this PR.
