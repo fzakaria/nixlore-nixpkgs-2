@@ -1,31 +1,48 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SuperTuxKart crashes unless launched in fullscreen
-Date: Fri, 06 Aug 2021 20:35:01 +0000
-Message-ID: <132921.c894505115@nixpkgs.nixlore.dev>
-In-Reply-To: <132921@nixpkgs.nixlore.dev>
-References: <132921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nixosTests.prosody: extend self-signed cert expiration date
+Date: Fri, 06 Aug 2021 20:35:29 +0000
+Message-ID: <132932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132921#issuecomment-894505115
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132932
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not able to reproduce this bug. It works for me and I even was able to play online multiplayer. The only thing is that kwin doesnt seem to like it (the compositor stops while the game is running and resumes after it stops).
+###### Motivation for this change
 
-Note: I loaded the game via `nix-shell --run zsh -p superTuxKart` (an alias I have) but I dont believe that this should affect the result.
+Starting point: https://github.com/NixOS/nixpkgs/pull/132898#issuecomment-894495057
 
-Edit: just in case it has something to do with the current nixpkgs version, heres my system information
-```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.52, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
- - channels(root): `"nixos-21.11pre306621.439b1605227"`
- - channels(hqruve): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+The test certificate expiration date was set to the default 30 days.
+This certificate is generated through its own derivation. As with
+every derivation, it gets cached by cache.nixos.org once we build it.
 
-```
+In practice, we rebuild this derivation only if one of its input
+changes. The only inputs here being openssl and stdenv.
+
+While it's not an issue on the unstable branches, it can be
+problematic on a stable release: the test will fail after 30 days.
+
+###### Things done
+
+Extending the certificate lifespan from 1 month to 100 years to prevent
+it from getting expired while being cached.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132932
+base-commit: d48cb5001797610ad4fd970eacf5521f8c952a9a
