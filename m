@@ -1,134 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tubes: init at 0.2.0
-Date: Fri, 06 Aug 2021 23:39:40 +0000
-Message-ID: <132944.c894567594@nixpkgs.nixlore.dev>
-In-Reply-To: <132944@nixpkgs.nixlore.dev>
-References: <132944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.awslambdaric: 1.1.1 -> 1.2.0
+Date: Fri, 06 Aug 2021 23:43:09 +0000
+Message-ID: <132947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132944#issuecomment-894567594
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132947
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132944` at 3ac7472e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+Update version.
 
-- python38Packages.tubes
-- python39Packages.tubes
+###### Things done
 
-  3 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/tubes/default.nix:22:3:
-```
-   |
-22 |   meta = with lib; {
-   |   ^
-```
-- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
-
-Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
-
-Detected duplicates:
-
-- python3.8-Twisted-20.3.0
-
-Near pkgs/development/python-modules/tubes/default.nix:16:3:
-```
-   |
-16 |   checkInputs = [ twisted ];
-   |   ^
-```
-Near pkgs/development/python-modules/tubes/default.nix:14:3:
-```
-   |
-14 |   propagatedBuildInputs = [ characteristic six twisted ];
-   |   ^
-```
-- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
-
-Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
-
-Detected duplicates:
-
-- python3.9-Twisted-20.3.0
-
-Near pkgs/development/python-modules/tubes/default.nix:16:3:
-```
-   |
-16 |   checkInputs = [ twisted ];
-   |   ^
-```
-Near pkgs/development/python-modules/tubes/default.nix:14:3:
-```
-   |
-14 |   propagatedBuildInputs = [ characteristic six twisted ];
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 132944` at 3ac7472e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.tubes
-- python39Packages.tubes
-
-  3 suggestions:
-
-- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
-
-Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
-
-Detected duplicates:
-
-- python3.9-Twisted-20.3.0
-
-Near pkgs/development/python-modules/tubes/default.nix:16:3:
-```
-   |
-16 |   checkInputs = [ twisted ];
-   |   ^
-```
-Near pkgs/development/python-modules/tubes/default.nix:14:3:
-```
-   |
-14 |   propagatedBuildInputs = [ characteristic six twisted ];
-   |   ^
-```
-- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
-
-Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
-
-Detected duplicates:
-
-- python3.8-Twisted-20.3.0
-
-Near pkgs/development/python-modules/tubes/default.nix:16:3:
-```
-   |
-16 |   checkInputs = [ twisted ];
-   |   ^
-```
-Near pkgs/development/python-modules/tubes/default.nix:14:3:
-```
-   |
-14 |   propagatedBuildInputs = [ characteristic six twisted ];
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/tubes/default.nix:22:3:
-```
-   |
-22 |   meta = with lib; {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132947
+base-commit: e525b9eacad29cd39d4f62467f7d464cf5cb070a
