@@ -1,36 +1,40 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix kubebuilder
-Date: Fri, 06 Aug 2021 14:25:02 +0000
-Message-ID: <132903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kubebuilder: fix sha256
+Date: Fri, 06 Aug 2021 14:25:03 +0000
+Message-ID: <132903.patch.d555bd3a84ff@nixpkgs.nixlore.dev>
+In-Reply-To: <132903@nixpkgs.nixlore.dev>
+References: <132903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132903/commits/d555bd3a84ff1c005d29ec808d819bef740a8551
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- The derivation is not building due to a mismatch on the sha256 sum
-- The derivation is building more binaries than needed
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, remove unused argument.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132903
-base-commit: 87fa42c9378b29112875fa0beb85bb505a911315
+ pkgs/applications/networking/cluster/kubebuilder/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubebuilder/default.nix b/pkgs/applications/networking/cluster/kubebuilder/default.nix
+index d123790edd2f..3a3193cd5904 100644
+--- a/pkgs/applications/networking/cluster/kubebuilder/default.nix
++++ b/pkgs/applications/networking/cluster/kubebuilder/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
+-, installShellFiles
+ , makeWrapper
+ , git
+ , go
+@@ -15,7 +14,7 @@ buildGoModule rec {
+     owner = "kubernetes-sigs";
+     repo = "kubebuilder";
+     rev = "v${version}";
+-    sha256 = "1726j2b5jyvllvnk60g6px3g2jyyphd9pc4vgid45mis9b60sh8a";
++    sha256 = "0bl5ff2cplal6hg75800crhyviamk1ws85sq60h4zg21hzf21y68";
+   };
+   vendorSha256 = "0zxyd950ksjswja64rfri5v2yaalfg6qmq8215ildgrcavl9974n";
+ 
