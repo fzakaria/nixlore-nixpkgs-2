@@ -1,24 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goku: 0.3.6 -> 0.3.11
-Date: Thu, 05 Aug 2021 14:23:48 +0000
-Message-ID: <122240.rc683502575@nixpkgs.nixlore.dev>
-In-Reply-To: <122240.patch.5a2e3109d05d@nixpkgs.nixlore.dev>
-References: <122240@nixpkgs.nixlore.dev> <122240.patch.5a2e3109d05d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkShell: introduce packages argument
+Date: Fri, 06 Aug 2021 07:43:27 +0000
+Message-ID: <122180.c894070894@nixpkgs.nixlore.dev>
+In-Reply-To: <122180@nixpkgs.nixlore.dev>
+References: <122180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122240#discussion_r683502575
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122180#issuecomment-894070894
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/goku/default.nix b/pkgs/os-specific/darwin/goku/default.nix
-> @@ -1,29 +1,54 @@
-> -{lib, stdenv, fetchurl }:
-> +{ lib, stdenv, pkgs, fetchFromGitHub, graalvm, clojure, joker,
-> +  watchexec, runtimeShell, Foundation, zlib }:
+I would like to request some clarification. As someone who enjoys popping up a cross-compilation `mkShell` from time to time to play with things, this struck me as weird, as `mkShell` is only a `mkDerivation` that can't be built:
 
-```suggestion
-{ lib, stdenv, fetchMavenArtifact, fetchFromGitHub, graalvm, clojure, joker
-, watchexec, runtimeShell, Foundation, zlib }:
-```
+> The distinction between the inputs doesn't really make sense in the
+> `mkShell` context.
+
+Whereas this one seems to be at odds with a lot of what I've been doing
+
+> Technically speaking, we should be using the
+> `nativeBuildInputs` most of the time.
+
+After giving it some thought, I think maybe `mkShell` has a few competing use cases that should be handled separately.
+
+- Providing libraries for a development environment
+- Providing build tools for a development environment
+- Providing programs for the user to run in a shell environment
+
+It seems that the first two cases are already handled by `buildInputs`, `nativeBuildInputs`. (The other more advanced, so to speak, `depsFooBar` parameters can be used if needed). They are the same as the ones used in `stdenv.mkDerivation`, requires no additional effort to learn if you already knew `mkDerivation`, and matches up with the idea of 'runtime' and 'build-time' dependencies quite well.
+
+The last use case, however, seems to be the one this PR focuses on, like a `nix-shell -p`. The user here has no intention of using the `mkShell` as an environment for compiling/building anything, and just needs a shell with some packages provided.
+
+Is that a correct understanding of the purpose of this pull request?
+
+---
+
+Additionally, there may be the slight issue that the various `nativeBuildInputs` etc only work when the packages are passed in by `callPackage`. Otherwise they are all handled as if they were `buildInputs`. I'm wondering if this one is relevant to the claim that 'the disctinction between the inputs doesn't really make sense in the `mkShell` context'.
