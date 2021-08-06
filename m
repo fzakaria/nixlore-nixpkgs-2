@@ -1,19 +1,37 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia driver build failure on 21.05
-Date: Fri, 06 Aug 2021 03:19:33 +0000
-Message-ID: <132840.c893971982@nixpkgs.nixlore.dev>
-In-Reply-To: <132840@nixpkgs.nixlore.dev>
-References: <132840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.nvim_context_vt: init at 2021-08-03
+Date: Fri, 06 Aug 2021 03:31:40 +0000
+Message-ID: <132846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132840#issuecomment-893971982
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132846
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe kernel releases are always backported (? or at least that's what I would expect). Due to the nature of the proprietary driver, it isn't possible to guarantee that it'll always be compatible.
+###### Motivation for this change
 
-I think other distros just patch the driver most of the time if it's broken since it usually isn't that serious of a break. 
+nvim_context_vt shows virtual text context for neovim treesitter
 
-Back when I was tracking the NVIDIA driver on master I found that this website, http://rglinuxtech.com, generally had a good cross-reference to any build problems.
+https://github.com/haringsrob/nvim_context_vt
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132846
+base-commit: d258316fba32587b63f1efa14df1f25a50fd25e3
