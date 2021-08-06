@@ -1,46 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/48] python3Packages.hatasmota: 0.2.19 -> 0.2.20
-Date: Fri, 06 Aug 2021 23:18:14 +0000
-Message-ID: <132946.patch.6d0437b5323b@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/48] python3Packages.pyflunearyou: 2.0.1 -> 2.0.2
+Date: Fri, 06 Aug 2021 23:18:15 +0000
+Message-ID: <132946.patch.ddd26bbeb673@nixpkgs.nixlore.dev>
 In-Reply-To: <132946@nixpkgs.nixlore.dev>
 References: <132946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/6d0437b5323b1d7aa6eaa4bb500cffb6ecc03474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/ddd26bbeb67368b894289ffa515853006b05eddc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hatasmota/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/pyflunearyou/default.nix           | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
-index 9a7ab056a311..b3165a7e3c02 100644
---- a/pkgs/development/python-modules/hatasmota/default.nix
-+++ b/pkgs/development/python-modules/hatasmota/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/pyflunearyou/default.nix b/pkgs/development/python-modules/pyflunearyou/default.nix
+index c8706760343e..953f381ff498 100644
+--- a/pkgs/development/python-modules/pyflunearyou/default.nix
++++ b/pkgs/development/python-modules/pyflunearyou/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "hatasmota";
--  version = "0.2.19";
-+  version = "0.2.20";
+   pname = "pyflunearyou";
+-  version = "2.0.1";
++  version = "2.0.2";
+   format = "pyproject";
+   disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "emontnemery";
+@@ -23,10 +23,12 @@ buildPythonPackage rec {
+     owner = "bachya";
      repo = pname;
      rev = version;
--    sha256 = "sha256-h1idJJd2lPV3+tAE59gzITa7jmtBhcEpRuyflf76EAk=";
-+    sha256 = "1qdvm1bnn7x2mf4fq997gvq6a5901ndhd2s75h92zsgmlcp7rc77";
+-    sha256 = "sha256-2a4OKPmy9tFLJqRg9bEXqrbr3RKVHmKPSYDrtAEqvdo=";
++    sha256 = "07n2dvnfpfglpdlnwzj4dy41x2zc07ia2krvxdarnv8wzap30y23";
    };
  
-   propagatedBuildInputs = [
-@@ -23,6 +23,7 @@ buildPythonPackage rec {
+-  nativeBuildInputs = [ poetry-core ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
  
-   # Project has no tests
-   doCheck = false;
+   propagatedBuildInputs = [
+     aiohttp
+@@ -44,7 +46,8 @@ buildPythonPackage rec {
+ 
+   # Ignore the examples directory as the files are prefixed with test_.
+   # disabledTestFiles doesn't seem to work here
+-  pytestFlagsArray = [ "--ignore examples/" ];
++  disabledTestPaths = [ "examples/" ];
 +
-   pythonImportsCheck = [ "hatasmota" ];
+   pythonImportsCheck = [ "pyflunearyou" ];
  
    meta = with lib; {
