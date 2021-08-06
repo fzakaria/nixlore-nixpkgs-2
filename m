@@ -1,30 +1,37 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.twisted: 20.3.0 -> 21.7.0
-Date: Fri, 06 Aug 2021 23:15:01 +0000
-Message-ID: <132900.c894561756@nixpkgs.nixlore.dev>
-In-Reply-To: <132900@nixpkgs.nixlore.dev>
-References: <132900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv/check-meta: add maxSilent
+Date: Fri, 06 Aug 2021 23:17:12 +0000
+Message-ID: <132945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132900#issuecomment-894561756
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132945
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `python3Packages.klein` was already broken but now the tests fail earlier with:
->
-> ```
-> builder for '/nix/store/kh4q0m6gwq0p0bvb3wmrn4hn6v5gds92-python3.9-klein-17.10.0.drv' failed with exit code 1; last 10 log lines:
->       raise excValue.with_traceback(excTraceback)
->     File "/nix/store/ivyddgcrkm01y46s9wg1mrhgmshb87hv-python3.9-klein-17.10.0/lib/python3.9/site-packages/klein/test/test_resource.py", line 13, in <module>
->       from twisted.python.compat import _PY3, unicode
->   builtins.ImportError: cannot import name '_PY3' from 'twisted.python.compat' (unknown location)
-> 
->   klein.test.test_resource
->   -------------------------------------------------------------------------------
->   Ran 27 tests in 0.044s
-> 
->   FAILED (errors=2, successes=25)
-> ```
-Okay.  I have a branch that upgrades klein, too, to deal with this.  It needs https://github.com/NixOS/nixpkgs/pull/132944 first though.
+Hydra supports it
+https://github.com/NixOS/hydra/blob/master/src/hydra-eval-jobs/hydra-eval-jobs.cc#L172
+
+###### Motivation for this change
+Needed for #129273
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132945
+base-commit: 44caf8f371dfbe062c96e3659c77c325365861ee
