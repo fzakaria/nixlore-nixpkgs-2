@@ -1,118 +1,33 @@
-From: "Ivan Malison" <IvanMalison@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starship: init module
-Date: Fri, 06 Aug 2021 01:01:05 +0000
-Message-ID: <132841.patch.0be783394fc0@nixpkgs.nixlore.dev>
-In-Reply-To: <132841@nixpkgs.nixlore.dev>
-References: <132841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nomad, vault: buildFlagsArray -> tags
+Date: Fri, 06 Aug 2021 01:02:57 +0000
+Message-ID: <132842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132841/commits/0be783394fc0c58de98df8a193e4347ab7a85ce9
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132842
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix       | 11 ++---
- nixos/modules/programs/starship.nix | 62 +++++++++++++++++++++++++++++
- 2 files changed, 68 insertions(+), 5 deletions(-)
- create mode 100644 nixos/modules/programs/starship.nix
+###### Motivation for this change
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4276a625ed6c..c55c00e8a3d8 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -175,19 +175,20 @@
-   ./programs/phosh.nix
-   ./programs/qt5ct.nix
-   ./programs/screen.nix
--  ./programs/sedutil.nix
-   ./programs/seahorse.nix
--  ./programs/slock.nix
-+  ./programs/sedutil.nix
-   ./programs/shadow.nix
--  ./programs/spacefm.nix
-   ./programs/singularity.nix
-+  ./programs/slock.nix
-+  ./programs/spacefm.nix
-   ./programs/ssh.nix
-   ./programs/ssmtp.nix
--  ./programs/sysdig.nix
--  ./programs/systemtap.nix
-+  ./programs/starship.nix
-   ./programs/steam.nix
-   ./programs/sway.nix
-+  ./programs/sysdig.nix
-   ./programs/system-config-printer.nix
-+  ./programs/systemtap.nix
-   ./programs/thefuck.nix
-   ./programs/tilp2.nix
-   ./programs/tmux.nix
-diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
-new file mode 100644
-index 000000000000..eebd9d7ac785
---- /dev/null
-+++ b/nixos/modules/programs/starship.nix
-@@ -0,0 +1,62 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+
-+  cfg = config.programs.starship;
-+
-+in {
-+  meta.maintainers = [ maintainers.imalison ];
-+
-+  options.programs.starship = {
-+    enable = mkEnableOption "starship";
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.starship;
-+      defaultText = literalExample "pkgs.starship";
-+      description = "The package to use for the starship binary.";
-+    };
-+
-+    enableBashIntegration = mkOption {
-+      default = true;
-+      type = types.bool;
-+      description = ''
-+        Whether to enable Bash integration.
-+      '';
-+    };
-+
-+    enableZshIntegration = mkOption {
-+      default = true;
-+      type = types.bool;
-+      description = ''
-+        Whether to enable Zsh integration.
-+      '';
-+    };
-+
-+    enableFishIntegration = mkOption {
-+      default = true;
-+      type = types.bool;
-+      description = ''
-+        Whether to enable Fish integration.
-+      '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    programs.bash.promptInit = mkIf cfg.enableBashIntegration ''
-+      if [[ $TERM != "dumb" && (-z $INSIDE_EMACS || $INSIDE_EMACS == "vterm" || ''${STARSHIP_INSIDE_EMACS-no} != "no") ]]; then
-+        eval "$(${cfg.package}/bin/starship init bash)"
-+      fi
-+    '';
-+
-+    programs.zsh.promptInit = mkIf cfg.enableZshIntegration ''
-+      if [[ $TERM != "dumb" && (-z $INSIDE_EMACS || $INSIDE_EMACS == "vterm" || ''${STARSHIP_INSIDE_EMACS-no} != "no") ]]; then
-+        eval "$(${cfg.package}/bin/starship init zsh)"
-+      fi
-+    '';
-+  };
-+}
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132842
+base-commit: 09138462c8395ff02b76087a671031dd53b7733f
