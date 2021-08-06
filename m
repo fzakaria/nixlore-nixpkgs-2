@@ -1,16 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] prosody: 0.11.9 -> 0.11.10
-Date: Fri, 06 Aug 2021 15:44:41 +0000
-Message-ID: <132898.c894348030@nixpkgs.nixlore.dev>
-In-Reply-To: <132898@nixpkgs.nixlore.dev>
-References: <132898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gajim: Add dependency on libappindicator-gtk3
+Date: Fri, 06 Aug 2021 15:49:35 +0000
+Message-ID: <132908.c894351051@nixpkgs.nixlore.dev>
+In-Reply-To: <132908@nixpkgs.nixlore.dev>
+References: <132908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132898#issuecomment-894348030
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132908#issuecomment-894351051
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The xmpp/prosody test fails, but it already does so on release-21.05.
-Contrary to master xmpp/prosody-mysql succeeds though. jitsi-meet also succeeds.
+Is it likely that this plugin will ever need other libraries? What is the closure size difference? 
+
+(I think the current flag name is too long, and also maybe it is simpler to just enable the dependency unconditionally if it is small enough)
