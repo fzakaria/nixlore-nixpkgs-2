@@ -1,15 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.caribou: add patch for CVE-2021-3567
-Date: Fri, 06 Aug 2021 08:36:04 +0000
-Message-ID: <132323.c894101247@nixpkgs.nixlore.dev>
-In-Reply-To: <132323@nixpkgs.nixlore.dev>
-References: <132323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Add NordVPN Package and Module
+Date: Fri, 06 Aug 2021 08:42:49 +0000
+Message-ID: <132082.rc684062629@nixpkgs.nixlore.dev>
+In-Reply-To: <132082.patch.55a619461421@nixpkgs.nixlore.dev>
+References: <132082@nixpkgs.nixlore.dev> <132082.patch.55a619461421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132323#issuecomment-894101247
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132082#discussion_r684062629
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #132870 for `release-21.05`.
+> diff --git a/pkgs/tools/networking/nordvpn/default.nix b/pkgs/tools/networking/nordvpn/default.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, lib, fetchurl, openvpn, libxml2, autoPatchelfHook, dpkg }:
+> +
+> +let
+> +  version = "3.10.0-1";
+> +in stdenv.mkDerivation {
+> +  pname = "nordvpn";
+> +  inherit version;
+
+```suggestion
+stdenv.mkDerivation rec {
+  pname = "nordvpn";
+  version = "3.10.0-1";
+```
