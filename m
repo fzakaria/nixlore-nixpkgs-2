@@ -1,31 +1,39 @@
-From: "ajs124" <git@ajs124.de>
+From: "orthros" <orthros@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/automysqlbackup: fix after mariadb 10.6 upgrade
-Date: Fri, 06 Aug 2021 16:31:18 +0000
-Message-ID: <132916.patch.e728a35bfbb1@nixpkgs.nixlore.dev>
-In-Reply-To: <132916@nixpkgs.nixlore.dev>
-References: <132916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jiri: init at unstable-2022-07-26
+Date: Fri, 06 Aug 2021 16:32:58 +0000
+Message-ID: <132847.rc684363575@nixpkgs.nixlore.dev>
+In-Reply-To: <132847.rc684015968@nixpkgs.nixlore.dev>
+References: <132847@nixpkgs.nixlore.dev> <132847.rc684015968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132916/commits/e728a35bfbb16a05d538f5830a6d3007e3267405
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132847#discussion_r684363575
+X-GitHub-Login: orthros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-client tries to connect over TCP, which failes because this uses socket auth
----
- nixos/modules/services/backup/automysqlbackup.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/version-management/jiri/default.nix b/pkgs/applications/version-management/jiri/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    cp -R * $out/
+> +    chmod +x $out/jiri
+> +  '';
+> +
+> +  unpackPhase = ''
+> +    mkdir -p $out
+> +    unzip -d $out $src
+> +  '';
 
-diff --git a/nixos/modules/services/backup/automysqlbackup.nix b/nixos/modules/services/backup/automysqlbackup.nix
-index e3a8d1f79934..4fcaf9eb9301 100644
---- a/nixos/modules/services/backup/automysqlbackup.nix
-+++ b/nixos/modules/services/backup/automysqlbackup.nix
-@@ -73,6 +73,7 @@ in
-     services.automysqlbackup.config = mapAttrs (name: mkDefault) {
-       mysql_dump_username = user;
-       mysql_dump_host = "localhost";
-+      mysql_dump_socket = "/run/mysqld/mysqld.sock";
-       backup_dir = "/var/backup/mysql";
-       db_exclude = [ "information_schema" "performance_schema" ];
-       mailcontent = "stdout";
+When I build it with the unpack phase commented out (i.e. letting things happen automatically), I get an error that apparently nothing is happening.
+```
+$ nix-build -E 'with import <nixpkgs> {}; callPackage ./default.nix {}'                                                                                                                                      
+these derivations will be built:
+  /nix/store/i065l75n4nns339r23vbl8vjqw2xalfb-jiri-unstable-2021-06-15.drv
+building '/nix/store/i065l75n4nns339r23vbl8vjqw2xalfb-jiri-unstable-2021-06-15.drv'...
+unpacking sources
+unpacking source archive /nix/store/blyvls9fd4ipjsp98p92qfixarqbwgvn-git_revision-fcdfde57a8309823f6899264dd9c009a2e6fb01e.zip
+unpacker appears to have produced no directories
+builder for '/nix/store/i065l75n4nns339r23vbl8vjqw2xalfb-jiri-unstable-2021-06-15.drv' failed with exit code 1
+error: build of '/nix/store/i065l75n4nns339r23vbl8vjqw2xalfb-jiri-unstable-2021-06-15.drv' failed
+```
+Is there something I'm missing?
