@@ -1,17 +1,27 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "orthros" <orthros@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparmor: 3.0.1 -> 3.0.3
-Date: Fri, 06 Aug 2021 16:34:44 +0000
-Message-ID: <132909.r724530542@nixpkgs.nixlore.dev>
-In-Reply-To: <132909@nixpkgs.nixlore.dev>
-References: <132909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jiri: init at unstable-2022-07-26
+Date: Fri, 06 Aug 2021 16:39:34 +0000
+Message-ID: <132847.rc684367373@nixpkgs.nixlore.dev>
+In-Reply-To: <132847.rc684016691@nixpkgs.nixlore.dev>
+References: <132847@nixpkgs.nixlore.dev> <132847.rc684016691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132909#pullrequestreview-724530542
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132847#discussion_r684367373
+X-GitHub-Login: orthros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/version-management/jiri/default.nix b/pkgs/applications/version-management/jiri/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +      sha256 = "11f35gni1dzb5lvdy1dcx9zk0m5jb2bb9jmq2c8kx2brrhcdlzdv";
+> +    };
+> +    "${version}-x86_64-darwin" = fetchurl {
+> +      name= "git_revision-${revision}.zip";
+> +      url = "${base}/mac-${x86_64}/+/git_revision:${revision}";
+> +      sha256 = "c9dd2d345e91418a904094b4f0d64a0e872635c1aef6ed030c345632cf1cc626";
+> +    };
+> +  }
 
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+Sorry if this seems like a basic question, but is this not already in a let in?
