@@ -1,19 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: Add custom elpa fetcher
-Date: Fri, 06 Aug 2021 21:49:11 +0000
-Message-ID: <132937.r724730453@nixpkgs.nixlore.dev>
-In-Reply-To: <132937@nixpkgs.nixlore.dev>
-References: <132937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.loca: init at 2.0.1
+Date: Fri, 06 Aug 2021 21:50:24 +0000
+Message-ID: <132863.c894536533@nixpkgs.nixlore.dev>
+In-Reply-To: <132863@nixpkgs.nixlore.dev>
+References: <132863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132937#pullrequestreview-724730453
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132863#issuecomment-894536533
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, works as advertised.
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Builds, macos 10.15 & nixos x86_64.
