@@ -1,32 +1,17 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitea: init/migrate db in startup script
-Date: Fri, 06 Aug 2021 10:03:14 +0000
-Message-ID: <132882.patch.3fd0cd79333b@nixpkgs.nixlore.dev>
-In-Reply-To: <132882@nixpkgs.nixlore.dev>
-References: <132882@nixpkgs.nixlore.dev>
+Subject: Re: nvidia driver build failure on 21.05
+Date: Fri, 06 Aug 2021 10:03:38 +0000
+Message-ID: <132840.c894152277@nixpkgs.nixlore.dev>
+In-Reply-To: <132840@nixpkgs.nixlore.dev>
+References: <132840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132882/commits/3fd0cd79333bba76ce0261ed57d67003e84a7d95
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132840#issuecomment-894152277
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitea.nix | 3 +++
- 1 file changed, 3 insertions(+)
+I believe anyone is welcome to submit such patches into NixPkgs as fast as they can.
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 2f8e595cad00..8322b7c09022 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -522,6 +522,9 @@ in
-           (umask 027; gitea_setup)
-         ''}
- 
-+        # run migrations/init the database
-+        ${gitea}/bin/gitea migrate
-+
-         # update all hooks' binary paths
-         ${gitea}/bin/gitea admin regenerate hooks
- 
+Using `meta.broken` conditioned on kernel version sounds suitable here, forcing an evaluation-time error unless overridden.  (and update the condition along with bumps and patches)
