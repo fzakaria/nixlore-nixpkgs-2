@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] python3Packages.tensorflow: 2.4.0 -> 2.4.2
-Date: Fri, 06 Aug 2021 10:02:17 +0000
-Message-ID: <131984.merged.1628244137@nixpkgs.nixlore.dev>
-In-Reply-To: <131984@nixpkgs.nixlore.dev>
-References: <131984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linux: kernels update 2021-07-28
+Date: Fri, 06 Aug 2021 10:49:03 +0000
+Message-ID: <131845.c894176063@nixpkgs.nixlore.dev>
+In-Reply-To: <131845@nixpkgs.nixlore.dev>
+References: <131845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131984
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131845#issuecomment-894176063
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 8704644df173fb7f7d9f9d35077eaf820c0b4972.
+@fpletz 4.4/4.9 are up to date, 4.14/4.19/5.10/5.4 should be updated to the latest patch-level release. Unfortunately, for 4.14-5.10 the hardened patches don't seem to exist for the latest release. Thus I guess it's best to split this PR to do 4.4/4.9, 5.12 removal in a PR we can merge right away and the rest in a draft PR to await hardened patches.
