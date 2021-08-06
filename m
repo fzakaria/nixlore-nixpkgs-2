@@ -1,15 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] systemd v249
-Date: Fri, 06 Aug 2021 15:13:03 +0000
-Message-ID: <131618.c894328837@nixpkgs.nixlore.dev>
-In-Reply-To: <131618@nixpkgs.nixlore.dev>
-References: <131618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-21.05] poppler: 21.05.0 -> 21.06.01
+Date: Fri, 06 Aug 2021 16:16:48 +0000
+Message-ID: <131806.r724516770@nixpkgs.nixlore.dev>
+In-Reply-To: <131806@nixpkgs.nixlore.dev>
+References: <131806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#issuecomment-894328837
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131806#pullrequestreview-724516770
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to document the current status: Bootup of graphical targets works but without graphical.target being the default multi-user.target is never reached. I'll have to spawn a VM with proper serial configuration outside of our NixOS test runners to debug this properly. Hopefully this weekend will be sufficient to find a solution to the actual issue.
+Approved.
+
+built scribusUnstable and cups-filters
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
