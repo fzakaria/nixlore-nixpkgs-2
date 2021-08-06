@@ -1,19 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.86.1 -> 0.87.0
-Date: Fri, 06 Aug 2021 02:22:51 +0000
-Message-ID: <132628.c893954580@nixpkgs.nixlore.dev>
-In-Reply-To: <132628@nixpkgs.nixlore.dev>
-References: <132628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5: 5.22.3 -> 5.22.4
+Date: Fri, 06 Aug 2021 02:28:02 +0000
+Message-ID: <132773.r723931822@nixpkgs.nixlore.dev>
+In-Reply-To: <132773@nixpkgs.nixlore.dev>
+References: <132773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132628#issuecomment-893954580
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132773#pullrequestreview-723931822
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132628` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- hugo
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
