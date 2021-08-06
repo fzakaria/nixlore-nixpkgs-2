@@ -1,46 +1,35 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libint: enable cmake build
-Date: Fri, 06 Aug 2021 09:57:13 +0000
-Message-ID: <132879@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.coqeal:_1.0.5_=E2=86=92_1.0.6?=
+Date: Fri, 06 Aug 2021 09:59:14 +0000
+Message-ID: <132880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132879
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132880
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`libint` is a two step procedure build: the libint code generator creates an archive of the actual libint C++ code, which is then compiled. The libint code-generator uses autotools-style build, while the subsequent C++ compilation can be done on in the same step using autotools-style build, or alternatively using a CMake+Ninja-style build. Currently the libint derivation performs the code generation step and the actual compilation as a single derivation. While this is working just fine, the resulting derivation cannot be found by CMake and the documentation actually discourages using autotools for the code compilation step, see https://github.com/evaleev/libint/wiki#compiling-libint-library.
+###### Motivation for this change
 
-E.g. [Psi4 1.4](https://github.com/psi4/psi4) recently switched from libint1 to libint2 and cannot find libint2 with its CMake based build system (as the libint cmake files are actually missing).
+https://github.com/CoqEAL/CoqEAL/releases/tag/1.0.6
 
-A possible solution could be to split libint into the two derivations. This would also reduce the enormous build time of this single derivation. The downside is, that the code-generation produces just a source-code tarball, which is a little awkward as a nix derivation.
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-build -A libint`
-2. `results/share/cmake` is missing
-
-### Expected behavior
-Perform the code-compilation step with cmake as suggested in the documentation.
-
-### Notify maintainers
-@markuskowa 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.45, NixOS, 21.05.2075.ff1ea3a36c1 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
- - channels(root): `"nixos-21.05.2075.ff1ea3a36c1"`
- - channels(phillip): `"nixpkgs-21.11pre300826.f51caec3fc1, qchem"`
- - nixpkgs: `/home/phillip/.nix-defexpr/channels/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132879
+GitHub: https://github.com/NixOS/nixpkgs/pull/132880
+base-commit: 9994d6d607a711f45fd62e192fac240c92b41d3e
