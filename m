@@ -1,29 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sgx-sdk: init at 2.14
-Date: Thu, 05 Aug 2021 07:28:32 +0000
-Message-ID: <126990.rc683199154@nixpkgs.nixlore.dev>
-In-Reply-To: <126990@nixpkgs.nixlore.dev>
-References: <126990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: mattermost: split and build webapp from source
+Date: Fri, 06 Aug 2021 06:49:33 +0000
+Message-ID: <126629.c894043334@nixpkgs.nixlore.dev>
+In-Reply-To: <126629@nixpkgs.nixlore.dev>
+References: <126629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126990#discussion_r683199154
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126629#issuecomment-894043334
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ippcrypto/default.nix b/pkgs/os-specific/linux/ippcrypto/default.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +
-> +  # sgx expects binutils to be under /usr/local/bin by default
-> +  preBuild = ''
-> +    export BINUTILS_DIR=${binutils}/bin
-> +    cd external/ippcp_internal/
-> +  '';
-> +
-> +  buildFlags = if mitigation != null then [ "MITIGATION-CVE-2020-0551=$(mitigation)" ] else [];
+Just a small update on this.
+I've tried with version 5.36.2 of mattermost. Even on local (so completely impure way of doing things) installing with yarn and building I get a failure. I get the same failure in the nix build.
+Your approach is the right one here. The problem likely lies on using yarn vs npm.
+The problem is that node2nix can't be used since upstream explicitely requires node16 to build and node2nix does not support node16 (I've had problems with it in the past).
 
-```suggestion
-  buildFlags = lib.optionals (mitigation != null) [ "MITIGATION-CVE-2020-0551=$(mitigation)" ];
-```
+It seems to me the only way here would be to go FOD.
