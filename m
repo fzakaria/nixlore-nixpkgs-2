@@ -1,15 +1,20 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prosody: 0.11.9 -> 0.11.10
-Date: Fri, 06 Aug 2021 13:52:52 +0000
-Message-ID: <132887.merged.1628257972@nixpkgs.nixlore.dev>
-In-Reply-To: <132887@nixpkgs.nixlore.dev>
-References: <132887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] prosody: 0.11.9 -> 0.11.10
+Date: Fri, 06 Aug 2021 13:57:01 +0000
+Message-ID: <132898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132887
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132898
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b626776ab2e9c4389e8f7717193dc15b0f337bb5.
+Bot-based backport to `release-21.05`, triggered by a label in #132887.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132898
+base-commit: 6a694d5e9e1b4de3dfce02f1920911a9f9b68b95
