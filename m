@@ -1,15 +1,27 @@
-From: "kidonng" <kidonng@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: remove unnecessary parentheses
-Date: Fri, 06 Aug 2021 15:38:20 +0000
-Message-ID: <132787.c894344109@nixpkgs.nixlore.dev>
-In-Reply-To: <132787@nixpkgs.nixlore.dev>
-References: <132787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: init module
+Date: Fri, 06 Aug 2021 15:39:13 +0000
+Message-ID: <132841.rc684330481@nixpkgs.nixlore.dev>
+In-Reply-To: <132841.rc684160208@nixpkgs.nixlore.dev>
+References: <132841@nixpkgs.nixlore.dev> <132841.rc684160208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132787#issuecomment-894344109
-X-GitHub-Login: kidonng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132841#discussion_r684330481
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for accepting this change ☺️
+> diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +      default = true;
+> +      type = types.bool;
+> +      description = ''
+> +        Whether to enable Zsh integration.
+> +      '';
+> +    };
+> +
+> +    enableFishIntegration = mkOption {
+
+May I ask why? :)
