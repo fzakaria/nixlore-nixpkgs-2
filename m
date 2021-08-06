@@ -1,15 +1,39 @@
-From: "critbase" <critbase@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yabridge 32-bit bitbridge support
-Date: Fri, 06 Aug 2021 22:32:05 +0000
-Message-ID: <132935.c894549777@nixpkgs.nixlore.dev>
-In-Reply-To: <132935@nixpkgs.nixlore.dev>
-References: <132935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdfview: 3.1.2 -> 3.1.3
+Date: Fri, 06 Aug 2021 22:32:18 +0000
+Message-ID: <132939.c894549836@nixpkgs.nixlore.dev>
+In-Reply-To: <132939@nixpkgs.nixlore.dev>
+References: <132939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132935#issuecomment-894549777
-X-GitHub-Login: critbase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132939#issuecomment-894549836
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. An idea i haven't tried yet is trying to patch one of the release binaries. Might be a little easier than trying to wrangle meson, at least until that issue gets fixed.
+Result of `nixpkgs-review pr 132939` at af82f262 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- hdfview
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/misc/hdfview/default.nix:52:3:
+```
+   |
+52 |   meta = {
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 132939` at af82f262 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- hdfview
