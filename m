@@ -1,52 +1,84 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] emacs: Add custom elpa fetcher
-Date: Fri, 06 Aug 2021 21:27:59 +0000
-Message-ID: <132937.patch.3c496d2244b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] emacs.pkgs.elpaPackages/nongnuPackages: Use custom elpa fetcher
+Date: Fri, 06 Aug 2021 21:28:00 +0000
+Message-ID: <132937.patch.24d026957486@nixpkgs.nixlore.dev>
 In-Reply-To: <132937@nixpkgs.nixlore.dev>
 References: <132937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132937/commits/3c496d2244b97846073a286ae5321abfb3b9a8fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132937/commits/24d026957486b420322bfe16223ae4f94699cb4f
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Elpa only serves the latest version of a given package uncompressed.
-Once that release is no longer the latest & greatest it gets archived and compressed
-meaning that both the URL and the hash changes.
-
-To work around this issue we fall back to the URL with the .lz suffix and if that's the
-one we downloaded we uncompress the file to ensure the hash matches regardless of compression.
 ---
- .../emacs/elisp-packages/fetchelpa.nix        | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/fetchelpa.nix
+ .../editors/emacs/elisp-packages/elpa-packages.nix         | 5 ++++-
+ .../editors/emacs/elisp-packages/nongnu-packages.nix       | 7 +++++--
+ pkgs/top-level/emacs-packages.nix                          | 5 +++--
+ 3 files changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/fetchelpa.nix b/pkgs/applications/editors/emacs/elisp-packages/fetchelpa.nix
-new file mode 100644
-index 000000000000..f4524f3b7a95
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/fetchelpa.nix
-@@ -0,0 +1,21 @@
-+# Elpa only serves the latest version of a given package uncompressed.
-+# Once that release is no longer the latest & greatest it gets archived and compressed
-+# meaning that both the URL and the hash changes.
-+#
-+# To work around this issue we fall back to the URL with the .lz suffix and if that's the
-+# one we downloaded we uncompress the file to ensure the hash matches regardless of compression.
-+
-+{ fetchurl, lzip }:
-+
-+{ url, ... }@args: fetchurl ((removeAttrs args [ "url" ]) // {
-+  urls = [
-+    url
-+    (url + ".lz")
-+  ];
-+  postFetch = ''
-+    if [[ $url == *.lz ]]; then
-+      ${lzip}/bin/lzip -c -d $out > uncompressed
-+      mv uncompressed $out
-+    fi
-+  '';
-+})
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+index 59ad28052fae..adf7d75ed5fc 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+@@ -41,7 +41,10 @@ self: let
+   }: let
+ 
+     imported = import generated {
+-      inherit (self) callPackage;
++      callPackage = pkgs: args: self.callPackage pkgs (args // {
++        # Use custom elpa url fetcher with fallback/uncompress
++        fetchurl = buildPackages.callPackage ./fetchelpa.nix { };
++      });
+     };
+ 
+     super = removeAttrs imported [ "dash" ];
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
+index c3459448c281..66ca61499d96 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
+@@ -10,7 +10,7 @@ To update the list of packages from nongnu (ELPA),
+ 
+ */
+ 
+-{ lib }:
++{ lib, buildPackages }:
+ 
+ self: let
+ 
+@@ -19,7 +19,10 @@ self: let
+   }: let
+ 
+     imported = import generated {
+-      inherit (self) callPackage;
++      callPackage = pkgs: args: self.callPackage pkgs (args // {
++        # Use custom elpa url fetcher with fallback/uncompress
++        fetchurl = buildPackages.callPackage ./fetchelpa.nix { };
++      });
+     };
+ 
+     super = imported;
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index 9b4d700a3553..30b834cc1116 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -35,7 +35,8 @@ let
+     inherit lib;
+   };
+ 
+-  mkNongnuPackages = { lib }: import ../applications/editors/emacs/elisp-packages/nongnu-packages.nix {
++  mkNongnuPackages = { pkgs, lib }: import ../applications/editors/emacs/elisp-packages/nongnu-packages.nix {
++    inherit (pkgs) buildPackages;
+     inherit lib;
+   };
+ 
+@@ -62,7 +63,7 @@ in makeScope pkgs'.newScope (self: makeOverridable ({
+   pkgs ? pkgs'
+   , lib ? pkgs.lib
+   , elpaPackages ? mkElpaPackages { inherit pkgs lib; } self
+-  , nongnuPackages ? mkNongnuPackages { inherit lib; } self
++  , nongnuPackages ? mkNongnuPackages { inherit pkgs lib; } self
+   , melpaStablePackages ? melpaGeneric { inherit pkgs lib; } "stable" self
+   , melpaPackages ? melpaGeneric { inherit pkgs lib; } "unstable" self
+   , orgPackages ? mkOrgPackages { inherit lib; } self
