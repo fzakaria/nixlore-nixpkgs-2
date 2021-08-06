@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: normalize the python entrypoint
-Date: Fri, 06 Aug 2021 08:37:19 +0000
-Message-ID: <125979.c894101896@nixpkgs.nixlore.dev>
-In-Reply-To: <125979@nixpkgs.nixlore.dev>
-References: <125979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] gnome.eog: 40.1 -> 40.2
+Date: Fri, 06 Aug 2021 14:11:51 +0000
+Message-ID: <126011.merged.1628259111@nixpkgs.nixlore.dev>
+In-Reply-To: <126011@nixpkgs.nixlore.dev>
+References: <126011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125979#issuecomment-894101896
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126011
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-@GrahamcOfBorg test bittorrent login boot.biosCdrom boot.biosNetboot boot.biosUsb boot.uefiCdrom boot.uefiNetboot boot.uefiUsb installer.bcache installer.btrfsSimple installer.btrfsSubvolDefault installer.btrfsSubvols installer.encryptedFSWithKeyfile installer.grub1 installer.luksroot installer.lvm installer.separateBoot installer.simple installer.swraid installer.fsroot
-```
+Merged into release-21.05 as 308f996b80745591d853b49b6c723f3371ee3415.
