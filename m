@@ -1,49 +1,52 @@
-From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE's Mouse Settings Lost in unstable-small
-Date: Fri, 06 Aug 2021 12:11:19 +0000
-Message-ID: <132890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 8.0.6 -> 8.1.0
+Date: Fri, 06 Aug 2021 12:13:36 +0000
+Message-ID: <132885.c894218300@nixpkgs.nixlore.dev>
+In-Reply-To: <132885@nixpkgs.nixlore.dev>
+References: <132885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132890
-X-GitHub-Login: MarekPasnikowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132885#issuecomment-894218300
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-My mouse behavior has reverted to the defaults.
-The KCM for mouse settings is gone.
+Result of `nixpkgs-review pr 132885` at 91a3b4eb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Build the current version of KDE in the unstable-small channel.
+  1 package built successfully:
 
-### Expected behavior
-Existence of the mouse KCM is System Settings, ability to configure my mouse.
+- grafana
 
-### Additional context
-During the offending update, I have also configured installation of Steam.
+  1 suggestion:
 
-### Notify maintainers
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.52, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.11pre306695.f48eda66dc3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/monitoring/grafana/default.nix:60:5:
 ```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+   |
+60 |     license = licenses.agpl3;
+   |     ^
 ```
+--------
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132890
+Result of `nixpkgs-review pr 132885` at 91a3b4eb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- grafana
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/monitoring/grafana/default.nix:60:5:
+```
+   |
+60 |     license = licenses.agpl3;
+   |     ^
+```
