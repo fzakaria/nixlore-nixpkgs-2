@@ -1,27 +1,33 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "edlimerkaj" <edlimerkaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump version kubernetes split yaml 0.3.0
-Date: Fri, 06 Aug 2021 12:40:31 +0000
-Message-ID: <132893.rc684203126@nixpkgs.nixlore.dev>
-In-Reply-To: <132893.rc684201447@nixpkgs.nixlore.dev>
-References: <132893@nixpkgs.nixlore.dev> <132893.rc684201447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Hostess 0.5.2
+Date: Fri, 06 Aug 2021 12:45:10 +0000
+Message-ID: <132894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132893#discussion_r684203126
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132894
+X-GitHub-Login: edlimerkaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kubernetes-split-yaml/default.nix b/pkgs/development/tools/kubernetes-split-yaml/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  subPackages = ["."];
-> +
-> +  vendorSha256 = "0gxvzz5mx84jpanpp9cv7hv1h2j6w4zy42h4wb1zxlidafx3x95x";
-> +
-> +  meta = with lib; {
-> +    description = "Split the 'giant yaml file' into one file pr kubernetes resource";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ "edlimerkaj" ];
+###### Motivation for this change
 
-Please do this in a separate commit like I did.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132894
+base-commit: 43ed12450ef5f6d6388ad5164a9f874a5e3b2f62
