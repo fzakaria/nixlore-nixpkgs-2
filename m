@@ -1,10 +1,12 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gajim: Add dependency on libappindicator-gtk3
-Date: Fri, 06 Aug 2021 15:08:38 +0000
-Message-ID: <132908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gajim: Add dependency on libappindicator-gtk3
+Date: Fri, 06 Aug 2021 15:08:39 +0000
+Message-ID: <132908.patch.8eca45322c65@nixpkgs.nixlore.dev>
+In-Reply-To: <132908@nixpkgs.nixlore.dev>
+References: <132908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132908/commits/8eca45322c658321224d9dc58e19b701a2ba8b7c
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 This is required by "Ayatana Appindicator integration" plugin which
 provides appindicator support to Gajim
-
-###### Motivation for this change
-
-Gajim lacks a notification area icon support by default. There is a plugin which provides it, but its dependencies are not installed by default.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132908
-base-commit: a613f880233f2b6f3f423e0c6ce6e501e4085d52
+ .../networking/instant-messengers/gajim/default.nix           | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+index 74a4ab968c9c..ced3dcf5fe48 100644
+--- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+@@ -15,6 +15,7 @@
+ , enableSpelling ? true, gspell
+ , enableUPnP ? true, gupnp-igd
+ , enableOmemoPluginDependencies ? true
++, enableAppIndicator ? true, libappindicator-gtk3
+ , extraPythonPackages ? ps: []
+ }:
+ 
+@@ -33,7 +34,8 @@ python3.pkgs.buildPythonApplication rec {
+   ] ++ lib.optionals enableJingle [ farstream gstreamer gst-plugins-base gst-libav gst-plugins-good libnice ]
+     ++ lib.optional enableSecrets libsecret
+     ++ lib.optional enableSpelling gspell
+-    ++ lib.optional enableUPnP gupnp-igd;
++    ++ lib.optional enableUPnP gupnp-igd
++    ++ lib.optional enableAppIndicator libappindicator-gtk3;
+ 
+   nativeBuildInputs = [
+     gettext wrapGAppsHook
