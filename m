@@ -1,25 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojupyter: init at 0.3.2
-Date: Thu, 05 Aug 2021 10:17:34 +0000
-Message-ID: <103560.rc683323442@nixpkgs.nixlore.dev>
-In-Reply-To: <103560.rc675707057@nixpkgs.nixlore.dev>
-References: <103560@nixpkgs.nixlore.dev> <103560.rc675707057@nixpkgs.nixlore.dev>
+Subject: Re: Change all packages from "name" to "pname"+"version", remove all uses of meta.version and meta.tag
+Date: Fri, 06 Aug 2021 00:06:37 +0000
+Message-ID: <103997.c893905237@nixpkgs.nixlore.dev>
+In-Reply-To: <103997@nixpkgs.nixlore.dev>
+References: <103997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103560#discussion_r683323442
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103997#issuecomment-893905237
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jupyter-kernels/clojupyter/update.sh b/pkgs/applications/editors/jupyter-kernels/clojupyter/update.sh
-> @@ -0,0 +1,16 @@
-> +#! /bin/sh
-> +
-> +### To update clj2nix
-> +# $ nix-prefetch-github hlolli clj2nix
-> +
-> +nix-shell  --run "clj2nix deps.edn deps.nix" -E '
-> +with import <nixpkgs> { };
+The last open PR was merged.
 
-It should use the current checkout because it is not guaranteed that the nixpkgs channel exists.
+Now we can wait until it is merged from staging to master ([status](https://nixpk.gs/pr-tracker.html?pr=132359)) and then check if anything is left.
+
+Then Nix can get changed to actually use this values, e.g. for the `packages.json` which is used by Repology.
+
+Thanks to everyone involved!
