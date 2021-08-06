@@ -1,15 +1,36 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SuperTuxKart crashes unless launched in fullscreen
-Date: Fri, 06 Aug 2021 18:20:46 +0000
-Message-ID: <132921.c894437485@nixpkgs.nixlore.dev>
-In-Reply-To: <132921@nixpkgs.nixlore.dev>
-References: <132921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clojure: 1.10.3.933 expects tools.edn
+Date: Fri, 06 Aug 2021 18:23:28 +0000
+Message-ID: <132922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132921#issuecomment-894437485
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132922
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After repeated attempts the game seems to randomly crash at launch with or without the `-f` flag. Pure conjecture here, but could this be the result of a race condition?
+
+###### Motivation for this change
+Add `tools.edn` file to the derivation.
+That's required to use the new -T switch
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132922
+base-commit: 4efed9c571d8592a52cd8c135804e3811357f3e8
