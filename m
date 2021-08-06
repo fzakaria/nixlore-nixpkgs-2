@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clapper: init at 0.4.0
-Date: Thu, 05 Aug 2021 09:35:11 +0000
-Message-ID: <126080.rc683293030@nixpkgs.nixlore.dev>
-In-Reply-To: <126080.rc666289601@nixpkgs.nixlore.dev>
-References: <126080@nixpkgs.nixlore.dev> <126080.rc666289601@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
+Date: Fri, 06 Aug 2021 08:15:00 +0000
+Message-ID: <126141.c894088710@nixpkgs.nixlore.dev>
+In-Reply-To: <126141@nixpkgs.nixlore.dev>
+References: <126141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126080#discussion_r683293030
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-894088710
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/clapper/default.nix b/pkgs/applications/video/clapper/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +  mesonFlags = [
-> +    # TODO: https://github.com/NixOS/nixpkgs/issues/36468
-> +    "-Dc_args=-I${glib.dev}/include/gio-unix-2.0"
-> +  ];
-> +
-> +  postInstall = ''
-> +    mv $out/bin $out/nobin
-
-Either update the desktop file or the argv0 usage.
+Yep, the issue only happens if you attempt to copy a fixed output derivation from a substituter into a chroot store. It's kind of rare but very unpleasant for people who try to do this thing that *should* work during installation.
