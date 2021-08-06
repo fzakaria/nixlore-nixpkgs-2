@@ -1,27 +1,27 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: init module
-Date: Fri, 06 Aug 2021 11:25:25 +0000
-Message-ID: <132841.rc684160208@nixpkgs.nixlore.dev>
-In-Reply-To: <132841.patch.0be783394fc0@nixpkgs.nixlore.dev>
-References: <132841@nixpkgs.nixlore.dev> <132841.patch.0be783394fc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kodi.packages.steam-library: init at 0.8.0
+Date: Fri, 06 Aug 2021 11:26:17 +0000
+Message-ID: <132837.rc684160650@nixpkgs.nixlore.dev>
+In-Reply-To: <132837.rc683982293@nixpkgs.nixlore.dev>
+References: <132837@nixpkgs.nixlore.dev> <132837.rc683982293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132841#discussion_r684160208
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132837#discussion_r684160650
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/applications/video/kodi-packages/steam-library/default.nix b/pkgs/applications/video/kodi-packages/steam-library/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +      default = true;
-> +      type = types.bool;
-> +      description = ''
-> +        Whether to enable Zsh integration.
-> +      '';
-> +    };
+> +  };
 > +
-> +    enableFishIntegration = mkOption {
+> +  propagatedBuildInputs = [
+> +    requests
+> +    requests-cache
+> +    routing
+> +  ];
+> +
 
-Forgot to add `fish.promptInit`?
+Not this one. It doesn't provide a library, so no `pythonPath`, and it doesn't need a special `updateScript` because the software just follows simple releases on `github` only.
