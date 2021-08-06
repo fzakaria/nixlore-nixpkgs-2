@@ -1,39 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/48] python3Packages.soco: 0.23.1 -> 0.23.2
-Date: Fri, 06 Aug 2021 23:18:02 +0000
-Message-ID: <132946.patch.8f3cb847ac67@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/48] python3Packages.types-pytz: init at 2021.1.0
+Date: Fri, 06 Aug 2021 23:18:03 +0000
+Message-ID: <132946.patch.606e53dc8504@nixpkgs.nixlore.dev>
 In-Reply-To: <132946@nixpkgs.nixlore.dev>
 References: <132946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/8f3cb847ac67aa8621ec1a5eef8bd01856c6f7d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/606e53dc8504acece7d430a2deb9b93b2a4ddd86
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/soco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/types-pytz/default.nix     | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-pytz/default.nix
 
-diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
-index af2226741301..d45540ba85eb 100644
---- a/pkgs/development/python-modules/soco/default.nix
-+++ b/pkgs/development/python-modules/soco/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/types-pytz/default.nix b/pkgs/development/python-modules/types-pytz/default.nix
+new file mode 100644
+index 000000000000..2fc5cc0d4503
+--- /dev/null
++++ b/pkgs/development/python-modules/types-pytz/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "types-pytz";
++  version = "2021.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0hzjz6wgzfyybcfli4rpmfxk49cn6x3slbs2xdmlnckvlahs5pxd";
++  };
++
++  # Modules doesn't have tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "pytz-stubs" ];
++
++  meta = with lib; {
++    description = "Typing stubs for pytz";
++    homepage = "https://github.com/python/typeshed";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 80fec6354089..f319bc8a7815 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8879,6 +8879,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "soco";
--  version = "0.23.1";
-+  version = "0.23.2";
-   disabled = pythonOlder "3.6";
+   types-decorator = callPackage ../development/python-modules/types-decorator { };
  
-   src = fetchFromGitHub {
-     owner = "SoCo";
-     repo = "SoCo";
-     rev = "v${version}";
--    sha256 = "15q82fq10d162xanypn1k51y15r38l7sj0417jzbjx40zz6c93f7";
-+    sha256 = "0qq2k0xy8a5b54nk7h4ipkvq8dpzklhgcwcffhnlcnl1vhq2dh33";
-   };
++  types-pytz = callPackage ../development/python-modules/types-pytz { };
++
+   types-requests = callPackage ../development/python-modules/types-requests { };
  
-   propagatedBuildInputs = [
+   typesentry = callPackage ../development/python-modules/typesentry { };
