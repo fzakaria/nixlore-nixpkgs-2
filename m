@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libreddit: init at 0.10.1
-Date: Wed, 04 Aug 2021 13:38:14 +0000
-Message-ID: <113185.c892666175@nixpkgs.nixlore.dev>
+Date: Fri, 06 Aug 2021 07:14:02 +0000
+Message-ID: <113185.c894055791@nixpkgs.nixlore.dev>
 In-Reply-To: <113185@nixpkgs.nixlore.dev>
 References: <113185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#issuecomment-892666175
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#issuecomment-894055791
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff are you able to address the points mentioned and continue the work here in a new PR? Let me know if you need a hand with anything.
+@aanderse, now as it's merged I have to fix the remaining issues :wink:
