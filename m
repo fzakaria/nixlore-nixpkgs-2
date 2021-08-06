@@ -1,31 +1,29 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/virtualization/bochs/default.nix
-Date: Fri, 06 Aug 2021 03:50:39 +0000
-Message-ID: <132848.patch.f32debed564e@nixpkgs.nixlore.dev>
-In-Reply-To: <132848@nixpkgs.nixlore.dev>
-References: <132848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sd-card: add armv7l rpi4 support, add extraRpiFirmwareConfig option
+Date: Fri, 06 Aug 2021 03:54:29 +0000
+Message-ID: <132677.rc683928341@nixpkgs.nixlore.dev>
+In-Reply-To: <132677.patch.5dc813f3b1b3@nixpkgs.nixlore.dev>
+References: <132677@nixpkgs.nixlore.dev> <132677.patch.5dc813f3b1b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132848/commits/f32debed564e828e16d773d7db2059410dee6522
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132677#discussion_r683928341
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/bochs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+> @@ -150,6 +150,15 @@ in
+> [...]
+> +    extraRpiFirmwareConfig = mkOption {
+> +      type = types.lines;
+> +      default = "";
+> +      description = ''
+> +        Extra options that will be appended to the <literal>/boot/firmware/config.txt</literal> file.
+> +        For possible values, see: https://www.raspberrypi.org/documentation/configuration/config-txt/
+> +      '';
+> +    };
 
-diff --git a/pkgs/applications/virtualization/bochs/default.nix b/pkgs/applications/virtualization/bochs/default.nix
-index 2fe6555ad991..a54411eca9e2 100644
---- a/pkgs/applications/virtualization/bochs/default.nix
-+++ b/pkgs/applications/virtualization/bochs/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   version = "2.7";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/project/${pname}/${pname}/${version}/${pname}-${version}.tar.gz";
-+    url = "mirror://sourceforge/project/bochs/bochs/${version}/bochs-${version}.tar.gz";
-     hash = "sha256-oBCrG/3HKsWgjS4kEs1HHA/r1mrx2TSbwNeWh53lsXo=";
-   };
- 
+Maybe you can use https://github.com/NixOS/nixpkgs/blob/d258316fba32587b63f1efa14df1f25a50fd25e3/pkgs/pkgs-lib/formats.nix#L60
+
+that seems to be the preferred method after https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md
