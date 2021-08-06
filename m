@@ -1,27 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.loca: init at 2.0.1
-Date: Fri, 06 Aug 2021 21:48:03 +0000
-Message-ID: <132863.rc684519762@nixpkgs.nixlore.dev>
-In-Reply-To: <132863.rc684058562@nixpkgs.nixlore.dev>
-References: <132863@nixpkgs.nixlore.dev> <132863.rc684058562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: Add custom elpa fetcher
+Date: Fri, 06 Aug 2021 21:49:11 +0000
+Message-ID: <132937.r724730453@nixpkgs.nixlore.dev>
+In-Reply-To: <132937@nixpkgs.nixlore.dev>
+References: <132937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132863#discussion_r684519762
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132937#pullrequestreview-724730453
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/loca/default.nix b/pkgs/development/python-modules/loca/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchFromSourcehut {
-> +    owner = "~cnx";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "1l6jimw3wd81nz1jrzsfw1zzsdm0jm998xlddcqaq0h38sx69w8g";
-> +  };
-> +
-> +  doCheck = false;
+Approved.
 
-Could you leave this as a comment then?
+LGTM, works as advertised.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
