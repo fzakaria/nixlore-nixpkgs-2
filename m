@@ -1,29 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neo4j: 3.5.14 -> 4.1.1
-Date: Wed, 04 Aug 2021 19:00:32 +0000
-Message-ID: <98443.rc682881094@nixpkgs.nixlore.dev>
-In-Reply-To: <98443.patch.2b97558c1f37@nixpkgs.nixlore.dev>
-References: <98443@nixpkgs.nixlore.dev> <98443.patch.2b97558c1f37@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Dev agda shellfor
+Date: Fri, 06 Aug 2021 02:43:54 +0000
+Message-ID: <98087.c893960811@nixpkgs.nixlore.dev>
+In-Reply-To: <98087@nixpkgs.nixlore.dev>
+References: <98087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98443#discussion_r682881094
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98087#issuecomment-893960811
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
-> @@ -1,39 +1,42 @@
-> [...]
-> +    $out/bin/neo4j-admin set-initial-password neo4j
->    '';
->  
-> +  passthru.tests.nixos = nixosTests.neo4j;
-> +
->    meta = with stdenv.lib; {
->      description = "A highly scalable, robust (fully ACID) native graph database";
->      homepage = "http://www.neo4j.org/";
+**Reminder: Please review!**
 
-```suggestion
-    homepage = "https://neo4j.com/";
-```
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
