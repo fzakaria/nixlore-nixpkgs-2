@@ -1,34 +1,43 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yq-go: 4.6.3 -> 4.11.2
-Date: Fri, 06 Aug 2021 19:51:22 +0000
-Message-ID: <132926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yq-go: 4.6.3 -> 4.11.2
+Date: Fri, 06 Aug 2021 19:51:23 +0000
+Message-ID: <132926.patch.e2c6a71671f4@nixpkgs.nixlore.dev>
+In-Reply-To: <132926@nixpkgs.nixlore.dev>
+References: <132926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132926/commits/e2c6a71671f4ecb6503e7493c45c5b873c2b2c40
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #132925
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132926
-base-commit: cc455c004a60e1d65a0fb86ad6cc76168c6bb4d5
+ pkgs/development/tools/yq-go/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/yq-go/default.nix b/pkgs/development/tools/yq-go/default.nix
+index f00c080cd1fd..0c758d934a72 100644
+--- a/pkgs/development/tools/yq-go/default.nix
++++ b/pkgs/development/tools/yq-go/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "yq-go";
+-  version = "4.6.3";
++  version = "4.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mikefarah";
+-    rev = "v${version}";
+     repo = "yq";
+-    sha256 = "sha256-+qSGdskv8qUZRl7wYKn8WsgAcD8DYw1BwZnVKK6g/sI=";
++    rev = "v${version}";
++    sha256 = "sha256-IzsI0jS+chm/xOdL1O11qxQTstKcUeZ9YxL7RtKHBZw=";
+   };
+ 
+-  vendorSha256 = "sha256-vpvIl1lfaziuoHs+oDEIztufH1somphiBAn6qTaQaZw=";
++  vendorSha256 = "sha256-X162NQ+NgOUbwEA6xdnuy0u18/GQLhR3zzi+TVgzMIc=";
+ 
+   doCheck = false;
+ 
