@@ -1,56 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/48] python3Packages.roonapi: 0.0.37 -> 0.0.38
-Date: Fri, 06 Aug 2021 23:18:24 +0000
-Message-ID: <132946.patch.41670243c3b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/48] python3Packages.zeroconf: 0.32.1 -> 0.33.2
+Date: Fri, 06 Aug 2021 23:18:25 +0000
+Message-ID: <132946.patch.e5b326d58cde@nixpkgs.nixlore.dev>
 In-Reply-To: <132946@nixpkgs.nixlore.dev>
 References: <132946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/41670243c3b962d2360cf7ecafe1fb7a21e1bbc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/e5b326d58cdebabd8aef810f09b37b1cd2cfed8b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/roonapi/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/roonapi/default.nix b/pkgs/development/python-modules/roonapi/default.nix
-index 677483e8823b..aded311feab0 100644
---- a/pkgs/development/python-modules/roonapi/default.nix
-+++ b/pkgs/development/python-modules/roonapi/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
+index fc869efe087d..18d0b381bd11 100644
+--- a/pkgs/development/python-modules/zeroconf/default.nix
++++ b/pkgs/development/python-modules/zeroconf/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "roonapi";
--  version = "0.0.37";
-+  version = "0.0.38";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+   pname = "zeroconf";
+-  version = "0.32.1";
++  version = "0.33.2";
+   format = "setuptools";
+   disabled = pythonOlder "3.6";
  
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "pavoni";
-     repo = "pyroon";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "jstasiak";
+     repo = "python-zeroconf";
      rev = version;
--    sha256 = "1hxr473z9h3kb91m3ygina58pfwfyjsv1yb29spxmnbzvk34rzzz";
-+    sha256 = "sha256-vXx7MgoGjBPdx7uKUtAVqlXphPJYt5SyuTo2JlKia60=";
+-    sha256 = "02fvh5ii73rf6pg9x93pc0sl1isx2ivg3d80l6s8h35w2f4g4azf";
++    sha256 = "sha256-LtLLPffwznND7zciSdXJGFKHxk0m2AnLMna0vDt9jl0=";
    };
  
-   nativeBuildInputs = [
-@@ -34,15 +34,6 @@ buildPythonPackage rec {
-     websocket-client
-   ];
- 
--  patches = [
--    # Switch to poetry-core, https://github.com/pavoni/pyroon/pull/43
--    (fetchpatch {
--      name = "use-peotry-core.patch";
--      url = "https://github.com/pavoni/pyroon/commit/16f890314683a6c2700fa4da5c937559e2e24bea.patch";
--      sha256 = "047bhimr72rwqqyjy7jkfzacdc2ycy81wbmgnvf7xyhgjw1jyvh5";
--    })
--  ];
--
-   # Tests require access to the Roon API
-   doCheck = false;
- 
+   propagatedBuildInputs = [
