@@ -1,21 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add desktopitems for some classic games
-Date: Fri, 06 Aug 2021 06:34:09 +0000
-Message-ID: <132826.c894036981@nixpkgs.nixlore.dev>
-In-Reply-To: <132826@nixpkgs.nixlore.dev>
-References: <132826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Haunt update
+Date: Fri, 06 Aug 2021 06:35:33 +0000
+Message-ID: <132856.c894037504@nixpkgs.nixlore.dev>
+In-Reply-To: <132856@nixpkgs.nixlore.dev>
+References: <132856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132826#issuecomment-894036981
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132856#issuecomment-894037504
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132826` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- dhewm3
-- gzdoom
-- quakespasm
+Are the guile changes unrelated to haunt? They would need to go to staging.
