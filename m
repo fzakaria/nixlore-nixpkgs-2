@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains: Fix update.pl script for MPS and update
-Date: Fri, 06 Aug 2021 23:34:35 +0000
-Message-ID: <132043.c894566486@nixpkgs.nixlore.dev>
-In-Reply-To: <132043@nixpkgs.nixlore.dev>
-References: <132043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: init at unstable-2021-07-30
+Date: Fri, 06 Aug 2021 23:37:34 +0000
+Message-ID: <131708.merged.1628293054@nixpkgs.nixlore.dev>
+In-Reply-To: <131708@nixpkgs.nixlore.dev>
+References: <131708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132043#issuecomment-894566486
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131708
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@avdv would you mind opening a backport PR manually? :)
+Merged into master as bd807ed5dec14377f87f63c3f467adf93f03de2e.
