@@ -1,43 +1,62 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] haskellPackages.SDL-mixer: fix build on darwin
-Date: Fri, 06 Aug 2021 01:05:09 +0000
-Message-ID: <132844.patch.0c4d46d819c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haskellPackages.SDL-image: fix build on darwin
+Date: Fri, 06 Aug 2021 01:05:10 +0000
+Message-ID: <132844.patch.feabbf5042f9@nixpkgs.nixlore.dev>
 In-Reply-To: <132844@nixpkgs.nixlore.dev>
 References: <132844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132844/commits/0c4d46d819c63f3a09d028b1ebaf62cec05c1350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132844/commits/feabbf5042f9b4663c8591b7c641aeb3eaf12a9d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SDL-mixer's configure script makes some darwin specific assumptions about
-the layout of the SDL libraries which don't hold up with the way they are
-packaged in nixpkgs. Since the way we are doing this on other platforms
-works with the configure script and doesn't significantly differ from the
-situation on darwin, we can just replace a string in a string comparison
-to ensure the non-darwin code path is taken.
+Interestingly SDL-image exhibits both the problems of SDL-mixer and SDL-ttf
+have. How the respective fixes we apply here as well work is explained in
+1a68ebf98573291fc4a8d8e7b35ea2e74a0d6665 and
+2a8105fc58644307007f326de25b357d216d3ad7.
 ---
- pkgs/development/haskell-modules/configuration-darwin.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../haskell-modules/configuration-darwin.nix         | 12 ++++++++++++
+ .../patches/SDL-image-darwin-hsc.patch               |  9 +++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/haskell-modules/patches/SDL-image-darwin-hsc.patch
 
 diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 7ac1291f773a..cfe8e665eb1f 100644
+index cfe8e665eb1f..4e5fc3e51c78 100644
 --- a/pkgs/development/haskell-modules/configuration-darwin.nix
 +++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -187,6 +187,14 @@ self: super: {
+@@ -187,6 +187,18 @@ self: super: {
      '' + (drv.postPatch or "");
    });
  
-+  # Prevent darwin-specific configuration code path being taken which
-+  # doesn't work with nixpkgs' SDL libraries
-+  SDL-mixer = overrideCabal super.SDL-mixer (drv: {
++  SDL-image = overrideCabal super.SDL-image (drv: {
++    # Prevent darwin-specific configuration code path being taken
++    # which doesn't work with nixpkgs' SDL libraries
 +    postPatch = ''
 +      substituteInPlace configure --replace xDarwin noDarwinSpecialCasing
 +    '' + (drv.postPatch or "");
++    patches = [
++      # Work around SDL_main.h redefining main to SDL_main
++      ./patches/SDL-image-darwin-hsc.patch
++    ];
 +  });
 +
-   # Work around SDL_main.h redefining main to SDL_main
-   SDL-ttf = appendPatch super.SDL-ttf ./patches/SDL-ttf-darwin-hsc.patch;
- 
+   # Prevent darwin-specific configuration code path being taken which
+   # doesn't work with nixpkgs' SDL libraries
+   SDL-mixer = overrideCabal super.SDL-mixer (drv: {
+diff --git a/pkgs/development/haskell-modules/patches/SDL-image-darwin-hsc.patch b/pkgs/development/haskell-modules/patches/SDL-image-darwin-hsc.patch
+new file mode 100644
+index 000000000000..74d7fca853f7
+--- /dev/null
++++ b/pkgs/development/haskell-modules/patches/SDL-image-darwin-hsc.patch
+@@ -0,0 +1,9 @@
++--- SDL-image-0.6.2.0/Graphics/UI/SDL/Image/Version.hsc.orig	2021-08-06 01:21:05.000000000 +0200
+++++ SDL-image-0.6.2.0/Graphics/UI/SDL/Image/Version.hsc	2021-08-06 01:21:56.000000000 +0200
++@@ -1,4 +1,6 @@
++ #include "SDL_image.h"
+++-- override SDL_main.h redefining main to SDL_main on darwin
+++#define main main
++ module Graphics.UI.SDL.Image.Version
++     ( compiledFor
++     , linkedWith
