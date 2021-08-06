@@ -1,35 +1,80 @@
-From: "AtkinsChang" <AtkinsChang@users.noreply.github.com>
+From: "Atkins Chang" <atkinschang@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chart-testing: init at 3.4.0
-Date: Fri, 06 Aug 2021 14:38:18 +0000
-Message-ID: <132904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chart-testing: init at 3.4.0
+Date: Fri, 06 Aug 2021 14:38:19 +0000
+Message-ID: <132904.patch.dae92ad5e6b7@nixpkgs.nixlore.dev>
+In-Reply-To: <132904@nixpkgs.nixlore.dev>
+References: <132904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132904/commits/dae92ad5e6b7fea52b2761dfa6facc925268ed35
 X-GitHub-Login: AtkinsChang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ct](https://github.com/helm/chart-testing) is the the tool for testing Helm charts
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Atkins Chang <atkinschang@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132904
-base-commit: 1ca057c40835f02eeb43dacf045732d3030785d5
+ .../cluster/helm/chart-testing/default.nix    | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/helm/chart-testing/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/helm/chart-testing/default.nix b/pkgs/applications/networking/cluster/helm/chart-testing/default.nix
+new file mode 100644
+index 000000000000..c4365975713a
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/helm/chart-testing/default.nix
+@@ -0,0 +1,40 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "chart-testing";
++  version = "3.4.0";
++
++  src = fetchFromGitHub {
++    owner = "helm";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-c7Rjk2YZaQXyFwrDVwYgOCnq/F2ooIUVETXVn5FVlZE=";
++  };
++
++  vendorSha256 = "sha256-1Py66ljDjJC38biJ25D8KnWEi3nXAVt9QSgyH1KkwHM=";
++
++  postPatch = ''
++    substituteInPlace pkg/config/config.go \
++      --replace "\"/etc/ct\"," "\"$out/etc/ct\","
++  '';
++
++  ldflags = [
++    "-w"
++    "-s"
++    "-X github.com/helm/chart-testing/v3/ct/cmd.Version=${version}"
++    "-X github.com/helm/chart-testing/v3/ct/cmd.GitCommit=${src.rev}"
++    "-X github.com/helm/chart-testing/v3/ct/cmd.BuildDate=19700101-00:00:00"
++  ];
++
++  postInstall = ''
++    install -Dm644 -t $out/etc/ct etc/chart_schema.yaml
++    install -Dm644 -t $out/etc/ct etc/lintconf.yaml
++  '';
++
++  meta = with lib; {
++    description = "A tool for testing Helm charts";
++    homepage = "https://github.com/helm/chart-testing";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ atkinschang ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 204f3c8b6ef4..8c0289fb1e07 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25503,6 +25503,8 @@ in
+ 
+   kubernetes-helmPlugins = dontRecurseIntoAttrs (callPackage ../applications/networking/cluster/helm/plugins { });
+ 
++  chart-testing = callPackage ../applications/networking/cluster/helm/chart-testing { };
++
+   kubetail = callPackage ../applications/networking/cluster/kubetail { } ;
+ 
+   kupfer = callPackage ../applications/misc/kupfer {
