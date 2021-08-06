@@ -1,36 +1,106 @@
-From: "orthros" <orthros@users.noreply.github.com>
+From: "Colin Nelson" <colin@orthros.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] jiri: init at unstable-2022-07-26
-Date: Fri, 06 Aug 2021 03:33:10 +0000
-Message-ID: <132847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] jiri: init at unstable-2021-06-15
+Date: Fri, 06 Aug 2021 03:33:11 +0000
+Message-ID: <132847.patch.cca57a40dc1a@nixpkgs.nixlore.dev>
+In-Reply-To: <132847@nixpkgs.nixlore.dev>
+References: <132847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132847/commits/cca57a40dc1aaa4581994b5166fb95ee97f6daba
 X-GitHub-Login: orthros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Adding the jiri tool to nixpkgs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132847
-base-commit: b51c6283517692ee28ed70208cf5d01484d9663b
+ .../version-management/jiri/default.nix       | 81 +++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100644 pkgs/applications/version-management/jiri/default.nix
+
+diff --git a/pkgs/applications/version-management/jiri/default.nix b/pkgs/applications/version-management/jiri/default.nix
+new file mode 100644
+index 000000000000..9ff5aedd4a1c
+--- /dev/null
++++ b/pkgs/applications/version-management/jiri/default.nix
+@@ -0,0 +1,81 @@
++{ stdenv
++, lib
++, fetchurl
++, fetchzip
++, unzip
++, autoPatchelfHook
++, version ? "unstable-2021-06-15"
++, sources ?
++  let
++    base = "https://chrome-infra-packages.appspot.com/dl/fuchsia/tools/jiri";
++    x86_64 = "amd64";
++    revision = "fcdfde57a8309823f6899264dd9c009a2e6fb01e";
++    version = "unstable-2021-06-15";
++  in
++  {
++    "${version}-x86_64-linux" = fetchurl {
++      name= "git_revision-${revision}.zip";
++      url = "${base}/linux-${x86_64}/+/git_revision:${revision}";
++      sha256 = "11f35gni1dzb5lvdy1dcx9zk0m5jb2bb9jmq2c8kx2brrhcdlzdv";
++    };
++    "${version}-x86_64-darwin" = fetchurl {
++      name= "git_revision-${revision}.zip";
++      url = "${base}/mac-${x86_64}/+/git_revision:${revision}";
++      sha256 = "c9dd2d345e91418a904094b4f0d64a0e872635c1aef6ed030c345632cf1cc626";
++    };
++  }
++}:
++
++assert version != null && version != "";
++assert sources != null && (builtins.isAttrs sources);
++
++stdenv.mkDerivation {
++  pname = "jiri";
++  inherit version;
++
++  src = sources."${version}-${stdenv.hostPlatform.system}" or (throw "unsupported version/system: ${version}/${stdenv.hostPlatform.system}");
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    unzip
++  ];
++
++  installPhase = ''
++    mkdir -p $out
++    cp -R * $out/
++    chmod +x $out/jiri
++  '';
++
++  unpackPhase = ''
++    mkdir -p $out
++    unzip -d $out $src
++  '';
++
++
++  libPath = lib.makeLibraryPath [ stdenv.cc.cc ];
++
++  dontStrip = true;
++
++  meta = with lib; {
++    homepage = "https://fuchsia.googlesource.com/jiri";
++    maintainers = with maintainers; [ orthros ];
++    description = "Jiri is a tool for multi-repo development.";
++    longDescription = ''
++      /jɪəri/ YEER-ee
++
++      “Jiri integrates repositories intelligently”
++
++      Jiri is a tool for multi-repo development. It supports:
++
++        syncing multiple local GIT repos with upstream,
++        capturing the current state of all local repos in a “snapshot”,
++        restoring local project state from a snapshot, and
++        facilitating sending change lists to Gerrit.
++        Jiri has an extensible plugin model, making it easy to create new sub-commands.
++
++        Jiri is open-source.
++    '';
++    license = licenses.bsd3;
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++  };
++}
