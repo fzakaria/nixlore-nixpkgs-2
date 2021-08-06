@@ -1,86 +1,30 @@
-From: "Jean-Paul Calderone" <exarkun@twistedmatrix.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.tubes: init at 0.2.0
-Date: Fri, 06 Aug 2021 23:11:30 +0000
-Message-ID: <132944.patch.6b44ecc27612@nixpkgs.nixlore.dev>
-In-Reply-To: <132944@nixpkgs.nixlore.dev>
-References: <132944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.twisted: 20.3.0 -> 21.7.0
+Date: Fri, 06 Aug 2021 23:15:01 +0000
+Message-ID: <132900.c894561756@nixpkgs.nixlore.dev>
+In-Reply-To: <132900@nixpkgs.nixlore.dev>
+References: <132900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132944/commits/6b44ecc2761238f660d31de2d2996f53bbbd5e05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132900#issuecomment-894561756
 X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  6 ++++
- .../python-modules/tubes/default.nix          | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/tubes/default.nix
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 50e52c9ec007..eb73580f7533 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3401,6 +3401,12 @@
-     githubId = 454695;
-     name = "Artur Taranchiev";
-   };
-+  exarkun = {
-+    email = "exarkun@twistedmatrix.com";
-+    github = "exarkun";
-+    githubId = 254565;
-+    name = "Jean-Paul Calderone";
-+  };
-   exfalso = {
-     email = "0slemi0@gmail.com";
-     github = "exfalso";
-diff --git a/pkgs/development/python-modules/tubes/default.nix b/pkgs/development/python-modules/tubes/default.nix
-new file mode 100644
-index 000000000000..3014adf10bf5
---- /dev/null
-+++ b/pkgs/development/python-modules/tubes/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildPythonPackage, fetchPypi, python
-+, characteristic, six, twisted
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tubes";
-+  version = "0.2.0";
-+
-+  src = fetchPypi {
-+    pname = "Tubes";
-+    inherit version;
-+    sha256 = "sha256:0sg1gg2002h1xsgxigznr1zk1skwmhss72dzk6iysb9k9kdgymcd";
-+  };
-+
-+  propagatedBuildInputs = [ characteristic six twisted ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} -m twisted.trial -j $NIX_BUILD_CORES tubes
-+  '';
-+
-+  pythonImportsCheck = [ "tubes" ];
-+
-+  meta = with lib; {
-+    description = "a data-processing and flow-control engine for event-driven programs";
-+    homepage    = "https://github.com/twisted/tubes";
-+    license     = licenses.mit;
-+    maintainers = with maintainers; [ exarkun ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9fc50a6d2fa3..3c21601b7872 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8855,6 +8855,8 @@ in {
- 
-   ttp = callPackage ../development/python-modules/ttp { };
- 
-+  tubes = callPackage ../development/python-modules/tubes { };
-+
-   tunigo = callPackage ../development/python-modules/tunigo { };
- 
-   tubeup = callPackage ../development/python-modules/tubeup { };
+> `python3Packages.klein` was already broken but now the tests fail earlier with:
+>
+> ```
+> builder for '/nix/store/kh4q0m6gwq0p0bvb3wmrn4hn6v5gds92-python3.9-klein-17.10.0.drv' failed with exit code 1; last 10 log lines:
+>       raise excValue.with_traceback(excTraceback)
+>     File "/nix/store/ivyddgcrkm01y46s9wg1mrhgmshb87hv-python3.9-klein-17.10.0/lib/python3.9/site-packages/klein/test/test_resource.py", line 13, in <module>
+>       from twisted.python.compat import _PY3, unicode
+>   builtins.ImportError: cannot import name '_PY3' from 'twisted.python.compat' (unknown location)
+> 
+>   klein.test.test_resource
+>   -------------------------------------------------------------------------------
+>   Ran 27 tests in 0.044s
+> 
+>   FAILED (errors=2, successes=25)
+> ```
+Okay.  I have a branch that upgrades klein, too, to deal with this.  It needs https://github.com/NixOS/nixpkgs/pull/132944 first though.
