@@ -1,90 +1,36 @@
-From: "Atkins Chang" <atkinschang@gmail.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kind: patch for correct kernal module path
-Date: Fri, 06 Aug 2021 14:12:36 +0000
-Message-ID: <132902.patch.303f9b6b4421@nixpkgs.nixlore.dev>
-In-Reply-To: <132902@nixpkgs.nixlore.dev>
-References: <132902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix kubebuilder
+Date: Fri, 06 Aug 2021 14:25:02 +0000
+Message-ID: <132903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132902/commits/303f9b6b4421f3cfcb20f77c1a0f7b11f32a9454
-X-GitHub-Login: AtkinsChang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132903
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Atkins Chang <atkinschang@gmail.com>
----
- pkgs/development/tools/kind/default.nix       |  5 ++
- .../tools/kind/kernel-module-path.patch       | 47 +++++++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/tools/kind/kernel-module-path.patch
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/kind/default.nix b/pkgs/development/tools/kind/default.nix
-index 88bc30943c38..e667238b9b09 100644
---- a/pkgs/development/tools/kind/default.nix
-+++ b/pkgs/development/tools/kind/default.nix
-@@ -13,6 +13,11 @@ buildGoModule rec {
-     sha256 = "sha256-pjg52ONseKNw06EOBzD6Elge+Cz+C3llPvjJPHkn1cw=";
-   };
- 
-+  patches = [
-+    # fix kernel module path used by kind
-+    ./kernel-module-path.patch
-+  ];
-+
-   vendorSha256 = "sha256-HiVdekSZrC/RkMSvcwm1mv6AE4bA5kayUsMdVCbckiE=";
- 
-   doCheck = false;
-diff --git a/pkgs/development/tools/kind/kernel-module-path.patch b/pkgs/development/tools/kind/kernel-module-path.patch
-new file mode 100644
-index 000000000000..833cd3388ec2
---- /dev/null
-+++ b/pkgs/development/tools/kind/kernel-module-path.patch
-@@ -0,0 +1,47 @@
-+diff --git a/pkg/cluster/internal/providers/common/getmodules.go b/pkg/cluster/internal/providers/common/getmodules.go
-+new file mode 100644
-+index 00000000..f42a883d
-+--- /dev/null
-++++ b/pkg/cluster/internal/providers/common/getmodules.go
-+@@ -0,0 +1,15 @@
-++package common
-++
-++import "os"
-++
-++const (
-++	fhsKernalModulePath = "/lib/modules"
-++	nixKernalModulePath = "/run/booted-system/kernel-modules/lib"
-++)
-++
-++func GetKernelModulePath() string {
-++	if _, err := os.Stat(nixKernalModulePath); !os.IsNotExist(err) {
-++		return nixKernalModulePath
-++	}
-++	return fhsKernalModulePath
-++}
-+diff --git a/pkg/cluster/internal/providers/docker/provision.go b/pkg/cluster/internal/providers/docker/provision.go
-+index 50161861..86d5b7b6 100644
-+--- a/pkg/cluster/internal/providers/docker/provision.go
-++++ b/pkg/cluster/internal/providers/docker/provision.go
-+@@ -242,7 +242,7 @@ func runArgsForNode(node *config.Node, clusterIPFamily config.ClusterIPFamily, n
-+ 		// (please don't depend on doing this though!)
-+ 		"--volume", "/var",
-+ 		// some k8s things want to read /lib/modules
-+-		"--volume", "/lib/modules:/lib/modules:ro",
-++		"--volume", fmt.Sprintf("%s:/lib/modules:ro", common.GetKernelModulePath()),
-+ 	},
-+ 		args...,
-+ 	)
-+diff --git a/pkg/cluster/internal/providers/podman/provision.go b/pkg/cluster/internal/providers/podman/provision.go
-+index 51dce486..3bc36b42 100644
-+--- a/pkg/cluster/internal/providers/podman/provision.go
-++++ b/pkg/cluster/internal/providers/podman/provision.go
-+@@ -205,7 +205,7 @@ func runArgsForNode(node *config.Node, clusterIPFamily config.ClusterIPFamily, n
-+ 		// dev: devices on the volume will be able to be used by processes within the container
-+ 		"--volume", fmt.Sprintf("%s:/var:suid,exec,dev", varVolume),
-+ 		// some k8s things want to read /lib/modules
-+-		"--volume", "/lib/modules:/lib/modules:ro",
-++		"--volume", fmt.Sprintf("%s:/lib/modules:ro", common.GetKernelModulePath()),
-+ 	},
-+ 		args...,
-+ 	)
+- The derivation is not building due to a mismatch on the sha256 sum
+- The derivation is building more binaries than needed
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132903
+base-commit: 87fa42c9378b29112875fa0beb85bb505a911315
