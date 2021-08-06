@@ -1,15 +1,27 @@
 From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sd-card: add armv7l rpi4 support, add extraRpiFirmwareConfig option
-Date: Fri, 06 Aug 2021 03:54:33 +0000
-Message-ID: <132677.r723959939@nixpkgs.nixlore.dev>
-In-Reply-To: <132677@nixpkgs.nixlore.dev>
-References: <132677@nixpkgs.nixlore.dev>
+Date: Fri, 06 Aug 2021 03:55:21 +0000
+Message-ID: <132677.rc683928615@nixpkgs.nixlore.dev>
+In-Reply-To: <132677.rc683928341@nixpkgs.nixlore.dev>
+References: <132677@nixpkgs.nixlore.dev> <132677.rc683928341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132677#pullrequestreview-723959939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132677#discussion_r683928615
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+> @@ -150,6 +150,15 @@ in
+> [...]
+> +    extraRpiFirmwareConfig = mkOption {
+> +      type = types.lines;
+> +      default = "";
+> +      description = ''
+> +        Extra options that will be appended to the <literal>/boot/firmware/config.txt</literal> file.
+> +        For possible values, see: https://www.raspberrypi.org/documentation/configuration/config-txt/
+> +      '';
+> +    };
+
+Otherwise LGTM
