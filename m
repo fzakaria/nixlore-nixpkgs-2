@@ -1,15 +1,27 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: init/migrate db in startup script
-Date: Fri, 06 Aug 2021 11:03:17 +0000
-Message-ID: <132882.c894183044@nixpkgs.nixlore.dev>
-In-Reply-To: <132882@nixpkgs.nixlore.dev>
-References: <132882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: init module
+Date: Fri, 06 Aug 2021 11:04:44 +0000
+Message-ID: <132841.rc684149351@nixpkgs.nixlore.dev>
+In-Reply-To: <132841.patch.0be783394fc0@nixpkgs.nixlore.dev>
+References: <132841@nixpkgs.nixlore.dev> <132841.patch.0be783394fc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132882#issuecomment-894183044
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132841#discussion_r684149351
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 tests have passed, but they seem to be empty?
+> diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    programs.bash.promptInit = mkIf cfg.enableBashIntegration ''
+> +      if [[ $TERM != "dumb" && (-z $INSIDE_EMACS || $INSIDE_EMACS == "vterm" || ''${STARSHIP_INSIDE_EMACS-no} != "no") ]]; then
+
+How is this `STARSHIP_INSIDE_EMACS` variable defined? Or what is it used for? `home-manager` doesn't have it.
