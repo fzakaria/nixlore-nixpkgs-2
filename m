@@ -1,22 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGo{Module,Package}: add `tags` argument
-Date: Fri, 06 Aug 2021 02:15:37 +0000
-Message-ID: <132190.rc683898836@nixpkgs.nixlore.dev>
-In-Reply-To: <132190.rc682674946@nixpkgs.nixlore.dev>
-References: <132190@nixpkgs.nixlore.dev> <132190.rc682674946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bottles: update version + bugfixes
+Date: Fri, 06 Aug 2021 02:43:53 +0000
+Message-ID: <132342.c893960808@nixpkgs.nixlore.dev>
+In-Reply-To: <132342@nixpkgs.nixlore.dev>
+References: <132342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132190#discussion_r683898836
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132342#issuecomment-893960808
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-> @@ -112,16 +112,6 @@ done
->  
->  Both `buildGoModule` and `buildGoPackage` can be tweaked to behave slightly differently, if the following attributes are used:
->  
-> -### `buildFlagsArray` and `buildFlags`: {#ex-goBuildFlags-noarray}
+**Reminder: Please review!**
 
-https://github.com/NixOS/nixpkgs/pull/132845
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
