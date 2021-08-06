@@ -1,15 +1,15 @@
-From: "tmountain" <tmountain@users.noreply.github.com>
+From: "jjthiessen" <jjthiessen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ags: init at 3.5.0.30
-Date: Wed, 14 Jul 2021 13:24:00 +0000
-Message-ID: <114190.closed.1626269040@nixpkgs.nixlore.dev>
-In-Reply-To: <114190@nixpkgs.nixlore.dev>
-References: <114190@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry pi4B: can't boot on usb+gpt with 4TB drive (all ok on 8G usbkey)
+Date: Fri, 06 Aug 2021 20:29:31 +0000
+Message-ID: <114157.c894502634@nixpkgs.nixlore.dev>
+In-Reply-To: <114157@nixpkgs.nixlore.dev>
+References: <114157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114190
-X-GitHub-Login: tmountain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114157#issuecomment-894502634
+X-GitHub-Login: jjthiessen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It's funny you say that, because I did the same thing (on July 4th or 5th :)).
