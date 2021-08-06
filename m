@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lepton-eda: 1.9.13-20201211 -> 1.9.16-20210731
-Date: Fri, 06 Aug 2021 10:01:21 +0000
-Message-ID: <132881.patch.d06fec649b4f@nixpkgs.nixlore.dev>
-In-Reply-To: <132881@nixpkgs.nixlore.dev>
-References: <132881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitea: init/migrate db in startup script
+Date: Fri, 06 Aug 2021 10:03:13 +0000
+Message-ID: <132882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132881/commits/d06fec649b4f00eebef0f6124d36c95d8b1a5641
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132882
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/lepton-eda/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/electronics/lepton-eda/default.nix b/pkgs/applications/science/electronics/lepton-eda/default.nix
-index 060909bdcb40..3e701dc93c4f 100644
---- a/pkgs/applications/science/electronics/lepton-eda/default.nix
-+++ b/pkgs/applications/science/electronics/lepton-eda/default.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lepton-eda";
--  version = "1.9.13-20201211";
-+  version = "1.9.16-20210731";
- 
-   src = fetchurl {
-     url = "https://github.com/lepton-eda/lepton-eda/releases/download/${version}/lepton-eda-${builtins.head (lib.splitString "-" version)}.tar.gz";
--    sha256 = "sha256-9Be3FBWnZU2M5aNQwi3N8M81e0S7n46mwWQh1mrK4Z8=";
-+    sha256 = "sha256-xdJ11M4RXNF6ePZD6Y+/DUdO21AFLbydZcq9nWg0+Yk=";
-   };
- 
-   nativeBuildInputs = [ pkg-config makeWrapper texinfo autoreconfHook ];
+See https://github.com/NixOS/nixpkgs/pull/132878#issuecomment-894147357
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132882
+base-commit: 9994d6d607a711f45fd62e192fac240c92b41d3e
