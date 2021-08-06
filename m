@@ -1,72 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Graylog: 3.3.9 -> 3.3.14 (after reverting bump to 4.x version)
-Date: Fri, 06 Aug 2021 15:19:04 +0000
-Message-ID: <132907.c894332475@nixpkgs.nixlore.dev>
-In-Reply-To: <132907@nixpkgs.nixlore.dev>
-References: <132907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: init module
+Date: Fri, 06 Aug 2021 15:21:13 +0000
+Message-ID: <132841.rc684318138@nixpkgs.nixlore.dev>
+In-Reply-To: <132841.rc684149351@nixpkgs.nixlore.dev>
+References: <132841@nixpkgs.nixlore.dev> <132841.rc684149351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132907#issuecomment-894332475
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132841#discussion_r684318138
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132907` at 7f6512e5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    programs.bash.promptInit = mkIf cfg.enableBashIntegration ''
+> +      if [[ $TERM != "dumb" && (-z $INSIDE_EMACS || $INSIDE_EMACS == "vterm" || ''${STARSHIP_INSIDE_EMACS-no} != "no") ]]; then
 
-  1 package built successfully:
+> Perhaps a better approach would be to just always use a variable like starship-inside-emacs, and allow users to manually control things with further config that way?
 
-- graylog
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/graylog/default.nix:20:3:
-```
-   |
-20 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/misc/graylog/default.nix:29:5:
-```
-   |
-29 |     license     = licenses.gpl3;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 132907` at 7f6512e5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- graylog
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/graylog/default.nix:20:3:
-```
-   |
-20 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/misc/graylog/default.nix:29:5:
-```
-   |
-29 |     license     = licenses.gpl3;
-   |     ^
-```
+Yeah, it might be better. But then we need to make/rename this variable to something more generic and have to make sure that users are able to insert their code before this init is executed. And I'd leave this emacs machinery anyway, because it's a good default. Otherwise everyone who uses emacs will have to insert his code to init.
