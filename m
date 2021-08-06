@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "critbase" <critbase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-08-05 -> 2021-08-06
+Subject: yabridge 32-bit bitbridge support
 Date: Fri, 06 Aug 2021 20:39:18 +0000
-Message-ID: <132912.c894506991@nixpkgs.nixlore.dev>
-In-Reply-To: <132912@nixpkgs.nixlore.dev>
-References: <132912@nixpkgs.nixlore.dev>
+Message-ID: <132935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132912#issuecomment-894506991
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132935
+X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The current version of [yabridge packaged](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/audio/yabridge/default.nix) doesn't build support for the bitbridge that allows for running 32 bit VST plugins. Information on building that is on the [project README](https://github.com/robbert-vdh/yabridge#32-bit-bitbridge).
+Basically, what's necessary is to make sure that the 32 bit versions of `boost` and `libxcb` are installed, and adding a meson flag.
+It didn't end up being that simple when I tried adding it myself by just adding the 32 bit dependencies to buildInputs and the meson flag; I got a vague error about meson being unable to find boost_filesystem.
 
-  1 package built:
+paging the maintainer of the package: @kira-bruneau
 
-- exploitdb
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132935
