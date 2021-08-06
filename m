@@ -1,13 +1,13 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] java-language-server: init at 0.2.38
-Date: Fri, 06 Aug 2021 00:02:36 +0000
-Message-ID: <131262.rc683859633@nixpkgs.nixlore.dev>
+Date: Fri, 06 Aug 2021 08:41:20 +0000
+Message-ID: <131262.rc684061617@nixpkgs.nixlore.dev>
 In-Reply-To: <131262.rc683513658@nixpkgs.nixlore.dev>
 References: <131262@nixpkgs.nixlore.dev> <131262.rc683513658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131262#discussion_r683859633
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131262#discussion_r684061617
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ hqurve ];
 > +    platforms = concatLists (with platforms; [ linux darwin windows ]);
 
-Should I replace it although `platforms.all` contains platforms like `x86_64-redox` while none of `platforms.{linux,darwin,windows}` doesn't? (ie `platforms.all` is a strict superset of `with platforms; linux ++ darwin ++ windows`)
+platforms is mostly about hydra and normally means linux+darwin+windows. If you are on redox probably 98% of the things in nixpkgs could be broken. If the platform becomes more popular it will have more fixes, correct platforms, marked brokens.
