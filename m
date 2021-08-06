@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Refactor alsa-project programs
-Date: Fri, 06 Aug 2021 12:47:03 +0000
-Message-ID: <126440.c894235553@nixpkgs.nixlore.dev>
-In-Reply-To: <126440@nixpkgs.nixlore.dev>
-References: <126440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] dwm: restored config patch interface
+Date: Fri, 06 Aug 2021 14:01:44 +0000
+Message-ID: <126139.merged.1628258504@nixpkgs.nixlore.dev>
+In-Reply-To: <126139@nixpkgs.nixlore.dev>
+References: <126139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126440#issuecomment-894235553
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126139
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/missing-alsa-headers-in-custom-package/14425/4
+Merged into release-21.05 as 9582db8df4bdab019ed18b9b20c8b8300ac447d2.
