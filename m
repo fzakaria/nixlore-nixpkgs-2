@@ -1,19 +1,19 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clojure: 1.10.3.855 -> 1.10.3.933
-Date: Fri, 06 Aug 2021 19:09:03 +0000
-Message-ID: <131960.c894463329@nixpkgs.nixlore.dev>
+Date: Fri, 06 Aug 2021 19:12:30 +0000
+Message-ID: <131960.c894465202@nixpkgs.nixlore.dev>
 In-Reply-To: <131960@nixpkgs.nixlore.dev>
 References: <131960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131960#issuecomment-894463329
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131960#issuecomment-894465202
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I know, it's only the `-T` flag
+> As a personal preference, I prefer to have older versions, but more tested. But you can, of course, disagree with me, and that's fine
 
-> Because if it is the second case, I don't think what I did was wrong.
+I think that `unstable` should have the most up-to-date packages, while stable should have stable, tested versions. Maybe my early attempt to backport this change to 21.05 was a mistake, but the act of bumping itself should be fine.
 
-Not at all! Apologies if my comment sounds negative, not my intention. I really appreciate your work on nix. As a personal preference, I prefer to have older versions, but more tested. But you can, of course, disagree with me, and that's fine
+And it is important to bump early so we get those bugs faster too. At least, those are my 2c.
