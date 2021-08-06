@@ -1,35 +1,32 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nixos/devmon: add systemd service"
-Date: Fri, 06 Aug 2021 05:45:16 +0000
-Message-ID: <132853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nixos/devmon: add systemd service"
+Date: Fri, 06 Aug 2021 05:45:17 +0000
+Message-ID: <132853.patch.8b167a0c110b@nixpkgs.nixlore.dev>
+In-Reply-To: <132853@nixpkgs.nixlore.dev>
+References: <132853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132853/commits/8b167a0c110bd7c89aba0fa6e75d0d139362ddb3
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The mentioned commit creates a "devmon@multi-user.service" service which serves no purpose.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 1db44c4ff12dfe2e6e825e7e018cc10fc8467fa1.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132853
-base-commit: 40e993b620bfce794150a01c8fc50eb4a4cbb64a
+ nixos/modules/programs/udevil.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/nixos/modules/programs/udevil.nix b/nixos/modules/programs/udevil.nix
+index 25975d88ec86..ba5670f9dfe9 100644
+--- a/nixos/modules/programs/udevil.nix
++++ b/nixos/modules/programs/udevil.nix
+@@ -10,8 +10,5 @@ in {
+ 
+   config = mkIf cfg.enable {
+     security.wrappers.udevil.source = "${lib.getBin pkgs.udevil}/bin/udevil";
+-
+-    systemd.packages = [ pkgs.udevil ];
+-    systemd.services."devmon@".wantedBy = [ "multi-user.target" ];
+   };
+ }
