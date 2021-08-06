@@ -1,27 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tdesktop: fix calls and voice chat and clean up tg_owt
-Date: Fri, 06 Aug 2021 07:57:20 +0000
-Message-ID: <130827.rc684029263@nixpkgs.nixlore.dev>
-In-Reply-To: <130827.rc683898818@nixpkgs.nixlore.dev>
-References: <130827@nixpkgs.nixlore.dev> <130827.rc683898818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deltachat-desktop: init at unstable-2021-08-04
+Date: Fri, 06 Aug 2021 10:58:34 +0000
+Message-ID: <130561.rc684146135@nixpkgs.nixlore.dev>
+In-Reply-To: <130561.patch.4d9ddc3eebd3@nixpkgs.nixlore.dev>
+References: <130561@nixpkgs.nixlore.dev> <130561.patch.4d9ddc3eebd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130827#discussion_r684029263
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130561#discussion_r684146135
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-> @@ -46,22 +46,33 @@ in mkDerivation rec {
+> diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
+> @@ -33,11 +46,17 @@ stdenv.mkDerivation rec {
 > [...]
-> -  nativeBuildInputs = [ pkg-config cmake ninja python3 wrapGAppsHook wrapQtAppsHook removeReferencesTo ];
-> +  nativeBuildInputs = [
-> +    pkg-config cmake ninja python3 wrapGAppsHook wrapQtAppsHook
-> +    extra-cmake-modules
 > +  ];
 >  
 >    buildInputs = [
->      qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu lz4 xxHash
+>      openssl
+>      sqlite
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    CoreFoundation
+> +    libiconv
 
-#132860
+I would prefer libiconv after Security, as security is a framework.
