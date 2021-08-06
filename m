@@ -1,33 +1,63 @@
-From: "edlimerkaj" <edlimerkaj@users.noreply.github.com>
+From: "Edli Merkaj" <edli.merkaj@identinet.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Bump version kubernetes split yaml 0.3.0
-Date: Fri, 06 Aug 2021 12:34:24 +0000
-Message-ID: <132893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kubernetes-split-yaml: init at 0.3.0
+Date: Fri, 06 Aug 2021 12:34:25 +0000
+Message-ID: <132893.patch.59a4378960ca@nixpkgs.nixlore.dev>
+In-Reply-To: <132893@nixpkgs.nixlore.dev>
+References: <132893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132893/commits/59a4378960ca6cde6395dc526d9956704289e729
 X-GitHub-Login: edlimerkaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132893
-base-commit: 612a8fa189dd1a9499d1c12d2b0d0bc3cf5b8969
+ .../tools/kubernetes-split-yaml/default.nix   | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/tools/kubernetes-split-yaml/default.nix
+
+diff --git a/pkgs/development/tools/kubernetes-split-yaml/default.nix b/pkgs/development/tools/kubernetes-split-yaml/default.nix
+new file mode 100644
+index 000000000000..f301db4f9b66
+--- /dev/null
++++ b/pkgs/development/tools/kubernetes-split-yaml/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "kubernetes-split-yaml";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "mogensen";
++    repo = "kubernetes-split-yaml";
++    rev = "v${version}";
++    sha256 = "0b6ivmznbslcqp780v91qc7mrgydzkhf8jbjlwdn1k8rffkwynnd";
++  };
++
++  subPackages = ["."];
++
++  vendorSha256 = "0gxvzz5mx84jpanpp9cv7hv1h2j6w4zy42h4wb1zxlidafx3x95x";
++
++  meta = with lib; {
++    description = "Split the 'giant yaml file' into one file pr kubernetes resource";
++    license = licenses.mit;
++    maintainers = with maintainers; [ edlimerkaj ];
++    homepage = "https://github.com/mogensen/kubernetes-split-yaml";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed1329180b20..693cef6cc3e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25288,6 +25288,8 @@ in
+ 
+   kubernetes-helm = callPackage ../applications/networking/cluster/helm { };
+ 
++  kubernetes-split-yaml = callPackage ../development/tools/kubernetes-split-yaml { };
++
+   wrapHelm = callPackage ../applications/networking/cluster/helm/wrapper.nix { };
+ 
+   kubernetes-helm-wrapped = wrapHelm kubernetes-helm {};
