@@ -1,15 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/plasma5: make it run using systemd and wayland
-Date: Fri, 06 Aug 2021 12:21:55 +0000
-Message-ID: <117102.c894222887@nixpkgs.nixlore.dev>
+Date: Fri, 06 Aug 2021 14:32:41 +0000
+Message-ID: <117102.c894303128@nixpkgs.nixlore.dev>
 In-Reply-To: <117102@nixpkgs.nixlore.dev>
 References: <117102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117102#issuecomment-894222887
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117102#issuecomment-894303128
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW my session does not die on me when I do `nixos-rebuild test` on wayland with this PR and the runUsingSystemd option enabled on top of current nixos-unstable (5a82107).
+> on top of current nixos-unstable ([5a82107](https://github.com/NixOS/nixpkgs/commit/5a82107589e6ba78a14b9a00c9ba268f1329a13f)).
+
+I just thought I'd add that 5a82107 uses Plasma 5.21.5 (not 5.22.4, which was merged just *after* nixos-unstable started updating)
