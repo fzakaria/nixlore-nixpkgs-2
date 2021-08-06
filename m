@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains: Fix update.pl script for MPS and update
-Date: Fri, 06 Aug 2021 20:48:07 +0000
-Message-ID: <132043.merged.1628282887@nixpkgs.nixlore.dev>
-In-Reply-To: <132043@nixpkgs.nixlore.dev>
-References: <132043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] github-runner: 2.278.0 -> 2.279.0
+Date: Fri, 06 Aug 2021 20:48:27 +0000
+Message-ID: <131936.merged.1628282907@nixpkgs.nixlore.dev>
+In-Reply-To: <131936@nixpkgs.nixlore.dev>
+References: <131936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132043
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131936
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7f3f0f0bf0c0079fe8f4b662e269d90f46908cf.
+Merged into release-21.05 as 04cd79393b19979453efc9509397f35673eca826.
