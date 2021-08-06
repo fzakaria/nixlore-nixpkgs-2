@@ -1,22 +1,34 @@
-From: "luna-spirito" <luna-spirito@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: add smartcard support through opensc
-Date: Fri, 06 Aug 2021 19:40:01 +0000
-Message-ID: <132797.rc684465300@nixpkgs.nixlore.dev>
-In-Reply-To: <132797.rc684440943@nixpkgs.nixlore.dev>
-References: <132797@nixpkgs.nixlore.dev> <132797.rc684440943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yq-go: 4.6.3 -> 4.11.2
+Date: Fri, 06 Aug 2021 19:51:22 +0000
+Message-ID: <132926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132797#discussion_r684465300
-X-GitHub-Login: luna-spirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132926
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -49,6 +49,7 @@ let
->        gssSupport = browser.gssSupport or false;
->        alsaSupport = browser.alsaSupport or false;
->        pipewireSupport = browser.pipewireSupport or false;
-> +      useOpenscPkcs11 = cfg.useOpenscPkcs11 or false;
+###### Motivation for this change
+Closes #132925
 
-In theory yes, but, as far as I know, no one uses other methods on practice. For example, "PKCS #11" plugin provided by Estonian government already assumes that OpenSC is installed on the system and is in PATH.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132926
+base-commit: cc455c004a60e1d65a0fb86ad6cc76168c6bb4d5
