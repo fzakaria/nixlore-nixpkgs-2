@@ -1,36 +1,27 @@
-From: "Edli Merkaj" <edli.merkaj@identinet.io>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add edlimerkaj
-Date: Fri, 06 Aug 2021 12:34:26 +0000
-Message-ID: <132893.patch.29b2389c790e@nixpkgs.nixlore.dev>
-In-Reply-To: <132893@nixpkgs.nixlore.dev>
-References: <132893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump version kubernetes split yaml 0.3.0
+Date: Fri, 06 Aug 2021 12:37:52 +0000
+Message-ID: <132893.rc684201447@nixpkgs.nixlore.dev>
+In-Reply-To: <132893.patch.59a4378960ca@nixpkgs.nixlore.dev>
+References: <132893@nixpkgs.nixlore.dev> <132893.patch.59a4378960ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132893/commits/29b2389c790e7ac0ab056a4183f903b366ab32cf
-X-GitHub-Login: edlimerkaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132893#discussion_r684201447
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/development/tools/kubernetes-split-yaml/default.nix b/pkgs/development/tools/kubernetes-split-yaml/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  subPackages = ["."];
+> +
+> +  vendorSha256 = "0gxvzz5mx84jpanpp9cv7hv1h2j6w4zy42h4wb1zxlidafx3x95x";
+> +
+> +  meta = with lib; {
+> +    description = "Split the 'giant yaml file' into one file pr kubernetes resource";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ "edlimerkaj" ];
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f6d07ac77a81..4a5b62752162 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3007,6 +3007,13 @@
-     githubId = 761151;
-     name = "Eduardo Sánchez Muñoz";
-   };
-+  edlimerkaj = {
-+      name = "Edli Merkaj";
-+      email = "edli.merkaj@identinet.io";
-+      github = "edlimerkaj";
-+      githubId = 71988351;
-+  };
-+
-   eduarrrd = {
-     email = "e.bachmakov@gmail.com";
-     github = "eduarrrd";
+You need to add yourself to maintainers-list e.g like I did in https://github.com/NixOS/nixpkgs/pull/112322/commits/a3141361cbfc53ca2c45f37a59cf1de83a19d9ef. Then to this without the quotes.
