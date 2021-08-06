@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Haunt update
-Date: Fri, 06 Aug 2021 06:37:45 +0000
-Message-ID: <132856.rc683984342@nixpkgs.nixlore.dev>
-In-Reply-To: <132856.patch.9571253f58df@nixpkgs.nixlore.dev>
-References: <132856@nixpkgs.nixlore.dev> <132856.patch.9571253f58df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.12.17 -> 0.12.18
+Date: Fri, 06 Aug 2021 06:37:55 +0000
+Message-ID: <132857.c894038411@nixpkgs.nixlore.dev>
+In-Reply-To: <132857@nixpkgs.nixlore.dev>
+References: <132857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132856#discussion_r683984342
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132857#issuecomment-894038411
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +  meta = with lib; {
-> +    homepage    = "https://www.gnu.org/software/guile/";
-> +    description = "Embeddable Scheme implementation";
-> +    license     = licenses.lgpl3Plus;
-> +    maintainers = with maintainers; [ ludo lovek323 vrthra ];
-> +    platforms   = platforms.all;
-> +
-> +    longDescription = ''
-
-```suggestion
-    platforms   = platforms.all;
-    longDescription = ''
-```
+Nothing remarkable here.
