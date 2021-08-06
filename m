@@ -1,65 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/48] python3Packages.types-pytz: init at 2021.1.0
-Date: Fri, 06 Aug 2021 23:18:03 +0000
-Message-ID: <132946.patch.606e53dc8504@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/48] python3Packages.homematicip: 1.0.0 -> 1.0.1
+Date: Fri, 06 Aug 2021 23:18:04 +0000
+Message-ID: <132946.patch.16cb8cb7294e@nixpkgs.nixlore.dev>
 In-Reply-To: <132946@nixpkgs.nixlore.dev>
 References: <132946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/606e53dc8504acece7d430a2deb9b93b2a4ddd86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946/commits/16cb8cb7294e4252b8169d2431c434d51324baed
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/types-pytz/default.nix     | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-pytz/default.nix
+ pkgs/development/python-modules/homematicip/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-pytz/default.nix b/pkgs/development/python-modules/types-pytz/default.nix
-new file mode 100644
-index 000000000000..2fc5cc0d4503
---- /dev/null
-+++ b/pkgs/development/python-modules/types-pytz/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "types-pytz";
-+  version = "2021.1.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0hzjz6wgzfyybcfli4rpmfxk49cn6x3slbs2xdmlnckvlahs5pxd";
-+  };
-+
-+  # Modules doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pytz-stubs" ];
-+
-+  meta = with lib; {
-+    description = "Typing stubs for pytz";
-+    homepage = "https://github.com/python/typeshed";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 80fec6354089..f319bc8a7815 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8879,6 +8879,8 @@ in {
+diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
+index c8cc21278b66..9c15cecf5ef3 100644
+--- a/pkgs/development/python-modules/homematicip/default.nix
++++ b/pkgs/development/python-modules/homematicip/default.nix
+@@ -16,14 +16,14 @@
  
-   types-decorator = callPackage ../development/python-modules/types-decorator { };
+ buildPythonPackage rec {
+   pname = "homematicip";
+-  version = "1.0.0";
++  version = "1.0.1";
+   disabled = pythonOlder "3.6";
  
-+  types-pytz = callPackage ../development/python-modules/types-pytz { };
-+
-   types-requests = callPackage ../development/python-modules/types-requests { };
+   src = fetchFromGitHub {
+     owner = "coreGreenberet";
+     repo = "homematicip-rest-api";
+     rev = version;
+-    sha256 = "0bgvrjcf10kiqqkbl56sxx3jydd722b08q2j9c8sxpk0qdrmrinv";
++    sha256 = "sha256-AvZfcFvtn90FXJ8iRpNE2qNMYLYrXNSnDPfuh7IK3ck=";
+   };
  
-   typesentry = callPackage ../development/python-modules/typesentry { };
+   propagatedBuildInputs = [
+@@ -53,6 +53,7 @@ buildPythonPackage rec {
+     "test_pluggable_switch_measuring"
+     "test_rotary_handle_sensor"
+     "test_security_group"
++    "test_security_zone"
+     "test_shutter_device"
+     "test_smoke_detector"
+     "test_switching_group"
