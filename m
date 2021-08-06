@@ -1,17 +1,15 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia driver build failure on 21.05
-Date: Fri, 06 Aug 2021 09:45:05 +0000
-Message-ID: <132840.c894141786@nixpkgs.nixlore.dev>
-In-Reply-To: <132840@nixpkgs.nixlore.dev>
-References: <132840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.14.5 -> 1.14.6
+Date: Fri, 06 Aug 2021 09:46:57 +0000
+Message-ID: <132878.c894142778@nixpkgs.nixlore.dev>
+In-Reply-To: <132878@nixpkgs.nixlore.dev>
+References: <132878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132840#issuecomment-894141786
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132878#issuecomment-894142778
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eadwu Thanks! Looks like they've already agreed on a patch for this: https://gist.github.com/joanbm/4a9d392e6f2d45c93ef434bda78174e5. I'll set aside some time to learn how the nvidia package works and figure out how to patch it downstream this weekend.
-
-@vcunat Hrm, it does look like it. If that's the nixos stance on this we should at least document this isn't supported, remove the nvidia package from `linuxPackages_latest` or put it behind a force flag or something. I also think maintaining a separate project to patch the driver whenever this happens looks totally doable, considering that others are already writing such patches :)
+I'm not quite sure about the error from the failing test. `Error 1146: Table 'gitea.repository' doesn't exist` looks more like the db wasn't properly set up, not sure if that's an issue in Gitea itself or with the test. It looks a bit like the test is trying to sync the hooks before the db was seeded?
