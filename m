@@ -1,33 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python39Packages.pytest-mockservers,python39Packages.pytest-resource-path: move pytest to buildInputs
-Date: Sat, 07 Aug 2021 20:50:58 +0000
-Message-ID: <133049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python39Packages.pytest-mockservers: move pytest to buildInputs
+Date: Sat, 07 Aug 2021 20:50:59 +0000
+Message-ID: <133049.patch.3886eed32cbf@nixpkgs.nixlore.dev>
+In-Reply-To: <133049@nixpkgs.nixlore.dev>
+References: <133049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133049/commits/3886eed32cbfae19d04f4b5f63cc4047092eef9b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133049
-base-commit: d85ded6d1817c4436556669e397ce6e531799d1d
+ .../python-modules/pytest-mockservers/default.nix            | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pytest-mockservers/default.nix b/pkgs/development/python-modules/pytest-mockservers/default.nix
+index 6de88632027f..4022befcb14d 100644
+--- a/pkgs/development/python-modules/pytest-mockservers/default.nix
++++ b/pkgs/development/python-modules/pytest-mockservers/default.nix
+@@ -31,9 +31,12 @@ buildPythonPackage rec {
+     poetry-core
+   ];
+ 
++  buildInputs = [
++    pytest
++  ];
++
+   propagatedBuildInputs = [
+     aiohttp
+-    pytest
+     pytest-asyncio
+   ];
+ 
