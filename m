@@ -1,39 +1,37 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] writefreely: buildFlagsArray -> ldflags, tags
-Date: Sat, 07 Aug 2021 05:03:45 +0000
-Message-ID: <132973.patch.de4743241fd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] node-problem-detector: buildFlags{,Array} -> ldflags, tags
+Date: Sat, 07 Aug 2021 05:03:46 +0000
+Message-ID: <132973.patch.b0f7b71577b4@nixpkgs.nixlore.dev>
 In-Reply-To: <132973@nixpkgs.nixlore.dev>
 References: <132973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132973/commits/de4743241fd2ad3c0c1822855d22865f989934d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132973/commits/b0f7b71577b4513abad088fc66e339d7a87005db
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+also remove `-mod vendor` as it is the default with `buildGoModule`
 ---
- pkgs/applications/misc/writefreely/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/cluster/node-problem-detector/default.nix    | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/writefreely/default.nix b/pkgs/applications/misc/writefreely/default.nix
-index 5f38d405cb82..50faa50c0edf 100644
---- a/pkgs/applications/misc/writefreely/default.nix
-+++ b/pkgs/applications/misc/writefreely/default.nix
-@@ -17,12 +17,12 @@ buildGoModule rec {
+diff --git a/pkgs/applications/networking/cluster/node-problem-detector/default.nix b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
+index e53a9c39ea7e..0d23e94879a8 100644
+--- a/pkgs/applications/networking/cluster/node-problem-detector/default.nix
++++ b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
+@@ -28,11 +28,9 @@ buildGoModule rec {
  
-   preBuild = ''
-     make assets
--    export buildFlagsArray=(
--      "-ldflags=-s -w -X github.com/writeas/writefreely.softwareVer=${version}"
--      "-tags='sqlite'"
--    )
-   '';
+   buildInputs = lib.optionals stdenv.isLinux [ systemd ];
  
-+  ldflags = [ "-s" "-w" "-X github.com/writeas/writefreely.softwareVer=${version}" ];
-+
-+  tags = [ "sqlite" ];
-+
-   subPackages = [ "cmd/writefreely" ];
+-  buildFlags = "-mod vendor" +
+-    lib.optionalString stdenv.isLinux " -tags journald";
++  tags = lib.optionals stdenv.isLinux [ "journald" ];
  
-   meta = with lib; {
+-  buildFlagsArray = [
+-    "-ldflags="
++  ldflags = [
+     "-X k8s.io/${pname}/pkg/version.version=v${version}"
+   ];
+ 
