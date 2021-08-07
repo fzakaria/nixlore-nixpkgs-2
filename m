@@ -1,22 +1,27 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PHP xsl extension broken
-Date: Sat, 07 Aug 2021 03:31:28 +0000
-Message-ID: <125264.c894598150@nixpkgs.nixlore.dev>
-In-Reply-To: <125264@nixpkgs.nixlore.dev>
-References: <125264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: init at 1.10.2
+Date: Sat, 07 Aug 2021 19:02:17 +0000
+Message-ID: <125466.rc684666782@nixpkgs.nixlore.dev>
+In-Reply-To: <125466.rc644692091@nixpkgs.nixlore.dev>
+References: <125466@nixpkgs.nixlore.dev> <125466.rc644692091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125264#issuecomment-894598150
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125466#discussion_r684666782
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whats your config for installing it?  I got same error when installing using:
-(php.withExtensions ({ all, ... }: with all; [ xsl ]))
-but it works for me when using:
-(php.withExtensions ({ enabled, all }: enabled ++ [ all.xsl ]))
+> diff --git a/pkgs/applications/misc/hydra/default.nix b/pkgs/applications/misc/hydra/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  vendorSha256 = "1ba2g2fzhpml5b8kz2y15ng83l7884mzn6rl1qj4dlwz6vhhx6qq";
+> +
+> +  subPackages = [ "." ];
+> +
+> +  buildFlags = [ "-tags sqlite" ];
+> +
+> +  doCheck = false;
 
-code is from https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/php.section.md
-
-My problem is composer is not finding xsl, and the error message suggests its not loading the same ini files as cmdline php somehow.
+@CMCDragonkai Please address @SuperSandro2000's review request - check if the tests don't fail, and if they do and you can't make them succeed, write a comment above `doCheck = false;` explaining what's wrong.
