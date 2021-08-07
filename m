@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] isso: added generation of javascript files, added module
-Date: Sat, 07 Aug 2021 16:02:57 +0000
-Message-ID: <132974.rc684649195@nixpkgs.nixlore.dev>
-In-Reply-To: <132974.patch.86296623c678@nixpkgs.nixlore.dev>
-References: <132974@nixpkgs.nixlore.dev> <132974.patch.86296623c678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] home-assistant: 2021.7.4 -> 2021.8.3
+Date: Sat, 07 Aug 2021 16:03:14 +0000
+Message-ID: <132946.merged.1628352194@nixpkgs.nixlore.dev>
+In-Reply-To: <132946@nixpkgs.nixlore.dev>
+References: <132946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132974#discussion_r684649195
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132946
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/isso.nix b/nixos/modules/services/web-apps/isso.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +        type = types.lines;
-> +        default = "";
-> +      };
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.etc."isso.conf".text = ''
-
-It's better to pass `-c ${cfgfile}` rather than enforcing `/etc/isso.conf` IMHO.
+Merged into master as f876686dea082939b8ecbf00a4ac74fe40d2f2d8.
