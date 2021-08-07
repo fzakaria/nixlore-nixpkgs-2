@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python application spends 5s on importing modules: it doesn't attempt to load pyc files
-Date: Sat, 07 Aug 2021 01:46:15 +0000
-Message-ID: <132023.c894587362@nixpkgs.nixlore.dev>
-In-Reply-To: <132023@nixpkgs.nixlore.dev>
-References: <132023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.6.0 -> 3.9.0
+Date: Sat, 07 Aug 2021 02:08:07 +0000
+Message-ID: <131979.c894590516@nixpkgs.nixlore.dev>
+In-Reply-To: <131979@nixpkgs.nixlore.dev>
+References: <131979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132023#issuecomment-894587362
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131979#issuecomment-894590516
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> numberstation on my Pinephone
-
-running NixOS on a pinephone? awesome! :)
+3.9.1 is out
