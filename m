@@ -1,23 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.envisage: unbreak package by adding setuptools dependency
-Date: Sat, 07 Aug 2021 17:25:36 +0000
-Message-ID: <132919.rc684657672@nixpkgs.nixlore.dev>
-In-Reply-To: <132919.rc684474880@nixpkgs.nixlore.dev>
-References: <132919@nixpkgs.nixlore.dev> <132919.rc684474880@nixpkgs.nixlore.dev>
+Subject: Re: KDE's Mouse Settings Lost in unstable-small
+Date: Sat, 07 Aug 2021 17:28:00 +0000
+Message-ID: <132890.c894682314@nixpkgs.nixlore.dev>
+In-Reply-To: <132890@nixpkgs.nixlore.dev>
+References: <132890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132919#discussion_r684657672
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132890#issuecomment-894682314
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/envisage/default.nix b/pkgs/development/python-modules/envisage/default.nix
-> @@ -15,7 +15,7 @@ buildPythonPackage rec {
->      sha256 = "0zrxlq4v3091727vf10ngc8418sp26raxa8q83i4h0sydfkh2dic";
->    };
->  
-> -  propagatedBuildInputs = [ traits apptools ];
-> +  propagatedBuildInputs = [ traits apptools setuptools ];
-
-I've filed a Nixpkgs bug (#133032) for reference -- might look into it next week or so if I get a chance.
+Ping @ttuegel @nyanloutre
