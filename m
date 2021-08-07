@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.39.0 -> 0.39.1
-Date: Fri, 06 Aug 2021 23:44:01 +0000
-Message-ID: <132493.c894568408@nixpkgs.nixlore.dev>
-In-Reply-To: <132493@nixpkgs.nixlore.dev>
-References: <132493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray: 4.41.0 -> 4.41.1
+Date: Sat, 07 Aug 2021 01:08:28 +0000
+Message-ID: <132306.c894582893@nixpkgs.nixlore.dev>
+In-Reply-To: <132306@nixpkgs.nixlore.dev>
+References: <132306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132493#issuecomment-894568408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132306#issuecomment-894582893
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+someone updated it
