@@ -1,27 +1,33 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.loca: init at 2.0.1
-Date: Sat, 07 Aug 2021 02:31:45 +0000
-Message-ID: <132863.rc684571940@nixpkgs.nixlore.dev>
-In-Reply-To: <132863.rc684058562@nixpkgs.nixlore.dev>
-References: <132863@nixpkgs.nixlore.dev> <132863.rc684058562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] treewide: buildFlagsArray -> ldflags, tags
+Date: Sat, 07 Aug 2021 02:31:48 +0000
+Message-ID: <132959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132863#discussion_r684571940
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132959
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/loca/default.nix b/pkgs/development/python-modules/loca/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchFromSourcehut {
-> +    owner = "~cnx";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "1l6jimw3wd81nz1jrzsfw1zzsdm0jm998xlddcqaq0h38sx69w8g";
-> +  };
-> +
-> +  doCheck = false;
+###### Motivation for this change
 
-Done!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132959
+base-commit: 3fb8895514b85bc13acab06282d994e67f898817
