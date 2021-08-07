@@ -1,38 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diskonaut: disable checks on darwin
-Date: Sat, 07 Aug 2021 05:57:00 +0000
-Message-ID: <132978.patch.af403a446506@nixpkgs.nixlore.dev>
-In-Reply-To: <132978@nixpkgs.nixlore.dev>
-References: <132978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imv: 4.2.0 -> 4.3.0
+Date: Sat, 07 Aug 2021 06:09:10 +0000
+Message-ID: <132957.merged.1628316550@nixpkgs.nixlore.dev>
+In-Reply-To: <132957@nixpkgs.nixlore.dev>
+References: <132957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132978/commits/af403a446506492cbc45f835090ffc59071e8cfb
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132957
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diskonaut/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/diskonaut/default.nix b/pkgs/tools/misc/diskonaut/default.nix
-index 058a0d1ad6f4..b0bd95d6252c 100644
---- a/pkgs/tools/misc/diskonaut/default.nix
-+++ b/pkgs/tools/misc/diskonaut/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{ lib, stdenv, rustPlatform, fetchFromGitHub }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "diskonaut";
-@@ -13,6 +13,9 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "10jrcy8m9ll4136ghq3fhmnphd9g3rw863x708vm17n44kgdxyab";
- 
-+  # 1 passed; 44 failed https://hydra.nixos.org/build/148943783/nixlog/1
-+  doCheck = !stdenv.isDarwin;
-+
-   meta = with lib; {
-     description = "Terminal disk space navigator";
-     homepage = "https://github.com/imsnif/diskonaut";
+Merged into master as a05eed8d55e0b2e1596e6bc6254da8934baa642b.
