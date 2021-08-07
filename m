@@ -1,33 +1,71 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] add libbf, mpdecimal; use packaged libbf for haskellPackages.libbf
-Date: Sat, 07 Aug 2021 13:05:34 +0000
-Message-ID: <133016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mpdecimal: init at 2.5.1
+Date: Sat, 07 Aug 2021 13:05:35 +0000
+Message-ID: <133016.patch.41d2e807629c@nixpkgs.nixlore.dev>
+In-Reply-To: <133016@nixpkgs.nixlore.dev>
+References: <133016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133016/commits/41d2e807629c9dd9e087b086056066f58582c4ed
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133016
-base-commit: e65c70ac13e7bd3df2c3670a3a02213adee6eaba
+ .../libraries/mpdecimal/default.nix           | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/libraries/mpdecimal/default.nix
+
+diff --git a/pkgs/development/libraries/mpdecimal/default.nix b/pkgs/development/libraries/mpdecimal/default.nix
+new file mode 100644
+index 000000000000..224fd4985988
+--- /dev/null
++++ b/pkgs/development/libraries/mpdecimal/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenv
++, fetchurl
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mpdecimal";
++  version = "2.5.1";
++
++  src = fetchurl {
++    url = "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-${version}.tar.gz";
++    sha256 = "9f9cd4c041f99b5c49ffb7b59d9f12d95b683d88585608aa56a6307667b2b21f";
++  };
++
++  configurePlatforms = [ "build" "host" ];
++
++  configureFlags = [
++    # linking the shared objects with our binutils wrapper doesn't work
++    # as flags end up getting passed which ld doesn't understand
++    "LD=$(CC)"
++  ];
++
++  outputs = [ "out" "dev" "doc" ];
++
++  meta = {
++    description = "package for correctly-rounded arbitrary precision decimal floating point arithmetic";
++    license = lib.licenses.bsd2;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.sternenseemann ];
++    homepage = "https://www.bytereef.org/mpdecimal/index.html";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cc2683f898d..8ee059f907b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17705,6 +17705,8 @@ in
+ 
+   mosquitto = callPackage ../servers/mqtt/mosquitto { };
+ 
++  mpdecimal = callPackage ../development/libraries/mpdecimal { };
++
+   mps = callPackage ../development/libraries/mps { };
+ 
+   libmpeg2 = callPackage ../development/libraries/libmpeg2 { };
