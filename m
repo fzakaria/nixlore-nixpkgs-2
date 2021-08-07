@@ -1,10 +1,12 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Brian Leung" <leungbk@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mit-scheme: 10.1.10 -> 11.2
-Date: Sat, 07 Aug 2021 04:12:56 +0000
-Message-ID: <132965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mit-scheme: 10.1.10 -> 11.2
+Date: Sat, 07 Aug 2021 04:12:57 +0000
+Message-ID: <132965.patch.169fa0472c92@nixpkgs.nixlore.dev>
+In-Reply-To: <132965@nixpkgs.nixlore.dev>
+References: <132965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132965/commits/169fa0472c9209c4165803800850fdd2089b55ca
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +16,93 @@ Add ncurses as a propagated build input.
 Add ghostscript, autoconf, and libtool as native build inputs.
 Add epsf and texinfo to the texLive closure.
 Support aarch64 Linux, and remove support for i686 Linux.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132965
-base-commit: d6732c5f6a90f8edfbc5304053c2e31cf73589f4
+ .../compilers/mit-scheme/default.nix          | 24 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  5 +---
+ 2 files changed, 13 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/compilers/mit-scheme/default.nix b/pkgs/development/compilers/mit-scheme/default.nix
+index 8cf709c10aea..35f1822a90ca 100644
+--- a/pkgs/development/compilers/mit-scheme/default.nix
++++ b/pkgs/development/compilers/mit-scheme/default.nix
+@@ -1,12 +1,13 @@
+ { fetchurl, lib, stdenv, makeWrapper, gnum4, texinfo, texLive, automake,
++  autoconf, libtool, ghostscript, ncurses,
+   enableX11 ? false, xlibsWrapper ? null }:
+ 
+ let
+-  version = "10.1.10";
+-  bootstrapFromC = ! (stdenv.isi686 || stdenv.isx86_64);
++  version = "11.2";
++  bootstrapFromC = ! ((stdenv.isLinux && stdenv.isAarch64) || stdenv.isx86_64);
+ 
+-  arch = if      stdenv.isi686   then "-i386"
+-         else                         "-x86-64";
++  arch = if stdenv.isLinux && stdenv.isAarch64 then "-aarch64"
++         else                                       "-x86-64";
+ in
+ stdenv.mkDerivation {
+   name = if enableX11 then "mit-scheme-x11-${version}" else "mit-scheme-${version}";
+@@ -16,17 +17,19 @@ stdenv.mkDerivation {
+   # leads to more efficient code than when building the tarball that contains
+   # generated C code instead of those binaries.
+   src =
+-    if stdenv.isi686
++    if stdenv.isLinux && stdenv.isAarch64
+     then fetchurl {
+-      url = "mirror://gnu/mit-scheme/stable.pkg/${version}/mit-scheme-${version}-i386.tar.gz";
+-      sha256 = "117lf06vcdbaa5432hwqnskpywc6x8ai0gj99h480a4wzkp3vhy6";
++      url = "mirror://gnu/mit-scheme/stable.pkg/${version}/mit-scheme-${version}-aarch64le.tar.gz";
++      sha256 = "11maixldk20wqb5js5p4imq221zz9nf27649v9pqkdf8fv7rnrs9";
+   } else fetchurl {
+       url = "mirror://gnu/mit-scheme/stable.pkg/${version}/mit-scheme-${version}-x86-64.tar.gz";
+-      sha256 = "1rljv6iddrbssm91c0nn08myj92af36hkix88cc6qwq38xsxs52g";
++      sha256 = "17822hs9y07vcviv2af17p3va7qh79dird49nj50bwi9rz64ia3w";
+     };
+ 
+   buildInputs = if enableX11 then [xlibsWrapper] else [];
+ 
++  propagatedBuildInputs = [ ncurses ];
++
+   configurePhase =
+     '' (cd src && ./configure)
+        (cd doc && ./configure)
+@@ -40,9 +43,6 @@ stdenv.mkDerivation {
+ 
+        cd ../doc
+ 
+-       # Provide a `texinfo.tex'.
+-       export TEXINPUTS="$(echo ${automake}/share/automake-*)"
+-       echo "\$TEXINPUTS is \`$TEXINPUTS'"
+        make
+ 
+        cd ..
+@@ -58,7 +58,7 @@ stdenv.mkDerivation {
+          $out/lib/mit-scheme${arch}
+     '';
+ 
+-  nativeBuildInputs = [ makeWrapper gnum4 texinfo texLive automake ];
++  nativeBuildInputs = [ makeWrapper gnum4 texinfo texLive automake ghostscript autoconf libtool];
+ 
+   # XXX: The `check' target doesn't exist.
+   doCheck = false;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8e02dda2654..1d5b1089c356 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11918,14 +11918,11 @@ in
+   mint = callPackage ../development/compilers/mint { };
+ 
+   mitscheme = callPackage ../development/compilers/mit-scheme {
+-    texLive = texlive.combine { inherit (texlive) scheme-small; };
+-    texinfo = texinfo5;
++    texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; };
+     xlibsWrapper = null;
+   };
+ 
+   mitschemeX11 = mitscheme.override {
+-    texLive = texlive.combine { inherit (texlive) scheme-small; };
+-    texinfo = texinfo5;
+     enableX11 = true;
+   };
+ 
