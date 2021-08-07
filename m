@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 9.2.0 -> 9.2.1
-Date: Sat, 07 Aug 2021 07:03:57 +0000
-Message-ID: <132975.merged.1628319837@nixpkgs.nixlore.dev>
-In-Reply-To: <132975@nixpkgs.nixlore.dev>
-References: <132975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mit-scheme: 10.1.10 -> 11.2
+Date: Sat, 07 Aug 2021 07:04:19 +0000
+Message-ID: <132967.c894616508@nixpkgs.nixlore.dev>
+In-Reply-To: <132967@nixpkgs.nixlore.dev>
+References: <132967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132975
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132967#issuecomment-894616508
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5ada53d9dc58da7173bdf9cb78b6460f90d412e.
+@r-rmcgibbo I've force-pushed to try fixing the build failure on `aarch64-linux`. How can I retry `nixpkgs-review` on `aarch64-linux`?
