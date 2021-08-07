@@ -1,36 +1,46 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.asyncio-dgram: 2.0.0 -> 2.1.0
-Date: Sat, 07 Aug 2021 12:17:47 +0000
-Message-ID: <133013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.asyncio-dgram: 2.0.0 -> 2.1.0
+Date: Sat, 07 Aug 2021 12:17:48 +0000
+Message-ID: <133013.patch.5d6390fbafcd@nixpkgs.nixlore.dev>
+In-Reply-To: <133013@nixpkgs.nixlore.dev>
+References: <133013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133013/commits/5d6390fbafcd23aad504c8593522b3307dc6e460
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.1.0
-
-Change log: https://github.com/jsbronder/asyncio-dgram/blob/master/ChangeLog
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133013
-base-commit: 3dcb36f234d7191381992995e9960fd55a5d5832
+ pkgs/development/python-modules/asyncio-dgram/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncio-dgram/default.nix b/pkgs/development/python-modules/asyncio-dgram/default.nix
+index b5ae2b4baf8d..b06af4d2bbe0 100644
+--- a/pkgs/development/python-modules/asyncio-dgram/default.nix
++++ b/pkgs/development/python-modules/asyncio-dgram/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "asyncio-dgram";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jsbronder";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-EL3iOoCfLAtfdMI1J2XMf4izOEo9+a+0PNQs+4HuEfo=";
++    sha256 = "1ibyphncb3d8vrs3yk8j6l1smmnibizx9k1vir2njhi09r57h9mx";
+   };
+ 
+   # OSError: AF_UNIX path too long
+@@ -26,6 +26,7 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [ "test_protocol_pause_resume" ];
++
+   pythonImportsCheck = [ "asyncio_dgram" ];
+ 
+   meta = with lib; {
