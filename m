@@ -1,37 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flmsg: 4.0.17 -> 4.0.19
-Date: Sat, 07 Aug 2021 23:11:49 +0000
-Message-ID: <133059.patch.e15ad63acefb@nixpkgs.nixlore.dev>
-In-Reply-To: <133059@nixpkgs.nixlore.dev>
-References: <133059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ajour: 1.2.5 -> 1.3.0
+Date: Sat, 07 Aug 2021 23:16:25 +0000
+Message-ID: <133060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133059/commits/e15ad63acefb7aa27393ee4c7a7863a13806dcf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133060
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/flmsg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/radio/flmsg/default.nix b/pkgs/applications/radio/flmsg/default.nix
-index 0f75f704af3d..cb0925019f9c 100644
---- a/pkgs/applications/radio/flmsg/default.nix
-+++ b/pkgs/applications/radio/flmsg/default.nix
-@@ -7,12 +7,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "4.0.17";
-+  version = "4.0.19";
-   pname = "flmsg";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/fldigi/${pname}-${version}.tar.gz";
--    sha256 = "09xf3f65d3qi69frznf4fdznbfbc7kmgxw716q2c7ccsmh9c5q44";
-+    sha256 = "sha256-Pm5qAUNbenkX9V3OSQWW09iIRR/WB1jB4ioyRCZmjqs=";
-   };
- 
-   buildInputs = [
+https://github.com/ajour/ajour/releases/tag/1.3.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133060
+base-commit: 024ad03c23fc178ed0a4d3cd7b68ba213e9836df
