@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/geoclue2: allow Phosh to use geoclue
-Date: Sat, 07 Aug 2021 10:09:34 +0000
-Message-ID: <129630.c894634554@nixpkgs.nixlore.dev>
-In-Reply-To: <129630@nixpkgs.nixlore.dev>
-References: <129630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.py-air-control: 2.1.0 -> 2.2.0
+Date: Sat, 07 Aug 2021 12:28:13 +0000
+Message-ID: <130046.c894648561@nixpkgs.nixlore.dev>
+In-Reply-To: <130046@nixpkgs.nixlore.dev>
+References: <130046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129630#issuecomment-894634554
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130046#issuecomment-894648561
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really review services.
+Result of `nixpkgs-review pr 130046` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python38Packages.py-air-control
+- python38Packages.py-air-control-exporter
+- python39Packages.py-air-control
+- python39Packages.py-air-control-exporter
+
+  2 packages built:
+
+- python38Packages.coapthon3
+- python39Packages.coapthon3
