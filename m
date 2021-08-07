@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "piemadd" <piemadd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CuboCore.packages: added
-Date: Sat, 07 Aug 2021 09:59:07 +0000
-Message-ID: <131825.r724808868@nixpkgs.nixlore.dev>
-In-Reply-To: <131825@nixpkgs.nixlore.dev>
-References: <131825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-16_x: 16.5.0 -> 16.6.0
+Date: Sat, 07 Aug 2021 15:17:17 +0000
+Message-ID: <132013.c894667689@nixpkgs.nixlore.dev>
+In-Reply-To: <132013@nixpkgs.nixlore.dev>
+References: <132013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131825#pullrequestreview-724808868
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132013#issuecomment-894667689
+X-GitHub-Login: piemadd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please do not use libsForQt5 as inputs. It should always libsForQt5.callPackage be used and the libraries in the inputs.
+Just a quick question, I was looking at the SHA256 checksums for both 16.4.1 and 16.6.0 and neither seems to match the ones provided on the Node website for the `tar.xz` file. Just wondering where you get the checksum from?
