@@ -1,22 +1,34 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-org-policy: 0.3.0 -> 1.0.1
-Date: Sat, 07 Aug 2021 00:55:51 +0000
-Message-ID: <132949.c894580956@nixpkgs.nixlore.dev>
-In-Reply-To: <132949@nixpkgs.nixlore.dev>
-References: <132949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinyin-tool: init at 0.1.3
+Date: Sat, 07 Aug 2021 00:57:44 +0000
+Message-ID: <132951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132949#issuecomment-894580956
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132951
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Add a straightforward and fast tool to convert Chinese text to pinyin from the command line
 
-  4 packages built:
+###### Things done
 
-- python38Packages.google-cloud-asset
-- python38Packages.google-cloud-org-policy
-- python39Packages.google-cloud-asset
-- python39Packages.google-cloud-org-policy
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132951
+base-commit: 463be7303ed3abd7516044dafbafada92a1623d4
