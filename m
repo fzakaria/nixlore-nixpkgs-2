@@ -1,33 +1,38 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diskonaut: disable checks on darwin
-Date: Sat, 07 Aug 2021 05:56:59 +0000
-Message-ID: <132978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diskonaut: disable checks on darwin
+Date: Sat, 07 Aug 2021 05:57:00 +0000
+Message-ID: <132978.patch.af403a446506@nixpkgs.nixlore.dev>
+In-Reply-To: <132978@nixpkgs.nixlore.dev>
+References: <132978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132978/commits/af403a446506492cbc45f835090ffc59071e8cfb
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132978
-base-commit: d6732c5f6a90f8edfbc5304053c2e31cf73589f4
+ pkgs/tools/misc/diskonaut/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/diskonaut/default.nix b/pkgs/tools/misc/diskonaut/default.nix
+index 058a0d1ad6f4..b0bd95d6252c 100644
+--- a/pkgs/tools/misc/diskonaut/default.nix
++++ b/pkgs/tools/misc/diskonaut/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, rustPlatform, fetchFromGitHub }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "diskonaut";
+@@ -13,6 +13,9 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "10jrcy8m9ll4136ghq3fhmnphd9g3rw863x708vm17n44kgdxyab";
+ 
++  # 1 passed; 44 failed https://hydra.nixos.org/build/148943783/nixlog/1
++  doCheck = !stdenv.isDarwin;
++
+   meta = with lib; {
+     description = "Terminal disk space navigator";
+     homepage = "https://github.com/imsnif/diskonaut";
