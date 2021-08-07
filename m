@@ -1,19 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python's ctypes broken on macOS Big Sur
-Date: Fri, 06 Aug 2021 12:23:37 +0000
-Message-ID: <105038.c894223708@nixpkgs.nixlore.dev>
-In-Reply-To: <105038@nixpkgs.nixlore.dev>
-References: <105038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-wrapper: prevent duplicate path entries
+Date: Sat, 07 Aug 2021 17:02:46 +0000
+Message-ID: <104665.c894679335@nixpkgs.nixlore.dev>
+In-Reply-To: <104665@nixpkgs.nixlore.dev>
+References: <104665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105038#issuecomment-894223708
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104665#issuecomment-894679335
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Python 3.8 has gone into security-fix-only mode, and these changes will as a result never be backported to Python 3.8 on the CPython side. That means Python 3.8 currently is in a kind of limbo-state where you can't make a version that is portable across both Catalina and Big Sur (without patching the source code)
+Related: https://github.com/NixOS/rfcs/pull/75
 
-> I could create a nixpkgs-specific patch for Python 3.8 to make it portable between Catalina and Big Sur if this is of interest. In particular it would fix the issue of find_library returning None on Big Sur.
+> > If I parse this correctly, this will make `--prefix` no-op too, when the value is already in the variable.
+> 
+> Yes that's correct.
 
-Make the patch, post it on `bugs.python.org` on the relevant thread, and then fetch it from there.
+Perhaps what should happen when `--prefix` is used with an env var value already present in the wrapper, is to move that value to the beginning, and delete the presence of it from the remaining value. For example if without `--prefix` the env var would be:
+
+```
+PATH="path1:path2:my-path"
+```
+
+With `--prefix PATH my-path` it would come out as:
+
+```
+PATH="my-path:path1:path2"
+```
