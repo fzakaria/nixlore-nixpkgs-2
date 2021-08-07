@@ -1,29 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 104: djvulibre-3.5.28: 5 advisories [7.8]
-Date: Sat, 07 Aug 2021 16:06:56 +0000
-Message-ID: <132114.c894673299@nixpkgs.nixlore.dev>
-In-Reply-To: <132114@nixpkgs.nixlore.dev>
-References: <132114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.13 -> 6.14
+Date: Sat, 07 Aug 2021 19:21:06 +0000
+Message-ID: <132453.c894696461@nixpkgs.nixlore.dev>
+In-Reply-To: <132453@nixpkgs.nixlore.dev>
+References: <132453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132114#issuecomment-894673299
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132453#issuecomment-894696461
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checked.
-
-@ckauhaus
-
-None of the listed CVEs are closed/have patches.
-
-But they at least assigned.
-
-Also delighted to see that upstream is still pretty much active.
-
-Upstream already fixed this, but so far not made a release.
-
-Some CVEs seems to be already closed in Fedora, but CVE monitors do not provide links to them.
-
-So would look further.
+Running this change for four days now without any issues. It fixes a nasty bug where wineserver runs one core at full load even when idle after a while. https://bugs.winehq.org/show_bug.cgi?id=51319
