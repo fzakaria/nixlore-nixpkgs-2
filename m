@@ -1,35 +1,37 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mautrix-whatsapp: specify agpl3plus license
-Date: Sat, 07 Aug 2021 19:29:22 +0000
-Message-ID: <133041.patch.a9c04292f28f@nixpkgs.nixlore.dev>
-In-Reply-To: <133041@nixpkgs.nixlore.dev>
-References: <133041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.ocaml-lsp: 1.5.0 -> 1.7.0
+Date: Sat, 07 Aug 2021 19:32:19 +0000
+Message-ID: <133042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133041/commits/a9c04292f28ff411b059c83e6abe02fac8be7cd7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133042
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-e.g. https://github.com/mautrix/whatsapp/blob/f4a7394b670db59aadd6ad99f761acbff255e1b6/bridgestate.go
-mentions the option of using a later version.
+###### Motivation for this change
 
-(cherry picked from commit a6692271eb99c51137e8604d4c4a58b2e71bb7d0)
+update
+
+tested on a project both with ocaml 4.07 and 4.12
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/mautrix-whatsapp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index 759d53df6663..c2f9e206e9cb 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -22,7 +22,7 @@ buildGoModule rec {
-   meta = with lib; {
-     homepage = "https://github.com/tulir/mautrix-whatsapp";
-     description = "Matrix <-> Whatsapp hybrid puppeting/relaybot bridge";
--    license = licenses.agpl3;
-+    license = licenses.agpl3Plus;
-     maintainers = with maintainers; [ vskilet ma27 ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/133042
+base-commit: 10a8a92bd60c362a806338c62904c993d95a42fe
