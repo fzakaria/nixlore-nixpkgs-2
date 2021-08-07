@@ -1,15 +1,17 @@
-From: "piemadd" <piemadd@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-16_x: 16.5.0 -> 16.6.0
-Date: Sat, 07 Aug 2021 15:17:17 +0000
-Message-ID: <132013.c894667689@nixpkgs.nixlore.dev>
-In-Reply-To: <132013@nixpkgs.nixlore.dev>
-References: <132013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: Fix update.pl script for MPS and update
+Date: Sat, 07 Aug 2021 15:22:08 +0000
+Message-ID: <132043.c894668157@nixpkgs.nixlore.dev>
+In-Reply-To: <132043@nixpkgs.nixlore.dev>
+References: <132043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132013#issuecomment-894667689
-X-GitHub-Login: piemadd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132043#issuecomment-894668157
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a quick question, I was looking at the SHA256 checksums for both 16.4.1 and 16.6.0 and neither seems to match the ones provided on the Node website for the `tar.xz` file. Just wondering where you get the checksum from?
+> @avdv would you mind opening a backport PR manually? :)
+
+Sure thing! Done: #133025
