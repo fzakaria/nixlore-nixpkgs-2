@@ -1,38 +1,99 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grafana-loki: 2.2.1 -> 2.3.0
-Date: Sat, 07 Aug 2021 11:54:11 +0000
-Message-ID: <133011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grafana-loki: 2.2.1 -> 2.3.0
+Date: Sat, 07 Aug 2021 11:54:12 +0000
+Message-ID: <133011.patch.068cd1abc852@nixpkgs.nixlore.dev>
+In-Reply-To: <133011@nixpkgs.nixlore.dev>
+References: <133011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133011/commits/068cd1abc852ff44e58059c3390d9987e1f24b6f
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-upstream update
-https://github.com/grafana/loki/releases/tag/v2.3.0
-the license changed.
-Leaving this a couple of days open in case anybody wants to check it out.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- add AGPL license
+- cmd/promtail -> clients/cmd/promtail
+- loki/pkg/build -> loki/pkg/util/build
+- buildGo115Module -> buildGo116Module (required by io/fs)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133011
-base-commit: 6d84ed4252003f4efb3f16105fb2b80bb27e9e4d
+ pkgs/servers/monitoring/loki/default.nix | 27 +++++++++++++++++-------
+ pkgs/top-level/all-packages.nix          |  2 +-
+ 2 files changed, 20 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+index 83150e424758..5ce07f23faf6 100644
+--- a/pkgs/servers/monitoring/loki/default.nix
++++ b/pkgs/servers/monitoring/loki/default.nix
+@@ -8,14 +8,14 @@
+ }:
+ 
+ buildGoModule rec {
+-  version = "2.2.1";
++  version = "2.3.0";
+   pname = "grafana-loki";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "loki";
+-    sha256 = "sha256-ujZD5GIgMewvEQW3Wnt0eHdMIFs77PkkEecgCDw9290=";
++    sha256 = "sha256-Cxg3VRF4p/Kb6LyreGV0g+zPr15wplritSZgkbTiDI0=";
+   };
+ 
+   vendorSha256 = null;
+@@ -24,7 +24,7 @@ buildGoModule rec {
+     # TODO split every executable into its own package
+     "cmd/loki"
+     "cmd/loki-canary"
+-    "cmd/promtail"
++    "clients/cmd/promtail"
+     "cmd/logcli"
+   ];
+ 
+@@ -38,16 +38,27 @@ buildGoModule rec {
+ 
+   passthru.tests = { inherit (nixosTests) loki; };
+ 
+-  buildFlagsArray = let t = "github.com/grafana/loki/pkg/build"; in
+-    ''
+-      -ldflags=-s -w -X ${t}.Version=${version} -X ${t}.BuildUser=nix@nixpkgs -X ${t}.BuildDate=unknown -X ${t}.Branch=unknown -X ${t}.Revision=unknown
+-    '';
++  buildFlagsArray = let t = "github.com/grafana/loki/pkg/util/build"; in
++    [
++      "-ldflags=-s"
++      "-w"
++      "-X"
++      "${t}.Version=${version}"
++      "-X"
++      "${t}.BuildUser=nix@nixpkgs"
++      "-X"
++      "${t}.BuildDate=unknown"
++      "-X"
++      "${t}.Branch=unknown"
++      "-X"
++      "${t}.Revision=unknown"
++    ];
+ 
+   doCheck = true;
+ 
+   meta = with lib; {
+     description = "Like Prometheus, but for logs";
+-    license = licenses.asl20;
++    license = with licenses; [ agpl3Only asl20 ];
+     homepage = "https://grafana.com/oss/loki/";
+     maintainers = with maintainers; [ willibutz globin mmahut ];
+     platforms = platforms.unix;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cc2683f898d..d4e00ccb15e4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19744,7 +19744,7 @@ in
+   grafana-agent = callPackage ../servers/monitoring/grafana-agent { };
+ 
+   grafana-loki = callPackage ../servers/monitoring/loki {
+-    buildGoModule = buildGo115Module;
++    buildGoModule = buildGo116Module;
+   };
+ 
+   grafana_reporter = callPackage ../servers/monitoring/grafana-reporter { };
