@@ -1,15 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unifi: harden service
-Date: Sat, 07 Aug 2021 12:48:25 +0000
-Message-ID: <118855.merged.1628340505@nixpkgs.nixlore.dev>
-In-Reply-To: <118855@nixpkgs.nixlore.dev>
-References: <118855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] felix: 6.0.3 -> 7.0.0
+Date: Sat, 07 Aug 2021 20:10:57 +0000
+Message-ID: <118572.r724843273@nixpkgs.nixlore.dev>
+In-Reply-To: <118572@nixpkgs.nixlore.dev>
+References: <118572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118855
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118572#pullrequestreview-724843273
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 463be7303ed3abd7516044dafbafada92a1623d4.
+Approved.
+
+builds and there's a java file in bin
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
