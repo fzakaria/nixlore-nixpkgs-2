@@ -1,15 +1,15 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add desktopitems for some classic games
-Date: Sat, 07 Aug 2021 18:32:00 +0000
-Message-ID: <132826.merged.1628361120@nixpkgs.nixlore.dev>
-In-Reply-To: <132826@nixpkgs.nixlore.dev>
-References: <132826@nixpkgs.nixlore.dev>
+Subject: Re: SuperTuxKart crashes unless launched in fullscreen
+Date: Sat, 07 Aug 2021 18:33:35 +0000
+Message-ID: <132921.c894690588@nixpkgs.nixlore.dev>
+In-Reply-To: <132921@nixpkgs.nixlore.dev>
+References: <132921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132826
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132921#issuecomment-894690588
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fa19a7a6c8ca33dd57a7596523a2a95146ee1ca.
+you got anything strange in dmesg , maybe graphics driver related?
