@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhdf5: fix build (#125101)
-Date: Fri, 06 Aug 2021 23:29:52 +0000
-Message-ID: <125556.merged.1628292592@nixpkgs.nixlore.dev>
-In-Reply-To: <125556@nixpkgs.nixlore.dev>
-References: <125556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] anbox: fixes and upgrades
+Date: Sat, 07 Aug 2021 10:53:54 +0000
+Message-ID: <125600.c894638875@nixpkgs.nixlore.dev>
+In-Reply-To: <125600@nixpkgs.nixlore.dev>
+References: <125600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125556
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600#issuecomment-894638875
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f8e01479b8f909de049f7aa3a9540d1132b7c98.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/run-android-apps-in-nixos/14437/2
