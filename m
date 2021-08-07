@@ -1,24 +1,16 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: build with luajit on `aarch64-linux`
-Date: Sat, 07 Aug 2021 16:50:06 +0000
-Message-ID: <133028.c894677888@nixpkgs.nixlore.dev>
-In-Reply-To: <133028@nixpkgs.nixlore.dev>
-References: <133028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-whatsapp: 0.1.7 -> 0.1.8
+Date: Sat, 07 Aug 2021 16:51:22 +0000
+Message-ID: <133015.r724832664@nixpkgs.nixlore.dev>
+In-Reply-To: <133015@nixpkgs.nixlore.dev>
+References: <133015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133028#issuecomment-894677888
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133015#pullrequestreview-724832664
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133028` at e1e2c554 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- gnvim
-- neovim-qt
-- neovim-qt-unwrapped
-- neovim-remote
-- neovim-unwrapped
-- nvimpager
+Diff LGTM. Cannot deploy this to my homeserver since Hetzner is having issues :) 
+As soon as it's possible again and the change turns out to be fine, I'll merge.
