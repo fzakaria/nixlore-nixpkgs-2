@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opendht: 2.1.6 -> 2.1.10
-Date: Sat, 07 Aug 2021 00:10:15 +0000
-Message-ID: <110205.closed.1628295015@nixpkgs.nixlore.dev>
-In-Reply-To: <110205@nixpkgs.nixlore.dev>
-References: <110205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namecoin: nc0.20.1 -> nc0.21.0
+Date: Sat, 07 Aug 2021 23:47:31 +0000
+Message-ID: <110508.closed.1628380051@nixpkgs.nixlore.dev>
+In-Reply-To: <110508@nixpkgs.nixlore.dev>
+References: <110508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110508
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
