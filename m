@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-whatsapp: 0.1.7 -> 0.1.8
-Date: Sat, 07 Aug 2021 13:14:30 +0000
-Message-ID: <133015.c894653697@nixpkgs.nixlore.dev>
-In-Reply-To: <133015@nixpkgs.nixlore.dev>
-References: <133015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinyin-tool: init at 0.1.3
+Date: Sat, 07 Aug 2021 13:20:15 +0000
+Message-ID: <132951.rc684632442@nixpkgs.nixlore.dev>
+In-Reply-To: <132951.rc684617406@nixpkgs.nixlore.dev>
+References: <132951@nixpkgs.nixlore.dev> <132951.rc684617406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133015#issuecomment-894653697
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132951#discussion_r684632442
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133015` at bb550a67 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/text/pinyin-tool/default.nix b/pkgs/tools/text/pinyin-tool/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "briankung";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1gwqwxlvdrm4sdyqkvpvvfi6jh6qqn6qybn0z66wm06k62f8zj5b";
+> +  };
+> +
+> +  cargoHash = "sha256:1ixl4bsb8c8dmz9s28a2v5l5f2hi3g9xjy6ribmhybpwmfs4mr4d";
 
-  1 package built successfully:
-
-- mautrix-whatsapp
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/servers/mautrix-whatsapp/default.nix:25:5:
-```
-   |
-25 |     license = licenses.agpl3;
-   |     ^
-```
+Not sure why this is desirable but I've applied this change as well in the latest force push. Thank you.
