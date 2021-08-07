@@ -1,252 +1,184 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/35] pkgsStatic.ocaml-ng: migrate static adapter to derivations themselves
-Date: Sat, 07 Aug 2021 11:41:01 +0000
-Message-ID: <133008.patch.a17fc0337522@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/35] pkgsStatic: Inline more of static overlay
+Date: Sat, 07 Aug 2021 11:41:02 +0000
+Message-ID: <133008.patch.904625852d53@nixpkgs.nixlore.dev>
 In-Reply-To: <133008@nixpkgs.nixlore.dev>
 References: <133008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008/commits/a17fc0337522b002166730d94e32f3b1517e0817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008/commits/904625852d535bbe53cadb006c9e1137ab481818
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/ocaml/dune.nix             |  2 ++
- .../ocaml-modules/bolt/default.nix            |  2 ++
- .../ocaml-modules/hacl-star/raw.nix           |  2 ++
- .../janestreet/buildOcamlJane.nix             |  2 ++
- .../janestreet/js-build-tools.nix             |  2 ++
- .../ocaml-modules/javalib/default.nix         |  2 ++
- .../ocaml-modules/labltk/default.nix          |  2 ++
- .../ocaml-modules/ocamlnet/default.nix        |  2 ++
- .../ocaml-modules/ocsigen-server/default.nix  |  2 ++
- .../ocaml-modules/sawja/default.nix           |  2 ++
- .../ocaml-modules/zarith/default.nix          |  2 ++
- pkgs/development/tools/ocaml/dune/1.nix       |  2 ++
- pkgs/development/tools/ocaml/dune/2.nix       |  2 ++
- .../tools/ocaml/findlib/default.nix           |  2 ++
- pkgs/top-level/static.nix                     | 20 -------------------
- 15 files changed, 28 insertions(+), 20 deletions(-)
+ pkgs/development/libraries/boost/generic.nix |  2 +
+ pkgs/development/libraries/zlib/default.nix  | 10 +++--
+ pkgs/stdenv/adapters.nix                     | 18 ++++++++
+ pkgs/tools/networking/curl/default.nix       | 17 ++++----
+ pkgs/top-level/static.nix                    | 45 +++-----------------
+ 5 files changed, 41 insertions(+), 51 deletions(-)
 
-diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
-index 6c136930d3fe..6bdec501630e 100644
---- a/pkgs/build-support/ocaml/dune.nix
-+++ b/pkgs/build-support/ocaml/dune.nix
-@@ -12,6 +12,8 @@ else
- stdenv.mkDerivation ({
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index 7ea7902e0873..2d8d13482eac 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -189,6 +189,8 @@ stdenv.mkDerivation {
  
-   inherit enableParallelBuilding;
+   configureScript = "./bootstrap.sh";
+   configurePlatforms = [];
++  dontDisableStatic = true;
 +  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
-   buildPhase = ''
-     runHook preBuild
-diff --git a/pkgs/development/ocaml-modules/bolt/default.nix b/pkgs/development/ocaml-modules/bolt/default.nix
-index 54bc28697ec4..ea32d659f646 100644
---- a/pkgs/development/ocaml-modules/bolt/default.nix
-+++ b/pkgs/development/ocaml-modules/bolt/default.nix
-@@ -42,6 +42,8 @@ EOF
-   # The custom `configure` script does not expect the --prefix
-   # option. Installation is handled by ocamlfind.
-   dontAddPrefix = true;
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
-   createFindlibDestdir = true;
- 
-diff --git a/pkgs/development/ocaml-modules/hacl-star/raw.nix b/pkgs/development/ocaml-modules/hacl-star/raw.nix
-index cd1217b97101..aa787c9a91a0 100644
---- a/pkgs/development/ocaml-modules/hacl-star/raw.nix
-+++ b/pkgs/development/ocaml-modules/hacl-star/raw.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
-   installTargets = "install-hacl-star-raw";
- 
-   dontAddPrefix = true;
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
-   buildInputs = [
-     which
-diff --git a/pkgs/development/ocaml-modules/janestreet/buildOcamlJane.nix b/pkgs/development/ocaml-modules/janestreet/buildOcamlJane.nix
-index fdb0d8034e69..62876e5eaf94 100644
---- a/pkgs/development/ocaml-modules/janestreet/buildOcamlJane.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/buildOcamlJane.nix
-@@ -17,6 +17,8 @@ buildOcaml (args // {
-   buildInputs = [ ocaml_oasis js_build_tools opaline ] ++ buildInputs;
- 
-   dontAddPrefix = true;
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
-   configurePhase = "./configure --prefix $out";
- 
-diff --git a/pkgs/development/ocaml-modules/janestreet/js-build-tools.nix b/pkgs/development/ocaml-modules/janestreet/js-build-tools.nix
-index ff03c209190d..2f68ee8230e7 100644
---- a/pkgs/development/ocaml-modules/janestreet/js-build-tools.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/js-build-tools.nix
-@@ -16,6 +16,8 @@ buildOcaml rec {
-   buildInputs = [ ocaml_oasis opaline ];
- 
-   dontAddPrefix = true;
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
-   configurePhase = "./configure --prefix $prefix";
-   installPhase = "opaline -prefix $prefix -libdir $OCAMLFIND_DESTDIR ${name}.install";
- 
-diff --git a/pkgs/development/ocaml-modules/javalib/default.nix b/pkgs/development/ocaml-modules/javalib/default.nix
-index d158e4216ab4..15678f89da3c 100644
---- a/pkgs/development/ocaml-modules/javalib/default.nix
-+++ b/pkgs/development/ocaml-modules/javalib/default.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
- 
-   configureScript = "./configure.sh";
-   dontAddPrefix = "true";
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
-   propagatedBuildInputs = [ camlzip extlib ];
- 
-diff --git a/pkgs/development/ocaml-modules/labltk/default.nix b/pkgs/development/ocaml-modules/labltk/default.nix
-index 5a6daa54de39..3161b56239d0 100644
---- a/pkgs/development/ocaml-modules/labltk/default.nix
-+++ b/pkgs/development/ocaml-modules/labltk/default.nix
-@@ -51,6 +51,8 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--use-findlib" "--installbindir" "$(out)/bin" ];
-   dontAddPrefix = true;
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
-   buildFlags = [ "all" "opt" ];
- 
-diff --git a/pkgs/development/ocaml-modules/ocamlnet/default.nix b/pkgs/development/ocaml-modules/ocamlnet/default.nix
-index bdbbf1d8c67f..5c3ca95bb0d8 100644
---- a/pkgs/development/ocaml-modules/ocamlnet/default.nix
-+++ b/pkgs/development/ocaml-modules/ocamlnet/default.nix
-@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
-   createFindlibDestdir = true;
- 
-   dontAddPrefix = true;
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
-   preConfigure = ''
-     configureFlagsArray=(
-diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-index 25d45d9aed9b..96a66874c759 100644
---- a/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-@@ -40,6 +40,8 @@ buildDunePackage rec {
-   configureFlags = [ "--root $(out)" "--prefix /" ];
- 
-   dontAddPrefix = true;
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
-   postConfigure = ''
-     make -C src confs
-diff --git a/pkgs/development/ocaml-modules/sawja/default.nix b/pkgs/development/ocaml-modules/sawja/default.nix
-index 68a8731201d6..30ac2cfb22dd 100644
---- a/pkgs/development/ocaml-modules/sawja/default.nix
-+++ b/pkgs/development/ocaml-modules/sawja/default.nix
-@@ -31,6 +31,8 @@ stdenv.mkDerivation {
- 
-   configureScript = "./configure.sh";
-   dontAddPrefix = "true";
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
-   propagatedBuildInputs = [ javalib ];
- 
-diff --git a/pkgs/development/ocaml-modules/zarith/default.nix b/pkgs/development/ocaml-modules/zarith/default.nix
-index 12523b7bc7d1..95351caee307 100644
---- a/pkgs/development/ocaml-modules/zarith/default.nix
-+++ b/pkgs/development/ocaml-modules/zarith/default.nix
-@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
-   strictDeps = true;
- 
-   dontAddPrefix = true;
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
-   configureFlags = [ "-installdir ${placeholder "out"}/lib/ocaml/${ocaml.version}/site-lib" ];
- 
-   preInstall = "mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs";
-diff --git a/pkgs/development/tools/ocaml/dune/1.nix b/pkgs/development/tools/ocaml/dune/1.nix
-index 79707a3c0090..74deb9d2fa55 100644
---- a/pkgs/development/tools/ocaml/dune/1.nix
-+++ b/pkgs/development/tools/ocaml/dune/1.nix
-@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   dontAddPrefix = true;
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
-   meta = with lib; {
-     homepage = "https://dune.build/";
-diff --git a/pkgs/development/tools/ocaml/dune/2.nix b/pkgs/development/tools/ocaml/dune/2.nix
-index 4dadba4e62e3..16f33268cf1e 100644
---- a/pkgs/development/tools/ocaml/dune/2.nix
-+++ b/pkgs/development/tools/ocaml/dune/2.nix
-@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
-   buildFlags = "release";
- 
-   dontAddPrefix = true;
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
-   installFlags = [ "PREFIX=${placeholder "out"}" "LIBDIR=$(OCAMLFIND_DESTDIR)" ];
- 
-diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
-index 4b02231b471f..497a8ce91c1d 100644
---- a/pkgs/development/tools/ocaml/findlib/default.nix
-+++ b/pkgs/development/tools/ocaml/findlib/default.nix
-@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
-   patches = [ ./ldconf.patch ./install_topfind.patch ];
- 
-   dontAddPrefix=true;
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [];
- 
    configureFlags = [
-       "-bindir" "${placeholder "out"}/bin"
+     "--includedir=$(dev)/include"
+     "--libdir=$(out)/lib"
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index a9fadf46c4b2..8d7cb3a48c88 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -57,11 +57,13 @@ stdenv.mkDerivation (rec {
+   # and giving nothing builds both.
+   # So we have 3 possible ways to build both:
+   # `--static --shared`, `--shared` and giving nothing.
+-  # Of these, we choose `--shared`, only because that's
+-  # what we did in the past and we can avoid mass rebuilds this way.
+-  # As a result, we pass `--static` only when we want just static.
+-  configureFlags = lib.optional (static && !shared) "--static"
++  # Of these, we choose `--static --shared`, for clarity and simpler
++  # conditions.
++  configureFlags = lib.optional static "--static"
+                    ++ lib.optional shared "--shared";
++  # We do the right thing manually, above, so don't need these.
++  dontDisableStatic = true;
++  dontAddStaticConfigureFlags = true;
+ 
+   # Note we don't need to set `dontDisableStatic`, because static-disabling
+   # works by grepping for `enable-static` in the `./configure` script
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 719f67998266..9e1c73a57db1 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -90,6 +90,24 @@ rec {
+       });
+     });
+ 
++  # Best effort static binaries. Will still be linked to libSystem,
++  # but more portable than Nix store binaries.
++  makeStaticDarwin = stdenv: stdenv.override (old: {
++    # extraBuildInputs are dropped in cross.nix, but darwin still needs them
++    extraBuildInputs = [ pkgs.buildPackages.darwin.CF ];
++    mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
++      NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "")
++        + lib.optionalString (stdenv.cc.isGNU or false) " -static-libgcc";
++      nativeBuildInputs = (args.nativeBuildInputs or []) ++ [
++        (pkgs.buildPackages.makeSetupHook {
++          substitutions = {
++            libsystem = "${stdenv.cc.libc}/lib/libSystem.B.dylib";
++          };
++        } ./darwin/portable-libsystem.sh)
++      ];
++    });
++  });
++
+ 
+   /* Modify a stdenv so that all buildInputs are implicitly propagated to
+      consuming derivations
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 4fd754a3a6c7..5dba94abe35b 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -9,6 +9,7 @@
+ , scpSupport ? zlibSupport && !stdenv.isSunOS && !stdenv.isCygwin, libssh2 ? null
+ , gssSupport ? with stdenv.hostPlatform; (
+     !isWindows &&
++    # disable gss becuase of: undefined reference to `k5_bcmp'
+     # a very sad story re static: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=439039
+     !isStatic &&
+     # the "mig" tool does not configure its compiler correctly. This could be
+@@ -95,15 +96,15 @@ stdenv.mkDerivation rec {
+       "--without-ca-bundle"
+       "--without-ca-path"
+       # The build fails when using wolfssl with --with-ca-fallback
+-      ( if wolfsslSupport then "--without-ca-fallback" else "--with-ca-fallback")
++      (lib.withFeature wolfsslSupport "ca-fallback")
+       "--disable-manual"
+-      ( if sslSupport then "--with-ssl=${openssl.dev}" else "--without-ssl" )
+-      ( if gnutlsSupport then "--with-gnutls=${gnutls.dev}" else "--without-gnutls" )
+-      ( if scpSupport then "--with-libssh2=${libssh2.dev}" else "--without-libssh2" )
+-      ( if ldapSupport then "--enable-ldap" else "--disable-ldap" )
+-      ( if ldapSupport then "--enable-ldaps" else "--disable-ldaps" )
+-      ( if idnSupport then "--with-libidn=${libidn.dev}" else "--without-libidn" )
+-      ( if brotliSupport then "--with-brotli" else "--without-brotli" )
++      (lib.withFeatureAs sslSupport "ssl" openssl.dev)
++      (lib.withFeatureAs gnutlsSupport "gnutls" gnutls.dev)
++      (lib.withFeatureAs scpSupport "libssh2" libssh2.dev)
++      (lib.enableFeature ldapSupport "ldap")
++      (lib.enableFeature ldapSupport "ldaps")
++      (lib.withFeatureAs idnSupport "libidn" libidn.dev)
++      (lib.withFeature brotliSupport "brotli")
+     ]
+     ++ lib.optional wolfsslSupport "--with-wolfssl=${wolfssl.dev}"
+     ++ lib.optional c-aresSupport "--enable-ares=${c-ares}"
 diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-index 2ca24175cfa0..38f6a8fad424 100644
+index 38f6a8fad424..3cc3f6b79f4b 100644
 --- a/pkgs/top-level/static.nix
 +++ b/pkgs/top-level/static.nix
-@@ -47,21 +47,6 @@ self: super: let
-     # ++ optional (super.stdenv.hostPlatform.libc == "glibc") ((flip overrideInStdenv) [ self.stdenv.glibc.static ])
+@@ -13,26 +13,9 @@
+ self: super: let
+   inherit (super.stdenvAdapters) makeStaticBinaries
+                                  makeStaticLibraries
+-                                 propagateBuildInputs;
+-  inherit (super.lib) foldl optional flip id composeExtensions optionalAttrs optionalString;
+-  inherit (super) makeSetupHook;
+-
+-  # Best effort static binaries. Will still be linked to libSystem,
+-  # but more portable than Nix store binaries.
+-  makeStaticDarwin = stdenv_: let stdenv = stdenv_.override {
+-    # extraBuildInputs are dropped in cross.nix, but darwin still needs them
+-    extraBuildInputs = [ self.buildPackages.darwin.CF ];
+-  }; in stdenv // {
+-    mkDerivation = args: stdenv.mkDerivation (args // {
+-      NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "")
+-                      + optionalString (stdenv_.cc.isGNU or false) " -static-libgcc";
+-      nativeBuildInputs = (args.nativeBuildInputs or []) ++ [ (makeSetupHook {
+-        substitutions = {
+-          libsystem = "${stdenv.cc.libc}/lib/libSystem.B.dylib";
+-        };
+-      } ../stdenv/darwin/portable-libsystem.sh) ];
+-    });
+-  };
++                                 propagateBuildInputs
++                                 makeStaticDarwin;
++  inherit (super.lib) foldl optional flip id composeExtensions;
+ 
+   staticAdapters =
+     optional super.stdenv.hostPlatform.isDarwin makeStaticDarwin
+@@ -48,24 +31,8 @@ self: super: let
    ;
  
--  ocamlFixPackage = b:
--    b.overrideAttrs (o: {
--      configurePlatforms = [ ];
--      dontAddStaticConfigureFlags = true;
--    });
--
--  ocamlStaticAdapter = _: super:
--    self.lib.mapAttrs
--      (_: p: if p ? overrideAttrs then ocamlFixPackage p else p)
--      super
--    // {
--      lablgtk = null; # Currently xlibs cause infinite recursion
--      ocaml = super.ocaml;
--    };
--
  in {
-   stdenv = foldl (flip id) super.stdenv staticAdapters;
- 
-@@ -78,11 +63,6 @@ in {
-     gssSupport = false;
-   };
- 
--  ocaml-ng = self.lib.mapAttrs (_: set:
--    if set ? overrideScope' then set.overrideScope' ocamlStaticAdapter else set
--  ) super.ocaml-ng;
+-  stdenv = foldl (flip id) super.stdenv staticAdapters;
 -
+-  boost = super.boost.override {
+-    # Don’t use new stdenv for boost because it doesn’t like the
+-    # --disable-shared flag
+-    stdenv = super.stdenv;
+-  };
++  # Do not add new packages here! Instead use `stdenv.hostPlatform.isStatic` to
++  # write conditional code in the original package.
+ 
+-  curl = super.curl.override {
+-    # brotli doesn't build static (Mar. 2021)
+-    brotliSupport = false;
+-    # disable gss becuase of: undefined reference to `k5_bcmp'
+-    gssSupport = false;
+-  };
 -
-   zlib = super.zlib.override {
-     # Don’t use new stdenv zlib because
-     # it doesn’t like the --disable-shared flag
+-  zlib = super.zlib.override {
+-    # Don’t use new stdenv zlib because
+-    # it doesn’t like the --disable-shared flag
+-    stdenv = super.stdenv;
+-  };
++  stdenv = foldl (flip id) super.stdenv staticAdapters;
+ }
