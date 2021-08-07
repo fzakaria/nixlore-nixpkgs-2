@@ -1,25 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: Python package btrfsutil
-Date: Sat, 07 Aug 2021 09:22:42 +0000
-Message-ID: <132987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-option: set platforms.all
+Date: Sat, 07 Aug 2021 09:24:23 +0000
+Message-ID: <132970.r724807043@nixpkgs.nixlore.dev>
+In-Reply-To: <132970@nixpkgs.nixlore.dev>
+References: <132970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132987
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132970#pullrequestreview-724807043
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Python 3 bindings of the `libbtrfsutil`, library for managing BTRFS file systems.
-This binding is part of the [btrfs-progs](https://github.com/kdave/btrfs-progs) project.
+Approved.
 
-**Metadata**
+I'm surprised, but explicit is good.
 
-* homepage URL: https://github.com/kdave/btrfs-progs/tree/master/libbtrfsutil
-* source URL: https://github.com/kdave/btrfs-progs/tree/master/libbtrfsutil/python
-* license: lgpl2Only
-* platforms: linux (I'm not sure if it works on BSD or Mac)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/132987
+Reviewed-by: roberth <roberth@users.noreply.github.com>
