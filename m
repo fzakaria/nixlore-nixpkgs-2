@@ -1,35 +1,68 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-21.05] add desktopitems
-Date: Sat, 07 Aug 2021 18:37:31 +0000
-Message-ID: <133038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gzdoom: add desktop item
+Date: Sat, 07 Aug 2021 18:37:32 +0000
+Message-ID: <133038.patch.07d959d0b056@nixpkgs.nixlore.dev>
+In-Reply-To: <133038@nixpkgs.nixlore.dev>
+References: <133038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133038/commits/07d959d0b056bc50a81c6ed6439152378dd4c75d
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of https://github.com/NixOS/nixpkgs/pull/132826, with quakespasm fixed
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 246ac3167d82c7adafed4a861ddb71817810586c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133038
-base-commit: d25508ce3a78fefbf30780d19a0e461554923284
+ pkgs/games/gzdoom/default.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
+index 8ab54468c001..787184273fc3 100644
+--- a/pkgs/games/gzdoom/default.nix
++++ b/pkgs/games/gzdoom/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, cmake, makeWrapper, openal, fluidsynth_1
+ , soundfont-fluid, libGL, SDL2, bzip2, zlib, libjpeg, libsndfile, mpg123
+-, game-music-emu, pkg-config }:
++, game-music-emu, pkg-config, copyDesktopItems, makeDesktopItem }:
+ 
+ let
+   zmusic-src = fetchFromGitHub {
+@@ -38,7 +38,7 @@ let
+       fetchSubmodules = true;
+     };
+ 
+-    nativeBuildInputs = [ cmake makeWrapper pkg-config ];
++    nativeBuildInputs = [ cmake makeWrapper pkg-config copyDesktopItems ];
+     buildInputs = [
+       SDL2
+       libGL
+@@ -55,7 +55,18 @@ let
+ 
+     NIX_CFLAGS_LINK = "-lopenal -lfluidsynth";
+ 
++    desktopItems = [
++      (makeDesktopItem {
++        name = "gzdoom";
++        exec = "gzdoom";
++        desktopName = "GZDoom";
++        categories = "Game;";
++      })
++    ];
++
+     installPhase = ''
++      runHook preInstall
++
+       install -Dm755 gzdoom "$out/lib/gzdoom/gzdoom"
+       for i in *.pk3; do
+         install -Dm644 "$i" "$out/lib/gzdoom/$i"
+@@ -68,6 +79,8 @@ let
+       done
+       mkdir $out/bin
+       makeWrapper $out/lib/gzdoom/gzdoom $out/bin/gzdoom
++
++      runHook postInstall
+     '';
+ 
+     meta = with lib; {
