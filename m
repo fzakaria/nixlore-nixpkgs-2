@@ -1,30 +1,30 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/35] python27: use strictDeps = true;
-Date: Sat, 07 Aug 2021 11:40:39 +0000
-Message-ID: <133008.patch.79b32fc42239@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/35] libbfd: add strictDeps = true
+Date: Sat, 07 Aug 2021 11:40:40 +0000
+Message-ID: <133008.patch.b1b230596f0f@nixpkgs.nixlore.dev>
 In-Reply-To: <133008@nixpkgs.nixlore.dev>
 References: <133008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008/commits/79b32fc42239cb0c24baec8fbf7b2cebf83e3e62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008/commits/b1b230596f0fa29c4cf2432a2f8dbeed524c497c
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/cpython/2.7/default.nix | 1 +
+ pkgs/development/libraries/libbfd/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index 108dfc5514b6..fd7e684113e7 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -227,6 +227,7 @@ let
-   ++ optional stdenv.hostPlatform.isLinux "ac_cv_func_lchmod=no"
-   ++ optional static "LDFLAGS=-static";
+diff --git a/pkgs/development/libraries/libbfd/default.nix b/pkgs/development/libraries/libbfd/default.nix
+index 154e604e4976..1e2938d3a8e0 100644
+--- a/pkgs/development/libraries/libbfd/default.nix
++++ b/pkgs/development/libraries/libbfd/default.nix
+@@ -30,6 +30,7 @@ stdenv.mkDerivation {
+   # We update these ourselves
+   dontUpdateAutotoolsGnuConfigScripts = true;
  
 +  strictDeps = true;
-   buildInputs =
-     optional (stdenv ? cc && stdenv.cc.libc != null) stdenv.cc.libc ++
-     [ bzip2 openssl zlib ]
+   nativeBuildInputs = [ autoreconfHook bison ];
+   buildInputs = [ libiberty zlib.dev ];
+ 
