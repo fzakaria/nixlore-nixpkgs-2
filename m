@@ -1,35 +1,37 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pythonImportsCheck fails to detect missing runtime setuptools dependency
-Date: Sat, 07 Aug 2021 17:24:21 +0000
-Message-ID: <133032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mu: 1.6.1 -> 1.6.2
+Date: Sat, 07 Aug 2021 17:24:28 +0000
+Message-ID: <133033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133032
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133033
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-If a Python package import setuptools at runtime and setuptools is not provided in `propagatedBuildInputs`, the package will of course fail at runtime unless `setuptools` is otherwise propagated.  We expect `pythonImportsCheck` to detect this, but it does not, presumably because setuptools is available as part of the build environment in which the imports check is run.
+Package bump.
 
-For instance, see [this thread](https://github.com/NixOS/nixpkgs/pull/132919#discussion_r684530109) as part of #132919.
+###### Things done
 
-### Steps To Reproduce
+Currently using this in my nixos config.
 
-On a branch on which #132919 has not been applied, observe the following behaviour regardless of whether `pythonImportsCheck = [ "envisage.api" ];` is added to the `python3Packages.envisage` expression (in particular note that building the package succeeds in both cases):
-```
-$ nix-shell -p 'python3.withPackages (ps: with ps; [ envisage ])' --command 'python3 -c "import envisage.api"'
- ...
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/nix/store/vn0jw817b278ycjq8vy53bnvcv7cqhq5-python3-3.9.6-env/lib/python3.9/site-packages/envisage/api.py", line 71, in <module>
-    from .egg_plugin_manager import EggPluginManager
-  File "/nix/store/vn0jw817b278ycjq8vy53bnvcv7cqhq5-python3-3.9.6-env/lib/python3.9/site-packages/envisage/egg_plugin_manager.py", line 18, in <module>
-    import pkg_resources
-ModuleNotFoundError: No module named 'pkg_resources'
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133032
+GitHub: https://github.com/NixOS/nixpkgs/pull/133033
+base-commit: 2cd2e75baeea66aa41b8a402e5b4119d1c9c2cf4
