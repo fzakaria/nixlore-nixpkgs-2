@@ -1,42 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ob7" <ob7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clair: 4.1.1 -> 4.1.2
-Date: Sat, 07 Aug 2021 04:49:29 +0000
-Message-ID: <132971.patch.642dcea50876@nixpkgs.nixlore.dev>
-In-Reply-To: <132971@nixpkgs.nixlore.dev>
-References: <132971@nixpkgs.nixlore.dev>
+Subject: phpPackages.composer does not pick up php.withExtensions
+Date: Sat, 07 Aug 2021 04:52:48 +0000
+Message-ID: <132972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132971/commits/642dcea50876f687f50bd73788451c3ab7485a11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132972
+X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/clair/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The php composer package will not take into account a custom php version created using php.withExtensions etc.
+The default.nix for composer takes php as an input, which will default to default php and not take into account any custom php extensions.
 
-diff --git a/pkgs/tools/admin/clair/default.nix b/pkgs/tools/admin/clair/default.nix
-index 0298ca29a7c4..b0765d852ca0 100644
---- a/pkgs/tools/admin/clair/default.nix
-+++ b/pkgs/tools/admin/clair/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "clair";
--  version = "4.1.1";
-+  version = "4.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "quay";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-E04G3EJ0JrOVjtTd3nBHZehzuDrvt6t4hfFdGO92uuk=";
-+    sha256 = "sha256-eeNJ6oQayPBOHKsFrr2JbdLSv3R7N1xW3lV4LgVpUI4=";
-   };
- 
--  vendorSha256 = "sha256-xgP5IhB9eyKOIBlT5jKDJkUy8lz2UrWmGqqeDhqRawY=";
-+  vendorSha256 = "sha256-79+j/+X9DQBpUvZuyQCSaoy1f4UnkERh54zmo4AhGwc=";
- 
-   doCheck = false;
- 
+In order to get composer to use a php version that included extra extensions, I had to modify the default.nix file to specifically use php.withExtensions and include my extensions.
+
+Possibly there's a different way to go about it that someone could share.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/132972
