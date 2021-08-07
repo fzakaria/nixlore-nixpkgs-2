@@ -1,13 +1,13 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Sat, 07 Aug 2021 09:56:39 +0000
-Message-ID: <119719.rc684612901@nixpkgs.nixlore.dev>
+Date: Sat, 07 Aug 2021 10:12:20 +0000
+Message-ID: <119719.rc684614469@nixpkgs.nixlore.dev>
 In-Reply-To: <119719.rc682612445@nixpkgs.nixlore.dev>
 References: <119719@nixpkgs.nixlore.dev> <119719.rc682612445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r684612901
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r684614469
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,5 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    inherit stdenv lib fetchFromGitHub cmake libevent;
 > +  };
 
-You mean declared as a public nix package? Because seafile-server relies on a non-upstream fork for libevhtp containing specific patches.
-This fork is out of sync with upstream so we don't want any other package to rely on this specific libevhtp package.
+A comment with that would be nice.
