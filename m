@@ -1,15 +1,17 @@
 From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asterisk: 13.38.2 -> 13.38.3, 16.17.0 -> 16.19.1, 17.9.3 -> 17.9.4, 18.3.0 -> 18.5.1
-Date: Sat, 07 Aug 2021 11:41:33 +0000
-Message-ID: <133009.c894643490@nixpkgs.nixlore.dev>
-In-Reply-To: <133009@nixpkgs.nixlore.dev>
-References: <133009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos/victoriametrics: set LimitNOFILE=1048576 to fix panic and restart loop
+Date: Sat, 07 Aug 2021 11:43:43 +0000
+Message-ID: <133000.r724814469@nixpkgs.nixlore.dev>
+In-Reply-To: <133000@nixpkgs.nixlore.dev>
+References: <133000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133009#issuecomment-894643490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133000#pullrequestreview-724814469
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build asterisk_13 asterisk_16 asterisk_17 asterisk_18
+Approved.
+
+Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
