@@ -1,35 +1,36 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weather-icons: 2.0.10 -> 2.0.12
-Date: Sat, 07 Aug 2021 20:22:53 +0000
-Message-ID: <133045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weather-icons: 2.0.10 -> 2.0.12
+Date: Sat, 07 Aug 2021 20:22:54 +0000
+Message-ID: <133045.patch.8e139f075058@nixpkgs.nixlore.dev>
+In-Reply-To: <133045@nixpkgs.nixlore.dev>
+References: <133045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133045/commits/8e139f0750587f96adb9048598df3356c59f3336
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#117312
-
-###### Things done
-Switched to use the tag url instead of release url
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133045
-base-commit: 383a437b420ecdb2ad3d48a1eac8a15c55dc738a
+ pkgs/data/fonts/weather-icons/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/weather-icons/default.nix b/pkgs/data/fonts/weather-icons/default.nix
+index cf45152178ec..5108376c735d 100644
+--- a/pkgs/data/fonts/weather-icons/default.nix
++++ b/pkgs/data/fonts/weather-icons/default.nix
+@@ -1,11 +1,11 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "2.0.10";
++  version = "2.0.12";
+ in fetchzip {
+   name = "weather-icons-${version}";
+ 
+-  url = "https://github.com/erikflowers/weather-icons/archive/${version}.zip";
++  url = "https://github.com/erikflowers/weather-icons/archive/refs/tags/${version}.zip";
+ 
+   postFetch = ''
+     mkdir -p $out/share/fonts
