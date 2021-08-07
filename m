@@ -1,33 +1,45 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epson-escpr: 1.7.3 -> 1.7.16
-Date: Sat, 07 Aug 2021 15:13:25 +0000
-Message-ID: <133024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epson-escpr: 1.7.3 -> 1.7.16
+Date: Sat, 07 Aug 2021 15:13:26 +0000
+Message-ID: <133024.patch.d6f6521030bc@nixpkgs.nixlore.dev>
+In-Reply-To: <133024@nixpkgs.nixlore.dev>
+References: <133024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133024/commits/d6f6521030bc948498d5d69bdbe9b48e5d049955
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133024
-base-commit: 738c730e90b94fecf58117323524ba7f4903b530
+ pkgs/misc/drivers/epson-escpr/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/drivers/epson-escpr/default.nix b/pkgs/misc/drivers/epson-escpr/default.nix
+index bdb2839ab0b3..9c4998ecaa0f 100644
+--- a/pkgs/misc/drivers/epson-escpr/default.nix
++++ b/pkgs/misc/drivers/epson-escpr/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "epson-escpr";
+-  version = "1.7.3";
++  version = "1.7.16";
+ 
+   src = fetchurl {
+     # To find new versions, visit
+@@ -11,10 +11,10 @@ stdenv.mkDerivation {
+     # version.
+     # NOTE: Don't forget to update the webarchive link too!
+     urls = [
+-      "https://download3.ebz.epson.net/dsc/f/03/00/09/83/26/f90d0f70b33a9d7d77a2408364c47fba1ccbf943/epson-inkjet-printer-escpr-1.7.3-1lsb3.2.tar.gz"
+-      "https://web.archive.org/web/https://download3.ebz.epson.net/dsc/f/03/00/09/83/26/f90d0f70b33a9d7d77a2408364c47fba1ccbf943/epson-inkjet-printer-escpr-1.7.3-1lsb3.2.tar.gz"
++      "https://download3.ebz.epson.net/dsc/f/03/00/12/97/30/97f146010d33b9a55badbc23429296f6b9b46011/epson-inkjet-printer-escpr-1.7.16-1lsb3.2.tar.gz"
++      "https://web.archive.org/web/https://download3.ebz.epson.net/dsc/f/03/00/12/97/30/97f146010d33b9a55badbc23429296f6b9b46011/epson-inkjet-printer-escpr-1.7.16-1lsb3.2.tar.gz"
+     ];
+-    sha256 = "0r3jkdfk33irha9gpyvhha056ans59p7dq9i153i292ifjsd8458";
++    sha256 = "18n6fgyrii8084vdjhys94lr6nhhbmn7zzjd8jckvv1grb0iz9nv";
+   };
+ 
+   patches = [ ./cups-filter-ppd-dirs.patch ];
