@@ -1,22 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.resolvelib: 0.7.1 -> 0.5.5
-Date: Sat, 07 Aug 2021 23:48:04 +0000
-Message-ID: <133064.c894719324@nixpkgs.nixlore.dev>
-In-Reply-To: <133064@nixpkgs.nixlore.dev>
-References: <133064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lynx: add patch for CVE-2021-38165
+Date: Sat, 07 Aug 2021 23:52:53 +0000
+Message-ID: <133057.c894719657@nixpkgs.nixlore.dev>
+In-Reply-To: <133057@nixpkgs.nixlore.dev>
+References: <133057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133064#issuecomment-894719324
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133057#issuecomment-894719657
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133064` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- ansible (ansible_2_11 ,python39Packages.ansible-core)
-- python38Packages.ansible-core
-- python38Packages.resolvelib
-- python39Packages.resolvelib
+The process '/usr/bin/git' failed with exit code 1
