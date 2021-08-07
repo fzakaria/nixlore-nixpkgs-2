@@ -1,40 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Gitstatus
-Date: Sat, 07 Aug 2021 10:36:42 +0000
-Message-ID: <132991.c894637161@nixpkgs.nixlore.dev>
-In-Reply-To: <132991@nixpkgs.nixlore.dev>
-References: <132991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: allow use on non-x86 platforms
+Date: Sat, 07 Aug 2021 10:36:50 +0000
+Message-ID: <132963.rc684616784@nixpkgs.nixlore.dev>
+In-Reply-To: <132963.patch.d6915ebb3f50@nixpkgs.nixlore.dev>
+References: <132963@nixpkgs.nixlore.dev> <132963.patch.d6915ebb3f50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132991#issuecomment-894637161
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132963#discussion_r684616784
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 132991` at e4cbde69 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
+> @@ -23,7 +23,9 @@
+>  
+>  let
+>    is64Bit = stdenv.hostPlatform.parsed.cpu.bits == 64;
 
-  2 packages built successfully:
-
-- gitstatus
-- zsh-powerlevel10k
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/version-management/git-and-tools/gitstatus/default.nix:22:3:
+```suggestion
 ```
-   |
-22 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 132991` at e4cbde69 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- zsh-powerlevel10k
+now unused
