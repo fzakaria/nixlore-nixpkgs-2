@@ -1,36 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.async-upnp-client: 0.19.1 -> 0.19.2
-Date: Sat, 07 Aug 2021 11:07:59 +0000
-Message-ID: <133005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.async-upnp-client: 0.19.1 -> 0.19.2
+Date: Sat, 07 Aug 2021 11:08:00 +0000
+Message-ID: <133005.patch.a5f2d6c924df@nixpkgs.nixlore.dev>
+In-Reply-To: <133005@nixpkgs.nixlore.dev>
+References: <133005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133005/commits/a5f2d6c924df144f725e871d9cd8186779584dae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.19.2
-
-Change log: https://github.com/StevenLooman/async_upnp_client/blob/development/CHANGES.rst
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133005
-base-commit: 891b34b0efd9e818fafad66fd33fd2d6aca8b5d5
+ .../python-modules/async-upnp-client/default.nix           | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
+index 13c78783ed06..4b89204ca5e6 100644
+--- a/pkgs/development/python-modules/async-upnp-client/default.nix
++++ b/pkgs/development/python-modules/async-upnp-client/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , aiohttp
+ , async-timeout
+ , buildPythonPackage
+@@ -13,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "async-upnp-client";
+-  version = "0.19.1";
++  version = "0.19.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "StevenLooman";
+     repo = "async_upnp_client";
+     rev = version;
+-    sha256 = "sha256-qxEn9UrQuwRaP7sZlu3854gDI7Gqku055DF8KvsU6p4=";
++    sha256 = "1v8d2lvxihqasn7866zssys16s0lgxkk6ri2dp4rr7wr8g9ixvdr";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -52,6 +53,8 @@ buildPythonPackage rec {
+     "test_subscribe_renew"
+     "test_start_server"
+     "test_init"
++  ] ++ lib.optionals stdenv.isDarwin [
++    "test_deferred_callback_url"
+   ];
+ 
+   pythonImportsCheck = [ "async_upnp_client" ];
