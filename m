@@ -1,48 +1,35 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The pkgs.vector doesn't build on master nor release 21.05
-Date: Sat, 07 Aug 2021 06:20:11 +0000
-Message-ID: <132976.c894612546@nixpkgs.nixlore.dev>
-In-Reply-To: <132976@nixpkgs.nixlore.dev>
-References: <132976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-telegram: add inputs for E2BE support
+Date: Sat, 07 Aug 2021 06:35:59 +0000
+Message-ID: <132979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132976#issuecomment-894612546
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132979
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 21.05 - e06ef38b52e8f483f837a69f37bd096a2ddf793e
+###### Motivation for this change
 
-On master - d6732c5f6a90f8edfbc5304053c2e31cf73589f4
+https://docs.mau.fi/bridges/general/end-to-bridge-encryption.html
 
-I don't use nix channels. I build directly from the nixpkgs source.
+###### Things done
 
-```
-»» ~/Projects/nixpkgs
- ♜ git rev-parse HEAD                                                                                                          (master) pts/3 16:20:31
-d6732c5f6a90f8edfbc5304053c2e31cf73589f4
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-»» ~/Projects/nixpkgs
- ♜ nix-build ./default.nix --attr vector                                                                                       (master) pts/3 16:19:42
-these derivations will be built:
-  /nix/store/5d5pyvrbkk115ch2mdkwni5jwd2204sm-vector-0.15.1.drv
-building '/nix/store/5d5pyvrbkk115ch2mdkwni5jwd2204sm-vector-0.15.1.drv'...
-unpacking sources
-unpacking source archive /nix/store/f3v8r64wi1ma3a1ink78dw4vqmjcw9c4-source
-source root is source
-Executing cargoSetupPostUnpackHook
-unpacking source archive /nix/store/7kabx5jdywv8zlswmsdm0rmy25aw3dy0-vector-0.15.1-vendor.tar.gz
-Finished cargoSetupPostUnpackHook
-patching sources
-Executing cargoSetupPostPatchHook
-Validating consistency between /build/source//Cargo.lock and /build/vector-0.15.1-vendor.tar.gz/Cargo.lock
-Finished cargoSetupPostPatchHook
-configuring
-building
-Executing cargoBuildHook
-++ env CC_x86_64-unknown-linux-gnu=/nix/store/qvv5y4fx4x879rbsbs4g27mypl9wxbb9-gcc-wrapper-10.3.0/bin/cc CXX_x86_64-unknown-linux-gnu=/nix/store/qvv5y4fx4x879rbsbs4g27mypl9wxbb9-gcc-wrapper-10.3.0/bin/c++ CC_x86_64-unknown-linux-gnu=/nix/store/qvv5y4fx4x879rbsbs4g27mypl9wxbb9-gcc-wrapper-10.3.0/bin/cc CXX_x86_64-unknown-linux-gnu=/nix/store/qvv5y4fx4x879rbsbs4g27mypl9wxbb9-gcc-wrapper-10.3.0/bin/c++ cargo build -j 8 --target x86_64-unknown-linux-gnu --frozen --release --no-default-features --features sources-http,sources-socket,sources-vector,transforms-swimlanes,sinks-http,sinks-socket,sinks-vector,leveldb,leveldb/leveldb-sys-2,jemallocator
-error: Package `vector v0.15.1 (/build/source)` does not have the feature `jemallocator`
-builder for '/nix/store/5d5pyvrbkk115ch2mdkwni5jwd2204sm-vector-0.15.1.drv' failed with exit code 101
-error: build of '/nix/store/5d5pyvrbkk115ch2mdkwni5jwd2204sm-vector-0.15.1.drv' failed
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132979
+base-commit: 75c787a4f05b9ae2f82201a68eef6e36f65b1de8
