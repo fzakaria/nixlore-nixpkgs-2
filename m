@@ -1,21 +1,33 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: phpPackages.composer does not pick up php.withExtensions
-Date: Sat, 07 Aug 2021 04:52:48 +0000
-Message-ID: <132972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] treewide: buildFlags{,Array} -> ldflags, tags
+Date: Sat, 07 Aug 2021 05:03:44 +0000
+Message-ID: <132973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132972
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132973
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The php composer package will not take into account a custom php version created using php.withExtensions etc.
-The default.nix for composer takes php as an input, which will default to default php and not take into account any custom php extensions.
+###### Motivation for this change
 
-In order to get composer to use a php version that included extra extensions, I had to modify the default.nix file to specifically use php.withExtensions and include my extensions.
+###### Things done
 
-Possibly there's a different way to go about it that someone could share.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/132972
+GitHub: https://github.com/NixOS/nixpkgs/pull/132973
+base-commit: d6732c5f6a90f8edfbc5304053c2e31cf73589f4
