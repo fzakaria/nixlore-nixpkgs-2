@@ -1,27 +1,27 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/35] ocamlPackages.process: fix static cross
-Date: Sat, 07 Aug 2021 11:40:50 +0000
-Message-ID: <133008.patch.0631aa0cb302@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/35] ocamlPackages.seq: fix static cross
+Date: Sat, 07 Aug 2021 11:40:51 +0000
+Message-ID: <133008.patch.0b134b0a9c0f@nixpkgs.nixlore.dev>
 In-Reply-To: <133008@nixpkgs.nixlore.dev>
 References: <133008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008/commits/0631aa0cb302f5e953f2bdbc0326c22ca2d62799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008/commits/0b134b0a9c0f8f12e4dbeca790e2bb8408ec2196
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/process/default.nix | 3 ++-
+ pkgs/development/ocaml-modules/seq/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/process/default.nix b/pkgs/development/ocaml-modules/process/default.nix
-index 34ca51f07392..aecf03987ab1 100644
---- a/pkgs/development/ocaml-modules/process/default.nix
-+++ b/pkgs/development/ocaml-modules/process/default.nix
-@@ -11,7 +11,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0m1ldah5r9gcq09d9jh8lhvr77910dygx5m309k1jm60ah9mdcab";
+diff --git a/pkgs/development/ocaml-modules/seq/default.nix b/pkgs/development/ocaml-modules/seq/default.nix
+index aa0546dd390b..44503668ff0a 100644
+--- a/pkgs/development/ocaml-modules/seq/default.nix
++++ b/pkgs/development/ocaml-modules/seq/default.nix
+@@ -20,7 +20,8 @@ stdenv.mkDerivation ({
+     sha256 = "1cjpsc7q76yfgq9iyvswxgic4kfq2vcqdlmxjdjgd4lx87zvcwrv";
    };
  
 -  buildInputs = [ ocaml findlib ocamlbuild ];
