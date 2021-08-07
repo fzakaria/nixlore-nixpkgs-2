@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lynx: add patch for CVE-2021-38165
-Date: Sat, 07 Aug 2021 22:15:46 +0000
-Message-ID: <133057.rc684683649@nixpkgs.nixlore.dev>
-In-Reply-To: <133057.patch.ddce0ec126f1@nixpkgs.nixlore.dev>
-References: <133057@nixpkgs.nixlore.dev> <133057.patch.ddce0ec126f1@nixpkgs.nixlore.dev>
+Date: Sat, 07 Aug 2021 22:17:23 +0000
+Message-ID: <133057.rc684683762@nixpkgs.nixlore.dev>
+In-Reply-To: <133057.rc684683649@nixpkgs.nixlore.dev>
+References: <133057@nixpkgs.nixlore.dev> <133057.rc684683649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133057#discussion_r684683649
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133057#discussion_r684683762
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  , nukeReferences
 > +, fetchpatch
 
-Either we fetch the patch or we vendor it. Fetching is preferred.
+removing.
