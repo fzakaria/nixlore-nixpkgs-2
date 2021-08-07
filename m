@@ -1,32 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gitstatus: update libgit2
-Date: Sat, 07 Aug 2021 09:55:26 +0000
-Message-ID: <132991.patch.e4cbde69075d@nixpkgs.nixlore.dev>
-In-Reply-To: <132991@nixpkgs.nixlore.dev>
-References: <132991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [DRAFT] librewolf: init at 90.0.2
+Date: Sat, 07 Aug 2021 09:55:58 +0000
+Message-ID: <132992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132991/commits/e4cbde69075dd0ffd175cfc32626bd44c6fd7c14
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132992
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/gitstatus/romkatv_libgit2.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Packaging Librewolf, a privacy oriented Firefox fork, as requested in this issue https://github.com/NixOS/nixpkgs/issues/94918 .
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
-index 9c74fa35752f..f94f772f50f1 100644
---- a/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitstatus/romkatv_libgit2.nix
-@@ -16,7 +16,7 @@ libgit2.overrideAttrs (oldAttrs: {
-   src = fetchFromGitHub {
-     owner = "romkatv";
-     repo = "libgit2";
--    rev = "tag-82cefe2b42300224ad3c148f8b1a569757cc617a";
--    sha256 = "1vhnqynqyxizzkq1h5dfjm75f0jm5637jh0gypwqqz2yjqrscza0";
-+    rev = "tag-5860a42d19bcd226cb6eff2dcbfcbf155d570c73";
-+    sha256 = "sha256-OdGLNGOzXbWQGqw5zYM1RhU4Z2yRXi9cpAt7Vn9+j5I=";
-   };
- })
+I created a new package since I'm unsure about integrating this as a Firefox sub-package. There are no existing Firefox forks yet, just ESR, developer and beta builds. Also the Firefox packages seems to complicated for me. Maybe we could move duplicate code into a general Gecko-browsers meta package with a future rework.
+
+This PR is a draft. I copied the Palemoon package and trying to integrate Librewolf patches + Firefox config into this.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/132992
+base-commit: 51772c1b2425c0e0a57edace79bc83d663616db7
