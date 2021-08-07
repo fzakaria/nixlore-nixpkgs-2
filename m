@@ -1,33 +1,17 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plex: use buildFHSUserEnvBubblewrap
-Date: Sat, 07 Aug 2021 03:23:27 +0000
-Message-ID: <132963.patch.d48f6467e223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: allow use on non-x86 platforms
+Date: Sat, 07 Aug 2021 03:26:49 +0000
+Message-ID: <132963.c894597805@nixpkgs.nixlore.dev>
 In-Reply-To: <132963@nixpkgs.nixlore.dev>
 References: <132963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132963/commits/d48f6467e223216fbb886043c51de8c8dcbf2cfe
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132963#issuecomment-894597805
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6e0cc915c0b..c650468c1840 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9444,7 +9444,9 @@ with pkgs;
-   inherit (callPackage ../servers/plik { })
-     plik plikd;
- 
--  plex = callPackage ../servers/plex { };
-+  plex = callPackage ../servers/plex {
-+    buildFHSUserEnv = buildFHSUserEnvBubblewrap;
-+  };
-   plexRaw = callPackage ../servers/plex/raw.nix { };
- 
-   psitransfer = callPackage ../servers/psitransfer { };
+https://discourse.nixos.org/t/plex-on-aarch64/13945/4
