@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Graylog: 3.3.9 -> 3.3.14 (after reverting bump to 4.x version)
-Date: Sat, 07 Aug 2021 11:41:16 +0000
-Message-ID: <132907.merged.1628336476@nixpkgs.nixlore.dev>
-In-Reply-To: <132907@nixpkgs.nixlore.dev>
-References: <132907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asterisk: 13.38.2 -> 13.38.3, 16.17.0 -> 16.19.1, 17.9.3 -> 17.9.4, 18.3.0 -> 18.5.1
+Date: Sat, 07 Aug 2021 11:41:33 +0000
+Message-ID: <133009.c894643490@nixpkgs.nixlore.dev>
+In-Reply-To: <133009@nixpkgs.nixlore.dev>
+References: <133009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132907
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133009#issuecomment-894643490
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c82cc16ccc0dd6b9cf91f25aca05e8ee1e2f0654.
+@ofborg build asterisk_13 asterisk_16 asterisk_17 asterisk_18
