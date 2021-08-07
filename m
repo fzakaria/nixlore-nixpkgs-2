@@ -1,27 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] add libbf, mpdecimal; use packaged libbf for haskellPackages.libbf
-Date: Sat, 07 Aug 2021 17:53:18 +0000
-Message-ID: <133016.rc684660384@nixpkgs.nixlore.dev>
-In-Reply-To: <133016.rc684656835@nixpkgs.nixlore.dev>
-References: <133016@nixpkgs.nixlore.dev> <133016.rc684656835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: allow use on non-x86 platforms
+Date: Sat, 07 Aug 2021 17:54:14 +0000
+Message-ID: <132963.rc684660477@nixpkgs.nixlore.dev>
+In-Reply-To: <132963.rc684616784@nixpkgs.nixlore.dev>
+References: <132963@nixpkgs.nixlore.dev> <132963.rc684616784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133016#discussion_r684660384
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132963#discussion_r684660477
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libbf/default.nix b/pkgs/development/libraries/libbf/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +       $CC -o libbf.so -shared libbf.o cutils.o
-> +    '';
-> +
-> +  outputs = [ "out" "dev" ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 -t "$out/lib" libbf.${if stdenv.hostPlatform.isStatic then "a" else "so"}
+> diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
+> @@ -23,7 +23,9 @@
+>  
+>  let
+>    is64Bit = stdenv.hostPlatform.parsed.cpu.bits == 64;
 
-Ah right, that would indeed be much simpler. I'll have to try darwin later iirc we have some hook that renames dynamic libraries correctly?
+still used https://github.com/NixOS/nixpkgs/blob/03c89f438e22cf0d0d22b882c2fe00faee18b72b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix#L111
+
+I tried doing `inherit (stdenv.hostPlatform) is64Bit`, however, that seems to be broken on aarch64-linux
