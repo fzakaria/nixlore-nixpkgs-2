@@ -1,71 +1,52 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mpdecimal: init at 2.5.1
-Date: Sat, 07 Aug 2021 13:05:35 +0000
-Message-ID: <133016.patch.41d2e807629c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mpdecimal: support cross compilation to windows
+Date: Sat, 07 Aug 2021 13:05:36 +0000
+Message-ID: <133016.patch.7a5f5d283dbc@nixpkgs.nixlore.dev>
 In-Reply-To: <133016@nixpkgs.nixlore.dev>
 References: <133016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133016/commits/41d2e807629c9dd9e087b086056066f58582c4ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133016/commits/7a5f5d283dbce65a305951f295f5d395be71c311
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* The __memcpy_chk fix is similar to what is proposed here
+  https://github.com/NixOS/nixpkgs/pull/132188
+
+* We also need pthreads
+
+Didn't test running, but compiles fine.
 ---
- .../libraries/mpdecimal/default.nix           | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/libraries/mpdecimal/default.nix
+ pkgs/development/libraries/mpdecimal/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/development/libraries/mpdecimal/default.nix b/pkgs/development/libraries/mpdecimal/default.nix
-new file mode 100644
-index 000000000000..224fd4985988
---- /dev/null
+index 224fd4985988..daed7f0bac93 100644
+--- a/pkgs/development/libraries/mpdecimal/default.nix
 +++ b/pkgs/development/libraries/mpdecimal/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "mpdecimal";
-+  version = "2.5.1";
-+
-+  src = fetchurl {
-+    url = "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-${version}.tar.gz";
-+    sha256 = "9f9cd4c041f99b5c49ffb7b59d9f12d95b683d88585608aa56a6307667b2b21f";
-+  };
-+
-+  configurePlatforms = [ "build" "host" ];
-+
-+  configureFlags = [
-+    # linking the shared objects with our binutils wrapper doesn't work
-+    # as flags end up getting passed which ld doesn't understand
-+    "LD=$(CC)"
-+  ];
-+
-+  outputs = [ "out" "dev" "doc" ];
-+
-+  meta = {
-+    description = "package for correctly-rounded arbitrary precision decimal floating point arithmetic";
-+    license = lib.licenses.bsd2;
-+    platforms = lib.platforms.all;
-+    maintainers = [ lib.maintainers.sternenseemann ];
-+    homepage = "https://www.bytereef.org/mpdecimal/index.html";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cc2683f898d..8ee059f907b8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17705,6 +17705,8 @@ in
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, windows
+ }:
  
-   mosquitto = callPackage ../servers/mqtt/mosquitto { };
+ stdenv.mkDerivation rec {
+@@ -20,6 +21,15 @@ stdenv.mkDerivation rec {
+     "LD=$(CC)"
+   ];
  
-+  mpdecimal = callPackage ../development/libraries/mpdecimal { };
++  # need pthreads on windows
++  buildInputs = lib.optional (stdenv.hostPlatform.libc == "msvcrt")
++    (if stdenv.hostPlatform.is64bit
++     then windows.mingw_w64_pthreads
++     else windows.pthreads);
 +
-   mps = callPackage ../development/libraries/mps { };
++  # Link against libssp for __memcpy_chk on windows
++  NIX_LDFLAGS = lib.optionalString (stdenv.hostPlatform.libc == "msvcrt") "-lssp";
++
+   outputs = [ "out" "dev" "doc" ];
  
-   libmpeg2 = callPackage ../development/libraries/libmpeg2 { };
+   meta = {
