@@ -1,37 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] node-problem-detector: buildFlags{,Array} -> ldflags, tags
-Date: Sat, 07 Aug 2021 05:03:46 +0000
-Message-ID: <132973.patch.b0f7b71577b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] rclone: buildFlagsArray -> ldflags, tags
+Date: Sat, 07 Aug 2021 05:03:47 +0000
+Message-ID: <132973.patch.cd309b9c41f4@nixpkgs.nixlore.dev>
 In-Reply-To: <132973@nixpkgs.nixlore.dev>
 References: <132973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132973/commits/b0f7b71577b4513abad088fc66e339d7a87005db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132973/commits/cd309b9c41f449e4b066663aeb30dc015717b855
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also remove `-mod vendor` as it is the default with `buildGoModule`
 ---
- .../networking/cluster/node-problem-detector/default.nix    | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/sync/rclone/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/node-problem-detector/default.nix b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-index e53a9c39ea7e..0d23e94879a8 100644
---- a/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-+++ b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-@@ -28,11 +28,9 @@ buildGoModule rec {
+diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+index 4b1a0bed048f..6e19fb60f8e5 100644
+--- a/pkgs/applications/networking/sync/rclone/default.nix
++++ b/pkgs/applications/networking/sync/rclone/default.nix
+@@ -23,8 +23,9 @@ buildGoModule rec {
+   buildInputs = lib.optional enableCmount (if stdenv.isDarwin then macfuse-stubs else fuse);
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
  
-   buildInputs = lib.optionals stdenv.isLinux [ systemd ];
+-  buildFlagsArray = lib.optionals enableCmount [ "-tags=cmount" ]
+-    ++ [ "-ldflags=-s -w -X github.com/rclone/rclone/fs.Version=${version}" ];
++  tags = lib.optionals enableCmount [ "cmount" ];
++
++  ldflags = [ "-s" "-w" "-X github.com/rclone/rclone/fs.Version=${version}" ];
  
--  buildFlags = "-mod vendor" +
--    lib.optionalString stdenv.isLinux " -tags journald";
-+  tags = lib.optionals stdenv.isLinux [ "journald" ];
- 
--  buildFlagsArray = [
--    "-ldflags="
-+  ldflags = [
-     "-X k8s.io/${pname}/pkg/version.version=v${version}"
-   ];
- 
+   postInstall =
+     let
