@@ -1,19 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: removed now merged patch on darwin
-Date: Sat, 07 Aug 2021 13:57:36 +0000
-Message-ID: <133001.r724821935@nixpkgs.nixlore.dev>
-In-Reply-To: <133001@nixpkgs.nixlore.dev>
-References: <133001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.twisted: 20.3.0 -> 21.7.0
+Date: Sat, 07 Aug 2021 14:01:00 +0000
+Message-ID: <132900.c894658821@nixpkgs.nixlore.dev>
+In-Reply-To: <132900@nixpkgs.nixlore.dev>
+References: <132900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133001#pullrequestreview-724821935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132900#issuecomment-894658821
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>  But also they told me that txtorcon test suite is not typically run with pytest but with trial.
 
-The ofborg build timedout after 1 hour, but it clearly didn't fail during patch phase.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Then let's migrate that to trial.
