@@ -1,27 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.loca: init at 2.0.1
-Date: Sat, 07 Aug 2021 02:44:46 +0000
-Message-ID: <132863.rc684573120@nixpkgs.nixlore.dev>
-In-Reply-To: <132863.patch.8a31d7840f45@nixpkgs.nixlore.dev>
-References: <132863@nixpkgs.nixlore.dev> <132863.patch.8a31d7840f45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.twisted: 20.3.0 -> 21.7.0
+Date: Sat, 07 Aug 2021 02:50:44 +0000
+Message-ID: <132900.c894594597@nixpkgs.nixlore.dev>
+In-Reply-To: <132900@nixpkgs.nixlore.dev>
+References: <132900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132863#discussion_r684573120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132900#issuecomment-894594597
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/loca/default.nix b/pkgs/development/python-modules/loca/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  };
-> +
-> +  doCheck = false; # all checks are static analyses
-> +  pythonImportsCheck = [ "loca" ];
-> +
-> +  meta = with lib; {
-> +    description = "Local locations";
-> +    homepage = "https://pypi.org/project/loca";
+> This breaks `thrift` because that tries to build its own python 2.7 version of twisted, and:
 
-They list https://sr.ht/~cnx/loca/ as the homepage on pypi, I feel like that is more correct
+How has an internet-facing apache project not migrated off of python2 after 18months of it being EoL?
