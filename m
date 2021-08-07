@@ -1,23 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fnott: init at 1.1.0
-Date: Sat, 07 Aug 2021 06:18:41 +0000
-Message-ID: <132968.r724796382@nixpkgs.nixlore.dev>
-In-Reply-To: <132968@nixpkgs.nixlore.dev>
-References: <132968@nixpkgs.nixlore.dev>
+Subject: Re: The pkgs.vector doesn't build on master nor release 21.05
+Date: Sat, 07 Aug 2021 06:18:42 +0000
+Message-ID: <132976.c894612444@nixpkgs.nixlore.dev>
+In-Reply-To: <132976@nixpkgs.nixlore.dev>
+References: <132976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132968#pullrequestreview-724796382
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132976#issuecomment-894612444
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Which nixpkgs master commit are you on ?
+The jemallocator feature was removed in that commit
+https://github.com/NixOS/nixpkgs/commit/55b565d85af803d0fa6ce21563c228687c010cf4#diff-17ff898a2e7393d1df5a1c09c2bb42e54f7cdf1baf6b0c739fc8bc8d454d6047
 
-LGTM
-
-Result of nixpkgs-review pr 132968 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- fnott
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Are you using nix channels ? Are the channels up to date ?
