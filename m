@@ -1,38 +1,268 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [DRAFT] librewolf: init at 90.0.2
-Date: Sat, 07 Aug 2021 09:55:58 +0000
-Message-ID: <132992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf: init at 90.0.2
+Date: Sat, 07 Aug 2021 09:55:59 +0000
+Message-ID: <132992.patch.73089e0bbe67@nixpkgs.nixlore.dev>
+In-Reply-To: <132992@nixpkgs.nixlore.dev>
+References: <132992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132992/commits/73089e0bbe6728b01f51ec9818b099d14354a57f
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Packaging Librewolf, a privacy oriented Firefox fork, as requested in this issue https://github.com/NixOS/nixpkgs/issues/94918 .
-
-I created a new package since I'm unsure about integrating this as a Firefox sub-package. There are no existing Firefox forks yet, just ESR, developer and beta builds. Also the Firefox packages seems to complicated for me. Maybe we could move duplicate code into a general Gecko-browsers meta package with a future rework.
-
-This PR is a draft. I copied the Palemoon package and trying to integrate Librewolf patches + Firefox config into this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/132992
-base-commit: 51772c1b2425c0e0a57edace79bc83d663616db7
+ .../networking/browsers/librewolf/default.nix | 229 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 231 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/librewolf/default.nix
+
+diff --git a/pkgs/applications/networking/browsers/librewolf/default.nix b/pkgs/applications/networking/browsers/librewolf/default.nix
+new file mode 100644
+index 000000000000..5a7de5a55a33
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/librewolf/default.nix
+@@ -0,0 +1,229 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, writeScript
++, alsa-lib
++, autoconf213
++, cairo
++, desktop-file-utils
++, dbus
++, dbus-glib
++, ffmpeg
++, fontconfig
++, freetype
++, gnome2
++, gnum4
++, gtk2
++, libevent
++, libGL
++, libGLU
++, libnotify
++, libpulseaudio
++, libstartup_notification
++, perl
++, pkg-config
++, python2
++, unzip
++, which
++, wrapGAppsHook
++, xorg
++, yasm
++, zip
++, zlib
++, withGTK3 ? true
++, gtk3
++}:
++
++# Only specific GCC versions are supported with branding
++# https://developer.palemoon.org/build/linux/
++assert stdenv.cc.isGNU;
++assert with lib.strings; (
++  versionAtLeast stdenv.cc.version "4.9"
++  && !hasPrefix "6" stdenv.cc.version
++  && versionOlder stdenv.cc.version "11"
++);
++
++let
++  libPath = lib.makeLibraryPath [
++    ffmpeg
++    libpulseaudio
++  ];
++  gtkVersion = if withGTK3 then "3" else "2";
++in
++stdenv.mkDerivation rec {
++  pname = "librewolf";
++  version = "90.0.2";
++
++    src = fetchurl {
++      url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
++      sha512 = "4fda0b1e666fb0b1d846708fad2b48a5b53d48e7fc2a5da1f234b5b839c55265b41f6509e6b506d5e8a7455f816dfa5ab538589bc9e83b7e3846f0f72210513e";
++    };
++
++  passthru.updateScript = writeScript "update-${pname}" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p common-updater-scripts curl libxml2
++
++    set -eu -o pipefail
++
++    # Only release note announcement == finalized release
++    version="$(
++      curl -s 'http://www.palemoon.org/releasenotes.shtml' |
++      xmllint --html --xpath 'html/body/table/tbody/tr/td/h3/text()' - 2>/dev/null | head -n1 |
++      sed 's/v\(\S*\).*/\1/'
++    )"
++    update-source-version ${pname} "$version"
++  '';
++
++  nativeBuildInputs = [
++    autoconf213
++    desktop-file-utils
++    gnum4
++    perl
++    pkg-config
++    python2
++    unzip
++    which
++    wrapGAppsHook
++    yasm
++    zip
++  ];
++
++  buildInputs = [
++    alsa-lib
++    cairo
++    dbus
++    dbus-glib
++    ffmpeg
++    fontconfig
++    freetype
++    gnome2.GConf
++    gtk2
++    libevent
++    libGL
++    libGLU
++    libnotify
++    libpulseaudio
++    libstartup_notification
++    zlib
++  ]
++  ++ (with xorg; [
++    libX11
++    libXext
++    libXft
++    libXi
++    libXrender
++    libXScrnSaver
++    libXt
++    pixman
++    xorgproto
++  ])
++  ++ lib.optional withGTK3 gtk3;
++
++  enableParallelBuilding = true;
++
++  configurePhase = ''
++    runHook preConfigure
++
++    export MOZCONFIG=$PWD/mozconfig
++    export MOZ_NOSPAM=1
++
++    # Keep this similar to the official .mozconfig file,
++    # only minor changes for portability are permitted with branding.
++    # https://developer.palemoon.org/build/linux/
++    echo > $MOZCONFIG '
++    # Clear this if not a 64bit build
++    _BUILD_64=${lib.optionalString stdenv.hostPlatform.is64bit "1"}
++
++    # Set GTK Version to 2 or 3
++    _GTK_VERSION=${gtkVersion}
++
++    # Standard build options for Pale Moon
++    ac_add_options --enable-application=palemoon
++    ac_add_options --enable-optimize="-O2 -w"
++    ac_add_options --enable-default-toolkit=cairo-gtk$_GTK_VERSION
++    ac_add_options --enable-jemalloc
++    ac_add_options --enable-strip
++    ac_add_options --enable-devtools
++    ac_add_options --enable-av1
++
++    ac_add_options --disable-eme
++    ac_add_options --disable-webrtc
++    ac_add_options --disable-gamepad
++    ac_add_options --disable-tests
++    ac_add_options --disable-debug
++    ac_add_options --disable-necko-wifi
++    ac_add_options --disable-updater
++
++    ac_add_options --with-pthreads
++
++    # Please see https://www.palemoon.org/redist.shtml for restrictions when using the official branding.
++    ac_add_options --enable-official-branding
++    export MOZILLA_OFFICIAL=1
++
++    ac_add_options --x-libraries=${lib.makeLibraryPath [ xorg.libX11 ]}
++
++    #
++    # NixOS-specific adjustments
++    #
++
++    ac_add_options --prefix=$out
++
++    mk_add_options MOZ_MAKE_FLAGS="-j${if enableParallelBuilding then "$NIX_BUILD_CORES" else "1"}"
++    mk_add_options AUTOCONF=${autoconf213}/bin/autoconf
++    '
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    ./mach build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    ./mach install
++
++    # Fix missing icon due to wrong WMClass
++    # https://forum.palemoon.org/viewtopic.php?f=3&t=26746&p=214221#p214221
++    substituteInPlace ./palemoon/branding/official/palemoon.desktop \
++      --replace 'StartupWMClass="pale moon"' 'StartupWMClass=Pale moon'
++    desktop-file-install --dir=$out/share/applications \
++      ./palemoon/branding/official/palemoon.desktop
++
++    # Install official branding icons
++    for iconname in default{16,22,24,32,48,256} mozicon128; do
++      n=''${iconname//[^0-9]/}
++      size=$n"x"$n
++      install -Dm644 ./palemoon/branding/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
++    done
++
++    # Remove unneeded SDK data from installation
++    # https://forum.palemoon.org/viewtopic.php?f=37&t=26796&p=214676#p214729
++    rm -rf $out/{include,share/idl,lib/palemoon-devel-${version}}
++
++    runHook postInstall
++  '';
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix LD_LIBRARY_PATH : "${libPath}"
++    )
++    wrapGApp $out/lib/palemoon-${version}/palemoon
++  '';
++
++  meta = with lib; {
++    description = "Community-maintained fork of Firefox, focused on privacy, security and freedom";
++    homepage = "https://librewolf-community.gitlab.io/";
++    changelog = "https://gitlab.com/librewolf-community/browser/linux/-/blob/v${version}-1/CHANGELOG.md";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ onny ];
++    platforms = [ "i686-linux" "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ebc57f1ce96c..9a78d556b617 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25636,6 +25636,8 @@ in
+ 
+   liblinphone = callPackage ../development/libraries/liblinphone { };
+ 
++  librewolf = callPackage ../applications/networking/browsers/librewolf { };
++
+   links2 = callPackage ../applications/networking/browsers/links2 { };
+ 
+   linphone = libsForQt5.callPackage ../applications/networking/instant-messengers/linphone { };
