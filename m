@@ -1,41 +1,15 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jetbrains: Check for 64 bit specific fsnotifier
-Date: Sat, 07 Aug 2021 15:21:23 +0000
-Message-ID: <133025.patch.8163847c7878@nixpkgs.nixlore.dev>
-In-Reply-To: <133025@nixpkgs.nixlore.dev>
-References: <133025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitterBootstrap: 5.0.2 -> 5.1.0
+Date: Sat, 07 Aug 2021 15:25:48 +0000
+Message-ID: <132886.merged.1628349948@nixpkgs.nixlore.dev>
+In-Reply-To: <132886@nixpkgs.nixlore.dev>
+References: <132886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133025/commits/8163847c7878719bfbe36a265979d5ef19d7229c
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132886
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In April, 2021, Jetbrains announced the end of support for 32-bit OS
-IntelliJ-based IDEs[1]:
-
-> The final major version that will be guaranteed to run on a 32-bit OS will be
-> v2021.1 for all IntelliJ-based IDEs, including AppCode, Clion, DataGrip, GoLand,
-> IntelliJ IDEA, PhpStorm, PyCharm, Rider, RubyMine, and WebStorm.
-
-[1]: https://blog.jetbrains.com/idea/2021/04/end-of-support-for-32-bit-operating-systems-in-intellij-based-ides/
-
-(cherry picked from commit 147d36b4748f58d06bb813bd98f7287de82f92e2)
----
- pkgs/applications/editors/jetbrains/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/jetbrains/common.nix b/pkgs/applications/editors/jetbrains/common.nix
-index 635a8dbf46f7..0b5810d928cf 100644
---- a/pkgs/applications/editors/jetbrains/common.nix
-+++ b/pkgs/applications/editors/jetbrains/common.nix
-@@ -50,7 +50,7 @@ with stdenv; lib.makeOverridable mkDerivation rec {
-       }
- 
-       interpreter=$(echo ${stdenv.glibc.out}/lib/ld-linux*.so.2)
--      if [ "${stdenv.hostPlatform.system}" == "x86_64-linux" ]; then
-+      if [[ "${stdenv.hostPlatform.system}" == "x86_64-linux" && -e bin/fsnotifier64 ]]; then
-         target_size=$(get_file_size bin/fsnotifier64)
-         patchelf --set-interpreter "$interpreter" bin/fsnotifier64
-         munge_size_hack bin/fsnotifier64 $target_size
+Merged into master as 634c0cf93de36fe782abae1c3ffb83b8602671ee.
