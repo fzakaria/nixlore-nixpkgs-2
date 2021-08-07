@@ -1,42 +1,20 @@
-From: "George Shammas" <george@shamm.as>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usql: 0.9.1 -> 0.9.2
-Date: Sat, 07 Aug 2021 23:37:19 +0000
-Message-ID: <133061.patch.5e26d95279e2@nixpkgs.nixlore.dev>
-In-Reply-To: <133061@nixpkgs.nixlore.dev>
-References: <133061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] blueman: 2.2.1 -> 2.2.2
+Date: Sat, 07 Aug 2021 23:39:27 +0000
+Message-ID: <133062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133061/commits/5e26d95279e2dc4d5e3fcda3b54f1614f0d8ffe9
-X-GitHub-Login: georgyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133062
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/usql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.05`, triggered by a label in #132966.
 
-diff --git a/pkgs/applications/misc/usql/default.nix b/pkgs/applications/misc/usql/default.nix
-index 8ab143ac540a..220ca6a4e86c 100644
---- a/pkgs/applications/misc/usql/default.nix
-+++ b/pkgs/applications/misc/usql/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "usql";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "xo";
-     repo = "usql";
-     rev = "v${version}";
--    sha256 = "sha256-fcKn4kHIRvMdgGFKDNQg49YxLc0Y5j/8VwKoDLiXbEU=";
-+    sha256 = "sha256-vLGoPttl7f4qCVM8e0F0llIODuNqJ7GxXqbUgokv7Qw=";
-   };
- 
--  vendorSha256 = "sha256-uAV8NLnqXjIDILfnbbkVr2BOIucQ8vX89KI5yIkVtus=";
-+  vendorSha256 = "sha256-sGECp1L6WzIPGbQbBoV1IrTgyy4/c95OLAmj9D0FjXs=";
- 
-   buildInputs = [ unixODBC icu ];
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133062
+base-commit: 43acb0164299f9e866e02759b784b7b165cc25ea
