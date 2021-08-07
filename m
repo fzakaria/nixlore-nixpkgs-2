@@ -1,38 +1,23 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mu: 1.6.1 -> 1.6.2
-Date: Sat, 07 Aug 2021 17:24:29 +0000
-Message-ID: <133033.patch.e85aa3362788@nixpkgs.nixlore.dev>
-In-Reply-To: <133033@nixpkgs.nixlore.dev>
-References: <133033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.envisage: unbreak package by adding setuptools dependency
+Date: Sat, 07 Aug 2021 17:25:36 +0000
+Message-ID: <132919.rc684657672@nixpkgs.nixlore.dev>
+In-Reply-To: <132919.rc684474880@nixpkgs.nixlore.dev>
+References: <132919@nixpkgs.nixlore.dev> <132919.rc684474880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133033/commits/e85aa33627884b0f495b7281ab6738dbe96701ef
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132919#discussion_r684657672
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/envisage/default.nix b/pkgs/development/python-modules/envisage/default.nix
+> @@ -15,7 +15,7 @@ buildPythonPackage rec {
+>      sha256 = "0zrxlq4v3091727vf10ngc8418sp26raxa8q83i4h0sydfkh2dic";
+>    };
+>  
+> -  propagatedBuildInputs = [ traits apptools ];
+> +  propagatedBuildInputs = [ traits apptools setuptools ];
 
-diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
-index b6fce962d751..e224cc33a03c 100644
---- a/pkgs/tools/networking/mu/default.nix
-+++ b/pkgs/tools/networking/mu/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mu";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner  = "djcb";
-     repo   = "mu";
-     rev    = version;
--    sha256 = "7mSP1F2RxW0CEDRWbMzDRfoehrr24b11sCLM2gQFjuI=";
-+    sha256 = "EYERtDYIf0aw9nMLFZPGZ5s1i+erSq9H3tP29KwCAgQ=";
-   };
- 
-   postPatch = lib.optionalString (batchSize != null) ''
+I've filed a Nixpkgs bug (#133032) for reference -- might look into it next week or so if I get a chance.
