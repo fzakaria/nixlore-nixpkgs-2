@@ -1,43 +1,34 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] freshrss: 1.18.1 -> 1.19.2
-Date: Sat, 07 Aug 2021 17:45:17 +0000
-Message-ID: <133035.patch.304b1479985d@nixpkgs.nixlore.dev>
-In-Reply-To: <133035@nixpkgs.nixlore.dev>
-References: <133035@nixpkgs.nixlore.dev>
+Subject: Re: The pkgs.vector doesn't build on master nor release 21.05
+Date: Sat, 07 Aug 2021 17:45:54 +0000
+Message-ID: <132976.c894684506@nixpkgs.nixlore.dev>
+In-Reply-To: <132976@nixpkgs.nixlore.dev>
+References: <132976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133035/commits/304b1479985d2bcd77964628c6c256e9ae86464a
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132976#issuecomment-894684506
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/FreshRSS/FreshRSS/releases/tag/1.19.0
-https://github.com/FreshRSS/FreshRSS/releases/tag/1.19.1
-https://github.com/FreshRSS/FreshRSS/releases/tag/1.19.2
----
- pkgs/servers/freshrss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The easiest way to fake an update for the purposes of rebuilding is to just add a single newline somewhere in `postPatch` or something, which will allow you to trigger a full rebuild via `nix-build -A vector` quite easily.
 
-diff --git a/pkgs/servers/freshrss/default.nix b/pkgs/servers/freshrss/default.nix
-index 8f1639d7dc69..234a5b3ebd36 100644
---- a/pkgs/servers/freshrss/default.nix
-+++ b/pkgs/servers/freshrss/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "FreshRSS";
--  version = "1.18.1";
-+  version = "1.19.2";
- in
- stdenv.mkDerivation {
-   inherit pname version;
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "189rwfpp5chv11p12bkyr64wpxap03gkhim90vm961qnixbypbdw";
-+    sha256 = "sha256-UUDMYgYPvIuL5Jw2fFhJGoJ4KLNUBpk2pPc2UNa+ZSE=";
-   };
- 
-   passthru.tests = nixosTests.freshrss;
+Anyway, I do not have remotely the same configuration line as you (split into newlines for readability):
+
+```
+> git rev-parse HEAD
+ceb245203b89df2594ae14aecfa4c3386d59ac96
+> nix-build -A vector
+...
+++ env CC_x86_64-unknown-linux-gnu=/nix/store/qvv5y4fx4x879rbsbs4g27mypl9wxbb9-gcc-wrapper-10.3.0/bin/cc
+CXX_x86_64-unknown-linux-gnu=/nix/store/qvv5y4fx4x879rbsbs4g27mypl9wxbb9-gcc-wrapper-10.3.0/bin/c++
+CC_x86_64-unknown-linux-gnu=/nix/store/qvv5y4fx4x879rbsbs4g27mypl9wxbb9-gcc-wrapper-10.3.0/bin/cc
+CXX_x86_64-unknown-linux-gnu=/nix/store/qvv5y4fx4x879rbsbs4g27mypl9wxbb9-gcc-wrapper-10.3.0/bin/c++
+cargo build -j 32 --target x86_64-unknown-linux-gnu --frozen --release --no-default-features
+--features sinks,sources,transforms,rdkafka-plain,rdkafka/dynamic_linking,unix
+```
+
+What I suspect is happening is that you have an overlay or a package override being applied transparently, that might be overriding the `features` parameter. Are you on NixOS? Do you have anything customized e.g. in `~/.config/nixpkgs/overlays/`?
+
+I'll also note that the Hydra build [looks clean as well](https://hydra.nixos.org/job/nixpkgs/trunk/vector.x86_64-linux) as of very recently.
