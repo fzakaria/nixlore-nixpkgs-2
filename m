@@ -1,68 +1,56 @@
 From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gzdoom: add desktop item
-Date: Sat, 07 Aug 2021 18:37:32 +0000
-Message-ID: <133038.patch.07d959d0b056@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] quakespasm: add desktop item
+Date: Sat, 07 Aug 2021 18:37:33 +0000
+Message-ID: <133038.patch.b6e71616f8c4@nixpkgs.nixlore.dev>
 In-Reply-To: <133038@nixpkgs.nixlore.dev>
 References: <133038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133038/commits/07d959d0b056bc50a81c6ed6439152378dd4c75d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133038/commits/b6e71616f8c461ebd72c237d7c1dd298ae9a92ed
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 246ac3167d82c7adafed4a861ddb71817810586c)
+(cherry picked from commit 55c21071de9d58498166ad96ddb157a4f5051702)
 ---
- pkgs/games/gzdoom/default.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ pkgs/games/quakespasm/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
-index 8ab54468c001..787184273fc3 100644
---- a/pkgs/games/gzdoom/default.nix
-+++ b/pkgs/games/gzdoom/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, cmake, makeWrapper, openal, fluidsynth_1
- , soundfont-fluid, libGL, SDL2, bzip2, zlib, libjpeg, libsndfile, mpg123
--, game-music-emu, pkg-config }:
-+, game-music-emu, pkg-config, copyDesktopItems, makeDesktopItem }:
- 
- let
-   zmusic-src = fetchFromGitHub {
-@@ -38,7 +38,7 @@ let
-       fetchSubmodules = true;
-     };
- 
--    nativeBuildInputs = [ cmake makeWrapper pkg-config ];
-+    nativeBuildInputs = [ cmake makeWrapper pkg-config copyDesktopItems ];
-     buildInputs = [
-       SDL2
-       libGL
-@@ -55,7 +55,18 @@ let
- 
-     NIX_CFLAGS_LINK = "-lopenal -lfluidsynth";
- 
-+    desktopItems = [
-+      (makeDesktopItem {
-+        name = "gzdoom";
-+        exec = "gzdoom";
-+        desktopName = "GZDoom";
-+        categories = "Game;";
-+      })
-+    ];
+diff --git a/pkgs/games/quakespasm/default.nix b/pkgs/games/quakespasm/default.nix
+index 64b7c8f7920d..9e540052c4f7 100644
+--- a/pkgs/games/quakespasm/default.nix
++++ b/pkgs/games/quakespasm/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv, SDL, fetchurl, gzip, libvorbis, libmad }:
++{ lib, stdenv, SDL, fetchurl, gzip, libvorbis, libmad, copyDesktopItems, makeDesktopItem }:
 +
-     installPhase = ''
-+      runHook preInstall
-+
-       install -Dm755 gzdoom "$out/lib/gzdoom/gzdoom"
-       for i in *.pk3; do
-         install -Dm644 "$i" "$out/lib/gzdoom/$i"
-@@ -68,6 +79,8 @@ let
-       done
-       mkdir $out/bin
-       makeWrapper $out/lib/gzdoom/gzdoom $out/bin/gzdoom
-+
-+      runHook postInstall
-     '';
+ stdenv.mkDerivation rec {
+   pname = "quakespasm";
+   majorVersion = "0.93";
+@@ -11,6 +12,7 @@ stdenv.mkDerivation rec {
  
-     meta = with lib; {
+   sourceRoot = "${pname}-${version}/Quake";
+ 
++  nativeBuildInputs = [ copyDesktopItems ];
+   buildInputs = [
+     gzip SDL libvorbis libmad
+   ];
+@@ -24,7 +26,16 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  meta = {
++  desktopItems = [
++    (makeDesktopItem {
++      name = "quakespasm";
++      exec = "quake";
++      desktopName = "Quakespasm";
++      categories = "Game;";
++    })
++  ];
++
++  meta = with lib; {
+     description = "An engine for iD software's Quake";
+     homepage = "http://quakespasm.sourceforge.net/";
+     longDescription = ''
