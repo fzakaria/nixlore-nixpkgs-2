@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
-Date: Thu, 05 Aug 2021 23:56:30 +0000
-Message-ID: <108055.c893900874@nixpkgs.nixlore.dev>
-In-Reply-To: <108055@nixpkgs.nixlore.dev>
-References: <108055@nixpkgs.nixlore.dev>
+Subject: Re: Plasma: Install Discover by default
+Date: Sat, 07 Aug 2021 19:34:53 +0000
+Message-ID: <107988.c894698188@nixpkgs.nixlore.dev>
+In-Reply-To: <107988@nixpkgs.nixlore.dev>
+References: <107988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#issuecomment-893900874
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107988#issuecomment-894698188
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on the current state of this PR?
+Keep this issue open.
