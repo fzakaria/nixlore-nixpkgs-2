@@ -1,15 +1,19 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mit-scheme: 10.1.10 -> 11.2
-Date: Sat, 07 Aug 2021 07:04:19 +0000
-Message-ID: <132967.c894616508@nixpkgs.nixlore.dev>
-In-Reply-To: <132967@nixpkgs.nixlore.dev>
-References: <132967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clair: 4.1.1 -> 4.1.2
+Date: Sat, 07 Aug 2021 07:05:11 +0000
+Message-ID: <132971.c894616594@nixpkgs.nixlore.dev>
+In-Reply-To: <132971@nixpkgs.nixlore.dev>
+References: <132971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132967#issuecomment-894616508
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132971#issuecomment-894616594
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-rmcgibbo I've force-pushed to try fixing the build failure on `aarch64-linux`. How can I retry `nixpkgs-review` on `aarch64-linux`?
+Result of `nixpkgs-review pr 132971` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- clair
