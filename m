@@ -1,31 +1,31 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/35] lzo: fix static build
-Date: Sat, 07 Aug 2021 11:40:36 +0000
-Message-ID: <133008.patch.2d4dd130c2c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/35] curl: fix static build by disabling gssSupport
+Date: Sat, 07 Aug 2021 11:40:37 +0000
+Message-ID: <133008.patch.cd97a3d62e61@nixpkgs.nixlore.dev>
 In-Reply-To: <133008@nixpkgs.nixlore.dev>
 References: <133008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008/commits/2d4dd130c2c46c14af96a7aeb8185a776a25e74c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008/commits/cd97a3d62e61a72eae56cf62b5933d9ecd45692d
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/lzo/default.nix | 2 +-
+ pkgs/tools/networking/curl/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/lzo/default.nix b/pkgs/development/libraries/lzo/default.nix
-index f5b0111a1a78..ad1c5d2c21e0 100644
---- a/pkgs/development/libraries/lzo/default.nix
-+++ b/pkgs/development/libraries/lzo/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0wm04519pd3g8hqpjqhfr72q8qmbiwqaxcs3cndny9h86aa95y60";
-   };
- 
--  configureFlags = [ "--enable-shared" ];
-+  configureFlags = lib.optional (!stdenv.hostPlatform.isStatic) "--enable-shared" ;
- 
-   enableParallelBuilding = true;
- 
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 984a6ecaaef8..d14b1156670f 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -7,7 +7,7 @@
+ , gnutlsSupport ? false, gnutls ? null
+ , wolfsslSupport ? false, wolfssl ? null
+ , scpSupport ? zlibSupport && !stdenv.isSunOS && !stdenv.isCygwin, libssh2 ? null
+-, gssSupport ? with stdenv.hostPlatform; !(
++, gssSupport ? with stdenv.hostPlatform; (
+     !isWindows &&
+     # a very sad story re static: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=439039
+     !isStatic &&
