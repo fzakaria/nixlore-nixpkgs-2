@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 21.1.5 -> 21.2.0
-Date: Sat, 07 Aug 2021 06:49:17 +0000
-Message-ID: <132914.closed.1628318957@nixpkgs.nixlore.dev>
-In-Reply-To: <132914@nixpkgs.nixlore.dev>
-References: <132914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] element-desktop: build native modules
+Date: Sat, 07 Aug 2021 06:50:14 +0000
+Message-ID: <132633.c894615020@nixpkgs.nixlore.dev>
+In-Reply-To: <132633@nixpkgs.nixlore.dev>
+References: <132633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132914
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132633#issuecomment-894615020
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ashkitten but I am not sure whether there is another underlying problem because if I use the element-desktop from nixos-unstable I get the same problem...
