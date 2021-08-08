@@ -1,42 +1,60 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] influxdb: 1.8.6 -> 1.8.9
-Date: Sun, 08 Aug 2021 14:05:59 +0000
-Message-ID: <133149.patch.cdba9b4fca8a@nixpkgs.nixlore.dev>
-In-Reply-To: <133149@nixpkgs.nixlore.dev>
-References: <133149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iasl: drop package
+Date: Sun, 08 Aug 2021 14:06:07 +0000
+Message-ID: <133120.c894803096@nixpkgs.nixlore.dev>
+In-Reply-To: <133120@nixpkgs.nixlore.dev>
+References: <133120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133149/commits/cdba9b4fca8aa87829e8b77cb0a2eb90ea906da1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133120#issuecomment-894803096
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/influxdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/servers/nosql/influxdb/default.nix b/pkgs/servers/nosql/influxdb/default.nix
-index 16449d73fdac..df3e116ab74a 100644
---- a/pkgs/servers/nosql/influxdb/default.nix
-+++ b/pkgs/servers/nosql/influxdb/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "influxdb";
--  version = "1.8.6";
-+  version = "1.8.9";
- 
-   src = fetchFromGitHub {
-     owner = "influxdata";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-v58druwTVeUOItbBUNr8lNsFlam9v0sxXlTeHlM0g6A=";
-+    sha256 = "sha256-LavOnVREu7uLWcdM9zIonqoYPJBdY2j5eKMeVNXa1dk=";
-   };
- 
--  vendorSha256 = "sha256-t7uwrsrF4LYdRjOhwdsCouDJXvD9364Ma5gvKezvi5o=";
-+  vendorSha256 = "sha256-jgAbEWXL1LYRN7ud9ij0Z1KBGHPZ0sRq78tsK92ob8k=";
- 
-   doCheck = false;
- 
+Result of `nixpkgs-review pr 133120` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages marked as broken and skipped:
+
+- linuxPackages-libre.virtualbox
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+- linuxPackages_latest-libre.virtualbox
+
+33 packages built:
+
+- OVMF
+- OVMF-CSM
+- OVMF-secureBoot
+- acpica-tools
+- acpidump-all
+- coreboot-utils
+- fwts
+- libvmi
+- linuxPackages.virtualbox (linuxPackages_5_10.virtualbox)
+- linuxPackages_4_14.virtualbox
+- linuxPackages_4_19.virtualbox
+- linuxPackages_4_4.virtualbox
+- linuxPackages_4_9.virtualbox
+- linuxPackages_5_12.virtualbox
+- linuxPackages_5_13.virtualbox (linuxPackages_latest.virtualbox)
+- linuxPackages_5_4.virtualbox
+- linuxPackages_hardened.virtualbox
+- linuxPackages_latest_hardened.virtualbox
+- linuxPackages_lqx.virtualbox
+- linuxPackages_testing_bcachefs.virtualbox
+- linuxPackages_xanmod.virtualbox
+- linuxPackages_zen.virtualbox
+- qemu_xen (qemu_xen_4_10)
+- qemu_xen-light (qemu_xen_4_10-light)
+- qubes-core-vchan-xen
+- seabios
+- virtualbox
+- virtualboxHardened
+- virtualboxHeadless
+- virtualboxWithExtpack
+- xen (xenPackages.xen-vanilla ,xenPackages.xen_4_10-vanilla ,xen_4_10)
+- xen-light (xenPackages.xen-light ,xenPackages.xen_4_10-light ,xen_4_10-light)
+- xen-slim (xenPackages.xen-slim ,xenPackages.xen_4_10-slim ,xen_4_10-slim)
