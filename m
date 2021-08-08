@@ -1,12 +1,12 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.ocaml-lsp: 1.5.0 -> 1.7.0
-Date: Sun, 08 Aug 2021 18:57:39 +0000
-Message-ID: <133042.rc684815062@nixpkgs.nixlore.dev>
-In-Reply-To: <133042.rc684806159@nixpkgs.nixlore.dev>
-References: <133042@nixpkgs.nixlore.dev> <133042.rc684806159@nixpkgs.nixlore.dev>
+Date: Sun, 08 Aug 2021 18:57:51 +0000
+Message-ID: <133042.rc684815077@nixpkgs.nixlore.dev>
+In-Reply-To: <133042.rc684806140@nixpkgs.nixlore.dev>
+References: <133042@nixpkgs.nixlore.dev> <133042.rc684806140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133042#discussion_r684815062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133042#discussion_r684815077
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/ocaml-modules/pp/default.nix b/pkgs/development/ocaml-modules/pp/default.nix
 > @@ -0,0 +1,29 @@
 > [...]
-> +    owner = "ocaml-dune";
-> +    repo = "pp";
 > +    rev = version;
 > +    sha256 = "0w7gxa85ffbd6jgs6ziarq69yi423f0qkpk05r3abh6lg8smw8pg";
 > +  };
 > +
 > +  useDune2 = true;
 > +  minimumOCamlVersion = "4.08";
+> +
+> +  checkInputs = [ ppx_expect ];
 
-oops, thanks
+done
