@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnspeep: init at 0.1.2
-Date: Sun, 08 Aug 2021 16:02:03 +0000
-Message-ID: <133157.rc684795447@nixpkgs.nixlore.dev>
-In-Reply-To: <133157.patch.bfbfab56cc72@nixpkgs.nixlore.dev>
-References: <133157@nixpkgs.nixlore.dev> <133157.patch.bfbfab56cc72@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helvum: 0.2.1 -> 0.3.0
+Date: Sun, 08 Aug 2021 16:02:45 +0000
+Message-ID: <133147.merged.1628438565@nixpkgs.nixlore.dev>
+In-Reply-To: <133147@nixpkgs.nixlore.dev>
+References: <133147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133157#discussion_r684795447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133147
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/dnspeep/default.nix b/pkgs/tools/security/dnspeep/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  cargoLock = {
-> +    # update Cargo.lock every update
-> +    lockFile = ./Cargo.lock;
-> +    outputHashes = {
-> +      "pcap-0.8.1" = "1nnfyhlhcpbl4i6zmfa9rvnvr6ibg5khran1f5yhmr9yfhmhgakd";
-> +    };
-> +  };
-
-Why can't we use the upstream one?
+Merged into master as 5b2d8f64fc6e729aa066e3f9bed93fe91e288d30.
