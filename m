@@ -1,17 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtv: drop package
-Date: Sun, 08 Aug 2021 05:42:20 +0000
-Message-ID: <133085.c894746763@nixpkgs.nixlore.dev>
-In-Reply-To: <133085@nixpkgs.nixlore.dev>
-References: <133085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meshcentral: 0.8.87 -> 0.8.98
+Date: Sun, 08 Aug 2021 05:53:33 +0000
+Message-ID: <133086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133085#issuecomment-894746763
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133086
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Mention the replacement in the alias
+###### Motivation for this change
 
-Done, please take a look.
+###### Things done
+
+- [x] Deployed to my meshcentral server and tested that it still works
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133086
+base-commit: 3a3f82631fa60bece8a7d499eee29e522c770fd8
