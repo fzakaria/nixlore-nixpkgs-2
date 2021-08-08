@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inadyn: 2.7 -> 2.8.1
-Date: Sun, 08 Aug 2021 00:45:01 +0000
-Message-ID: <111765.merged.1628383501@nixpkgs.nixlore.dev>
-In-Reply-To: <111765@nixpkgs.nixlore.dev>
-References: <111765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/chrony: split the initstepslew attrset into options
+Date: Sun, 08 Aug 2021 13:03:00 +0000
+Message-ID: <111692.r724900316@nixpkgs.nixlore.dev>
+In-Reply-To: <111692@nixpkgs.nixlore.dev>
+References: <111692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111765
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111692#pullrequestreview-724900316
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb6d6e9cd29eda6ab8e31e2b6e96c1d0ffab5e32.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
