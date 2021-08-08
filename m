@@ -1,17 +1,41 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "polykernel" <polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vieb: use p7zip instead precompiled 7z binary
-Date: Sun, 08 Aug 2021 16:40:59 +0000
-Message-ID: <133151.c894823379@nixpkgs.nixlore.dev>
-In-Reply-To: <133151@nixpkgs.nixlore.dev>
-References: <133151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wbg: unstable-2020-08-01 -> 1.0.2
+Date: Sun, 08 Aug 2021 16:42:56 +0000
+Message-ID: <133163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133151#issuecomment-894823379
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133163
+X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well the thing is, patchelfHook is not the most robust solution either. For example if the node package starts shipping binaries compiled with more recent glibc version that nixos, then the executable will fail at runtime.
-Regarding the architecture, anyway the 7z executable from nixpkgs has the *right* architecture, so even if you replace *all* executable files named `7z*` by a symlink to the store with `find`, this will be correct.
-In the end, as de facto you are maintaining this package, I'll leave the decision to you, but I think using 7z from nixpkgs seems better to me.
+* Change from fetchgit to fetchFromGitea.
+* Set `mesonBuildType` to release.
+* Add optional flags for PNG and JPEG support respectively,
+  and pass corresponding options in `mesonFlags`.
+* Add wayland-scanner for gluing wlr-protocol XML files.
+* Remove extraneous dependencies.
+* Add upstream changelog.
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133163
+base-commit: 54353f013515d186f601ef2661c623b6d9bd00f8
