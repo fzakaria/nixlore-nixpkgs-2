@@ -1,15 +1,25 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "juliosueiras" <juliosueiras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: 5.1.1 -> 5.4.2
-Date: Sun, 08 Aug 2021 15:21:19 +0000
-Message-ID: <132325.c894812977@nixpkgs.nixlore.dev>
-In-Reply-To: <132325@nixpkgs.nixlore.dev>
-References: <132325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Add NordVPN Package and Module
+Date: Sun, 08 Aug 2021 16:06:57 +0000
+Message-ID: <132082.rc684796053@nixpkgs.nixlore.dev>
+In-Reply-To: <132082.rc684062629@nixpkgs.nixlore.dev>
+References: <132082@nixpkgs.nixlore.dev> <132082.rc684062629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132325#issuecomment-894812977
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132082#discussion_r684796053
+X-GitHub-Login: juliosueiras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This means that if we write a nix package that run `swift build` in `buildPhase`, it may result in the errors.  Maybe we should wrap `swift` (and `swiftc`?) with a wrapper that set `CC=${clang}/bin/clang`.  Anyway, it should be a separate pull request.
+> diff --git a/pkgs/tools/networking/nordvpn/default.nix b/pkgs/tools/networking/nordvpn/default.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, lib, fetchurl, openvpn, libxml2, autoPatchelfHook, dpkg }:
+> +
+> +let
+> +  version = "3.10.0-1";
+> +in stdenv.mkDerivation {
+> +  pname = "nordvpn";
+> +  inherit version;
+
+Ah k
