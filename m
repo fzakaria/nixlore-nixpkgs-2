@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix traefik test is flaky
-Date: Sat, 07 Aug 2021 22:54:32 +0000
-Message-ID: <115418.closed.1628376872@nixpkgs.nixlore.dev>
-In-Reply-To: <115418@nixpkgs.nixlore.dev>
-References: <115418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qjackctl: 0.9.0 -> 0.9.1
+Date: Sun, 08 Aug 2021 00:11:02 +0000
+Message-ID: <115493.c894721451@nixpkgs.nixlore.dev>
+In-Reply-To: <115493@nixpkgs.nixlore.dev>
+References: <115493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115418
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115493#issuecomment-894721451
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+new release available
