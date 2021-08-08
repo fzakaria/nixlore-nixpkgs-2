@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polymake: 3.2.rc4 -> 4.4
-Date: Sun, 08 Aug 2021 10:30:59 +0000
-Message-ID: <131493.merged.1628418659@nixpkgs.nixlore.dev>
-In-Reply-To: <131493@nixpkgs.nixlore.dev>
-References: <131493@nixpkgs.nixlore.dev>
+Subject: Re: helvum: build broken on unstable
+Date: Sun, 08 Aug 2021 13:57:56 +0000
+Message-ID: <131498.c894801860@nixpkgs.nixlore.dev>
+In-Reply-To: <131498@nixpkgs.nixlore.dev>
+References: <131498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131493
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131498#issuecomment-894801860
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd26f351b58a53479fefc908aeb5767c26b3a626.
+![image](https://user-images.githubusercontent.com/36706276/128634465-e29f9c3e-2326-464a-beb8-dd75898151cc.png)
+Can confirm it works.
+
+Thanks @Ryuukyu313!
