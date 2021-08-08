@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cherrytree: 0.99.39 -> 0.99.40
-Date: Sun, 08 Aug 2021 08:51:59 +0000
-Message-ID: <133099.patch.59b6ec82f38d@nixpkgs.nixlore.dev>
-In-Reply-To: <133099@nixpkgs.nixlore.dev>
-References: <133099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 1.22.10 -> 1.22.11
+Date: Sun, 08 Aug 2021 08:54:06 +0000
+Message-ID: <133100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133099/commits/59b6ec82f38ddacd1150d48f96b449c6626f9e79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133100
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cherrytree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/cherrytree/default.nix b/pkgs/applications/misc/cherrytree/default.nix
-index daef73a56796..7458377d42de 100644
---- a/pkgs/applications/misc/cherrytree/default.nix
-+++ b/pkgs/applications/misc/cherrytree/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cherrytree";
--  version = "0.99.39";
-+  version = "0.99.40";
- 
-   src = fetchFromGitHub {
-     owner = "giuspen";
-     repo = "cherrytree";
-     rev = version;
--    sha256 = "sha256-QSRYtnZxLAaq42PvPd5+LxSzq/Hd/Cz5bquBTiGWnAE=";
-+    sha256 = "sha256-K1rf8/7kEpfLOPYJGh5U2eTnr5XCDhuc+seoUAKW7aE=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/yarnpkg/yarn/releases/tag/v1.22.11
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133100
+base-commit: 7aa78642c5f2be070c92b6f2d8762ef1390234cb
