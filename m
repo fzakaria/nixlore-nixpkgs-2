@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "j-hui" <j-hui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vieb: use p7zip instead precompiled 7z binary
-Date: Sun, 08 Aug 2021 19:00:34 +0000
-Message-ID: <133151.rc684815342@nixpkgs.nixlore.dev>
-In-Reply-To: <133151.patch.6ed50f7dbf1e@nixpkgs.nixlore.dev>
-References: <133151@nixpkgs.nixlore.dev> <133151.patch.6ed50f7dbf1e@nixpkgs.nixlore.dev>
+Date: Sun, 08 Aug 2021 19:04:26 +0000
+Message-ID: <133151.rc684815808@nixpkgs.nixlore.dev>
+In-Reply-To: <133151.rc684815342@nixpkgs.nixlore.dev>
+References: <133151@nixpkgs.nixlore.dev> <133151.rc684815342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133151#discussion_r684815342
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133151#discussion_r684815808
+X-GitHub-Login: j-hui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,7 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    find $out/libexec/vieb/node_modules/7zip-bin -name 7za -exec ln -s -f ${p7zip}/bin/7z {} ';'
 
-It looks like 7za and 7z are not the same?
-```suggestion
-    find $out/libexec/vieb/node_modules/7zip-bin -name 7za -exec ln -s -f ${p7zip}/bin/7za {} ';'
-```
+Oops, sorry about that. Just fixed it.
