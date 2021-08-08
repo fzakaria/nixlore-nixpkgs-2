@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.subarulink: 0.3.14 -> 0.3.15
-Date: Sun, 08 Aug 2021 17:34:13 +0000
-Message-ID: <133175.patch.8c656947dcc9@nixpkgs.nixlore.dev>
-In-Reply-To: <133175@nixpkgs.nixlore.dev>
-References: <133175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnspeep: init at 0.1.2
+Date: Sun, 08 Aug 2021 17:35:05 +0000
+Message-ID: <133157.rc684806245@nixpkgs.nixlore.dev>
+In-Reply-To: <133157.rc684795447@nixpkgs.nixlore.dev>
+References: <133157@nixpkgs.nixlore.dev> <133157.rc684795447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133175/commits/8c656947dcc908ea269b9df3dff3b6d83468d59a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133157#discussion_r684806245
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/subarulink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/dnspeep/default.nix b/pkgs/tools/security/dnspeep/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  cargoLock = {
+> +    # update Cargo.lock every update
+> +    lockFile = ./Cargo.lock;
+> +    outputHashes = {
+> +      "pcap-0.8.1" = "1nnfyhlhcpbl4i6zmfa9rvnvr6ibg5khran1f5yhmr9yfhmhgakd";
+> +    };
+> +  };
 
-diff --git a/pkgs/development/python-modules/subarulink/default.nix b/pkgs/development/python-modules/subarulink/default.nix
-index 56dbc588c780..6abaa02d703b 100644
---- a/pkgs/development/python-modules/subarulink/default.nix
-+++ b/pkgs/development/python-modules/subarulink/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "subarulink";
--  version = "0.3.14";
-+  version = "0.3.15";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "G-Two";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0xwiw50xc0k8r00k33crsl5wb01n2dz5rzhy96y7vr3zj4kfypsp";
-+    sha256 = "sha256-akDccWkiFwTwq7dvUxm34BFNS5PnQowqnxVvkPFzxLM=";
-   };
- 
-   propagatedBuildInputs = [
+The upstream repo has a lock file included.
