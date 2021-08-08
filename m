@@ -1,54 +1,34 @@
-From: "j-hui" <j-hui@users.noreply.github.com>
+From: "polykernel" <polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to install extensions on Vieb
-Date: Sun, 08 Aug 2021 02:33:48 +0000
-Message-ID: <133077.c894733343@nixpkgs.nixlore.dev>
-In-Reply-To: <133077@nixpkgs.nixlore.dev>
-References: <133077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] fuzzel: update dependencies; add optional flags and switch to fetchFromGitea
+Date: Sun, 08 Aug 2021 02:36:22 +0000
+Message-ID: <133078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133077#issuecomment-894733343
-X-GitHub-Login: j-hui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133078
+X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some digging around and found that problem happens when Vieb tries to unzip the extension. One of Vieb's extensions is the `7z-bin` package, which comes with precompiled `7z` binaries that aren't patched:
+###### Motivation for this change
+Using per option configurations instead of relying on `mesonAutoFeatures` allows overriding optional features. Update to `fetchFromGitea` allows better automation tooling for package updates. Some dependencies were unnecessary and thus were removed.
 
-```
-$ ldd $(nix-store -r $(which vieb))/libexec/vieb/node_modules/7zip-bin/linux/x64/7za
-	linux-vdso.so.1 (0x00007ffe387c3000)
-	libpthread.so.0 => /nix/store/gk42f59363p82rg2wv2mfy71jn5w4q4c-glibc-2.32-48/lib/libpthread.so.0 (0x00007fabdcb61000)
-	libstdc++.so.6 => not found
-	libm.so.6 => /nix/store/gk42f59363p82rg2wv2mfy71jn5w4q4c-glibc-2.32-48/lib/libm.so.6 (0x00007fabdca1e000)
-	libgcc_s.so.1 => /nix/store/gk42f59363p82rg2wv2mfy71jn5w4q4c-glibc-2.32-48/lib/libgcc_s.so.1 (0x00007fabdca04000)
-	libc.so.6 => /nix/store/gk42f59363p82rg2wv2mfy71jn5w4q4c-glibc-2.32-48/lib/libc.so.6 (0x00007fabdc843000)
-	/lib64/ld-linux-x86-64.so.2 => /nix/store/gk42f59363p82rg2wv2mfy71jn5w4q4c-glibc-2.32-48/lib64/ld-linux-x86-64.so.2 (0x00007fabdcb84000)
-```
+###### Things done
 
-Directly executing this executable leads to an error.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I tried patching the nix file myself:
-
-```
-diff --git i/pkgs/applications/networking/browsers/vieb/default.nix w/pkgs/applications/networking/browsers/vieb/default.nix
-index f97e8d8250e..606253b1e0f 100644
---- i/pkgs/applications/networking/browsers/vieb/default.nix
-+++ w/pkgs/applications/networking/browsers/vieb/default.nix
-@@ -1,4 +1,4 @@
--{ mkYarnPackage, fetchFromGitHub, electron, makeWrapper, makeDesktopItem, lib }:
-+{ mkYarnPackage, fetchFromGitHub, electron, makeWrapper, makeDesktopItem, lib, autoPatchelfHook, stdenv }:
- 
- mkYarnPackage rec {
-   pname = "vieb";
-@@ -16,7 +16,7 @@ mkYarnPackage rec {
-   yarnNix = ./yarn.nix;
-   yarnFlags = [ "--production" "--offline" ];
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper autoPatchelfHook stdenv.cc.cc.lib ];
- 
-   desktopItem = makeDesktopItem {
-     name = "vieb";
-```
-
-After this, the 7z binary build by the patched derivation was able to execute without problems, but I was still unable to install any extensions in Vieb.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133078
+base-commit: fe06160c09d7834e840716c5e4c4f7e48f7d87d6
