@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: 0.8.5 -> 0.8.6
-Date: Sun, 08 Aug 2021 02:09:33 +0000
-Message-ID: <133007.c894731633@nixpkgs.nixlore.dev>
-In-Reply-To: <133007@nixpkgs.nixlore.dev>
-References: <133007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod: 5.13.7 -> 5.13.8
+Date: Sun, 08 Aug 2021 02:27:05 +0000
+Message-ID: <133030.c894732931@nixpkgs.nixlore.dev>
+In-Reply-To: <133030@nixpkgs.nixlore.dev>
+References: <133030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133007#issuecomment-894731633
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133030#issuecomment-894732931
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixUnstable nix
+closing in favor of #133076
