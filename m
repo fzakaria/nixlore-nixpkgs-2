@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: normalize the python entrypoint
-Date: Sun, 08 Aug 2021 08:24:48 +0000
-Message-ID: <125979.merged.1628411088@nixpkgs.nixlore.dev>
-In-Reply-To: <125979@nixpkgs.nixlore.dev>
-References: <125979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flrig: 1.3.54 -> 1.4.0
+Date: Sun, 08 Aug 2021 17:10:32 +0000
+Message-ID: <125923.c894827209@nixpkgs.nixlore.dev>
+In-Reply-To: <125923@nixpkgs.nixlore.dev>
+References: <125923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125979
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125923#issuecomment-894827209
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7aa78642c5f2be070c92b6f2d8762ef1390234cb.
+new release available
