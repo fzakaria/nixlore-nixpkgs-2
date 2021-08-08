@@ -1,63 +1,37 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pinentry: excessive derivation closure size
-Date: Sun, 08 Aug 2021 15:25:32 +0000
-Message-ID: <133156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnspeep: init at 0.1.2
+Date: Sun, 08 Aug 2021 15:29:39 +0000
+Message-ID: <133157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133156
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133157
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-Pinentry is causing more rebuilds than necessary because it depends on many desktop environments for apparently no good reason.
+`dnspeep` lets you spy on the DNS queries your computer is making.
 
-The unnecessary dependencies also make the package more fragile, as observed in https://github.com/NixOS/nixpkgs/issues/124753
+https://github.com/jvns/dnspeep
 
-### Steps To Reproduce
+###### Things done
 
-Steps to reproduce the behavior:
-1. change qt
-2. build the `pinentry-gnome`
-3. observe a rebuild
-
-This applies to all combinations of variants.
-
-### Expected behavior
-
-Distinct derivations for each variant cause no unnecessary derivation dependencies and therefore no unnecessary rebuilds.
-
-The problem in https://github.com/NixOS/nixpkgs/issues/124753 is fixed.
-
-### Screenshots
-
-### Additional context
-
-This is not about the (byte) size of an output closure, but rather about rebuilding too often and depending on too many other packages.
-
-The problem was introduced with https://github.com/NixOS/nixpkgs/commit/cb0adc11ffb0926adae7aa2ed22835c4f9ea971c
-
-### Notify maintainers
-
-@ttuegel @fpletz
-
-### Metadata
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - pinentry
- - pinentry-curses
- - pinentry-emacs
- - pinentry-gtk2
- - pinentry-qt
- - pinentry-gnome
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133156
+GitHub: https://github.com/NixOS/nixpkgs/pull/133157
+base-commit: 0a05dc30291f6f90b1d9c18e9f25745eb04fe522
