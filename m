@@ -1,28 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Don't default to nogroup for the primary group of users.
-Date: Sun, 08 Aug 2021 21:15:49 +0000
-Message-ID: <133166.c894856764@nixpkgs.nixlore.dev>
-In-Reply-To: <133166@nixpkgs.nixlore.dev>
-References: <133166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/prometheus: systemd unit hardening of exporters
+Date: Sun, 08 Aug 2021 21:15:50 +0000
+Message-ID: <133189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133166#issuecomment-894856764
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133189
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133166` at a1225538 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+This increases the isolation of Prometheus exporters service.
 
-- nixos-install-tools
-- tests.trivial
+I was unable to run OpenVPN, PyAirControl and Kea tests as they seem broken even without these changes.
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 133166` at a1225538 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (NGINX and Blackbox only)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  1 package built successfully:
-
-- nixos-install-tools
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133189
+base-commit: 9544c029c082a7e545ec75c101f0202f18eb3874
