@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.25.0 -> 1.26.0
-Date: Sun, 08 Aug 2021 03:28:52 +0000
-Message-ID: <116318.closed.1628393332@nixpkgs.nixlore.dev>
-In-Reply-To: <116318@nixpkgs.nixlore.dev>
-References: <116318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x11docker: 6.6.2 -> 6.7.0
+Date: Sun, 08 Aug 2021 04:26:56 +0000
+Message-ID: <116228.closed.1628396816@nixpkgs.nixlore.dev>
+In-Reply-To: <116228@nixpkgs.nixlore.dev>
+References: <116228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116228
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
