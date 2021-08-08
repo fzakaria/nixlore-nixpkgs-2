@@ -1,31 +1,20 @@
-From: "polykernel" <81340136+polykernel@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fuzzel: add polykernel to maintainers list
-Date: Sun, 08 Aug 2021 02:36:26 +0000
-Message-ID: <133078.patch.609eb35c3264@nixpkgs.nixlore.dev>
-In-Reply-To: <133078@nixpkgs.nixlore.dev>
-References: <133078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rising: 0.2.0post0 -> 0.2.1
+Date: Sun, 08 Aug 2021 02:37:34 +0000
+Message-ID: <133073.c894733630@nixpkgs.nixlore.dev>
+In-Reply-To: <133073@nixpkgs.nixlore.dev>
+References: <133073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133078/commits/609eb35c3264fed87474af4b1034f1347d8f57e7
-X-GitHub-Login: polykernel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133073#issuecomment-894733630
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/fuzzel/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 133073` at fc333f19 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
-index 666fdf35d6b1..e43304c5bc18 100644
---- a/pkgs/applications/misc/fuzzel/default.nix
-+++ b/pkgs/applications/misc/fuzzel/default.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-     description = "Wayland-native application launcher, similar to rofi’s drun mode";
-     homepage = "https://codeberg.org/dnkl/fuzzel";
-     license = licenses.mit;
--    maintainers = with maintainers; [ fionera ];
-+    maintainers = with maintainers; [ fionera polykernel ];
-     platforms = with platforms; linux;
-     changelog = "https://codeberg.org/dnkl/fuzzel/releases/tag/${version}";
-   };
+  2 packages built successfully:
+
+- python38Packages.rising
+- python39Packages.rising
