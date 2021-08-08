@@ -1,34 +1,43 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mihai Fufezan" <fufexan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helvum: 0.2.1 -> 0.3.0
-Date: Sun, 08 Aug 2021 14:03:21 +0000
-Message-ID: <133147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helvum: 0.2.1 -> 0.3.0
+Date: Sun, 08 Aug 2021 14:03:22 +0000
+Message-ID: <133147.patch.84f00bc630eb@nixpkgs.nixlore.dev>
+In-Reply-To: <133147@nixpkgs.nixlore.dev>
+References: <133147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133147/commits/84f00bc630eb954576871fe108a4ef568c2ce524
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update version, fixes #131498
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133147
-base-commit: dc650b1baeba683b741e913348cda507241eab2f
+ pkgs/applications/audio/helvum/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/helvum/default.nix b/pkgs/applications/audio/helvum/default.nix
+index cc98e9fb359c..39c8a3b3184c 100644
+--- a/pkgs/applications/audio/helvum/default.nix
++++ b/pkgs/applications/audio/helvum/default.nix
+@@ -13,17 +13,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "helvum";
+-  version = "0.2.1";
++  version = "0.3.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "ryuukyu";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-ZnpdGXK8N8c/s4qC2NXcn0Pdqrqr47iOWvVwXD9pn1A=";
++    sha256 = "sha256-AlHCK4pWaoNjR0eflxHBsuVaaily/RvCbgJv/ByQZK4=";
+   };
+ 
+-  cargoSha256 = "sha256-2v2L20rUWftXdhhuE3wiRrDIuSg6VFxfpWYMRaMUyTU=";
++  cargoSha256 = "sha256-mAhh12rGvQjs2xtm+OrtVv0fgG6qni/QM/oRYoFR7U8=";
+ 
+   nativeBuildInputs = [ clang copyDesktopItems pkg-config ];
+   buildInputs = [ glib gtk4 pipewire ];
