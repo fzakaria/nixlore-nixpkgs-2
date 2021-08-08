@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Add NordVPN Package and Module
-Date: Sun, 08 Aug 2021 10:53:49 +0000
-Message-ID: <132082.rc684755171@nixpkgs.nixlore.dev>
-In-Reply-To: <132082.rc684062629@nixpkgs.nixlore.dev>
-References: <132082@nixpkgs.nixlore.dev> <132082.rc684062629@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.5.2_=E2=86=92_1.6.2?=
+Date: Sun, 08 Aug 2021 10:54:56 +0000
+Message-ID: <132060.rc684755317@nixpkgs.nixlore.dev>
+In-Reply-To: <132060.rc679899030@nixpkgs.nixlore.dev>
+References: <132060@nixpkgs.nixlore.dev> <132060.rc679899030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132082#discussion_r684755171
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132060#discussion_r684755317
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/nordvpn/default.nix b/pkgs/tools/networking/nordvpn/default.nix
-> @@ -0,0 +1,39 @@
-> +{ stdenv, lib, fetchurl, openvpn, libxml2, autoPatchelfHook, dpkg }:
-> +
-> +let
-> +  version = "3.10.0-1";
-> +in stdenv.mkDerivation {
-> +  pname = "nordvpn";
-> +  inherit version;
+> diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+> @@ -15,23 +17,28 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "skyjake";
+>      repo = "lagrange";
+>      rev = "v${version}";
+> -    sha256 = "sha256-NjiTjY2YuxUs/Wny7aDqHGw/2ML1fenjHrl089rLXFI=";
+> +    sha256 = "sha256-WBG9xmkBdycKR6Eg6ljH0/JK2jxL+37oycvkM3L34wU=";
+>      fetchSubmodules = true;
+>    };
 
-You can safely use rec in mkDerivation. Let in does the same recursive shenanigans only in a more weird way.
+Point taken.
