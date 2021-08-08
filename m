@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] anbox: fixes and upgrades
-Date: Sat, 07 Aug 2021 10:53:54 +0000
-Message-ID: <125600.c894638875@nixpkgs.nixlore.dev>
-In-Reply-To: <125600@nixpkgs.nixlore.dev>
-References: <125600@nixpkgs.nixlore.dev>
+Date: Sun, 08 Aug 2021 04:36:51 +0000
+Message-ID: <125600.rc684713468@nixpkgs.nixlore.dev>
+In-Reply-To: <125600.patch.099461162342@nixpkgs.nixlore.dev>
+References: <125600@nixpkgs.nixlore.dev> <125600.patch.099461162342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600#issuecomment-894638875
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600#discussion_r684713468
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
+> @@ -85,7 +79,7 @@ stdenv.mkDerivation rec {
+>      systemd
+>    ];
+>  
+> -  patchPhase = ''
+> +  prePatch = ''
 
-https://discourse.nixos.org/t/run-android-apps-in-nixos/14437/2
+```suggestion
+  postPatch = ''
+```
+
+otherwise patches no longer rapply.
