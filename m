@@ -1,29 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocaml-lsp: 1.5.0 -> 1.7.0
-Date: Sun, 08 Aug 2021 17:34:31 +0000
-Message-ID: <133042.rc684806159@nixpkgs.nixlore.dev>
-In-Reply-To: <133042.patch.8aa233f4ae30@nixpkgs.nixlore.dev>
-References: <133042@nixpkgs.nixlore.dev> <133042.patch.8aa233f4ae30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torchvision: added cudaSupport option
+Date: Sun, 08 Aug 2021 17:42:58 +0000
+Message-ID: <132917.merged.1628444578@nixpkgs.nixlore.dev>
+In-Reply-To: <132917@nixpkgs.nixlore.dev>
+References: <132917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133042#discussion_r684806159
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132917
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/pp/default.nix b/pkgs/development/ocaml-modules/pp/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "ocaml-dune";
-> +    repo = "pp";
-> +    rev = version;
-> +    sha256 = "0w7gxa85ffbd6jgs6ziarq69yi423f0qkpk05r3abh6lg8smw8pg";
-> +  };
-> +
-> +  useDune2 = true;
-> +  minimumOCamlVersion = "4.08";
-
-```suggestion
-  minimalOCamlVersion = "4.08";
-```
+Merged into master as 717538e9082a42d97dce9f53740045a73865b18e.
