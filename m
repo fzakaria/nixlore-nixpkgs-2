@@ -1,36 +1,31 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_xanmod: 5.13.7 -> 5.13.8
-Date: Sun, 08 Aug 2021 02:14:00 +0000
-Message-ID: <133076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_xanmod: add lovesegfault to maintainers
+Date: Sun, 08 Aug 2021 02:14:01 +0000
+Message-ID: <133076.patch.44ac8719ed46@nixpkgs.nixlore.dev>
+In-Reply-To: <133076@nixpkgs.nixlore.dev>
+References: <133076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133076/commits/44ac8719ed46f1e06208d911f11b846fcac82689
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- linux_xanmod: add lovesegfault to maintainers
-- linux_xanmod: 5.13.7 -> 5.13.8
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133076
-base-commit: 68c0c7f6235ccbb282be837aca1da05e89e246de
+ pkgs/os-specific/linux/kernel/linux-xanmod.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+index 62e88d018537..a4f0ba8ab655 100644
+--- a/pkgs/os-specific/linux/kernel/linux-xanmod.nix
++++ b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+@@ -48,7 +48,7 @@ buildLinux (args // rec {
+ 
+   extraMeta = {
+     branch = "5.13-cacule";
+-    maintainers = with lib.maintainers; [ fortuneteller2k ];
++    maintainers = with lib.maintainers; [ fortuneteller2k lovesegfault ];
+     description = "Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
+     broken = stdenv.isAarch64;
+   };
