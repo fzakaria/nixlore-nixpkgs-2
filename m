@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lynis: 3.0.5 -> 3.0.6
-Date: Sun, 08 Aug 2021 19:19:21 +0000
-Message-ID: <133181.c894842982@nixpkgs.nixlore.dev>
-In-Reply-To: <133181@nixpkgs.nixlore.dev>
-References: <133181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnspeep: init at 0.1.2
+Date: Sun, 08 Aug 2021 19:19:26 +0000
+Message-ID: <133157.rc684817596@nixpkgs.nixlore.dev>
+In-Reply-To: <133157.rc684795447@nixpkgs.nixlore.dev>
+References: <133157@nixpkgs.nixlore.dev> <133157.rc684795447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133181#issuecomment-894842982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133157#discussion_r684817596
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/dnspeep/default.nix b/pkgs/tools/security/dnspeep/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  cargoLock = {
+> +    # update Cargo.lock every update
+> +    lockFile = ./Cargo.lock;
+> +    outputHashes = {
+> +      "pcap-0.8.1" = "1nnfyhlhcpbl4i6zmfa9rvnvr6ibg5khran1f5yhmr9yfhmhgakd";
+> +    };
+> +  };
 
-  1 package built:
-
-- lynis
+added
