@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: asterisk-18.1.0: 5 advisories [7.5]
-Date: Sat, 07 Aug 2021 10:43:35 +0000
-Message-ID: <116858.closed.1628333015@nixpkgs.nixlore.dev>
-In-Reply-To: <116858@nixpkgs.nixlore.dev>
-References: <116858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.bamboo: 0.6.9 -> 0.7.0
+Date: Sun, 08 Aug 2021 00:03:47 +0000
+Message-ID: <116715.merged.1628381027@nixpkgs.nixlore.dev>
+In-Reply-To: <116715@nixpkgs.nixlore.dev>
+References: <116715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116858
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116715
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 9726cb2fc667e3beb73d1c8907f42373c31234dc.
