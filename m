@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghq: 1.1.7 -> 1.2.1
-Date: Sun, 08 Aug 2021 12:11:29 +0000
-Message-ID: <133131.patch.dbae6eea00f5@nixpkgs.nixlore.dev>
-In-Reply-To: <133131@nixpkgs.nixlore.dev>
-References: <133131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-containerregistry: make the package easier to find
+Date: Sun, 08 Aug 2021 12:12:58 +0000
+Message-ID: <133132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133131/commits/dbae6eea00f5044e561493cc51ec60a9e5a3d8c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133132
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/ghq/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/git-and-tools/ghq/default.nix b/pkgs/applications/version-management/git-and-tools/ghq/default.nix
-index defad82d5a1c..28020f85369d 100644
---- a/pkgs/applications/version-management/git-and-tools/ghq/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/ghq/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "ghq";
--  version = "1.1.7";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "x-motemen";
-     repo = "ghq";
-     rev = "v${version}";
--    sha256 = "sha256-kEs844gj1/PW7Kkpn1tvxfruznRIh2pjHCoSWGF1upQ=";
-+    sha256 = "sha256-86ZFKkzDAhx3UYWxreQI2OJJmqGnqaH2TgwQunuYhv4=";
-   };
- 
-   vendorSha256 = "sha256-5Eth9v98z1gxf1Fz5Lbn2roX7dSBmA7GRzg8uvT0hTI=";
+It'll be easier to find this package if it mentions crane and gcrane in the description.
+I'd packaged this for my nur because I didn't find it before.
+
+Also moved to ldflags attribute
+
+@yurrriq
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133132
+base-commit: 84f5a2e5e5ac352e8400c361e4e648026b636423
