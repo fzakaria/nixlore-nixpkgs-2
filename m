@@ -1,33 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flow: cleanup, format
-Date: Sun, 08 Aug 2021 04:05:48 +0000
-Message-ID: <133082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flow: cleanup, format
+Date: Sun, 08 Aug 2021 04:05:49 +0000
+Message-ID: <133082.patch.826e592c2c1f@nixpkgs.nixlore.dev>
+In-Reply-To: <133082@nixpkgs.nixlore.dev>
+References: <133082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133082/commits/826e592c2c1f57c974f76b285bff43cd7c48cc67
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133082
-base-commit: f41a7b87b76e36de3d9bee7d7fa9f5f2d352559e
+ pkgs/development/tools/analysis/flow/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index 868d17db05b7..4fd0276f7f4d 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -5,9 +5,9 @@ stdenv.mkDerivation rec {
+   version = "0.157.0";
+ 
+   src = fetchFromGitHub {
+-    owner  = "facebook";
+-    repo   = "flow";
+-    rev    = "refs/tags/v${version}";
++    owner = "facebook";
++    repo = "flow";
++    rev = "v${version}";
+     sha256 = "sha256-16DDlVCBZ8Rtd5OM9tJUxekzYDAirX1zJ36cyPOv/SU=";
+   };
+ 
