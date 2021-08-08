@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boundary: 0.4.0 -> 0.5.0
-Date: Sun, 08 Aug 2021 00:30:34 +0000
-Message-ID: <132901.closed.1628382634@nixpkgs.nixlore.dev>
+Date: Sun, 08 Aug 2021 00:30:38 +0000
+Message-ID: <132901.reopened.1628382638@nixpkgs.nixlore.dev>
 In-Reply-To: <132901@nixpkgs.nixlore.dev>
 References: <132901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
