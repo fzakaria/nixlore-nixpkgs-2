@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sophrosyne97" <joshuaortiz@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-21.05] vhd2vl: fix build error
-Date: Sun, 08 Aug 2021 10:16:14 +0000
-Message-ID: <133111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vhd2vl: fix build error
+Date: Sun, 08 Aug 2021 10:16:15 +0000
+Message-ID: <133111.patch.0c6243e00ff1@nixpkgs.nixlore.dev>
+In-Reply-To: <133111@nixpkgs.nixlore.dev>
+References: <133111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133111/commits/0c6243e00ff1a48b080145702ea6223446b29c1b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #125133.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 0c2c7038919a0e4a5802ab04a12302d4c73b13b2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133111
-base-commit: 7174a6136756bab7be6df3c97b0c03e3a6563d7a
+ pkgs/applications/science/electronics/vhd2vl/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/science/electronics/vhd2vl/default.nix b/pkgs/applications/science/electronics/vhd2vl/default.nix
+index adce30551071..83657d729f6f 100644
+--- a/pkgs/applications/science/electronics/vhd2vl/default.nix
++++ b/pkgs/applications/science/electronics/vhd2vl/default.nix
+@@ -4,6 +4,7 @@
+ , bison
+ , flex
+ , verilog
++, which
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     verilog
++    which
+   ];
+ 
+   installPhase = ''
