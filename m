@@ -1,17 +1,22 @@
-From: "khovansky-al" <khovansky-al@users.noreply.github.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: 2.0.1 -> 2.0.25
-Date: Sun, 08 Aug 2021 14:34:49 +0000
-Message-ID: <130706.c894806977@nixpkgs.nixlore.dev>
-In-Reply-To: <130706@nixpkgs.nixlore.dev>
-References: <130706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fnm: init at 1.26.0
+Date: Sun, 08 Aug 2021 14:44:52 +0000
+Message-ID: <130788.c894808229@nixpkgs.nixlore.dev>
+In-Reply-To: <130788@nixpkgs.nixlore.dev>
+References: <130788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130706#issuecomment-894806977
-X-GitHub-Login: khovansky-al
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130788#issuecomment-894808229
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yu-re-ka thanks for taking on this. Feel free to open a new PR, I'll close this one in favor of yours. A bit busy with other things these days and probably won't have time to sit down and properly finish this for another week or two.
+Most tests failed due to network problem:
 
-P.S. appreciate the attribution in your branch's commits. For Github to pick it up though I think the trailer should be `Co-authored-by: ...`.
+```
+Installing Node v8.11.3 (x64)
+error: Can't download the requested binary: HttpError: error sending request for url (https://nodejs.org/dist/v8.11.3/node-v8.11.3-linux-x64.tar.xz): error trying to connect: dns error: failed to lookup address information: Name or service not known
+```
+
+So I just disabled the test entirely.
