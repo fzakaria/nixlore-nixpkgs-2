@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] applications/misc: deprecate phases
-Date: Sun, 08 Aug 2021 11:01:13 +0000
-Message-ID: <132541.rc684756129@nixpkgs.nixlore.dev>
-In-Reply-To: <132541.rc682694684@nixpkgs.nixlore.dev>
-References: <132541@nixpkgs.nixlore.dev> <132541.rc682694684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] WIP: GCC with separated runtime libraries
+Date: Sun, 08 Aug 2021 11:10:57 +0000
+Message-ID: <132343.rc684757392@nixpkgs.nixlore.dev>
+In-Reply-To: <132343.rc684753748@nixpkgs.nixlore.dev>
+References: <132343@nixpkgs.nixlore.dev> <132343.rc684753748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132541#discussion_r684756129
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132343#discussion_r684757392
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/minergate/default.nix b/pkgs/applications/misc/minergate/default.nix
-> @@ -1,16 +1,16 @@
->  { fetchurl, lib, stdenv, dpkg, makeWrapper, fontconfig, freetype, openssl, xorg, xkeyboard_config }:
->  
->  stdenv.mkDerivation {
-> -  version = "8.1";
-> +  version = "8.3";
->    pname = "minergate";
->    src = fetchurl {
->      url = "https://minergate.com/download/ubuntu";
+> diff --git a/pkgs/development/compilers/gcc-ng/11/gcc/default.nix b/pkgs/development/compilers/gcc-ng/11/gcc/default.nix
+> @@ -0,0 +1,207 @@
+> [...]
+> +, perl ? null # lib.optional, for texi2pod (then pod2man)
+> +, gmp, mpfr, libmpc, gettext, which, patchelf
+> +, libelf                      # lib.optional, for link-time optimizations (LTO)
+> +, isl ? null
+> +, zlib ? null
+> +, name ? "gcc"
+> +, gnused ? null
+> +, nonRelease ? false, flex ? null, bison ? null # Convenience for working on GCC
 
-The URL should be changed to use web.archive.org.
+This derivation may be called from a bootstrap scope where these libraries are missing.
