@@ -1,28 +1,35 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/libraries/freetype/default.nix
-Date: Sun, 08 Aug 2021 17:14:52 +0000
-Message-ID: <133165.patch.bd59b72a3b56@nixpkgs.nixlore.dev>
-In-Reply-To: <133165@nixpkgs.nixlore.dev>
-References: <133165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Don't default to nogroup for the primary group of users.
+Date: Sun, 08 Aug 2021 17:17:28 +0000
+Message-ID: <133166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133165/commits/bd59b72a3b564af85a6e1bb6819584694904d5da
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133166
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/freetype/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-index 29db18e34e09..6c66561f29f2 100644
---- a/pkgs/development/libraries/freetype/default.nix
-+++ b/pkgs/development/libraries/freetype/default.nix
-@@ -66,5 +66,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.all;
-     maintainers = with maintainers; [ ttuegel ];
-   };
--
- }
+This is unsafe. #130649 shows that most objections raised are about the UX for modules that need adaption so I added a better error message. I also fixed a lot of modules in nixpkgs. Now no nixos test fails to evaluate because of this change.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133166
+base-commit: 93a56230db31337f2bfdeb4f68544a3b59c22859
