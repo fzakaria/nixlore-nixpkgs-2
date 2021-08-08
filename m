@@ -1,19 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions/rust-analyzer: pin rollup dep to avoid regression.
-Date: Sun, 08 Aug 2021 12:51:49 +0000
-Message-ID: <133122.r724899311@nixpkgs.nixlore.dev>
-In-Reply-To: <133122@nixpkgs.nixlore.dev>
-References: <133122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.resolvelib: 0.7.1 -> 0.5.5
+Date: Sun, 08 Aug 2021 12:53:24 +0000
+Message-ID: <133064.c894793347@nixpkgs.nixlore.dev>
+In-Reply-To: <133064@nixpkgs.nixlore.dev>
+References: <133064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133122#pullrequestreview-724899311
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133064#issuecomment-894793347
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM and the extension works now.
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+Yes. Ideally ansible will pull themselves together at some point and this situation won't have to last for long.
