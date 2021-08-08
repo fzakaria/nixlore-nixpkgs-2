@@ -1,33 +1,53 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raft-canonical: 0.10.1 -> 0.11.2
-Date: Sun, 08 Aug 2021 12:59:19 +0000
-Message-ID: <133139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raft-canonical: 0.10.1 -> 0.11.2
+Date: Sun, 08 Aug 2021 12:59:20 +0000
+Message-ID: <133139.patch.b2ca1b97cef9@nixpkgs.nixlore.dev>
+In-Reply-To: <133139@nixpkgs.nixlore.dev>
+References: <133139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133139/commits/b2ca1b97cef97dc73605fdf5b54a2bb15725c5c0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133139
-base-commit: 5fcac7220c8fc8af47f48b0e9d548f059e077862
+ pkgs/development/libraries/raft-canonical/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/raft-canonical/default.nix b/pkgs/development/libraries/raft-canonical/default.nix
+index 1ff8c2b0cc21..4614c1498146 100644
+--- a/pkgs/development/libraries/raft-canonical/default.nix
++++ b/pkgs/development/libraries/raft-canonical/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, file, libuv }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, file, libuv, lz4 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "raft-canonical";
+-  version = "0.10.1";
++  version = "0.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "canonical";
+     repo = "raft";
+     rev = "v${version}";
+-    sha256 = "sha256-Q4m0CCIArgsobhmhqLvkr7fK40SX/qBk6K5Qu0eRLaI=";
++    sha256 = "050dwy34jh8dihfwfm0r1by2i3sy9crapipp9idw32idm79y4izb";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook file pkg-config ];
+-  buildInputs = [ libuv ];
++  buildInputs = [ libuv lz4 ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://github.com/canonical/raft";
+     license = licenses.asl20;
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ wucke13 ];
+   };
+ }
