@@ -1,18 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] battop: init a version 0.2.4
-Date: Sun, 08 Aug 2021 04:04:48 +0000
-Message-ID: <133012.r724861344@nixpkgs.nixlore.dev>
-In-Reply-To: <133012@nixpkgs.nixlore.dev>
-References: <133012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agi: 2.1.0-dev-20210729 -> 2.1.0-dev-20210804
+Date: Sun, 08 Aug 2021 04:22:23 +0000
+Message-ID: <132727.merged.1628396543@nixpkgs.nixlore.dev>
+In-Reply-To: <132727@nixpkgs.nixlore.dev>
+References: <132727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133012#pullrequestreview-724861344
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132727
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The package is missing a top level entry.
-please follow the contributing guide when creating our commits.
+Merged into master as 0455b8251f9eb6c8ba56e5c50ebc50b69e1539e2.
