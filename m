@@ -1,15 +1,49 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: xwvvvvwx -> d-xo
-Date: Sun, 08 Aug 2021 17:36:30 +0000
-Message-ID: <133167.merged.1628444190@nixpkgs.nixlore.dev>
-In-Reply-To: <133167@nixpkgs.nixlore.dev>
-References: <133167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vieb: use p7zip instead precompiled 7z binary
+Date: Sun, 08 Aug 2021 17:41:02 +0000
+Message-ID: <133151.c894830660@nixpkgs.nixlore.dev>
+In-Reply-To: <133151@nixpkgs.nixlore.dev>
+References: <133151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133167
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133151#issuecomment-894830660
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c88feece7de0c447eb0ffdf73f67cc9a63b02da9.
+Result of `nixpkgs-review pr 133151` at 2a6c2b4a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- vieb
+
+  2 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+yarn is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:294:7:
+```
+    |
+294 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+rsync is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:294:7:
+```
+    |
+294 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
+--------
+
+Result of `nixpkgs-review pr 133151` at 2a6c2b4a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- vieb
