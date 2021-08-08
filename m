@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocaml-lsp: 1.5.0 -> 1.7.0
-Date: Sun, 08 Aug 2021 18:57:51 +0000
-Message-ID: <133042.rc684815077@nixpkgs.nixlore.dev>
-In-Reply-To: <133042.rc684806140@nixpkgs.nixlore.dev>
-References: <133042@nixpkgs.nixlore.dev> <133042.rc684806140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddccontrol-db: 20210505 -> 20210804
+Date: Sun, 08 Aug 2021 19:21:05 +0000
+Message-ID: <132733.merged.1628450465@nixpkgs.nixlore.dev>
+In-Reply-To: <132733@nixpkgs.nixlore.dev>
+References: <132733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133042#discussion_r684815077
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132733
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/pp/default.nix b/pkgs/development/ocaml-modules/pp/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "0w7gxa85ffbd6jgs6ziarq69yi423f0qkpk05r3abh6lg8smw8pg";
-> +  };
-> +
-> +  useDune2 = true;
-> +  minimumOCamlVersion = "4.08";
-> +
-> +  checkInputs = [ ppx_expect ];
-
-done
+Merged into master as 5f0ab7555d23f07e518e7eaf81fea4532149a8b2.
