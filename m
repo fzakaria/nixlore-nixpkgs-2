@@ -1,30 +1,35 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/caddy.nix: fix eval
-Date: Sun, 08 Aug 2021 17:17:32 +0000
-Message-ID: <133166.patch.27f0f8965b91@nixpkgs.nixlore.dev>
-In-Reply-To: <133166@nixpkgs.nixlore.dev>
-References: <133166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: xwvvvvwx -> d-xo
+Date: Sun, 08 Aug 2021 17:18:08 +0000
+Message-ID: <133167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133166/commits/27f0f8965b91cf8b462fd0ff5a15cbe27746c4c5
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133167
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/caddy.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/nixos/tests/caddy.nix b/nixos/tests/caddy.nix
-index 29b227c0409b..e74759cc857a 100644
---- a/nixos/tests/caddy.nix
-+++ b/nixos/tests/caddy.nix
-@@ -50,6 +50,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         };
-       };
-     };
-+  };
- 
-     testScript = { nodes, ... }:
-       let
+I changed my github username. This PR updates the references in the maintainers list. I also removed myself as a maintianer from `range-v3` and `microsoft_gsl` as I have not been writing c++ for quite some time and wouldn't really know where to begin updating or reviewing changes to these packages.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133167
+base-commit: 781482a3cdf9acaab0c94ab46fe8429a78d7ddd2
