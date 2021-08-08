@@ -1,36 +1,50 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdbook: 0.4.10 -> 0.4.12
-Date: Sun, 08 Aug 2021 07:04:48 +0000
-Message-ID: <133095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdbook: 0.4.10 -> 0.4.12
+Date: Sun, 08 Aug 2021 07:04:49 +0000
+Message-ID: <133095.patch.9ec3ed91b888@nixpkgs.nixlore.dev>
+In-Reply-To: <133095@nixpkgs.nixlore.dev>
+References: <133095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133095/commits/9ec3ed91b88835db42d14b0df69e6d1a2a105349
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/rust-lang/mdBook/blob/master/CHANGELOG.md#mdbook-0411
-https://github.com/rust-lang/mdBook/blob/master/CHANGELOG.md#mdbook-0412
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133095
-base-commit: 3a3f82631fa60bece8a7d499eee29e522c770fd8
+ pkgs/tools/text/mdbook/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
+index 29007dd1282d..d3a136d6bf75 100644
+--- a/pkgs/tools/text/mdbook/default.nix
++++ b/pkgs/tools/text/mdbook/default.nix
+@@ -2,22 +2,22 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook";
+-  version = "0.4.10";
++  version = "0.4.12";
+ 
+   src = fetchFromGitHub {
+-    owner = "rust-lang-nursery";
++    owner = "rust-lang";
+     repo = "mdBook";
+     rev = "v${version}";
+-    sha256 = "sha256-1Ddy/kb2Q7P+tzyEr3EC3qWm6MGSsDL3/vnPJLAm/J0=";
++    sha256 = "sha256-2lxotwL3Dc9jRA12iKO5zotO80pa+RfUZucyDRgFOsI=";
+   };
+ 
+-  cargoSha256 = "sha256-x2BwnvEwTqz378aDE7OHWuEwNEsUnRudLq7sUJjHRpA=";
++  cargoSha256 = "sha256-TNd4pj4qSKgmmVtSCSKFCxNtv96xD7+24BPsLXPgiEI=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
+   meta = with lib; {
+     description = "Create books from MarkDown";
+-    homepage = "https://github.com/rust-lang-nursery/mdbook";
++    homepage = "https://github.com/rust-lang/mdBook";
+     license = [ licenses.mpl20 ];
+     maintainers = [ maintainers.havvy ];
+   };
