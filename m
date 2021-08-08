@@ -1,27 +1,68 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New python packages
-Date: Sun, 08 Aug 2021 17:45:42 +0000
-Message-ID: <133075.rc684807334@nixpkgs.nixlore.dev>
-In-Reply-To: <133075.rc684705814@nixpkgs.nixlore.dev>
-References: <133075@nixpkgs.nixlore.dev> <133075.rc684705814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] wolfssl: add patches for CVE-2021-37155
+Date: Sun, 08 Aug 2021 17:46:50 +0000
+Message-ID: <133154.c894831309@nixpkgs.nixlore.dev>
+In-Reply-To: <133154@nixpkgs.nixlore.dev>
+References: <133154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133075#discussion_r684807334
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133154#issuecomment-894831309
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dictdiffer/default.nix b/pkgs/development/python-modules/dictdiffer/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +, pycodestyle
-> +, pydocstyle
-> +, pytest
-> +, pytest-cov
-> +, pytest-pycodestyle
-> +, pytest-pydocstyle
-> +, pytest-isort
-> +, pytest-runner
+Result of `nixpkgs-review pr 133154` at 192a522a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You say, patch the upstream source code?
+  1 package built successfully:
+
+- wolfssl
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/libraries/wolfssl/default.nix:15:5:
+```
+   |
+15 |     (fetchpatch {
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/libraries/wolfssl/default.nix:20:5:
+```
+   |
+20 |     (fetchpatch {
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 133154` at 192a522a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- wolfssl
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/libraries/wolfssl/default.nix:15:5:
+```
+   |
+15 |     (fetchpatch {
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/libraries/wolfssl/default.nix:20:5:
+```
+   |
+20 |     (fetchpatch {
+   |     ^
+```
