@@ -1,15 +1,18 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: nixos: stop defaulting to group "nogroup" for users
-Date: Sun, 08 Aug 2021 17:19:25 +0000
-Message-ID: <130649.c894828246@nixpkgs.nixlore.dev>
-In-Reply-To: <130649@nixpkgs.nixlore.dev>
-References: <130649@nixpkgs.nixlore.dev>
+Subject: Re: jabref: 5.1 -> 5.3
+Date: Sun, 08 Aug 2021 17:48:53 +0000
+Message-ID: <130717.c894831504@nixpkgs.nixlore.dev>
+In-Reply-To: <130717@nixpkgs.nixlore.dev>
+References: <130717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130649#issuecomment-894828246
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130717#issuecomment-894831504
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #133166 I implement a better error message and fix many nixos modules, hopefully all.
+perhaps try changing it to build from the source with gradle
+https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=jabref
+
+use ripgrep to find other packages that use gradle in nixpkgs
