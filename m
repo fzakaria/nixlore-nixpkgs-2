@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "yaitskov" <yaitskov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabnine: 3.5.15 -> 3.5.37
-Date: Sun, 08 Aug 2021 23:20:03 +0000
-Message-ID: <133197.merged.1628464803@nixpkgs.nixlore.dev>
-In-Reply-To: <133197@nixpkgs.nixlore.dev>
-References: <133197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-21.05-darwin upgrade python 3.9.4 -> 3.9.6
+Date: Sun, 08 Aug 2021 23:24:11 +0000
+Message-ID: <133199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133197
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133199
+X-GitHub-Login: yaitskov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 133669c0adc6c221e085f8b02845829db6cd59fa.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133199
+base-commit: b2d256095aeac09f8af6b6c95ab3cf4bc5fd4e6f
