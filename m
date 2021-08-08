@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnspeep: init at 0.1.2
-Date: Sun, 08 Aug 2021 17:35:05 +0000
-Message-ID: <133157.rc684806245@nixpkgs.nixlore.dev>
-In-Reply-To: <133157.rc684795447@nixpkgs.nixlore.dev>
-References: <133157@nixpkgs.nixlore.dev> <133157.rc684795447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchis-theme: 2021-06-09 -> 2021-06-25
+Date: Sun, 08 Aug 2021 17:35:26 +0000
+Message-ID: <133164.merged.1628444126@nixpkgs.nixlore.dev>
+In-Reply-To: <133164@nixpkgs.nixlore.dev>
+References: <133164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133157#discussion_r684806245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133164
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/dnspeep/default.nix b/pkgs/tools/security/dnspeep/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  cargoLock = {
-> +    # update Cargo.lock every update
-> +    lockFile = ./Cargo.lock;
-> +    outputHashes = {
-> +      "pcap-0.8.1" = "1nnfyhlhcpbl4i6zmfa9rvnvr6ibg5khran1f5yhmr9yfhmhgakd";
-> +    };
-> +  };
-
-The upstream repo has a lock file included.
+Merged into master as 36bf95bec6df947f3b623329b3dc8d31a347f7ea.
