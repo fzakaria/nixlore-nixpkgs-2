@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Hostess 0.5.2
-Date: Sun, 08 Aug 2021 11:04:15 +0000
-Message-ID: <132894.r724889486@nixpkgs.nixlore.dev>
-In-Reply-To: <132894@nixpkgs.nixlore.dev>
-References: <132894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kind: patch for correct kernal module path
+Date: Sun, 08 Aug 2021 11:08:36 +0000
+Message-ID: <132902.merged.1628420916@nixpkgs.nixlore.dev>
+In-Reply-To: <132902@nixpkgs.nixlore.dev>
+References: <132902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132894#pullrequestreview-724889486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132902
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Also please follow the contributing guide when naming your commits.
+Merged into master as 0a639ea04060c5f8f4c4817be6401fc733b86304.
