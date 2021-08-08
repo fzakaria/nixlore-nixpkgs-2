@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.13 -> 6.14
-Date: Sun, 08 Aug 2021 10:15:50 +0000
-Message-ID: <132453.merged.1628417750@nixpkgs.nixlore.dev>
-In-Reply-To: <132453@nixpkgs.nixlore.dev>
-References: <132453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] applications/misc: deprecate phases
+Date: Sun, 08 Aug 2021 10:24:04 +0000
+Message-ID: <132541.rc684751519@nixpkgs.nixlore.dev>
+In-Reply-To: <132541.rc682694684@nixpkgs.nixlore.dev>
+References: <132541@nixpkgs.nixlore.dev> <132541.rc682694684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132453
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132541#discussion_r684751519
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a8b5de9f0db6be3eccf4987b09af26499ceff6f.
+> diff --git a/pkgs/applications/misc/minergate/default.nix b/pkgs/applications/misc/minergate/default.nix
+> @@ -1,16 +1,16 @@
+>  { fetchurl, lib, stdenv, dpkg, makeWrapper, fontconfig, freetype, openssl, xorg, xkeyboard_config }:
+>  
+>  stdenv.mkDerivation {
+> -  version = "8.1";
+> +  version = "8.3";
+>    pname = "minergate";
+>    src = fetchurl {
+>      url = "https://minergate.com/download/ubuntu";
+
+what are we going to do about the `minergate` package?
