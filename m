@@ -1,32 +1,34 @@
-From: "Harrison Houghton" <hora.rhino@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] paraview: license is bsd3
-Date: Sun, 08 Aug 2021 19:59:57 +0000
-Message-ID: <133183.patch.1e0f240b10b9@nixpkgs.nixlore.dev>
-In-Reply-To: <133183@nixpkgs.nixlore.dev>
-References: <133183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pynetbox: 6.1.2 -> 6.1.3
+Date: Sun, 08 Aug 2021 20:00:58 +0000
+Message-ID: <133184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133183/commits/1e0f240b10b98b6587d668bf9fa8b6399ca27de5
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133184
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/Kitware/ParaView/blob/master/Copyright.txt
----
- pkgs/applications/graphics/paraview/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
-index 73cd39568f2b..64072b83654e 100644
---- a/pkgs/applications/graphics/paraview/default.nix
-+++ b/pkgs/applications/graphics/paraview/default.nix
-@@ -108,7 +108,7 @@ in mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://www.paraview.org/";
-     description = "3D Data analysis and visualization application";
--    license = licenses.free;
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ guibert ];
-     platforms = platforms.linux;
-   };
+https://github.com/netbox-community/pynetbox/releases/tag/v6.1.3
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133184
+base-commit: fa590231aa0d3e15022eabfeacb82bf7e488e4d0
