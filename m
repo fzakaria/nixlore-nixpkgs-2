@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usql: 0.9.1 -> 0.9.2
-Date: Sun, 08 Aug 2021 00:25:47 +0000
-Message-ID: <133061.merged.1628382347@nixpkgs.nixlore.dev>
-In-Reply-To: <133061@nixpkgs.nixlore.dev>
-References: <133061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corrscope: cleanup
+Date: Sun, 08 Aug 2021 00:31:15 +0000
+Message-ID: <133066.merged.1628382675@nixpkgs.nixlore.dev>
+In-Reply-To: <133066@nixpkgs.nixlore.dev>
+References: <133066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133066
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 406391231f259754713a4f12a0b54b06867d7b83.
+Merged into master as c7bb84b8354e89461ca797ee622b7da8d4b89e66.
