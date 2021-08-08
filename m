@@ -1,10 +1,12 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "polykernel" <81340136+polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tllist: refactor derivation
-Date: Sun, 08 Aug 2021 15:35:30 +0000
-Message-ID: <133158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tllist: refactor derivation
+Date: Sun, 08 Aug 2021 15:35:31 +0000
+Message-ID: <133158.patch.ccd598cfd654@nixpkgs.nixlore.dev>
+In-Reply-To: <133158@nixpkgs.nixlore.dev>
+References: <133158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133158/commits/ccd598cfd654794e5d66c0175786e5f9d7eb9f68
 X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,45 @@ Content-Transfer-Encoding: 8bit
 * Change from fetchgit to fetchFromGitea.
 * Set `mesonBuildType` to release.
 * Add upstream changelog.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133158
-base-commit: 18082c422769e03ec9a5277267988f644daf8b96
+ pkgs/development/libraries/tllist/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/tllist/default.nix b/pkgs/development/libraries/tllist/default.nix
+index c84973919990..ed957f95776c 100644
+--- a/pkgs/development/libraries/tllist/default.nix
++++ b/pkgs/development/libraries/tllist/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , lib
+-, fetchgit
++, fetchFromGitea
+ , meson
+ , ninja
+ }:
+@@ -9,18 +9,23 @@ stdenv.mkDerivation rec {
+   pname = "tllist";
+   version = "1.0.5";
+ 
+-  src = fetchgit {
+-    url = "https://codeberg.org/dnkl/tllist.git";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "dnkl";
++    repo = "tllist";
+     rev = version;
+     sha256 = "wJEW7haQBtCR2rffKOFyqH3aq0eBr6H8T6gnBs2bNRg=";
+   };
+ 
+   nativeBuildInputs = [ meson ninja ];
+ 
++  mesonBuildType = "release";
++
+   doCheck = true;
+ 
+   meta = with lib; {
+     homepage = "https://codeberg.org/dnkl/tllist";
++    changelog = "https://codeberg.org/dnkl/tllist/releases/tag/${version}";
+     description = "C header file only implementation of a typed linked list";
+     longDescription = ''
+       Most C implementations of linked list are untyped. That is, their data
