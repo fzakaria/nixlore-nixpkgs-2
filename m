@@ -1,20 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: normalize the python entrypoint
-Date: Sun, 08 Aug 2021 21:30:23 +0000
-Message-ID: <125979.c894858402@nixpkgs.nixlore.dev>
+Date: Sun, 08 Aug 2021 23:15:54 +0000
+Message-ID: <125979.c894871042@nixpkgs.nixlore.dev>
 In-Reply-To: <125979@nixpkgs.nixlore.dev>
 References: <125979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125979#issuecomment-894858402
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125979#issuecomment-894871042
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change kind of decreases the usability of `nixos-build-vms` IMHO:
+I'm not really understanding the use case of `nixos-build-vms` and I just discovered it.
 
-* `nixos-run-vms` is the *primary* use-case for `nixos-build-vms` IMHO, so I don't want to see it gone!
-* `nixos-test-driver` should default to `--interactive` in that case because the test-script of a VM network crreated by `nixos-build-vms` is empty.
+the only place, where the 'old' entrypoint seems referenced is on the manpage?
 
-EDIT: does this make sense? I'd file a patch tomorrow.
+> be started by executing the <filename>bin/run-vms</filename> shell script
+
+That seems outdated reference, anyway. So it probably would be best if `nixos-build-vms` could do a wrapper `bin/run-vms` that invokes the testing endpoint with the `--interactive` flag?
+
+I'd be nice if we can keep the narrower in api-surfacer for this general testing entry point, here. The respective docs also gained clarity and the overall UX of the testing instrumentation improved.
