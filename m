@@ -1,26 +1,43 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.threadpoolctl: 2.1.0 -> 2.2.0
-Date: Sun, 08 Aug 2021 04:18:38 +0000
-Message-ID: <133074.rc684711938@nixpkgs.nixlore.dev>
-In-Reply-To: <133074.rc684706463@nixpkgs.nixlore.dev>
-References: <133074@nixpkgs.nixlore.dev> <133074.rc684706463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yambar: update to use fetchFromGitea; format and split into individual backends
+Date: Sun, 08 Aug 2021 04:29:10 +0000
+Message-ID: <133083.c894741305@nixpkgs.nixlore.dev>
+In-Reply-To: <133083@nixpkgs.nixlore.dev>
+References: <133083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133074#discussion_r684711938
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133083#issuecomment-894741305
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/threadpoolctl/default.nix b/pkgs/development/python-modules/threadpoolctl/default.nix
-> @@ -20,7 +20,7 @@ buildPythonPackage rec {
->      owner = "joblib";
->      repo = pname;
->      rev = version;
-> -    sha256 = "0sl6mp3b2gb0dvqkhnkmrp2g3r5c7clyyyxzq44xih6sw1pgx9df";
-> +    sha256 = "7UUjbX1IpXtUAgN48Db43Zr1u360UETSUnIHD6rQRLs=";
->    };
->  
->    checkInputs = [ pytestCheckHook pytest-cov numpy scipy ];
+Result of `nixpkgs-review pr 133083` at bc520477 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-it should be optional if we use pytestCheckHook
+  3 packages built successfully:
+
+- nixos-install-tools
+- yambar
+- yambar-wayland
+
+--------
+
+Result of `nixpkgs-review pr 133083` at bc520477 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- nixos-install-tools
+- yambar
+- yambar-wayland
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `libxcb`.
+Near pkgs/applications/misc/yambar/default.nix:21:3:
+```
+   |
+21 | , libxcb
+   |   ^
+```
