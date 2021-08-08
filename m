@@ -1,35 +1,39 @@
-From: "j-hui" <j-hui@users.noreply.github.com>
+From: "j-hui" <j-hui@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vieb: use p7zip instead precompiled 7z binary
-Date: Sun, 08 Aug 2021 14:32:48 +0000
-Message-ID: <133151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vieb: Use autoPatchelfHook for 7z binary
+Date: Sun, 08 Aug 2021 14:32:49 +0000
+Message-ID: <133151.patch.3e2fd6595391@nixpkgs.nixlore.dev>
+In-Reply-To: <133151@nixpkgs.nixlore.dev>
+References: <133151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133151/commits/3e2fd6595391975b097cdb9672e0acf256ac1bc8
 X-GitHub-Login: j-hui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #133077 .
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Attempt at fixing NixOS/nixpkgs#133077. Patched 7z binary works, but
+Vieb browser still unable to install extensions.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133151
-base-commit: 5af1b2fdfc948740e0559eb72bcee3439355a1d3
+ pkgs/applications/networking/browsers/vieb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vieb/default.nix b/pkgs/applications/networking/browsers/vieb/default.nix
+index f97e8d8250e7..606253b1e0f2 100644
+--- a/pkgs/applications/networking/browsers/vieb/default.nix
++++ b/pkgs/applications/networking/browsers/vieb/default.nix
+@@ -1,4 +1,4 @@
+-{ mkYarnPackage, fetchFromGitHub, electron, makeWrapper, makeDesktopItem, lib }:
++{ mkYarnPackage, fetchFromGitHub, electron, makeWrapper, makeDesktopItem, lib, autoPatchelfHook, stdenv }:
+ 
+ mkYarnPackage rec {
+   pname = "vieb";
+@@ -16,7 +16,7 @@ mkYarnPackage rec {
+   yarnNix = ./yarn.nix;
+   yarnFlags = [ "--production" "--offline" ];
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper autoPatchelfHook stdenv.cc.cc.lib ];
+ 
+   desktopItem = makeDesktopItem {
+     name = "vieb";
