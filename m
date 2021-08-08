@@ -1,36 +1,75 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_intel-graphics-compiler:_deprecate_phases_and_repla?= =?utf-8?q?ce_it_with_runComm=E2=80=A6?=
-Date: Sun, 08 Aug 2021 21:20:03 +0000
-Message-ID: <133191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intel-graphics-compiler: deprecate phases and replace it with runCommandLocal
+Date: Sun, 08 Aug 2021 21:20:04 +0000
+Message-ID: <133191.patch.7907d803799b@nixpkgs.nixlore.dev>
+In-Reply-To: <133191@nixpkgs.nixlore.dev>
+References: <133191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133191/commits/7907d803799bbf712fec4fd7ec55afead06dbeae
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…andLocal
-
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133191
-base-commit: 3dcdadfacd644a7b7190ca66508ceeee64ad96a2
+ .../intel-graphics-compiler/default.nix       | 32 ++++++++-----------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+index 75687de4e9e2..1c40d7fe516b 100644
+--- a/pkgs/development/compilers/intel-graphics-compiler/default.nix
++++ b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+@@ -1,8 +1,8 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , cmake
+-, pkg-config
+-
++, runCommandLocal
+ , bison
+ , flex
+ , llvmPackages_8
+@@ -46,18 +46,14 @@ stdenv.mkDerivation rec {
+   doCheck = false;
+ 
+   # Handholding the braindead build script
+-  # We put this in a derivation because the cmake requires an absolute path
+-  prebuilds = stdenv.mkDerivation {
+-    name = "igc-cclang-prebuilds";
+-    phases = [ "installPhase" ];
+-    installPhase = ''
+-      mkdir $out
+-      ln -s ${clang}/bin/clang $out/
+-      ln -s clang $out/clang-${versions.major (getVersion clang)}
+-      ln -s ${opencl-clang}/lib/* $out/
+-      ln -s ${lib.getLib libclang}/lib/clang/${getVersion clang}/include/opencl-c.h $out/
+-    '';
+-  };
++  # cmake requires an absolute path
++  prebuilds = runCommandLocal "igc-cclang-prebuilds" { } ''
++    mkdir $out
++    ln -s ${clang}/bin/clang $out/
++    ln -s clang $out/clang-${versions.major (getVersion clang)}
++    ln -s ${opencl-clang}/lib/* $out/
++    ln -s ${lib.getLib libclang}/lib/clang/${getVersion clang}/include/opencl-c.h $out/
++  '';
+ 
+   cmakeFlags = [
+     "-DCCLANG_BUILD_PREBUILDS=ON"
+@@ -66,10 +62,10 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage    = "https://github.com/intel/intel-graphics-compiler";
++    homepage = "https://github.com/intel/intel-graphics-compiler";
+     description = "LLVM-based compiler for OpenCL targeting Intel Gen graphics hardware";
+-    license     = licenses.mit;
+-    platforms   = platforms.all;
++    license = licenses.mit;
++    platforms = platforms.all;
+     maintainers = with maintainers; [ gloaming ];
+   };
+ }
