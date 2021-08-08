@@ -1,39 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lxd: 4.16 -> 4.17
-Date: Sun, 08 Aug 2021 11:56:18 +0000
-Message-ID: <133130.patch.861697b840e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lxd: add marsam to maintainers
+Date: Sun, 08 Aug 2021 11:56:19 +0000
+Message-ID: <133130.patch.56c9d57d58dd@nixpkgs.nixlore.dev>
 In-Reply-To: <133130@nixpkgs.nixlore.dev>
 References: <133130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133130/commits/861697b840e27934b6d6989500dfaaea01a30101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133130/commits/56c9d57d58dd31653b7c5d5d084a5d641395a449
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discuss.linuxcontainers.org/t/lxd-4-17-has-been-released/11812
 ---
- pkgs/tools/admin/lxd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/lxd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index ac831c9da482..9d58530985bd 100644
+index 9d58530985bd..722e3b947738 100644
 --- a/pkgs/tools/admin/lxd/default.nix
 +++ b/pkgs/tools/admin/lxd/default.nix
-@@ -19,13 +19,13 @@ let
- in
- buildGoPackage rec {
-   pname = "lxd";
--  version = "4.16";
-+  version = "4.17";
- 
-   goPackagePath = "github.com/lxc/lxd";
- 
-   src = fetchurl {
-     url = "https://linuxcontainers.org/downloads/lxd/lxd-${version}.tar.gz";
--    sha256 = "1da9avmxs8sy92d9nrdgry2x685ral58zgf89yr88qxc0llbzq7r";
-+    sha256 = "1kzmgyg5kw3zw9qa6jabld6rmb53b6yy69h7y9znsdlf74jllljl";
+@@ -72,7 +72,7 @@ buildGoPackage rec {
+     description = "Daemon based on liblxc offering a REST API to manage containers";
+     homepage = "https://linuxcontainers.org/lxd/";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ fpletz wucke13 ];
++    maintainers = with maintainers; [ fpletz wucke13 marsam ];
+     platforms = platforms.linux;
    };
- 
-   postPatch = ''
+ }
