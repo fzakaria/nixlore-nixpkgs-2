@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.39.1 -> 0.39.2
-Date: Sun, 08 Aug 2021 10:44:53 +0000
-Message-ID: <133108.merged.1628419493@nixpkgs.nixlore.dev>
-In-Reply-To: <133108@nixpkgs.nixlore.dev>
-References: <133108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Pipewire 21.05 backport: 0.3.30 -> 0.3.33
+Date: Sun, 08 Aug 2021 10:47:10 +0000
+Message-ID: <133116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133108
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133116
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aed1de7ce7f3478b687443c0977afbda6fa28ae8.
+cc @Kranzes @jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133116
+base-commit: 7174a6136756bab7be6df3c97b0c03e3a6563d7a
