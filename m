@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos/victoriametrics: set LimitNOFILE=1048576 to fix panic and restart loop
-Date: Sun, 08 Aug 2021 12:36:01 +0000
-Message-ID: <133000.merged.1628426161@nixpkgs.nixlore.dev>
-In-Reply-To: <133000@nixpkgs.nixlore.dev>
-References: <133000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trackpy: unbreak
+Date: Sun, 08 Aug 2021 12:39:49 +0000
+Message-ID: <133052.r724898213@nixpkgs.nixlore.dev>
+In-Reply-To: <133052@nixpkgs.nixlore.dev>
+References: <133052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133000
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133052#pullrequestreview-724898213
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as e78cb53f255d093c17014d98bb2fca87d7048f56.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. Nicely done.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
