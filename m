@@ -1,31 +1,37 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] prometheus-postfix-exporter: buildFlags -> tags
-Date: Sun, 08 Aug 2021 00:51:08 +0000
-Message-ID: <133071.patch.b2fe4752a4e0@nixpkgs.nixlore.dev>
-In-Reply-To: <133071@nixpkgs.nixlore.dev>
-References: <133071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.gitlinker-nvim: init at 2021-07-15
+Date: Sun, 08 Aug 2021 00:55:29 +0000
+Message-ID: <133072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133071/commits/b2fe4752a4e074a336512356ccc726528c9dac91
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133072
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/postfix-exporter.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/prometheus/postfix-exporter.nix b/pkgs/servers/monitoring/prometheus/postfix-exporter.nix
-index a24edd2fbb0d..8f71c0123dce 100644
---- a/pkgs/servers/monitoring/prometheus/postfix-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/postfix-exporter.nix
-@@ -18,7 +18,7 @@ buildGoPackage rec {
- 
-   nativeBuildInputs = optional withSystemdSupport makeWrapper;
-   buildInputs = optional withSystemdSupport systemd;
--  buildFlags = optional (!withSystemdSupport) "-tags nosystemd";
-+  tags = optional (!withSystemdSupport) "nosystemd";
- 
-   goDeps = ./postfix-exporter-deps.nix;
-   extraSrcs = optionals withSystemdSupport [
+An easy way to generate shareable file permalinks for git web frontends.
+
+https://github.com/ruifm/gitlinker.nvim
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133072
+base-commit: 97b28be52c7407ef4671cd052ebed8091a223f05
