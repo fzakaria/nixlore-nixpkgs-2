@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torrequest: init at 0.1.0
-Date: Sun, 08 Aug 2021 04:52:14 +0000
-Message-ID: <132091.merged.1628398334@nixpkgs.nixlore.dev>
-In-Reply-To: <132091@nixpkgs.nixlore.dev>
-References: <132091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libertinus: 6.9 -> 7.040
+Date: Sun, 08 Aug 2021 05:01:57 +0000
+Message-ID: <132297.c894743583@nixpkgs.nixlore.dev>
+In-Reply-To: <132297@nixpkgs.nixlore.dev>
+References: <132297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132091
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132297#issuecomment-894743583
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51d40d3fd6871117e7148e4eff85555e6730db2f.
+nixpkgs-review fails
+```
+
+trying https://github.com/alerque/libertinus/archive/v7.040.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+100 8282k    0 8282k    0     0  2094k      0 --:--:--  0:00:03 --:--:-- 2611k
+install: missing file operand
+Try 'install --help' for more information.
+```
