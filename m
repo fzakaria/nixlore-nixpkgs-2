@@ -1,68 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] wolfssl: add patches for CVE-2021-37155
-Date: Sun, 08 Aug 2021 17:46:50 +0000
-Message-ID: <133154.c894831309@nixpkgs.nixlore.dev>
-In-Reply-To: <133154@nixpkgs.nixlore.dev>
-References: <133154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnspeep: init at 0.1.2
+Date: Sun, 08 Aug 2021 17:48:34 +0000
+Message-ID: <133157.rc684807669@nixpkgs.nixlore.dev>
+In-Reply-To: <133157.rc684795447@nixpkgs.nixlore.dev>
+References: <133157@nixpkgs.nixlore.dev> <133157.rc684795447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133154#issuecomment-894831309
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133157#discussion_r684807669
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133154` at 192a522a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/dnspeep/default.nix b/pkgs/tools/security/dnspeep/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  cargoLock = {
+> +    # update Cargo.lock every update
+> +    lockFile = ./Cargo.lock;
+> +    outputHashes = {
+> +      "pcap-0.8.1" = "1nnfyhlhcpbl4i6zmfa9rvnvr6ibg5khran1f5yhmr9yfhmhgakd";
+> +    };
+> +  };
 
-  1 package built successfully:
-
-- wolfssl
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/libraries/wolfssl/default.nix:15:5:
-```
-   |
-15 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/libraries/wolfssl/default.nix:20:5:
-```
-   |
-20 |     (fetchpatch {
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 133154` at 192a522a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- wolfssl
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/libraries/wolfssl/default.nix:15:5:
-```
-   |
-15 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/libraries/wolfssl/default.nix:20:5:
-```
-   |
-20 |     (fetchpatch {
-   |     ^
-```
+`cargoLock` is an alternative to `cargoSha256`, not `Cargo.lock`. upsream lock file includes a git dependency, which doesn't work with `cargoSha256`, so I have to download `Cargo.lock` and use `cargoLock` as an alternative
