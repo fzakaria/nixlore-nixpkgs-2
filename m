@@ -1,29 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] evcc: init at 0.107.0; nixos/evcc: init; nixos/tests/evcc: init
-Date: Sun, 08 Aug 2021 14:47:02 +0000
-Message-ID: <131475.rc684785980@nixpkgs.nixlore.dev>
-In-Reply-To: <131475.rc678208428@nixpkgs.nixlore.dev>
-References: <131475@nixpkgs.nixlore.dev> <131475.rc678208428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/influxdb2: init
+Date: Sun, 08 Aug 2021 15:45:13 +0000
+Message-ID: <131545.rc684793455@nixpkgs.nixlore.dev>
+In-Reply-To: <131545.rc684781542@nixpkgs.nixlore.dev>
+References: <131545@nixpkgs.nixlore.dev> <131545.rc684781542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475#discussion_r684785980
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131545#discussion_r684793455
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
-> @@ -0,0 +1,129 @@
+> diff --git a/nixos/modules/services/databases/influxdb2.nix b/nixos/modules/services/databases/influxdb2.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +      coreutils
-> +      curl
-> +      git
-> +      jq
-> +      nix-prefetch-git
-> +      nix-update
-> +      nodePackages.node2nix
-> +    ]}
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    assertions = [{
+> +      assertion = !(builtins.hasAttr "bolt-path" cfg.settings) && !(builtins.hasAttr "engine-path" cfg.settings);
+> +      message = "services.influxdb2.config: bolt-path and engine-path should not be set as they are managed by systemd";
+> +    }];
+> +    systemd.services.influxdb2 = {
 
-It could, but this cuts out the redundant evaluation that would have to be done by nix-shell.
-
-In this case that's dwarfed by the `node2nix` invocation, so the difference is not significant. I'll assume you don't mean this as a general rule.
+Sounds good. Thanks!
