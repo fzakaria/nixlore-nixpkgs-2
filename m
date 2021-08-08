@@ -1,32 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] isso: added generation of javascript files, added module
-Date: Sun, 08 Aug 2021 17:27:49 +0000
-Message-ID: <132974.rc684805360@nixpkgs.nixlore.dev>
-In-Reply-To: <132974.patch.86296623c678@nixpkgs.nixlore.dev>
-References: <132974@nixpkgs.nixlore.dev> <132974.patch.86296623c678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.ocaml-lsp: 1.5.0 -> 1.7.0
+Date: Sun, 08 Aug 2021 17:34:08 +0000
+Message-ID: <133042.rc684806122@nixpkgs.nixlore.dev>
+In-Reply-To: <133042.patch.8aa233f4ae30@nixpkgs.nixlore.dev>
+References: <133042@nixpkgs.nixlore.dev> <133042.patch.8aa233f4ae30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132974#discussion_r684805360
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133042#discussion_r684806122
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/isso.nix b/nixos/modules/services/web-apps/isso.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/development/ocaml-modules/pp/default.nix b/pkgs/development/ocaml-modules/pp/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +            };
-> +          }
-> +        '';
-> +      };
-> +    };
-> +  };
+> +, lib
+> +}:
 > +
-> +  config = mkIf cfg.enable {
+> +buildDunePackage rec {
+> +  pname = "pp";
+> +  version = "1.1.2";
+> +
+> +  src = fetchFromGitHub {
 
-```suggestion
-  config = mkIf cfg.enable {
-    services.isso.settings.general.dbpath = lib.mkDefault "/var/lib/isso/comments.db";
-```
-
-I think it would be nicer with a default value, but either way is fine :+1:
+You can use the tarball from `https://github.com/ocaml-dune/pp/releases/download/1.1.2/pp-1.1.2.tbz` as source; it includes correct version information.
