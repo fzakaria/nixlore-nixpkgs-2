@@ -1,35 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "polykernel" <polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: cleanup, format
-Date: Sun, 08 Aug 2021 04:05:49 +0000
-Message-ID: <133082.patch.826e592c2c1f@nixpkgs.nixlore.dev>
-In-Reply-To: <133082@nixpkgs.nixlore.dev>
-References: <133082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yambar: update to use fetchFromGitea; format and split into individual backends
+Date: Sun, 08 Aug 2021 04:08:16 +0000
+Message-ID: <133083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133082/commits/826e592c2c1f57c974f76b285bff43cd7c48cc67
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133083
+X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+* Use fetchFromGitea instead of fetchgit, submodules are unnecessary
+  as we wlr-protocols are vendored.
+* Split into xorg and wayland backends based on an option flag, (By
+  default, the xorg backend is used, this might be a breaking change)
+* Adhere to syntax style guide for long lists.
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 868d17db05b7..4fd0276f7f4d 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -5,9 +5,9 @@ stdenv.mkDerivation rec {
-   version = "0.157.0";
- 
-   src = fetchFromGitHub {
--    owner  = "facebook";
--    repo   = "flow";
--    rev    = "refs/tags/v${version}";
-+    owner = "facebook";
-+    repo = "flow";
-+    rev = "v${version}";
-     sha256 = "sha256-16DDlVCBZ8Rtd5OM9tJUxekzYDAirX1zJ36cyPOv/SU=";
-   };
- 
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [X] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133083
+base-commit: 99d8d553da44fb065f9cb8bb54e2e93b85417fab
