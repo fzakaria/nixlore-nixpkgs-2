@@ -1,15 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: init/migrate db in startup script
-Date: Sun, 08 Aug 2021 03:48:15 +0000
-Message-ID: <132882.merged.1628394495@nixpkgs.nixlore.dev>
-In-Reply-To: <132882@nixpkgs.nixlore.dev>
-References: <132882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] battop: init a version 0.2.4
+Date: Sun, 08 Aug 2021 04:03:45 +0000
+Message-ID: <133012.rc684710740@nixpkgs.nixlore.dev>
+In-Reply-To: <133012.patch.bc59236cb1a6@nixpkgs.nixlore.dev>
+References: <133012@nixpkgs.nixlore.dev> <133012.patch.bc59236cb1a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132882
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133012#discussion_r684710740
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99d8d553da44fb065f9cb8bb54e2e93b85417fab.
+> diff --git a/pkgs/tools/system/battop/default.nix b/pkgs/tools/system/battop/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, stdenv, fetchFromGitHub, rustPlatform, installShellFiles }:
+> +rustPlatform.buildRustPackage rec {
+
+```suggestion
+{ lib, stdenv, fetchFromGitHub, rustPlatform, installShellFiles }:
+
+rustPlatform.buildRustPackage rec {
+```
