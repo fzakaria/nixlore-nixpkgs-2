@@ -1,43 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tflint: 0.30.0 -> 0.31.0
-Date: Sun, 08 Aug 2021 11:41:12 +0000
-Message-ID: <133126.patch.9c086360f503@nixpkgs.nixlore.dev>
-In-Reply-To: <133126@nixpkgs.nixlore.dev>
-References: <133126@nixpkgs.nixlore.dev>
+Subject: Remove minergate?
+Date: Sun, 08 Aug 2021 11:42:19 +0000
+Message-ID: <133127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133126/commits/9c086360f5037061424a16da9e75965daa82c8ec
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133127
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/terraform-linters/tflint/releases/tag/v0.31.0
----
- pkgs/development/tools/analysis/tflint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
-index a5798c6ad560..6f3b62fc6e42 100644
---- a/pkgs/development/tools/analysis/tflint/default.nix
-+++ b/pkgs/development/tools/analysis/tflint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "tflint";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "terraform-linters";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0xdn8xakywms8gcacmjvx0ivv37i3vj1d41c8sjlnf1s13q3zv7k";
-+    sha256 = "1aas07r5x2f7byzslfdqxi5dr0gwg5dy2qznnrs7w83ziqw6lxkm";
-   };
- 
--  vendorSha256 = "18w0wz3raysba99cxcc8pk4md9j438g4y2d2v2pk2l6qri9apscw";
-+  vendorSha256 = "10b6ny1fq6iwvhgq5293cdvd55mq3xgr2sc9kqshvjznwimfnb5z";
- 
-   doCheck = false;
- 
+The minergate and minergate-cli packages were packaged by @bfortz in April/May 2018. They haven't been updated since.
+It has had an [unsolved problem](https://github.com/NixOS/nixpkgs/pull/132541#discussion_r683353419), presumably for a long time, which hinders maintenance.
+
+Meanwhile, the minergate website has an invalid certificate (lack of maintenance? mitm seems unlikely) so I base my info off https://nl.trustpilot.com/review/minergate.com which notes a minimum 250USD withdrawal rate. Let's say this software is supposed to be used for non-trivial amounts of money, yet it has been unmaintained for over three years.
+
+It seems reasonable to conclude that it isn't used anymore, and can be removed. Note that such a decision does not imply that the software can't be re-added and it is not a judgement of quality or anything like that. Unless the maintainer @bfortz would like to resolve the problem and commits to maintaining the package going forward, I suggest we remove it after 2021-09-07 (a month from now).
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - minergate
+ - minergate-cli
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/133127
