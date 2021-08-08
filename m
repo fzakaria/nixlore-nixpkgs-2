@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.bamboo: 0.6.9 -> 0.7.0
-Date: Sun, 08 Aug 2021 00:03:47 +0000
-Message-ID: <116715.merged.1628381027@nixpkgs.nixlore.dev>
-In-Reply-To: <116715@nixpkgs.nixlore.dev>
-References: <116715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livepeer: 0.5.14 -> 0.5.15
+Date: Sun, 08 Aug 2021 00:07:43 +0000
+Message-ID: <116633.merged.1628381263@nixpkgs.nixlore.dev>
+In-Reply-To: <116633@nixpkgs.nixlore.dev>
+References: <116633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116633
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9726cb2fc667e3beb73d1c8907f42373c31234dc.
+Merged into master as 995886035230c7a67cce3ae000685d0c340a596d.
