@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "juliosueiras" <juliosueiras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adoptopenjdk-icedtea-web: 1.8.6 -> 1.8.7
-Date: Sun, 08 Aug 2021 04:29:50 +0000
-Message-ID: <124711.merged.1628396990@nixpkgs.nixlore.dev>
-In-Reply-To: <124711@nixpkgs.nixlore.dev>
-References: <124711@nixpkgs.nixlore.dev>
+Subject: Re: UE5 (Unreal Engine 5 Game Engine)
+Date: Sun, 08 Aug 2021 16:06:27 +0000
+Message-ID: <124963.c894818972@nixpkgs.nixlore.dev>
+In-Reply-To: <124963@nixpkgs.nixlore.dev>
+References: <124963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124711
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124963#issuecomment-894818972
+X-GitHub-Login: juliosueiras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 842970bd613fb293e8de68b6ef6ea393db355928.
+> Still nothing ? 😢
+
+Still working on it , mostly the current issue is to fix the hardcore path and have a full start to finish build both a C++ project(both GUI and via make) and a Blueprint project
