@@ -1,36 +1,45 @@
 From: "j-hui" <j-hui@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vieb: fix internal node_modules structure
-Date: Sun, 08 Aug 2021 14:32:50 +0000
-Message-ID: <133151.patch.2a6c2b4a1b25@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos: symlink to p7zip instead of using patchelf
+Date: Sun, 08 Aug 2021 14:32:51 +0000
+Message-ID: <133151.patch.8da786e9f8fb@nixpkgs.nixlore.dev>
 In-Reply-To: <133151@nixpkgs.nixlore.dev>
 References: <133151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133151/commits/2a6c2b4a1b2535fe06c5a6d4f46c3e941f0d0c61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133151/commits/8da786e9f8fbdf97a22d3c16643e1f99221a3cfa
 X-GitHub-Login: j-hui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vieb's source code manually constructs the path the 7z binary using
-a relative path. This breaks because vieb is running under
-libexec/vieb/deps/vieb (and expects 7z to be inside
-libexec/vieb/deps/vieb/node_modules), whereas the actual binary is
-in libexec/vieb/node_modules). We fix this with a symlink.
 ---
- pkgs/applications/networking/browsers/vieb/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/networking/browsers/vieb/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/vieb/default.nix b/pkgs/applications/networking/browsers/vieb/default.nix
-index 606253b1e0f2..d9a250759867 100644
+index d9a250759867..25d82d0b7e27 100644
 --- a/pkgs/applications/networking/browsers/vieb/default.nix
 +++ b/pkgs/applications/networking/browsers/vieb/default.nix
-@@ -34,6 +34,9 @@ mkYarnPackage rec {
-   };
+@@ -1,4 +1,4 @@
+-{ mkYarnPackage, fetchFromGitHub, electron, makeWrapper, makeDesktopItem, lib, autoPatchelfHook, stdenv }:
++{ mkYarnPackage, fetchFromGitHub, electron, makeWrapper, makeDesktopItem, lib, p7zip }:
  
-   postInstall = ''
-+    unlink $out/libexec/vieb/deps/vieb/node_modules
-+    ln -s $out/libexec/vieb/node_modules $out/libexec/vieb/deps/vieb/node_modules
+ mkYarnPackage rec {
+   pname = "vieb";
+@@ -16,7 +16,7 @@ mkYarnPackage rec {
+   yarnNix = ./yarn.nix;
+   yarnFlags = [ "--production" "--offline" ];
+ 
+-  nativeBuildInputs = [ makeWrapper autoPatchelfHook stdenv.cc.cc.lib ];
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   desktopItem = makeDesktopItem {
+     name = "vieb";
+@@ -37,6 +37,8 @@ mkYarnPackage rec {
+     unlink $out/libexec/vieb/deps/vieb/node_modules
+     ln -s $out/libexec/vieb/node_modules $out/libexec/vieb/deps/vieb/node_modules
+ 
++    find $out/libexec/vieb/node_modules/7zip-bin -name 7za -exec ln -s -f ${p7zip}/bin/7z {} ';'
 +
      install -Dm0644 {${desktopItem},$out}/share/applications/vieb.desktop
  
