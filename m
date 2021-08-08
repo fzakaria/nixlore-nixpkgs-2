@@ -1,33 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] nvidia_x11: 460.73.01 -> 470.57.02
-Date: Sun, 08 Aug 2021 05:41:17 +0000
-Message-ID: <133036.r724865268@nixpkgs.nixlore.dev>
-In-Reply-To: <133036@nixpkgs.nixlore.dev>
-References: <133036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freshrss: init at 1.18.1, tests and module
+Date: Sun, 08 Aug 2021 06:23:49 +0000
+Message-ID: <133035.rc684722815@nixpkgs.nixlore.dev>
+In-Reply-To: <133035.rc684664772@nixpkgs.nixlore.dev>
+References: <133035@nixpkgs.nixlore.dev> <133035.rc684664772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133036#pullrequestreview-724865268
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133035#discussion_r684722815
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/freshrss/default.nix b/pkgs/servers/freshrss/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, lib, fetchFromGitHub, nixosTests }:
+> +
+> +let
+> +  pname = "FreshRSS";
+> +  version = "1.18.1";
+> +in
+> +stdenv.mkDerivation {
+> +  inherit pname version;
 
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/133036
-
-20 packages marked as broken and skipped:
-linuxPackages-libre.nvidia_x11 linuxPackages-libre.nvidia_x11_beta linuxPackages-libre.nvidia_x11_legacy340 linuxPackages-libre.nvidia_x11_legacy390 linuxPackages-libre.nvidia_x11_vulkan_beta linuxPackages_hardkernel_4_14.nvidia_x11 linuxPackages_hardkernel_4_14.nvidia_x11_beta linuxPackages_hardkernel_4_14.nvidia_x11_legacy340 linuxPackages_hardkernel_4_14.nvidia_x11_legacy390 linuxPackages_hardkernel_4_14.nvidia_x11_vulkan_beta linuxPackages_hardkernel_latest.nvidia_x11 linuxPackages_hardkernel_latest.nvidia_x11_beta linuxPackages_hardkernel_latest.nvidia_x11_legacy340 linuxPackages_hardkernel_latest.nvidia_x11_legacy390 linuxPackages_hardkernel_latest.nvidia_x11_vulkan_beta linuxPackages_latest-libre.nvidia_x11 linuxPackages_latest-libre.nvidia_x11_beta linuxPackages_latest-libre.nvidia_x11_legacy340 linuxPackages_latest-libre.nvidia_x11_legacy390 linuxPackages_latest-libre.nvidia_x11_vulkan_beta
-
-17 packages failed to build:
-linuxPackages.nvidia_x11_legacy340 linuxPackages_5_12.nvidia_x11_legacy340 linuxPackages_5_12.nvidia_x11_vulkan_beta linuxPackages_5_13.nvidia_x11_legacy340 linuxPackages_5_13.nvidia_x11_legacy390 linuxPackages_5_13.nvidia_x11_vulkan_beta linuxPackages_hardened.nvidia_x11_legacy340 linuxPackages_latest_hardened.nvidia_x11_legacy340 linuxPackages_latest_hardened.nvidia_x11_vulkan_beta linuxPackages_lqx.nvidia_x11_legacy340 linuxPackages_lqx.nvidia_x11_vulkan_beta linuxPackages_testing_bcachefs.nvidia_x11_legacy340 linuxPackages_xanmod.nvidia_x11_legacy340 linuxPackages_xanmod.nvidia_x11_vulkan_beta linuxPackages_zen.nvidia_x11_legacy340 linuxPackages_zen.nvidia_x11_legacy390 linuxPackages_zen.nvidia_x11_vulkan_beta
-
-61 packages built:
-bumblebee geekbench linuxPackages.nvidia_x11 linuxPackages.nvidia_x11_beta linuxPackages.nvidia_x11_legacy390 linuxPackages.nvidia_x11_vulkan_beta linuxPackages_4_14.nvidia_x11 linuxPackages_4_14.nvidia_x11_beta linuxPackages_4_14.nvidia_x11_legacy340 linuxPackages_4_14.nvidia_x11_legacy390 linuxPackages_4_14.nvidia_x11_vulkan_beta linuxPackages_4_19.nvidia_x11 linuxPackages_4_19.nvidia_x11_beta linuxPackages_4_19.nvidia_x11_legacy340 linuxPackages_4_19.nvidia_x11_legacy390 linuxPackages_4_19.nvidia_x11_vulkan_beta linuxPackages_4_4.nvidia_x11 linuxPackages_4_4.nvidia_x11_beta linuxPackages_4_4.nvidia_x11_legacy340 linuxPackages_4_4.nvidia_x11_legacy390 linuxPackages_4_4.nvidia_x11_vulkan_beta linuxPackages_4_9.nvidia_x11 linuxPackages_4_9.nvidia_x11_beta linuxPackages_4_9.nvidia_x11_legacy340 linuxPackages_4_9.nvidia_x11_legacy390 linuxPackages_4_9.nvidia_x11_vulkan_beta linuxPackages_5_12.nvidia_x11 linuxPackages_5_12.nvidia_x11_beta linuxPackages_5_12.nvidia_x11_legacy390 linuxPackages_5_13.nvidia_x11 linuxPackages_5_13.nvidia_x11_beta linuxPackages_5_4.nvidia_x11 linuxPackages_5_4.nvidia_x11_beta linuxPackages_5_4.nvidia_x11_legacy340 linuxPackages_5_4.nvidia_x11_legacy390 linuxPackages_5_4.nvidia_x11_vulkan_beta linuxPackages_hardened.nvidia_x11 linuxPackages_hardened.nvidia_x11_beta linuxPackages_hardened.nvidia_x11_legacy390 linuxPackages_hardened.nvidia_x11_vulkan_beta linuxPackages_latest_hardened.nvidia_x11 linuxPackages_latest_hardened.nvidia_x11_beta linuxPackages_latest_hardened.nvidia_x11_legacy390 linuxPackages_lqx.nvidia_x11 linuxPackages_lqx.nvidia_x11_beta linuxPackages_lqx.nvidia_x11_legacy390 linuxPackages_testing_bcachefs.nvidia_x11 linuxPackages_testing_bcachefs.nvidia_x11_beta linuxPackages_testing_bcachefs.nvidia_x11_legacy390 linuxPackages_testing_bcachefs.nvidia_x11_vulkan_beta linuxPackages_xanmod.nvidia_x11 linuxPackages_xanmod.nvidia_x11_beta linuxPackages_xanmod.nvidia_x11_legacy390 linuxPackages_zen.nvidia_x11 linuxPackages_zen.nvidia_x11_beta mangohud primus psensor python38Packages.TheanoWithCuda python39Packages.TheanoWithCuda xpraWithNvenc
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+No, I won't make a recursive attribute set.
