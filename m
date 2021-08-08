@@ -1,34 +1,40 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "polykernel" <81340136+polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fuzzel: update dependencies; add optional flags and switch to fetchFromGitea
-Date: Sun, 08 Aug 2021 02:36:22 +0000
-Message-ID: <133078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fuzzel: use fetchFromGitea instead of fetchgit
+Date: Sun, 08 Aug 2021 02:36:23 +0000
+Message-ID: <133078.patch.b067c371ed24@nixpkgs.nixlore.dev>
+In-Reply-To: <133078@nixpkgs.nixlore.dev>
+References: <133078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133078/commits/b067c371ed2444cc57d0da690c8ddf7333370f03
 X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Using per option configurations instead of relying on `mesonAutoFeatures` allows overriding optional features. Update to `fetchFromGitea` allows better automation tooling for package updates. Some dependencies were unnecessary and thus were removed.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133078
-base-commit: fe06160c09d7834e840716c5e4c4f7e48f7d87d6
+ pkgs/applications/misc/fuzzel/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
+index daf5beb2fa7e..3c7a33ce26df 100644
+--- a/pkgs/applications/misc/fuzzel/default.nix
++++ b/pkgs/applications/misc/fuzzel/default.nix
+@@ -1,11 +1,14 @@
+-{ stdenv, lib, fetchzip, pkg-config, meson, ninja, wayland, pixman, cairo, librsvg, wayland-protocols, wlroots, libxkbcommon, scdoc, git, tllist, fcft}:
++{ stdenv, lib, fetchFromGitea, pkg-config, meson, ninja, wayland, pixman, cairo, librsvg, wayland-protocols, wlroots, libxkbcommon, scdoc, git, tllist, fcft}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fuzzel";
+   version = "1.6.1";
+ 
+-  src = fetchzip {
+-    url = "https://codeberg.org/dnkl/fuzzel/archive/${version}.tar.gz";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "dnkl";
++    repo = "fuzzel";
++    rev = version;
+     sha256 = "sha256-JW5sAlTprSRIdFbmSaUreGtNccERgQMGEW+WCSscYQk=";
+   };
+ 
