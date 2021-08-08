@@ -1,19 +1,34 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nexus: add jvm package option
-Date: Sun, 08 Aug 2021 16:49:14 +0000
-Message-ID: <133092.c894824303@nixpkgs.nixlore.dev>
-In-Reply-To: <133092@nixpkgs.nixlore.dev>
-References: <133092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orchis-theme: 2021-06-09 -> 2021-06-25
+Date: Sun, 08 Aug 2021 16:50:09 +0000
+Message-ID: <133164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133092#issuecomment-894824303
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133164
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @TomatoCream, thank you for making this PR.
+###### Motivation for this change
+Update package.
 
-I'm surprised to see that [`nixosTests.nexus`](https://github.com/NixOS/nixpkgs/blob/8284fc30c84ea47e63209d1a892aca1dfcd6bdf3/nixos/tests/nexus.nix) doesn't catch this problem. It is quite a simple test. How can it be improved to detect configuration problems like this in the future?
+###### Things done
 
-Could you please configure your `git` with your (user)name and an email address that you've added to your GitHub personal email settings? Otherwise, the GitHub UI won't show your commits properly.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133164
+base-commit: 54353f013515d186f601ef2661c623b6d9bd00f8
