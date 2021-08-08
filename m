@@ -1,27 +1,27 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fuzzel: update dependencies; add optional flags and switch to fetchFromGitea
-Date: Sun, 08 Aug 2021 03:16:27 +0000
-Message-ID: <133078.rc684707034@nixpkgs.nixlore.dev>
-In-Reply-To: <133078.rc684706604@nixpkgs.nixlore.dev>
-References: <133078@nixpkgs.nixlore.dev> <133078.rc684706604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] New python packages
+Date: Sun, 08 Aug 2021 03:19:08 +0000
+Message-ID: <133075.rc684707197@nixpkgs.nixlore.dev>
+In-Reply-To: <133075.rc684705905@nixpkgs.nixlore.dev>
+References: <133075@nixpkgs.nixlore.dev> <133075.rc684705905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133078#discussion_r684707034
-X-GitHub-Login: polykernel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133075#discussion_r684707197
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
-> @@ -1,22 +1,76 @@
+> diff --git a/pkgs/development/python-modules/dictdiffer/default.nix b/pkgs/development/python-modules/dictdiffer/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> -  src = fetchzip {
-> -    url = "https://codeberg.org/dnkl/fuzzel/archive/${version}.tar.gz";
-> +  src = fetchFromGitea {
-> +    domain = "codeberg.org";
-> +    owner = "dnkl";
-> +    repo = "fuzzel";
-> +    rev = version;
->      sha256 = "sha256-JW5sAlTprSRIdFbmSaUreGtNccERgQMGEW+WCSscYQk=";
+> +    pytest-pycodestyle
+> +    pytest-pydocstyle
+> +    pytest-isort
+> +    pytest-runner
+> +    setuptools-scm
+> +    sphinx
+> +    tox
+> +  ];
 
-yes, I did verify the checksum, because `fetchFromGitHub` by default disable fetching submodules, I believe `fetchzip` and `fetchFromGitea` perform the same download.
+also, use pytestCheckHook
