@@ -1,15 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nullmailer: Create "failed" directory
-Date: Sun, 08 Aug 2021 14:40:30 +0000
-Message-ID: <132872.merged.1628433630@nixpkgs.nixlore.dev>
-In-Reply-To: <132872@nixpkgs.nixlore.dev>
-References: <132872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users: Populate group members option
+Date: Sun, 08 Aug 2021 15:06:08 +0000
+Message-ID: <132836.rc684788440@nixpkgs.nixlore.dev>
+In-Reply-To: <132836.rc684353229@nixpkgs.nixlore.dev>
+References: <132836@nixpkgs.nixlore.dev> <132836.rc684353229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132872
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132836#discussion_r684788440
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27cf2a42f2aa0f77e8acd0769818fbb06dd6eafa.
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -419,12 +423,7 @@ let
+> [...]
+>        }) cfg.users;
+> -    groups = mapAttrsToList (n: g:
+> -      { inherit (g) name gid;
+> -        members = g.members ++ (mapAttrsToList (n: u: u.name) (
+> -          filterAttrs (n: u: elem g.name u.extraGroups) cfg.users
+> -        ));
+> -      }) cfg.groups;
+> +    groups = lib.attrNames cfg.groups;
+
+@hqurve Since documentation is low, can you give me your definition of what the difference between attrNames and attrValues is, such that I can learn and others who read this PR can learn? Thanks!
