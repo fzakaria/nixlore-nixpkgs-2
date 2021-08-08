@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] support installation of luarocks packages as vim plugins
-Date: Sun, 08 Aug 2021 16:53:40 +0000
-Message-ID: <131499.c894824880@nixpkgs.nixlore.dev>
-In-Reply-To: <131499@nixpkgs.nixlore.dev>
-References: <131499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] binutils: apply R_ARM_COPY.patch only when cross-compiling to armv7l
+Date: Sun, 08 Aug 2021 22:11:30 +0000
+Message-ID: <131554.merged.1628460690@nixpkgs.nixlore.dev>
+In-Reply-To: <131554@nixpkgs.nixlore.dev>
+References: <131554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131499#issuecomment-894824880
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131554
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am now able to install neovim lua packages registered on luarocks via this, for instance gitsigns.nvim.  Should be mostly ready.
+Merged into release-21.05 as 9d5f7324c281905c114975e193357f40c9d345a0.
