@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Avogadro2: init at 1.94.0
-Date: Sun, 08 Aug 2021 11:07:33 +0000
-Message-ID: <130359.merged.1628420853@nixpkgs.nixlore.dev>
-In-Reply-To: <130359@nixpkgs.nixlore.dev>
-References: <130359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tinc: don't run as nogroup
+Date: Sun, 08 Aug 2021 13:39:43 +0000
+Message-ID: <130521.merged.1628429983@nixpkgs.nixlore.dev>
+In-Reply-To: <130521@nixpkgs.nixlore.dev>
+References: <130521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130359
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130521
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93ead26f5788d7f4b5bb4aea2080a3daca5b1c7f.
+Merged into master as a5c6a0006a4803bc1fdfd63b234048db357a9e28.
