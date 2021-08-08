@@ -1,33 +1,59 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prometheus-openvpn-exporter: mark as broken
-Date: Sun, 08 Aug 2021 21:15:52 +0000
-Message-ID: <133189.patch.0b6148fae9e2@nixpkgs.nixlore.dev>
-In-Reply-To: <133189@nixpkgs.nixlore.dev>
-References: <133189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plm: fix old link & deprecate phases
+Date: Sun, 08 Aug 2021 21:16:48 +0000
+Message-ID: <133187.c894856905@nixpkgs.nixlore.dev>
+In-Reply-To: <133187@nixpkgs.nixlore.dev>
+References: <133187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133189/commits/0b6148fae9e2fb8e849591aace726de769051241
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133187#issuecomment-894856905
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prometheus OpenVPN exporter has been broken since OpenVPN 2.5.0 changed
-the format of the datetime to ISO8601. After submitting an issue to
-upstream, the upstream decided to no longer maintain this exporter.
----
- pkgs/servers/monitoring/prometheus/openvpn-exporter.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 133187` at 63dc6ea7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/prometheus/openvpn-exporter.nix b/pkgs/servers/monitoring/prometheus/openvpn-exporter.nix
-index 42a8187214ed..78224bcfaa82 100644
---- a/pkgs/servers/monitoring/prometheus/openvpn-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/openvpn-exporter.nix
-@@ -16,6 +16,7 @@ buildGoModule rec {
-   meta = with lib; {
-     inherit (src.meta) homepage;
-     description = "Prometheus exporter for OpenVPN";
-+    broken = true;
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fpletz globin ];
-   };
+  1 package built successfully:
+
+- plm
+
+  3 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/science/programming/plm/default.nix:31:5:
+```
+   |
+31 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/science/programming/plm/default.nix:20:3:
+```
+   |
+20 |   installPhase = ''
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/science/programming/plm/default.nix:32:5:
+```
+   |
+32 |     maintainers = [ ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 133187` at d62ab966 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- plm
