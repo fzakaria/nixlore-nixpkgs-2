@@ -1,25 +1,23 @@
-From: "juliosueiras" <juliosueiras@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Add NordVPN Package and Module
-Date: Sun, 08 Aug 2021 16:06:57 +0000
-Message-ID: <132082.rc684796053@nixpkgs.nixlore.dev>
-In-Reply-To: <132082.rc684062629@nixpkgs.nixlore.dev>
-References: <132082@nixpkgs.nixlore.dev> <132082.rc684062629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme-sh: 2.9.0 -> 3.0.0
+Date: Sun, 08 Aug 2021 16:12:15 +0000
+Message-ID: <132396.r724917655@nixpkgs.nixlore.dev>
+In-Reply-To: <132396@nixpkgs.nixlore.dev>
+References: <132396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132082#discussion_r684796053
-X-GitHub-Login: juliosueiras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132396#pullrequestreview-724917655
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/nordvpn/default.nix b/pkgs/tools/networking/nordvpn/default.nix
-> @@ -0,0 +1,39 @@
-> +{ stdenv, lib, fetchurl, openvpn, libxml2, autoPatchelfHook, dpkg }:
-> +
-> +let
-> +  version = "3.10.0-1";
-> +in stdenv.mkDerivation {
-> +  pname = "nordvpn";
-> +  inherit version;
+Approved.
 
-Ah k
+```
+./results/acme-sh/bin/acme.sh  -v
+https://github.com/acmesh-official/acme.sh
+v3.0.0
+```
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
