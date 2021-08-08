@@ -1,33 +1,61 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lynx: format, cleanup
-Date: Sun, 08 Aug 2021 00:23:47 +0000
-Message-ID: <133068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lynx: format, cleanup
+Date: Sun, 08 Aug 2021 00:23:48 +0000
+Message-ID: <133068.patch.3fa5fabf3f7f@nixpkgs.nixlore.dev>
+In-Reply-To: <133068@nixpkgs.nixlore.dev>
+References: <133068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133068/commits/3fa5fabf3f7f164bf7395dcd041d2a13fa5f7341
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133068
-base-commit: c61e6fa01e9d168d9dda87aa055e8b05d1d48ee2
+ .../networking/browsers/lynx/default.nix       | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/lynx/default.nix b/pkgs/applications/networking/browsers/lynx/default.nix
+index 713f934f7789..f624a313ec02 100644
+--- a/pkgs/applications/networking/browsers/lynx/default.nix
++++ b/pkgs/applications/networking/browsers/lynx/default.nix
+@@ -1,11 +1,15 @@
+-{ lib, stdenv, buildPackages
+-, fetchurl, pkg-config, ncurses, gzip
+-, sslSupport ? true, openssl ? null
++{ lib
++, stdenv
++, buildPackages
++, fetchurl
++, pkg-config
++, ncurses
++, gzip
++, sslSupport ? true
++, openssl
+ , nukeReferences
+ }:
+ 
+-assert sslSupport -> openssl != null;
+-
+ stdenv.mkDerivation rec {
+   pname = "lynx";
+   version = "2.8.9rel.1";
+@@ -32,7 +36,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ nukeReferences ]
+     ++ lib.optional sslSupport pkg-config;
+ 
+-  buildInputs = [ ncurses gzip ] ++ lib.optional sslSupport openssl.dev;
++  buildInputs = [ ncurses gzip ]
++    ++ lib.optional sslSupport openssl;
+ 
+   # cfg_defs.h captures lots of references to build-only dependencies, derived
+   # from config.cache.
+@@ -44,6 +49,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A text-mode web browser";
+     homepage = "https://lynx.invisible-island.net/";
++    maintainers = with maintainers; [ ];
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+   };
