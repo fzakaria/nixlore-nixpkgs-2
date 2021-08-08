@@ -1,38 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lynis: 3.0.5 -> 3.0.6
-Date: Sun, 08 Aug 2021 18:56:59 +0000
-Message-ID: <133181.patch.da045464c49d@nixpkgs.nixlore.dev>
-In-Reply-To: <133181@nixpkgs.nixlore.dev>
-References: <133181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vieb: use p7zip instead precompiled 7z binary
+Date: Sun, 08 Aug 2021 19:00:34 +0000
+Message-ID: <133151.rc684815342@nixpkgs.nixlore.dev>
+In-Reply-To: <133151.patch.6ed50f7dbf1e@nixpkgs.nixlore.dev>
+References: <133151@nixpkgs.nixlore.dev> <133151.patch.6ed50f7dbf1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133181/commits/da045464c49de77b0406e07bfc78d608646c84df
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133151#discussion_r684815342
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/lynis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/vieb/default.nix b/pkgs/applications/networking/browsers/vieb/default.nix
+> @@ -34,6 +34,11 @@ mkYarnPackage rec {
+>    };
+>  
+>    postInstall = ''
+> +    unlink $out/libexec/vieb/deps/vieb/node_modules
+> +    ln -s $out/libexec/vieb/node_modules $out/libexec/vieb/deps/vieb/node_modules
+> +
+> +    find $out/libexec/vieb/node_modules/7zip-bin -name 7za -exec ln -s -f ${p7zip}/bin/7z {} ';'
 
-diff --git a/pkgs/tools/security/lynis/default.nix b/pkgs/tools/security/lynis/default.nix
-index 094aab1e86d3..fbca5633fcad 100644
---- a/pkgs/tools/security/lynis/default.nix
-+++ b/pkgs/tools/security/lynis/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lynis";
--  version = "3.0.5";
-+  version = "3.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "CISOfy";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-IJCLj3iSPkfkYOqTu7adtU26jTgKfRmiwIfKvSApdIY=";
-+    sha256 = "sha256-RIz0GTuw3QJKSk25zl4c34o+HgMkpclzoPEbzKhCNqg=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+It looks like 7za and 7z are not the same?
+```suggestion
+    find $out/libexec/vieb/node_modules/7zip-bin -name 7za -exec ln -s -f ${p7zip}/bin/7za {} ';'
+```
