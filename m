@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm-ostree: 2021.2 -> 2021.3
-Date: Sun, 08 Aug 2021 00:06:25 +0000
-Message-ID: <116966.closed.1628381185@nixpkgs.nixlore.dev>
-In-Reply-To: <116966@nixpkgs.nixlore.dev>
-References: <116966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 1.20.0 -> 1.21.0
+Date: Sun, 08 Aug 2021 03:58:56 +0000
+Message-ID: <116980.closed.1628395136@nixpkgs.nixlore.dev>
+In-Reply-To: <116980@nixpkgs.nixlore.dev>
+References: <116980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116980
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
