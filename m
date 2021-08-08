@@ -1,74 +1,63 @@
-From: "polykernel" <81340136+polykernel@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcft: refactor derivation
-Date: Sun, 08 Aug 2021 15:18:29 +0000
-Message-ID: <133155.patch.ceea8b2b35e4@nixpkgs.nixlore.dev>
-In-Reply-To: <133155@nixpkgs.nixlore.dev>
-References: <133155@nixpkgs.nixlore.dev>
+Subject: pinentry: excessive derivation closure size
+Date: Sun, 08 Aug 2021 15:25:32 +0000
+Message-ID: <133156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133155/commits/ceea8b2b35e46e8eddb766ea10cd30439dffe0f7
-X-GitHub-Login: polykernel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133156
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Change from fetchzip to fetchFromGitea.
-* Set `mesonBuildType` instead of supplying the --build-type=
-  argument in `mesonFlags` as the build type option will be
-  repeated.
-* Abstact optional flag declaration with a helper function.
-* Add upstream changelog.
----
- pkgs/development/libraries/fcft/default.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
-index 1340f5e87a80..2b284c82aee3 100644
---- a/pkgs/development/libraries/fcft/default.nix
-+++ b/pkgs/development/libraries/fcft/default.nix
-@@ -1,15 +1,23 @@
--{ stdenv, lib, fetchzip, pkg-config, meson, ninja, scdoc
-+{ stdenv, lib, fetchFromGitea, pkg-config, meson, ninja, scdoc
- , freetype, fontconfig, pixman, tllist, check
- , withHarfBuzz ? true
- , harfbuzz
- }:
- 
-+let
-+  # Courtesy of sternenseemann and FRidh, commit c9a7fdfcfb420be8e0179214d0d91a34f5974c54
-+  mesonFeatureFlag = opt: b: "-D${opt}=${if b then "enabled" else "disabled"}";
-+in
-+
- stdenv.mkDerivation rec {
-   pname = "fcft";
-   version = "2.4.4";
- 
--  src = fetchzip {
--    url = "https://codeberg.org/dnkl/fcft/archive/${version}.tar.gz";
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "dnkl";
-+    repo = "fcft";
-+    rev = version;
-     sha256 = "0ycc2xy9jhxcxwbfk9d4jdxgf2zsc664phbf859kshb822m3jf57";
-   };
- 
-@@ -19,15 +27,16 @@ stdenv.mkDerivation rec {
-     ++ lib.optional withHarfBuzz harfbuzz;
-   checkInputs = [ check ];
- 
-+  mesonBuildType = "release";
-   mesonFlags = [
--    "--buildtype=release"
--    "-Dtext-shaping=${if withHarfBuzz then "enabled" else "disabled"}"
-+    (mesonFeatureFlag "text-shaping" withHarfBuzz)
-   ];
- 
-   doCheck = true;
- 
-   meta = with lib; {
-     homepage = "https://codeberg.org/dnkl/fcft";
-+    changelog = "https://codeberg.org/dnkl/fcft/releases/tag/${version}";
-     description = "Simple library for font loading and glyph rasterization";
-     maintainers = with maintainers; [
-       fionera
+Pinentry is causing more rebuilds than necessary because it depends on many desktop environments for apparently no good reason.
+
+The unnecessary dependencies also make the package more fragile, as observed in https://github.com/NixOS/nixpkgs/issues/124753
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. change qt
+2. build the `pinentry-gnome`
+3. observe a rebuild
+
+This applies to all combinations of variants.
+
+### Expected behavior
+
+Distinct derivations for each variant cause no unnecessary derivation dependencies and therefore no unnecessary rebuilds.
+
+The problem in https://github.com/NixOS/nixpkgs/issues/124753 is fixed.
+
+### Screenshots
+
+### Additional context
+
+This is not about the (byte) size of an output closure, but rather about rebuilding too often and depending on too many other packages.
+
+The problem was introduced with https://github.com/NixOS/nixpkgs/commit/cb0adc11ffb0926adae7aa2ed22835c4f9ea971c
+
+### Notify maintainers
+
+@ttuegel @fpletz
+
+### Metadata
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - pinentry
+ - pinentry-curses
+ - pinentry-emacs
+ - pinentry-gtk2
+ - pinentry-qt
+ - pinentry-gnome
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/133156
