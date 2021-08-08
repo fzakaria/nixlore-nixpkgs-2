@@ -1,32 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherrytree: 0.99.39 -> 0.99.40
-Date: Sun, 08 Aug 2021 09:22:58 +0000
-Message-ID: <133099.c894768741@nixpkgs.nixlore.dev>
-In-Reply-To: <133099@nixpkgs.nixlore.dev>
-References: <133099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2021.7.4 -> 2021.8.1
+Date: Sun, 08 Aug 2021 09:27:17 +0000
+Message-ID: <133103.merged.1628414837@nixpkgs.nixlore.dev>
+In-Reply-To: <133103@nixpkgs.nixlore.dev>
+References: <133103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133099#issuecomment-894768741
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133103
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133099` at 59b6ec82 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- cherrytree
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/misc/cherrytree/default.nix:65:5:
-```
-   |
-65 |     maintainers = with maintainers; [ ];
-   |     ^
-```
+Merged into master as f393faef2d7875b9c6f7d7f2d53bac6807d58e61.
