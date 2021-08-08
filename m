@@ -1,26 +1,39 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.threadpoolctl: 2.1.0 -> 2.2.0
-Date: Sun, 08 Aug 2021 05:17:12 +0000
-Message-ID: <133074.rc684716692@nixpkgs.nixlore.dev>
-In-Reply-To: <133074.rc684706463@nixpkgs.nixlore.dev>
-References: <133074@nixpkgs.nixlore.dev> <133074.rc684706463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rtv: drop package
+Date: Sun, 08 Aug 2021 05:33:56 +0000
+Message-ID: <133085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133074#discussion_r684716692
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133085
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/threadpoolctl/default.nix b/pkgs/development/python-modules/threadpoolctl/default.nix
-> @@ -20,7 +20,7 @@ buildPythonPackage rec {
->      owner = "joblib";
->      repo = pname;
->      rev = version;
-> -    sha256 = "0sl6mp3b2gb0dvqkhnkmrp2g3r5c7clyyyxzq44xih6sw1pgx9df";
-> +    sha256 = "7UUjbX1IpXtUAgN48Db43Zr1u360UETSUnIHD6rQRLs=";
->    };
->  
->    checkInputs = [ pytestCheckHook pytest-cov numpy scipy ];
+###### Motivation for this change
 
-Indeed, removed, thanks.
+https://github.com/michael-lazar/rtv
+
+Development of this project has been abandoned since Jun 2019.
+
+Actively developed fork of `rtv` has already been packaged as `tuir`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133085
+base-commit: 3a3f82631fa60bece8a7d499eee29e522c770fd8
