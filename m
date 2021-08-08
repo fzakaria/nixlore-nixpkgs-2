@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocsigen=5Fserver:_2.18.0_?= =?utf-8?q?=E2=86=92_4.0.1?=
-Date: Sun, 08 Aug 2021 16:36:05 +0000
-Message-ID: <132289.c894822776@nixpkgs.nixlore.dev>
-In-Reply-To: <132289@nixpkgs.nixlore.dev>
-References: <132289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Luarocks pyupdater
+Date: Sun, 08 Aug 2021 16:50:35 +0000
+Message-ID: <132473.c894824486@nixpkgs.nixlore.dev>
+In-Reply-To: <132473@nixpkgs.nixlore.dev>
+References: <132473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132289#issuecomment-894822776
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132473#issuecomment-894824486
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.ocsigen-start
+Kinda excited to use an unified interface to update different ecosystems. I will follow up with PRs if this gets merged but I dont want to merge it without the approval of any of the other persons using the update.py
