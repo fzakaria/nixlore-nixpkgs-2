@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmsxx: 2020-08-04 -> 2021-07-26 unbreak
-Date: Sun, 08 Aug 2021 05:37:56 +0000
-Message-ID: <132950.r724865095@nixpkgs.nixlore.dev>
-In-Reply-To: <132950@nixpkgs.nixlore.dev>
-References: <132950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] nvidia_x11: 460.73.01 -> 470.57.02
+Date: Sun, 08 Aug 2021 05:41:17 +0000
+Message-ID: <133036.r724865268@nixpkgs.nixlore.dev>
+In-Reply-To: <133036@nixpkgs.nixlore.dev>
+References: <133036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132950#pullrequestreview-724865095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133036#pullrequestreview-724865268
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,18 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 132950 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/133036
 
-- kmsxx
-- python38Packages.kmsxx (python39Packages.kmsxx)
+20 packages marked as broken and skipped:
+linuxPackages-libre.nvidia_x11 linuxPackages-libre.nvidia_x11_beta linuxPackages-libre.nvidia_x11_legacy340 linuxPackages-libre.nvidia_x11_legacy390 linuxPackages-libre.nvidia_x11_vulkan_beta linuxPackages_hardkernel_4_14.nvidia_x11 linuxPackages_hardkernel_4_14.nvidia_x11_beta linuxPackages_hardkernel_4_14.nvidia_x11_legacy340 linuxPackages_hardkernel_4_14.nvidia_x11_legacy390 linuxPackages_hardkernel_4_14.nvidia_x11_vulkan_beta linuxPackages_hardkernel_latest.nvidia_x11 linuxPackages_hardkernel_latest.nvidia_x11_beta linuxPackages_hardkernel_latest.nvidia_x11_legacy340 linuxPackages_hardkernel_latest.nvidia_x11_legacy390 linuxPackages_hardkernel_latest.nvidia_x11_vulkan_beta linuxPackages_latest-libre.nvidia_x11 linuxPackages_latest-libre.nvidia_x11_beta linuxPackages_latest-libre.nvidia_x11_legacy340 linuxPackages_latest-libre.nvidia_x11_legacy390 linuxPackages_latest-libre.nvidia_x11_vulkan_beta
+
+17 packages failed to build:
+linuxPackages.nvidia_x11_legacy340 linuxPackages_5_12.nvidia_x11_legacy340 linuxPackages_5_12.nvidia_x11_vulkan_beta linuxPackages_5_13.nvidia_x11_legacy340 linuxPackages_5_13.nvidia_x11_legacy390 linuxPackages_5_13.nvidia_x11_vulkan_beta linuxPackages_hardened.nvidia_x11_legacy340 linuxPackages_latest_hardened.nvidia_x11_legacy340 linuxPackages_latest_hardened.nvidia_x11_vulkan_beta linuxPackages_lqx.nvidia_x11_legacy340 linuxPackages_lqx.nvidia_x11_vulkan_beta linuxPackages_testing_bcachefs.nvidia_x11_legacy340 linuxPackages_xanmod.nvidia_x11_legacy340 linuxPackages_xanmod.nvidia_x11_vulkan_beta linuxPackages_zen.nvidia_x11_legacy340 linuxPackages_zen.nvidia_x11_legacy390 linuxPackages_zen.nvidia_x11_vulkan_beta
+
+61 packages built:
+bumblebee geekbench linuxPackages.nvidia_x11 linuxPackages.nvidia_x11_beta linuxPackages.nvidia_x11_legacy390 linuxPackages.nvidia_x11_vulkan_beta linuxPackages_4_14.nvidia_x11 linuxPackages_4_14.nvidia_x11_beta linuxPackages_4_14.nvidia_x11_legacy340 linuxPackages_4_14.nvidia_x11_legacy390 linuxPackages_4_14.nvidia_x11_vulkan_beta linuxPackages_4_19.nvidia_x11 linuxPackages_4_19.nvidia_x11_beta linuxPackages_4_19.nvidia_x11_legacy340 linuxPackages_4_19.nvidia_x11_legacy390 linuxPackages_4_19.nvidia_x11_vulkan_beta linuxPackages_4_4.nvidia_x11 linuxPackages_4_4.nvidia_x11_beta linuxPackages_4_4.nvidia_x11_legacy340 linuxPackages_4_4.nvidia_x11_legacy390 linuxPackages_4_4.nvidia_x11_vulkan_beta linuxPackages_4_9.nvidia_x11 linuxPackages_4_9.nvidia_x11_beta linuxPackages_4_9.nvidia_x11_legacy340 linuxPackages_4_9.nvidia_x11_legacy390 linuxPackages_4_9.nvidia_x11_vulkan_beta linuxPackages_5_12.nvidia_x11 linuxPackages_5_12.nvidia_x11_beta linuxPackages_5_12.nvidia_x11_legacy390 linuxPackages_5_13.nvidia_x11 linuxPackages_5_13.nvidia_x11_beta linuxPackages_5_4.nvidia_x11 linuxPackages_5_4.nvidia_x11_beta linuxPackages_5_4.nvidia_x11_legacy340 linuxPackages_5_4.nvidia_x11_legacy390 linuxPackages_5_4.nvidia_x11_vulkan_beta linuxPackages_hardened.nvidia_x11 linuxPackages_hardened.nvidia_x11_beta linuxPackages_hardened.nvidia_x11_legacy390 linuxPackages_hardened.nvidia_x11_vulkan_beta linuxPackages_latest_hardened.nvidia_x11 linuxPackages_latest_hardened.nvidia_x11_beta linuxPackages_latest_hardened.nvidia_x11_legacy390 linuxPackages_lqx.nvidia_x11 linuxPackages_lqx.nvidia_x11_beta linuxPackages_lqx.nvidia_x11_legacy390 linuxPackages_testing_bcachefs.nvidia_x11 linuxPackages_testing_bcachefs.nvidia_x11_beta linuxPackages_testing_bcachefs.nvidia_x11_legacy390 linuxPackages_testing_bcachefs.nvidia_x11_vulkan_beta linuxPackages_xanmod.nvidia_x11 linuxPackages_xanmod.nvidia_x11_beta linuxPackages_xanmod.nvidia_x11_legacy390 linuxPackages_zen.nvidia_x11 linuxPackages_zen.nvidia_x11_beta mangohud primus psensor python38Packages.TheanoWithCuda python39Packages.TheanoWithCuda xpraWithNvenc
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
