@@ -1,19 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New python packages
-Date: Sun, 08 Aug 2021 18:09:09 +0000
-Message-ID: <133075.c894834252@nixpkgs.nixlore.dev>
-In-Reply-To: <133075@nixpkgs.nixlore.dev>
-References: <133075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Don't default to nogroup for the primary group of users.
+Date: Sun, 08 Aug 2021 18:11:56 +0000
+Message-ID: <133166.rc684810204@nixpkgs.nixlore.dev>
+In-Reply-To: <133166.patch.bc3bca822a32@nixpkgs.nixlore.dev>
+References: <133166@nixpkgs.nixlore.dev> <133166.patch.bc3bca822a32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133075#issuecomment-894834252
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133166#discussion_r684810204
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > and just mention that eventually you will want 12
-> 
-> This is because the new dvc package required a whole bunch of new Python libs. It will not be useful to spread 12 "independent" commits.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -402,14 +402,14 @@ in
+>        fourstore = 42;
+>        fourstorehttp = 43;
+>        virtuoso = 44;
+> -      #rtkit = 45; # unused
+> +      rtkit = 45;
 
-Yes, but you can still add them individually, and then close the original "monster" PR once it has been piece-mealed
+Why are these being revived?
