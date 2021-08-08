@@ -1,27 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "polykernel" <polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New python packages
-Date: Sun, 08 Aug 2021 03:19:08 +0000
-Message-ID: <133075.rc684707197@nixpkgs.nixlore.dev>
-In-Reply-To: <133075.rc684705905@nixpkgs.nixlore.dev>
-References: <133075@nixpkgs.nixlore.dev> <133075.rc684705905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fuzzel: update dependencies; add optional flags and switch to fetchFromGitea
+Date: Sun, 08 Aug 2021 03:20:27 +0000
+Message-ID: <133078.rc684707280@nixpkgs.nixlore.dev>
+In-Reply-To: <133078.rc684706586@nixpkgs.nixlore.dev>
+References: <133078@nixpkgs.nixlore.dev> <133078.rc684706586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133075#discussion_r684707197
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133078#discussion_r684707280
+X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dictdiffer/default.nix b/pkgs/development/python-modules/dictdiffer/default.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
+> @@ -1,22 +1,76 @@
 > [...]
-> +    pytest-pycodestyle
-> +    pytest-pydocstyle
-> +    pytest-isort
-> +    pytest-runner
-> +    setuptools-scm
-> +    sphinx
-> +    tox
-> +  ];
+> +, librsvg
+> +, libpng
+> +}:
+> +
+> +let
+> +  # Courtesy of sternenseemann and FRidh, commit c9a7fdfcfb420be8e0179214d0d91a34f5974c54
+> +  mesonFeatureFlag = opt: b:
+> +    "-D${opt}=${if b then "enabled" else "disabled"}";
 
-also, use pytestCheckHook
+fixed, thanks
