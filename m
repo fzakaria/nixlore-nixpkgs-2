@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commonsCompress: 1.20 -> 1.21
-Date: Sun, 08 Aug 2021 16:29:05 +0000
-Message-ID: <131476.merged.1628440145@nixpkgs.nixlore.dev>
-In-Reply-To: <131476@nixpkgs.nixlore.dev>
-References: <131476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] support installation of luarocks packages as vim plugins
+Date: Sun, 08 Aug 2021 16:53:40 +0000
+Message-ID: <131499.c894824880@nixpkgs.nixlore.dev>
+In-Reply-To: <131499@nixpkgs.nixlore.dev>
+References: <131499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131476
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131499#issuecomment-894824880
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30b6c8c6d3101bc7318e08fc8e86d4eca007422c.
+I am now able to install neovim lua packages registered on luarocks via this, for instance gitsigns.nvim.  Should be mostly ready.
