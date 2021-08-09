@@ -1,35 +1,77 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimix-gtk-themes: 2021-04-25 -> 2021-08-09
-Date: Mon, 09 Aug 2021 15:59:14 +0000
-Message-ID: <133270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimix-gtk-themes: 2021-04-25 -> 2021-08-09
+Date: Mon, 09 Aug 2021 15:59:15 +0000
+Message-ID: <133270.patch.5fb27d46d987@nixpkgs.nixlore.dev>
+In-Reply-To: <133270@nixpkgs.nixlore.dev>
+References: <133270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133270/commits/5fb27d46d987fe996fcdc64b058b938828cf508c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2021-08-09](https://github.com/vinceliuice/vimix-gtk-themes/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133270
-base-commit: 23af642fee79c5e756b3e71989b5c85e4c8b066d
+ pkgs/data/themes/vimix/default.nix | 24 +++++++++++++++++++-----
+ pkgs/top-level/all-packages.nix    |  4 +++-
+ 2 files changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/data/themes/vimix/default.nix b/pkgs/data/themes/vimix/default.nix
+index 1694063e4fef..5f08f2c445db 100644
+--- a/pkgs/data/themes/vimix/default.nix
++++ b/pkgs/data/themes/vimix/default.nix
+@@ -1,19 +1,33 @@
+-{ lib, stdenv, fetchFromGitHub, gtk_engines, gtk-engine-murrine }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, gnome-shell
++, gtk-engine-murrine
++, gtk_engines
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "vimix-gtk-themes";
+-  version = "2021-04-25";
++  version = "2021-08-09";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    sha256 = "0ak763vs27h5z2pgcqpz1g1hypn5gl0p0ylffawc9zdi1wp2mpxb";
++    sha256 = "0j6sq7z4zqc9q4hqcq4y9vh4qpgl0v1i353l6rcd6bh1r594rwjm";
+   };
+ 
+-  buildInputs = [ gtk_engines ];
++  nativeBuildInputs = [
++    gnome-shell  # needed to determine the gnome-shell version
++  ];
+ 
+-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++  buildInputs = [
++    gtk_engines
++  ];
++
++  propagatedUserEnvPkgs = [
++    gtk-engine-murrine
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 69b72f4895aa..7758d20e941d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23111,7 +23111,9 @@ with pkgs;
+ 
+   victor-mono = callPackage ../data/fonts/victor-mono { };
+ 
+-  vimix-gtk-themes = callPackage ../data/themes/vimix {};
++  vimix-gtk-themes = callPackage ../data/themes/vimix {
++    inherit (gnome) gnome-shell;
++  };
+ 
+   vistafonts = callPackage ../data/fonts/vista-fonts { };
+ 
