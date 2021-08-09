@@ -1,27 +1,33 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.licenses: cleanup, consistency and redistributable attribute
-Date: Mon, 09 Aug 2021 18:59:33 +0000
-Message-ID: <130862.rc685445328@nixpkgs.nixlore.dev>
-In-Reply-To: <130862.patch.5e2c05abc3df@nixpkgs.nixlore.dev>
-References: <130862@nixpkgs.nixlore.dev> <130862.patch.5e2c05abc3df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deltachat-desktop: init at unstable-2021-08-04
+Date: Mon, 09 Aug 2021 19:48:07 +0000
+Message-ID: <130561.c895493701@nixpkgs.nixlore.dev>
+In-Reply-To: <130561@nixpkgs.nixlore.dev>
+References: <130561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130862#discussion_r685445328
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130561#issuecomment-895493701
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -1,44 +1,56 @@
-> [...]
-> +    shortName = lname;
-> +    free = true; # Most of our licenses are Free, explicitly declare unfree additions as such!
-> +    deprecated = false;
-> +  };
-> +
-> +  mkLicense = license: let
-> +    applyDefaults = lic: defaultLicense // lic;
-> +    applySpdx = lic:
+Result of `nixpkgs-review pr 130561` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This isn't a great variable name. How about just reuse `license` as it applies to the same variable? Otherwise we should find a way to differentiate them such as calling the former `licenseDesc` or something.
+  15 packages built:
+
+- deltachat-cursed
+- deltachat-desktop
+- fast-cli
+- joplin
+- kdeltachat
+- libdeltachat
+- lumo
+- netlify-cli
+- python38Packages.deltachat
+- python39Packages.deltachat
+- redoc-cli
+- thelounge
+- vimPlugins.coc-prettier
+- vimPlugins.coc-stylelint
+- wasm-text-gen
