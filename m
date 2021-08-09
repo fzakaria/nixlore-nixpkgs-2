@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Th0rgal" <Th0rgal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroad: make sure hydra builds zeroad-unwrapped
-Date: Mon, 09 Aug 2021 21:29:10 +0000
-Message-ID: <133289.c895563229@nixpkgs.nixlore.dev>
-In-Reply-To: <133289@nixpkgs.nixlore.dev>
-References: <133289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.31.1 -> 2.32.2
+Date: Mon, 09 Aug 2021 21:32:18 +0000
+Message-ID: <133292.r725829054@nixpkgs.nixlore.dev>
+In-Reply-To: <133292@nixpkgs.nixlore.dev>
+References: <133292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133289#issuecomment-895563229
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133292#pullrequestreview-725829054
+X-GitHub-Login: Th0rgal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An example I can recall is `simutrans`, but that's probably not too helpful as it depends on the game how easy it is to do the separation and wrapping.
+Approved.
+
+lgtm
+
+Reviewed-by: Th0rgal <Th0rgal@users.noreply.github.com>
