@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webkitgtk: fix build on aarch64-darwin
-Date: Mon, 09 Aug 2021 17:00:32 +0000
-Message-ID: <132273.r725610523@nixpkgs.nixlore.dev>
-In-Reply-To: <132273@nixpkgs.nixlore.dev>
-References: <132273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 1password: Install polkit action file
+Date: Mon, 09 Aug 2021 17:13:58 +0000
+Message-ID: <132478.c895395318@nixpkgs.nixlore.dev>
+In-Reply-To: <132478@nixpkgs.nixlore.dev>
+References: <132478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132273#pullrequestreview-725610523
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132478#issuecomment-895395318
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Hi @danieldk / @SuperSandro2000 :wave:, could we possibly merge this in :bow:
