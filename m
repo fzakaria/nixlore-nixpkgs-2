@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-16_x: 16.5.0 -> 16.6.1
-Date: Mon, 09 Aug 2021 16:12:35 +0000
-Message-ID: <133232.merged.1628525555@nixpkgs.nixlore.dev>
-In-Reply-To: <133232@nixpkgs.nixlore.dev>
-References: <133232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Xfce updates
+Date: Mon, 09 Aug 2021 16:12:46 +0000
+Message-ID: <133192.r725565797@nixpkgs.nixlore.dev>
+In-Reply-To: <133192@nixpkgs.nixlore.dev>
+References: <133192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133232
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133192#pullrequestreview-725565797
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0066c05ae2cfa7b7d56b8bd47468bb34d45fb092.
+Approved.
+
+Looks good to me. Tested on a VM.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
