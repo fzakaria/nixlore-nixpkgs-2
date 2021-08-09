@@ -1,35 +1,37 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] emscripten: 2.0.10 -> 2.0.26
-Date: Mon, 09 Aug 2021 04:38:15 +0000
-Message-ID: <133217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] llvm_13: workaround for llvm bug 50611
+Date: Mon, 09 Aug 2021 04:38:16 +0000
+Message-ID: <133217.patch.91b15b6dcfd2@nixpkgs.nixlore.dev>
+In-Reply-To: <133217@nixpkgs.nixlore.dev>
+References: <133217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217/commits/91b15b6dcfd2d394e707fdfaa10d563bbf2f8198
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This uses some of the fixes from https://github.com/NixOS/nixpkgs/pull/130706
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://bugs.llvm.org/show_bug.cgi?id=50611
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133217
-base-commit: 00125db0e92779dd3e3a4ffaec1a84d0fb8a5654
+ pkgs/development/compilers/llvm/13/llvm/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/13/llvm/default.nix b/pkgs/development/compilers/llvm/13/llvm/default.nix
+index daf4cfe808b6..a15bcc872a6d 100644
+--- a/pkgs/development/compilers/llvm/13/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/13/llvm/default.nix
+@@ -52,6 +52,13 @@ in stdenv.mkDerivation (rec {
+ 
+   patches = [
+     ./gnu-install-dirs.patch
++
++    # Fix random compiler crashes: https://bugs.llvm.org/show_bug.cgi?id=50611
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/4764a4f8c920912a2bfd8b0eea57273acfe0d8a8/trunk/no-strict-aliasing-DwarfCompileUnit.patch";
++      sha256 = "18l6mrvm2vmwm77ckcnbjvh6ybvn72rhrb799d4qzwac4x2ifl7g";
++      stripLen = 1;
++    })
+   ] ++ lib.optional enablePolly ./gnu-install-dirs-polly.patch;
+ 
+   postPatch = optionalString stdenv.isDarwin ''
