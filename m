@@ -1,51 +1,15 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-bin: fix parameter of updateScript
-Date: Mon, 09 Aug 2021 10:16:40 +0000
-Message-ID: <133246.patch.732b2f8759f3@nixpkgs.nixlore.dev>
-In-Reply-To: <133246@nixpkgs.nixlore.dev>
-References: <133246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: 90.0.2 -> 91.0; firefox-esr-91: init at 91.0esr; firefox-bin: 90.0.2 -> 91.0
+Date: Mon, 09 Aug 2021 10:17:37 +0000
+Message-ID: <133245.c895108099@nixpkgs.nixlore.dev>
+In-Reply-To: <133245@nixpkgs.nixlore.dev>
+References: <133245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133246/commits/732b2f8759f3f85ed7beba6f371abc15a2b4ad6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133245#issuecomment-895108099
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox-bin/default.nix | 2 +-
- pkgs/applications/networking/browsers/firefox-bin/update.nix  | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-index 9f4923a7ec5f..e8d061bbfc31 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-@@ -187,7 +187,7 @@ stdenv.mkDerivation {
-   # update with:
-   # $ nix-shell maintainers/scripts/update.nix --argstr package firefox-bin-unwrapped
-   passthru.updateScript = import ./update.nix {
--    inherit pname version channel writeScript xidel coreutils gnused gnugrep gnupg curl runtimeShell;
-+    inherit pname channel writeScript xidel coreutils gnused gnugrep gnupg curl runtimeShell;
-     baseUrl =
-       if channel == "devedition"
-         then "http://archive.mozilla.org/pub/devedition/releases/"
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/update.nix b/pkgs/applications/networking/browsers/firefox-bin/update.nix
-index a2fdb82ffec0..e5284c4097c9 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/update.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/update.nix
-@@ -1,4 +1,4 @@
--{ name
-+{ pname
- , channel
- , writeScript
- , xidel
-@@ -17,7 +17,7 @@ let
-   isBeta =
-     channel != "release";
- 
--in writeScript "update-${name}" ''
-+in writeScript "update-${pname}" ''
-   #!${runtimeShell}
-   PATH=${coreutils}/bin:${gnused}/bin:${gnugrep}/bin:${xidel}/bin:${curl}/bin:${gnupg}/bin
-   set -eux
+@mweinelt Thank you for reporting.  Fixed #133246.
