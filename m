@@ -1,17 +1,20 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tpm2-tss is unable to access the tabrmd loader
-Date: Mon, 09 Aug 2021 22:47:57 +0000
-Message-ID: <133248.c895601131@nixpkgs.nixlore.dev>
-In-Reply-To: <133248@nixpkgs.nixlore.dev>
-References: <133248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-21.05] firefox: 90.0.2 -> 91.0; firefox-esr-91: init at 91.0esr; firefox-bin: 90.0.2 -> 91.0
+Date: Mon, 09 Aug 2021 22:48:56 +0000
+Message-ID: <133305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133248#issuecomment-895601131
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133305
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ha!
+Bot-based backport to `release-21.05`, triggered by a label in #133245.
 
-So the issue would be that tabmd tries to look up libtss2-tcti-tabrmd.so and this is provided by tpm2-abrmd. I completely missed that.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133305
+base-commit: b09c989b82f7a4f7319802a1dcf8bfe859d65362
