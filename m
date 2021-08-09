@@ -1,19 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nomad-autoscaler: init at 0.3.3
-Date: Mon, 09 Aug 2021 14:13:22 +0000
-Message-ID: <128117.c895259328@nixpkgs.nixlore.dev>
+Date: Mon, 09 Aug 2021 15:10:30 +0000
+Message-ID: <128117.c895306465@nixpkgs.nixlore.dev>
 In-Reply-To: <128117@nixpkgs.nixlore.dev>
 References: <128117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128117#issuecomment-895259328
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128117#issuecomment-895306465
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 128117` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nomad-autoscaler
+Successfully created backport PR #133265 for `release-21.05`.
