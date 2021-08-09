@@ -1,30 +1,23 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cryptpad: 3.20.1 -> 4.9.0
-Date: Mon, 09 Aug 2021 15:33:19 +0000
-Message-ID: <133202.c895323764@nixpkgs.nixlore.dev>
-In-Reply-To: <133202@nixpkgs.nixlore.dev>
-References: <133202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nomad-autoscaler: init at 0.3.3
+Date: Mon, 09 Aug 2021 15:34:53 +0000
+Message-ID: <133265.r725526195@nixpkgs.nixlore.dev>
+In-Reply-To: <133265@nixpkgs.nixlore.dev>
+References: <133265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133202#issuecomment-895323764
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133265#pullrequestreview-725526195
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Added some commits:
- - Removed script dependency on old nixpkgs (maybe this fixes the script for darwin as well)
- - use nodejs12 for cryptpad
+Approved.
 
-> I've got some small formatting differences.
-> Would you mind running the `nixpkgs-fmt` ?
+LGTM
 
-AFAIK there is no community consensus on formatting. And as long as this is the case I see no point in spending time on subtle differences. It's not even clear which formatting tool is the `correct` one. If I'm wrong, please let me know.
+Result of nixpkgs-review pr 133265 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-> Last but not least, do you have a nixos server ? Did you try to run this ?
+- nomad-autoscaler
 
-I did not yet test the module. That still needs to be done before this can be merged.
-
-> on the nixkgs dev somebody mentioned that bower2nix also works with node-10
-
-I did that now and therefore got rid of the outdated nixpkgs in the script. Thanks a lot for the hint.
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
