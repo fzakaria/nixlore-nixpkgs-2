@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Gitstatus
-Date: Mon, 09 Aug 2021 21:24:59 +0000
-Message-ID: <132991.merged.1628544299@nixpkgs.nixlore.dev>
-In-Reply-To: <132991@nixpkgs.nixlore.dev>
-References: <132991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freshrss: init at 1.18.1, tests and module
+Date: Mon, 09 Aug 2021 22:33:53 +0000
+Message-ID: <133035.c895595572@nixpkgs.nixlore.dev>
+In-Reply-To: <133035@nixpkgs.nixlore.dev>
+References: <133035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132991
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133035#issuecomment-895595572
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 293026e7ca6d813577896cfd295e44d83098fb35.
+See also #77246 and #77354
