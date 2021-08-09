@@ -1,42 +1,15 @@
-From: "Utku Demir" <me@utdemir.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler.ghcHEAD: 9.3.20210504 -> 9.3.20210806
-Date: Mon, 09 Aug 2021 23:42:05 +0000
-Message-ID: <133309.patch.a794c51c07e2@nixpkgs.nixlore.dev>
-In-Reply-To: <133309@nixpkgs.nixlore.dev>
-References: <133309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: 0.18.0 -> 0.18.1
+Date: Mon, 09 Aug 2021 23:46:34 +0000
+Message-ID: <133288.merged.1628552794@nixpkgs.nixlore.dev>
+In-Reply-To: <133288@nixpkgs.nixlore.dev>
+References: <133288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133309/commits/a794c51c07e28ca6f3f33c630fbe7216eb53f3f8
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133288
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/head.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 2ea14b78cc4a..685497b3037a 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -40,7 +40,7 @@
- , # Whether to build terminfo.
-   enableTerminfo ? !stdenv.targetPlatform.isWindows
- 
--, version ? "9.3.20210504"
-+, version ? "9.3.20210806"
- , # What flavour to build. An empty string indicates no
-   # specific flavour and falls back to ghc default values.
-   ghcFlavour ? lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
-@@ -152,8 +152,8 @@ stdenv.mkDerivation (rec {
- 
-   src = fetchgit {
-     url = "https://gitlab.haskell.org/ghc/ghc.git/";
--    rev = "049c3a83fbce67e58e70c727d89e8331608a4e04";
--    sha256 = "0dk7c9ywam9fj33lqzpwxhiwz017m58j6ixvc8b07kzp7kskaxq7";
-+    rev = "5d651c78fed7e55b3b3cd21a04499d1a2f75204d";
-+    sha256 = "1z9xg8jsqr9id985wxfhkjyb3kpyrmr7vjdqzfv42cpxynd483r8";
-   };
- 
-   enableParallelBuilding = true;
+Merged into master as 543213e9370f33dbb7bef9226017ae199c4c0dc8.
