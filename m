@@ -1,26 +1,60 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cryptpad: 3.20.1 -> 4.9.0
-Date: Mon, 09 Aug 2021 10:46:31 +0000
-Message-ID: <133202.rc685089040@nixpkgs.nixlore.dev>
-In-Reply-To: <133202.rc684873687@nixpkgs.nixlore.dev>
-References: <133202@nixpkgs.nixlore.dev> <133202.rc684873687@nixpkgs.nixlore.dev>
+Subject: tpm2-tss is unable to access the tabrmd loader
+Date: Mon, 09 Aug 2021 10:46:33 +0000
+Message-ID: <133248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133202#discussion_r685089040
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133248
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/cryptpad/generate.sh b/pkgs/servers/web-apps/cryptpad/generate.sh
-> @@ -1,11 +1,16 @@
->  #!/usr/bin/env nix-shell
-> -#! nix-shell -i bash  -I nixpkgs=../../../.. -p nodePackages.node2nix nodePackages.bower2nix
-> +#! nix-shell -i bash  -I nixpkgs=../../../.. -p nodePackages.node2nix -p nix
-> +
-> +cryptpadSrc=$(nix eval '(import ../../../.. {}).cryptpad.src' --raw)
-> +echo "cryptpad src: $cryptpadSrc"
-> +
-> +nix-shell -I nixpkgs=https://github.com/nixos/nixpkgs/tarball/18.03 -p nodePackages.bower2nix --run "bower2nix $cryptpadSrc/bower.json bower-packages.nix"
+### Describe the bug
+tpm2-tss is unable to resolve the tabrmd loader located in the tpm2-abrmd package throwing this error when `TPM2TOOLS_TCTI=tabrmd:bus_name=com.intel.tss2.Tabrmd`
+```
+ERROR:tcti:src/tss2-tcti/tctildr.c:416:Tss2_TctiLdr_Initialize_Ex() Failed to instantiate TCTI 
+ERROR: Could not load tcti, got: "tabrmd:bus_name=com.intel.tss2.Tabrmd"
+```
 
-Potentially node-10 is working and available on master. Dave just said he is going to have a look.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable the abrmd daemon and set the tcti environment interface to tabrmd
+```nix
+{
+  security.tpm2 = {
+    enable = true;
+    abrmd.enable = true;
+    tctiEnvironment = {
+      enable = true;
+      interface = "tabrmd";
+    };
+  };
+}
+```
+2. Use tool or package using the tpm2-tss library
+
+### Expected behavior
+It resolves the loader dynamically and works.
+
+### Additional context
+I have narrowed down the cause to this commit https://github.com/NixOS/nixpkgs/commit/eea5575bd364d6327f46e02d0301e62a68d3ca5a making the dynamic loader only resolve locally from the library output. Reverting this in an overlay seems to have fixed the issue, but I am unsure if this would cause regressions as I am unsure why the dynamic loading got patched in the first place.
+
+### Notify maintainers
+@delroth @baloo 
+
+### Metadata
+```console
+mats@sauron ~/ $ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.7-zen1, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
+ - channels(root): `"nixos-21.11pre303315.16105403bdd"`
+ - channels(mats): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/133248
