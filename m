@@ -1,15 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] java-language-server: init at 0.2.38
-Date: Mon, 09 Aug 2021 12:10:51 +0000
-Message-ID: <131262.r725260686@nixpkgs.nixlore.dev>
-In-Reply-To: <131262@nixpkgs.nixlore.dev>
-References: <131262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: Fix build on Darwin
+Date: Mon, 09 Aug 2021 17:27:49 +0000
+Message-ID: <131324.c895404472@nixpkgs.nixlore.dev>
+In-Reply-To: <131324@nixpkgs.nixlore.dev>
+References: <131324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131262#pullrequestreview-725260686
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131324#issuecomment-895404472
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally looks good to me. 2 small comments. I wonder if we shouldn't put energy into packaging jdtls instead, if that is preferred over this, though :)
+Result of `nixpkgs-review pr 131324` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.vadimcn.vscode-lldb
