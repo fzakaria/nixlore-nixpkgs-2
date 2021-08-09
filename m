@@ -1,37 +1,32 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-full: Take failing evaluation of plugins into account when constructing closure
-Date: Mon, 09 Aug 2021 21:43:56 +0000
-Message-ID: <133297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-full: Take failing evaluation of plugins into account when constructing closure
+Date: Mon, 09 Aug 2021 21:43:57 +0000
+Message-ID: <133297.patch.93f08a8c1990@nixpkgs.nixlore.dev>
+In-Reply-To: <133297@nixpkgs.nixlore.dev>
+References: <133297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133297/commits/93f08a8c1990e1669e749f3744a992e9a8317096
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/NixOS/nixpkgs/pull/132755 broke the evaluation of terraform-full by adding a throw to one of the providers.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @Chili-Man @babariviere @kalbasit @marsam @timstott @zimbatm @maxeaubrey @kalbasit
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133297
-base-commit: 3f7771d65cca13a229e11f4aeaaf9245414a2134
+ pkgs/applications/networking/cluster/terraform/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index 9bc10753a852..410540c5de48 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -114,7 +114,7 @@ let
+           passthru = {
+             withPlugins = newplugins:
+               withPlugins (x: newplugins x ++ actualPlugins);
+-            full = withPlugins lib.attrValues;
++            full = withPlugins (plugins: lib.filter (x: (builtins.tryEval x).success) (lib.attrValues plugins));
+ 
+             # Ouch
+             overrideDerivation = f:
