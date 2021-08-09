@@ -1,19 +1,15 @@
-From: "lierdakil" <lierdakil@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Re-add ghcjs
-Date: Mon, 09 Aug 2021 18:55:32 +0000
-Message-ID: <133271.c895460888@nixpkgs.nixlore.dev>
-In-Reply-To: <133271@nixpkgs.nixlore.dev>
-References: <133271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emscripten: 2.0.10 -> 2.0.26
+Date: Mon, 09 Aug 2021 18:56:37 +0000
+Message-ID: <133217.c895461574@nixpkgs.nixlore.dev>
+In-Reply-To: <133217@nixpkgs.nixlore.dev>
+References: <133217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133271#issuecomment-895460888
-X-GitHub-Login: lierdakil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217#issuecomment-895461574
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have any context behind the hkm/nix-ghc-8.10 branch?
-
-Apparently, this branch got merged into the default ghc-8.10 branch while I wasn't looking, so feel free to disregard that. 
-
-P.S. For additional context, hkm/nix-ghc-8.10 was the only consistently active branch on the repo for some time.
+@ofborg build emscriptenPackages.json_c
