@@ -1,16 +1,17 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_radicle-upstream:_0.2.3_=E2=86=92_0.2.9,_enable?= =?utf-8?q?_on_darwin?=
-Date: Mon, 09 Aug 2021 16:29:15 +0000
-Message-ID: <132367.c895365375@nixpkgs.nixlore.dev>
-In-Reply-To: <132367@nixpkgs.nixlore.dev>
-References: <132367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webkitgtk: fix build on aarch64-darwin
+Date: Mon, 09 Aug 2021 16:34:45 +0000
+Message-ID: <132273.c895369142@nixpkgs.nixlore.dev>
+In-Reply-To: <132273@nixpkgs.nixlore.dev>
+References: <132273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132367#issuecomment-895365375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132273#issuecomment-895369142
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a merge conflict. Would you be willing to have a look at it?
-I have darwin and can test and merge when the change is done.
+Just found by accident a related PR
+https://github.com/NixOS/nixpkgs/pull/126101
+There might be stuff that you find interesting in there.
