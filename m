@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hstspreload: 2021.7.5 -> 2021.8.1
-Date: Mon, 09 Aug 2021 14:32:36 +0000
-Message-ID: <133262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hstspreload: 2021.7.5 -> 2021.8.1
+Date: Mon, 09 Aug 2021 14:32:37 +0000
+Message-ID: <133262.patch.14a6ba8e4750@nixpkgs.nixlore.dev>
+In-Reply-To: <133262@nixpkgs.nixlore.dev>
+References: <133262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133262/commits/14a6ba8e4750da6500f17bbda84fffc363ee5d7d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2021.8.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133262
-base-commit: 785635cc73aa09ba73afe36e746c2b2b2f51b235
+ pkgs/development/python-modules/hstspreload/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
+index 6833837b6968..7b92aeb269df 100644
+--- a/pkgs/development/python-modules/hstspreload/default.nix
++++ b/pkgs/development/python-modules/hstspreload/default.nix
+@@ -6,14 +6,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "hstspreload";
+-  version = "2021.7.5";
++  version = "2021.8.1";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "sethmlarson";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-/89K41MrTdF68+BVkfnv+0d+6rBHdRGKpN2Psfr2Wog=";
++    sha256 = "0si22p461qydh874gkidiar89hrfx7lm7r7g6d1qi7lz8wlwcplv";
+   };
+ 
+   # tests require network connection
