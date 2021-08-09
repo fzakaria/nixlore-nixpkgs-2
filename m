@@ -1,33 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deltachat-desktop: init at unstable-2021-08-04
-Date: Mon, 09 Aug 2021 06:38:35 +0000
-Message-ID: <130561.c894984550@nixpkgs.nixlore.dev>
-In-Reply-To: <130561@nixpkgs.nixlore.dev>
-References: <130561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Evolution etesync
+Date: Mon, 09 Aug 2021 11:56:47 +0000
+Message-ID: <130686.rc685129374@nixpkgs.nixlore.dev>
+In-Reply-To: <130686.patch.6883e890c641@nixpkgs.nixlore.dev>
+References: <130686@nixpkgs.nixlore.dev> <130686.patch.6883e890c641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130561#issuecomment-894984550
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130686#discussion_r685129374
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-etesync/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-etesync/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    evolution
+> +    sqlite
+> +    libgdata
+> +    gtk3
+> +    webkitgtk
+> +    libmspack
+> +    libetebase
+> +    autoPatchelfHook
 
-  15 packages built:
-
-- deltachat-cursed
-- deltachat-desktop
-- fast-cli
-- joplin
-- kdeltachat
-- libdeltachat
-- lumo
-- netlify-cli
-- python38Packages.deltachat
-- python39Packages.deltachat
-- redoc-cli
-- thelounge
-- vimPlugins.coc-prettier
-- vimPlugins.coc-stylelint
-- wasm-text-gen
+This should go into `nativeBuildInputs`.
