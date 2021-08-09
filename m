@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Xfce updates
-Date: Mon, 09 Aug 2021 16:12:46 +0000
-Message-ID: <133192.r725565797@nixpkgs.nixlore.dev>
-In-Reply-To: <133192@nixpkgs.nixlore.dev>
-References: <133192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fish: simplify config guards
+Date: Mon, 09 Aug 2021 16:21:45 +0000
+Message-ID: <133220.c895359921@nixpkgs.nixlore.dev>
+In-Reply-To: <133220@nixpkgs.nixlore.dev>
+References: <133220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133192#pullrequestreview-725565797
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133220#issuecomment-895359921
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. Tested on a VM.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Looks good to me.
