@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.53.0 -> 1.54.0
-Date: Mon, 09 Aug 2021 19:12:02 +0000
-Message-ID: <133284.closed.1628536322@nixpkgs.nixlore.dev>
-In-Reply-To: <133284@nixpkgs.nixlore.dev>
-References: <133284@nixpkgs.nixlore.dev>
+Subject: Re: tpm2-tss is unable to access the tabrmd loader
+Date: Mon, 09 Aug 2021 19:24:31 +0000
+Message-ID: <133248.c895480295@nixpkgs.nixlore.dev>
+In-Reply-To: <133248@nixpkgs.nixlore.dev>
+References: <133248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133284
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133248#issuecomment-895480295
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This was a bit more tricky than I expected, while other python packages gets the dlopen library name patched with the exact path this is not possible in this case due to tpm2-tss doing the loading as far I understand.
+
+Unless I remember wrong I think it might be possible to dlopen with the exact path in python before calling tpm2-tss init and ld *might* be able to resolve the already library loaded library, but I might remember wrong.
+
+But this would also be undesirable since you cannot dynamically resolve loaders this way I assume.
