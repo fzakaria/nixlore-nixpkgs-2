@@ -1,13 +1,13 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] java-language-server: init at 0.2.38
-Date: Mon, 09 Aug 2021 20:30:08 +0000
-Message-ID: <131262.rc685499476@nixpkgs.nixlore.dev>
+Date: Mon, 09 Aug 2021 20:35:02 +0000
+Message-ID: <131262.rc685502365@nixpkgs.nixlore.dev>
 In-Reply-To: <131262.rc685103087@nixpkgs.nixlore.dev>
 References: <131262@nixpkgs.nixlore.dev> <131262.rc685103087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131262#discussion_r685499476
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131262#discussion_r685502365
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    _EOF
 > +    chmod +x $out/bin/java-language-server
 
-Yeah, I mentioned it in the comment in the code, but I guess I should expand. Suppose it was a symlink and consider [this line](https://github.com/georgewfraser/java-language-server/blob/master/dist/launch_linux.sh#L11) in `lang_server_linux.sh`. According to my testing and [this answer](https://unix.stackexchange.com/a/234619), $0 would refer to the symlink and not the target file. Therefore, `dirname $0` would evalate to `/nix/store/...java-language-server/bin` instead of `...../java-language/server/share/java/java-language-server` and as you can see this would cause issues in the rest of the code.
+Doh, I should have read more closely :).
 
-Initially, I tried to symlink it but when I noticed this, I only saw two solutions, have a script like how it is done in the AUR or patch the files. I wasn't sure how to properly patch the files in a simple manner, so I resorted to a script. 
-
-Please let me know if there is better way to solve this issue (perhaps using symlinks)
+*perhaps* [wrapProgram](https://nixos.org/manual/nixpkgs/unstable/#fun-wrapProgram)/[makeWrapper](https://nixos.org/manual/nixpkgs/unstable/#fun-makeWrapper) might be slightly nicer, but that's a matter of taste.
