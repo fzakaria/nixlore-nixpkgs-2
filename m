@@ -1,15 +1,15 @@
-From: "piemadd" <piemadd@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodejs-16_x: 16.5.0 -> 16.6.1
-Date: Mon, 09 Aug 2021 04:45:02 +0000
-Message-ID: <133214.c894946915@nixpkgs.nixlore.dev>
-In-Reply-To: <133214@nixpkgs.nixlore.dev>
-References: <133214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emscripten: 2.0.10 -> 2.0.26
+Date: Mon, 09 Aug 2021 04:50:27 +0000
+Message-ID: <133217.c894948354@nixpkgs.nixlore.dev>
+In-Reply-To: <133217@nixpkgs.nixlore.dev>
+References: <133217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133214#issuecomment-894946915
-X-GitHub-Login: piemadd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217#issuecomment-894948354
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like it was the case for getting a 16.6.0 patch already in, shouldn't be _too_ hard though, I already have the base32 hash for that `.tar.xz`.
+@ofborg build emscriptenPackages.zlib
