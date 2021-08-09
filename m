@@ -1,36 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.testfixtures: 6.17.1 -> 6.18.0
-Date: Mon, 09 Aug 2021 17:11:50 +0000
-Message-ID: <133276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.testfixtures: 6.17.1 -> 6.18.0
+Date: Mon, 09 Aug 2021 17:11:51 +0000
+Message-ID: <133276.patch.8b4f1e4111ac@nixpkgs.nixlore.dev>
+In-Reply-To: <133276@nixpkgs.nixlore.dev>
+References: <133276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133276/commits/8b4f1e4111ac62e43c03200c65c5212d5b6ded07
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 6.18.0
-
-Change log: https://github.com/Simplistix/testfixtures/blob/master/CHANGELOG.rst#6180-15-jul-2021
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133276
-base-commit: 7b554c947764b14cec5d6b839a6d52666190e223
+ .../python-modules/testfixtures/default.nix   | 43 +++++++++++++------
+ 1 file changed, 31 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/testfixtures/default.nix b/pkgs/development/python-modules/testfixtures/default.nix
+index cd08fe58dcab..525f23f290ba 100644
+--- a/pkgs/development/python-modules/testfixtures/default.nix
++++ b/pkgs/development/python-modules/testfixtures/default.nix
+@@ -1,25 +1,44 @@
+-{ lib, buildPythonPackage, fetchPypi, fetchpatch, isPy27
+-, mock, pytest, sybil, zope_component, twisted }:
++{ lib
++, buildPythonPackage
++, fetchpatch
++, fetchPypi
++, isPy27
++, mock
++, pytestCheckHook
++, sybil
++, twisted
++, zope_component
++}:
+ 
+ buildPythonPackage rec {
+   pname = "testfixtures";
+-  version = "6.17.1";
++  version = "6.18.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "5ec3a0dd6f71cc4c304fbc024a10cc293d3e0b852c868014b9f233203e149bda";
++    sha256 = "sha256-1L0cT5DqyQpz4b3FnDHQOUPyGNaH88WgnkhHiEGor18=";
+   };
+ 
+-  checkInputs = [ pytest mock sybil zope_component twisted ];
++  checkInputs = [
++    pytestCheckHook
++    mock
++    sybil
++    zope_component
++    twisted
++  ];
+ 
+   doCheck = !isPy27;
+-  checkPhase = ''
+-    # django is too much hasle to setup at the moment
+-    pytest -W ignore::DeprecationWarning \
+-      --ignore=testfixtures/tests/test_django \
+-      -k 'not (log_then_patch or our_wrap_dealing_with_mock_patch or patch_with_dict)' \
+-      testfixtures/tests
+-  '';
++
++  disabledTestPaths = [
++    # Django is too much hasle to setup at the moment
++    "testfixtures/tests/test_django"
++  ];
++
++  pytestFlagsArray = [
++    "testfixtures/tests"
++  ];
++
++  pythonImportsCheck = [ "testfixtures" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/Simplistix/testfixtures";
