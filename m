@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cutelyst: 2.14.2 -> 3.3.0
-Date: Mon, 09 Aug 2021 17:04:03 +0000
-Message-ID: <133275.patch.26162dbfa961@nixpkgs.nixlore.dev>
-In-Reply-To: <133275@nixpkgs.nixlore.dev>
-References: <133275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrome-token-signing: 1.1.2-1 -> 1.1.5
+Date: Mon, 09 Aug 2021 17:04:31 +0000
+Message-ID: <133269.c895388305@nixpkgs.nixlore.dev>
+In-Reply-To: <133269@nixpkgs.nixlore.dev>
+References: <133269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133275/commits/26162dbfa9610f1ad35bf90485580130e99941ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133269#issuecomment-895388305
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cutelyst/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/cutelyst/default.nix b/pkgs/development/libraries/cutelyst/default.nix
-index d7fe4e92802b..dda7df455cf1 100644
---- a/pkgs/development/libraries/cutelyst/default.nix
-+++ b/pkgs/development/libraries/cutelyst/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cutelyst";
--  version = "2.14.2";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "cutelyst";
-     repo = "cutelyst";
-     rev = "v${version}";
--    sha256 = "sha256-JUffOeUTeaZvEssP5hfSGipeRuQ7FzLF4bOizCFhe5o=";
-+    sha256 = "sha256-kJvs4m1uxLuKMc3r7m66GIflH3mJKrfaXq3iDz0XDdY=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
+no regressions, but may need extra changes
+https://aur.archlinux.org/cgit/aur.git/commit/?h=chrome-token-signing&id=e6889718b44996047ce15883884852605cb661ba
+@mmahut
