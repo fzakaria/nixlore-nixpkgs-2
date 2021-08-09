@@ -1,19 +1,23 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add `github-pages` gem.
-Date: Mon, 09 Aug 2021 09:20:44 +0000
-Message-ID: <133244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Don't default to nogroup for the primary group of users.
+Date: Mon, 09 Aug 2021 09:25:10 +0000
+Message-ID: <133166.rc685039751@nixpkgs.nixlore.dev>
+In-Reply-To: <133166.rc684810204@nixpkgs.nixlore.dev>
+References: <133166@nixpkgs.nixlore.dev> <133166.rc684810204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133244
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133166#discussion_r685039751
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-To be able to preview my GitHub Pages site, I need the `github-pages` gem. Since I'm not a Ruby user, it would feel simpler to me if I was able to just run `nix-shell -p "ruby.withPackages (ps: with ps; [ github-pages ])"` instead of following the `bundle lock; bundix` process myself for my GitHub Pages repo.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -402,14 +402,14 @@ in
+>        fourstore = 42;
+>        fourstorehttp = 43;
+>        virtuoso = 44;
+> -      #rtkit = 45; # unused
+> +      rtkit = 45;
 
-I have tried to add the gem myself (add it to `pkgs/development/ruby-modules/with-packages/Gemfile` then run `./maintainers/scripts/update-ruby-packages`) but it runs the "Resolving dependencies" step (during the call to `bundle lock`) forever. I'm not knowledgeable enough to know how to debug this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/133244
+My point is merely that a static uid is required iff a static gid is required. So I'm not the one to make the decision to remove the static uid. The maintainers of each module should.
