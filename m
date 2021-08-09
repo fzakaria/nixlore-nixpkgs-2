@@ -1,15 +1,34 @@
-From: "dankamongmen" <dankamongmen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notcurses: 2.3.8 -> 2.4.0
-Date: Mon, 09 Aug 2021 00:34:09 +0000
-Message-ID: <133203.c894883721@nixpkgs.nixlore.dev>
-In-Reply-To: <133203@nixpkgs.nixlore.dev>
-References: <133203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310: 3.10.0b3 -> 3.10.0rc1
+Date: Mon, 09 Aug 2021 00:35:29 +0000
+Message-ID: <133208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133203#issuecomment-894883721
-X-GitHub-Login: dankamongmen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133208
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't update the hash yet (was having some trouble doing so), so I'm kinda surprised that most of this CI succeeded.
+###### Motivation for this change
+https://pythoninsider.blogspot.com/2021/08/python-3100rc1-is-available.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133208
+base-commit: 85a8df35234297987f8035ff25817f7dbf4464c2
