@@ -1,37 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkstyle: 8.45 -> 8.45.1
-Date: Mon, 09 Aug 2021 15:37:26 +0000
-Message-ID: <133267.patch.9d5be2dce43b@nixpkgs.nixlore.dev>
-In-Reply-To: <133267@nixpkgs.nixlore.dev>
-References: <133267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisgd: 0.3.0 -> 0.3.1
+Date: Mon, 09 Aug 2021 15:38:24 +0000
+Message-ID: <133254.merged.1628523504@nixpkgs.nixlore.dev>
+In-Reply-To: <133254@nixpkgs.nixlore.dev>
+References: <133254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133267/commits/9d5be2dce43b583f0ea97bad7535ae67b857e12d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133254
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkstyle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/checkstyle/default.nix b/pkgs/development/tools/analysis/checkstyle/default.nix
-index 998dce59a8da..c22f25fbc938 100644
---- a/pkgs/development/tools/analysis/checkstyle/default.nix
-+++ b/pkgs/development/tools/analysis/checkstyle/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre }:
- 
- stdenv.mkDerivation rec {
--  version = "8.45";
-+  version = "8.45.1";
-   pname = "checkstyle";
- 
-   src = fetchurl {
-     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
--    sha256 = "sha256-XFeufPaMz5rk+Ym0zXFCitoi9+mDs/PZUByIeZrj538=";
-+    sha256 = "sha256-H4w/rjVBhZCfBzLavd4/BkojwhCu05VsxrtzyS0wyk4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Merged into master as 1acb8c5c7e6c0e1f5501953f391e3daeaed77fd2.
