@@ -1,83 +1,43 @@
-From: "luhuaei" <luhuaei@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pymupdf: add patches for nix
-Date: Mon, 09 Aug 2021 01:58:23 +0000
-Message-ID: <133211.patch.6856e6ecee7e@nixpkgs.nixlore.dev>
-In-Reply-To: <133211@nixpkgs.nixlore.dev>
-References: <133211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Xfce updates
+Date: Mon, 09 Aug 2021 02:18:27 +0000
+Message-ID: <133192.c894912369@nixpkgs.nixlore.dev>
+In-Reply-To: <133192@nixpkgs.nixlore.dev>
+References: <133192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133211/commits/6856e6ecee7e5de23baeb29452b07eab8d95da99
-X-GitHub-Login: luhuaei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133192#issuecomment-894912369
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pymupdf/default.nix        | 39 +++++++++++++++----
- 1 file changed, 32 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 133192` at d6907765 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index 501f829dc142..ff7b9a464998 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -1,28 +1,53 @@
--{ lib, buildPythonPackage, fetchPypi, mupdf, swig }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, fetchpatch
-+, mupdf
-+, swig
-+, freetype
-+, harfbuzz
-+, openjpeg
-+, jbig2dec
-+, libjpeg_turbo
-+, gumbo
-+}:
-+
- buildPythonPackage rec {
-   pname = "pymupdf";
--  version = "1.18.0";
-+  version = "1.18.16";
- 
-   src = fetchPypi {
-     pname = "PyMuPDF";
-     inherit version;
--    sha256 = "64ce58f92d9edd2631e447175fa13b4024ac3b6dce6e718e0b003c41de6f7952";
-+    sha256 = "b21e39098fbbe0fdf269fdb2d1dd25a3847bbf22785ee8903d3a5637c2d0b9d7";
-   };
- 
--  patchPhase = ''
-+  patchFlags = [ "--binary" "--ignore-whitespace" ];
-+  patches = [
-+    # Add NIX environment support.
-+    # Should be removed next pyMuPDF release.
-+    (fetchpatch {
-+      url = "https://github.com/pymupdf/PyMuPDF/commit/d9b2d42019e5705a1c6621ea0cdfa26da1ce9ad5.patch";
-+      sha256 = "fc3f6ad88c8f3933ed9ab9d4db9ebec8bc30ed5113f6ca9d72080b56dfa52ad6";
-+    })
-+  ];
-+
-+  postPatch = ''
-     substituteInPlace setup.py \
-         --replace '/usr/include/mupdf' ${mupdf.dev}/include/mupdf
--    '';
-+  '';
-   nativeBuildInputs = [ swig ];
--  buildInputs = [ mupdf ];
-+  buildInputs = [ mupdf freetype harfbuzz openjpeg jbig2dec libjpeg_turbo gumbo ];
- 
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "fitz" ];
-+
-   meta = with lib; {
-     description = "Python bindings for MuPDF's rendering library.";
-     homepage = "https://github.com/pymupdf/PyMuPDF";
-     maintainers = with maintainers; [ teto ];
--    license =  licenses.agpl3;
-+    license = licenses.agpl3Only;
-     platforms = platforms.linux;
-   };
- }
+  3 packages built successfully:
+
+- xfce.catfish
+- xfce.mousepad
+- xfce.xfce4-sensors-plugin (xfce.xfce4_sensors_plugin)
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near lib/attrsets.nix:366:7:
+```
+    |
+366 |       value = f name (catAttrs name sets);
+    |       ^
+```
+--------
+
+Result of `nixpkgs-review pr 133192` at d6907765 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- xfce.catfish
+- xfce.mousepad
+- xfce.xfce4-sensors-plugin (xfce.xfce4_sensors_plugin)
