@@ -1,15 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Audiocity: init at alpha
-Date: Mon, 09 Aug 2021 10:48:35 +0000
-Message-ID: <129484.c895124557@nixpkgs.nixlore.dev>
-In-Reply-To: <129484@nixpkgs.nixlore.dev>
-References: <129484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos/acme: Ensure certs are always protected
+Date: Mon, 09 Aug 2021 14:15:38 +0000
+Message-ID: <129436.merged.1628518538@nixpkgs.nixlore.dev>
+In-Reply-To: <129436@nixpkgs.nixlore.dev>
+References: <129436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129484#issuecomment-895124557
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129436
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I propose to abandon this in favor of https://tenacityaudio.org/, judging by the contribution activity of both forks.
+Merged into release-21.05 as 23d5366206b9e225e8311ff7755ff310c9c1402b.
