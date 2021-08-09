@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "maxhille" <maxhille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.58.1 -> 1.58.2
-Date: Mon, 09 Aug 2021 04:58:34 +0000
-Message-ID: <130414.c894950438@nixpkgs.nixlore.dev>
-In-Reply-To: <130414@nixpkgs.nixlore.dev>
-References: <130414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aether: init at 2.0.0-dev.15
+Date: Mon, 09 Aug 2021 08:38:46 +0000
+Message-ID: <130105.rc685009809@nixpkgs.nixlore.dev>
+In-Reply-To: <130105.rc683202141@nixpkgs.nixlore.dev>
+References: <130105@nixpkgs.nixlore.dev> <130105.rc683202141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130414#issuecomment-894950438
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130105#discussion_r685009809
+X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done with https://github.com/NixOS/nixpkgs/pull/133219
+> diff --git a/pkgs/applications/networking/aether/default.nix b/pkgs/applications/networking/aether/default.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +
+> +  # there is no logo in the tarball so we grab it from github and convert it in the build phase
+> +  postUnpack = ''
+> +    cp source/aether-core/aether/client/src/app/ext_dep/images/Linux-Windows-App-Icon.png ${sourceRoot}
+> +  '';
+> +
+> +  buildPhase = ''
+> +    convert Linux-Windows-App-Icon.png -resize 512x512 aether.png
+
+done. had to add relative ``../source`` though.
