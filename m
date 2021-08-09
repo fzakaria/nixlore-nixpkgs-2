@@ -1,99 +1,49 @@
-From: "lxea" <lxea@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create maddy nixos module
-Date: Mon, 09 Aug 2021 13:43:39 +0000
-Message-ID: <133256.c895234539@nixpkgs.nixlore.dev>
-In-Reply-To: <133256@nixpkgs.nixlore.dev>
-References: <133256@nixpkgs.nixlore.dev>
+Subject: 'NoneType' object error when trying to start webmacs
+Date: Mon, 09 Aug 2021 13:46:37 +0000
+Message-ID: <133259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133256#issuecomment-895234539
-X-GitHub-Login: lxea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133259
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I dont have any sort of way to properly test this within the actual nixos repo but I've got a personal working module/service you can try
+### Describe the bug
+When I try to start webmacs I get errors like:`
+'NoneType' object has no attribute 'windowFlags'`
+or`
+'NoneType' object has no attribute 'current_webview'`
+if I add a url behind the command.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install webmacs
+2. try to start it
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.52, NixOS, 21.05.2329.348bc5de8bc (Okapi)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(black): `"nixos-21.05.2329.348bc5de8bc"`
+ - channels(root): `"nixos-21.05.2329.348bc5de8bc, unstable-21.05pre287596.ae1c8ede09b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.52, NixOS, 21.05.2329.348bc5de8bc (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(black): `"nixos-21.05.2329.348bc5de8bc"`
+ - channels(root): `"nixos-21.05.2329.348bc5de8bc, unstable-21.05pre287596.ae1c8ede09b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ```
-{ config, pkgs, lib, ... }:
-let
-  cfg = config.services.maddy;
-in
-with lib;
 
-{
-  options = {
-    services.maddy = {
-      enable = mkEnableOption "Maddy, A free an open source mail server";
-
-      user = mkOption {
-        default = "maddy";
-        type = with types; uniq string;
-        description = ''
-          Name of the user under which maddy will run.
-        '';
-      };
-      group = mkOption {
-        default = "maddy";
-        type = with types; uniq string;
-        description = ''
-          Name of the user under which maddy will run.
-        '';
-      };
-
-      home = mkOption {
-        type = types.path;
-        default = "/var/lib/maddy";
-        description = ''
-          The directory where maddy will create files.
-          Make sure it is writable.
-        '';
-      };
-
-      confFile = mkOption {
-        type = types.path;
-        default = "/etc/maddy/maddy.conf";
-        description = ''
-          The path maddys config
-        '';
-      };
-    };
-  };
-
-  config = mkIf cfg.enable {
-    systemd.tmpfiles.rules = [ "d /run/maddy 0750 maddy maddy -" ];
-    systemd.services.maddy = {
-      wantedBy = [ "multi-user.target" ];
-      after = [ "network.target" ];
-      description = "Start the maddy mail server.";
-      serviceConfig = {
-        User = "${cfg.user}";
-        Group = "${cfg.group}";
-        ExecStart = ''
-          ${pkgs.maddy}/bin/maddy -config ${cfg.confFile}
-        '';
-        AmbientCapabilities = "cap_net_bind_service";
-        CapabilityBoundingSet = "cap_net_bind_service";
-        Restart = "always";
-      };
-    };
-
-    users.users.maddy = {
-      description = "Maddy service user";
-      name = cfg.user;
-      group = cfg.group;
-      home = cfg.home;
-      createHome = true;
-      isSystemUser = true;
-    };
-    users.groups = mkIf (cfg.group == "maddy") {
-      maddy = pkgs.lib.mkForce {
-        name = cfg.group;
-      };
- };
-
-    environment.systemPackages = [ pkgs.maddy ];
-  };
-}
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/133259
