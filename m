@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos/acme: Ensure certs are always protected
-Date: Mon, 09 Aug 2021 14:15:38 +0000
-Message-ID: <129436.merged.1628518538@nixpkgs.nixlore.dev>
-In-Reply-To: <129436@nixpkgs.nixlore.dev>
-References: <129436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbredir: 0.9.0 -> 0.10.0
+Date: Mon, 09 Aug 2021 22:19:24 +0000
+Message-ID: <129318.rc685558679@nixpkgs.nixlore.dev>
+In-Reply-To: <129318.rc667245441@nixpkgs.nixlore.dev>
+References: <129318@nixpkgs.nixlore.dev> <129318.rc667245441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129436
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129318#discussion_r685558679
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 23d5366206b9e225e8311ff7755ff310c9c1402b.
+> diff --git a/pkgs/development/libraries/usbredir/default.nix b/pkgs/development/libraries/usbredir/default.nix
+> @@ -1,26 +1,52 @@
+> [...]
+> -  nativeBuildInputs = [ pkg-config ];
+> -  propagatedBuildInputs = [ libusb1 ];
+> +  propagatedBuildInputs = [
+> +    libusb1
+> +  ];
+> +
+> +  dontUseCmakeConfigure = true;
+> +
+
+Removed.
