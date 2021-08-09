@@ -1,16 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: fix a display-manager race condition
-Date: Mon, 09 Aug 2021 01:05:00 +0000
-Message-ID: <133204.c894892081@nixpkgs.nixlore.dev>
-In-Reply-To: <133204@nixpkgs.nixlore.dev>
-References: <133204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: fix cross-OS crosscompilation
+Date: Mon, 09 Aug 2021 01:08:47 +0000
+Message-ID: <133182.merged.1628471327@nixpkgs.nixlore.dev>
+In-Reply-To: <133182@nixpkgs.nixlore.dev>
+References: <133182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133204#issuecomment-894892081
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133182
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-these should probably be here 
-https://github.com/NixOS/nixpkgs/blob/0dde103318090f77ac95ef7fc26fe0cdd00fa0b3/nixos/modules/services/x11/xserver.nix#L684
+Merged into master as d63e4e2367bd53089d51673236289468b0256daa.
