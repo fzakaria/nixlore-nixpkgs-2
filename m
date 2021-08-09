@@ -1,17 +1,33 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tpm2-tss is unable to access the tabrmd loader
-Date: Mon, 09 Aug 2021 18:59:57 +0000
-Message-ID: <133248.c895463649@nixpkgs.nixlore.dev>
-In-Reply-To: <133248@nixpkgs.nixlore.dev>
-References: <133248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: 1.53.0 -> 1.54.0
+Date: Mon, 09 Aug 2021 19:11:07 +0000
+Message-ID: <133284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133248#issuecomment-895463649
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133284
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I patched the tpm2-tss because when using tpm2 as a library, the modules would not be added up in the dlopen load path which would break modules loading.
+###### Motivation for this change
 
-A couple more details here: https://github.com/NixOS/nixpkgs/pull/114080
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133284
+base-commit: be0b03e5a890458385ee09a1410f9f516ece40bd
