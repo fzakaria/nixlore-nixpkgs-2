@@ -1,15 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sdk-cpp: fix cross-OS crosscompilation
-Date: Mon, 09 Aug 2021 01:08:47 +0000
-Message-ID: <133182.merged.1628471327@nixpkgs.nixlore.dev>
-In-Reply-To: <133182@nixpkgs.nixlore.dev>
-References: <133182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: fix a display-manager race condition
+Date: Mon, 09 Aug 2021 01:09:44 +0000
+Message-ID: <133204.c894893566@nixpkgs.nixlore.dev>
+In-Reply-To: <133204@nixpkgs.nixlore.dev>
+References: <133204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133182
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133204#issuecomment-894893566
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d63e4e2367bd53089d51673236289468b0256daa.
+checked a couple of display manager packages on arch and they have
+
+sddm
+```
+Conflicts=getty@tty1.service
+After=systemd-user-sessions.service getty@tty1.service plymouth-quit.service systemd-logind.service
+```
+
+lightdm
+```
+Conflicts=getty@tty1.service
+After=getty@tty1.service systemd-user-sessions.service plymouth-quit.service acpid.service
+```
+
+so only the after should be needed
+
+could you try just adding `systemd-user-sessions.service`?
