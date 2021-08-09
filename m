@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] operator-sdk: 1.5.0 -> 1.10.0
-Date: Mon, 09 Aug 2021 10:06:54 +0000
-Message-ID: <133238.rc685066047@nixpkgs.nixlore.dev>
-In-Reply-To: <133238.patch.25b3ef5ab7c7@nixpkgs.nixlore.dev>
-References: <133238@nixpkgs.nixlore.dev> <133238.patch.25b3ef5ab7c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyupgrade: 2.23.1 -> 2.23.3
+Date: Mon, 09 Aug 2021 10:07:56 +0000
+Message-ID: <133236.merged.1628503676@nixpkgs.nixlore.dev>
+In-Reply-To: <133236@nixpkgs.nixlore.dev>
+References: <133236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133238#discussion_r685066047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133236
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/operator-sdk/default.nix b/pkgs/development/tools/operator-sdk/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
-> +  version = "1.10.0";
->  
->    src = fetchFromGitHub {
->      owner = "operator-framework";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-95fTfUKoknGBIoc/ALd5w9X89Tl9DBxapl9EgWENsa0=";
-> +    sha256 = "sha256:1qvwk2gyawa3ihi5zqynrimxf426x22kplr3gdb91m9bx9dwqs3v";
-
-```suggestion
-    sha256 = "1qvwk2gyawa3ihi5zqynrimxf426x22kplr3gdb91m9bx9dwqs3v";
-```
+Merged into master as 677fcf386c8344a0c1bd27c480f05c9d9b31f31a.
