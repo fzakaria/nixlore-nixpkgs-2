@@ -1,23 +1,58 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firefox: 90.0.2 -> 91.0; firefox-esr-91: init at 91.0esr; firefox-bin: 90.0.2 -> 91.0
-Date: Mon, 09 Aug 2021 10:02:16 +0000
-Message-ID: <133245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefox: 90.0.2 -> 91.0
+Date: Mon, 09 Aug 2021 10:02:17 +0000
+Message-ID: <133245.patch.e5c09425317c@nixpkgs.nixlore.dev>
+In-Reply-To: <133245@nixpkgs.nixlore.dev>
+References: <133245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133245/commits/e5c09425317c1df3457e23f1475f82949fdf6781
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.mozilla.org/en-US/firefox/91.0beta/releasenotes/
-
-###### Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133245
-base-commit: 2995a644bfa2a6825a11ad49c2ed0e8b8c654252
+ pkgs/applications/networking/browsers/firefox/common.nix   | 4 ++--
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index c7632ad338db..514447931f38 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -8,7 +8,7 @@
+ , yasm, libGLU, libGL, sqlite, unzip, makeWrapper
+ , hunspell, libevent, libstartup_notification
+ , libvpx_1_8
+-, icu67, libpng, jemalloc, glib, pciutils
++, icu69, libpng, jemalloc, glib, pciutils
+ , autoconf213, which, gnused, rustPackages, rustPackages_1_45
+ , rust-cbindgen, nodejs, nasm, fetchpatch
+ , gnum4
+@@ -173,7 +173,7 @@ buildStdenv.mkDerivation ({
+     xorg.libXext
+     libevent libstartup_notification /* cairo */
+     libpng jemalloc glib
+-    nasm icu67 libvpx_1_8
++    nasm icu69 libvpx_1_8
+     # >= 66 requires nasm for the AV1 lib dav1d
+     # yasm can potentially be removed in future versions
+     # https://bugzilla.mozilla.org/show_bug.cgi?id=1501796
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 109c757c15f1..2fd79a2a4530 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "90.0.2";
++    ffversion = "91.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "4fda0b1e666fb0b1d846708fad2b48a5b53d48e7fc2a5da1f234b5b839c55265b41f6509e6b506d5e8a7455f816dfa5ab538589bc9e83b7e3846f0f72210513e";
++      sha512 = "a02486a3996570e0cc815e92c98890bca1d27ce0018c2ee3d4bff9a6e54dbc8f5926fea8b5864f208e15389d631685b2add1e4e9e51146e40224d16d5c02f730";
+     };
+ 
+     meta = {
