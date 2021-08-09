@@ -1,30 +1,27 @@
-From: "Matthias C. M. Troffaes" <matthias.troffaes@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: remove myself from maintainers
-Date: Mon, 09 Aug 2021 09:13:53 +0000
-Message-ID: <133243.patch.de5a1390bdb9@nixpkgs.nixlore.dev>
-In-Reply-To: <133243@nixpkgs.nixlore.dev>
-References: <133243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emscripten: 2.0.10 -> 2.0.26
+Date: Mon, 09 Aug 2021 09:19:41 +0000
+Message-ID: <133217.rc685035955@nixpkgs.nixlore.dev>
+In-Reply-To: <133217.patch.691464d1209f@nixpkgs.nixlore.dev>
+References: <133217@nixpkgs.nixlore.dev> <133217.patch.691464d1209f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133243/commits/de5a1390bdb9b6e4fb1d385dcfade28f52225634
-X-GitHub-Login: mcmtroffaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217#discussion_r685035955
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wolfssl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+> @@ -1,17 +1,17 @@
+> [...]
+>    pname = "emscripten";
+> -  version = "2.0.10";
+> +  version = "2.0.26";
+>  
+>    llvmEnv = symlinkJoin {
+>      name = "emscripten-llvm-${version}";
+> -    paths = with llvmPackages_11; [ clang-unwrapped lld llvm ];
+> +    paths = with llvmPackages_13; [ clang-unwrapped clang-unwrapped.lib lld llvm ];
 
-diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
-index f4bfa96a6ffc..d696961a4eb0 100644
---- a/pkgs/development/libraries/wolfssl/default.nix
-+++ b/pkgs/development/libraries/wolfssl/default.nix
-@@ -48,6 +48,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.wolfssl.com/";
-     platforms = platforms.all;
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ fab mcmtroffaes ];
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+Maybe we should use llvmPackages and override it.
