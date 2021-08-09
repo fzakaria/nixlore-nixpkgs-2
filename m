@@ -1,42 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zeroconf: 0.33.4 -> 0.34.3
-Date: Mon, 09 Aug 2021 19:32:54 +0000
-Message-ID: <133229.c895485260@nixpkgs.nixlore.dev>
-In-Reply-To: <133229@nixpkgs.nixlore.dev>
-References: <133229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 5.13.7 -> 5.13.9
+Date: Mon, 09 Aug 2021 19:33:24 +0000
+Message-ID: <133286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133229#issuecomment-895485260
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133286
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build on macos 10.15:
-```
-tests/test_core.py::test_open_close_twice_from_async
-  /nix/store/2yl2grx71p46zyf62g46sy07c9g8bnm7-python3.8-pytest-6.2.4/lib/python3.8/site-packages/_pytest/unraisableexception.py:78: PytestUnraisableExceptionWarning: Exception ignored in: <coroutine object AsyncEngine._async_setup at 0x10598bec0>
-  
-  Traceback (most recent call last):
-    File "/nix/store/vxgnw3468p06jb6n98wfsbiwz1q2xxhc-python3-3.8.11/lib/python3.8/asyncio/base_events.py", line 1349, in create_datagram_endpoint
-      await waiter
-  GeneratorExit
-  
-  During handling of the above exception, another exception occurred:
-  
-  Traceback (most recent call last):
-    File "/private/tmp/nix-build-python3.8-zeroconf-0.34.3.drv-0/source/zeroconf/_core.py", line 136, in _async_setup
-      await self._async_create_endpoints()
-    File "/private/tmp/nix-build-python3.8-zeroconf-0.34.3.drv-0/source/zeroconf/_core.py", line 161, in _async_create_endpoints
-      transport, protocol = await loop.create_datagram_endpoint(lambda: AsyncListener(self.zc), sock=s)
-    File "/nix/store/vxgnw3468p06jb6n98wfsbiwz1q2xxhc-python3-3.8.11/lib/python3.8/asyncio/base_events.py", line 1351, in create_datagram_endpoint
-      transport.close()
-    File "/nix/store/vxgnw3468p06jb6n98wfsbiwz1q2xxhc-python3-3.8.11/lib/python3.8/asyncio/selector_events.py", line 692, in close
-      self._loop.call_soon(self._call_connection_lost, None)
-    File "/nix/store/vxgnw3468p06jb6n98wfsbiwz1q2xxhc-python3-3.8.11/lib/python3.8/asyncio/base_events.py", line 719, in call_soon
-      self._check_closed()
-    File "/nix/store/vxgnw3468p06jb6n98wfsbiwz1q2xxhc-python3-3.8.11/lib/python3.8/asyncio/base_events.py", line 508, in _check_closed
-      raise RuntimeError('Event loop is closed')
-  RuntimeError: Event loop is closed
-```
-many tests failing this way.
+###### Motivation for this change
+Upstream update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133286
+base-commit: 7b554c947764b14cec5d6b839a6d52666190e223
