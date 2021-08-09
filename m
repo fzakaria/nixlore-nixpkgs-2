@@ -1,58 +1,124 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] firefox: 90.0.2 -> 91.0
-Date: Mon, 09 Aug 2021 10:02:17 +0000
-Message-ID: <133245.patch.e5c09425317c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] firefox-esr-91: init at 91.0esr
+Date: Mon, 09 Aug 2021 10:02:18 +0000
+Message-ID: <133245.patch.d5f7fc95a9ec@nixpkgs.nixlore.dev>
 In-Reply-To: <133245@nixpkgs.nixlore.dev>
 References: <133245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133245/commits/e5c09425317c1df3457e23f1475f82949fdf6781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133245/commits/d5f7fc95a9ec5798618d10fd04a3ef91aa08de76
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/firefox/common.nix   | 4 ++--
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ nixos/tests/all-tests.nix                     |  5 ++--
+ nixos/tests/firefox.nix                       |  9 +++---
+ .../networking/browsers/firefox/packages.nix  | 28 ++++++++++++++++++-
+ pkgs/top-level/all-packages.nix               |  3 ++
+ 4 files changed, 38 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index c7632ad338db..514447931f38 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -8,7 +8,7 @@
- , yasm, libGLU, libGL, sqlite, unzip, makeWrapper
- , hunspell, libevent, libstartup_notification
- , libvpx_1_8
--, icu67, libpng, jemalloc, glib, pciutils
-+, icu69, libpng, jemalloc, glib, pciutils
- , autoconf213, which, gnused, rustPackages, rustPackages_1_45
- , rust-cbindgen, nodejs, nasm, fetchpatch
- , gnum4
-@@ -173,7 +173,7 @@ buildStdenv.mkDerivation ({
-     xorg.libXext
-     libevent libstartup_notification /* cairo */
-     libpng jemalloc glib
--    nasm icu67 libvpx_1_8
-+    nasm icu69 libvpx_1_8
-     # >= 66 requires nasm for the AV1 lib dav1d
-     # yasm can potentially be removed in future versions
-     # https://bugzilla.mozilla.org/show_bug.cgi?id=1501796
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index dd9390e382b3..e94259d07cad 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -126,8 +126,9 @@ in
+   fancontrol = handleTest ./fancontrol.nix {};
+   fcitx = handleTest ./fcitx {};
+   ferm = handleTest ./ferm.nix {};
+-  firefox = handleTest ./firefox.nix {};
+-  firefox-esr = handleTest ./firefox.nix { esr = true; };
++  firefox = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox; };
++  firefox-esr-78 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-78; };
++  firefox-esr-91 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-91; };
+   firejail = handleTest ./firejail.nix {};
+   firewall = handleTest ./firewall.nix {};
+   fish = handleTest ./fish.nix {};
+diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
+index 2e27ac302af5..4ad45c022407 100644
+--- a/nixos/tests/firefox.nix
++++ b/nixos/tests/firefox.nix
+@@ -1,4 +1,4 @@
+-import ./make-test-python.nix ({ pkgs, esr ? false, ... }: {
++import ./make-test-python.nix ({ pkgs, firefoxPackage, ... }: {
+   name = "firefox";
+   meta = with pkgs.lib.maintainers; {
+     maintainers = [ eelco shlevy ];
+@@ -8,9 +8,10 @@ import ./make-test-python.nix ({ pkgs, esr ? false, ... }: {
+     { pkgs, ... }:
+ 
+     { imports = [ ./common/x11.nix ];
+-      environment.systemPackages =
+-        (if esr then [ pkgs.firefox-esr ] else [ pkgs.firefox ])
+-        ++ [ pkgs.xdotool ];
++      environment.systemPackages = [
++        firefoxPackage
++        pkgs.xdotool
++      ];
+ 
+       # Need some more memory to record audio.
+       virtualisation.memorySize = "500";
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 109c757c15f1..2fd79a2a4530 100644
+index 2fd79a2a4530..33186ccba471 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "90.0.2";
-+    ffversion = "91.0";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "4fda0b1e666fb0b1d846708fad2b48a5b53d48e7fc2a5da1f234b5b839c55265b41f6509e6b506d5e8a7455f816dfa5ab538589bc9e83b7e3846f0f72210513e";
-+      sha512 = "a02486a3996570e0cc815e92c98890bca1d27ce0018c2ee3d4bff9a6e54dbc8f5926fea8b5864f208e15389d631685b2add1e4e9e51146e40224d16d5c02f730";
+@@ -31,6 +31,32 @@ rec {
      };
+   };
  
-     meta = {
++  firefox-esr-91 = common rec {
++    pname = "firefox-esr";
++    ffversion = "91.0esr";
++    src = fetchurl {
++      url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
++      sha512 = "e518e1536094a1da44eb45b3b0f3adc1b5532f17da2dbcc994715419ec4fcec40574fdf633349a8e5de6382942f5706757a35f1b96b11de4754855b9cf7946ae";
++    };
++
++    meta = {
++      description = "A web browser built from Firefox Extended Support Release source tree";
++      homepage = "http://www.mozilla.com/en-US/firefox/";
++      maintainers = with lib.maintainers; [ hexa ];
++      platforms = lib.platforms.unix;
++      badPlatforms = lib.platforms.darwin;
++      broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
++                                             # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
++      license = lib.licenses.mpl20;
++    };
++    tests = [ nixosTests.firefox-esr-91 ];
++    updateScript = callPackage ./update.nix {
++      attrPath = "firefox-esr-91-unwrapped";
++      versionSuffix = "esr";
++      versionKey = "ffversion";
++    };
++  };
++
+   firefox-esr-78 = common rec {
+     pname = "firefox-esr";
+     ffversion = "78.12.0esr";
+@@ -49,7 +75,7 @@ rec {
+                                              # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
+       license = lib.licenses.mpl20;
+     };
+-    tests = [ nixosTests.firefox-esr ];
++    tests = [ nixosTests.firefox-esr-78 ];
+     updateScript = callPackage ./update.nix {
+       attrPath = "firefox-esr-78-unwrapped";
+       versionSuffix = "esr";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5af6ed97f140..e58d6a08c5e6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24439,9 +24439,12 @@ with pkgs;
+ 
+   firefox-unwrapped = firefoxPackages.firefox;
+   firefox-esr-78-unwrapped = firefoxPackages.firefox-esr-78;
++  firefox-esr-91-unwrapped = firefoxPackages.firefox-esr-91;
+   firefox = wrapFirefox firefox-unwrapped { };
+   firefox-wayland = wrapFirefox firefox-unwrapped { forceWayland = true; };
++  firefox-esr-wayland = wrapFirefox firefox-esr-91-unwrapped { forceWayland = true; };
+   firefox-esr-78 = wrapFirefox firefox-esr-78-unwrapped { };
++  firefox-esr-91 = wrapFirefox firefox-esr-91-unwrapped { };
+   firefox-esr = firefox-esr-78;
+ 
+   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
