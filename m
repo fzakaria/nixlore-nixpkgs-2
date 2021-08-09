@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] binutils: apply R_ARM_COPY.patch only when cross-compiling to armv7l
-Date: Sun, 08 Aug 2021 22:11:30 +0000
-Message-ID: <131554.merged.1628460690@nixpkgs.nixlore.dev>
-In-Reply-To: <131554@nixpkgs.nixlore.dev>
-References: <131554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polymake: 3.2.rc4 -> 4.4
+Date: Mon, 09 Aug 2021 00:09:10 +0000
+Message-ID: <131493.rc684849732@nixpkgs.nixlore.dev>
+In-Reply-To: <131493.rc682618728@nixpkgs.nixlore.dev>
+References: <131493@nixpkgs.nixlore.dev> <131493.rc682618728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131554
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131493#discussion_r684849732
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 9d5f7324c281905c114975e193357f40c9d345a0.
+> diff --git a/pkgs/applications/science/math/polymake/default.nix b/pkgs/applications/science/math/polymake/default.nix
+> @@ -1,27 +1,32 @@
+> [...]
+> -, ant, openjdk
+> +, ninja, ant, openjdk
+>  , perlPackages
+>  , makeWrapper
+>  }:
+>  
+> +# polymake compiles its own version of sympol and atint because we
+> +# don't have those packages. other missing optional dependencies:
+
+Sure, I will try to package those as soon as I have some free time to do so. Thanks for merging!
