@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python38: 3.8.9 -> 3.8.10
-Date: Mon, 09 Aug 2021 12:06:18 +0000
-Message-ID: <133252.patch.02e3a73813a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python39: 3.9.4 -> 3.9.5
+Date: Mon, 09 Aug 2021 12:06:19 +0000
+Message-ID: <133252.patch.d8fa6239c76f@nixpkgs.nixlore.dev>
 In-Reply-To: <133252@nixpkgs.nixlore.dev>
 References: <133252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133252/commits/02e3a73813a7389708ac5138fb4f229f506ac647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133252/commits/d8fa6239c76fdafcbe4b9c04812e21c060babb27
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3898eb189762f5e83ed4b617c58711ceae29e9fa)
+(cherry picked from commit 7ca18ab93f802dead800d76e3913eda1a8bbc705)
 ---
  pkgs/development/interpreters/python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 328ed715baee..d013f1323fab 100644
+index d013f1323fab..35872de2dcfe 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -120,10 +120,10 @@ with pkgs;
-       sourceVersion = {
-         major = "3";
-         minor = "8";
--        patch = "9";
-+        patch = "10";
-         suffix = "";
-       };
--      sha256 = "XjkfPsRdopVEGcqwvq79i+OIlepc4zV3w+wUlAxLlXI=";
-+      sha256 = "1n8rjb3jn0j8dvi1qn94rxayc9rh982d8wgkrjy41n1x15k4mwka";
+@@ -179,10 +179,10 @@ in {
+     sourceVersion = {
+       major = "3";
+       minor = "9";
+-      patch = "4";
++      patch = "5";
+       suffix = "";
      };
+-    sha256 = "Sw5mRKdvjfhkriSsUApRu/aL0Jj2oXPifTthzcqaoTQ=";
++    sha256 = "10vdf46q5ldnzkprm8pldvr5a9hrdpxjv7mpzgdw6vj3cl318nhc";
+     inherit (darwin) configd;
+     inherit passthruFun;
    };
- 
