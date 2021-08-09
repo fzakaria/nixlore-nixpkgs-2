@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherlock: init at 0.14.0
-Date: Mon, 09 Aug 2021 09:36:09 +0000
-Message-ID: <133224.r725186542@nixpkgs.nixlore.dev>
-In-Reply-To: <133224@nixpkgs.nixlore.dev>
-References: <133224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enchant: Add nuspell support
+Date: Mon, 09 Aug 2021 09:37:08 +0000
+Message-ID: <133205.c895084666@nixpkgs.nixlore.dev>
+In-Reply-To: <133205@nixpkgs.nixlore.dev>
+References: <133205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133224#pullrequestreview-725186542
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133205#issuecomment-895084666
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+- Do we want to keep hunspell now when nuspell is supposed to support its files?
+- Did you check that this does not cause linking issues for stuff linking to enchant like aspell/hspell did?
