@@ -1,36 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/44] python3Packages.google-cloud-bigtable: 2.2.0 -> 2.3.3
-Date: Mon, 09 Aug 2021 21:47:15 +0000
-Message-ID: <133298.patch.394634b152ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/44] python3Packages.google-cloud-container: 2.4.1 -> 2.7.1
+Date: Mon, 09 Aug 2021 21:47:16 +0000
+Message-ID: <133298.patch.251b1c74786b@nixpkgs.nixlore.dev>
 In-Reply-To: <133298@nixpkgs.nixlore.dev>
 References: <133298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133298/commits/394634b152ee1073be8d76ad24ad38518e021ad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133298/commits/251b1c74786b740348fedc4b28a049c348af6968
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-bigtable/default.nix          | 4 ++--
+ .../python-modules/google-cloud-container/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigtable/default.nix b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-index f7eb9a51a8a3..1fa5388a2e42 100644
---- a/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
+diff --git a/pkgs/development/python-modules/google-cloud-container/default.nix b/pkgs/development/python-modules/google-cloud-container/default.nix
+index 095e0a84479e..7207d1c1e980 100644
+--- a/pkgs/development/python-modules/google-cloud-container/default.nix
++++ b/pkgs/development/python-modules/google-cloud-container/default.nix
 @@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-bigtable";
--  version = "2.2.0";
-+  version = "2.3.3";
+   pname = "google-cloud-container";
+-  version = "2.4.1";
++  version = "2.7.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-89fXmr3jHTtp8QOMFeueJwslHJ7Q6srQ/Kxsp0mLlKU=";
-+    sha256 = "sha256-4rMnGnDQtuu55mzrYkeJjrU0ykQXd+pOYAw2yVcqJAQ=";
+-    sha256 = "e7d93ca399dd6fb5fd0f99190248531c9c583d1a85e7cd2c9ee485495459ee78";
++    sha256 = "sha256-nMUMGFU383TC7cXkj6EHaEe4HHS5NzcLBIxp1xgWUzg=";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ google-api-core grpc_google_iam_v1 libcst proto-plus ];
