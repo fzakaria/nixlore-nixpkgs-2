@@ -1,36 +1,51 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-bin: fix parameter of updateScript
-Date: Mon, 09 Aug 2021 10:16:39 +0000
-Message-ID: <133246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-bin: fix parameter of updateScript
+Date: Mon, 09 Aug 2021 10:16:40 +0000
+Message-ID: <133246.patch.732b2f8759f3@nixpkgs.nixlore.dev>
+In-Reply-To: <133246@nixpkgs.nixlore.dev>
+References: <133246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133246/commits/732b2f8759f3f85ed7beba6f371abc15a2b4ad6e
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`name` is replaced to `pname` and `version` by e4e631ebb81da8b76f9159736b63c727c05aa4db.  This breaks the update script. Fixing it.
-Reported in #133245.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133246
-base-commit: ea69eace670e3d4dc35977d22a70b7df402e966b
+ pkgs/applications/networking/browsers/firefox-bin/default.nix | 2 +-
+ pkgs/applications/networking/browsers/firefox-bin/update.nix  | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index 9f4923a7ec5f..e8d061bbfc31 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -187,7 +187,7 @@ stdenv.mkDerivation {
+   # update with:
+   # $ nix-shell maintainers/scripts/update.nix --argstr package firefox-bin-unwrapped
+   passthru.updateScript = import ./update.nix {
+-    inherit pname version channel writeScript xidel coreutils gnused gnugrep gnupg curl runtimeShell;
++    inherit pname channel writeScript xidel coreutils gnused gnugrep gnupg curl runtimeShell;
+     baseUrl =
+       if channel == "devedition"
+         then "http://archive.mozilla.org/pub/devedition/releases/"
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/update.nix b/pkgs/applications/networking/browsers/firefox-bin/update.nix
+index a2fdb82ffec0..e5284c4097c9 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/update.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/update.nix
+@@ -1,4 +1,4 @@
+-{ name
++{ pname
+ , channel
+ , writeScript
+ , xidel
+@@ -17,7 +17,7 @@ let
+   isBeta =
+     channel != "release";
+ 
+-in writeScript "update-${name}" ''
++in writeScript "update-${pname}" ''
+   #!${runtimeShell}
+   PATH=${coreutils}/bin:${gnused}/bin:${gnugrep}/bin:${xidel}/bin:${curl}/bin:${gnupg}/bin
+   set -eux
