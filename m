@@ -1,15 +1,65 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-requests: 2.25.1 -> 2.25.6
-Date: Mon, 09 Aug 2021 09:46:12 +0000
-Message-ID: <133227.merged.1628502372@nixpkgs.nixlore.dev>
-In-Reply-To: <133227@nixpkgs.nixlore.dev>
-References: <133227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zeroconf: 0.33.4 -> 0.34.3
+Date: Mon, 09 Aug 2021 09:46:31 +0000
+Message-ID: <133229.c895089820@nixpkgs.nixlore.dev>
+In-Reply-To: <133229@nixpkgs.nixlore.dev>
+References: <133229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133227
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133229#issuecomment-895089820
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 128d3cd996bf39107dac4d658f402fa224012a9b.
+Result of `nixpkgs-review pr 133229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- octoprint
+
+  43 packages built:
+
+- calibre
+- catt
+- cinnamon.warpinator
+- cura
+- curaLulzbot
+- dpt-rp1-py
+- esphome
+- expliot
+- gnomecast
+- home-assistant
+- home-assistant-cli
+- mkchromecast
+- platformio
+- python38Packages.PyChromecast
+- python38Packages.aioesphomeapi
+- python38Packages.aiohomekit
+- python38Packages.boschshcpy
+- python38Packages.devolo-home-control-api
+- python38Packages.hap-python
+- python38Packages.libpurecool
+- python38Packages.libsoundtouch
+- python38Packages.netdisco
+- python38Packages.openwebifpy
+- python38Packages.pyatv
+- python38Packages.python-miio
+- python38Packages.pyvizio
+- python38Packages.webthing
+- python38Packages.zeroconf
+- python39Packages.PyChromecast
+- python39Packages.aioesphomeapi
+- python39Packages.aiohomekit
+- python39Packages.boschshcpy
+- python39Packages.devolo-home-control-api
+- python39Packages.hap-python
+- python39Packages.libpurecool
+- python39Packages.libsoundtouch
+- python39Packages.netdisco
+- python39Packages.openwebifpy
+- python39Packages.pyatv
+- python39Packages.python-miio
+- python39Packages.pyvizio
+- python39Packages.webthing
+- python39Packages.zeroconf
