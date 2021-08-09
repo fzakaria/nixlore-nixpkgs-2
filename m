@@ -1,26 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libint: cmake build and SSE
-Date: Mon, 09 Aug 2021 13:19:20 +0000
-Message-ID: <133258.rc685185074@nixpkgs.nixlore.dev>
-In-Reply-To: <133258.patch.2fef603ef397@nixpkgs.nixlore.dev>
-References: <133258@nixpkgs.nixlore.dev> <133258.patch.2fef603ef397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroad: 0.0.24b -> 0.0.25
+Date: Mon, 09 Aug 2021 13:20:12 +0000
+Message-ID: <133249.c895216725@nixpkgs.nixlore.dev>
+In-Reply-To: <133249@nixpkgs.nixlore.dev>
+References: <133249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133258#discussion_r685185074
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133249#issuecomment-895216725
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
-> @@ -1,6 +1,6 @@
->  { lib, stdenv, fetchFromGitHub, autoconf, automake, libtool
-> -, python3, perl, gmpxx, mpfr, boost, eigen, gfortran
-> -, enableFMA ? false
-> +, python3, perl, gmpxx, mpfr, boost, eigen, gfortran, cmake, ninja
-> +, enableFMA ? false, enableAVX ? false
-
-```suggestion
-, enableFMA ? false, enableAVX ? stdenv.hostPlatform.avxSupport
-```
-is maybe a better default ?
+Superseded by #133251.
