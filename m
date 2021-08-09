@@ -1,77 +1,15 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimix-gtk-themes: 2021-04-25 -> 2021-08-09
-Date: Mon, 09 Aug 2021 15:59:15 +0000
-Message-ID: <133270.patch.5fb27d46d987@nixpkgs.nixlore.dev>
-In-Reply-To: <133270@nixpkgs.nixlore.dev>
-References: <133270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaudec: 0.2.4 -> 0.3.4
+Date: Mon, 09 Aug 2021 16:01:20 +0000
+Message-ID: <133241.merged.1628524880@nixpkgs.nixlore.dev>
+In-Reply-To: <133241@nixpkgs.nixlore.dev>
+References: <133241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133270/commits/5fb27d46d987fe996fcdc64b058b938828cf508c
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133241
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/vimix/default.nix | 24 +++++++++++++++++++-----
- pkgs/top-level/all-packages.nix    |  4 +++-
- 2 files changed, 22 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/data/themes/vimix/default.nix b/pkgs/data/themes/vimix/default.nix
-index 1694063e4fef..5f08f2c445db 100644
---- a/pkgs/data/themes/vimix/default.nix
-+++ b/pkgs/data/themes/vimix/default.nix
-@@ -1,19 +1,33 @@
--{ lib, stdenv, fetchFromGitHub, gtk_engines, gtk-engine-murrine }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, gnome-shell
-+, gtk-engine-murrine
-+, gtk_engines
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "vimix-gtk-themes";
--  version = "2021-04-25";
-+  version = "2021-08-09";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    sha256 = "0ak763vs27h5z2pgcqpz1g1hypn5gl0p0ylffawc9zdi1wp2mpxb";
-+    sha256 = "0j6sq7z4zqc9q4hqcq4y9vh4qpgl0v1i353l6rcd6bh1r594rwjm";
-   };
- 
--  buildInputs = [ gtk_engines ];
-+  nativeBuildInputs = [
-+    gnome-shell  # needed to determine the gnome-shell version
-+  ];
- 
--  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+  buildInputs = [
-+    gtk_engines
-+  ];
-+
-+  propagatedUserEnvPkgs = [
-+    gtk-engine-murrine
-+  ];
- 
-   installPhase = ''
-     runHook preInstall
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 69b72f4895aa..7758d20e941d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23111,7 +23111,9 @@ with pkgs;
- 
-   victor-mono = callPackage ../data/fonts/victor-mono { };
- 
--  vimix-gtk-themes = callPackage ../data/themes/vimix {};
-+  vimix-gtk-themes = callPackage ../data/themes/vimix {
-+    inherit (gnome) gnome-shell;
-+  };
- 
-   vistafonts = callPackage ../data/fonts/vista-fonts { };
- 
+Merged into master as 11ce8e0760a9206013b4f02a35332a51568c0063.
