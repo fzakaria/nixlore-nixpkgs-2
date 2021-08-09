@@ -1,36 +1,38 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdcc: honour dontStrip
-Date: Mon, 09 Aug 2021 20:14:15 +0000
-Message-ID: <133291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdcc: honour dontStrip
+Date: Mon, 09 Aug 2021 20:14:16 +0000
+Message-ID: <133291.patch.12e3001dadb1@nixpkgs.nixlore.dev>
+In-Reply-To: <133291@nixpkgs.nixlore.dev>
+References: <133291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133291/commits/12e3001dadb1f08db7ec13ba232894d3874964eb
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-sdcc crashes when compiling https://github.com/emmebrusa/TSDZ2-Smart-EBike-1
-on Linux, and this helps diagnose such problems.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+even with 'dontStrip', the sdcc binary was stipped anyway.
+specifying STRIP=none will convince ./configure to use 'none'
+as the strip tool, which 'make install' conveniently ignores.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133291
-base-commit: 7b554c947764b14cec5d6b839a6d52666190e223
+ pkgs/development/compilers/sdcc/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/compilers/sdcc/default.nix b/pkgs/development/compilers/sdcc/default.nix
+index d0ebb57920bc..28a461b09883 100644
+--- a/pkgs/development/compilers/sdcc/default.nix
++++ b/pkgs/development/compilers/sdcc/default.nix
+@@ -23,6 +23,12 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = map (f: "--disable-${f}-port") excludedPorts;
+ 
++  preConfigure = ''
++    if test -n "''${dontStrip-}"; then
++      export STRIP=none
++    fi
++  '';
++
+   meta = {
+     description = "Small Device C Compiler";
+     longDescription = ''
