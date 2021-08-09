@@ -1,17 +1,20 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus: systemd unit hardening of exporters
-Date: Mon, 09 Aug 2021 10:55:16 +0000
-Message-ID: <133189.c895128030@nixpkgs.nixlore.dev>
-In-Reply-To: <133189@nixpkgs.nixlore.dev>
-References: <133189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: 90.0.2 -> 91.0; firefox-esr-91: init at 91.0esr; firefox-bin: 90.0.2 -> 91.0
+Date: Mon, 09 Aug 2021 10:55:35 +0000
+Message-ID: <133245.c895128190@nixpkgs.nixlore.dev>
+In-Reply-To: <133245@nixpkgs.nixlore.dev>
+References: <133245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133189#issuecomment-895128030
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133245#issuecomment-895128190
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we add AF_UNIX as default instead of adding it to every other exporter?
-
-A Prometheus exporter should not require `AF_UNIX` (or `AF_NETLINK` for wireguard) by default as most exporters only expose a HTTP webpage. I prefer to add it explicitly to make clear which exporter requires it to collect data.
+- [x] nixosTests.firefox
+- [x] nixosTests.firefox-esr-91
+- [x] firefox-wayland (x86_64-linux) tested on sway/pipewire (webcam/audio/youtube)
+  - todo: reboot → screenshare
+- [x] firefox-unwrapped (aarch64-linux) built
+- [x] firefox-esr-91 (x86_64-linux)
