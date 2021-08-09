@@ -1,17 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [WIP] fragments: init at 2.0-unstable
-Date: Mon, 09 Aug 2021 13:02:04 +0000
-Message-ID: <132819.c895203065@nixpkgs.nixlore.dev>
-In-Reply-To: <132819@nixpkgs.nixlore.dev>
-References: <132819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.better-mouse-mode: fixed broken install path
+Date: Mon, 09 Aug 2021 14:14:41 +0000
+Message-ID: <132795.merged.1628518481@nixpkgs.nixlore.dev>
+In-Reply-To: <132795@nixpkgs.nixlore.dev>
+References: <132795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132819#issuecomment-895203065
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132795
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![2021-08-09-145452_grim](https://user-images.githubusercontent.com/757752/128710286-8f22905d-60e7-4c80-9428-7428e33ce548.png)
-
-Got it to compile and run successfully :) Now I'll have to figure out which dependencies are still required ...
+Merged into master as 7c23b4a5bcfd32cd8cfd9ec3f36907e9258d57d3.
