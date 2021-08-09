@@ -1,36 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/44] python3Packages.google-cloud-speech: 2.4.0 -> 2.6.0
-Date: Mon, 09 Aug 2021 21:47:38 +0000
-Message-ID: <133298.patch.a5f2209a20ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/44] python3Packages.google-cloud-storage: 1.38.0 -> 1.41.1
+Date: Mon, 09 Aug 2021 21:47:39 +0000
+Message-ID: <133298.patch.c0a0401e8aaf@nixpkgs.nixlore.dev>
 In-Reply-To: <133298@nixpkgs.nixlore.dev>
 References: <133298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133298/commits/a5f2209a20aeb2de26187dbda61d2690596817f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133298/commits/c0a0401e8aaff0ea60dd89bd4c7de482e4456333
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-speech/default.nix            | 4 ++--
+ .../python-modules/google-cloud-storage/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-speech/default.nix b/pkgs/development/python-modules/google-cloud-speech/default.nix
-index 8a72a3e006cf..2fab8b995e8c 100644
---- a/pkgs/development/python-modules/google-cloud-speech/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-speech/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
+index 037e96c0e735..c718849ba140 100644
+--- a/pkgs/development/python-modules/google-cloud-storage/default.nix
++++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-speech";
--  version = "2.4.0";
-+  version = "2.6.0";
+   pname = "google-cloud-storage";
+-  version = "1.38.0";
++  version = "1.41.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "991ee0601bc956110e873aee1a74441d66227b10cd581195575435884384f38b";
-+    sha256 = "sha256-NkUgRYoli/ngoyJmuF9/va7Ao5ouw3cxsbwCrSIaOQc=";
+-    sha256 = "162011d66f64b8dc5d7936609a5daf0066cc521231546aea02c126a5559446c4";
++    sha256 = "sha256-qB7MDzgrjkQ3zH8VL3TXfvkXyCgKXRBA9dz70FAseQY=";
    };
  
-   propagatedBuildInputs = [ libcst google-api-core proto-plus ];
+   propagatedBuildInputs = [
