@@ -1,33 +1,37 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ledger-live-desktop: 2.31.1 -> 2.32.2
-Date: Mon, 09 Aug 2021 20:34:26 +0000
-Message-ID: <133292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ledger-live-desktop: 2.31.1 -> 2.32.2
+Date: Mon, 09 Aug 2021 20:34:27 +0000
+Message-ID: <133292.patch.c756b732d40d@nixpkgs.nixlore.dev>
+In-Reply-To: <133292@nixpkgs.nixlore.dev>
+References: <133292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133292/commits/c756b732d40da2a9bc656c3c01fd86ba4effd205
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133292
-base-commit: c217152bc6fbfd52ff7299344d34eb4511518cfe
+ pkgs/applications/blockchains/ledger-live-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+index 6e97c51afce4..4b3ba00fb960 100644
+--- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
++++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+@@ -2,12 +2,12 @@
+ 
+ let
+   pname = "ledger-live-desktop";
+-  version = "2.31.1";
++  version = "2.32.2";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/LedgerHQ/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
+-    sha256 = "0cxf4i58l0kg9c13j7mf0w5ijrkkf9z1375vn6xghd0r8g5hvws5";
++    sha256 = "14agkl6xf0f9s5qldla6p6kzl8zlx61q5m8qy63lq215hrzh9d50";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
