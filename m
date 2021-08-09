@@ -1,38 +1,28 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marwaita: 10.0 -> 10.2
-Date: Mon, 09 Aug 2021 15:40:42 +0000
-Message-ID: <133268.patch.29850a46838e@nixpkgs.nixlore.dev>
-In-Reply-To: <133268@nixpkgs.nixlore.dev>
-References: <133268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emscripten: 2.0.10 -> 2.0.26
+Date: Mon, 09 Aug 2021 15:41:11 +0000
+Message-ID: <133217.rc685307421@nixpkgs.nixlore.dev>
+In-Reply-To: <133217.rc685157165@nixpkgs.nixlore.dev>
+References: <133217@nixpkgs.nixlore.dev> <133217.rc685157165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133268/commits/29850a46838eb46287bf003086cd08feee5e3d14
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217#discussion_r685307421
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/marwaita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+> @@ -1,17 +1,17 @@
+> [...]
+>    pname = "emscripten";
+> -  version = "2.0.10";
+> +  version = "2.0.26";
+>  
+>    llvmEnv = symlinkJoin {
+>      name = "emscripten-llvm-${version}";
+> -    paths = with llvmPackages_11; [ clang-unwrapped lld llvm ];
+> +    paths = with llvmPackages; [ clang-unwrapped clang-unwrapped.lib lld llvm ];
 
-diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
-index cdb7b4ed6e05..34f49955764b 100644
---- a/pkgs/data/themes/marwaita/default.nix
-+++ b/pkgs/data/themes/marwaita/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "marwaita";
--  version = "10.0";
-+  version = "10.2";
- 
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
-     repo = pname;
-     rev = version;
--    sha256 = "19xy6p3v4jqpw448ywmx1i6mbjpy06qa1rdwkdpxdlhf45fbdacr";
-+    sha256 = "09xh7yhnc7szk171n0qgr52xr7sw9qq4cb7qwrkhf0184idf0pik";
-   };
- 
-   buildInputs = [
+It is still pinned as `llvmPackages = llvmPackages_13;` in `all-packages.nix`...
+I don't care where it's pinned, but Sandro requested this change.
