@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblouis: 3.17.0 -> 3.18.0
-Date: Sun, 08 Aug 2021 19:43:06 +0000
-Message-ID: <126160.merged.1628451786@nixpkgs.nixlore.dev>
-In-Reply-To: <126160@nixpkgs.nixlore.dev>
-References: <126160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] Darwin stdenv bump LLVM to 11
+Date: Mon, 09 Aug 2021 01:48:58 +0000
+Message-ID: <126411.rc684865648@nixpkgs.nixlore.dev>
+In-Reply-To: <126411.patch.0cc7659ea970@nixpkgs.nixlore.dev>
+References: <126411@nixpkgs.nixlore.dev> <126411.patch.0cc7659ea970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126160
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#discussion_r684865648
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa590231aa0d3e15022eabfeacb82bf7e488e4d0.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19471,6 +19471,8 @@ in
+>    };
+>  
+>    pulseaudio = callPackage ../servers/pulseaudio ({
+> +    inherit (darwin) Libc;
+> +    inherit (darwin.apple_sdk) sdk;
+
+`darwin.apple_sdk.sdk` doesn't exist on aarch64. I ran into this issue in #131791
