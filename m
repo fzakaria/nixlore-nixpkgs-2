@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chrome-token-signing: 1.1.2-1 -> 1.1.5
-Date: Mon, 09 Aug 2021 15:42:13 +0000
-Message-ID: <133269.patch.f16321aad44d@nixpkgs.nixlore.dev>
-In-Reply-To: <133269@nixpkgs.nixlore.dev>
-References: <133269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.2.10 -> 0.3.2
+Date: Mon, 09 Aug 2021 15:55:51 +0000
+Message-ID: <133250.merged.1628524551@nixpkgs.nixlore.dev>
+In-Reply-To: <133250@nixpkgs.nixlore.dev>
+References: <133250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133269/commits/f16321aad44d10cd45a3ef3453a3e98133d2f145
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133250
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/chrome-token-signing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/chrome-token-signing/default.nix b/pkgs/tools/security/chrome-token-signing/default.nix
-index 5c2e6b4de152..18104aa7710d 100644
---- a/pkgs/tools/security/chrome-token-signing/default.nix
-+++ b/pkgs/tools/security/chrome-token-signing/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "chrome-token-signing";
--  version = "1.1.2-1";
-+  version = "1.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "open-eid";
-     repo = "chrome-token-signing";
-     rev = "v${version}";
--    sha256 = "1vbghy12fjmq4m5l7hisq1ylnzy0rdnnd920xwamjamlx38jj3ln";
-+    sha256 = "sha256-wKy/RVR7jx5AkMJgHXsuV+jlzyfH5nDRggcIUgh2ML4=";
-   };
- 
-   buildInputs = [ qmake pcsclite pkg-config ];
+Merged into master as 23af642fee79c5e756b3e71989b5c85e4c8b066d.
