@@ -1,60 +1,24 @@
-From: "Myaats" <Myaats@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tpm2-tss is unable to access the tabrmd loader
-Date: Mon, 09 Aug 2021 10:46:33 +0000
-Message-ID: <133248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus: systemd unit hardening of exporters
+Date: Mon, 09 Aug 2021 10:50:53 +0000
+Message-ID: <133189.rc685091686@nixpkgs.nixlore.dev>
+In-Reply-To: <133189.rc684848439@nixpkgs.nixlore.dev>
+References: <133189@nixpkgs.nixlore.dev> <133189.rc684848439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133248
-X-GitHub-Login: Myaats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133189#discussion_r685091686
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-tpm2-tss is unable to resolve the tabrmd loader located in the tpm2-abrmd package throwing this error when `TPM2TOOLS_TCTI=tabrmd:bus_name=com.intel.tss2.Tabrmd`
-```
-ERROR:tcti:src/tss2-tcti/tctildr.c:416:Tss2_TctiLdr_Initialize_Ex() Failed to instantiate TCTI 
-ERROR: Could not load tcti, got: "tabrmd:bus_name=com.intel.tss2.Tabrmd"
-```
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/influxdb.nix b/nixos/modules/services/monitoring/prometheus/exporters/influxdb.nix
+> @@ -29,6 +29,8 @@ in
+>          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+>          --influxdb.sample-expiry ${cfg.sampleExpiry} ${concatStringsSep " " cfg.extraFlags}
+>        '';
+> +      # Need to write to disk
+> +      ProtectSystem = true;
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable the abrmd daemon and set the tcti environment interface to tabrmd
-```nix
-{
-  security.tpm2 = {
-    enable = true;
-    abrmd.enable = true;
-    tctiEnvironment = {
-      enable = true;
-      interface = "tabrmd";
-    };
-  };
-}
-```
-2. Use tool or package using the tpm2-tss library
-
-### Expected behavior
-It resolves the loader dynamically and works.
-
-### Additional context
-I have narrowed down the cause to this commit https://github.com/NixOS/nixpkgs/commit/eea5575bd364d6327f46e02d0301e62a68d3ca5a making the dynamic loader only resolve locally from the library output. Reverting this in an overlay seems to have fixed the issue, but I am unsure if this would cause regressions as I am unsure why the dynamic loading got patched in the first place.
-
-### Notify maintainers
-@delroth @baloo 
-
-### Metadata
-```console
-mats@sauron ~/ $ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.7-zen1, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
- - channels(root): `"nixos-21.11pre303315.16105403bdd"`
- - channels(mats): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/133248
+When I initially added `ProtectSystem = "strict";` for all exporter, this exporter broke. `ProtectSystem = "full";` was also broken. I tested it this morning and now it seems to work with `ProtectSystem = "strict";`...
+I believe the test failed yesterday because my laptop was lagging too much, if I encounter this problem again I might try to add a sleep in the test.
