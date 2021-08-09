@@ -1,21 +1,18 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 14.31.46 -> 14.31.49
-Date: Mon, 09 Aug 2021 23:49:39 +0000
-Message-ID: <133235.c895625795@nixpkgs.nixlore.dev>
-In-Reply-To: <133235@nixpkgs.nixlore.dev>
-References: <133235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutelyst: 2.14.2 -> 3.1.0
+Date: Mon, 09 Aug 2021 23:53:50 +0000
+Message-ID: <133275.c895627136@nixpkgs.nixlore.dev>
+In-Reply-To: <133275@nixpkgs.nixlore.dev>
+References: <133275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133235#issuecomment-895625795
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133275#issuecomment-895627136
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133235` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+breaks virtlyst
+virtlyst needs cutelyst <3
 
-  3 packages built:
-
-- jmol
-- sage
-- sageWithDoc
+aur separates cutelyst2 and 3 https://aur.archlinux.org/packages/virtlyst/
