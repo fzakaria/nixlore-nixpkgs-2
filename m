@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] cryptpad: 3.20.1 -> 4.9.0
-Date: Mon, 09 Aug 2021 10:08:52 +0000
-Message-ID: <133202.rc685067271@nixpkgs.nixlore.dev>
+Date: Mon, 09 Aug 2021 10:09:20 +0000
+Message-ID: <133202.rc685067574@nixpkgs.nixlore.dev>
 In-Reply-To: <133202.rc684873687@nixpkgs.nixlore.dev>
 References: <133202@nixpkgs.nixlore.dev> <133202.rc684873687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133202#discussion_r685067271
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133202#discussion_r685067574
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +nix-shell -I nixpkgs=https://github.com/nixos/nixpkgs/tarball/18.03 -p nodePackages.bower2nix --run "bower2nix $cryptpadSrc/bower.json bower-packages.nix"
 
-Do we really need to use a **3** year old tarball?!
+From nixpkgs dev channel, those will be available for ever, just don't receive any updates.
