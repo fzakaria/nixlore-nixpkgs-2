@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webkitgtk: fix build on aarch64-darwin
-Date: Mon, 09 Aug 2021 12:32:33 +0000
-Message-ID: <132273.c895184530@nixpkgs.nixlore.dev>
-In-Reply-To: <132273@nixpkgs.nixlore.dev>
-References: <132273@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 104: tor-0.4.5.7: 3 advisories [7.5]
+Date: Mon, 09 Aug 2021 14:13:03 +0000
+Message-ID: <132160.c895259065@nixpkgs.nixlore.dev>
+In-Reply-To: <132160@nixpkgs.nixlore.dev>
+References: <132160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132273#issuecomment-895184530
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132160#issuecomment-895259065
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So you want to leave the original code from the snippet and add a `!stdenv.Aarch64` ?
-I'm happy to test when you get to it.
+Resolved in #133173 & #128791.
