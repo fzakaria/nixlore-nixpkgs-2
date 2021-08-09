@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 90.0.2 -> 91.0; firefox-esr-91: init at 91.0esr; firefox-bin: 90.0.2 -> 91.0
-Date: Mon, 09 Aug 2021 10:17:37 +0000
-Message-ID: <133245.c895108099@nixpkgs.nixlore.dev>
-In-Reply-To: <133245@nixpkgs.nixlore.dev>
-References: <133245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: fix parameter of updateScript
+Date: Mon, 09 Aug 2021 10:19:22 +0000
+Message-ID: <133246.merged.1628504362@nixpkgs.nixlore.dev>
+In-Reply-To: <133246@nixpkgs.nixlore.dev>
+References: <133246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133245#issuecomment-895108099
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133246
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Thank you for reporting.  Fixed #133246.
+Merged into master as 689fbcb06120c7d59ec3bfab1543b9750d993af4.
