@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 90.0.2 -> 91.0; firefox-esr-91: init at 91.0esr; firefox-bin: 90.0.2 -> 91.0
-Date: Mon, 09 Aug 2021 10:20:24 +0000
-Message-ID: <133245.c895109883@nixpkgs.nixlore.dev>
-In-Reply-To: <133245@nixpkgs.nixlore.dev>
-References: <133245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ircdHybrid: 8.2.36 -> 8.2.38
+Date: Mon, 09 Aug 2021 10:30:35 +0000
+Message-ID: <133221.merged.1628505035@nixpkgs.nixlore.dev>
+In-Reply-To: <133221@nixpkgs.nixlore.dev>
+References: <133221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133245#issuecomment-895109883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133221
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and works, thank you!
+Merged into master as 3f9fad7b3ace9d4a7791888c314f675690d73338.
