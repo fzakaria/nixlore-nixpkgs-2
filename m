@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dankamongmen" <dankamongmen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gama: 2.12 -> 2.14
-Date: Mon, 09 Aug 2021 00:28:33 +0000
-Message-ID: <133207.patch.323134240a18@nixpkgs.nixlore.dev>
-In-Reply-To: <133207@nixpkgs.nixlore.dev>
-References: <133207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notcurses: 2.3.8 -> 2.4.0
+Date: Mon, 09 Aug 2021 00:34:09 +0000
+Message-ID: <133203.c894883721@nixpkgs.nixlore.dev>
+In-Reply-To: <133203@nixpkgs.nixlore.dev>
+References: <133203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133207/commits/323134240a18ecd771df0d3258d71949c6de932a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133203#issuecomment-894883721
+X-GitHub-Login: dankamongmen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/geometry/gama/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/geometry/gama/default.nix b/pkgs/applications/science/geometry/gama/default.nix
-index c5e95d37b510..899e65a7740a 100644
---- a/pkgs/applications/science/geometry/gama/default.nix
-+++ b/pkgs/applications/science/geometry/gama/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, lib, expat, octave, libxml2, texinfo, zip }:
- stdenv.mkDerivation rec {
-   pname = "gama";
--  version = "2.12";
-+  version = "2.14";
- 
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "0zfilasalsy29b7viw0iwgnl9bkvp0l87gpxl1hx7379l8agwqyj";
-+    sha256 = "sha256-ltYoJyo4b4Ys70nbZo5gxkjBw/RiEs5Rrdb6he9bsBI=";
-   };
- 
-   buildInputs = [ expat ];
+I didn't update the hash yet (was having some trouble doing so), so I'm kinda surprised that most of this CI succeeded.
