@@ -1,36 +1,127 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] llvm_13: fix tests on non-x86 platforms
-Date: Mon, 09 Aug 2021 04:38:17 +0000
-Message-ID: <133217.patch.48d1e393c03c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] llvmPackages_*: expose release_version
+Date: Mon, 09 Aug 2021 04:38:18 +0000
+Message-ID: <133217.patch.b0f27ee74d36@nixpkgs.nixlore.dev>
 In-Reply-To: <133217@nixpkgs.nixlore.dev>
 References: <133217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217/commits/48d1e393c03cfbb9c00979a28f99f9a8bd2dac94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217/commits/b0f27ee74d36075656b6a9ff238254216d6c2687
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/13/llvm/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/compilers/llvm/10/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/11/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/12/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/13/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/5/default.nix   | 2 +-
+ pkgs/development/compilers/llvm/6/default.nix   | 2 +-
+ pkgs/development/compilers/llvm/7/default.nix   | 2 +-
+ pkgs/development/compilers/llvm/8/default.nix   | 2 +-
+ pkgs/development/compilers/llvm/9/default.nix   | 2 +-
+ pkgs/development/compilers/llvm/git/default.nix | 2 +-
+ 10 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/13/llvm/default.nix b/pkgs/development/compilers/llvm/13/llvm/default.nix
-index a15bcc872a6d..451dfa8463ef 100644
---- a/pkgs/development/compilers/llvm/13/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/13/llvm/default.nix
-@@ -59,6 +59,13 @@ in stdenv.mkDerivation (rec {
-       sha256 = "18l6mrvm2vmwm77ckcnbjvh6ybvn72rhrb799d4qzwac4x2ifl7g";
-       stripLen = 1;
-     })
-+
-+    # Fix tests on non-x86 platforms: https://reviews.llvm.org/D107020
-+    (fetchpatch {
-+      url = "https://github.com/llvm/llvm-project/commit/5060224d9eed8b8359ed5090bb7c577b8575e9e7.patch";
-+      sha256 = "1s2n3pqa11pmlifys1jkppmw858p5i64xszpc8ppc98middv19v1";
-+      stripLen = 1;
-+    })
-   ] ++ lib.optional enablePolly ./gnu-install-dirs-polly.patch;
+diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
+index 11367d453cde..690328b26ae2 100644
+--- a/pkgs/development/compilers/llvm/10/default.nix
++++ b/pkgs/development/compilers/llvm/10/default.nix
+@@ -259,4 +259,4 @@ let
+     };
+   });
  
-   postPatch = optionalString stdenv.isDarwin ''
+-in { inherit tools libraries; } // libraries // tools
++in { inherit tools libraries release_version; } // libraries // tools
+diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
+index 1aad123fba9a..661e60e24b18 100644
+--- a/pkgs/development/compilers/llvm/11/default.nix
++++ b/pkgs/development/compilers/llvm/11/default.nix
+@@ -274,4 +274,4 @@ let
+     };
+   });
+ 
+-in { inherit tools libraries; } // libraries // tools
++in { inherit tools libraries release_version; } // libraries // tools
+diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
+index 212c6e52876f..388c7d95f69c 100644
+--- a/pkgs/development/compilers/llvm/12/default.nix
++++ b/pkgs/development/compilers/llvm/12/default.nix
+@@ -267,4 +267,4 @@ let
+     };
+   });
+ 
+-in { inherit tools libraries; } // libraries // tools
++in { inherit tools libraries release_version; } // libraries // tools
+diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
+index 4b73e78c13fa..b65a8b2c710d 100644
+--- a/pkgs/development/compilers/llvm/13/default.nix
++++ b/pkgs/development/compilers/llvm/13/default.nix
+@@ -264,4 +264,4 @@ let
+     };
+   });
+ 
+-in { inherit tools libraries; } // libraries // tools
++in { inherit tools libraries release_version; } // libraries // tools
+diff --git a/pkgs/development/compilers/llvm/5/default.nix b/pkgs/development/compilers/llvm/5/default.nix
+index d11c08329d54..8205c67da77a 100644
+--- a/pkgs/development/compilers/llvm/5/default.nix
++++ b/pkgs/development/compilers/llvm/5/default.nix
+@@ -121,4 +121,4 @@ let
+     };
+   });
+ 
+-in { inherit tools libraries; } // libraries // tools
++in { inherit tools libraries release_version; } // libraries // tools
+diff --git a/pkgs/development/compilers/llvm/6/default.nix b/pkgs/development/compilers/llvm/6/default.nix
+index a0cc84d8d733..7651b5ab13dc 100644
+--- a/pkgs/development/compilers/llvm/6/default.nix
++++ b/pkgs/development/compilers/llvm/6/default.nix
+@@ -122,4 +122,4 @@ let
+     };
+   });
+ 
+-in { inherit tools libraries; } // libraries // tools
++in { inherit tools libraries release_version; } // libraries // tools
+diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
+index 4057f206caf1..6864353424f1 100644
+--- a/pkgs/development/compilers/llvm/7/default.nix
++++ b/pkgs/development/compilers/llvm/7/default.nix
+@@ -268,4 +268,4 @@ let
+     };
+   });
+ 
+-in { inherit tools libraries; } // libraries // tools
++in { inherit tools libraries release_version; } // libraries // tools
+diff --git a/pkgs/development/compilers/llvm/8/default.nix b/pkgs/development/compilers/llvm/8/default.nix
+index a7a293cfbbf6..34f204be3315 100644
+--- a/pkgs/development/compilers/llvm/8/default.nix
++++ b/pkgs/development/compilers/llvm/8/default.nix
+@@ -267,4 +267,4 @@ let
+     };
+   });
+ 
+-in { inherit tools libraries; } // libraries // tools
++in { inherit tools libraries release_version; } // libraries // tools
+diff --git a/pkgs/development/compilers/llvm/9/default.nix b/pkgs/development/compilers/llvm/9/default.nix
+index 8521354dbb8e..8468fc363818 100644
+--- a/pkgs/development/compilers/llvm/9/default.nix
++++ b/pkgs/development/compilers/llvm/9/default.nix
+@@ -267,4 +267,4 @@ let
+     };
+   });
+ 
+-in { inherit tools libraries; } // libraries // tools
++in { inherit tools libraries release_version; } // libraries // tools
+diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
+index 5ef24f8f45b1..43c85622cad0 100644
+--- a/pkgs/development/compilers/llvm/git/default.nix
++++ b/pkgs/development/compilers/llvm/git/default.nix
+@@ -264,4 +264,4 @@ let
+     };
+   });
+ 
+-in { inherit tools libraries; } // libraries // tools
++in { inherit tools libraries release_version; } // libraries // tools
