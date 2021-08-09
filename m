@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flmsg: 4.0.17 -> 4.0.19
-Date: Mon, 09 Aug 2021 23:22:58 +0000
-Message-ID: <133059.merged.1628551378@nixpkgs.nixlore.dev>
-In-Reply-To: <133059@nixpkgs.nixlore.dev>
-References: <133059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.testfixtures: 6.17.1 -> 6.18.0
+Date: Mon, 09 Aug 2021 23:23:59 +0000
+Message-ID: <133276.c895617078@nixpkgs.nixlore.dev>
+In-Reply-To: <133276@nixpkgs.nixlore.dev>
+References: <133276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133059
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133276#issuecomment-895617078
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6a30ebce583a1a6685fcfa0bd4501ef1751e35c.
+`nixpkgs-review` reveals no new failures, macos 10.15
