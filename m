@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.inputstream-adaptive: 2.6.22 -> 2.6.23
-Date: Mon, 09 Aug 2021 09:09:26 +0000
-Message-ID: <133242.patch.26c6e505b0ef@nixpkgs.nixlore.dev>
-In-Reply-To: <133242@nixpkgs.nixlore.dev>
-References: <133242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wolfssl: remove myself from maintainers
+Date: Mon, 09 Aug 2021 09:13:52 +0000
+Message-ID: <133243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133242/commits/26c6e505b0ef7d0a4531d5d0bbf98b20201b476f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133243
+X-GitHub-Login: mcmtroffaes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/kodi-packages/inputstream-adaptive/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I haven't been able to keep up to date with the latest wolfssl developments for quite some time. Since this might have security implications, I think it is better for me to remove myself from wolfssl's list of maintainers.
 
-diff --git a/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix b/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix
-index 0230b6bcf2d0..f8d3054cc8b2 100644
---- a/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix
-+++ b/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix
-@@ -2,13 +2,13 @@
- buildKodiBinaryAddon rec {
-   pname = "inputstream-adaptive";
-   namespace = "inputstream.adaptive";
--  version = "2.6.22";
-+  version = "2.6.23";
- 
-   src = fetchFromGitHub {
-     owner = "xbmc";
-     repo = "inputstream.adaptive";
-     rev = "${version}-${rel}";
--    sha256 = "sha256-WSFbDuUgw0WHWb3ZZVavwpu1TizU9lMA5JAC5haR7c0=";
-+    sha256 = "sha256-3w/fMaGqaOHSE7GUJtYoWovBKSOv3sNOIX1UOcp8hQE=";
-   };
- 
-   extraNativeBuildInputs = [ gtest ];
+cc @fabaff
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133243
+base-commit: 8817b01339f5fb12b2cc0b68c3c9569225b314b2
