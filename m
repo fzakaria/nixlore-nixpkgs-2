@@ -1,36 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/44] python3Packages.google-cloud-websecurityscanner: 1.3.0 -> 1.4.1
-Date: Mon, 09 Aug 2021 21:47:47 +0000
-Message-ID: <133298.patch.005c8088e1c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/44] python3Packages.google-cloud-appengine-logging: 0.1.0 -> 0.1.4
+Date: Mon, 09 Aug 2021 21:47:48 +0000
+Message-ID: <133298.patch.5dfb052ee4a0@nixpkgs.nixlore.dev>
 In-Reply-To: <133298@nixpkgs.nixlore.dev>
 References: <133298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133298/commits/005c8088e1c8af388d20f5abc21f227cd621825a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133298/commits/5dfb052ee4a098efee226b05dbec8b338c6c5c94
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-websecurityscanner/default.nix               | 4 ++--
+ .../python-modules/google-cloud-appengine-logging/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix b/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-index a5e462b64ad7..cbe06a72269f 100644
---- a/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
+index 556bc09ed6e5..b195bc2ad6e9 100644
+--- a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
++++ b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-websecurityscanner";
--  version = "1.3.0";
-+  version = "1.4.1";
+   pname = "google-cloud-appengine-logging";
+-  version = "0.1.0";
++  version = "0.1.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "632ac3c50eee704ed2a6e87d5a09379589841cf53459813c76f8bea01e77c49d";
-+    sha256 = "sha256-oq7AMZ1so8IR7nn8fIhUr4oOJEJp1FQPxiJIh+1bMLA=";
+-    sha256 = "0rkayy2qzsc70b0rdvzd2bxwp5f07rfqb95cyj57dkphq71mrrhw";
++    sha256 = "sha256-1E+3fXcGsIbTh7nXnBOcVT1UtY3cjulnu/MqU+e77lY=";
    };
  
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+   propagatedBuildInputs = [
