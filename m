@@ -1,49 +1,38 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rewritefs: 2017-08-14 -> 2020-02-21
-Date: Mon, 09 Aug 2021 07:29:08 +0000
-Message-ID: <133231.patch.1884aebc9a77@nixpkgs.nixlore.dev>
-In-Reply-To: <133231@nixpkgs.nixlore.dev>
-References: <133231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-16_x: 16.5.0 -> 16.6.1
+Date: Mon, 09 Aug 2021 07:44:32 +0000
+Message-ID: <133232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133231/commits/1884aebc9a777cb889638849b595c3574b6e42ec
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133232
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rewritefs/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/rewritefs/default.nix b/pkgs/os-specific/linux/rewritefs/default.nix
-index 161db99114b8..f7c79106c41d 100644
---- a/pkgs/os-specific/linux/rewritefs/default.nix
-+++ b/pkgs/os-specific/linux/rewritefs/default.nix
-@@ -1,18 +1,21 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, fuse, pcre }:
-+{ lib, stdenv, fetchFromGitHub, pkg-config, fuse3, fuse, pcre }:
- 
- stdenv.mkDerivation {
-   pname = "rewritefs";
--  version = "2017-08-14";
-+  version = "2020-02-21";
- 
-   src = fetchFromGitHub {
-     owner  = "sloonz";
-     repo   = "rewritefs";
--    rev    = "33fb844d8e8ff441a3fc80d2715e8c64f8563d81";
--    sha256 = "15bcxprkxf0xqxljsqhb0jpi7p1vwqcb00sjs7nzrj7vh2p7mqla";
-+    rev    = "bc241c7f81e626766786b56cf71d32c1a6ad510c";
-+    sha256 = "0zj2560hcbg5az0r8apnv0zz9b22i9r9w6rlih0rbrn673xp7q2i";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ fuse pcre ];
-+  # Note: fuse is needed solely because (unlike fuse3) it exports ulockmgr.h.
-+  # This library was removed in fuse 3 to be distributed separately, but
-+  # apparently it's not.
-+  buildInputs = [ fuse3 fuse pcre ];
- 
-   prePatch = ''
-     # do not set sticky bit in nix store
+###### Motivation for this change
+https://github.com/nodejs/node/releases/tag/v16.6.0
+https://github.com/nodejs/node/releases/tag/v16.6.1
+
+cc: @happysalada
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133232
+base-commit: 6ffff15e1ca23630c05f3b2da5c980156f053914
