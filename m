@@ -1,40 +1,35 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/team-list: add iog
-Date: Mon, 09 Aug 2021 06:14:02 +0000
-Message-ID: <133223.patch.9c8f2c571bd3@nixpkgs.nixlore.dev>
-In-Reply-To: <133223@nixpkgs.nixlore.dev>
-References: <133223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sherlock: init at 0.14.0
+Date: Mon, 09 Aug 2021 06:16:32 +0000
+Message-ID: <133224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133223/commits/9c8f2c571bd3f49f990ab37119fc40cab0b73dc3
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133224
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+###### Motivation for this change
+add sherlock
+related to #81418
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 385f16ce1ece..a86af02d2357 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -132,6 +132,17 @@ with lib.maintainers; {
-     scope = "Maintain the Home Assistant ecosystem";
-   };
- 
-+  iog = {
-+    members = [
-+      cleverca22
-+      disassembler
-+      jonringer
-+      maveru
-+      nrdxp
-+    ];
-+    scope = "Input-Output Global employees, which maintain critical software";
-+  };
-+
-   jitsi = {
-     members = [
-       petabyteboy
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133224
+base-commit: a19f2c688bcd06d89bdc8848918eaff0e0991aa4
