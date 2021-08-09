@@ -1,36 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/44] python3Packages.google-cloud-storage: 1.38.0 -> 1.41.1
-Date: Mon, 09 Aug 2021 21:47:39 +0000
-Message-ID: <133298.patch.c0a0401e8aaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/44] python3Packages.google-cloud-tasks: 2.3.0 -> 2.5.1
+Date: Mon, 09 Aug 2021 21:47:40 +0000
+Message-ID: <133298.patch.c2539a557c54@nixpkgs.nixlore.dev>
 In-Reply-To: <133298@nixpkgs.nixlore.dev>
 References: <133298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133298/commits/c0a0401e8aaff0ea60dd89bd4c7de482e4456333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133298/commits/c2539a557c540c83526e197bc8adc5e715caa9bd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-storage/default.nix           | 4 ++--
+ .../development/python-modules/google-cloud-tasks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
-index 037e96c0e735..c718849ba140 100644
---- a/pkgs/development/python-modules/google-cloud-storage/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-tasks/default.nix b/pkgs/development/python-modules/google-cloud-tasks/default.nix
+index 420aacb1e4b9..06970ed2b9dc 100644
+--- a/pkgs/development/python-modules/google-cloud-tasks/default.nix
++++ b/pkgs/development/python-modules/google-cloud-tasks/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-storage";
--  version = "1.38.0";
-+  version = "1.41.1";
+   pname = "google-cloud-tasks";
+-  version = "2.3.0";
++  version = "2.5.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "162011d66f64b8dc5d7936609a5daf0066cc521231546aea02c126a5559446c4";
-+    sha256 = "sha256-qB7MDzgrjkQ3zH8VL3TXfvkXyCgKXRBA9dz70FAseQY=";
+-    sha256 = "7cc24d389073c40af41e2fc091417dec6e58af07db9b1295853fc3d545c80cfe";
++    sha256 = "sha256-4QOKG7Forf3x5l1XQbbX4A8upIxe+eCiwhPily26du4=";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ google-api-core grpc_google_iam_v1 libcst proto-plus ];
