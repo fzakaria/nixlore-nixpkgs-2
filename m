@@ -1,46 +1,54 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/minio: allow configuring console port
-Date: Mon, 09 Aug 2021 21:09:26 +0000
-Message-ID: <133295.patch.3417f18f96cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/minio: add release notes
+Date: Mon, 09 Aug 2021 21:09:27 +0000
+Message-ID: <133295.patch.1c54ce56abb4@nixpkgs.nixlore.dev>
 In-Reply-To: <133295@nixpkgs.nixlore.dev>
 References: <133295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133295/commits/3417f18f96ccc1d9e6b3fccf8024515c87f4d183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133295/commits/1c54ce56abb405500984c260102d98eff0678b4f
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/minio.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../doc/manual/from_md/release-notes/rl-2111.section.xml | 9 +++++++++
+ nixos/doc/manual/release-notes/rl-2111.section.md        | 4 ++++
+ 2 files changed, 13 insertions(+)
 
-diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
-index d075449012f7..6b10afad4991 100644
---- a/nixos/modules/services/web-servers/minio.nix
-+++ b/nixos/modules/services/web-servers/minio.nix
-@@ -19,7 +19,13 @@ in
-     listenAddress = mkOption {
-       default = ":9000";
-       type = types.str;
--      description = "Listen on a specific IP address and port.";
-+      description = "IP address and port of the server.";
-+    };
-+
-+    consoleAddress = mkOption {
-+      default = ":9001";
-+      type = types.str;
-+      description = "IP address and port of the web UI (console).";
-     };
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 5d2a7189a2d2..eacdb902da14 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -687,6 +687,15 @@
+           <literal>yambar-wayland</literal> if you are on wayland.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>services.minio</literal> module gained an
++          additional option <literal>consoleAddress</literal>, that
++          configures the address and port the web UI is listening, it
++          defaults to <literal>:9001</literal>. To be able to access the
++          web UI this port needs to be opened in the firewall.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-notable-changes">
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 99bc47e4a12e..3a08df5b341d 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -173,6 +173,10 @@ pt-services.clipcat.enable).
  
-     dataDir = mkOption {
-@@ -99,7 +105,7 @@ in
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
--        ExecStart = "${cfg.package}/bin/minio server --json --address ${cfg.listenAddress} --config-dir=${cfg.configDir} ${toString cfg.dataDir}";
-+        ExecStart = "${cfg.package}/bin/minio server --json --address ${cfg.listenAddress} --console-address ${cfg.consoleAddress} --config-dir=${cfg.configDir} ${toString cfg.dataDir}";
-         Type = "simple";
-         User = "minio";
-         Group = "minio";
+ - The `yambar` package has been split into `yambar` and `yambar-wayland`, corresponding to the xorg and wayland backend respectively. Please switch to `yambar-wayland` if you are on wayland.
+ 
++- The `services.minio` module gained an additional option `consoleAddress`, that
++configures the address and port the web UI is listening, it defaults to `:9001`.
++To be able to access the web UI this port needs to be opened in the firewall.
++
+ ## Other Notable Changes {#sec-release-21.11-notable-changes}
+ 
+ - The setting [`services.openssh.logLevel`](options.html#opt-services.openssh.logLevel) `"VERBOSE"` `"INFO"`. This brings NixOS in line with upstream and other Linux distributions, and reduces log spam on servers due to bruteforcing botnets.
