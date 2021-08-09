@@ -1,34 +1,83 @@
-From: "luhuaei" <luhuaei@users.noreply.github.com>
+From: "luhuaei" <luhuaei@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pymupdf: add patches for nix
-Date: Mon, 09 Aug 2021 01:58:22 +0000
-Message-ID: <133211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pymupdf: add patches for nix
+Date: Mon, 09 Aug 2021 01:58:23 +0000
+Message-ID: <133211.patch.6856e6ecee7e@nixpkgs.nixlore.dev>
+In-Reply-To: <133211@nixpkgs.nixlore.dev>
+References: <133211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133211/commits/6856e6ecee7e5de23baeb29452b07eab8d95da99
 X-GitHub-Login: luhuaei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#126384
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133211
-base-commit: e7e3971b747a156bc43f23d12d98bcac25e2e5ef
+ .../python-modules/pymupdf/default.nix        | 39 +++++++++++++++----
+ 1 file changed, 32 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+index 501f829dc142..ff7b9a464998 100644
+--- a/pkgs/development/python-modules/pymupdf/default.nix
++++ b/pkgs/development/python-modules/pymupdf/default.nix
+@@ -1,28 +1,53 @@
+-{ lib, buildPythonPackage, fetchPypi, mupdf, swig }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, fetchpatch
++, mupdf
++, swig
++, freetype
++, harfbuzz
++, openjpeg
++, jbig2dec
++, libjpeg_turbo
++, gumbo
++}:
++
+ buildPythonPackage rec {
+   pname = "pymupdf";
+-  version = "1.18.0";
++  version = "1.18.16";
+ 
+   src = fetchPypi {
+     pname = "PyMuPDF";
+     inherit version;
+-    sha256 = "64ce58f92d9edd2631e447175fa13b4024ac3b6dce6e718e0b003c41de6f7952";
++    sha256 = "b21e39098fbbe0fdf269fdb2d1dd25a3847bbf22785ee8903d3a5637c2d0b9d7";
+   };
+ 
+-  patchPhase = ''
++  patchFlags = [ "--binary" "--ignore-whitespace" ];
++  patches = [
++    # Add NIX environment support.
++    # Should be removed next pyMuPDF release.
++    (fetchpatch {
++      url = "https://github.com/pymupdf/PyMuPDF/commit/d9b2d42019e5705a1c6621ea0cdfa26da1ce9ad5.patch";
++      sha256 = "fc3f6ad88c8f3933ed9ab9d4db9ebec8bc30ed5113f6ca9d72080b56dfa52ad6";
++    })
++  ];
++
++  postPatch = ''
+     substituteInPlace setup.py \
+         --replace '/usr/include/mupdf' ${mupdf.dev}/include/mupdf
+-    '';
++  '';
+   nativeBuildInputs = [ swig ];
+-  buildInputs = [ mupdf ];
++  buildInputs = [ mupdf freetype harfbuzz openjpeg jbig2dec libjpeg_turbo gumbo ];
+ 
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "fitz" ];
++
+   meta = with lib; {
+     description = "Python bindings for MuPDF's rendering library.";
+     homepage = "https://github.com/pymupdf/PyMuPDF";
+     maintainers = with maintainers; [ teto ];
+-    license =  licenses.agpl3;
++    license = licenses.agpl3Only;
+     platforms = platforms.linux;
+   };
+ }
