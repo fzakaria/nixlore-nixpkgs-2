@@ -1,35 +1,132 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs: Unmark various packages as broken
-Date: Mon, 09 Aug 2021 16:11:41 +0000
-Message-ID: <133273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs: Unmark various packages as broken
+Date: Mon, 09 Aug 2021 16:11:42 +0000
+Message-ID: <133273.patch.f57a20cb0f20@nixpkgs.nixlore.dev>
+In-Reply-To: <133273@nixpkgs.nixlore.dev>
+References: <133273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133273/commits/f57a20cb0f20741de7eebaaf8225a1018c36f0ef
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 A lot of the packages mark as broken are only actually broken for one melpa flavour.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133273
-base-commit: 11ce8e0760a9206013b4f02a35332a51568c0063
+ .../emacs/elisp-packages/melpa-packages.nix   | 82 ++++++++++---------
+ 1 file changed, 42 insertions(+), 40 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 8ea98c2c3a7f..1e13c8bcaa10 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -70,7 +70,48 @@ let
+         )
+       );
+ 
+-      overrides = {
++      overrides = lib.optionalAttrs (variant == "stable") {
++
++        # upstream issue: missing file header
++        speech-tagger = markBroken super.speech-tagger;
++
++        # upstream issue: missing file header
++        textmate = markBroken super.textmate;
++
++        # upstream issue: missing file header
++        window-numbering = markBroken super.window-numbering;
++
++        # upstream issue: missing file header
++        voca-builder = markBroken super.voca-builder;
++
++        # upstream issue: missing file header
++        initsplit = markBroken super.initsplit;
++
++        # upstream issue: missing file header
++        jsfmt = markBroken super.jsfmt;
++
++        # upstream issue: missing file header
++        maxframe = markBroken super.maxframe;
++
++        # upstream issue: missing file header
++        connection = markBroken super.connection;
++
++        # upstream issue: missing file header
++        dictionary = markBroken super.dictionary;
++
++        # upstream issue: missing file header
++        link = markBroken super.link;
++
++        # upstream issue: missing file header
++        bufshow = markBroken super.bufshow;
++
++        # upstream issue: missing file header
++        elmine = markBroken super.elmine;
++
++        # upstream issue: missing file header
++        ido-complete-space-or-hyphen = markBroken super.ido-complete-space-or-hyphen;
++
++      } // {
+         # Expects bash to be at /bin/bash
+         ac-rtags = fix-rtags super.ac-rtags;
+ 
+@@ -391,33 +432,9 @@ let
+         package-plus = super."package+";
+         rect-plus = super."rect+";
+ 
+-        # upstream issue: missing file header
+-        bufshow = markBroken super.bufshow;
+-
+-        # upstream issue: missing file header
+-        connection = markBroken super.connection;
+-
+-        # upstream issue: missing file header
+-        dictionary = markBroken super.dictionary;
+-
+-        # upstream issue: missing file header
+-        elmine = markBroken super.elmine;
+-
+-        # upstream issue: missing file header
+-        ido-complete-space-or-hyphen = markBroken super.ido-complete-space-or-hyphen;
+-
+-        # upstream issue: missing file header
+-        initsplit = markBroken super.initsplit;
+-
+         # upstream issue: missing file header
+         instapaper = markBroken super.instapaper;
+ 
+-        # upstream issue: missing file header
+-        jsfmt = markBroken super.jsfmt;
+-
+-        # upstream issue: missing file header
+-        maxframe = markBroken super.maxframe;
+-
+         # upstream issue: doesn't build
+         magit-stgit = markBroken super.magit-stgit;
+ 
+@@ -433,24 +450,9 @@ let
+         # upstream issue: missing file header
+         qiita = markBroken super.qiita;
+ 
+-        # upstream issue: missing file header
+-        speech-tagger = markBroken super.speech-tagger;
+-
+         # upstream issue: missing file header
+         sql-presto = markBroken super.sql-presto;
+ 
+-        # upstream issue: missing file header
+-        textmate = markBroken super.textmate;
+-
+-        # upstream issue: missing file header
+-        link = markBroken super.link;
+-
+-        # upstream issue: missing file header
+-        voca-builder = markBroken super.voca-builder;
+-
+-        # upstream issue: missing file header
+-        window-numbering = markBroken super.window-numbering;
+-
+         editorconfig = super.editorconfig.overrideAttrs (attrs: {
+           propagatedUserEnvPkgs = [ pkgs.editorconfig-core-c ];
+         });
