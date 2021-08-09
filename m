@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] octoprint: 1.5.3 -> 1.6.1
-Date: Mon, 09 Aug 2021 21:20:31 +0000
-Message-ID: <132164.r725820459@nixpkgs.nixlore.dev>
-In-Reply-To: <132164@nixpkgs.nixlore.dev>
-References: <132164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Luarocks pyupdater
+Date: Mon, 09 Aug 2021 21:28:23 +0000
+Message-ID: <132473.c895562747@nixpkgs.nixlore.dev>
+In-Reply-To: <132473@nixpkgs.nixlore.dev>
+References: <132473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132164#pullrequestreview-725820459
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132473#issuecomment-895562747
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+wip follow up of https://github.com/NixOS/nixpkgs/pull/133296
