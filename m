@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blackbox: 1.20181219 -> 2.0.0
-Date: Sun, 08 Aug 2021 18:10:16 +0000
-Message-ID: <104629.reopened.1628446216@nixpkgs.nixlore.dev>
+Date: Mon, 09 Aug 2021 22:36:52 +0000
+Message-ID: <104629.closed.1628548612@nixpkgs.nixlore.dev>
 In-Reply-To: <104629@nixpkgs.nixlore.dev>
 References: <104629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
