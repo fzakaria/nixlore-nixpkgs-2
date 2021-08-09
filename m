@@ -1,36 +1,43 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailscale: fix runtime dependency on procps
-Date: Mon, 09 Aug 2021 07:15:21 +0000
-Message-ID: <133230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailscale: fix runtime dependency on procps
+Date: Mon, 09 Aug 2021 07:15:22 +0000
+Message-ID: <133230.patch.b09e31159179@nixpkgs.nixlore.dev>
+In-Reply-To: <133230@nixpkgs.nixlore.dev>
+References: <133230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133230/commits/b09e31159179854eb0abbabd7d5b60b8a53210c5
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 ```
 sudo tailscale up --advertise-exit-node
 Warning: couldn't check net.ipv4.ip_forward (exec: "sysctl": executable file not found in $PATH).
 ```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133230
-base-commit: 352382dad38498d9472a787911d6f136c8f4b558
+ pkgs/servers/tailscale/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 4e0d3d0b701f..d22d358d4480 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2 }:
++{ lib, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2, procps }:
+ 
+ buildGoModule rec {
+   pname = "tailscale";
+@@ -29,6 +29,10 @@ buildGoModule rec {
+     wrapProgram $out/bin/tailscaled --prefix PATH : ${
+       lib.makeBinPath [ iproute2 iptables ]
+     }
++
++    wrapProgram $out/bin/tailscale --suffix PATH : ${
++      lib.makeBinPath [ procps ]
++    }
+     sed -i -e "s#/usr/sbin#$out/bin#" -e "/^EnvironmentFile/d" ./cmd/tailscaled/tailscaled.service
+     install -D -m0444 -t $out/lib/systemd/system ./cmd/tailscaled/tailscaled.service
+   '';
