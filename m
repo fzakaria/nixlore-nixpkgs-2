@@ -1,17 +1,30 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compiler-rt: Rename `llvm` argument to `libllvm` for consistency.
-Date: Mon, 09 Aug 2021 15:33:03 +0000
-Message-ID: <133261.c895323570@nixpkgs.nixlore.dev>
-In-Reply-To: <133261@nixpkgs.nixlore.dev>
-References: <133261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cryptpad: 3.20.1 -> 4.9.0
+Date: Mon, 09 Aug 2021 15:33:19 +0000
+Message-ID: <133202.c895323764@nixpkgs.nixlore.dev>
+In-Reply-To: <133202@nixpkgs.nixlore.dev>
+References: <133202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133261#issuecomment-895323570
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133202#issuecomment-895323764
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just a quick heads-up that `pkgs/development/compilers/llvm/git/compiler-rt/default.nix` is missing (I wonder if a brief `pkgs/development/compilers/llvm/README.md` would help because this happens often).
+ Added some commits:
+ - Removed script dependency on old nixpkgs (maybe this fixes the script for darwin as well)
+ - use nodejs12 for cryptpad
 
-My bad, fixed.
+> I've got some small formatting differences.
+> Would you mind running the `nixpkgs-fmt` ?
+
+AFAIK there is no community consensus on formatting. And as long as this is the case I see no point in spending time on subtle differences. It's not even clear which formatting tool is the `correct` one. If I'm wrong, please let me know.
+
+> Last but not least, do you have a nixos server ? Did you try to run this ?
+
+I did not yet test the module. That still needs to be done before this can be merged.
+
+> on the nixkgs dev somebody mentioned that bower2nix also works with node-10
+
+I did that now and therefore got rid of the outdated nixpkgs in the script. Thanks a lot for the hint.
