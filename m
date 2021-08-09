@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ircdHybrid: 8.2.36 -> 8.2.38
-Date: Mon, 09 Aug 2021 10:30:35 +0000
-Message-ID: <133221.merged.1628505035@nixpkgs.nixlore.dev>
-In-Reply-To: <133221@nixpkgs.nixlore.dev>
-References: <133221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport release-21.05] Kernels 2021-08-08
+Date: Mon, 09 Aug 2021 10:31:25 +0000
+Message-ID: <133213.c895115954@nixpkgs.nixlore.dev>
+In-Reply-To: <133213@nixpkgs.nixlore.dev>
+References: <133213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133213#issuecomment-895115954
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f9fad7b3ace9d4a7791888c314f675690d73338.
+@ofborg test kernel-latest kernel-lts latestKernel.login kernel-latest-ath-user-regd latestKernel.hardened
