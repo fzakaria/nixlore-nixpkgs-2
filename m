@@ -1,38 +1,34 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/73] rcs: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:39:02 +0000
-Message-ID: <133431.patch.96418eb0e78c@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/73] emacs: fix build w/glibc-2.34
+Date: Tue, 10 Aug 2021 21:39:03 +0000
+Message-ID: <133431.patch.48d713574293@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/96418eb0e78ccce10d8c9e07457fa0c754cb04e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/48d713574293092544bd7deae2cef1e789f478e1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/153235059
+Failing Hydra build: https://hydra.nixos.org/build/153252802
 ---
- pkgs/applications/version-management/rcs/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/applications/editors/emacs/27.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/version-management/rcs/default.nix b/pkgs/applications/version-management/rcs/default.nix
-index d46a67a8601e..6982bd43b263 100644
---- a/pkgs/applications/version-management/rcs/default.nix
-+++ b/pkgs/applications/version-management/rcs/default.nix
-@@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-Q93+EHJKi4XiRo9kA7YABzcYbwHmDgvWL95p2EIjTMU=";
-   };
- 
-+  patches = [
+diff --git a/pkgs/applications/editors/emacs/27.nix b/pkgs/applications/editors/emacs/27.nix
+index 436785c34f68..064231b24565 100644
+--- a/pkgs/applications/editors/emacs/27.nix
++++ b/pkgs/applications/editors/emacs/27.nix
+@@ -7,5 +7,10 @@ import ./generic.nix (rec {
+       url = "https://git.savannah.gnu.org/cgit/emacs.git/patch/?id=a88f63500e475f842e5fbdd9abba4ce122cdb082";
+       sha256 = "sha256-RF9b5PojFUAjh2TDUW4+HaWveV30Spy1iAXhaWf1ZVg=";
+     })
 +    # glibc 2.34 compat
 +    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/rcs/raw/f8e07cd37f4abfb36e37d41852bb8f9e234d3fb1/f/rcs-5.10.0-SIGSTKSZ.patch";
-+      sha256 = "sha256-mc6Uye9mdEsLBcOnf1m1TUb1BV0ncNU//iKBpLGBjho=";
++      url = "https://src.fedoraproject.org/rpms/emacs/raw/181aafcdb7ee2fded9fce4cfc448f27edccc927f/f/emacs-glibc-2.34.patch";
++      sha256 = "sha256-2o3C/jhZPl2OW/LmVPt/fhdwbS9NOdF9lVEF1Kn9aEk=";
 +    })
-+  ];
-+
-   ac_cv_path_ED = "${ed}/bin/ed";
-   DIFF = "${diffutils}/bin/diff";
-   DIFF3 = "${diffutils}/bin/diff3";
+   ];
+ })
