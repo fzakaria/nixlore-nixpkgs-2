@@ -1,36 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.phonenumbers: 8.12.28 -> 8.12.29
-Date: Tue, 10 Aug 2021 20:19:02 +0000
-Message-ID: <133421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.phonenumbers: 8.12.28 -> 8.12.29
+Date: Tue, 10 Aug 2021 20:19:03 +0000
+Message-ID: <133421.patch.c591215a4c7e@nixpkgs.nixlore.dev>
+In-Reply-To: <133421@nixpkgs.nixlore.dev>
+References: <133421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133421/commits/c591215a4c7ed16653a0107e93e3dcec50e28679
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 8.12.29
-
-Change log: https://github.com/daviddrysdale/python-phonenumbers/blob/dev/python/HISTORY.md#whats-new-in-81229
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133421
-base-commit: c792caaf60b8650a624ff539548d61649d790e03
+ pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
+index 6d2a4cac36b3..28c509c6d1bc 100644
+--- a/pkgs/development/python-modules/phonenumbers/default.nix
++++ b/pkgs/development/python-modules/phonenumbers/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "phonenumbers";
+-  version = "8.12.28";
++  version = "8.12.29";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1g86bf791lr9ggrfgllah9liwa3bx917h9ffrdb01kjwdna4zsj2";
++    sha256 = "12h9l9kgviqvy7asax23ci12bwflpsf8c51ia7wg2k7dd56nlfcs";
+   };
+ 
+   checkInputs = [
