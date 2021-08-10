@@ -1,21 +1,19 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] betterlockscreen 3.2.0 -> 4.0.0
+Subject: Re: Opening an editor window for replying to a message in Evolution mail reboots my machine
 Date: Tue, 10 Aug 2021 19:48:27 +0000
-Message-ID: <133404.c896271705@nixpkgs.nixlore.dev>
-In-Reply-To: <133404@nixpkgs.nixlore.dev>
-References: <133404@nixpkgs.nixlore.dev>
+Message-ID: <133414.c896271711@nixpkgs.nixlore.dev>
+In-Reply-To: <133414@nixpkgs.nixlore.dev>
+References: <133414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133404#issuecomment-896271705
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133414#issuecomment-896271711
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for your Feedback, split the commits and fixed the wrong hook. Please also note #133417 to fix it in master which got already merged.
+@7c6f434c, this is on Xorg.
 
-Gah! I missed that this was a backport. Ah well; sorry. I think the hook change should also be backported? I'm not a release manager; probably someone with merge bits will have to opine here.
+When i have some time for this, i'll try to investigate if text selection is relevant and if i can reproduce this with a different message.
 
-> It's really wanted that way because Arch Linux populates i3lock-color as i3lock and this caused a high support come up...
-
-Hm fair; I think you just need to add that `$` to `i3lockcolor_bin` so it checks for the right thing (`i3lock-color` not `i3lockcolor_bin`)
+I am not experienced with system debugging, could you indicate how to check the relevant part of the system logs, please?
