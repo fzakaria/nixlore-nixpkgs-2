@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita: 10.0 -> 10.2
-Date: Tue, 10 Aug 2021 02:39:46 +0000
-Message-ID: <133268.merged.1628563186@nixpkgs.nixlore.dev>
-In-Reply-To: <133268@nixpkgs.nixlore.dev>
-References: <133268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: 1.16.1 -> 1.17.0
+Date: Tue, 10 Aug 2021 02:41:55 +0000
+Message-ID: <133263.merged.1628563315@nixpkgs.nixlore.dev>
+In-Reply-To: <133263@nixpkgs.nixlore.dev>
+References: <133263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133263
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a7815a77901a2958178a379f7414ec7c8a7e1fe.
+Merged into master as dd3b081531cdca107d56204a19bf6f358a975cdf.
