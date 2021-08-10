@@ -1,42 +1,27 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starboard-octant-plugin: 0.10.3 -> 0.11.0
-Date: Tue, 10 Aug 2021 09:48:51 +0000
-Message-ID: <133347.patch.b38e90ff7953@nixpkgs.nixlore.dev>
-In-Reply-To: <133347@nixpkgs.nixlore.dev>
-References: <133347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lvm2: fix musl patches
+Date: Tue, 10 Aug 2021 09:49:32 +0000
+Message-ID: <133338.rc685866950@nixpkgs.nixlore.dev>
+In-Reply-To: <133338.patch.7134af32cd3b@nixpkgs.nixlore.dev>
+References: <133338@nixpkgs.nixlore.dev> <133338.patch.7134af32cd3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133347/commits/b38e90ff79531f3df7f60acef89513031286cc0e
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133338#discussion_r685866950
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/octant/plugins/starboard-octant-plugin.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
+> @@ -67,23 +67,14 @@ stdenv.mkDerivation rec {
+> [...]
+> -    (fetchpatch {
+> -      name = "fix-stdio-usage.patch";
+> -      url = "https://git.alpinelinux.org/aports/plain/main/lvm2/fix-stdio-usage.patch?h=3.7-stable&id=31bd4a8c2dc00ae79a821f6fe0ad2f23e1534f50";
+> -      sha256 = "0m6wr6qrvxqi2d2h054cnv974jq1v65lqxy05g1znz946ga73k3p";
+> -    })
+> +  patches = [
+> +    # Musl fixes from Alpine.
+> +    ./fix-stdio-usage.patch
 
-diff --git a/pkgs/applications/networking/cluster/octant/plugins/starboard-octant-plugin.nix b/pkgs/applications/networking/cluster/octant/plugins/starboard-octant-plugin.nix
-index 5a4546b8cd8c..7dc1a3c7d9cf 100644
---- a/pkgs/applications/networking/cluster/octant/plugins/starboard-octant-plugin.nix
-+++ b/pkgs/applications/networking/cluster/octant/plugins/starboard-octant-plugin.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "starboard-octant-plugin";
--  version = "0.10.3";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-9vl068ZTw6Czf+cWQ0k1lU0pqh7P0YZgLguHkk3M918=";
-+    sha256 = "sha256-XHc/1rqTEVOjCm0kFniUmmjVeRsr9Npt0OpQ6Oy7Rxo=";
-   };
- 
--  vendorSha256 = "sha256-HOvZPDVKZEoL91yyaJRuKThHirY77xlKOtLKARthxn8=";
-+  vendorSha256 = "sha256-EM0lPwwWJuLD+aqZWshz1ILaeEtUU4wJ0Puwv1Ikgf4=";
- 
-   preBuild = ''
-     buildFlagsArray+=("-ldflags" "-s -w")
+Why apply this unconditionally? Without this, wouldn't this be a noop for the non-musl case?
