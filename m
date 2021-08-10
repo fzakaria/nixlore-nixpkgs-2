@@ -1,37 +1,30 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.coapthon3: 1.0.1 -> 1.0.2
-Date: Tue, 10 Aug 2021 04:13:36 +0000
-Message-ID: <133247.c895714596@nixpkgs.nixlore.dev>
-In-Reply-To: <133247@nixpkgs.nixlore.dev>
-References: <133247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-analyzer: 2021-08-02 -> 2021-08-09 and some fixes for the extension
+Date: Tue, 10 Aug 2021 04:20:40 +0000
+Message-ID: <133290.rc685678412@nixpkgs.nixlore.dev>
+In-Reply-To: <133290.patch.58ed6e990d0b@nixpkgs.nixlore.dev>
+References: <133290@nixpkgs.nixlore.dev> <133290.patch.58ed6e990d0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133247#issuecomment-895714596
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133290#discussion_r685678412
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133247` at 06a8b080 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/vscode-extensions/rust-analyzer/default.nix b/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
+> @@ -12,23 +12,34 @@ let
+> [...]
+> -      npm run package
+> -      mkdir $vsix
+> -      cp ${pname}.vsix $vsix/${pname}.zip
+> +      jq '
+> +        .releaseTag = $ENV.releaseTag |
+> +        .enableProposedApi = false |
+> +        walk(del(.["$generated-start"]?) | del(.["$generated-end"]?))
+> +      ' package.json >package.json.new
 
-  6 packages built successfully:
-
-- python38Packages.coapthon3
-- python38Packages.py-air-control
-- python38Packages.py-air-control-exporter
-- python39Packages.coapthon3
-- python39Packages.py-air-control
-- python39Packages.py-air-control-exporter
-
---------
-
-Result of `nixpkgs-review pr 133247` at 06a8b080 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- python38Packages.coapthon3
-- python38Packages.py-air-control
-- python38Packages.py-air-control-exporter
-- python39Packages.coapthon3
-- python39Packages.py-air-control
-- python39Packages.py-air-control-exporter
+sponge from moreutils was made just for that.
+If you add `moreutils` to nativeBuildInputs, you can change this to 
+`' package.json | sponge package.json`
+no more need to create a new file and mv it.
