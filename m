@@ -1,46 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.runway-python: fix build
-Date: Tue, 10 Aug 2021 08:44:05 +0000
-Message-ID: <133334.patch.110c6328cffc@nixpkgs.nixlore.dev>
-In-Reply-To: <133334@nixpkgs.nixlore.dev>
-References: <133334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zx: expose in top-level
+Date: Tue, 10 Aug 2021 08:44:16 +0000
+Message-ID: <133326.merged.1628585056@nixpkgs.nixlore.dev>
+In-Reply-To: <133326@nixpkgs.nixlore.dev>
+References: <133326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133334/commits/110c6328cffcc30bec5945e1a0c5bd3b265fabba
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133326
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/runway-python/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/runway-python/default.nix b/pkgs/development/python-modules/runway-python/default.nix
-index 4e062d9928ec..ffe21701dd2b 100644
---- a/pkgs/development/python-modules/runway-python/default.nix
-+++ b/pkgs/development/python-modules/runway-python/default.nix
-@@ -21,12 +21,14 @@
- , deepdiff
- , pytestCheckHook
- , pytest-cov
-+, pythonOlder
- , websocket-client
- }:
- 
- buildPythonPackage rec {
-   pname = "runway-python";
-   version = "0.6.1";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "runwayml";
-@@ -70,6 +72,8 @@ buildPythonPackage rec {
-     "test_file_deserialization_remote"
-     "test_file_deserialization_absolute_directory"
-     "test_file_deserialization_remote_directory"
-+    # Fails with a decoding error at the moment
-+    "test_inference_async"
-   ] ++ lib.optionals (pythonAtLeast "3.9") [
-      # AttributeError: module 'base64' has no attribute 'decodestring
-      # https://github.com/runwayml/model-sdk/issues/99
+Merged into master as 015e726fe83b560b610be652ab24f1dfa3b3569b.
