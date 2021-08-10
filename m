@@ -1,38 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crispyDoom: 5.10.1 -> 5.10.2
-Date: Tue, 10 Aug 2021 20:02:49 +0000
-Message-ID: <133419.patch.41d065ef6034@nixpkgs.nixlore.dev>
-In-Reply-To: <133419@nixpkgs.nixlore.dev>
-References: <133419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.eventlet: 0.31.0 -> 0.31.1
+Date: Tue, 10 Aug 2021 20:03:16 +0000
+Message-ID: <133410.c896281680@nixpkgs.nixlore.dev>
+In-Reply-To: <133410@nixpkgs.nixlore.dev>
+References: <133410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133419/commits/41d065ef60347e246402e17c87835048d3bae18d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133410#issuecomment-896281680
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/crispy-doom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 133410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/crispy-doom/default.nix b/pkgs/games/crispy-doom/default.nix
-index 04c0868510fe..987d0005d24e 100644
---- a/pkgs/games/crispy-doom/default.nix
-+++ b/pkgs/games/crispy-doom/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "crispy-doom";
--  version = "5.10.1";
-+  version = "5.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "fabiangreffrath";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-5doytVxemqaXWXiqDSQUEAe71xmY0pOLASj/NJNyM5g=";
-+    sha256 = "sha256-NUBodIojvlw46yLZ9Bn2pCpBwyVW8noOHQMM4uGmO3U=";
-   };
- 
-   postPatch = ''
+  2 packages marked as broken and skipped:
+
+- python38Packages.zake
+- python39Packages.zake
+
+  2 packages failed to build:
+
+- onionshare
+- onionshare-gui
+
+  18 packages built:
+
+- appdaemon
+- gdbgui
+- home-assistant
+- python38Packages.aioambient
+- python38Packages.cassandra-driver
+- python38Packages.eventlet
+- python38Packages.flask-socketio
+- python38Packages.kazoo
+- python38Packages.python-engineio
+- python38Packages.python-socketio
+- python39Packages.aioambient
+- python39Packages.cassandra-driver
+- python39Packages.eventlet
+- python39Packages.flask-socketio
+- python39Packages.kazoo
+- python39Packages.python-engineio
+- python39Packages.python-socketio
+- zk-shell
