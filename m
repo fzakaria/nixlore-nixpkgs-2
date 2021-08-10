@@ -1,24 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchzip: add extension parameter
-Date: Tue, 10 Aug 2021 14:46:21 +0000
-Message-ID: <133350.c896092258@nixpkgs.nixlore.dev>
-In-Reply-To: <133350@nixpkgs.nixlore.dev>
-References: <133350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lvm2: fix musl patches
+Date: Tue, 10 Aug 2021 14:48:32 +0000
+Message-ID: <133338.rc686093538@nixpkgs.nixlore.dev>
+In-Reply-To: <133338.rc685866950@nixpkgs.nixlore.dev>
+References: <133338@nixpkgs.nixlore.dev> <133338.rc685866950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133350#issuecomment-896092258
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133338#discussion_r686093538
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose there is hack for the name problem as well:
-```nix
-fetchzip {
-  urls = [
-    "file.zip"
-    "http://example.com/?longfilename"
-  ];
-}
-```
-I am not saying that I invite anyone to do this.
+> diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
+> @@ -67,23 +67,14 @@ stdenv.mkDerivation rec {
+> [...]
+> -    (fetchpatch {
+> -      name = "fix-stdio-usage.patch";
+> -      url = "https://git.alpinelinux.org/aports/plain/main/lvm2/fix-stdio-usage.patch?h=3.7-stable&id=31bd4a8c2dc00ae79a821f6fe0ad2f23e1534f50";
+> -      sha256 = "0m6wr6qrvxqi2d2h054cnv974jq1v65lqxy05g1znz946ga73k3p";
+> -    })
+> +  patches = [
+> +    # Musl fixes from Alpine.
+> +    ./fix-stdio-usage.patch
+
+There's an exotic platform team that I'm in, maybe that's the one to use?
