@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.05] firefox: introduce nspr_latest, update nss_latest
-Date: Tue, 10 Aug 2021 12:00:06 +0000
-Message-ID: <133353.c895968964@nixpkgs.nixlore.dev>
-In-Reply-To: <133353@nixpkgs.nixlore.dev>
-References: <133353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nss, nspr, nss_wrapper: cleanup, format
+Date: Tue, 10 Aug 2021 12:01:03 +0000
+Message-ID: <133360.c895969584@nixpkgs.nixlore.dev>
+In-Reply-To: <133360@nixpkgs.nixlore.dev>
+References: <133360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133353#issuecomment-895968964
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133360#issuecomment-895969584
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 91 and 91esr tests have completed. The 78esr test is looping in `wait_for_sound`.
+(Why) is this necessary? It will make reading the history much harder. I think if you want to format all of nixpkgs, we should discuss that first.
