@@ -1,65 +1,595 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigloo: 4.3h -> 4.4b
-Date: Tue, 10 Aug 2021 03:07:11 +0000
-Message-ID: <133307.c895692634@nixpkgs.nixlore.dev>
-In-Reply-To: <133307@nixpkgs.nixlore.dev>
-References: <133307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rubyPackages: add github-pages
+Date: Tue, 10 Aug 2021 03:38:08 +0000
+Message-ID: <133315.c895703487@nixpkgs.nixlore.dev>
+In-Reply-To: <133315@nixpkgs.nixlore.dev>
+References: <133315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133307#issuecomment-895692634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133315#issuecomment-895703487
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133307` at 3176609e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 133315` at 50a5bfaa run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  285 packages built successfully:
 
-- hop <https://gist.github.com/f6454d92c47c40a68267b8025fe32e3c>
-
-  1 package built successfully:
-
-- bigloo
-
-  1 suggestion:
-
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/development/compilers/bigloo/default.nix:31:3:
-```
-   |
-31 |   patchPhase = ''
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- rubocop (rubyPackages.rubocop ,rubyPackages_2_7.rubocop)
+- rubyPackages.actioncable (rubyPackages_2_7.actioncable)
+- rubyPackages.actionmailbox (rubyPackages_2_7.actionmailbox)
+- rubyPackages.actionmailer (rubyPackages_2_7.actionmailer)
+- rubyPackages.actionpack (rubyPackages_2_7.actionpack)
+- rubyPackages.actiontext (rubyPackages_2_7.actiontext)
+- rubyPackages.actionview (rubyPackages_2_7.actionview)
+- rubyPackages.activejob (rubyPackages_2_7.activejob)
+- rubyPackages.activestorage (rubyPackages_2_7.activestorage)
+- rubyPackages.addressable (rubyPackages_2_7.addressable)
+- rubyPackages.atk (rubyPackages_2_7.atk)
+- rubyPackages.cairo-gobject (rubyPackages_2_7.cairo-gobject)
+- rubyPackages.cocoapods (rubyPackages_2_7.cocoapods)
+- rubyPackages.cocoapods-acknowledgements (rubyPackages_2_7.cocoapods-acknowledgements)
+- rubyPackages.cocoapods-browser (rubyPackages_2_7.cocoapods-browser)
+- rubyPackages.cocoapods-coverage (rubyPackages_2_7.cocoapods-coverage)
+- rubyPackages.cocoapods-deploy (rubyPackages_2_7.cocoapods-deploy)
+- rubyPackages.cocoapods-disable-podfile-validations (rubyPackages_2_7.cocoapods-disable-podfile-validations)
+- rubyPackages.cocoapods-generate (rubyPackages_2_7.cocoapods-generate)
+- rubyPackages.cocoapods-git_url_rewriter (rubyPackages_2_7.cocoapods-git_url_rewriter)
+- rubyPackages.cocoapods-keys (rubyPackages_2_7.cocoapods-keys)
+- rubyPackages.cocoapods-open (rubyPackages_2_7.cocoapods-open)
+- rubyPackages.cocoapods-testing (rubyPackages_2_7.cocoapods-testing)
+- rubyPackages.cocoapods-try-release-fix (rubyPackages_2_7.cocoapods-try-release-fix)
+- rubyPackages.coffee-script (rubyPackages_2_7.coffee-script)
+- rubyPackages.coffee-script-source (rubyPackages_2_7.coffee-script-source)
+- rubyPackages.colorator (rubyPackages_2_7.colorator)
+- rubyPackages.data_objects (rubyPackages_2_7.data_objects)
+- rubyPackages.do_sqlite3 (rubyPackages_2_7.do_sqlite3)
+- rubyPackages.execjs (rubyPackages_2_7.execjs)
+- rubyPackages.faraday (rubyPackages_2_7.faraday)
+- rubyPackages.faraday-rack (rubyPackages_2_7.faraday-rack)
+- rubyPackages.gdk_pixbuf2 (rubyPackages_2_7.gdk_pixbuf2)
+- rubyPackages.gemoji (rubyPackages_2_7.gemoji)
+- rubyPackages.gio2 (rubyPackages_2_7.gio2)
+- rubyPackages.github-pages (rubyPackages_2_7.github-pages)
+- rubyPackages.github-pages-health-check (rubyPackages_2_7.github-pages-health-check)
+- rubyPackages.glib2 (rubyPackages_2_7.glib2)
+- rubyPackages.globalid (rubyPackages_2_7.globalid)
+- rubyPackages.gobject-introspection (rubyPackages_2_7.gobject-introspection)
+- rubyPackages.gpgme (rubyPackages_2_7.gpgme)
+- rubyPackages.gtk2 (rubyPackages_2_7.gtk2)
+- rubyPackages.html-pipeline (rubyPackages_2_7.html-pipeline)
+- rubyPackages.jekyll (rubyPackages_2_7.jekyll)
+- rubyPackages.jekyll-coffeescript (rubyPackages_2_7.jekyll-coffeescript)
+- rubyPackages.jekyll-feed (rubyPackages_2_7.jekyll-feed)
+- rubyPackages.jekyll-gist (rubyPackages_2_7.jekyll-gist)
+- rubyPackages.jekyll-github-metadata (rubyPackages_2_7.jekyll-github-metadata)
+- rubyPackages.jekyll-mentions (rubyPackages_2_7.jekyll-mentions)
+- rubyPackages.jekyll-paginate (rubyPackages_2_7.jekyll-paginate)
+- rubyPackages.jekyll-redirect-from (rubyPackages_2_7.jekyll-redirect-from)
+- rubyPackages.jekyll-sass-converter (rubyPackages_2_7.jekyll-sass-converter)
+- rubyPackages.jekyll-seo-tag (rubyPackages_2_7.jekyll-seo-tag)
+- rubyPackages.jekyll-sitemap (rubyPackages_2_7.jekyll-sitemap)
+- rubyPackages.jekyll-watch (rubyPackages_2_7.jekyll-watch)
+- rubyPackages.jemoji (rubyPackages_2_7.jemoji)
+- rubyPackages.kramdown (rubyPackages_2_7.kramdown)
+- rubyPackages.kramdown-rfc2629 (rubyPackages_2_7.kramdown-rfc2629)
+- rubyPackages.liquid (rubyPackages_2_7.liquid)
+- rubyPackages.listen (rubyPackages_2_7.listen)
+- rubyPackages.loofah (rubyPackages_2_7.loofah)
+- rubyPackages.maruku (rubyPackages_2_7.maruku)
+- rubyPackages.mercenary (rubyPackages_2_7.mercenary)
+- rubyPackages.mini_portile2 (rubyPackages_2_7.mini_portile2)
+- rubyPackages.net-dns (rubyPackages_2_7.net-dns)
+- rubyPackages.nio4r (rubyPackages_2_7.nio4r)
+- rubyPackages.nokogiri (rubyPackages_2_7.nokogiri)
+- rubyPackages.octokit (rubyPackages_2_7.octokit)
+- rubyPackages.pango (rubyPackages_2_7.pango)
+- rubyPackages.parser (rubyPackages_2_7.parser)
+- rubyPackages.public_suffix (rubyPackages_2_7.public_suffix)
+- rubyPackages.puma (rubyPackages_2_7.puma)
+- rubyPackages.rails (rubyPackages_2_7.rails)
+- rubyPackages.rails-dom-testing (rubyPackages_2_7.rails-dom-testing)
+- rubyPackages.rails-html-sanitizer (rubyPackages_2_7.rails-html-sanitizer)
+- rubyPackages.railties (rubyPackages_2_7.railties)
+- rubyPackages.redis (rubyPackages_2_7.redis)
+- rubyPackages.redis-rack (rubyPackages_2_7.redis-rack)
+- rubyPackages.redis-store (rubyPackages_2_7.redis-store)
+- rubyPackages.reverse_markdown (rubyPackages_2_7.reverse_markdown)
+- rubyPackages.rouge (rubyPackages_2_7.rouge)
+- rubyPackages.rubocop-ast (rubyPackages_2_7.rubocop-ast)
+- rubyPackages.rubocop-performance (rubyPackages_2_7.rubocop-performance)
+- rubyPackages.sass (rubyPackages_2_7.sass)
+- rubyPackages.sass-listen (rubyPackages_2_7.sass-listen)
+- rubyPackages.sawyer (rubyPackages_2_7.sawyer)
+- rubyPackages.sequel (rubyPackages_2_7.sequel)
+- rubyPackages.sequel_pg (rubyPackages_2_7.sequel_pg)
+- rubyPackages.slather (rubyPackages_2_7.slather)
+- solargraph (rubyPackages.solargraph)
+- rubyPackages.sprockets-rails (rubyPackages_2_7.sprockets-rails)
+- rubyPackages.terminal-table (rubyPackages_2_7.terminal-table)
+- rubyPackages.typhoeus (rubyPackages_2_7.typhoeus)
+- rubyPackages.xcodeproj (rubyPackages_2_7.xcodeproj)
+- rubyPackages.xctasks (rubyPackages_2_7.xctasks)
+- rubyPackages_2_6.actioncable
+- rubyPackages_2_6.actionmailbox
+- rubyPackages_2_6.actionmailer
+- rubyPackages_2_6.actionpack
+- rubyPackages_2_6.actiontext
+- rubyPackages_2_6.actionview
+- rubyPackages_2_6.activejob
+- rubyPackages_2_6.activestorage
+- rubyPackages_2_6.addressable
+- rubyPackages_2_6.atk
+- rubyPackages_2_6.cairo-gobject
+- rubyPackages_2_6.cocoapods
+- rubyPackages_2_6.cocoapods-acknowledgements
+- rubyPackages_2_6.cocoapods-browser
+- rubyPackages_2_6.cocoapods-coverage
+- rubyPackages_2_6.cocoapods-deploy
+- rubyPackages_2_6.cocoapods-disable-podfile-validations
+- rubyPackages_2_6.cocoapods-generate
+- rubyPackages_2_6.cocoapods-git_url_rewriter
+- rubyPackages_2_6.cocoapods-keys
+- rubyPackages_2_6.cocoapods-open
+- rubyPackages_2_6.cocoapods-testing
+- rubyPackages_2_6.cocoapods-try-release-fix
+- rubyPackages_2_6.coffee-script
+- rubyPackages_2_6.coffee-script-source
+- rubyPackages_2_6.colorator
+- rubyPackages_2_6.data_objects
+- rubyPackages_2_6.do_sqlite3
+- rubyPackages_2_6.execjs
+- rubyPackages_2_6.faraday
+- rubyPackages_2_6.faraday-rack
+- rubyPackages_2_6.gdk_pixbuf2
+- rubyPackages_2_6.gemoji
+- rubyPackages_2_6.gio2
+- rubyPackages_2_6.github-pages
+- rubyPackages_2_6.github-pages-health-check
+- rubyPackages_2_6.glib2
+- rubyPackages_2_6.globalid
+- rubyPackages_2_6.gobject-introspection
+- rubyPackages_2_6.gpgme
+- rubyPackages_2_6.gtk2
+- rubyPackages_2_6.html-pipeline
+- rubyPackages_2_6.jekyll
+- rubyPackages_2_6.jekyll-coffeescript
+- rubyPackages_2_6.jekyll-feed
+- rubyPackages_2_6.jekyll-gist
+- rubyPackages_2_6.jekyll-github-metadata
+- rubyPackages_2_6.jekyll-mentions
+- rubyPackages_2_6.jekyll-paginate
+- rubyPackages_2_6.jekyll-redirect-from
+- rubyPackages_2_6.jekyll-sass-converter
+- rubyPackages_2_6.jekyll-seo-tag
+- rubyPackages_2_6.jekyll-sitemap
+- rubyPackages_2_6.jekyll-watch
+- rubyPackages_2_6.jemoji
+- rubyPackages_2_6.kramdown
+- rubyPackages_2_6.kramdown-rfc2629
+- rubyPackages_2_6.liquid
+- rubyPackages_2_6.listen
+- rubyPackages_2_6.loofah
+- rubyPackages_2_6.maruku
+- rubyPackages_2_6.mercenary
+- rubyPackages_2_6.mini_portile2
+- rubyPackages_2_6.net-dns
+- rubyPackages_2_6.nio4r
+- rubyPackages_2_6.nokogiri
+- rubyPackages_2_6.octokit
+- rubyPackages_2_6.pango
+- rubyPackages_2_6.parser
+- rubyPackages_2_6.public_suffix
+- rubyPackages_2_6.puma
+- rubyPackages_2_6.rails
+- rubyPackages_2_6.rails-dom-testing
+- rubyPackages_2_6.rails-html-sanitizer
+- rubyPackages_2_6.railties
+- rubyPackages_2_6.redis
+- rubyPackages_2_6.redis-rack
+- rubyPackages_2_6.redis-store
+- rubyPackages_2_6.reverse_markdown
+- rubyPackages_2_6.rouge
+- rubyPackages_2_6.rubocop
+- rubyPackages_2_6.rubocop-ast
+- rubyPackages_2_6.rubocop-performance
+- rubyPackages_2_6.sass
+- rubyPackages_2_6.sass-listen
+- rubyPackages_2_6.sawyer
+- rubyPackages_2_6.sequel
+- rubyPackages_2_6.sequel_pg
+- rubyPackages_2_6.slather
+- rubyPackages_2_6.solargraph
+- rubyPackages_2_6.sprockets-rails
+- rubyPackages_2_6.terminal-table
+- rubyPackages_2_6.typhoeus
+- rubyPackages_2_6.xcodeproj
+- rubyPackages_2_6.xctasks
+- rubyPackages_3_0.actioncable
+- rubyPackages_3_0.actionmailbox
+- rubyPackages_3_0.actionmailer
+- rubyPackages_3_0.actionpack
+- rubyPackages_3_0.actiontext
+- rubyPackages_3_0.actionview
+- rubyPackages_3_0.activejob
+- rubyPackages_3_0.activestorage
+- rubyPackages_3_0.addressable
+- rubyPackages_3_0.atk
+- rubyPackages_3_0.cairo-gobject
+- rubyPackages_3_0.cocoapods
+- rubyPackages_3_0.cocoapods-acknowledgements
+- rubyPackages_3_0.cocoapods-browser
+- rubyPackages_3_0.cocoapods-coverage
+- rubyPackages_3_0.cocoapods-deploy
+- rubyPackages_3_0.cocoapods-disable-podfile-validations
+- rubyPackages_3_0.cocoapods-generate
+- rubyPackages_3_0.cocoapods-git_url_rewriter
+- rubyPackages_3_0.cocoapods-keys
+- rubyPackages_3_0.cocoapods-open
+- rubyPackages_3_0.cocoapods-testing
+- rubyPackages_3_0.cocoapods-try-release-fix
+- rubyPackages_3_0.coffee-script
+- rubyPackages_3_0.coffee-script-source
+- rubyPackages_3_0.colorator
+- rubyPackages_3_0.data_objects
+- rubyPackages_3_0.do_sqlite3
+- rubyPackages_3_0.execjs
+- rubyPackages_3_0.faraday
+- rubyPackages_3_0.faraday-rack
+- rubyPackages_3_0.gdk_pixbuf2
+- rubyPackages_3_0.gemoji
+- rubyPackages_3_0.gio2
+- rubyPackages_3_0.github-pages
+- rubyPackages_3_0.github-pages-health-check
+- rubyPackages_3_0.glib2
+- rubyPackages_3_0.globalid
+- rubyPackages_3_0.gobject-introspection
+- rubyPackages_3_0.gpgme
+- rubyPackages_3_0.gtk2
+- rubyPackages_3_0.html-pipeline
+- rubyPackages_3_0.jekyll
+- rubyPackages_3_0.jekyll-coffeescript
+- rubyPackages_3_0.jekyll-feed
+- rubyPackages_3_0.jekyll-gist
+- rubyPackages_3_0.jekyll-github-metadata
+- rubyPackages_3_0.jekyll-mentions
+- rubyPackages_3_0.jekyll-paginate
+- rubyPackages_3_0.jekyll-redirect-from
+- rubyPackages_3_0.jekyll-sass-converter
+- rubyPackages_3_0.jekyll-seo-tag
+- rubyPackages_3_0.jekyll-sitemap
+- rubyPackages_3_0.jekyll-watch
+- rubyPackages_3_0.jemoji
+- rubyPackages_3_0.kramdown
+- rubyPackages_3_0.kramdown-rfc2629
+- rubyPackages_3_0.liquid
+- rubyPackages_3_0.listen
+- rubyPackages_3_0.loofah
+- rubyPackages_3_0.maruku
+- rubyPackages_3_0.mercenary
+- rubyPackages_3_0.mini_portile2
+- rubyPackages_3_0.net-dns
+- rubyPackages_3_0.nio4r
+- rubyPackages_3_0.nokogiri
+- rubyPackages_3_0.octokit
+- rubyPackages_3_0.pango
+- rubyPackages_3_0.parser
+- rubyPackages_3_0.public_suffix
+- rubyPackages_3_0.puma
+- rubyPackages_3_0.rails
+- rubyPackages_3_0.rails-dom-testing
+- rubyPackages_3_0.rails-html-sanitizer
+- rubyPackages_3_0.railties
+- rubyPackages_3_0.redis
+- rubyPackages_3_0.redis-rack
+- rubyPackages_3_0.redis-store
+- rubyPackages_3_0.reverse_markdown
+- rubyPackages_3_0.rouge
+- rubyPackages_3_0.rubocop
+- rubyPackages_3_0.rubocop-ast
+- rubyPackages_3_0.rubocop-performance
+- rubyPackages_3_0.sass
+- rubyPackages_3_0.sass-listen
+- rubyPackages_3_0.sawyer
+- rubyPackages_3_0.sequel
+- rubyPackages_3_0.sequel_pg
+- rubyPackages_3_0.slather
+- rubyPackages_3_0.solargraph
+- rubyPackages_3_0.sprockets-rails
+- rubyPackages_3_0.terminal-table
+- rubyPackages_3_0.typhoeus
+- rubyPackages_3_0.xcodeproj
+- rubyPackages_3_0.xctasks
 
 --------
 
-Result of `nixpkgs-review pr 133307` at 3176609e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 133315` at 50a5bfaa run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  285 packages built successfully:
 
-- hop <https://gist.github.com/3e9157ee2b7e7515cd9288daf3504c03>
-
-  1 package built successfully:
-
-- bigloo
-
-  1 suggestion:
-
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/development/compilers/bigloo/default.nix:31:3:
-```
-   |
-31 |   patchPhase = ''
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- rubocop (rubyPackages.rubocop ,rubyPackages_2_7.rubocop)
+- rubyPackages.actioncable (rubyPackages_2_7.actioncable)
+- rubyPackages.actionmailbox (rubyPackages_2_7.actionmailbox)
+- rubyPackages.actionmailer (rubyPackages_2_7.actionmailer)
+- rubyPackages.actionpack (rubyPackages_2_7.actionpack)
+- rubyPackages.actiontext (rubyPackages_2_7.actiontext)
+- rubyPackages.actionview (rubyPackages_2_7.actionview)
+- rubyPackages.activejob (rubyPackages_2_7.activejob)
+- rubyPackages.activestorage (rubyPackages_2_7.activestorage)
+- rubyPackages.addressable (rubyPackages_2_7.addressable)
+- rubyPackages.atk (rubyPackages_2_7.atk)
+- rubyPackages.cairo-gobject (rubyPackages_2_7.cairo-gobject)
+- rubyPackages.cocoapods (rubyPackages_2_7.cocoapods)
+- rubyPackages.cocoapods-acknowledgements (rubyPackages_2_7.cocoapods-acknowledgements)
+- rubyPackages.cocoapods-browser (rubyPackages_2_7.cocoapods-browser)
+- rubyPackages.cocoapods-coverage (rubyPackages_2_7.cocoapods-coverage)
+- rubyPackages.cocoapods-deploy (rubyPackages_2_7.cocoapods-deploy)
+- rubyPackages.cocoapods-disable-podfile-validations (rubyPackages_2_7.cocoapods-disable-podfile-validations)
+- rubyPackages.cocoapods-generate (rubyPackages_2_7.cocoapods-generate)
+- rubyPackages.cocoapods-git_url_rewriter (rubyPackages_2_7.cocoapods-git_url_rewriter)
+- rubyPackages.cocoapods-keys (rubyPackages_2_7.cocoapods-keys)
+- rubyPackages.cocoapods-open (rubyPackages_2_7.cocoapods-open)
+- rubyPackages.cocoapods-testing (rubyPackages_2_7.cocoapods-testing)
+- rubyPackages.cocoapods-try-release-fix (rubyPackages_2_7.cocoapods-try-release-fix)
+- rubyPackages.coffee-script (rubyPackages_2_7.coffee-script)
+- rubyPackages.coffee-script-source (rubyPackages_2_7.coffee-script-source)
+- rubyPackages.colorator (rubyPackages_2_7.colorator)
+- rubyPackages.data_objects (rubyPackages_2_7.data_objects)
+- rubyPackages.do_sqlite3 (rubyPackages_2_7.do_sqlite3)
+- rubyPackages.execjs (rubyPackages_2_7.execjs)
+- rubyPackages.faraday (rubyPackages_2_7.faraday)
+- rubyPackages.faraday-rack (rubyPackages_2_7.faraday-rack)
+- rubyPackages.gdk_pixbuf2 (rubyPackages_2_7.gdk_pixbuf2)
+- rubyPackages.gemoji (rubyPackages_2_7.gemoji)
+- rubyPackages.gio2 (rubyPackages_2_7.gio2)
+- rubyPackages.github-pages (rubyPackages_2_7.github-pages)
+- rubyPackages.github-pages-health-check (rubyPackages_2_7.github-pages-health-check)
+- rubyPackages.glib2 (rubyPackages_2_7.glib2)
+- rubyPackages.globalid (rubyPackages_2_7.globalid)
+- rubyPackages.gobject-introspection (rubyPackages_2_7.gobject-introspection)
+- rubyPackages.gpgme (rubyPackages_2_7.gpgme)
+- rubyPackages.gtk2 (rubyPackages_2_7.gtk2)
+- rubyPackages.html-pipeline (rubyPackages_2_7.html-pipeline)
+- rubyPackages.jekyll (rubyPackages_2_7.jekyll)
+- rubyPackages.jekyll-coffeescript (rubyPackages_2_7.jekyll-coffeescript)
+- rubyPackages.jekyll-feed (rubyPackages_2_7.jekyll-feed)
+- rubyPackages.jekyll-gist (rubyPackages_2_7.jekyll-gist)
+- rubyPackages.jekyll-github-metadata (rubyPackages_2_7.jekyll-github-metadata)
+- rubyPackages.jekyll-mentions (rubyPackages_2_7.jekyll-mentions)
+- rubyPackages.jekyll-paginate (rubyPackages_2_7.jekyll-paginate)
+- rubyPackages.jekyll-redirect-from (rubyPackages_2_7.jekyll-redirect-from)
+- rubyPackages.jekyll-sass-converter (rubyPackages_2_7.jekyll-sass-converter)
+- rubyPackages.jekyll-seo-tag (rubyPackages_2_7.jekyll-seo-tag)
+- rubyPackages.jekyll-sitemap (rubyPackages_2_7.jekyll-sitemap)
+- rubyPackages.jekyll-watch (rubyPackages_2_7.jekyll-watch)
+- rubyPackages.jemoji (rubyPackages_2_7.jemoji)
+- rubyPackages.kramdown (rubyPackages_2_7.kramdown)
+- rubyPackages.kramdown-rfc2629 (rubyPackages_2_7.kramdown-rfc2629)
+- rubyPackages.liquid (rubyPackages_2_7.liquid)
+- rubyPackages.listen (rubyPackages_2_7.listen)
+- rubyPackages.loofah (rubyPackages_2_7.loofah)
+- rubyPackages.maruku (rubyPackages_2_7.maruku)
+- rubyPackages.mercenary (rubyPackages_2_7.mercenary)
+- rubyPackages.mini_portile2 (rubyPackages_2_7.mini_portile2)
+- rubyPackages.net-dns (rubyPackages_2_7.net-dns)
+- rubyPackages.nio4r (rubyPackages_2_7.nio4r)
+- rubyPackages.nokogiri (rubyPackages_2_7.nokogiri)
+- rubyPackages.octokit (rubyPackages_2_7.octokit)
+- rubyPackages.pango (rubyPackages_2_7.pango)
+- rubyPackages.parser (rubyPackages_2_7.parser)
+- rubyPackages.public_suffix (rubyPackages_2_7.public_suffix)
+- rubyPackages.puma (rubyPackages_2_7.puma)
+- rubyPackages.rails (rubyPackages_2_7.rails)
+- rubyPackages.rails-dom-testing (rubyPackages_2_7.rails-dom-testing)
+- rubyPackages.rails-html-sanitizer (rubyPackages_2_7.rails-html-sanitizer)
+- rubyPackages.railties (rubyPackages_2_7.railties)
+- rubyPackages.redis (rubyPackages_2_7.redis)
+- rubyPackages.redis-rack (rubyPackages_2_7.redis-rack)
+- rubyPackages.redis-store (rubyPackages_2_7.redis-store)
+- rubyPackages.reverse_markdown (rubyPackages_2_7.reverse_markdown)
+- rubyPackages.rouge (rubyPackages_2_7.rouge)
+- rubyPackages.rubocop-ast (rubyPackages_2_7.rubocop-ast)
+- rubyPackages.rubocop-performance (rubyPackages_2_7.rubocop-performance)
+- rubyPackages.sass (rubyPackages_2_7.sass)
+- rubyPackages.sass-listen (rubyPackages_2_7.sass-listen)
+- rubyPackages.sawyer (rubyPackages_2_7.sawyer)
+- rubyPackages.sequel (rubyPackages_2_7.sequel)
+- rubyPackages.sequel_pg (rubyPackages_2_7.sequel_pg)
+- rubyPackages.slather (rubyPackages_2_7.slather)
+- solargraph (rubyPackages.solargraph)
+- rubyPackages.sprockets-rails (rubyPackages_2_7.sprockets-rails)
+- rubyPackages.terminal-table (rubyPackages_2_7.terminal-table)
+- rubyPackages.typhoeus (rubyPackages_2_7.typhoeus)
+- rubyPackages.xcodeproj (rubyPackages_2_7.xcodeproj)
+- rubyPackages.xctasks (rubyPackages_2_7.xctasks)
+- rubyPackages_2_6.actioncable
+- rubyPackages_2_6.actionmailbox
+- rubyPackages_2_6.actionmailer
+- rubyPackages_2_6.actionpack
+- rubyPackages_2_6.actiontext
+- rubyPackages_2_6.actionview
+- rubyPackages_2_6.activejob
+- rubyPackages_2_6.activestorage
+- rubyPackages_2_6.addressable
+- rubyPackages_2_6.atk
+- rubyPackages_2_6.cairo-gobject
+- rubyPackages_2_6.cocoapods
+- rubyPackages_2_6.cocoapods-acknowledgements
+- rubyPackages_2_6.cocoapods-browser
+- rubyPackages_2_6.cocoapods-coverage
+- rubyPackages_2_6.cocoapods-deploy
+- rubyPackages_2_6.cocoapods-disable-podfile-validations
+- rubyPackages_2_6.cocoapods-generate
+- rubyPackages_2_6.cocoapods-git_url_rewriter
+- rubyPackages_2_6.cocoapods-keys
+- rubyPackages_2_6.cocoapods-open
+- rubyPackages_2_6.cocoapods-testing
+- rubyPackages_2_6.cocoapods-try-release-fix
+- rubyPackages_2_6.coffee-script
+- rubyPackages_2_6.coffee-script-source
+- rubyPackages_2_6.colorator
+- rubyPackages_2_6.data_objects
+- rubyPackages_2_6.do_sqlite3
+- rubyPackages_2_6.execjs
+- rubyPackages_2_6.faraday
+- rubyPackages_2_6.faraday-rack
+- rubyPackages_2_6.gdk_pixbuf2
+- rubyPackages_2_6.gemoji
+- rubyPackages_2_6.gio2
+- rubyPackages_2_6.github-pages
+- rubyPackages_2_6.github-pages-health-check
+- rubyPackages_2_6.glib2
+- rubyPackages_2_6.globalid
+- rubyPackages_2_6.gobject-introspection
+- rubyPackages_2_6.gpgme
+- rubyPackages_2_6.gtk2
+- rubyPackages_2_6.html-pipeline
+- rubyPackages_2_6.jekyll
+- rubyPackages_2_6.jekyll-coffeescript
+- rubyPackages_2_6.jekyll-feed
+- rubyPackages_2_6.jekyll-gist
+- rubyPackages_2_6.jekyll-github-metadata
+- rubyPackages_2_6.jekyll-mentions
+- rubyPackages_2_6.jekyll-paginate
+- rubyPackages_2_6.jekyll-redirect-from
+- rubyPackages_2_6.jekyll-sass-converter
+- rubyPackages_2_6.jekyll-seo-tag
+- rubyPackages_2_6.jekyll-sitemap
+- rubyPackages_2_6.jekyll-watch
+- rubyPackages_2_6.jemoji
+- rubyPackages_2_6.kramdown
+- rubyPackages_2_6.kramdown-rfc2629
+- rubyPackages_2_6.liquid
+- rubyPackages_2_6.listen
+- rubyPackages_2_6.loofah
+- rubyPackages_2_6.maruku
+- rubyPackages_2_6.mercenary
+- rubyPackages_2_6.mini_portile2
+- rubyPackages_2_6.net-dns
+- rubyPackages_2_6.nio4r
+- rubyPackages_2_6.nokogiri
+- rubyPackages_2_6.octokit
+- rubyPackages_2_6.pango
+- rubyPackages_2_6.parser
+- rubyPackages_2_6.public_suffix
+- rubyPackages_2_6.puma
+- rubyPackages_2_6.rails
+- rubyPackages_2_6.rails-dom-testing
+- rubyPackages_2_6.rails-html-sanitizer
+- rubyPackages_2_6.railties
+- rubyPackages_2_6.redis
+- rubyPackages_2_6.redis-rack
+- rubyPackages_2_6.redis-store
+- rubyPackages_2_6.reverse_markdown
+- rubyPackages_2_6.rouge
+- rubyPackages_2_6.rubocop
+- rubyPackages_2_6.rubocop-ast
+- rubyPackages_2_6.rubocop-performance
+- rubyPackages_2_6.sass
+- rubyPackages_2_6.sass-listen
+- rubyPackages_2_6.sawyer
+- rubyPackages_2_6.sequel
+- rubyPackages_2_6.sequel_pg
+- rubyPackages_2_6.slather
+- rubyPackages_2_6.solargraph
+- rubyPackages_2_6.sprockets-rails
+- rubyPackages_2_6.terminal-table
+- rubyPackages_2_6.typhoeus
+- rubyPackages_2_6.xcodeproj
+- rubyPackages_2_6.xctasks
+- rubyPackages_3_0.actioncable
+- rubyPackages_3_0.actionmailbox
+- rubyPackages_3_0.actionmailer
+- rubyPackages_3_0.actionpack
+- rubyPackages_3_0.actiontext
+- rubyPackages_3_0.actionview
+- rubyPackages_3_0.activejob
+- rubyPackages_3_0.activestorage
+- rubyPackages_3_0.addressable
+- rubyPackages_3_0.atk
+- rubyPackages_3_0.cairo-gobject
+- rubyPackages_3_0.cocoapods
+- rubyPackages_3_0.cocoapods-acknowledgements
+- rubyPackages_3_0.cocoapods-browser
+- rubyPackages_3_0.cocoapods-coverage
+- rubyPackages_3_0.cocoapods-deploy
+- rubyPackages_3_0.cocoapods-disable-podfile-validations
+- rubyPackages_3_0.cocoapods-generate
+- rubyPackages_3_0.cocoapods-git_url_rewriter
+- rubyPackages_3_0.cocoapods-keys
+- rubyPackages_3_0.cocoapods-open
+- rubyPackages_3_0.cocoapods-testing
+- rubyPackages_3_0.cocoapods-try-release-fix
+- rubyPackages_3_0.coffee-script
+- rubyPackages_3_0.coffee-script-source
+- rubyPackages_3_0.colorator
+- rubyPackages_3_0.data_objects
+- rubyPackages_3_0.do_sqlite3
+- rubyPackages_3_0.execjs
+- rubyPackages_3_0.faraday
+- rubyPackages_3_0.faraday-rack
+- rubyPackages_3_0.gdk_pixbuf2
+- rubyPackages_3_0.gemoji
+- rubyPackages_3_0.gio2
+- rubyPackages_3_0.github-pages
+- rubyPackages_3_0.github-pages-health-check
+- rubyPackages_3_0.glib2
+- rubyPackages_3_0.globalid
+- rubyPackages_3_0.gobject-introspection
+- rubyPackages_3_0.gpgme
+- rubyPackages_3_0.gtk2
+- rubyPackages_3_0.html-pipeline
+- rubyPackages_3_0.jekyll
+- rubyPackages_3_0.jekyll-coffeescript
+- rubyPackages_3_0.jekyll-feed
+- rubyPackages_3_0.jekyll-gist
+- rubyPackages_3_0.jekyll-github-metadata
+- rubyPackages_3_0.jekyll-mentions
+- rubyPackages_3_0.jekyll-paginate
+- rubyPackages_3_0.jekyll-redirect-from
+- rubyPackages_3_0.jekyll-sass-converter
+- rubyPackages_3_0.jekyll-seo-tag
+- rubyPackages_3_0.jekyll-sitemap
+- rubyPackages_3_0.jekyll-watch
+- rubyPackages_3_0.jemoji
+- rubyPackages_3_0.kramdown
+- rubyPackages_3_0.kramdown-rfc2629
+- rubyPackages_3_0.liquid
+- rubyPackages_3_0.listen
+- rubyPackages_3_0.loofah
+- rubyPackages_3_0.maruku
+- rubyPackages_3_0.mercenary
+- rubyPackages_3_0.mini_portile2
+- rubyPackages_3_0.net-dns
+- rubyPackages_3_0.nio4r
+- rubyPackages_3_0.nokogiri
+- rubyPackages_3_0.octokit
+- rubyPackages_3_0.pango
+- rubyPackages_3_0.parser
+- rubyPackages_3_0.public_suffix
+- rubyPackages_3_0.puma
+- rubyPackages_3_0.rails
+- rubyPackages_3_0.rails-dom-testing
+- rubyPackages_3_0.rails-html-sanitizer
+- rubyPackages_3_0.railties
+- rubyPackages_3_0.redis
+- rubyPackages_3_0.redis-rack
+- rubyPackages_3_0.redis-store
+- rubyPackages_3_0.reverse_markdown
+- rubyPackages_3_0.rouge
+- rubyPackages_3_0.rubocop
+- rubyPackages_3_0.rubocop-ast
+- rubyPackages_3_0.rubocop-performance
+- rubyPackages_3_0.sass
+- rubyPackages_3_0.sass-listen
+- rubyPackages_3_0.sawyer
+- rubyPackages_3_0.sequel
+- rubyPackages_3_0.sequel_pg
+- rubyPackages_3_0.slather
+- rubyPackages_3_0.solargraph
+- rubyPackages_3_0.sprockets-rails
+- rubyPackages_3_0.terminal-table
+- rubyPackages_3_0.typhoeus
+- rubyPackages_3_0.xcodeproj
+- rubyPackages_3_0.xctasks
