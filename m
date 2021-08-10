@@ -1,40 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeql: 2.5.8 -> 2.5.9
-Date: Tue, 10 Aug 2021 12:21:54 +0000
-Message-ID: <133368.patch.369cb4e7cec2@nixpkgs.nixlore.dev>
-In-Reply-To: <133368@nixpkgs.nixlore.dev>
-References: <133368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nss, nspr, nss_wrapper: cleanup, format
+Date: Tue, 10 Aug 2021 12:22:57 +0000
+Message-ID: <133360.c895983390@nixpkgs.nixlore.dev>
+In-Reply-To: <133360@nixpkgs.nixlore.dev>
+References: <133360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133368/commits/369cb4e7cec27fcde59581a255e4797f093d3fef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133360#issuecomment-895983390
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> (Why) is this necessary?
 
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index 8dac16f243ca..a4c51121cd5f 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.5.8";
-+  version = "2.5.9";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    sha256 = "sha256-XfxzvzGiSBhPVIvdtDifKjkcGK2afWXVWul3Pah3tKo=";
-+    sha256 = "sha256-r3Jm+VYjn0Dz4BCSbADbgTWL1owbyIXlkoj6mOmZcZk=";
-   };
- 
-   nativeBuildInputs = [
+So that lazy me can just format the files after editing with nixpkgs-fmt instead of manually fiddling with formatting. The diff is only so big because the files are in a very old formatting style which we no longer use.
+
+Also it will always happen that bigger things change which make the blame a bit harder to read. You can always use ``--ignore-rev`` when researching to filter out a no-op commit.
+
+> I think if you want to format all of nixpkgs, we should discuss that first.
+
+This will be done eventually but until then I just format some files from time to time.
