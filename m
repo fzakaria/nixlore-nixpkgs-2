@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: unbreak the tested job
-Date: Tue, 10 Aug 2021 14:27:23 +0000
-Message-ID: <133388.c896077190@nixpkgs.nixlore.dev>
-In-Reply-To: <133388@nixpkgs.nixlore.dev>
-References: <133388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minio: 2021-05-16T05-32-34Z -> 2021-08-05T22-01-19Z
+Date: Tue, 10 Aug 2021 14:28:41 +0000
+Message-ID: <133295.c896078308@nixpkgs.nixlore.dev>
+In-Reply-To: <133295@nixpkgs.nixlore.dev>
+References: <133295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133388#issuecomment-896077190
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133295#issuecomment-896078308
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It could surely be a reference, but the reasonable ways I know would need to redefine what's the default ESR.  Well, after a couple months I expect we'll purge ESR 78 anyway.
+please rebase the changelog.
