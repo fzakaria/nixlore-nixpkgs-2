@@ -1,25 +1,26 @@
-From: "lugray" <lugray@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl-1.0.2u: Add patch for darwin64-arm64
-Date: Tue, 10 Aug 2021 23:33:54 +0000
-Message-ID: <133415.rc686388707@nixpkgs.nixlore.dev>
-In-Reply-To: <133415.rc686350755@nixpkgs.nixlore.dev>
-References: <133415@nixpkgs.nixlore.dev> <133415.rc686350755@nixpkgs.nixlore.dev>
+Subject: catdoc: empty output on macOS
+Date: Tue, 10 Aug 2021 23:36:08 +0000
+Message-ID: <133440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133415#discussion_r686388707
-X-GitHub-Login: lugray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133440
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -185,7 +185,10 @@ in {
->        (if stdenv.hostPlatform.isDarwin
->         then ./1.0.2/use-etc-ssl-certs-darwin.patch
->         else ./1.0.2/use-etc-ssl-certs.patch)
-> -    ];
-> +    ] ++ (if stdenv.hostPlatform.system == "aarch64-darwin"
-> +      then [ ./1.0.2/darwin64-arm64.patch ]
-> +      else []
+I'm not at all familiar with catdoc, but I was building a bunch of random stuff (on macOS) to test some tooling I'm working on and it coincidentally broke because the catdoc output in my store is empty.
 
-Thanks!
+I took a peek at hydra and it confirms that it produces output on Linux, but not on macOS:
+- https://hydra.nixos.org/job/nixpkgs/trunk/catdoc.aarch64-linux/latest-finished
+- https://hydra.nixos.org/job/nixpkgs/trunk/catdoc.x86_64-linux/latest-finished
+- https://hydra.nixos.org/job/nixpkgs/trunk/catdoc.aarch64-darwin/latest-finished
+- https://hydra.nixos.org/job/nixpkgs/trunk/catdoc.x86_64-darwin/latest-finished
+
+The only packages I see that consume catdoc are [catdocx](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/text/catdocx/default.nix) and [recoll](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/search/recoll/default.nix), so they may both be subtly broken on macOS? catdoc doesn't have a listed maintainer, so I'm mentioning maintainers of catdocx and recoll in case they have a sense of whether it should work and just needs a fix, or should maybe get marked broken?
+- recoll: @jcumming @kiyengar
+- catdocx: @michalrus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/133440
