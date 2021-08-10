@@ -1,36 +1,32 @@
-From: "ostylk" <ostylk@googlemail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conda: invoke bash login shell to source /etc/profile
-Date: Tue, 10 Aug 2021 10:43:56 +0000
-Message-ID: <133354.patch.3747daf3422a@nixpkgs.nixlore.dev>
-In-Reply-To: <133354@nixpkgs.nixlore.dev>
-References: <133354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geekbench: 5.4.0 -> 5.4.1
+Date: Tue, 10 Aug 2021 10:44:14 +0000
+Message-ID: <133324.c895924818@nixpkgs.nixlore.dev>
+In-Reply-To: <133324@nixpkgs.nixlore.dev>
+References: <133324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133354/commits/3747daf3422a6ecd1da9ca867e474fd1ddcb9604
-X-GitHub-Login: ostylk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133324#issuecomment-895924818
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `profile` parameter in `buildFHSUserEnv` is used to create an /etc/profile file
-which should be sourced by bash. However, the default runScript is a non-login bash
-which does not source /etc/profile. Therefore the conda package breaks, as a script
-which is required for `conda activate`, is not sourced. Also the installationPath
-parameter is ignored as it is setup in the /etc/profile file.
----
- pkgs/tools/package-management/conda/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 133324` at f9ec4117 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/package-management/conda/default.nix b/pkgs/tools/package-management/conda/default.nix
-index 57b4d17fdfdd..bc11203bb4ae 100644
---- a/pkgs/tools/package-management/conda/default.nix
-+++ b/pkgs/tools/package-management/conda/default.nix
-@@ -66,6 +66,8 @@ in
-       source ${installationPath}/etc/profile.d/conda.sh
-     '';
- 
-+    runScript = "bash -l";
-+
-     meta = {
-       description = "Conda is a package manager for Python";
-       homepage = "https://conda.io/";
+  1 package built successfully:
+
+- geekbench
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/geekbench/default.nix:17:3:
+```
+   |
+17 |   installPhase = ''
+   |   ^
+```
