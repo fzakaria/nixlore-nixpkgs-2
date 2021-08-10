@@ -1,34 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.deezer-py: 1.1.1 -> 1.1.2, python3Packages.deemix: 3.4.1 -> 3.4.2
-Date: Tue, 10 Aug 2021 10:48:30 +0000
-Message-ID: <133355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.deezer-py: 1.1.1 -> 1.1.2
+Date: Tue, 10 Aug 2021 10:48:31 +0000
+Message-ID: <133355.patch.3e2939af92db@nixpkgs.nixlore.dev>
+In-Reply-To: <133355@nixpkgs.nixlore.dev>
+References: <133355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133355/commits/3e2939af92db61fb4d01ded0ad5a6c35bf2d878a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.1.2 and 3.4.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133355
-base-commit: cf6d029526f5feec36716c3623b90772fff0870f
+ pkgs/development/python-modules/deezer-py/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/deezer-py/default.nix b/pkgs/development/python-modules/deezer-py/default.nix
+index de5c076a4288..1ae219e25c11 100644
+--- a/pkgs/development/python-modules/deezer-py/default.nix
++++ b/pkgs/development/python-modules/deezer-py/default.nix
+@@ -7,12 +7,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "deezer-py";
+-  version = "1.1.1";
++  version = "1.1.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-EAiGMSLrRsF03FMLkizy3Fm+nAldSTxe9KdXFFep0iQ=";
++    sha256 = "sha256-xkPbKFGULq5On13xuuV0Bqb5ATTXonH6mCPf3mwwv8A=";
+   };
+ 
+   propagatedBuildInputs = [ requests ];
