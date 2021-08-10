@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sshd: Unable to load host key, empty file
-Date: Wed, 04 Aug 2021 22:43:25 +0000
-Message-ID: <98842.c893022228@nixpkgs.nixlore.dev>
-In-Reply-To: <98842@nixpkgs.nixlore.dev>
-References: <98842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smtp-to-telegram: init at 2f1167e
+Date: Tue, 10 Aug 2021 03:12:38 +0000
+Message-ID: <98933.c895695000@nixpkgs.nixlore.dev>
+In-Reply-To: <98933@nixpkgs.nixlore.dev>
+References: <98933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98842#issuecomment-893022228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98933#issuecomment-895695000
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
