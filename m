@@ -1,98 +1,184 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/73] boost1{69,70,72}: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:38:53 +0000
-Message-ID: <133431.patch.f363b7c5dfc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/73] glibc: revert `/bin/bash` usage
+Date: Tue, 10 Aug 2021 21:38:54 +0000
+Message-ID: <133431.patch.1b8aa881ea43@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/f363b7c5dfc50b3b3051c333678d22fd318fa89d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/1b8aa881ea438df01fa112d4d4c8f11ef0bbef26
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To quote the release-notes[1]:
+Rather than `$BASH`, `glibc` now hardcodes `/bin/bash` as
+interpreter[1] in several scripts (including `ldd`).
 
-> When _DYNAMIC_STACK_SIZE_SOURCE or _GNU_SOURCE are defined,
-> PTHREAD_STACK_MIN is no longer constant and is redefined to
-> sysconf(_SC_THREAD_STACK_MIN).  This supports dynamic sized register
-> sets for modern architectural features like Arm SVE.
+This is a problem because relevant programs such as `ldd(1)` won't work
+properly without this since we set `BASH` to `/bin/sh` to avoid
+dependencies to the bootstrap tools for `bash` as runtime-dependency (since
+NixOS doesn't have `/bin/bash`).
 
-This basically means that if the above applies, `#if PTHREAD_STACK_MIN > 0`
-won't compile anymore because `PTHREAD_STACK_MIN` isn't a hard-coded
-number, but `__sysconf (__SC_THREAD_STACK_MIN_VALUE)`[2].
+Considering that this was only done as an "improvement" to their
+build-system and not because they wanted to use some bashisms here (the
+variable was always called `BASH` and we still used `/bin/sh` anyways),
+I'd consider this to be relatively safe.
 
-The issue (for 1.69, 1.70, 1.72 - the other versions seem OK) was
-reported upstream, but only for Solaris[3], however the corresponding
-patches[4] seem to work as well for us.
-
-Failing Hydra build: https://hydra.nixos.org/build/150926294
-
-[1] https://sourceware.org/pipermail/libc-alpha/2021-August/129718.html
-[2] See `${pkgs.glibc.dev}/include/bits/pthread_stack_min-dynamic.h`
-[3] https://github.com/boostorg/thread/issues/283
-[4] https://github.com/conan-io/conan-center-index/pull/361
+[1] 5188a9d0265cc6f7235a8af1d31ab02e4a24853d
 ---
- pkgs/development/libraries/boost/1.69.nix         |  2 ++
- pkgs/development/libraries/boost/1.70.nix         |  2 ++
- pkgs/development/libraries/boost/1.72.nix         |  2 ++
- .../libraries/boost/pthread-stack-min-fix.patch   | 15 +++++++++++++++
- 4 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/libraries/boost/pthread-stack-min-fix.patch
+ ...l-usage-of-BASH-or-BASH-in-installed.patch | 131 ++++++++++++++++++
+ pkgs/development/libraries/glibc/common.nix   |   2 +
+ 2 files changed, 133 insertions(+)
+ create mode 100644 pkgs/development/libraries/glibc/0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch
 
-diff --git a/pkgs/development/libraries/boost/1.69.nix b/pkgs/development/libraries/boost/1.69.nix
-index d934e3267fcb..c8846daa64f3 100644
---- a/pkgs/development/libraries/boost/1.69.nix
-+++ b/pkgs/development/libraries/boost/1.69.nix
-@@ -8,4 +8,6 @@ callPackage ./generic.nix (args // rec {
-     # SHA256 from http://www.boost.org/users/history/version_1_69_0.html
-     sha256 = "8f32d4617390d1c2d16f26a27ab60d97807b35440d45891fa340fc2648b04406";
-   };
-+
-+  patches = [ ./pthread-stack-min-fix.patch ];
- })
-diff --git a/pkgs/development/libraries/boost/1.70.nix b/pkgs/development/libraries/boost/1.70.nix
-index bc70797acda8..4d50f41e49ce 100644
---- a/pkgs/development/libraries/boost/1.70.nix
-+++ b/pkgs/development/libraries/boost/1.70.nix
-@@ -8,4 +8,6 @@ callPackage ./generic.nix (args // rec {
-     # SHA256 from http://www.boost.org/users/history/version_1_70_0.html
-     sha256 = "430ae8354789de4fd19ee52f3b1f739e1fba576f0aded0897c3c2bc00fb38778";
-   };
-+
-+  patches = [ ./pthread-stack-min-fix.patch ];
- })
-diff --git a/pkgs/development/libraries/boost/1.72.nix b/pkgs/development/libraries/boost/1.72.nix
-index bb2fccdfaf78..666a3cacb656 100644
---- a/pkgs/development/libraries/boost/1.72.nix
-+++ b/pkgs/development/libraries/boost/1.72.nix
-@@ -11,5 +11,7 @@ callPackage ./generic.nix (args // rec {
-     # SHA256 from http://www.boost.org/users/history/version_1_72_0.html
-     sha256 = "59c9b274bc451cf91a9ba1dd2c7fdcaf5d60b1b3aa83f2c9fa143417cc660722";
-   };
-+
-+  patches = [ ./pthread-stack-min-fix.patch ];
- })
- 
-diff --git a/pkgs/development/libraries/boost/pthread-stack-min-fix.patch b/pkgs/development/libraries/boost/pthread-stack-min-fix.patch
+diff --git a/pkgs/development/libraries/glibc/0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch b/pkgs/development/libraries/glibc/0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch
 new file mode 100644
-index 000000000000..b6c85f840529
+index 000000000000..45bad2867e90
 --- /dev/null
-+++ b/pkgs/development/libraries/boost/pthread-stack-min-fix.patch
-@@ -0,0 +1,15 @@
-+Taken from https://github.com/conan-io/conan-center-index/pull/361/files
++++ b/pkgs/development/libraries/glibc/0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch
+@@ -0,0 +1,131 @@
++From f81744bae4442345ff6f40d80fdb8adaba8b330f Mon Sep 17 00:00:00 2001
++From: Maximilian Bosch <maximilian@mbosch.me>
++Date: Fri, 27 Aug 2021 17:19:27 +0200
++Subject: [PATCH] Revert "Remove all usage of @BASH@ or ${BASH} in installed
++ files, and hardcode /bin/bash instead"
 +
-+diff --git a/include/boost/thread/pthread/thread_data.hpp b/include/boost/thread/pthread/thread_data.hpp
-+index aefbeb4..bc9b136 100644
-+--- a/boost/thread/pthread/thread_data.hpp
-++++ b/boost/thread/pthread/thread_data.hpp
-+@@ -57,7 +57,7 @@ namespace boost
-+ #else
-+           std::size_t page_size = ::sysconf( _SC_PAGESIZE);
-+ #endif
-+-#if PTHREAD_STACK_MIN > 0
-++#ifdef PTHREAD_STACK_MIN
-+           if (size<PTHREAD_STACK_MIN) size=PTHREAD_STACK_MIN;
-+ #endif
-+           size = ((size+page_size-1)/page_size)*page_size;
++We need the ability to override to use `/bin/sh` here to avoid having
++some bootstrap tools in a final build product.
++
++This reverts commit 5188a9d0265cc6f7235a8af1d31ab02e4a24853d.
++---
++ debug/Makefile     | 5 +++--
++ debug/xtrace.sh    | 2 +-
++ elf/Makefile       | 4 +++-
++ elf/ldd.bash.in    | 2 +-
++ elf/sotruss.sh     | 2 +-
++ malloc/Makefile    | 5 +++--
++ malloc/memusage.sh | 2 +-
++ timezone/Makefile  | 3 ++-
++ 8 files changed, 15 insertions(+), 10 deletions(-)
++
++diff --git a/debug/Makefile b/debug/Makefile
++index 6893111cbf..3f66666c6c 100644
++--- a/debug/Makefile
+++++ b/debug/Makefile
++@@ -216,7 +216,8 @@ $(objpfx)pcprofiledump: $(objpfx)pcprofiledump.o
++ 
++ $(objpfx)xtrace: xtrace.sh
++ 	rm -f $@.new
++-	sed -e 's|@VERSION@|$(version)|' -e 's|@SLIBDIR@|$(sLIBdir)|' \
++-	    -e 's|@BINDIR@|$(bindir)|' -e 's|@PKGVERSION@|$(PKGVERSION)|' \
+++	sed -e 's|@BASH@|$(BASH)|' -e 's|@VERSION@|$(version)|' \
+++	    -e 's|@SLIBDIR@|$(sLIBdir)|' -e 's|@BINDIR@|$(bindir)|' \
+++	    -e 's|@PKGVERSION@|$(PKGVERSION)|' \
++ 	    -e 's|@REPORT_BUGS_TO@|$(REPORT_BUGS_TO)|' $^ > $@.new \
++ 	&& rm -f $@ && mv $@.new $@ && chmod +x $@
++diff --git a/debug/xtrace.sh b/debug/xtrace.sh
++index 9697fbe0b4..279fe59ac6 100755
++--- a/debug/xtrace.sh
+++++ b/debug/xtrace.sh
++@@ -1,4 +1,4 @@
++-#!/bin/bash
+++#! @BASH@
++ # Copyright (C) 1999-2021 Free Software Foundation, Inc.
++ # This file is part of the GNU C Library.
++ # Contributed by Ulrich Drepper <drepper@gnu.org>, 1999.
++diff --git a/elf/Makefile b/elf/Makefile
++index d05f410592..9264409fdd 100644
++--- a/elf/Makefile
+++++ b/elf/Makefile
++@@ -144,7 +144,8 @@ $(objpfx)sotruss-lib.so: $(common-objpfx)libc.so $(objpfx)ld.so \
++ 	$(common-objpfx)libc_nonshared.a
++ 
++ $(objpfx)sotruss: sotruss.sh $(common-objpfx)config.make
++-	sed -e 's%@VERSION@%$(version)%g' \
+++	sed -e 's%@BASH@%$(BASH)%g' \
+++	    -e 's%@VERSION@%$(version)%g' \
++ 	    -e 's%@TEXTDOMAINDIR@%$(localedir)%g' \
++ 	    -e 's%@PREFIX@%$(prefix)%g' \
++ 	    -e 's|@PKGVERSION@|$(PKGVERSION)|g' \
++@@ -659,6 +660,7 @@ ldd-rewrite = -e 's%@RTLD@%$(rtlddir)/$(rtld-installed-name)%g' \
++ 	      -e 's%@VERSION@%$(version)%g' \
++ 	      -e 's|@PKGVERSION@|$(PKGVERSION)|g' \
++ 	      -e 's|@REPORT_BUGS_TO@|$(REPORT_BUGS_TO)|g' \
+++	      -e 's%@BASH@%$(BASH)%g' \
++ 	      -e 's%@TEXTDOMAINDIR@%$(localedir)%g'
++ 
++ ifeq ($(ldd-rewrite-script),no)
++diff --git a/elf/ldd.bash.in b/elf/ldd.bash.in
++index ba736464ac..57442bc3f2 100644
++--- a/elf/ldd.bash.in
+++++ b/elf/ldd.bash.in
++@@ -1,4 +1,4 @@
++-#!/bin/bash
+++#! @BASH@
++ # Copyright (C) 1996-2021 Free Software Foundation, Inc.
++ # This file is part of the GNU C Library.
++ 
++diff --git a/elf/sotruss.sh b/elf/sotruss.sh
++index 003cf4d825..fd4da80244 100755
++--- a/elf/sotruss.sh
+++++ b/elf/sotruss.sh
++@@ -1,4 +1,4 @@
++-#!/bin/bash
+++#! @BASH@
++ # Copyright (C) 2011-2021 Free Software Foundation, Inc.
++ # This file is part of the GNU C Library.
++ 
++diff --git a/malloc/Makefile b/malloc/Makefile
++index 9b70831d38..90ecadff6c 100644
++--- a/malloc/Makefile
+++++ b/malloc/Makefile
++@@ -271,8 +271,9 @@ $(objpfx)mtrace: mtrace.pl
++ 
++ $(objpfx)memusage: memusage.sh
++ 	rm -f $@.new
++-	sed -e 's|@VERSION@|$(version)|' -e 's|@SLIBDIR@|$(sLIBdir)|' \
++-	    -e 's|@BINDIR@|$(bindir)|' -e 's|@PKGVERSION@|$(PKGVERSION)|' \
+++	sed -e 's|@BASH@|$(BASH)|' -e 's|@VERSION@|$(version)|' \
+++	    -e 's|@SLIBDIR@|$(sLIBdir)|' -e 's|@BINDIR@|$(bindir)|' \
+++	    -e 's|@PKGVERSION@|$(PKGVERSION)|' \
++ 	    -e 's|@REPORT_BUGS_TO@|$(REPORT_BUGS_TO)|' $^ > $@.new \
++ 	&& rm -f $@ && mv $@.new $@ && chmod +x $@
++ 
++diff --git a/malloc/memusage.sh b/malloc/memusage.sh
++index 0645f09911..c1cd4e23b7 100755
++--- a/malloc/memusage.sh
+++++ b/malloc/memusage.sh
++@@ -1,4 +1,4 @@
++-#!/bin/bash
+++#! @BASH@
++ # Copyright (C) 1999-2021 Free Software Foundation, Inc.
++ # This file is part of the GNU C Library.
++ # Contributed by Ulrich Drepper <drepper@gnu.org>, 1999.
++diff --git a/timezone/Makefile b/timezone/Makefile
++index c624a189b3..395abfeebd 100644
++--- a/timezone/Makefile
+++++ b/timezone/Makefile
++@@ -123,7 +123,8 @@ $(testdata)/XT%: testdata/XT%
++ 	cp $< $@
++ 
++ $(objpfx)tzselect: tzselect.ksh $(common-objpfx)config.make
++-	sed -e 's|TZDIR=[^}]*|TZDIR=$(zonedir)|' \
+++	sed -e 's|/bin/bash|$(BASH)|' \
+++	    -e 's|TZDIR=[^}]*|TZDIR=$(zonedir)|' \
++ 	    -e '/TZVERSION=/s|see_Makefile|"$(version)"|' \
++ 	    -e '/PKGVERSION=/s|=.*|="$(PKGVERSION)"|' \
++ 	    -e '/REPORT_BUGS_TO=/s|=.*|="$(REPORT_BUGS_TO)"|' \
++-- 
++2.31.1
++
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 45fceace18be..599a7f2a1302 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -125,6 +125,8 @@ stdenv.mkDerivation ({
+ 
+       /* https://github.com/NixOS/nixpkgs/pull/137601 */
+       ./nix-nss-open-files.patch
++
++      ./0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch
+     ]
+     ++ lib.optional stdenv.hostPlatform.isMusl ./fix-rpc-types-musl-conflicts.patch
+     ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch;
