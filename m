@@ -1,36 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.phonenumbers: 8.12.28 -> 8.12.29
-Date: Tue, 10 Aug 2021 20:19:03 +0000
-Message-ID: <133421.patch.c591215a4c7e@nixpkgs.nixlore.dev>
-In-Reply-To: <133421@nixpkgs.nixlore.dev>
-References: <133421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bklk: init at unstable-2020-12-29
+Date: Tue, 10 Aug 2021 20:26:00 +0000
+Message-ID: <133397.rc686297422@nixpkgs.nixlore.dev>
+In-Reply-To: <133397.rc686282293@nixpkgs.nixlore.dev>
+References: <133397@nixpkgs.nixlore.dev> <133397.rc686282293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133421/commits/c591215a4c7ed16653a0107e93e3dcec50e28679
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133397#discussion_r686297422
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/bklk/default.nix b/pkgs/applications/misc/bklk/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Ncurses Binary Clock";
+> +    longDescription = "bklk is a simple binary clock for your terminal.";
+> +    homepage = "https://github.com/Ruunyox/bklk";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.j0hax ];
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index 6d2a4cac36b3..28c509c6d1bc 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.12.28";
-+  version = "8.12.29";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1g86bf791lr9ggrfgllah9liwa3bx917h9ffrdb01kjwdna4zsj2";
-+    sha256 = "12h9l9kgviqvy7asax23ci12bwflpsf8c51ia7wg2k7dd56nlfcs";
-   };
- 
-   checkInputs = [
+Side effect of using the [hello](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/hello/default.nix) expression as a starter template
