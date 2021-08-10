@@ -1,39 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.class-registry: 2.1.2 -> 3.0.5
-Date: Tue, 10 Aug 2021 09:31:32 +0000
-Message-ID: <133343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.class-registry: 2.1.2 -> 3.0.5
+Date: Tue, 10 Aug 2021 09:31:33 +0000
+Message-ID: <133343.patch.eb35be717f3f@nixpkgs.nixlore.dev>
+In-Reply-To: <133343@nixpkgs.nixlore.dev>
+References: <133343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133343/commits/eb35be717f3f15f6292034b26a56ca9df0f9696f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.0.5
-
-Change log: https://github.com/todofixthis/class-registry/releases/tag/3.0.5
-
-- Enable tests
-- Cleanup
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133343
-base-commit: 937e93648410d0d8212ce2f08a3689351cdbe165
+ .../python-modules/class-registry/default.nix        | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/class-registry/default.nix b/pkgs/development/python-modules/class-registry/default.nix
+index 3faf07966d09..73e5f21790a3 100644
+--- a/pkgs/development/python-modules/class-registry/default.nix
++++ b/pkgs/development/python-modules/class-registry/default.nix
+@@ -1,6 +1,6 @@
+ {
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   lib,
+   nose,
+   six,
+@@ -10,11 +10,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "class-registry";
+-  version = "2.1.2";
++  version = "3.0.5";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0zjf9nczl1ifzj07bgs6mwxsfd5xck9l0lchv2j0fv2n481xp2v7";
++  src = fetchFromGitHub {
++    owner = "todofixthis";
++    repo = pname;
++    rev = version;
++    sha256 = "0gpvq4a6qrr2iki6b4vxarjr1jrsw560m2qzm5bb43ix8c8b7y3q";
+   };
+ 
+   propagatedBuildInputs = [ six ] ++ lib.optional isPy27 typing;
