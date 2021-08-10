@@ -1,25 +1,32 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchzip: add extension parameter
-Date: Tue, 10 Aug 2021 16:12:29 +0000
-Message-ID: <133350.rc686130086@nixpkgs.nixlore.dev>
-In-Reply-To: <133350.patch.1893e2be4d9e@nixpkgs.nixlore.dev>
-References: <133350@nixpkgs.nixlore.dev> <133350.patch.1893e2be4d9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tss: fix support for abrmd
+Date: Tue, 10 Aug 2021 16:14:02 +0000
+Message-ID: <133395.c896126186@nixpkgs.nixlore.dev>
+In-Reply-To: <133395@nixpkgs.nixlore.dev>
+References: <133395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133350#discussion_r686130086
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133395#issuecomment-896126186
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-> @@ -56,7 +65,7 @@ in {
->      + ''
->        chmod 755 "$out"
->      '';
-> -} // removeAttrs args [ "stripRoot" "extraPostFetch" ])).overrideAttrs (x: {
-> +} // removeAttrs args [ "stripRoot" "extraPostFetch" "downloadName" ])).overrideAttrs (x: {
+Result of `nixpkgs-review pr -p tpm2-tools -p tpm2-abrmd 133395` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-} // removeAttrs args [ "stripRoot" "extraPostFetch" "extension" ])).overrideAttrs (x: {
+  2 packages built:
+
+- tpm2-abrmd
+- tpm2-tools
+
+The tabrmd loader seems to be functional again, as I cannot access the tpm directly due to udev unless I add a rule for it.
+```shell
+[nix-shell:~/.cache/nixpkgs-review/pr-133395-5]$ echo $TPM2TOOLS_TCTI 
+tabrmd:bus_name=com.intel.tss2.Tabrmd
+
+[nix-shell:~/.cache/nixpkgs-review/pr-133395-5]$ tpm2_selftest 
+
+[nix-shell:~/.cache/nixpkgs-review/pr-133395-5]$ tpm2_getrandom --hex 8
+8d24370334b442d9
 ```
+And the patch seems fine :+1:
