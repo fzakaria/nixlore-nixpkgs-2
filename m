@@ -1,17 +1,25 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] R: 4.0.4 -> 4.1.0
-Date: Tue, 10 Aug 2021 15:11:00 +0000
-Message-ID: <127798.c896113388@nixpkgs.nixlore.dev>
-In-Reply-To: <127798@nixpkgs.nixlore.dev>
-References: <127798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-kernel: Enable BTF
+Date: Tue, 10 Aug 2021 21:38:47 +0000
+Message-ID: <127922.rc686340034@nixpkgs.nixlore.dev>
+In-Reply-To: <127922.rc657871678@nixpkgs.nixlore.dev>
+References: <127922@nixpkgs.nixlore.dev> <127922.rc657871678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127798#issuecomment-896113388
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127922#discussion_r686340034
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> R 4.1.1 is out! The two patches I suggested are no longer needed. To unblock this PR, I think we should disable the failing test (preferably just that single line, not the whole `stats-Ex.R` test, maybe only for aarch64) and add a comment linking to the above Bugzilla bug report. @peti, what do you think?
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -312,7 +314,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPat
+>        ++ optional  (lib.versionAtLeast version "4.14" && lib.versionOlder version "5.8") libelf
+>        # Removed util-linuxMinimal since it should not be a dependency.
+>        ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
+> -      ++ optional  (lib.versionAtLeast version "5.2")  cpio
+> +      ++ optional  (lib.versionAtLeast version "5.2")  [ cpio python3 zlib.dev pahole ]
 
-Yes, that sounds like a pretty good solution.
+Yeah, I really don't think `zlib.dev` is the right thing there.
+
+You probably want to add `zlib` to `buildInputs` instead of `zlib.dev` to `nativeBuildInputs`.
