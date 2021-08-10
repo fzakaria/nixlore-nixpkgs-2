@@ -1,15 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CuboCore.packages: added
-Date: Tue, 10 Aug 2021 17:11:10 +0000
-Message-ID: <133118.c896162476@nixpkgs.nixlore.dev>
-In-Reply-To: <133118@nixpkgs.nixlore.dev>
-References: <133118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freetype: format
+Date: Tue, 10 Aug 2021 17:13:17 +0000
+Message-ID: <133165.c896164122@nixpkgs.nixlore.dev>
+In-Reply-To: <133165@nixpkgs.nixlore.dev>
+References: <133165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133118#issuecomment-896162476
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133165#issuecomment-896164122
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 please check my pr
+Why? This is the most standard formatting that is described in almost all examples and formatting has been going on for a few months and so far no one had any problem with it.
