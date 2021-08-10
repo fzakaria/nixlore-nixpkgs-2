@@ -1,38 +1,38 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/73] qt514.qtwebengine: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:39:01 +0000
-Message-ID: <133431.patch.0caf7e5f0c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/73] rcs: fix build w/glibc-2.34
+Date: Tue, 10 Aug 2021 21:39:02 +0000
+Message-ID: <133431.patch.96418eb0e78c@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/0caf7e5f0c53b2a3c7320e376eda97e1b29baa68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/96418eb0e78ccce10d8c9e07457fa0c754cb04e8
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem here as with QT 5.15.
-
-Failing Hydra build: https://hydra.nixos.org/build/153224604
+Failing Hydra build: https://hydra.nixos.org/build/153235059
 ---
- pkgs/development/libraries/qt-5/5.14/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/version-management/rcs/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
-index 65ce74dac021..5a3bf205fbce 100644
---- a/pkgs/development/libraries/qt-5/5.14/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.14/default.nix
-@@ -96,6 +96,12 @@ let
-         stripLen = 1;
-         extraPrefix = "src/3rdparty/";
-       })
+diff --git a/pkgs/applications/version-management/rcs/default.nix b/pkgs/applications/version-management/rcs/default.nix
+index d46a67a8601e..6982bd43b263 100644
+--- a/pkgs/applications/version-management/rcs/default.nix
++++ b/pkgs/applications/version-management/rcs/default.nix
+@@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-Q93+EHJKi4XiRo9kA7YABzcYbwHmDgvWL95p2EIjTMU=";
+   };
+ 
++  patches = [
++    # glibc 2.34 compat
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/rcs/raw/f8e07cd37f4abfb36e37d41852bb8f9e234d3fb1/f/rcs-5.10.0-SIGSTKSZ.patch";
++      sha256 = "sha256-mc6Uye9mdEsLBcOnf1m1TUb1BV0ncNU//iKBpLGBjho=";
++    })
++  ];
 +
-+      # glibc 2.34 compat
-+      (fetchpatch {
-+        url = "https://src.fedoraproject.org/rpms/qt5-qtwebengine/raw/4cef673b2dd01ce85ce7a841cf352104bbe79668/f/qtwebengine-everywhere-5.15.2-SIGSTKSZ.patch";
-+        sha256 = "sha256-2D0/FL4PBL4p6ccd6JoDAGqNtLs2aeE1OdM+PJItock=";
-+      })
-     ] ++ lib.optional stdenv.isDarwin ./qtwebengine-darwin-no-platform-check.patch;
-     qtwebkit = [
-       (fetchpatch {
+   ac_cv_path_ED = "${ed}/bin/ed";
+   DIFF = "${diffutils}/bin/diff";
+   DIFF3 = "${diffutils}/bin/diff3";
