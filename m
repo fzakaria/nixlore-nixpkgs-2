@@ -1,30 +1,36 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opensc: change maintainer
-Date: Tue, 10 Aug 2021 19:03:40 +0000
-Message-ID: <133411.patch.97cb764c239a@nixpkgs.nixlore.dev>
-In-Reply-To: <133411@nixpkgs.nixlore.dev>
-References: <133411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fastapi: 0.67.0 -> 0.68.0
+Date: Tue, 10 Aug 2021 19:05:37 +0000
+Message-ID: <133412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133411/commits/97cb764c239a588413ff07b7fb248fa96c234bb8
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133412
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/opensc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update to latest upstream release 0.68.0
 
-diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
-index c48d19fbe87d..15231c945316 100644
---- a/pkgs/tools/security/opensc/default.nix
-+++ b/pkgs/tools/security/opensc/default.nix
-@@ -60,6 +60,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/OpenSC/OpenSC/wiki";
-     license = licenses.lgpl21Plus;
-     platforms = platforms.all;
--    maintainers = [ maintainers.erictapen ];
-+    maintainers = [ maintainers.michaeladler ];
-   };
- }
+Change log: https://fastapi.tiangolo.com/release-notes/#0680
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133412
+base-commit: ebc72941f0d47625a03bac63f4b0ae55a356a849
