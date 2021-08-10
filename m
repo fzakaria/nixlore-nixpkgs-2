@@ -1,36 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fastapi: 0.67.0 -> 0.68.0
-Date: Tue, 10 Aug 2021 19:05:37 +0000
-Message-ID: <133412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fastapi: 0.67.0 -> 0.68.0
+Date: Tue, 10 Aug 2021 19:05:38 +0000
+Message-ID: <133412.patch.6034866286a3@nixpkgs.nixlore.dev>
+In-Reply-To: <133412@nixpkgs.nixlore.dev>
+References: <133412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133412/commits/6034866286a3d69d75e1c3ca97bb1d44af53566e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.68.0
-
-Change log: https://fastapi.tiangolo.com/release-notes/#0680
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133412
-base-commit: ebc72941f0d47625a03bac63f4b0ae55a356a849
+ pkgs/development/python-modules/fastapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+index 3b14560eb9dd..27cb4e445258 100644
+--- a/pkgs/development/python-modules/fastapi/default.nix
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "fastapi";
+-  version = "0.67.0";
++  version = "0.68.0";
+   format = "flit";
+ 
+   src = fetchFromGitHub {
+     owner = "tiangolo";
+     repo = "fastapi";
+     rev = version;
+-    sha256 = "15zbalyib7ndcbxvf9prj0n9n6qb4bfzhmaacsjrvdmjzmqdjgw0";
++    sha256 = "00cjkc90h0qlca30g981zvwlxh2wc3rfipw25v667jdl9x5gxv9p";
+   };
+ 
+   postPatch = ''
