@@ -1,51 +1,50 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/73] aspcud: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:39:21 +0000
-Message-ID: <133431.patch.40fc0090fc54@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/73] conky: fix build w/glibc-2.34
+Date: Tue, 10 Aug 2021 21:39:22 +0000
+Message-ID: <133431.patch.0bdcc484855b@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/40fc0090fc5442d8dd67423284282548625618a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/0bdcc484855b74fc50f2f821e81ee9518550a4cb
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/155189149
+Failing Hydra build: https://hydra.nixos.org/build/155171697
 ---
- pkgs/tools/misc/aspcud/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/linux/conky/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/aspcud/default.nix b/pkgs/tools/misc/aspcud/default.nix
-index ef1b6a5a4ca5..12cc6572abcb 100644
---- a/pkgs/tools/misc/aspcud/default.nix
-+++ b/pkgs/tools/misc/aspcud/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , boost
-+, catch2
- , clasp
- , cmake
- , gringo
-@@ -19,6 +20,10 @@ stdenv.mkDerivation rec {
-     hash = "sha256-d04GPMoz6PMGq6iiul0zT1C9Mljdl9uJJ2C8MIwcmaw=";
-   };
+diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
+index 9bd8890e7134..87f5bb052f48 100644
+--- a/pkgs/os-specific/linux/conky/default.nix
++++ b/pkgs/os-specific/linux/conky/default.nix
+@@ -1,7 +1,7 @@
+ { config, lib, stdenv, fetchFromGitHub, pkg-config, cmake
  
-+  postPatch = ''
-+    cp ${catch2}/include/catch2/catch.hpp libcudf/tests/catch.hpp
-+  '';
+ # dependencies
+-, glib, libXinerama
++, glib, libXinerama, catch2
+ 
+ # optional features without extra dependencies
+ , mpdSupport          ? true
+@@ -85,6 +85,8 @@ stdenv.mkDerivation rec {
+     sed -i 's/ Example: .*$//' doc/config_settings.xml
+ 
+     substituteInPlace cmake/Conky.cmake --replace "# set(RELEASE true)" "set(RELEASE true)"
 +
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ boost clasp gringo re2c ];
++    cp ${catch2}/include/catch2/catch.hpp tests/catch2/catch.hpp
+   '';
  
-@@ -28,6 +33,8 @@ stdenv.mkDerivation rec {
-     "-DASPCUD_CLASP_PATH=${clasp}/bin/clasp"
-   ];
+   NIX_LDFLAGS = "-lgcc_s";
+@@ -133,6 +135,8 @@ stdenv.mkDerivation rec {
+   # src/conky.cc:137:23: fatal error: defconfig.h: No such file or directory
+   enableParallelBuilding = false;
  
 +  doCheck = true;
 +
    meta = with lib; {
-     description = "Solver for package problems in CUDF format using ASP";
-     homepage = "https://potassco.org/aspcud/";
+     homepage = "http://conky.sourceforge.net/";
+     description = "Advanced, highly configurable system monitor based on torsmo";
