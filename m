@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl-1.0.2u: Add patch for darwin64-arm64
-Date: Tue, 10 Aug 2021 22:01:07 +0000
-Message-ID: <133415.rc686350755@nixpkgs.nixlore.dev>
-In-Reply-To: <133415.patch.0a44a61f3928@nixpkgs.nixlore.dev>
-References: <133415@nixpkgs.nixlore.dev> <133415.patch.0a44a61f3928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.18.1 -> 1.19.0
+Date: Tue, 10 Aug 2021 22:04:26 +0000
+Message-ID: <133394.c896343177@nixpkgs.nixlore.dev>
+In-Reply-To: <133394@nixpkgs.nixlore.dev>
+References: <133394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133415#discussion_r686350755
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133394#issuecomment-896343177
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -185,7 +185,10 @@ in {
->        (if stdenv.hostPlatform.isDarwin
->         then ./1.0.2/use-etc-ssl-certs-darwin.patch
->         else ./1.0.2/use-etc-ssl-certs.patch)
-> -    ];
-> +    ] ++ (if stdenv.hostPlatform.system == "aarch64-darwin"
-> +      then [ ./1.0.2/darwin64-arm64.patch ]
-> +      else []
+@sternenseemann I'd like to kindly ask that you don't remove the `ofborg-internal-error` label. I investigate every single one (though maybe not as quickly as I would like), and if the label has been removed, it makes it that much more difficult to look into. I remove them myself, after I've looked at the logs to see if it's GitHub being GitHub and sending incomplete API responses, or if there's some case we haven't handled.
 
-```suggestion
-    ] ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-darwin") [
-      ./1.0.2/darwin64-arm64.patch
-    ]
-```
+That being said, GitHub Actions seems to be having trouble (https://www.githubstatus.com/incidents/lc8s9rtyjmgq), so there's a chance this won't work until they've resolved things on their side.
+
+@ofborg eval
