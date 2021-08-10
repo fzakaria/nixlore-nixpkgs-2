@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freshrss: init at 1.18.1, tests and module
-Date: Tue, 10 Aug 2021 08:32:30 +0000
-Message-ID: <133035.c895838929@nixpkgs.nixlore.dev>
-In-Reply-To: <133035@nixpkgs.nixlore.dev>
-References: <133035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ell: 0.41 -> 0.42, iwd: 1.15 -> 1.16
+Date: Tue, 10 Aug 2021 09:16:44 +0000
+Message-ID: <132875.c895868191@nixpkgs.nixlore.dev>
+In-Reply-To: <132875@nixpkgs.nixlore.dev>
+References: <132875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133035#issuecomment-895838929
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132875#issuecomment-895868191
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll resolve the release note conflicts whenever someone has approved the PR for merging, since it might take some time it's not worth to fix the same conflict over and over again.
+I'm short on time lately, finally rebased on staging.
