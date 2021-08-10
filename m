@@ -1,43 +1,36 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/73] jetbrains.jdk: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:39:34 +0000
-Message-ID: <133431.patch.4427e547ca41@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/73] xnee: fix build w/glibc-2.34
+Date: Tue, 10 Aug 2021 21:39:35 +0000
+Message-ID: <133431.patch.81e0c947ecbf@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/4427e547ca418bac7cc2a6b4c5d144a4a2fac126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/81e0c947ecbf88e89f75bed560b07ae2fdc006a5
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/163085108
+ChangeLog: https://hydra.nixos.org/build/163058159
 ---
- pkgs/development/compilers/jetbrains-jdk/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/tools/X11/xnee/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index bfff07aabcb2..2d76b98f580c 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -1,4 +1,4 @@
--{ lib, openjdk11, fetchFromGitHub, jetbrains }:
-+{ lib, openjdk11, fetchFromGitHub, jetbrains, fetchpatch }:
+diff --git a/pkgs/tools/X11/xnee/default.nix b/pkgs/tools/X11/xnee/default.nix
+index c3355b802633..00ebb1ecec23 100644
+--- a/pkgs/tools/X11/xnee/default.nix
++++ b/pkgs/tools/X11/xnee/default.nix
+@@ -15,6 +15,12 @@ stdenv.mkDerivation rec {
+        do
+          sed -i "$i" -e's|/bin/bash|${stdenv.shell}|g ; s|/usr/bin/env bash|${stdenv.shell}|g'
+        done
++
++       # Fix for glibc-2.34. For some reason, `LIBSEMA="CCC"` is added
++       # if `sem_init` is part of libc which causes errors like
++       # `gcc: error: CCC: No such file or directory` during the build.
++       substituteInPlace configure \
++        --replace 'LIBSEMA="CCC"' 'LIBSEMA=""'
+     '';
  
- openjdk11.overrideAttrs (oldAttrs: rec {
-   pname = "jetbrains-jdk";
-@@ -10,7 +10,12 @@ openjdk11.overrideAttrs (oldAttrs: rec {
-     rev = "jb${version}";
-     sha256 = "sha256-TPNYZUkAoiZfp7Ci3fslKnRNGY1lnyIhXYUt6J31lwI=";
-   };
--  patches = [];
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/JetBrains/JetBrainsRuntime/commit/980cfdf8d04c015bf2ecb4642064e45e3f36630d.patch";
-+      sha256 = "sha256-/f20sWnlWoObgdgZKWD785q0aRZ5oIP5pzW+AmejLWM=";
-+    })
-+  ];
-   meta = with lib; {
-     description = "An OpenJDK fork to better support Jetbrains's products.";
-     longDescription = ''
+   buildInputs =
