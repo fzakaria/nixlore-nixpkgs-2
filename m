@@ -1,35 +1,38 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoom-us: Do not apply screen scaling twice
-Date: Tue, 10 Aug 2021 16:37:39 +0000
-Message-ID: <133398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoom-us: Do not apply screen scaling twice
+Date: Tue, 10 Aug 2021 16:37:40 +0000
+Message-ID: <133398.patch.445f8c544cb9@nixpkgs.nixlore.dev>
+In-Reply-To: <133398@nixpkgs.nixlore.dev>
+References: <133398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133398/commits/445f8c544cb9216d09f04863e211115f3177fc1b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Zoom applies screen scaling twice if `QT_SCREEN_SCALE_FACTORS` is set.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133398
-base-commit: ebc72941f0d47625a03bac63f4b0ae55a356a849
+ .../networking/instant-messengers/zoom-us/default.nix        | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 82eecf17cf8d..81a69d2615d2 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -101,12 +101,13 @@ stdenv.mkDerivation rec {
+     rm $out/bin/zoom
+     # Zoom expects "zopen" executable (needed for web login) to be present in CWD. Or does it expect
+     # everybody runs Zoom only after cd to Zoom package directory? Anyway, :facepalm:
+-    # Also clear Qt environment variables to prevent
+-    # zoom from tripping over "foreign" Qt ressources.
++    # Clear Qt paths to prevent tripping over "foreign" Qt resources.
++    # Clear Qt screen scaling settings to prevent over-scaling.
+     makeWrapper $out/opt/zoom/ZoomLauncher $out/bin/zoom \
+       --run "cd $out/opt/zoom" \
+       --unset QML2_IMPORT_PATH \
+       --unset QT_PLUGIN_PATH \
++      --unset QT_SCREEN_SCALE_FACTORS \
+       --prefix PATH : ${lib.makeBinPath [ coreutils glib.dev pciutils procps util-linux ]} \
+       --prefix LD_LIBRARY_PATH ":" ${libs}
+ 
