@@ -1,45 +1,37 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/73] cataclysm-dda: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:39:51 +0000
-Message-ID: <133431.patch.6320b7240f75@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/73] securefs: fix build w/glibc-2.34
+Date: Tue, 10 Aug 2021 21:39:52 +0000
+Message-ID: <133431.patch.25172c97d03c@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/6320b7240f75d11b5a96bc03372a839c53427433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/25172c97d03c3035869c8a1a753232b0b5017cd1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Enable parallel building to speed up the build-time.
-* Disable tests as vendored catch2 doesn't compile against glibc 2.34
-  and I couldn't get the tests to run in the sandbox.
+Tests don't work in the sandbox and vendored catch2 doesn't compile, so
+we disable the tests.
 
-Failing Hydra build: https://hydra.nixos.org/build/163952121
+Failing Hydra build: https://hydra.nixos.org/build/163981825
 ---
- pkgs/games/cataclysm-dda/common.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/filesystems/securefs/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/games/cataclysm-dda/common.nix b/pkgs/games/cataclysm-dda/common.nix
-index ccba8e23d5ae..33790cf88008 100644
---- a/pkgs/games/cataclysm-dda/common.nix
-+++ b/pkgs/games/cataclysm-dda/common.nix
-@@ -39,6 +39,8 @@ stdenv.mkDerivation {
+diff --git a/pkgs/tools/filesystems/securefs/default.nix b/pkgs/tools/filesystems/securefs/default.nix
+index 44e547b01c24..4d56f08b4426 100644
+--- a/pkgs/tools/filesystems/securefs/default.nix
++++ b/pkgs/tools/filesystems/securefs/default.nix
+@@ -20,6 +20,10 @@ stdenv.mkDerivation rec {
+     ./add-macfuse-support.patch
+   ];
  
-   buildInputs = cursesDeps ++ optionals tiles tilesDeps;
- 
-+  enableParallelBuilding = true;
++  postPatch = ''
++    sed -i -e '/TEST_SOURCES/d' CMakeLists.txt
++  '';
 +
-   postPatch = ''
-     patchShebangs .
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ fuse ];
  
-@@ -49,7 +51,7 @@ stdenv.mkDerivation {
-   '';
- 
-   makeFlags = [
--    "PREFIX=$(out)" "LANGUAGES=all"
-+    "PREFIX=$(out)" "LANGUAGES=all" "RUNTESTS=0"
-     (if useXdgDir then "USE_XDG_DIR=1" else "USE_HOME_DIR=1")
-   ] ++ optionals (!debug) [
-     "RELEASE=1"
