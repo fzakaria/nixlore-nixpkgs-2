@@ -1,17 +1,25 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "lugray" <lugray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.generator-code: init at 1.5.5
-Date: Tue, 10 Aug 2021 23:33:23 +0000
-Message-ID: <133365.c896381032@nixpkgs.nixlore.dev>
-In-Reply-To: <133365@nixpkgs.nixlore.dev>
-References: <133365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl-1.0.2u: Add patch for darwin64-arm64
+Date: Tue, 10 Aug 2021 23:33:54 +0000
+Message-ID: <133415.rc686388707@nixpkgs.nixlore.dev>
+In-Reply-To: <133415.rc686350755@nixpkgs.nixlore.dev>
+References: <133415@nixpkgs.nixlore.dev> <133415.rc686350755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133365#issuecomment-896381032
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133415#discussion_r686388707
+X-GitHub-Login: lugray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notice: this package is not out of the box.
-According to code https://github.com/yeoman/yo/blob/v4.3.0/lib/cli.js#L130 and https://github.com/yeoman/environment/blob/v3.5.1/lib/environment.js#L106,
-you may want to link the lib folder out to use yo cli.
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -185,7 +185,10 @@ in {
+>        (if stdenv.hostPlatform.isDarwin
+>         then ./1.0.2/use-etc-ssl-certs-darwin.patch
+>         else ./1.0.2/use-etc-ssl-certs.patch)
+> -    ];
+> +    ] ++ (if stdenv.hostPlatform.system == "aarch64-darwin"
+> +      then [ ./1.0.2/darwin64-arm64.patch ]
+> +      else []
+
+Thanks!
