@@ -1,25 +1,27 @@
-From: "luhuaei" <luhuaei@users.noreply.github.com>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pymupdf: fix version incorrect cause build error
-Date: Tue, 10 Aug 2021 22:10:42 +0000
-Message-ID: <133399.rc686355070@nixpkgs.nixlore.dev>
-In-Reply-To: <133399.rc686349519@nixpkgs.nixlore.dev>
-References: <133399@nixpkgs.nixlore.dev> <133399.rc686349519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ossutil: init at 1.7.6
+Date: Tue, 10 Aug 2021 22:12:01 +0000
+Message-ID: <133413.rc686355658@nixpkgs.nixlore.dev>
+In-Reply-To: <133413.rc686349971@nixpkgs.nixlore.dev>
+References: <133413@nixpkgs.nixlore.dev> <133413.rc686349971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133399#discussion_r686355070
-X-GitHub-Login: luhuaei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133413#discussion_r686355658
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymupdf/nix-support.patch b/pkgs/development/python-modules/pymupdf/nix-support.patch
-> @@ -0,0 +1,17 @@
-> +--- a/setup.py
-> ++++ b/setup.py
-> +@@ -36,10 +36,14 @@ LIBRARIES = {
-> +     "opensuse": OPENSUSE,
-> +     "fedora": FEDORA,
-> +     "alpine": ALPINE,
-> ++    "nix": FEDORA,
+> diff --git a/pkgs/tools/admin/ossutil/default.nix b/pkgs/tools/admin/ossutil/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  # don't run tests as they require secret access keys that only travis has
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/aliyun/ossutil";
+> +    description =
+> +      "A user friendly command line tool to access Alibaba Cloud OSS";
 
-Ah, base the [patch](https://github.com/pymupdf/PyMuPDF/commit/d9b2d42019e5705a1c6621ea0cdfa26da1ce9ad5), I found the FEDORA dependencies same with nix environment, so I directly use it, this will be remove on next release.
+Ah hmm, `nixpkgs-fmt` didn't change it for me - but yeah that looks better!
