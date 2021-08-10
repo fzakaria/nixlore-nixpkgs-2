@@ -1,38 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.hass-nabucasa: 0.44.0 -> 0.45.1
-Date: Tue, 10 Aug 2021 11:26:58 +0000
-Message-ID: <133364.patch.7032cf2944fe@nixpkgs.nixlore.dev>
-In-Reply-To: <133364@nixpkgs.nixlore.dev>
-References: <133364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.clevercsv: 0.6.8 -> 0.7.0
+Date: Tue, 10 Aug 2021 11:27:12 +0000
+Message-ID: <133334.r726316070@nixpkgs.nixlore.dev>
+In-Reply-To: <133334@nixpkgs.nixlore.dev>
+References: <133334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133364/commits/7032cf2944fee72c4c5115ce68057fb547e11b60
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133334#pullrequestreview-726316070
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index 201337ef7717..556576459695 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "hass-nabucasa";
--  version = "0.44.0";
-+  version = "0.45.1";
- 
-   src = fetchFromGitHub {
-     owner = "nabucasa";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-cfKuqkIgmbo7/kUIpJFbckyQ0uDrxXmdsI7qORX0PWc=";
-+    sha256 = "sha256-ZDPlYoLAQLXiV+LUMdu/8v3TrG5/Zz4+r4PtThrLAas=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
