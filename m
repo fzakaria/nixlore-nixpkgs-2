@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] isso: added generation of javascript files, added module
-Date: Tue, 10 Aug 2021 13:57:52 +0000
-Message-ID: <132974.rc686046115@nixpkgs.nixlore.dev>
-In-Reply-To: <132974.patch.86296623c678@nixpkgs.nixlore.dev>
-References: <132974@nixpkgs.nixlore.dev> <132974.patch.86296623c678@nixpkgs.nixlore.dev>
+Date: Tue, 10 Aug 2021 14:32:20 +0000
+Message-ID: <132974.rc686078631@nixpkgs.nixlore.dev>
+In-Reply-To: <132974.rc686046115@nixpkgs.nixlore.dev>
+References: <132974@nixpkgs.nixlore.dev> <132974.rc686046115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132974#discussion_r686046115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132974#discussion_r686078631
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        </listitem>
 > -      <listitem>
 
-Please fix the changelog @nrdxp @asbachb 
-
-Edit: Fixing right now.
+Fixed in https://github.com/NixOS/nixpkgs/pull/133389
