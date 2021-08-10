@@ -1,47 +1,83 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_lqx: 5.12.19 -> 5.13.9
-Date: Tue, 10 Aug 2021 18:39:54 +0000
-Message-ID: <133405.patch.2aaf41173d28@nixpkgs.nixlore.dev>
-In-Reply-To: <133405@nixpkgs.nixlore.dev>
-References: <133405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bobcat: 5.05.00 -> 5.09.01
+Date: Tue, 10 Aug 2021 18:40:16 +0000
+Message-ID: <133400.c896225510@nixpkgs.nixlore.dev>
+In-Reply-To: <133400@nixpkgs.nixlore.dev>
+References: <133400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133405/commits/2aaf41173d28c86c7037680b2ffbb91aec274d92
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133400#issuecomment-896225510
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-lqx.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 133400` at bc0ec9d2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-lqx.nix b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-index 23a6b0b2d362..dae6072aa780 100644
---- a/pkgs/os-specific/linux/kernel/linux-lqx.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-@@ -1,8 +1,8 @@
- { lib, fetchFromGitHub, buildLinux, linux_zen, ... } @ args:
- 
- let
--  version = "5.12.19";
--  suffix = "lqx2";
-+  version = "5.13.9";
-+  suffix = "lqx1";
- in
- 
- buildLinux (args // {
-@@ -14,11 +14,11 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${version}-${suffix}";
--    sha256 = "sha256-r2DvKLlm1a1VuJwC81tRuRwCd6H21T3MsBAC3b9TUbs=";
-+    sha256 = "sha256-aAnwPw1qoGhUdWN/uaQa+5bi0DFZB/wDfNow7FgMMFE=";
-   };
- 
-   extraMeta = {
--    branch = "5.12/master";
-+    branch = "5.13/master";
-     maintainers = with lib.maintainers; [ atemu ];
-     description = linux_zen.meta.description + " (Same as linux_zen but less aggressive release schedule)";
-   };
+  3 packages built successfully:
+
+- bisoncpp
+- bobcat
+- flexcpp
+
+  5 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/development/libraries/bobcat/default.nix:29:3:
+```
+   |
+29 |   buildPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/bobcat/default.nix:41:5:
+```
+   |
+41 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/libraries/bobcat/default.nix:34:3:
+```
+   |
+34 |   installPhase = ''
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/bobcat/default.nix:38:3:
+```
+   |
+38 |   meta = with lib; {
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/libraries/bobcat/default.nix:17:3:
+```
+   |
+17 |   buildInputs = [ libmilter libX11 openssl readline util-linux ];
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 133400` at bc0ec9d2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- bisoncpp
+- bobcat
+- flexcpp
