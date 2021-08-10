@@ -1,37 +1,45 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/73] cpp-hocon: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:39:50 +0000
-Message-ID: <133431.patch.b43a3567eca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/73] cataclysm-dda: fix build w/glibc-2.34
+Date: Tue, 10 Aug 2021 21:39:51 +0000
+Message-ID: <133431.patch.6320b7240f75@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/b43a3567eca70579e2a34e5fba3fda6154ea142f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/6320b7240f75d11b5a96bc03372a839c53427433
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simply disable tests as it tries to pull in an old `catch2` from
-`leatherman`.
+* Enable parallel building to speed up the build-time.
+* Disable tests as vendored catch2 doesn't compile against glibc 2.34
+  and I couldn't get the tests to run in the sandbox.
 
-Failing Hydra build: https://hydra.nixos.org/build/163982252
+Failing Hydra build: https://hydra.nixos.org/build/163952121
 ---
- pkgs/development/libraries/cpp-hocon/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/games/cataclysm-dda/common.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/cpp-hocon/default.nix b/pkgs/development/libraries/cpp-hocon/default.nix
-index dfe7f7776703..bba2e03f8d59 100644
---- a/pkgs/development/libraries/cpp-hocon/default.nix
-+++ b/pkgs/development/libraries/cpp-hocon/default.nix
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
-     owner = "puppetlabs";
-   };
+diff --git a/pkgs/games/cataclysm-dda/common.nix b/pkgs/games/cataclysm-dda/common.nix
+index ccba8e23d5ae..33790cf88008 100644
+--- a/pkgs/games/cataclysm-dda/common.nix
++++ b/pkgs/games/cataclysm-dda/common.nix
+@@ -39,6 +39,8 @@ stdenv.mkDerivation {
  
-+  postPatch = ''
-+    sed -i -e '/add_subdirectory(tests)/d' lib/CMakeLists.txt
-+  '';
+   buildInputs = cursesDeps ++ optionals tiles tilesDeps;
+ 
++  enableParallelBuilding = true;
 +
-   NIX_CFLAGS_COMPILE = "-Wno-error";
+   postPatch = ''
+     patchShebangs .
  
-   nativeBuildInputs = [ cmake ];
+@@ -49,7 +51,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   makeFlags = [
+-    "PREFIX=$(out)" "LANGUAGES=all"
++    "PREFIX=$(out)" "LANGUAGES=all" "RUNTESTS=0"
+     (if useXdgDir then "USE_XDG_DIR=1" else "USE_HOME_DIR=1")
+   ] ++ optionals (!debug) [
+     "RELEASE=1"
