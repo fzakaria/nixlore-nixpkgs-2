@@ -1,42 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glab: 1.18.1 -> 1.19.0
-Date: Tue, 10 Aug 2021 15:16:11 +0000
-Message-ID: <133394.patch.4f0e6e9879f8@nixpkgs.nixlore.dev>
-In-Reply-To: <133394@nixpkgs.nixlore.dev>
-References: <133394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cleanup
+Date: Tue, 10 Aug 2021 15:16:35 +0000
+Message-ID: <133389.merged.1628608595@nixpkgs.nixlore.dev>
+In-Reply-To: <133389@nixpkgs.nixlore.dev>
+References: <133389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133394/commits/4f0e6e9879f821680bd588d701c760b67aa5677e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133389
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/glab/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/glab/default.nix b/pkgs/applications/version-management/git-and-tools/glab/default.nix
-index f2a5e2368b4f..84a6417aed86 100644
---- a/pkgs/applications/version-management/git-and-tools/glab/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/glab/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "glab";
--  version = "1.18.1";
-+  version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "profclems";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ahP5y5i0SMj2+mP4RYc7MLZGElX5eLgKwiVhBYGOX2g=";
-+    sha256 = "sha256-bg0uLivvLYnDS8h13RkmU8gSEa8q2yxUWN9TN19qjxQ=";
-   };
- 
--  vendorSha256 = "sha256-ssVmqcJ/DxUqAkHm9tn4RwWuKzTHvxoqJquXPIRy4b8=";
-+  vendorSha256 = "sha256-9+WBKc8PI0v6bnkC+78Ygv/eocQ3D7+xBb8lcv16QTE=";
-   runVend = true;
- 
-   # Tests are trying to access /homeless-shelter
+Merged into master as 6df7b8f398525a2120906a70caff7931125b7c40.
