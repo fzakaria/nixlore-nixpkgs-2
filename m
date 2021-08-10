@@ -1,245 +1,119 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/73] texinfo: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:39:07 +0000
-Message-ID: <133431.patch.f97b9951865b@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/73] ocaml 4.10/4.11: fix build w/glibc-2.34
+Date: Tue, 10 Aug 2021 21:39:08 +0000
+Message-ID: <133431.patch.bcf8aeff3c7f@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/f97b9951865b659bd0ee3ae6662676ad0efafa4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/bcf8aeff3c7fbf92d576f89dad6a21913f7eb37a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/texinfo/6.8.nix   |   4 +
- .../development/tools/misc/texinfo/common.nix |   4 +-
- .../tools/misc/texinfo/fix-glibc-2.34.patch   | 186 ++++++++++++++++++
- 3 files changed, 192 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/tools/misc/texinfo/fix-glibc-2.34.patch
+Failing Hydra build: https://hydra.nixos.org/build/155189331
+Applied a smaller patch from Fedora's fork[1] as it also applies on
+older versions.
 
-diff --git a/pkgs/development/tools/misc/texinfo/6.8.nix b/pkgs/development/tools/misc/texinfo/6.8.nix
-index 11435bf329f6..992f695bc92c 100644
---- a/pkgs/development/tools/misc/texinfo/6.8.nix
-+++ b/pkgs/development/tools/misc/texinfo/6.8.nix
-@@ -1,4 +1,8 @@
- import ./common.nix {
-   version = "6.8";
-   sha256 = "1i7yb7mrp3inz25zbzv2pllr4y7d58v818f1as7iz8mw53nm7dwf";
+That said, these versions seem unmaintained anyways, so we should
+probably drop them entirely.
+
+[1] https://pagure.io/fedora-ocaml/c/dfb5e954a04f59b0456cc4c0ddf3acaf22e0ff07?branch=fedora-35-4.12.0
+---
+ pkgs/development/compilers/ocaml/4.10.nix     |  3 ++
+ pkgs/development/compilers/ocaml/4.11.nix     |  3 ++
+ pkgs/development/compilers/ocaml/generic.nix  |  4 +-
+ .../glibc-2.34-for-ocaml-4.10-and-11.patch    | 37 +++++++++++++++++++
+ 4 files changed, 46 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/ocaml/glibc-2.34-for-ocaml-4.10-and-11.patch
+
+diff --git a/pkgs/development/compilers/ocaml/4.10.nix b/pkgs/development/compilers/ocaml/4.10.nix
+index 78051040b571..48d01a5a8c8d 100644
+--- a/pkgs/development/compilers/ocaml/4.10.nix
++++ b/pkgs/development/compilers/ocaml/4.10.nix
+@@ -3,4 +3,7 @@ import ./generic.nix {
+   minor_version = "10";
+   patch_version = "2";
+   sha256 = "sha256-locUYQeCgtXbAiB32JveJchfteN2YStE+MN9ToTwAOM=";
 +  patches = [
-+    # glibc 2.34 compat
-+    ./fix-glibc-2.34.patch
++    ./glibc-2.34-for-ocaml-4.10-and-11.patch
 +  ];
  }
-diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-index b379df09a4b0..e47d3369de96 100644
---- a/pkgs/development/tools/misc/texinfo/common.nix
-+++ b/pkgs/development/tools/misc/texinfo/common.nix
-@@ -1,4 +1,4 @@
--{ version, sha256 }:
-+{ version, sha256, patches ? [] }:
+diff --git a/pkgs/development/compilers/ocaml/4.11.nix b/pkgs/development/compilers/ocaml/4.11.nix
+index 3e5aefc11f1c..6a2e4f61f80e 100644
+--- a/pkgs/development/compilers/ocaml/4.11.nix
++++ b/pkgs/development/compilers/ocaml/4.11.nix
+@@ -3,4 +3,7 @@ import ./generic.nix {
+   minor_version = "11";
+   patch_version = "2";
+   sha256 = "1m3wrgkkv3f77wvcymjm0i2srxzmx62y6jln3i0a2px07ng08l9z";
++  patches = [
++    ./glibc-2.34-for-ocaml-4.10-and-11.patch
++  ];
+ }
+diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
+index debc3d4272a4..cd1bccd1800f 100644
+--- a/pkgs/development/compilers/ocaml/generic.nix
++++ b/pkgs/development/compilers/ocaml/generic.nix
+@@ -35,6 +35,8 @@ let
+   x11env = buildEnv { name = "x11env"; paths = [libX11 xorgproto]; };
+   x11lib = x11env + "/lib";
+   x11inc = x11env + "/include";
++
++  fetchpatch' = x: if builtins.isAttrs x then fetchpatch x else x;
+ in
  
- { lib, stdenv, buildPackages, fetchurl, perl, xz, gettext
+ stdenv.mkDerivation (args // {
+@@ -44,7 +46,7 @@ stdenv.mkDerivation (args // {
  
-@@ -26,7 +26,7 @@ stdenv.mkDerivation {
-     inherit sha256;
-   };
+   inherit src;
  
--  patches = optional crossBuildTools ./cross-tools-flags.patch;
-+  patches = patches ++ (optional crossBuildTools ./cross-tools-flags.patch);
+-  patches = map fetchpatch patches;
++  patches = map fetchpatch' patches;
  
-   # ncurses is required to build `makedoc'
-   # this feature is introduced by the ./cross-tools-flags.patch
-diff --git a/pkgs/development/tools/misc/texinfo/fix-glibc-2.34.patch b/pkgs/development/tools/misc/texinfo/fix-glibc-2.34.patch
+   strictDeps = true;
+ 
+diff --git a/pkgs/development/compilers/ocaml/glibc-2.34-for-ocaml-4.10-and-11.patch b/pkgs/development/compilers/ocaml/glibc-2.34-for-ocaml-4.10-and-11.patch
 new file mode 100644
-index 000000000000..60f2e63b7ce0
+index 000000000000..4ff9e6fddba5
 --- /dev/null
-+++ b/pkgs/development/tools/misc/texinfo/fix-glibc-2.34.patch
-@@ -0,0 +1,186 @@
++++ b/pkgs/development/compilers/ocaml/glibc-2.34-for-ocaml-4.10-and-11.patch
+@@ -0,0 +1,37 @@
++From dfb5e954a04f59b0456cc4c0ddf3acaf22e0ff07 Mon Sep 17 00:00:00 2001
++From: Richard W.M. Jones <rjones@redhat.com>
++Date: Feb 28 2021 20:45:47 +0000
++Subject: Workaround for glibc non-constant SIGSTKSZ
 +
-+Patch by Vitezslav Crhonek <vcrhonek@redhat.com>
-+Source: https://src.fedoraproject.org/rpms/texinfo/c/9b2cca4817fa4bd8d520fed05e9560fc7183dcdf?branch=rawhide
 +
-+diff -up texinfo-6.8/gnulib/lib/cdefs.h.orig texinfo-6.8/gnulib/lib/cdefs.h
-+--- texinfo-6.8/gnulib/lib/cdefs.h.orig	2021-03-11 19:57:53.000000000 +0100
-++++ texinfo-6.8/gnulib/lib/cdefs.h	2021-07-19 12:26:46.985176475 +0200
-+@@ -321,15 +321,15 @@
-+ 
-+ /* The nonnull function attribute marks pointer parameters that
-+    must not be NULL.  */
-+-#ifndef __attribute_nonnull__
-++#ifndef __nonnull
-+ # if __GNUC_PREREQ (3,3) || __glibc_has_attribute (__nonnull__)
-+-#  define __attribute_nonnull__(params) __attribute__ ((__nonnull__ params))
-++#  define __nonnull(params) __attribute__ ((__nonnull__ params))
-+ # else
-+-#  define __attribute_nonnull__(params)
-++#  define __nonnull(params)
-+ # endif
-+-#endif
-+-#ifndef __nonnull
-+-# define __nonnull(params) __attribute_nonnull__ (params)
-++#elif !defined __GLIBC__
-++# undef __nonnull
-++# define __nonnull(params) _GL_ATTRIBUTE_NONNULL (params)
++https://github.com/ocaml/ocaml/issues/10250
++
++Signed-off-by: Richard W.M. Jones <rjones@redhat.com>
++
++---
++
++diff --git a/runtime/signals_nat.c b/runtime/signals_nat.c
++index 8b64ab4..7f0a975 100644
++--- a/runtime/signals_nat.c
+++++ b/runtime/signals_nat.c
++@@ -181,7 +181,19 @@ DECLARE_SIGNAL_HANDLER(trap_handler)
++ #error "CONTEXT_SP is required if HAS_STACK_OVERFLOW_DETECTION is defined"
 + #endif
 + 
-+ /* If fortification mode, we warn about unused results of certain
-+diff -up texinfo-6.8/gnulib/lib/libc-config.h.orig texinfo-6.8/gnulib/lib/libc-config.h
-+--- texinfo-6.8/gnulib/lib/libc-config.h.orig	2021-03-11 19:57:54.000000000 +0100
-++++ texinfo-6.8/gnulib/lib/libc-config.h	2021-07-19 12:27:58.810590975 +0200
-+@@ -33,9 +33,9 @@
-+ #include <config.h>
+++#ifndef __GLIBC__
++ static char sig_alt_stack[SIGSTKSZ];
+++#else
+++/* glibc 2.34 has non-constant SIGSTKSZ */
+++static char *sig_alt_stack;
+++
+++static void allocate_sig_alt_stack(void) __attribute__((constructor));
+++static void
+++allocate_sig_alt_stack(void)
+++{
+++  sig_alt_stack = malloc(SIGSTKSZ);
+++}
+++#endif
 + 
-+ /* On glibc this includes <features.h> and <sys/cdefs.h> and #defines
-+-   _FEATURES_H, __WORDSIZE, and __set_errno.  On FreeBSD 11 and
-+-   DragonFlyBSD 5.9 it includes <sys/cdefs.h> which defines __nonnull.
-+-   Elsewhere it is harmless.  */
-++   _FEATURES_H, __WORDSIZE, and __set_errno.  On FreeBSD 11 it
-++   includes <sys/cdefs.h> which defines __nonnull.  Elsewhere it
-++   is harmless.  */
-+ #include <errno.h>
-+ 
-+ /* From glibc <errno.h>.  */
-+diff -up texinfo-6.8/gnulib/lib/malloc/dynarray-skeleton.c.orig texinfo-6.8/gnulib/lib/malloc/dynarray-skeleton.c
-+--- texinfo-6.8/gnulib/lib/malloc/dynarray-skeleton.c.orig	2021-03-11 19:57:54.000000000 +0100
-++++ texinfo-6.8/gnulib/lib/malloc/dynarray-skeleton.c	2021-07-19 12:24:46.878419397 +0200
-+@@ -192,7 +192,7 @@ DYNARRAY_NAME (free__array__) (struct DY
-+ 
-+ /* Initialize a dynamic array object.  This must be called before any
-+    use of the object.  */
-+-__attribute_nonnull__ ((1))
-++__nonnull ((1))
-+ static void
-+ DYNARRAY_NAME (init) (struct DYNARRAY_STRUCT *list)
-+ {
-+@@ -202,7 +202,7 @@ DYNARRAY_NAME (init) (struct DYNARRAY_ST
-+ }
-+ 
-+ /* Deallocate the dynamic array and its elements.  */
-+-__attribute_maybe_unused__ __attribute_nonnull__ ((1))
-++__attribute_maybe_unused__ __nonnull ((1))
-+ static void
-+ DYNARRAY_FREE (struct DYNARRAY_STRUCT *list)
-+ {
-+@@ -213,7 +213,7 @@ DYNARRAY_FREE (struct DYNARRAY_STRUCT *l
-+ }
-+ 
-+ /* Return true if the dynamic array is in an error state.  */
-+-__attribute_nonnull__ ((1))
-++__nonnull ((1))
-+ static inline bool
-+ DYNARRAY_NAME (has_failed) (const struct DYNARRAY_STRUCT *list)
-+ {
-+@@ -222,7 +222,7 @@ DYNARRAY_NAME (has_failed) (const struct
-+ 
-+ /* Mark the dynamic array as failed.  All elements are deallocated as
-+    a side effect.  */
-+-__attribute_nonnull__ ((1))
-++__nonnull ((1))
-+ static void
-+ DYNARRAY_NAME (mark_failed) (struct DYNARRAY_STRUCT *list)
-+ {
-+@@ -236,7 +236,7 @@ DYNARRAY_NAME (mark_failed) (struct DYNA
-+ 
-+ /* Return the number of elements which have been added to the dynamic
-+    array.  */
-+-__attribute_nonnull__ ((1))
-++__nonnull ((1))
-+ static inline size_t
-+ DYNARRAY_NAME (size) (const struct DYNARRAY_STRUCT *list)
-+ {
-+@@ -245,7 +245,7 @@ DYNARRAY_NAME (size) (const struct DYNAR
-+ 
-+ /* Return a pointer to the array element at INDEX.  Terminate the
-+    process if INDEX is out of bounds.  */
-+-__attribute_nonnull__ ((1))
-++__nonnull ((1))
-+ static inline DYNARRAY_ELEMENT *
-+ DYNARRAY_NAME (at) (struct DYNARRAY_STRUCT *list, size_t index)
-+ {
-+@@ -257,7 +257,7 @@ DYNARRAY_NAME (at) (struct DYNARRAY_STRU
-+ /* Return a pointer to the first array element, if any.  For a
-+    zero-length array, the pointer can be NULL even though the dynamic
-+    array has not entered the failure state.  */
-+-__attribute_nonnull__ ((1))
-++__nonnull ((1))
-+ static inline DYNARRAY_ELEMENT *
-+ DYNARRAY_NAME (begin) (struct DYNARRAY_STRUCT *list)
-+ {
-+@@ -267,7 +267,7 @@ DYNARRAY_NAME (begin) (struct DYNARRAY_S
-+ /* Return a pointer one element past the last array element.  For a
-+    zero-length array, the pointer can be NULL even though the dynamic
-+    array has not entered the failure state.  */
-+-__attribute_nonnull__ ((1))
-++__nonnull ((1))
-+ static inline DYNARRAY_ELEMENT *
-+ DYNARRAY_NAME (end) (struct DYNARRAY_STRUCT *list)
-+ {
-+@@ -294,7 +294,7 @@ DYNARRAY_NAME (add__) (struct DYNARRAY_S
-+ /* Add ITEM at the end of the array, enlarging it by one element.
-+    Mark *LIST as failed if the dynamic array allocation size cannot be
-+    increased.  */
-+-__attribute_nonnull__ ((1))
-++__nonnull ((1))
-+ static inline void
-+ DYNARRAY_NAME (add) (struct DYNARRAY_STRUCT *list, DYNARRAY_ELEMENT item)
-+ {
-+@@ -348,8 +348,7 @@ DYNARRAY_NAME (emplace__) (struct DYNARR
-+ /* Allocate a place for a new element in *LIST and return a pointer to
-+    it.  The pointer can be NULL if the dynamic array cannot be
-+    enlarged due to a memory allocation failure.  */
-+-__attribute_maybe_unused__ __attribute_warn_unused_result__
-+-__attribute_nonnull__ ((1))
-++__attribute_maybe_unused__ __attribute_warn_unused_result__ __nonnull ((1))
-+ static
-+ /* Avoid inlining with the larger initialization code.  */
-+ #if !(defined (DYNARRAY_ELEMENT_INIT) || defined (DYNARRAY_ELEMENT_FREE))
-+@@ -373,7 +372,7 @@ DYNARRAY_NAME (emplace) (struct DYNARRAY
-+    existing size, new elements are added (which can be initialized).
-+    Otherwise, the list is truncated, and elements are freed.  Return
-+    false on memory allocation failure (and mark *LIST as failed).  */
-+-__attribute_maybe_unused__ __attribute_nonnull__ ((1))
-++__attribute_maybe_unused__ __nonnull ((1))
-+ static bool
-+ DYNARRAY_NAME (resize) (struct DYNARRAY_STRUCT *list, size_t size)
-+ {
-+@@ -418,7 +417,7 @@ DYNARRAY_NAME (resize) (struct DYNARRAY_
-+ }
-+ 
-+ /* Remove the last element of LIST if it is present.  */
-+-__attribute_maybe_unused__ __attribute_nonnull__ ((1))
-++__attribute_maybe_unused__ __nonnull ((1))
-+ static void
-+ DYNARRAY_NAME (remove_last) (struct DYNARRAY_STRUCT *list)
-+ {
-+@@ -435,7 +434,7 @@ DYNARRAY_NAME (remove_last) (struct DYNA
-+ 
-+ /* Remove all elements from the list.  The elements are freed, but the
-+    list itself is not.  */
-+-__attribute_maybe_unused__ __attribute_nonnull__ ((1))
-++__attribute_maybe_unused__ __nonnull ((1))
-+ static void
-+ DYNARRAY_NAME (clear) (struct DYNARRAY_STRUCT *list)
-+ {
-+@@ -453,8 +452,7 @@ DYNARRAY_NAME (clear) (struct DYNARRAY_S
-+    stored in *RESULT if LIST refers to an empty list.  On success, the
-+    pointer in *RESULT is heap-allocated and must be deallocated using
-+    free.  */
-+-__attribute_maybe_unused__ __attribute_warn_unused_result__
-+-__attribute_nonnull__ ((1, 2))
-++__attribute_maybe_unused__ __attribute_warn_unused_result__ __nonnull ((1, 2))
-+ static bool
-+ DYNARRAY_NAME (finalize) (struct DYNARRAY_STRUCT *list,
-+                           DYNARRAY_FINAL_TYPE *result)
-+@@ -485,8 +483,7 @@ DYNARRAY_NAME (finalize) (struct DYNARRA
-+    have a sentinel at the end).  If LENGTHP is not NULL, the array
-+    length is written to *LENGTHP.  *LIST is re-initialized and can be
-+    reused.  */
-+-__attribute_maybe_unused__ __attribute_warn_unused_result__
-+-__attribute_nonnull__ ((1))
-++__attribute_maybe_unused__ __attribute_warn_unused_result__ __nonnull ((1))
-+ static DYNARRAY_ELEMENT *
-+ DYNARRAY_NAME (finalize) (struct DYNARRAY_STRUCT *list, size_t *lengthp)
-+ {
++ /* Code compiled with ocamlopt never accesses more than
++    EXTRA_STACK bytes below the stack pointer. */
++
