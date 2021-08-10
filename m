@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker: 20.10.7 -> 20.10.8
-Date: Tue, 10 Aug 2021 13:17:37 +0000
-Message-ID: <132717.rc686007836@nixpkgs.nixlore.dev>
-In-Reply-To: <132717.patch.078285c64535@nixpkgs.nixlore.dev>
-References: <132717@nixpkgs.nixlore.dev> <132717.patch.078285c64535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.ocaml-lsp: 1.5.0 -> 1.7.0
+Date: Tue, 10 Aug 2021 13:22:11 +0000
+Message-ID: <133042.rc686013219@nixpkgs.nixlore.dev>
+In-Reply-To: <133042.rc686007565@nixpkgs.nixlore.dev>
+References: <133042@nixpkgs.nixlore.dev> <133042.rc686007565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132717#discussion_r686007836
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133042#discussion_r686013219
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/containerd/1.4.nix b/pkgs/applications/virtualization/containerd/1.4.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/development/ocaml-modules/pp/default.nix b/pkgs/development/ocaml-modules/pp/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +  nativeBuildInputs = [ go-md2man installShellFiles util-linux ];
+> +}:
 > +
-> +  buildInputs = [ btrfs-progs ];
+> +buildDunePackage rec {
+> +  pname = "pp";
+> +  version = "1.1.2";
 > +
-> +  buildFlags = [ "VERSION=v${version}" "REVISION=${src.rev}" ];
-> +
-> +  BUILDTAGS = [ ]
-> +    ++ lib.optional (btrfs-progs == null) "no_btrfs";
+> +  src = fetchzip {
+> +    url = "https://github.com/ocaml-dune/pp/releases/download/${version}/pp-${version}.tbz";
 
-```suggestion
-  BUILDTAGS = lib.optional (btrfs-progs == null) "no_btrfs";
-```
-Also overwriting to null is not really supported.
+I use those quite interchangeably, can you tell me where/when I should use one and not the other ?
