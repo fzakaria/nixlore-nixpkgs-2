@@ -1,33 +1,46 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.debugpy: add apple silicon support
-Date: Tue, 10 Aug 2021 21:12:23 +0000
-Message-ID: <133429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.debugpy: add apple silicon support
+Date: Tue, 10 Aug 2021 21:12:24 +0000
+Message-ID: <133429.patch.260181cf0ca9@nixpkgs.nixlore.dev>
+In-Reply-To: <133429@nixpkgs.nixlore.dev>
+References: <133429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133429/commits/260181cf0ca9322a22a775a6ae31a76fc3436cb0
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133429
-base-commit: 327d76a4906b6b412df924ae8f6444fd5d2a1a49
+ pkgs/development/python-modules/debugpy/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
+index 9e821bf2dd1a..35ac416d5992 100644
+--- a/pkgs/development/python-modules/debugpy/default.nix
++++ b/pkgs/development/python-modules/debugpy/default.nix
+@@ -57,10 +57,11 @@ buildPythonPackage rec {
+     cd src/debugpy/_vendored/pydevd/pydevd_attach_to_process
+     rm *.so *.dylib *.dll *.exe *.pdb
+     ${stdenv.cc}/bin/c++ linux_and_mac/attach.cpp -Ilinux_and_mac -fPIC -nostartfiles ${{
+-      "x86_64-linux"  = "-shared -m64 -o attach_linux_amd64.so";
+-      "i686-linux"    = "-shared -m32 -o attach_linux_x86.so";
+-      "x86_64-darwin" = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch x86_64 -o attach_x86_64.dylib";
+-      "i686-darwin"   = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch i386 -o attach_x86.dylib";
++      "x86_64-linux"   = "-shared -m64 -o attach_linux_amd64.so";
++      "i686-linux"     = "-shared -m32 -o attach_linux_x86.so";
++      "x86_64-darwin"  = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch x86_64 -o attach_x86_64.dylib";
++      "i686-darwin"    = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch i386 -o attach_x86.dylib";
++      "aarch64-darwin" = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch arm64 -o attach_arm64.dylib";
+     }.${stdenv.hostPlatform.system}}
+   )'';
+ 
+@@ -95,6 +96,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/microsoft/debugpy";
+     license = licenses.mit;
+     maintainers = with maintainers; [ kira-bruneau ];
+-    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "i686-darwin" ];
++    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "i686-darwin" "aarch64-darwin" ];
+   };
+ }
