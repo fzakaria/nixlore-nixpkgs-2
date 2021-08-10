@@ -1,10 +1,12 @@
-From: "syvb" <syvb@users.noreply.github.com>
+From: "Smittyvb" <me@smitop.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CONTRIBUTING.md: fix link to COPYING
-Date: Tue, 10 Aug 2021 12:44:01 +0000
-Message-ID: <133370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CONTRIBUTING.md: fix link to COPYING
+Date: Tue, 10 Aug 2021 12:44:02 +0000
+Message-ID: <133370.patch.d3841d1e7bcf@nixpkgs.nixlore.dev>
+In-Reply-To: <133370@nixpkgs.nixlore.dev>
+References: <133370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133370/commits/d3841d1e7bcfe061800816f1b414288bc04b4663
 X-GitHub-Login: syvb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 The current link 404s when viewed on GitHub due to using a relative
 path that refers to an upper directory.
-
-###### Motivation for this change
-The current link 404s.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133370
-base-commit: 0c853880a397f6d27adc13e818092bcd8d9abf47
+ CONTRIBUTING.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 5cf674ab10a2..0219aec7f528 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -1,7 +1,7 @@
+ # How to contribute
+ 
+ Note: contributing implies licensing those contributions
+-under the terms of [COPYING](../COPYING), which is an MIT-like license.
++under the terms of [COPYING](COPYING), which is an MIT-like license.
+ 
+ ## Opening issues
+ 
