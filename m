@@ -1,36 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.yfinance: 0.1.61 -> 0.1.63
-Date: Tue, 10 Aug 2021 20:34:40 +0000
-Message-ID: <133423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.yfinance: 0.1.61 -> 0.1.63
+Date: Tue, 10 Aug 2021 20:34:41 +0000
+Message-ID: <133423.patch.652340f7dd35@nixpkgs.nixlore.dev>
+In-Reply-To: <133423@nixpkgs.nixlore.dev>
+References: <133423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133423/commits/652340f7dd3511d21f06792a6f7fa6b22808a17c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.1.63
-
-Change log: https://github.com/ranaroussi/yfinance/blob/main/CHANGELOG.rst#0163
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133423
-base-commit: c792caaf60b8650a624ff539548d61649d790e03
+ pkgs/development/python-modules/yfinance/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
+index 9a64572e3866..7a7a005efed0 100644
+--- a/pkgs/development/python-modules/yfinance/default.nix
++++ b/pkgs/development/python-modules/yfinance/default.nix
+@@ -9,12 +9,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "yfinance";
+-  version = "0.1.61";
++  version = "0.1.63";
+ 
+   # GitHub source releases aren't tagged
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-+tc0rwweGFaBkrl7LBHdsff98PuupqovKh4nRP3hRJ0=";
++    sha256 = "0k1saz0wknxv31vpqcfyi35mzi68c75hlqpw8lf83xqw9zllydhi";
+   };
+ 
+   propagatedBuildInputs = [
