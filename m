@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.arcam-fmj: 0.7.0 -> 0.10.0
-Date: Tue, 10 Aug 2021 08:03:39 +0000
-Message-ID: <133225.merged.1628582619@nixpkgs.nixlore.dev>
-In-Reply-To: <133225@nixpkgs.nixlore.dev>
-References: <133225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ciso8601: 2.1.3 -> 2.2.0
+Date: Tue, 10 Aug 2021 08:04:21 +0000
+Message-ID: <133325.c895819371@nixpkgs.nixlore.dev>
+In-Reply-To: <133325@nixpkgs.nixlore.dev>
+References: <133325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133225
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133325#issuecomment-895819371
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18ebbbe28fb09f79cb4d4a11a22a0db5b9c14022.
+Result of `nixpkgs-review pr 133325` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant
+
+  8 packages built:
+
+- python38Packages.aioinflux
+- python38Packages.ciso8601
+- python38Packages.dwdwfsapi
+- python38Packages.influxdb-client
+- python39Packages.aioinflux
+- python39Packages.ciso8601
+- python39Packages.dwdwfsapi
+- python39Packages.influxdb-client
