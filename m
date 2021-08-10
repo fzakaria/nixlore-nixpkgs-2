@@ -1,27 +1,15 @@
-From: "luhuaei" <luhuaei@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pymupdf: add patches for nix
-Date: Tue, 10 Aug 2021 12:49:20 +0000
-Message-ID: <133211.rc685984489@nixpkgs.nixlore.dev>
-In-Reply-To: <133211.rc685977298@nixpkgs.nixlore.dev>
-References: <133211@nixpkgs.nixlore.dev> <133211.rc685977298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nss, nspr, nss_wrapper: cleanup, format
+Date: Tue, 10 Aug 2021 12:49:42 +0000
+Message-ID: <133360.c895999818@nixpkgs.nixlore.dev>
+In-Reply-To: <133360@nixpkgs.nixlore.dev>
+References: <133360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133211#discussion_r685984489
-X-GitHub-Login: luhuaei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133360#issuecomment-895999818
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-> @@ -1,28 +1,53 @@
-> [...]
->    doCheck = false;
->  
-> +  pythonImportsCheck = [ "fitz" ];
-> +
->    meta = with lib; {
->      description = "Python bindings for MuPDF's rendering library.";
->      homepage = "https://github.com/pymupdf/PyMuPDF";
->      maintainers = with maintainers; [ teto ];
-
-OK :smile:
+To clarify: I think making many PRs like this (formatting single files) should also be discussed first. Your use case (automatically formatting when you make changes) is valid, but also it breaks `git blame` and merges of commits done before the formatting. You should consider that the drawbacks of formatting old expressions might outweigh the benefits.
