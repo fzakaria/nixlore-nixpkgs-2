@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] isso: added generation of javascript files, added module
-Date: Tue, 10 Aug 2021 14:32:20 +0000
-Message-ID: <132974.rc686078631@nixpkgs.nixlore.dev>
-In-Reply-To: <132974.rc686046115@nixpkgs.nixlore.dev>
-References: <132974@nixpkgs.nixlore.dev> <132974.rc686046115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nodePackages.clipboard-cli: init at 2.0.1
+Date: Tue, 10 Aug 2021 14:51:24 +0000
+Message-ID: <132752.reopened.1628607084@nixpkgs.nixlore.dev>
+In-Reply-To: <132752@nixpkgs.nixlore.dev>
+References: <132752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132974#discussion_r686078631
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132752
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-> @@ -654,32 +661,6 @@
->            to use wildcards in the <literal>source</literal> argument.
->          </para>
->        </listitem>
-> -      <listitem>
-
-Fixed in https://github.com/NixOS/nixpkgs/pull/133389
+Reopened.
