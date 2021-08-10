@@ -1,50 +1,32 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Fix vscode-with-extensions with #70486
-Date: Tue, 10 Aug 2021 18:49:40 +0000
-Message-ID: <133407.c896231408@nixpkgs.nixlore.dev>
-In-Reply-To: <133407@nixpkgs.nixlore.dev>
-References: <133407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.5.8 -> 2.5.9
+Date: Tue, 10 Aug 2021 18:50:34 +0000
+Message-ID: <133368.c896231987@nixpkgs.nixlore.dev>
+In-Reply-To: <133368@nixpkgs.nixlore.dev>
+References: <133368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133407#issuecomment-896231408
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133368#issuecomment-896231987
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested with
-```nix
-{ lib, pkgs }:
+Result of `nixpkgs-review pr 133368` at 369cb4e7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-let
-  insiders = (pkgs.vscode.override { isInsiders = true;}).overrideAttrs (old: rec {
-    sourceExecutableName = "code-insiders";
-    src = pkgs.fetchurl {
-      name = "VSCode_insiders.tar.gz";
-      url = "https://code.visualstudio.com/sha/download?build=insider&os=linux-x64";
-      sha256 = "sha256-38UBKJWqvtlzpbTVL1NBGrUzXYlAVF/259mjt/QE5MY=";
-    };
-  });
+  1 package built successfully:
 
+- codeql
 
-  extensions = pkgs.vscode-utils.extensionsFromVscodeMarketplace ([
-    {
-      name = "js-debug-nightly";
-      publisher = "ms-vscode";
-      version = "2021.8.417";
-      sha256 = "sha256-HaJbAFFiKWugzFiNMILYzPxQtI4gHafJy9N3IV9pCPA=";
-    }
-  ]);
+  1 suggestion:
 
-in {
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-  code = (pkgs.vscode-with-extensions.override {
-    vscode = insiders;
-    vscodeExtensions = extensions;
-  });
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-  }
+Near pkgs/development/tools/analysis/codeql/default.nix:42:3:
 ```
-`nix-build -E "with import <nixpkgs> {}; callPackage ./default.nix {}"  -I nixpkgs=$HOME/nixgits/nixpkgs1`
-
-i dont have a mac and i barely know what the original pr was about :slightly_smiling_face:
+   |
+42 |   installPhase = ''
+   |   ^
+```
