@@ -1,15 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-multi-rtmp: 0.2.6 -> 0.2.6.1
-Date: Tue, 10 Aug 2021 10:44:30 +0000
-Message-ID: <133344.merged.1628592270@nixpkgs.nixlore.dev>
-In-Reply-To: <133344@nixpkgs.nixlore.dev>
-References: <133344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.clevercsv: 0.6.8 -> 0.7.0
+Date: Tue, 10 Aug 2021 10:46:34 +0000
+Message-ID: <133334.c895926079@nixpkgs.nixlore.dev>
+In-Reply-To: <133334@nixpkgs.nixlore.dev>
+References: <133334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133344
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133334#issuecomment-895926079
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf6d029526f5feec36716c3623b90772fff0870f.
+Result of `nixpkgs-review pr 133334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  19 packages built:
+
+- ansible (ansible_2_11 ,python39Packages.ansible-core)
+- ansible-lint (python39Packages.ansible-lint)
+- ansible_2_10 (python39Packages.ansible-base)
+- appdaemon
+- clevercsv (python39Packages.clevercsv)
+- deepdiff (python39Packages.deepdiff)
+- home-assistant
+- python38Packages.ansible-base
+- python38Packages.ansible-core
+- python38Packages.ansible-lint
+- python38Packages.clevercsv
+- python38Packages.deepdiff
+- python38Packages.pyatv
+- python38Packages.runway-python
+- python38Packages.ttp
+- python39Packages.pyatv
+- python39Packages.runway-python
+- ttp (python39Packages.ttp)
+- sublime-music
