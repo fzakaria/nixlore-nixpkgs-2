@@ -1,35 +1,46 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform.providers: use allowAliases for exposing deprecated providers
-Date: Tue, 10 Aug 2021 18:44:21 +0000
-Message-ID: <133406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform.providers: use allowAliases for exposing deprecated providers
+Date: Tue, 10 Aug 2021 18:44:22 +0000
+Message-ID: <133406.patch.c946a8861adf@nixpkgs.nixlore.dev>
+In-Reply-To: <133406@nixpkgs.nixlore.dev>
+References: <133406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133406/commits/c946a8861adfd6dee13f16b687e768d9091f23fb
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-alternative to #133297
-fixes regression in: #132755
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133406
-base-commit: ebc72941f0d47625a03bac63f4b0ae55a356a849
+ .../networking/cluster/terraform-providers/default.nix      | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index 3091c957490c..48923330afee 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -3,6 +3,7 @@
+ , buildGoPackage
+ , fetchFromGitHub
+ , callPackage
++, config
+ }:
+ let
+   list = lib.importJSON ./providers.json;
+@@ -50,12 +51,13 @@ let
+     cloudfoundry = callPackage ./cloudfoundry {};
+     gandi = callPackage ./gandi {};
+     hcloud = callPackage ./hcloud {};
+-    kubernetes-alpha = throw "This has been merged as beta into the kubernetes provider. See https://www.hashicorp.com/blog/beta-support-for-crds-in-the-terraform-provider-for-kubernetes for details";
+     libvirt = callPackage ./libvirt {};
+     linuxbox = callPackage ./linuxbox {};
+     lxd = callPackage ./lxd {};
+     vpsadmin = callPackage ./vpsadmin {};
+     vercel = callPackage ./vercel {};
+-  };
++  } // (lib.optionalAttrs (config.allowAliases or false) {
++    kubernetes-alpha = throw "This has been merged as beta into the kubernetes provider. See https://www.hashicorp.com/blog/beta-support-for-crds-in-the-terraform-provider-for-kubernetes for details";
++  });
+ in
+   automated-providers // special-providers
