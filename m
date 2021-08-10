@@ -1,34 +1,43 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/73] maude: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:39:33 +0000
-Message-ID: <133431.patch.c0f49544d495@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/73] jetbrains.jdk: fix build w/glibc-2.34
+Date: Tue, 10 Aug 2021 21:39:34 +0000
+Message-ID: <133431.patch.4427e547ca41@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/c0f49544d4952b1c63180fbb3dd5af2611a1b6c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/4427e547ca418bac7cc2a6b4c5d144a4a2fac126
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/163067005
+Failing Hydra build: https://hydra.nixos.org/build/163085108
 ---
- pkgs/development/interpreters/maude/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/compilers/jetbrains-jdk/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/maude/default.nix b/pkgs/development/interpreters/maude/default.nix
-index 860f9ac3a5eb..30055dc7a3dd 100644
---- a/pkgs/development/interpreters/maude/default.nix
-+++ b/pkgs/development/interpreters/maude/default.nix
-@@ -30,6 +30,10 @@ stdenv.mkDerivation {
-   hardeningDisable = [ "stackprotector" ] ++
-     lib.optionals stdenv.isi686 [ "pic" "fortify" ];
+diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+index bfff07aabcb2..2d76b98f580c 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/default.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, openjdk11, fetchFromGitHub, jetbrains }:
++{ lib, openjdk11, fetchFromGitHub, jetbrains, fetchpatch }:
  
-+  # Fix for glibc-2.34, see
-+  # https://gitweb.gentoo.org/repo/gentoo.git/commit/dev-lang/maude/maude-3.1-r1.ebuild?id=f021cc6cfa1e35eb9c59955830f1fd89bfcb26b4
-+  configureFlags = [ "--without-libsigsegv" ];
-+
-   preConfigure = ''
-     configureFlagsArray=(
-       --datadir="$out/share/maude"
+ openjdk11.overrideAttrs (oldAttrs: rec {
+   pname = "jetbrains-jdk";
+@@ -10,7 +10,12 @@ openjdk11.overrideAttrs (oldAttrs: rec {
+     rev = "jb${version}";
+     sha256 = "sha256-TPNYZUkAoiZfp7Ci3fslKnRNGY1lnyIhXYUt6J31lwI=";
+   };
+-  patches = [];
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/JetBrains/JetBrainsRuntime/commit/980cfdf8d04c015bf2ecb4642064e45e3f36630d.patch";
++      sha256 = "sha256-/f20sWnlWoObgdgZKWD785q0aRZ5oIP5pzW+AmejLWM=";
++    })
++  ];
+   meta = with lib; {
+     description = "An OpenJDK fork to better support Jetbrains's products.";
+     longDescription = ''
