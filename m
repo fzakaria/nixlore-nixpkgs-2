@@ -1,53 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.env-canada: 0.4.1 -> 0.5.0
-Date: Tue, 10 Aug 2021 18:48:54 +0000
-Message-ID: <133408.patch.99784356acc5@nixpkgs.nixlore.dev>
-In-Reply-To: <133408@nixpkgs.nixlore.dev>
-References: <133408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Fix vscode-with-extensions with #70486
+Date: Tue, 10 Aug 2021 18:49:40 +0000
+Message-ID: <133407.c896231408@nixpkgs.nixlore.dev>
+In-Reply-To: <133407@nixpkgs.nixlore.dev>
+References: <133407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133408/commits/99784356acc5be1fd1de5e176093bfbc9148c96f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133407#issuecomment-896231408
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/env-canada/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+tested with
+```nix
+{ lib, pkgs }:
 
-diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
-index 22894ab9f2a6..5ea89392826b 100644
---- a/pkgs/development/python-modules/env-canada/default.nix
-+++ b/pkgs/development/python-modules/env-canada/default.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , geopy
- , imageio
-+, lxml
- , pillow
- , pytestCheckHook
- , python-dateutil
-@@ -11,19 +12,20 @@
- 
- buildPythonPackage rec {
-   pname = "env-canada";
--  version = "0.4.1";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "michaeldavie";
-     repo = "env_canada";
-     rev = "v${version}";
--    sha256 = "0v1wmjvi05i6mjh6yxqigbf2spf7842198yp98f7h0nyfjmz96hn";
-+    sha256 = "0dgw2mf760r1y0mq8bcvx6y3bcqpaf8p97rzf7pd0pbwvwrcsj3n";
-   };
- 
-   propagatedBuildInputs = [
-     aiohttp
-     geopy
-     imageio
-+    lxml
-     pillow
-     python-dateutil
-   ];
+let
+  insiders = (pkgs.vscode.override { isInsiders = true;}).overrideAttrs (old: rec {
+    sourceExecutableName = "code-insiders";
+    src = pkgs.fetchurl {
+      name = "VSCode_insiders.tar.gz";
+      url = "https://code.visualstudio.com/sha/download?build=insider&os=linux-x64";
+      sha256 = "sha256-38UBKJWqvtlzpbTVL1NBGrUzXYlAVF/259mjt/QE5MY=";
+    };
+  });
+
+
+  extensions = pkgs.vscode-utils.extensionsFromVscodeMarketplace ([
+    {
+      name = "js-debug-nightly";
+      publisher = "ms-vscode";
+      version = "2021.8.417";
+      sha256 = "sha256-HaJbAFFiKWugzFiNMILYzPxQtI4gHafJy9N3IV9pCPA=";
+    }
+  ]);
+
+in {
+
+  code = (pkgs.vscode-with-extensions.override {
+    vscode = insiders;
+    vscodeExtensions = extensions;
+  });
+
+  }
+```
+`nix-build -E "with import <nixpkgs> {}; callPackage ./default.nix {}"  -I nixpkgs=$HOME/nixgits/nixpkgs1`
+
+i dont have a mac and i barely know what the original pr was about :slightly_smiling_face:
