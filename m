@@ -1,40 +1,119 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.exchangelib: 4.4.0 -> 4.5.0
-Date: Tue, 10 Aug 2021 17:54:03 +0000
-Message-ID: <133401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.exchangelib: 4.4.0 -> 4.5.0
+Date: Tue, 10 Aug 2021 17:54:04 +0000
+Message-ID: <133401.patch.724a0fc84645@nixpkgs.nixlore.dev>
+In-Reply-To: <133401@nixpkgs.nixlore.dev>
+References: <133401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133401/commits/724a0fc8464540846c384a94f640612d3d7e338c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 4.5.0
-
-Change log: https://github.com/ecederstrand/exchangelib/blob/master/CHANGELOG.md#450
-
-- Ran `nixpkgs-fmt`
-- Adjust inputs
-- Add `pythonImportsCheck`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133401
-base-commit: ebc72941f0d47625a03bac63f4b0ae55a356a849
+ .../python-modules/exchangelib/default.nix    | 75 ++++++++++++++-----
+ 1 file changed, 56 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/python-modules/exchangelib/default.nix b/pkgs/development/python-modules/exchangelib/default.nix
+index c41b04790836..c568583dd378 100644
+--- a/pkgs/development/python-modules/exchangelib/default.nix
++++ b/pkgs/development/python-modules/exchangelib/default.nix
+@@ -1,40 +1,77 @@
+-{ lib, fetchFromGitHub, buildPythonPackage,
+-  pythonOlder,
+-  lxml, tzlocal, python-dateutil, pygments, requests-kerberos,
+-  defusedxml, cached-property, isodate, requests_ntlm, dnspython,
+-  psutil, requests-mock, pyyaml,
+-  oauthlib, requests_oauthlib, tzdata,
+-  flake8, backports-zoneinfo
++{ lib
++, backports-datetime-fromisoformat
++, backports-zoneinfo
++, buildPythonPackage
++, cached-property
++, defusedxml
++, dnspython
++, fetchFromGitHub
++, flake8
++, isodate
++, lxml
++, oauthlib
++, psutil
++, pygments
++, python-dateutil
++, pythonOlder
++, pytz
++, pyyaml
++, requests
++, requests_ntlm
++, requests_oauthlib
++, requests-kerberos
++, requests-mock
++, tzdata
++, tzlocal
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "exchangelib";
+-  version = "4.4.0";
+-  disabled = pythonOlder "3.5";
++  version = "4.5.0";
++  disabled = pythonOlder "3.6";
+ 
+-  # tests are not present in the PyPI version
+   src = fetchFromGitHub {
+     owner = "ecederstrand";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0d6hfbawp68x18ryxamkamf8kgc55xbrll89g3swrqnm2rrhzrqf";
++    sha256 = "sha256-MtWcqsbKls9I7Oj0UlJzWtHsNfAxk4+ojSgK50ljEfs=";
+   };
+ 
+-  checkInputs = [ psutil requests-mock pyyaml
+-    flake8
+-  ];
+   propagatedBuildInputs = [
+-    lxml tzlocal tzdata python-dateutil pygments requests-kerberos
+-    defusedxml cached-property isodate requests_ntlm dnspython
+-    oauthlib requests_oauthlib
++    cached-property
++    defusedxml
++    dnspython
++    isodate
++    lxml
++    oauthlib
++    pygments
++    requests
++    requests_ntlm
++    requests_oauthlib
++    requests-kerberos
++    tzdata
++    tzlocal
+   ] ++ lib.optionals (pythonOlder "3.9") [
+     backports-zoneinfo
++  ] ++ lib.optionals (pythonOlder "3.7") [
++    backports-datetime-fromisoformat
++  ];
++
++  checkInputs = [
++    flake8
++    psutil
++    python-dateutil
++    pytz
++    pyyaml
++    requests-mock
+   ];
+ 
++  pythonImportsCheck = [ "exchangelib" ];
++
+   meta = with lib; {
+     description = "Client for Microsoft Exchange Web Services (EWS)";
+-    homepage    = "https://github.com/ecederstrand/exchangelib";
+-    license     = licenses.bsd2;
++    homepage = "https://github.com/ecederstrand/exchangelib";
++    license = licenses.bsd2;
+     maintainers = with maintainers; [ catern ];
+   };
+ }
