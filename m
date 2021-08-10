@@ -1,46 +1,21 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform.providers: use allowAliases for exposing deprecated providers
-Date: Tue, 10 Aug 2021 18:44:22 +0000
-Message-ID: <133406.patch.c946a8861adf@nixpkgs.nixlore.dev>
-In-Reply-To: <133406@nixpkgs.nixlore.dev>
-References: <133406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymyq: 3.0.4 -> 3.1.0
+Date: Tue, 10 Aug 2021 18:44:42 +0000
+Message-ID: <133383.c896228358@nixpkgs.nixlore.dev>
+In-Reply-To: <133383@nixpkgs.nixlore.dev>
+References: <133383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133406/commits/c946a8861adfd6dee13f16b687e768d9091f23fb
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133383#issuecomment-896228358
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/default.nix      | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 133383` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 3091c957490c..48923330afee 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -3,6 +3,7 @@
- , buildGoPackage
- , fetchFromGitHub
- , callPackage
-+, config
- }:
- let
-   list = lib.importJSON ./providers.json;
-@@ -50,12 +51,13 @@ let
-     cloudfoundry = callPackage ./cloudfoundry {};
-     gandi = callPackage ./gandi {};
-     hcloud = callPackage ./hcloud {};
--    kubernetes-alpha = throw "This has been merged as beta into the kubernetes provider. See https://www.hashicorp.com/blog/beta-support-for-crds-in-the-terraform-provider-for-kubernetes for details";
-     libvirt = callPackage ./libvirt {};
-     linuxbox = callPackage ./linuxbox {};
-     lxd = callPackage ./lxd {};
-     vpsadmin = callPackage ./vpsadmin {};
-     vercel = callPackage ./vercel {};
--  };
-+  } // (lib.optionalAttrs (config.allowAliases or false) {
-+    kubernetes-alpha = throw "This has been merged as beta into the kubernetes provider. See https://www.hashicorp.com/blog/beta-support-for-crds-in-the-terraform-provider-for-kubernetes for details";
-+  });
- in
-   automated-providers // special-providers
+  3 packages built:
+
+- home-assistant
+- python38Packages.pymyq
+- python39Packages.pymyq
