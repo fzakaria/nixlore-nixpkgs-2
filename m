@@ -1,67 +1,58 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] ecl: format, cleanup
-Date: Tue, 10 Aug 2021 08:29:45 +0000
-Message-ID: <133332.patch.047fea53925c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] sanoid: format
+Date: Tue, 10 Aug 2021 08:29:46 +0000
+Message-ID: <133332.patch.19be7f9c3e61@nixpkgs.nixlore.dev>
 In-Reply-To: <133332@nixpkgs.nixlore.dev>
 References: <133332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133332/commits/047fea53925c50138f40c815afb51b5ab90dcb7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133332/commits/19be7f9c3e61088307825410d8f90afaa7875ed7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ecl/16.1.2.nix | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ pkgs/tools/backup/sanoid/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/ecl/16.1.2.nix b/pkgs/development/compilers/ecl/16.1.2.nix
-index 7736b71e56ed..2742c2b8c07e 100644
---- a/pkgs/development/compilers/ecl/16.1.2.nix
-+++ b/pkgs/development/compilers/ecl/16.1.2.nix
-@@ -7,15 +7,13 @@
- , useBoehmgc ? true, boehmgc
- }:
+diff --git a/pkgs/tools/backup/sanoid/default.nix b/pkgs/tools/backup/sanoid/default.nix
+index 5c61763f258d..d2b37615e903 100644
+--- a/pkgs/tools/backup/sanoid/default.nix
++++ b/pkgs/tools/backup/sanoid/default.nix
+@@ -1,8 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, nixosTests, makeWrapper, zfs
+ , perlPackages, procps, which, openssh, mbuffer, pv, lzop, gzip, pigz }:
  
--assert useBoehmgc -> boehmgc != null;
+-with lib;
 -
- let
-   s = # Generated upstream information
-   rec {
-     baseName="ecl";
-     version="16.1.2";
-     name="${baseName}-${version}";
--    url="https://common-lisp.net/project/ecl/static/files/release/ecl-16.1.2.tgz";
-+    url="https://common-lisp.net/project/ecl/static/files/release/ecl-${version}.tgz";
-     sha256="16ab8qs3awvdxy8xs8jy82v8r04x4wr70l9l2j45vgag18d2nj1d";
-   };
-   buildInputs = [
-@@ -42,10 +40,7 @@ stdenv.mkDerivation {
-     "--with-gmp-libdir=${lib.getLib gmp}/lib"
-     # -incdir, -libdir doesn't seem to be supported for libffi
-     "--with-libffi-prefix=${lib.getDev libffi}"
--    ]
--    ++
--    (lib.optional (! noUnicode)
--      "--enable-unicode")
-+    ] ++ lib.optional (! noUnicode) "--enable-unicode"
-     ;
+ stdenv.mkDerivation rec {
+   pname = "sanoid";
+   version = "2.1.0";
+@@ -33,22 +31,22 @@ stdenv.mkDerivation rec {
+     # incompatibilities with the ZFS kernel module.
+     wrapProgram "$out/bin/sanoid" \
+       --prefix PERL5LIB : "$PERL5LIB" \
+-      --prefix PATH : "${makeBinPath [ procps "/run/booted-system/sw" zfs ]}"
++      --prefix PATH : "${lib.makeBinPath [ procps "/run/booted-system/sw" zfs ]}"
  
-   patches = [
-@@ -91,11 +86,11 @@ stdenv.mkDerivation {
-       --prefix NIX_LDFLAGS_BEFORE_${gcc.bintools.suffixSalt} ' ' "-L${lib.getLib libffi}/lib"
+     install -m755 syncoid "$out/bin/syncoid"
+     wrapProgram "$out/bin/syncoid" \
+       --prefix PERL5LIB : "$PERL5LIB" \
+-      --prefix PATH : "${makeBinPath [ openssh procps which pv mbuffer lzop gzip pigz "/run/booted-system/sw" zfs ]}"
++      --prefix PATH : "${lib.makeBinPath [ openssh procps which pv mbuffer lzop gzip pigz "/run/booted-system/sw" zfs ]}"
+ 
+     install -m755 findoid "$out/bin/findoid"
+     wrapProgram "$out/bin/findoid" \
+       --prefix PERL5LIB : "$PERL5LIB" \
+-      --prefix PATH : "${makeBinPath [ "/run/booted-system/sw" zfs ]}"
++      --prefix PATH : "${lib.makeBinPath [ "/run/booted-system/sw" zfs ]}"
+ 
+     runHook postInstall
    '';
  
 -  meta = {
 +  meta = with lib; {
-     inherit (s) version;
-     description = "Lisp implementation aiming to be small, fast and easy to embed";
--    license = lib.licenses.mit ;
--    maintainers = [lib.maintainers.raskin];
--    platforms = lib.platforms.unix;
-+    license = licenses.mit ;
-+    maintainers = [ maintainers.raskin ];
-+    platforms = platforms.unix;
-   };
- }
+     description = "A policy-driven snapshot management tool for ZFS filesystems";
+     homepage = "https://github.com/jimsalterjrs/sanoid";
+     license = licenses.gpl3Plus;
