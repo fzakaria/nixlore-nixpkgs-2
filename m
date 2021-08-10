@@ -1,16 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] betterlockscreen 3.2.0 -> 4.0.0
-Date: Tue, 10 Aug 2021 19:57:13 +0000
-Message-ID: <133404.c896277775@nixpkgs.nixlore.dev>
-In-Reply-To: <133404@nixpkgs.nixlore.dev>
-References: <133404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bklk: init at unstable-2020-12-29
+Date: Tue, 10 Aug 2021 20:01:51 +0000
+Message-ID: <133397.rc686282293@nixpkgs.nixlore.dev>
+In-Reply-To: <133397.patch.848798787ef4@nixpkgs.nixlore.dev>
+References: <133397@nixpkgs.nixlore.dev> <133397.patch.848798787ef4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133404#issuecomment-896277775
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133397#discussion_r686282293
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since it has breaking changes lets not backport it
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes
+> diff --git a/pkgs/applications/misc/bklk/default.nix b/pkgs/applications/misc/bklk/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Ncurses Binary Clock";
+> +    longDescription = "bklk is a simple binary clock for your terminal.";
+> +    homepage = "https://github.com/Ruunyox/bklk";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.j0hax ];
+
+I think `maintainers = with maintainers; [ j0hax ];` is conventional
