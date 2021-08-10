@@ -1,34 +1,30 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libint: cmake build and SSE
-Date: Tue, 10 Aug 2021 12:01:30 +0000
-Message-ID: <133258.rc685951174@nixpkgs.nixlore.dev>
-In-Reply-To: <133258.rc685914841@nixpkgs.nixlore.dev>
-References: <133258@nixpkgs.nixlore.dev> <133258.rc685914841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Cleanup
+Date: Tue, 10 Aug 2021 12:03:40 +0000
+Message-ID: <133332.c895971314@nixpkgs.nixlore.dev>
+In-Reply-To: <133332@nixpkgs.nixlore.dev>
+References: <133332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133258#discussion_r685951174
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133332#issuecomment-895971314
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
-> @@ -48,29 +50,54 @@ stdenv.mkDerivation rec {
-> [...]
-> +      else "libint2::simd::VectorSSEDouble"}"
-> +  ];
->  
->    preConfigure = ''
->      ./autogen.sh
-> +    ./configure --prefix=$(pwd) ${builtins.toString configureFlags}
-> +    make export -j $NIX_BUILD_CORES
-> +    tar -xf libint-${version}.tgz
+Result of `nixpkgs-review pr 133332` at cb2d6f5b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yep, I think two are better. Maybe something like this:
-```nix
-let codeGen = stdenv.mkDerivation { .. };
-    codeComp = stdenv.mkDerivation { .. };
-in codeComp
-```
+  2 packages built successfully:
 
-I guess "yes" to all three points. But no idea what the Fortran problem is; I couldn't find anything similar in the libint issues and PRs. I will give it another try with 2 separate derivations.
+- ecwolf
+- tailscale
+
+--------
+
+Result of `nixpkgs-review pr 133332` at cb2d6f5b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- bisq-desktop
+- ecwolf
+- tailscale
