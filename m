@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.drumstick: 2.2.1 -> 2.3.0
-Date: Sun, 08 Aug 2021 19:27:21 +0000
-Message-ID: <128769.closed.1628450841@nixpkgs.nixlore.dev>
-In-Reply-To: <128769@nixpkgs.nixlore.dev>
-References: <128769@nixpkgs.nixlore.dev>
+Subject: Re: java-language-server: Package Request
+Date: Tue, 10 Aug 2021 10:41:28 +0000
+Message-ID: <128999.closed.1628592088@nixpkgs.nixlore.dev>
+In-Reply-To: <128999@nixpkgs.nixlore.dev>
+References: <128999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128769
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128999
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
