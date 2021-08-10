@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doas: don't configure pamdir
-Date: Tue, 10 Aug 2021 02:52:28 +0000
-Message-ID: <111718.merged.1628563948@nixpkgs.nixlore.dev>
-In-Reply-To: <111718@nixpkgs.nixlore.dev>
-References: <111718@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] zfs upgrade from 0.8.6 to 2.0.1 fails to mount cloned filesystems without reboot
+Date: Tue, 10 Aug 2021 03:13:27 +0000
+Message-ID: <111872.c895695347@nixpkgs.nixlore.dev>
+In-Reply-To: <111872@nixpkgs.nixlore.dev>
+References: <111872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111718
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111872#issuecomment-895695347
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 524f791911639975a077c80f4af37679e2b6ad30.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
