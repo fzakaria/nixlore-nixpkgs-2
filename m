@@ -1,36 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dbutils: 2.0.1 -> 2.0.2
-Date: Tue, 10 Aug 2021 14:02:15 +0000
-Message-ID: <133384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dbutils: 2.0.1 -> 2.0.2
+Date: Tue, 10 Aug 2021 14:02:16 +0000
+Message-ID: <133384.patch.a3df0491aadb@nixpkgs.nixlore.dev>
+In-Reply-To: <133384@nixpkgs.nixlore.dev>
+References: <133384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133384/commits/a3df0491aadb30e64bd0cd727b6f8396beb9025f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.0.2
-
-Change log: https://github.com/WebwareForPython/DBUtils/blob/main/docs/changelog.rst#202
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133384
-base-commit: ec81333c99894f6dd9b248efe617ff79482cc8f6
+ pkgs/development/python-modules/dbutils/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dbutils/default.nix b/pkgs/development/python-modules/dbutils/default.nix
+index 294456cc85bd..fef630e86831 100644
+--- a/pkgs/development/python-modules/dbutils/default.nix
++++ b/pkgs/development/python-modules/dbutils/default.nix
+@@ -1,17 +1,23 @@
+-{ lib, buildPythonPackage, fetchPypi, pytestCheckHook }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+-  version = "2.0.1";
++  version = "2.0.2";
+   pname = "dbutils";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "DBUtils";
+-    sha256 = "sha256-Vw590TbBMRb+74vKGGCeP2a4ZoqcPV8hCdh0TERE2GE=";
++    sha256 = "1cc8zyd4lapzf9ny6c2jf1vysphlhr19m8miyvw5spbyq4pxpnsf";
+   };
+ 
+   checkInputs = [ pytestCheckHook ];
+ 
++  pythonImportsCheck = [ "dbutils" ];
++
+   meta = with lib; {
+     description = "Database connections for multi-threaded environments";
+     homepage = "https://webwareforpython.github.io/DBUtils/";
