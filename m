@@ -1,50 +1,53 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/73] catch: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:38:58 +0000
-Message-ID: <133431.patch.486f248ce460@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/73] autofs: fix build w/glibc-2.34
+Date: Tue, 10 Aug 2021 21:38:59 +0000
+Message-ID: <133431.patch.f81f59dfce01@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/486f248ce46043cd4c76e60012c83a14f310784e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/f81f59dfce012b9835980e2865e1c107fca009c8
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue was that `SIGSTKSZ` isn't an actual const anymore and thus
-can't be used to define sizes of static variables such as
+This build was also broken by a libc const that isn't a number anymore
+and thus can't be used at places where a constant value is needed:
 
-    static char foo[SIGSTKSZ];
+    automount.c:86:37: error: initializer element is not constant
 
-since this results in compiler errors such as
-
-    error: array bound is not an integer constant before ']' token
-
-Fedora worked around this by hard-coding the value in `catch`. Since
-this is mainly a testing-framework and there's no other fix for v1 - we
-should eventually remove it entirely in favor of v2 anyways - I guess
-this is a good-enough fix.
-
-Failing Hydra build: https://hydra.nixos.org/build/152455108
+Failing Hydra build: https://hydra.nixos.org/build/153253104
 ---
- pkgs/development/libraries/catch/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/os-specific/linux/autofs/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/catch/default.nix b/pkgs/development/libraries/catch/default.nix
-index c89fbd477c96..c4d64a0f4787 100644
---- a/pkgs/development/libraries/catch/default.nix
-+++ b/pkgs/development/libraries/catch/default.nix
-@@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/catchorg/Catch2/commit/bb6d08323f23a39eb65dd86671e68f4f5d3f2d6c.patch";
-       sha256 = "1vhbzx84nrhhf9zlbl6h5zmg3r5w5v833ihlswsysb9wp2i4isc5";
-     })
-+
-+    # Fix glibc-2.34 build
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/catch1/raw/23276476148a657e7a45ade547f858cbf965a33a/f/catch1-sigstksz.patch";
-+      sha256 = "sha256-XSsI3iDEZCUSbozlYWC0y/LZ7qr/5zwACpn1jHKD0yU=";
-+    })
-   ];
+diff --git a/pkgs/os-specific/linux/autofs/default.nix b/pkgs/os-specific/linux/autofs/default.nix
+index 7b29f5a0e5cf..5e552301fe48 100644
+--- a/pkgs/os-specific/linux/autofs/default.nix
++++ b/pkgs/os-specific/linux/autofs/default.nix
+@@ -1,5 +1,7 @@
+ { lib, stdenv, fetchurl, flex, bison, linuxHeaders, libtirpc, mount, umount, nfs-utils, e2fsprogs
+-, libxml2, libkrb5, kmod, openldap, sssd, cyrus_sasl, openssl, rpcsvc-proto }:
++, libxml2, libkrb5, kmod, openldap, sssd, cyrus_sasl, openssl, rpcsvc-proto
++, fetchpatch
++}:
  
-   doCheck = true;
+ stdenv.mkDerivation rec {
+   version = "5.1.6";
+@@ -10,6 +12,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1vya21mb4izj3khcr3flibv7xc15vvx2v0rjfk5yd31qnzcy7pnx";
+   };
+ 
++  patches = [
++    # glibc 2.34 compat
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/autofs/raw/cc745af5e42396d540d5b3b92fae486e232bf6bd/f/autofs-5.1.7-use-default-stack-size-for-threads.patch";
++      sha256 = "sha256-6ETDFbW7EhHR03xFWF+6OJBgn9NX3WW3bGhTNGodaOc=";
++      excludes = [ "CHANGELOG" ];
++    })
++  ];
++
+   preConfigure = ''
+     configureFlags="--enable-force-shutdown --enable-ignore-busy --with-path=$PATH"
+     export sssldir="${sssd}/lib/sssd/modules"
