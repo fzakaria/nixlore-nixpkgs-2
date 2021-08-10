@@ -1,20 +1,15 @@
-From: "PhilTaken" <PhilTaken@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: innernet (open-source, Rust, tailscale-alternative)
-Date: Sun, 08 Aug 2021 19:12:56 +0000
-Message-ID: <118005.c894842286@nixpkgs.nixlore.dev>
-In-Reply-To: <118005@nixpkgs.nixlore.dev>
-References: <118005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.dockerspawner: 0.11.1 -> 12.0.0
+Date: Tue, 10 Aug 2021 00:19:22 +0000
+Message-ID: <117750.closed.1628554762@nixpkgs.nixlore.dev>
+In-Reply-To: <117750@nixpkgs.nixlore.dev>
+References: <117750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118005#issuecomment-894842286
-X-GitHub-Login: PhilTaken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117750
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With a revised version of the above nixos module everything works properly now. 
-
-I could make a PR at this point but I'd like to add declarative network configuration to this such that all the CIDRs and peers could be defined/added declaratively instead of being added imperatively.
-
-if anybody wants to use my module at this point you can find the latest version [here](https://github.com/PhilTaken/nixpkgs/blob/innernet-module/nixos/modules/services/networking/innernet.nix).
-You will just have to add all the cidrs and peers by hand using the command line interface.
+Closed without merging.
