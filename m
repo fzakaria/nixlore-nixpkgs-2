@@ -1,35 +1,36 @@
-From: "jshholland" <jshholland@users.noreply.github.com>
+From: "Josh Holland" <josh@inv.alid.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remind: 03.03.06 -> 03.03.07
-Date: Tue, 10 Aug 2021 20:35:41 +0000
-Message-ID: <133424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remind: 03.03.06 -> 03.03.07
+Date: Tue, 10 Aug 2021 20:35:42 +0000
+Message-ID: <133424.patch.0ed4412e40b6@nixpkgs.nixlore.dev>
+In-Reply-To: <133424@nixpkgs.nixlore.dev>
+References: <133424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133424/commits/0ed4412e40b68d2ef500afaec9b75b4c6b7c1f4a
 X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://dianne.skoll.ca/pipermail/remind-fans/2021/003846.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133424
-base-commit: c792caaf60b8650a624ff539548d61649d790e03
+ pkgs/tools/misc/remind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/remind/default.nix b/pkgs/tools/misc/remind/default.nix
+index d10811ffa049..1ef0ee9dd46f 100644
+--- a/pkgs/tools/misc/remind/default.nix
++++ b/pkgs/tools/misc/remind/default.nix
+@@ -16,11 +16,11 @@ let
+ in
+ tcl.mkTclDerivation rec {
+   pname = "remind";
+-  version = "03.03.06";
++  version = "03.03.07";
+ 
+   src = fetchurl {
+     url = "https://dianne.skoll.ca/projects/remind/download/remind-${version}.tar.gz";
+-    sha256 = "sha256-lpoMAXDJxwODY0/aoo25GRBYWFhE4uf11pR5/ITZX1s=";
++    sha256 = "sha256-h8lOKdHhiVT/XSIkfX7KMHzmIeEdIsFCCPkD9oo7ij0=";
+   };
+ 
+   propagatedBuildInputs = tclLibraries;
