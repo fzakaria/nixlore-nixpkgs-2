@@ -1,27 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libint: cmake build and SSE
-Date: Tue, 10 Aug 2021 10:53:26 +0000
-Message-ID: <133258.rc685909476@nixpkgs.nixlore.dev>
-In-Reply-To: <133258.patch.2fef603ef397@nixpkgs.nixlore.dev>
-References: <133258@nixpkgs.nixlore.dev> <133258.patch.2fef603ef397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.deezer-py: 1.1.1 -> 1.1.2, python3Packages.deemix: 3.4.1 -> 3.4.2
+Date: Tue, 10 Aug 2021 10:53:38 +0000
+Message-ID: <133355.c895930195@nixpkgs.nixlore.dev>
+In-Reply-To: <133355@nixpkgs.nixlore.dev>
+References: <133355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133258#discussion_r685909476
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133355#issuecomment-895930195
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
-> @@ -48,29 +50,54 @@ stdenv.mkDerivation rec {
-> [...]
->    '';
->  
-> -  postBuild = ''
-> -    # build the fortran interface file
-> -    cd export/fortran
-> -    make libint_f.o ENABLE_FORTRAN=yes
-> -    cd ../..
-> +  configurePhase = ''
+Result of `nixpkgs-review pr 133355` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Would `cmakeFlagsArray` also work instead of overriding the `configurPhase`?
+  4 packages built:
+
+- python38Packages.deemix
+- python38Packages.deezer-py
+- python39Packages.deemix
+- python39Packages.deezer-py
