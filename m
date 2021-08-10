@@ -1,165 +1,58 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] modemmanager: fix pname/directory
-Date: Tue, 10 Aug 2021 10:09:14 +0000
-Message-ID: <133349.patch.21321de496ec@nixpkgs.nixlore.dev>
-In-Reply-To: <133349@nixpkgs.nixlore.dev>
-References: <133349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchzip: add extension parameter
+Date: Tue, 10 Aug 2021 10:12:32 +0000
+Message-ID: <133350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133349/commits/21321de496ec764a00bdd0540c5bc4ff89b3f648
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133350
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/modem-manager/default.nix      | 59 -------------------
- .../tools/networking/modemmanager/default.nix | 59 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 60 insertions(+), 60 deletions(-)
- delete mode 100644 pkgs/tools/networking/modem-manager/default.nix
- create mode 100644 pkgs/tools/networking/modemmanager/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-deleted file mode 100644
-index 7e0a8a80699c..000000000000
---- a/pkgs/tools/networking/modem-manager/default.nix
-+++ /dev/null
-@@ -1,59 +0,0 @@
--{ lib, stdenv, fetchurl
--, glib, udev, libgudev, polkit, ppp, gettext, pkg-config, python3
--, libmbim, libqmi, systemd, vala, gobject-introspection, dbus
--}:
--
--stdenv.mkDerivation rec {
--  pname = "modem-manager";
--  version = "1.16.10";
--
--  src = fetchurl {
--    url = "https://www.freedesktop.org/software/ModemManager/ModemManager-${version}.tar.xz";
--    sha256 = "sha256-LM8fcWwtEh6OZwm8+K8p7oaXGpCtrMoujWKIswJ4hi4=";
--  };
--
--  nativeBuildInputs = [ vala gobject-introspection gettext pkg-config ];
--
--  buildInputs = [ glib udev libgudev polkit ppp libmbim libqmi systemd ];
--
--  installCheckInputs = [
--    python3 python3.pkgs.dbus-python python3.pkgs.pygobject3
--  ];
--
--  configureFlags = [
--    "--with-polkit"
--    "--with-udev-base-dir=${placeholder "out"}/lib/udev"
--    "--with-dbus-sys-dir=${placeholder "out"}/share/dbus-1/system.d"
--    "--with-systemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
--    "--sysconfdir=/etc"
--    "--localstatedir=/var"
--    "--with-systemd-suspend-resume"
--    "--with-systemd-journal"
--  ];
--
--  postPatch = ''
--    patchShebangs tools/test-modemmanager-service.py
--  '';
--
--  # In Nixpkgs g-ir-scanner is patched to produce absolute paths, and
--  # that interferes with ModemManager's tests, causing them to try to
--  # load libraries from the install path, which doesn't usually exist
--  # when `make check' is run.  So to work around that, we run it as an
--  # install check instead, when those paths will have been created.
--  doInstallCheck = true;
--  preInstallCheck = ''
--    export G_TEST_DBUS_DAEMON="${dbus.daemon}/bin/dbus-daemon"
--    patchShebangs tools/tests/test-wrapper.sh
--  '';
--  installCheckTarget = "check";
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    description = "WWAN modem manager, part of NetworkManager";
--    homepage = "https://www.freedesktop.org/wiki/Software/ModemManager/";
--    license = licenses.gpl2Plus;
--    maintainers = teams.freedesktop.members;
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
-new file mode 100644
-index 000000000000..e352e67d3fe5
---- /dev/null
-+++ b/pkgs/tools/networking/modemmanager/default.nix
-@@ -0,0 +1,59 @@
-+{ lib, stdenv, fetchurl
-+, glib, udev, libgudev, polkit, ppp, gettext, pkg-config, python3
-+, libmbim, libqmi, systemd, vala, gobject-introspection, dbus
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "modemmanager";
-+  version = "1.16.10";
-+
-+  src = fetchurl {
-+    url = "https://www.freedesktop.org/software/ModemManager/ModemManager-${version}.tar.xz";
-+    sha256 = "sha256-LM8fcWwtEh6OZwm8+K8p7oaXGpCtrMoujWKIswJ4hi4=";
-+  };
-+
-+  nativeBuildInputs = [ vala gobject-introspection gettext pkg-config ];
-+
-+  buildInputs = [ glib udev libgudev polkit ppp libmbim libqmi systemd ];
-+
-+  installCheckInputs = [
-+    python3 python3.pkgs.dbus-python python3.pkgs.pygobject3
-+  ];
-+
-+  configureFlags = [
-+    "--with-polkit"
-+    "--with-udev-base-dir=${placeholder "out"}/lib/udev"
-+    "--with-dbus-sys-dir=${placeholder "out"}/share/dbus-1/system.d"
-+    "--with-systemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
-+    "--sysconfdir=/etc"
-+    "--localstatedir=/var"
-+    "--with-systemd-suspend-resume"
-+    "--with-systemd-journal"
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs tools/test-modemmanager-service.py
-+  '';
-+
-+  # In Nixpkgs g-ir-scanner is patched to produce absolute paths, and
-+  # that interferes with ModemManager's tests, causing them to try to
-+  # load libraries from the install path, which doesn't usually exist
-+  # when `make check' is run.  So to work around that, we run it as an
-+  # install check instead, when those paths will have been created.
-+  doInstallCheck = true;
-+  preInstallCheck = ''
-+    export G_TEST_DBUS_DAEMON="${dbus.daemon}/bin/dbus-daemon"
-+    patchShebangs tools/tests/test-wrapper.sh
-+  '';
-+  installCheckTarget = "check";
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "WWAN modem manager, part of NetworkManager";
-+    homepage = "https://www.freedesktop.org/wiki/Software/ModemManager/";
-+    license = licenses.gpl2Plus;
-+    maintainers = teams.freedesktop.members;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f41b4b9d716c..eec30ce4692b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7175,7 +7175,7 @@ with pkgs;
- 
-   mmixware = callPackage ../development/tools/mmixware { };
- 
--  modemmanager = callPackage ../tools/networking/modem-manager {};
-+  modemmanager = callPackage ../tools/networking/modemmanager {};
- 
-   modem-manager-gui = callPackage ../applications/networking/modem-manager-gui {};
- 
+fetchzip downloads the file from specified URL, renames it to basename of that url, and then relies on unzip to do the unpacking.
+
+The first consequence is that this requires URL to end with proper extension—otherwise it will fail to unpack. This is not always the
+case and input-fonts workarounds this by adding “&.zip” query parameter (which is obviously a hack and is not guaranteed to work
+with every URL).
+
+The second consequence is that basename of the url must be a valid filename. I’ve tried to build a custom configuration of input-fonts and I get an error from mv that the filename is too long:
+```
+trying https://input.djr.com/build/?fontSelection=fourStyleFamily&regular=InputMonoNarrow-Regular&italic=InputMonoNarrow-Italic&bold=InputMonoNarrow-Bold&boldItalic=InputMonoNarrow-BoldItalic&a=0&g=0&i=topserif&l=serifs_round&zero=0&asterisk=height&braces=straight&preset=default&line-height=1.2&accept=I+do&email=&.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  406k  100  406k    0     0   230k      0  0:00:01  0:00:01 --:--:--  230k
+mv: failed to access '/build/?fontSelection=fourStyleFamily&regular=InputMonoNarrow-Regular&italic=InputMonoNarrow-Italic&bold=InputMonoNarrow-Bold&boldItalic=InputMonoNarrow-BoldItalic&a=0&g=0&i=topserif&l=serifs_round&zero=0&asterisk=height&braces=straight&preset=default&line-height=1.2&accept=I+do&email=&.zip': File name too long
+```
+We could use “name” parameter as the filename (that’s how it is used in fetchurl). However, the previous attempt to do
+so (fc01353703426458d6990239936659ed3130d294) was reverted (24b5eb61eb944036b5716788ead1b204fba08719) because of the introduced regression—many fetchzip invocations use names without extension (also the default name is just “source”).
+
+This commit adds an optional “downloadName” parameter that allows renaming the temporary filename without tweaking the url. This way we can workaround the issues above without introducing a massive regression.
+
+This is a no-op for all existing packages.
+
+Tested by updating my NixOS setup + the extra inputs-fonts configuration mentioned above + tons of unstable emacs packages after a nix-collect-garbage (3Gb downloaded) with this patch applied.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Closes: #118662
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133350
+base-commit: ebc72941f0d47625a03bac63f4b0ae55a356a849
