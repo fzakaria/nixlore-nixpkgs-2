@@ -1,27 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocaml-lsp: 1.5.0 -> 1.7.0
-Date: Tue, 10 Aug 2021 13:17:23 +0000
-Message-ID: <133042.rc686007565@nixpkgs.nixlore.dev>
-In-Reply-To: <133042.patch.8aa233f4ae30@nixpkgs.nixlore.dev>
-References: <133042@nixpkgs.nixlore.dev> <133042.patch.8aa233f4ae30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker: 20.10.7 -> 20.10.8
+Date: Tue, 10 Aug 2021 13:17:30 +0000
+Message-ID: <132717.rc686007711@nixpkgs.nixlore.dev>
+In-Reply-To: <132717.patch.078285c64535@nixpkgs.nixlore.dev>
+References: <132717@nixpkgs.nixlore.dev> <132717.patch.078285c64535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133042#discussion_r686007565
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132717#discussion_r686007711
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/pp/default.nix b/pkgs/development/ocaml-modules/pp/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/applications/virtualization/containerd/1.4.nix b/pkgs/applications/virtualization/containerd/1.4.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +}:
 > +
-> +buildDunePackage rec {
-> +  pname = "pp";
-> +  version = "1.1.2";
+> +  passthru.tests = { inherit (nixosTests) docker; };
 > +
-> +  src = fetchzip {
-> +    url = "https://github.com/ocaml-dune/pp/releases/download/${version}/pp-${version}.tbz";
+> +  meta = with lib; {
+> +    homepage = "https://containerd.io/";
+> +    description = "A daemon to control runC";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ ];
 
-Why don’t you use `fetchurl`?
+We should have a docker maintainer group we can just throw into here.
