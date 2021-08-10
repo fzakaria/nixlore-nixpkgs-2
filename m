@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterlockscreen: Fix duplicate preInstall hook introduced in #133306
-Date: Tue, 10 Aug 2021 19:51:44 +0000
-Message-ID: <133417.merged.1628625104@nixpkgs.nixlore.dev>
-In-Reply-To: <133417@nixpkgs.nixlore.dev>
-References: <133417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] betterlockscreen 3.2.0 -> 4.0.0
+Date: Tue, 10 Aug 2021 19:52:42 +0000
+Message-ID: <133404.c896274632@nixpkgs.nixlore.dev>
+In-Reply-To: <133404@nixpkgs.nixlore.dev>
+References: <133404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133417
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133404#issuecomment-896274632
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8ef3da92f24e3f93cb0b0d3228b44780f785df6.
+Oh, I didn't got that thanks for pointing out! I'm not sure what to do with this now PR because I will need to release a bugfix release soon :)
