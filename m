@@ -1,30 +1,17 @@
-From: "Brecht Savelkoul" <brecht.savelkoul@alumni.lse.ac.uk>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lighttpd: add brecht as maintainer
-Date: Tue, 10 Aug 2021 20:51:44 +0000
-Message-ID: <133427.patch.9f5f5c0389f8@nixpkgs.nixlore.dev>
-In-Reply-To: <133427@nixpkgs.nixlore.dev>
-References: <133427@nixpkgs.nixlore.dev>
+Subject: Re: Opening an editor window for replying to a message in Evolution mail reboots my machine
+Date: Tue, 10 Aug 2021 20:51:45 +0000
+Message-ID: <133414.c896308385@nixpkgs.nixlore.dev>
+In-Reply-To: <133414@nixpkgs.nixlore.dev>
+References: <133414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133427/commits/9f5f5c0389f8bf24aaf4265f37ed79a0cf1032bd
-X-GitHub-Login: brechtcs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133414#issuecomment-896308385
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/lighttpd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I cannot reproduce the issue on Wayland.
 
-diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-index 98e378b2eeda..f7e82e6e49a5 100644
---- a/pkgs/servers/http/lighttpd/default.nix
-+++ b/pkgs/servers/http/lighttpd/default.nix
-@@ -69,6 +69,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.lighttpd.net/";
-     license = lib.licenses.bsd3;
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = [ maintainers.bjornfor ];
-+    maintainers = with maintainers; [ bjornfor brecht ];
-   };
- }
+[Here](https://gist.github.com/alexeymuranov/6851665ae170aebdcff9b3f758ddb2a6) is the output of `journalctl` for the 3 min before the last hard reboot.
