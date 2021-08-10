@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghq: 1.1.7 -> 1.2.0
-Date: Sun, 08 Aug 2021 00:54:09 +0000
-Message-ID: <124124.closed.1628384049@nixpkgs.nixlore.dev>
-In-Reply-To: <124124@nixpkgs.nixlore.dev>
-References: <124124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_wsgi: 4.7.1 -> 4.8.0
+Date: Tue, 10 Aug 2021 00:20:46 +0000
+Message-ID: <124218.closed.1628554846@nixpkgs.nixlore.dev>
+In-Reply-To: <124218@nixpkgs.nixlore.dev>
+References: <124218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124218
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
