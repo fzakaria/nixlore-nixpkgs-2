@@ -1,40 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.cle: 9.0.9355 -> 9.0.9438
-Date: Tue, 10 Aug 2021 20:37:44 +0000
-Message-ID: <133425.patch.e2acd670bf2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.angr: 9.0.9355 -> 9.0.9438
+Date: Tue, 10 Aug 2021 20:37:45 +0000
+Message-ID: <133425.patch.3acb8e0b718b@nixpkgs.nixlore.dev>
 In-Reply-To: <133425@nixpkgs.nixlore.dev>
 References: <133425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133425/commits/e2acd670bf2dd965737c0d92fce5c795f1a5d236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133425/commits/3acb8e0b718bbb5c90061161ab9fb468ea26ba69
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cle/default.nix | 4 ++--
+ pkgs/development/python-modules/angr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index e65843c81ab7..b29be9078d69 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 4deb383f0aa7..d0805d062465 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -43,14 +43,14 @@ in
  
- let
-   # The binaries are following the argr projects release cycle
+ buildPythonPackage rec {
+   pname = "angr";
 -  version = "9.0.9355";
 +  version = "9.0.9438";
+   disabled = pythonOlder "3.6";
  
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "angr";
+   src = fetchFromGitHub {
+     owner = pname;
      repo = pname;
      rev = "v${version}";
--    sha256 = "0jqbqp82arrxyiisj96n9laxhwjlrd0vj4a9wa8lgxafi6zv4lc6";
-+    sha256 = "sha256-BDhrKVnT1+zeEsQBM3qMDwcPJcePMPlAj/iL7M4GWtM=";
+-    sha256 = "0myk3xlvdw4szypivv6a90jw8cqdf1njjqxgqz5lqbx7fajqhrmy";
++    sha256 = "sha256-wbyuphcRw9FtVcwwQq8w0vaYZqWQ0nIyJPaZh+r8ROU=";
    };
  
    propagatedBuildInputs = [
