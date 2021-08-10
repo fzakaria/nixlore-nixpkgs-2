@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trackpy: remove due to prolonged breakage
-Date: Sat, 07 Aug 2021 21:12:42 +0000
-Message-ID: <95345.closed.1628370762@nixpkgs.nixlore.dev>
-In-Reply-To: <95345@nixpkgs.nixlore.dev>
-References: <95345@nixpkgs.nixlore.dev>
+Subject: Re: Configuration checks during activation phase
+Date: Tue, 10 Aug 2021 03:13:12 +0000
+Message-ID: <95090.c895695236@nixpkgs.nixlore.dev>
+In-Reply-To: <95090@nixpkgs.nixlore.dev>
+References: <95090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95345
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95090#issuecomment-895695236
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
