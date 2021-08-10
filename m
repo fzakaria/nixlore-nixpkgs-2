@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: #127693
-Date: Tue, 10 Aug 2021 15:01:02 +0000
-Message-ID: <127711.c896104154@nixpkgs.nixlore.dev>
-In-Reply-To: <127711@nixpkgs.nixlore.dev>
-References: <127711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] R: 4.0.4 -> 4.1.0
+Date: Tue, 10 Aug 2021 15:07:29 +0000
+Message-ID: <127798.c896110759@nixpkgs.nixlore.dev>
+In-Reply-To: <127798@nixpkgs.nixlore.dev>
+References: <127798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127711#issuecomment-896104154
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127798#issuecomment-896110759
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe a build-time assertion on the nvidia package would also do it, as long as it doesn't silently fail as before.
+R 4.1.1 is out! The two patches I suggested are no longer needed. To unblock this PR, I think we should disable the failing test (preferably just that single line, not the whole `stats-Ex.R` test, maybe only for aarch64) and add a comment linking to the above Bugzilla bug report. @peti, what do you think?
