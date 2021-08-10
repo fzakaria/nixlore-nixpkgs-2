@@ -1,38 +1,27 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openimageio2: 2.2.12.0 -> 2.2.17.0
-Date: Tue, 10 Aug 2021 23:36:34 +0000
-Message-ID: <133441.patch.c78baa08d3f7@nixpkgs.nixlore.dev>
-In-Reply-To: <133441@nixpkgs.nixlore.dev>
-References: <133441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squeak: 4.10.2.2614 -> 5.3-19459
+Date: Tue, 10 Aug 2021 23:56:33 +0000
+Message-ID: <133310.rc686396789@nixpkgs.nixlore.dev>
+In-Reply-To: <133310.rc686075788@nixpkgs.nixlore.dev>
+References: <133310@nixpkgs.nixlore.dev> <133310.rc686075788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133441/commits/c78baa08d3f73d15fd063aaa71cbd08f86f64731
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133310#discussion_r686396789
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/openimageio/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/squeak/default.nix b/pkgs/development/compilers/squeak/default.nix
+> @@ -1,33 +1,195 @@
+> [...]
+> +, autoconf, automake, autoreconfHook, bash, clang, dos2unix, file, gzip, perl
+> +, pkg-config
+> +, alsaLib, coreutils, freetype, glib, glibc, gnugrep, libpulseaudio, libtool
+> +, libuuid, openssl, pango, xorg
+> +, squeakImageVersion ? null, squeakImageHash ? null
+> +, squeakSourcesHash ? null, squeakSourcesVersion ? null, squeakVersion ? null
+> +, squeakVmVersion ? null, squeakVmVersionRelease ? null
+> +, squeakVmCommitHash ? null, squeakVmCommitHashHash ? null
 
-diff --git a/pkgs/applications/graphics/openimageio/2.x.nix b/pkgs/applications/graphics/openimageio/2.x.nix
-index 8c9639e3fd52..17a811aa87f8 100644
---- a/pkgs/applications/graphics/openimageio/2.x.nix
-+++ b/pkgs/applications/graphics/openimageio/2.x.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openimageio";
--  version = "2.2.12.0";
-+  version = "2.2.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenImageIO";
-     repo = "oiio";
-     rev = "Release-${version}";
--    sha256 = "16z8lnsqhljbfaarfwx9rc95p0a9wxf4p271j6kxdfknjb88p56i";
-+    sha256 = "0jqpb1zci911wdm928addsljxx8zsh0gzbhv9vbw6man4wi93h6h";
-   };
- 
-   outputs = [ "bin" "out" "dev" "doc" ];
+This is the sanest way I could think of to not make version overrides require copying & pasting this source into a new expression.
