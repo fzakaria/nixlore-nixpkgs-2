@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos boot rpi: add rpi4uefi+grub as rpi4 bootldr
-Date: Tue, 10 Aug 2021 03:12:29 +0000
-Message-ID: <112681.c895694914@nixpkgs.nixlore.dev>
-In-Reply-To: <112681@nixpkgs.nixlore.dev>
-References: <112681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamer: Enable sctp plugin
+Date: Tue, 10 Aug 2021 03:12:35 +0000
+Message-ID: <112626.c895694962@nixpkgs.nixlore.dev>
+In-Reply-To: <112626@nixpkgs.nixlore.dev>
+References: <112626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112681#issuecomment-895694914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112626#issuecomment-895694962
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
