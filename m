@@ -1,46 +1,15 @@
-From: "Angus Trau" <me@angus.ws>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.debugpy: add apple silicon support
-Date: Tue, 10 Aug 2021 21:12:24 +0000
-Message-ID: <133429.patch.260181cf0ca9@nixpkgs.nixlore.dev>
-In-Reply-To: <133429@nixpkgs.nixlore.dev>
-References: <133429@nixpkgs.nixlore.dev>
+Subject: Re: Opening an editor window for replying to a message in Evolution mail reboots my machine
+Date: Tue, 10 Aug 2021 21:14:46 +0000
+Message-ID: <133414.c896320862@nixpkgs.nixlore.dev>
+In-Reply-To: <133414@nixpkgs.nixlore.dev>
+References: <133414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133429/commits/260181cf0ca9322a22a775a6ae31a76fc3436cb0
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133414#issuecomment-896320862
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/debugpy/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
-index 9e821bf2dd1a..35ac416d5992 100644
---- a/pkgs/development/python-modules/debugpy/default.nix
-+++ b/pkgs/development/python-modules/debugpy/default.nix
-@@ -57,10 +57,11 @@ buildPythonPackage rec {
-     cd src/debugpy/_vendored/pydevd/pydevd_attach_to_process
-     rm *.so *.dylib *.dll *.exe *.pdb
-     ${stdenv.cc}/bin/c++ linux_and_mac/attach.cpp -Ilinux_and_mac -fPIC -nostartfiles ${{
--      "x86_64-linux"  = "-shared -m64 -o attach_linux_amd64.so";
--      "i686-linux"    = "-shared -m32 -o attach_linux_x86.so";
--      "x86_64-darwin" = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch x86_64 -o attach_x86_64.dylib";
--      "i686-darwin"   = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch i386 -o attach_x86.dylib";
-+      "x86_64-linux"   = "-shared -m64 -o attach_linux_amd64.so";
-+      "i686-linux"     = "-shared -m32 -o attach_linux_x86.so";
-+      "x86_64-darwin"  = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch x86_64 -o attach_x86_64.dylib";
-+      "i686-darwin"    = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch i386 -o attach_x86.dylib";
-+      "aarch64-darwin" = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch arm64 -o attach_arm64.dylib";
-     }.${stdenv.hostPlatform.system}}
-   )'';
- 
-@@ -95,6 +96,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/microsoft/debugpy";
-     license = licenses.mit;
-     maintainers = with maintainers; [ kira-bruneau ];
--    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "i686-darwin" ];
-+    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "i686-darwin" "aarch64-darwin" ];
-   };
- }
+The logs show a shutdown of the session (is UID 132 your user account?) with something left of Evolution still trying to reach something till the reboot. Does it correspond to anything visible on the screen? How long between trying to reply and the reboot?
