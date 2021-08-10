@@ -1,23 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_wsgi: 4.7.1 -> 4.9.0
-Date: Tue, 10 Aug 2021 18:58:52 +0000
-Message-ID: <133403.c896237406@nixpkgs.nixlore.dev>
-In-Reply-To: <133403@nixpkgs.nixlore.dev>
-References: <133403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3fs: 1.89 -> 1.90
+Date: Tue, 10 Aug 2021 18:59:53 +0000
+Message-ID: <133323.c896238038@nixpkgs.nixlore.dev>
+In-Reply-To: <133323@nixpkgs.nixlore.dev>
+References: <133323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133403#issuecomment-896237406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133323#issuecomment-896238038
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133403` at e87237b4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 133323` at 40e9580c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package built successfully:
 
-- mod_wsgi (apacheHttpdPackages.mod_wsgi)
-- apacheHttpdPackages.mod_wsgi3 (apacheHttpdPackages_2_4.mod_wsgi3)
+- s3fs
 
   2 suggestions:
 
@@ -25,27 +24,19 @@ Result of `nixpkgs-review pr 133403` at e87237b4 run on x86_64-linux [1](https:/
 
 Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/servers/http/apache-modules/mod_wsgi/default.nix:20:3:
+Near pkgs/tools/filesystems/s3fs/default.nix:25:3:
 ```
    |
-20 |   meta = {
+25 |   meta = with lib; {
    |   ^
 ```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`patchPhase` should not be overridden, use `postPatch` instead.
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-Near pkgs/servers/http/apache-modules/mod_wsgi/default.nix:14:3:
+Near pkgs/tools/filesystems/s3fs/default.nix:27:5:
 ```
    |
-14 |   patchPhase = ''
-   |   ^
+27 |     license = licenses.gpl2;
+   |     ^
 ```
---------
-
-Result of `nixpkgs-review pr 133403` at e87237b4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- mod_wsgi (apacheHttpdPackages.mod_wsgi)
-- apacheHttpdPackages.mod_wsgi3 (apacheHttpdPackages_2_4.mod_wsgi3)
