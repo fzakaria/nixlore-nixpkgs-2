@@ -1,35 +1,43 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SDL2_image: ensure image libraries are statically linked
-Date: Tue, 10 Aug 2021 10:49:11 +0000
-Message-ID: <133356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SDL2_image: ensure image libraries are statically linked
+Date: Tue, 10 Aug 2021 10:49:12 +0000
+Message-ID: <133356.patch.dd85a77b7651@nixpkgs.nixlore.dev>
+In-Reply-To: <133356@nixpkgs.nixlore.dev>
+References: <133356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133356/commits/dd85a77b7651059da7070abfb7a8d31d07f11aeb
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Disables dynamically loaded image libraries. This caused dependencies to not be found at runtime on macOS.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133356
-base-commit: cf6d029526f5feec36716c3623b90772fff0870f
+ pkgs/development/libraries/SDL2_image/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/SDL2_image/default.nix b/pkgs/development/libraries/SDL2_image/default.nix
+index a0f770178cc9..3c7c13319991 100644
+--- a/pkgs/development/libraries/SDL2_image/default.nix
++++ b/pkgs/development/libraries/SDL2_image/default.nix
+@@ -12,8 +12,18 @@ stdenv.mkDerivation rec {
+   buildInputs = [ SDL2 libpng libjpeg libtiff giflib libwebp libXpm zlib ]
+     ++ lib.optional stdenv.isDarwin Foundation;
+ 
+-
+-  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
++  configureFlags = [
++    # Disable dynamically loaded dependencies
++    "--disable-jpg-shared"
++    "--disable-png-shared"
++    "--disable-tif-shared"
++    "--disable-webp-shared"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Darwin headless will hang when trying to run the SDL test program
++    "--disable-sdltest"
++    # Don't use native macOS frameworks
++    "--disable-imageio"
++  ];
+ 
+   enableParallelBuilding = true;
+ 
