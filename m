@@ -1,49 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dbutils: 2.0.1 -> 2.0.2
-Date: Tue, 10 Aug 2021 14:02:16 +0000
-Message-ID: <133384.patch.a3df0491aadb@nixpkgs.nixlore.dev>
-In-Reply-To: <133384@nixpkgs.nixlore.dev>
-References: <133384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pymupdf: add patches for nix
+Date: Tue, 10 Aug 2021 14:03:10 +0000
+Message-ID: <133211.merged.1628604190@nixpkgs.nixlore.dev>
+In-Reply-To: <133211@nixpkgs.nixlore.dev>
+References: <133211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133384/commits/a3df0491aadb30e64bd0cd727b6f8396beb9025f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133211
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dbutils/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dbutils/default.nix b/pkgs/development/python-modules/dbutils/default.nix
-index 294456cc85bd..fef630e86831 100644
---- a/pkgs/development/python-modules/dbutils/default.nix
-+++ b/pkgs/development/python-modules/dbutils/default.nix
-@@ -1,17 +1,23 @@
--{ lib, buildPythonPackage, fetchPypi, pytestCheckHook }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+}:
- 
- buildPythonPackage rec {
--  version = "2.0.1";
-+  version = "2.0.2";
-   pname = "dbutils";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "DBUtils";
--    sha256 = "sha256-Vw590TbBMRb+74vKGGCeP2a4ZoqcPV8hCdh0TERE2GE=";
-+    sha256 = "1cc8zyd4lapzf9ny6c2jf1vysphlhr19m8miyvw5spbyq4pxpnsf";
-   };
- 
-   checkInputs = [ pytestCheckHook ];
- 
-+  pythonImportsCheck = [ "dbutils" ];
-+
-   meta = with lib; {
-     description = "Database connections for multi-threaded environments";
-     homepage = "https://webwareforpython.github.io/DBUtils/";
+Merged into master as 782f764c301f22382772c52f30bc0e5be213a7bc.
