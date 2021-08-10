@@ -1,72 +1,54 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/73] stdenv-bootstrap: force using new libc from stage2
-Date: Tue, 10 Aug 2021 21:38:49 +0000
-Message-ID: <133431.patch.7459a4021cb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/73] glibc: symlink `libpthread.so -> libpthread.so.0` (same for `-lrt`) for backwards compatibility
+Date: Tue, 10 Aug 2021 21:38:50 +0000
+Message-ID: <133431.patch.7bc32b3e5cc6@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/7459a4021cb33d71598f0cbf8c798f9168638d3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/7bc32b3e5cc623a7b4b0fad900db26258592b9e6
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fix is needed to work around linker-errors such as
+Linking via `-lpthread` (or `-pthread`) is not needed anymore since
+`glibc-2.34` since all the functionality is part of `libc.so.6` and
+`libpthread.so.6` only exists for backwards-compatibility.
 
-    undefined reference to `__libc_csu_fini'
+However, e.g. `gcc` (`libgomp` to be precise) expects a `libpthread.so`
+to link against, otherwise the configure script will fail. As already
+stated in the glibc release-notes itself, it is to expect that a lot
+more applications will have issues with this, so I decided to re-add
+`libpthread.so` as well.
 
-which I got in almost every derivation which is part of stage2. The
-reasoning behind this is that the startup-code was simplified[1] and
-thus `__libc_csu_fini` doesn't exist anymore.
+For `librt.so.1`, the same thing is needed to make sure that Perl still
+compiles:
 
-A workable solution is to use a newer libc which properly links in
-stage3. And actually this seems expected given the rationale for stage3:
-
-    # Construct a third stdenv identical to the 2nd, except that this
-    # one uses the rebuilt Glibc from stage2.  It still uses the recent
-    # binutils and rest of the bootstrap tools, including GCC.
-
-So this patch basically overrides the libraries inside `gcc-unwrapped` -
-which is basically the bootstrap tools and thus also contains the libc
-used in stage3 - with the shared objects from the freshly built libc
-from stage2.
-
-[1] https://sourceware.org/pipermail/libc-alpha/2021-March/123079.html
+    /nix/store/d6y5r7m93x14bmgn2p75fannz39jz66f-binutils-2.35.1/bin/ld: cannot find -lrt
+    collect2: error: ld returned 1 exit status
+    make[1]: *** [Makefile:490: ../../lib/auto/Time/HiRes/HiRes.so] Error 1
+    make[1]: Leaving directory '/build/perl-5.34.0/dist/Time-HiRes'
 ---
- pkgs/stdenv/linux/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/glibc/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index d2c28b97ff93..e20ea9e16860 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -230,7 +230,7 @@ in
-     overrides = self: super: {
-       inherit (prevStage)
-         ccWrapperStdenv
--        gcc-unwrapped coreutils gnugrep
-+        coreutils gnugrep
-         perl gnum4 bison;
-       dejagnu = super.dejagnu.overrideAttrs (a: { doCheck = false; } );
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index caaacfe4f436..dfe1d2db7d58 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -119,6 +119,14 @@ callPackage ./common.nix { inherit stdenv; } {
  
-@@ -254,6 +254,19 @@ in
-         '';
-       });
- 
-+      gcc-unwrapped = self.stdenvNoCC.mkDerivation {
-+        inherit (prevStage.gcc-unwrapped) name;
-+        dontUnpack = true;
-+        dontBuild = true;
-+        installPhase = ''
-+          mkdir -p $out
-+          cp -ar ${prevStage.gcc-unwrapped}/* $out/
-+          chmod -R a+w $out/
-+          cp -a ${getLibc self}/lib/* $out/lib/
-+          chmod -R a-w $out/
-+        '';
-+      };
+       # Get rid of more unnecessary stuff.
+       rm -rf $out/var $bin/bin/sln
 +
-       # This also contains the full, dynamically linked, final Glibc.
-       binutils = prevStage.binutils.override {
-         # Rewrap the binutils with the new glibc, so both the next
++      # Backwards-compatibility to fix e.g.
++      # "configure: error: Pthreads are required to build libgomp" during `gcc`-build
++      # because it's not actually needed anymore to link against `pthreads` since
++      # it's now part of `libc.so.6` itself, but the gcc build breaks if
++      # this doesn't work.
++      ln -sf $out/lib/libpthread.so.0 $out/lib/libpthread.so
++      ln -sf $out/lib/librt.so.1 $out/lib/librt.so
+     ''
+       # For some reason these aren't stripped otherwise and retain reference
+       # to bootstrap-tools; on cross-arm this stripping would break objects.
