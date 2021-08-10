@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage: reimplement as hooks
-Date: Tue, 10 Aug 2021 03:13:23 +0000
-Message-ID: <112438.c895695312@nixpkgs.nixlore.dev>
-In-Reply-To: <112438@nixpkgs.nixlore.dev>
-References: <112438@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Coin-or MIP and/or CyLP for mathematical optimization
+Date: Tue, 10 Aug 2021 03:13:28 +0000
+Message-ID: <112353.c895695352@nixpkgs.nixlore.dev>
+In-Reply-To: <112353@nixpkgs.nixlore.dev>
+References: <112353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112438#issuecomment-895695312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112353#issuecomment-895695352
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
