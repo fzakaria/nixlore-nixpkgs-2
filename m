@@ -1,59 +1,15 @@
-From: "Raphael Megzari" <raphael@megzari.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "firefox: 90.0.2 -> 91.0"
-Date: Tue, 10 Aug 2021 10:19:25 +0000
-Message-ID: <133352.patch.465f22025f6a@nixpkgs.nixlore.dev>
-In-Reply-To: <133352@nixpkgs.nixlore.dev>
-References: <133352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emscripten: 2.0.10 -> 2.0.26
+Date: Tue, 10 Aug 2021 10:21:07 +0000
+Message-ID: <133217.c895911041@nixpkgs.nixlore.dev>
+In-Reply-To: <133217@nixpkgs.nixlore.dev>
+References: <133217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133352/commits/465f22025f6a43762dedd3c9c5087eb62f9345c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217#issuecomment-895911041
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit ae16816ff5d5d5a583b6bbc64c60de1d269ccf24.
----
- pkgs/applications/networking/browsers/firefox/common.nix   | 4 ++--
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 63babbaf1797..30e37ff88361 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -8,7 +8,7 @@
- , yasm, libGLU, libGL, sqlite, unzip, makeWrapper
- , hunspell, libevent, libstartup_notification
- , libvpx_1_8
--, icu69, libpng, jemalloc, glib, pciutils
-+, icu67, libpng, jemalloc, glib, pciutils
- , autoconf213, which, gnused, rustPackages, rustPackages_1_45
- , rust-cbindgen, nodejs, nasm, fetchpatch
- , gnum4
-@@ -180,7 +180,7 @@ buildStdenv.mkDerivation ({
-     xorg.libXext makeWrapper
-     libevent libstartup_notification /* cairo */
-     libpng jemalloc glib
--    nasm icu69 libvpx_1_8
-+    nasm icu67 libvpx_1_8
-     # >= 66 requires nasm for the AV1 lib dav1d
-     # yasm can potentially be removed in future versions
-     # https://bugzilla.mozilla.org/show_bug.cgi?id=1501796
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 96ea122e9779..3aa0eeece9b8 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "91.0";
-+    ffversion = "90.0.2";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "a02486a3996570e0cc815e92c98890bca1d27ce0018c2ee3d4bff9a6e54dbc8f5926fea8b5864f208e15389d631685b2add1e4e9e51146e40224d16d5c02f730";
-+      sha512 = "4fda0b1e666fb0b1d846708fad2b48a5b53d48e7fc2a5da1f234b5b839c55265b41f6509e6b506d5e8a7455f816dfa5ab538589bc9e83b7e3846f0f72210513e";
-     };
- 
-     meta = {
+I'm letting the current build finish running then, it will post the result in this PR.
