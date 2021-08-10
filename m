@@ -1,32 +1,23 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "luhuaei" <luhuaei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cryptpad: 3.20.1 -> 4.9.0
-Date: Tue, 10 Aug 2021 15:15:37 +0000
-Message-ID: <133202.c896116778@nixpkgs.nixlore.dev>
-In-Reply-To: <133202@nixpkgs.nixlore.dev>
-References: <133202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pymupdf: add patches for nix
+Date: Tue, 10 Aug 2021 15:16:04 +0000
+Message-ID: <133211.c896117126@nixpkgs.nixlore.dev>
+In-Reply-To: <133211@nixpkgs.nixlore.dev>
+References: <133211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133202#issuecomment-896116778
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133211#issuecomment-896117126
+X-GitHub-Login: luhuaei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-formatted with nixpkgs-fmt.
+@SuperSandro2000 I am sorry. The patch cause build error. First time, I submit with a `nix-support.patch` file, but the ` r-rmcgibbo` suggest the add some comment about this patch file. Finally I use the `fetchpatch` function to get patch, but I ignore the source file from pypi(pymupdf 1.18.16) and the `fetchpatch` fetch the latest commit patch.
 
-About the EOL dependencies: I found out that the root of this issue is a conflict in dependency resolution. I tried using bower in a node12 docker image:
+cause the below error, because setup.py already updated
 ```
-Please note that,
-    bootstrap-tokenfield#0.12.1 depends on bootstrap#~3.1.1 which resolved to bootstrap#3.1.1
-    cryptpad depends on bootstrap#^v4.0.0 which resolved to bootstrap#4.6.0
-Resort to using bootstrap#^v4.0.0 which resolved to bootstrap#4.6.0
-Code incompatibilities may occur.
+patching file setup.py
+Hunk #1 FAILED at 36 (different line endings).
+Hunk #2 FAILED at 45 (different line endings).
+2 out of 2 hunks FAILED -- saving rejects to file setup.py.rej
 ```
-
-One can see here that bower ignores the older version of bootstrap and instead installs the newer one, despite both versions are required.
-
-I verified that also `bower install --offline` in `buildBowerComponents` installs the new version and does not install the outdated one.
-
-The only reason why we need to also fetch the outdated bootstrap and jquery is that `bower install --offline` crashes otherwise. But it does not install them.
-
-From my side everything is ready now.
