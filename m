@@ -1,42 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-release: 0.16.2 -> 0.16.3
-Date: Tue, 10 Aug 2021 21:22:31 +0000
-Message-ID: <133430.patch.42d109da85e0@nixpkgs.nixlore.dev>
-In-Reply-To: <133430@nixpkgs.nixlore.dev>
-References: <133430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-bindgen-cli: 0.2.74 -> 0.2.75
+Date: Tue, 10 Aug 2021 21:23:38 +0000
+Message-ID: <133392.merged.1628630618@nixpkgs.nixlore.dev>
+In-Reply-To: <133392@nixpkgs.nixlore.dev>
+References: <133392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133430/commits/42d109da85e06f07c7f6a833a653ce23974ef631
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133392
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/cargo-release/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/package-management/cargo-release/default.nix b/pkgs/tools/package-management/cargo-release/default.nix
-index 6b4e450a70cb..cc577098562b 100644
---- a/pkgs/tools/package-management/cargo-release/default.nix
-+++ b/pkgs/tools/package-management/cargo-release/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-release";
--  version = "0.16.2";
-+  version = "0.16.3";
- 
-   src = fetchFromGitHub {
-     owner = "sunng87";
-     repo = "cargo-release";
-     rev = "v${version}";
--    sha256 = "sha256-o3AKA/uP6VWMO4c62H3ey0P98KIhbzhnng5ggKjNeZ8=";
-+    sha256 = "sha256-VAXuxHCayjmuI26rhJroEBbnyJ4z+w7HY5TNTanYvpw=";
-   };
- 
--  cargoSha256 = "sha256-SHLiUVH5LiQNd/Ipj/xrjSG0X2HXfcAwswqsbqweJBs=";
-+  cargoSha256 = "sha256-cXuAPQ8xRkeixWNYGjStNipbn4xIc1NsfVqROd6RHdg=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ]
+Merged into master as 867300fb983c68e2b30dc0b694ace1a4c8b93fa6.
