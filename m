@@ -1,64 +1,42 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/73] spdlog_0: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:39:41 +0000
-Message-ID: <133431.patch.5f9c36c07f0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/73] symengine: fix build w/glibc-2.34
+Date: Tue, 10 Aug 2021 21:39:42 +0000
+Message-ID: <133431.patch.8ba95b68554d@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/5f9c36c07f0f82d5488f7264651e32dd4c6b0e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/8ba95b68554d35faa422dec4a8bb201510e6686b
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch only appears necessary for spdlog_1, so we skip it for v0
-which builds fine without it.
-
-Failing Hydra build: https://hydra.nixos.org/build/163659629
+Failing Hydra build: https://hydra.nixos.org/build/163675793
 ---
- pkgs/development/libraries/spdlog/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/symengine/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
-index 2857b8776f69..6ef4f4af43ae 100644
---- a/pkgs/development/libraries/spdlog/default.nix
-+++ b/pkgs/development/libraries/spdlog/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, cmake, fmt_8, fetchpatch }:
+diff --git a/pkgs/development/libraries/symengine/default.nix b/pkgs/development/libraries/symengine/default.nix
+index cbe5e13a7007..5cb2e2117863 100644
+--- a/pkgs/development/libraries/symengine/default.nix
++++ b/pkgs/development/libraries/symengine/default.nix
+@@ -5,6 +5,7 @@
+ , flint
+ , mpfr
+ , libmpc
++, catch
+ }:
  
- let
--  generic = { version, sha256 }:
-+  generic = { version, sha256, patches ? [] }:
-     stdenv.mkDerivation {
-       pname = "spdlog";
-       inherit version;
-@@ -13,13 +13,7 @@ let
-         inherit sha256;
-       };
- 
--      patches = [
--        # glibc 2.34 compat
--        (fetchpatch {
--          url = "https://github.com/gabime/spdlog/commit/d54b8e89c058f3cab2b32b3e9a2b49fd171d5895.patch";
--          sha256 = "sha256-pb7cREF90GXb5Mbs8xFLQ+eLo6Xum13/xYa8JUgJlbI=";
--        })
--      ];
-+      inherit patches;
- 
-       nativeBuildInputs = [ cmake ];
-       # spdlog <1.3 uses a bundled version of fmt
-@@ -59,6 +53,13 @@ in
-   spdlog_1 = generic {
-     version = "1.9.2";
-     sha256 = "sha256-GSUdHtvV/97RyDKy8i+ticnSlQCubGGWHg4Oo+YAr8Y=";
-+    patches = [
-+      # glibc 2.34 compat
-+      (fetchpatch {
-+        url = "https://github.com/gabime/spdlog/commit/d54b8e89c058f3cab2b32b3e9a2b49fd171d5895.patch";
-+        sha256 = "sha256-pb7cREF90GXb5Mbs8xFLQ+eLo6Xum13/xYa8JUgJlbI=";
-+      })
-+    ];
+ stdenv.mkDerivation rec {
+@@ -18,6 +19,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-5KpxBusJCuwrfFWHbrRKlH6Ic7YivYqz2m+BCbNfZp0=";
    };
  
-   spdlog_0 = generic {
++  postPatch = ''
++    cp ${catch}/include/catch/catch.hpp symengine/utilities/catch/catch.hpp
++  '';
++
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [ gmp flint mpfr libmpc ];
