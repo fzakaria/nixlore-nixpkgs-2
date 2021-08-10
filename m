@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] haskellPackages: update hackage and stackage
-Date: Tue, 10 Aug 2021 12:35:29 +0000
-Message-ID: <133020.c895990938@nixpkgs.nixlore.dev>
-In-Reply-To: <133020@nixpkgs.nixlore.dev>
-References: <133020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqmi: 1.28.6 -> 1.28.8
+Date: Tue, 10 Aug 2021 12:37:19 +0000
+Message-ID: <132805.merged.1628599039@nixpkgs.nixlore.dev>
+In-Reply-To: <132805@nixpkgs.nixlore.dev>
+References: <132805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133020#issuecomment-895990938
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132805
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope I have fixed all breakages besides the musl thing by pinning a few Cabal deps.
+Merged into staging as a02145a8894fcf4c57948fca489720d10e711334.
