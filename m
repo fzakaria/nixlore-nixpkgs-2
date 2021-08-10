@@ -1,17 +1,25 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-kernel: Enable BTF
-Date: Tue, 10 Aug 2021 08:48:46 +0000
-Message-ID: <127922.c895849237@nixpkgs.nixlore.dev>
-In-Reply-To: <127922@nixpkgs.nixlore.dev>
-References: <127922@nixpkgs.nixlore.dev>
+Date: Tue, 10 Aug 2021 13:52:44 +0000
+Message-ID: <127922.rc686041129@nixpkgs.nixlore.dev>
+In-Reply-To: <127922.patch.34150f86c0a6@nixpkgs.nixlore.dev>
+References: <127922@nixpkgs.nixlore.dev> <127922.patch.34150f86c0a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127922#issuecomment-895849237
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127922#discussion_r686041129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very sorry for the ping, I accidentally rebased on master :sweat_smile: .
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -316,7 +316,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPat
+>        ++ optional  (lib.versionAtLeast version "4.14" && lib.versionOlder version "5.8") libelf
+>        # Removed util-linuxMinimal since it should not be a dependency.
+>        ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
+> -      ++ optional  (lib.versionAtLeast version "5.2")  cpio
+> +      ++ optional  (lib.versionAtLeast version "5.2")  [ cpio zlib.dev pahole ]
 
-@lovesegfault I fixed the merge conflict. I'm still not 100% sure that the zlib.dev dependency is correct though. I'm not familiar enough with the kernel build system or nix to know for sure.
+```suggestion
+      ++ optionals (lib.versionAtLeast version "5.2")  [ cpio zlib.dev pahole ]
+```
