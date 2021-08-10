@@ -1,86 +1,36 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "jonasnick" <jonasnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Virtualbox can't launch any VMs
-Date: Tue, 10 Aug 2021 09:20:23 +0000
-Message-ID: <133341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clightning: 0.10.0 -> 0.10.1
+Date: Tue, 10 Aug 2021 09:21:15 +0000
+Message-ID: <133342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133341
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133342
+X-GitHub-Login: jonasnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to start any VM in VirtualBox it always crashes. VirtualBox stays open but VM can't be started.
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable `virtualisation.virtualbox.host.enable` and `virtualisation.virtualbox.host.enableExtensionPack`
-2. Open VirtualBox
-3. Start any VM
+https://github.com/ElementsProject/lightning/releases/tag/v0.10.1
+###### Things done
 
-### Expected behavior
-VM should start and be useable.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (ArchLinux)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-
-#### Version: 6.1.26 r145957
-
-#### VirtualBox popup error
-
-```console
-Failed to open a session for the virtual machine someProject.
-
-The VM session was aborted.
-
-Result Code: NS_ERROR_FAILURE (0x80004005)
-Component: SessionMachine
-Interface: ISession {c0447716-ff5a-4795-b57a-ecd5fffa18a4}
-```
-
-#### VirtualBox Log
-
-```console
-...
-00:00:01.224169 AC97: Using codec 'AD1980'
-00:00:01.224246 Audio: Initializing PulseAudio driver
-00:00:01.224258 drvHostAudioPulseLibInitOnce: Failed to load library /nix/store/p7984nz4h8nw2wgzbh9ywln5abfbqf27-libpulseaudio-14.2/lib/libpulse.so.0: VERR_INVALID_PARAMETER
-00:00:01.224264 PulseAudio: Failed to load the PulseAudio shared library! Error VERR_INVALID_PARAMETER
-00:00:01.224285 AssertLogRel /build/VirtualBox-6.1.26/src/VBox/Devices/Audio/DevIchAc97.cpp(4544) int ichac97R3Construct(PPDMDEVINS, int, PCFGMNODE): RT_SUCCESS(rc)
-00:00:01.224296 LUN#0: rc=VERR_INVALID_PARAMETER
-00:00:01.224301 PDM: Failed to construct 'ichac97'/0! VERR_INVALID_PARAMETER (-2) - Invalid parameter.
-00:00:01.224318 VMSetError: /build/VirtualBox-6.1.26/src/VBox/VMM/VMMR3/PDMDevice.cpp(474) int pdmR3DevInit(PVM); rc=VERR_INVALID_PARAMETER
-00:00:01.224319 VMSetError: Failed to construct device 'ichac97' instance #0
-```
-
-#### Audio settings of VM
-
-![image](https://user-images.githubusercontent.com/6047658/128863332-12375608-d7f1-4757-8c69-b3938578d5a3.png)
-
-### Notify maintainers
-@svanderburg
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.134, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(rhoriguchi): `""`
- - channels(root): `"nixos-21.11pre306790.0dde1033180"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-attribute:
-- virtualbox
-- virtualboxWithExtpack
-module:
-- virtualisation.virtualbox.host.enable
-- virtualisation.virtualbox.host.enableExtensionPack
-```
+CC @prusnak @jb55
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133341
+GitHub: https://github.com/NixOS/nixpkgs/pull/133342
+base-commit: b1990293942f4d4e8d76f48c413548d8978062e3
