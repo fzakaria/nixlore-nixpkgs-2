@@ -1,27 +1,17 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] krb5: 1.18 -> 1.19.2
-Date: Tue, 10 Aug 2021 15:16:27 +0000
-Message-ID: <111945.rc686118250@nixpkgs.nixlore.dev>
-In-Reply-To: <111945.rc631416332@nixpkgs.nixlore.dev>
-References: <111945@nixpkgs.nixlore.dev> <111945.rc631416332@nixpkgs.nixlore.dev>
+Date: Tue, 10 Aug 2021 15:16:37 +0000
+Message-ID: <111945.c896117537@nixpkgs.nixlore.dev>
+In-Reply-To: <111945@nixpkgs.nixlore.dev>
+References: <111945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111945#discussion_r686118250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111945#issuecomment-896117537
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-> @@ -19,17 +19,17 @@ in
-> [...]
->    patches = optionals stdenv.hostPlatform.isMusl [
-> -    # TODO: Remove with next release > 1.18
-> -    # Patches to fix musl build with 1.18.
-> +    # TODO: Remove with next release > 1.19
-> +    # Patches to fix musl build with 1.19.
->      # Not using `fetchpatch` for these for now to avoid infinite recursion
->      # errors in downstream projects (unclear if it's a nixpkgs issue so far).
->      ./krb5-Fix-Linux-build-error-with-musl-libc.patch
+> new release available, needs a manual update
 
 Done.
