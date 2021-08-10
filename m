@@ -1,76 +1,39 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/73] ntp: fix build w/glibc-2.34
-Date: Tue, 10 Aug 2021 21:39:17 +0000
-Message-ID: <133431.patch.dbe99a0172e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/73] breakpad: fix build w/glibc-2.34
+Date: Tue, 10 Aug 2021 21:39:18 +0000
+Message-ID: <133431.patch.f8fc20df2b7b@nixpkgs.nixlore.dev>
 In-Reply-To: <133431@nixpkgs.nixlore.dev>
 References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/dbe99a0172e9316cf5f3a9c6a3935efeecb1b1fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431/commits/f8fc20df2b7bdae96c8b8abfae13f70437cc80bd
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/155170191
+Failing Hydra build: https://hydra.nixos.org/build/155160812
 
-Patch derived from linuxfromscratch/openembedded.org[1][2].
+Fix derived from Fedora's Chromium fix[1].
 
-[1] https://www.linuxfromscratch.org/blfs/view/svn/basicnet/ntp.html
-[2] https://patchwork.openembedded.org/patch/180019/
+[1] https://src.fedoraproject.org/rpms/chromium/blob/c3fea076996d62bff1404d06de5ef3adf93426db/f/chromium-92.0.4515.107-rawhide-gcc-std-max-fix.patch
 ---
- pkgs/tools/networking/ntp/default.nix         |  5 ++++
- .../tools/networking/ntp/glibc-2.34-fix.patch | 28 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/networking/ntp/glibc-2.34-fix.patch
+ pkgs/development/misc/breakpad/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
-index 92a6005e2a66..d1673a013e9a 100644
---- a/pkgs/tools/networking/ntp/default.nix
-+++ b/pkgs/tools/networking/ntp/default.nix
-@@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "06cwhimm71safmwvp6nhxp6hvxsg62whnbgbgiflsqb8mgg40n7n";
-   };
+diff --git a/pkgs/development/misc/breakpad/default.nix b/pkgs/development/misc/breakpad/default.nix
+index 7fb2b329667d..045e2e8f9a6e 100644
+--- a/pkgs/development/misc/breakpad/default.nix
++++ b/pkgs/development/misc/breakpad/default.nix
+@@ -20,6 +20,11 @@ in stdenv.mkDerivation {
+     ln -s ${lss} $sourceRoot/src/third_party/lss
+   '';
  
-+  patches = [
-+    # From https://patchwork.openembedded.org/patch/180019/
-+    ./glibc-2.34-fix.patch
-+  ];
++  postPatch = ''
++    substituteInPlace src/client/linux/handler/exception_handler.cc \
++      --replace "max(16384" "max(static_cast<long>(16384)"
++  '';
 +
-   configureFlags = [
-     "--sysconfdir=/etc"
-     "--localstatedir=/var"
-diff --git a/pkgs/tools/networking/ntp/glibc-2.34-fix.patch b/pkgs/tools/networking/ntp/glibc-2.34-fix.patch
-new file mode 100644
-index 000000000000..256f125a77b2
---- /dev/null
-+++ b/pkgs/tools/networking/ntp/glibc-2.34-fix.patch
-@@ -0,0 +1,28 @@
-+From 082a504cfcc046c3d8adaae1164268bc94e5108a Mon Sep 17 00:00:00 2001
-+From: Khem Raj <raj.khem@gmail.com>
-+Date: Sat, 31 Jul 2021 10:51:41 -0700
-+Subject: [PATCH] libntp: Do not use PTHREAD_STACK_MIN on glibc
-+In glibc 2.34+ PTHREAD_STACK_MIN is not a compile-time constant which
-+could mean different stack sizes at runtime on different architectures
-+and it also causes compile failure. Default glibc thread stack size
-+or 64Kb set by ntp should be good in glibc these days.
-+Upstream-Status: Pending
-+Signed-off-by: Khem Raj <raj.khem@gmail.com>
-+---
-+ libntp/work_thread.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+diff --git a/libntp/work_thread.c b/libntp/work_thread.c
-+index 03a5647..3ddd751 100644
-+--- a/libntp/work_thread.c
-++++ b/libntp/work_thread.c
-+@@ -41,7 +41,7 @@
-+ #ifndef THREAD_MINSTACKSIZE
-+ # define THREAD_MINSTACKSIZE	(64U * 1024)
-+ #endif
-+-#ifndef __sun
-++#if !defined(__sun) && !defined(__GLIBC__)
-+ #if defined(PTHREAD_STACK_MIN) && THREAD_MINSTACKSIZE < PTHREAD_STACK_MIN
-+ # undef THREAD_MINSTACKSIZE
-+ # define THREAD_MINSTACKSIZE PTHREAD_STACK_MIN
-+-- 
-+2.32.0
+   meta = with lib; {
+     description = "An open-source multi-platform crash reporting system";
+     homepage = "https://chromium.googlesource.com/breakpad";
