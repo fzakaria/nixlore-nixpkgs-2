@@ -1,35 +1,33 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to put NixOS on BTRFS Root on Raspberry Pi?
-Date: Tue, 10 Aug 2021 22:43:51 +0000
-Message-ID: <133435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: Port type adaptations
+Date: Tue, 10 Aug 2021 22:47:14 +0000
+Message-ID: <133436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133435
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133436
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been struggling for a couple months to figure out how to get nixos on a BTRFS root working on a Raspberry Pi 3. The GitHub issues template leads to [support.md](https://github.com/NixOS/.github/blob/master/SUPPORT.md) which suggests posting at SO, but that got closed (big surprise).
+###### Motivation for this change
 
-My prior discussions / help requests:
+###### Things done
 
-- https://www.reddit.com/r/NixOS/comments/o6sjbu/rpi_nixos_on_btrfs/
-- https://discourse.nixos.org/t/raspberry-pi-nixos-on-btrfs-root/
-- https://stackoverflow.com/questions/68705921/how-to-put-nixos-on-btrfs-root-on-raspberry-pi (now closed)
-
-I think the title covers what I'm hoping to achieve, but essentially I'm hoping to have NixOS running on an RPi3 with ideally the only partitions being the `FAT32` boot partition (`/dev/disk/by-label/FIRMWARE`) and the BTRFS partition.
-
-I've tried several approaches, including:
--  modifying the existing `/etc/nixos/configuration.nix` on a running system: doesn't seem to modify the layout of the root device (ext4 by default)
-- cloning the default EXT4 system to an existing BTRFS setup and then trying to clone that back: was able to boot, but seemed to require the ext4 root (presumably to load an initramfs) in order to boot the BTRFS root
-- using a docker container to build a custom SD card image with BTRFS support built into the boot partition
-
-I haven't had any luck. I've detailed my adventures in the posts linked above, but I'm happy to copy additional details here if it's helpful. I've done dozens of hours of googling without finding a setup that matches what I'm looking for.
-
-Can anyone point me in the right direction? Is there a documented way for a user to build an SD image for Raspberry Pi with customizations (such as BTRFS support) to the boot partition / u-boot configuration?
-
-Many thanks in advance for any suggestions.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option Symbol’s value as variable is void: sandbox in [Symbol’s value as variable is void: nix\.conf](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] macOS
+  - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using Symbol’s value as variable is void: nix-shell
+- [ ] Tested execution of all binary files (usually in Symbol’s value as variable is void: \./result/bin/)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133435
+GitHub: https://github.com/NixOS/nixpkgs/pull/133436
+base-commit: c6aa7bdae0143c41043968a3abd9a9727a6cdf5a
