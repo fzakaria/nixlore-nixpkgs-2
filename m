@@ -1,15 +1,29 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paraview: 5.8.0 -> 5.9.1, install documentation, cleanup
-Date: Tue, 10 Aug 2021 07:30:37 +0000
-Message-ID: <133183.merged.1628580637@nixpkgs.nixlore.dev>
-In-Reply-To: <133183@nixpkgs.nixlore.dev>
-References: <133183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackbox: 1.20181219 -> 2.0.0 and enable tests
+Date: Tue, 10 Aug 2021 07:37:30 +0000
+Message-ID: <133300.rc685768516@nixpkgs.nixlore.dev>
+In-Reply-To: <133300.patch.f46d15905d79@nixpkgs.nixlore.dev>
+References: <133300@nixpkgs.nixlore.dev> <133300.patch.f46d15905d79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133183
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133300#discussion_r685768516
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d8ad8aad1891bbb8714834c6b29f73dc057dbfc.
+> diff --git a/pkgs/applications/version-management/blackbox/default.nix b/pkgs/applications/version-management/blackbox/default.nix
+> @@ -1,24 +1,63 @@
+> [...]
+> +    git
+> +    gnutar
+> +    procps
+> +  ];
+> +
+> +  postPatch = ''
+> +    patchShebangs tools
+> +    patchShebangs bin
+
+```suggestion
+    patchShebangs bin tools
+```
