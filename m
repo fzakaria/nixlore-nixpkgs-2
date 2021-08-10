@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-abrmd: 2.3.3 -> 2.4.0
-Date: Tue, 10 Aug 2021 03:12:37 +0000
-Message-ID: <112538.c895694987@nixpkgs.nixlore.dev>
-In-Reply-To: <112538@nixpkgs.nixlore.dev>
-References: <112538@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: default = {} for submodule not respected
+Date: Tue, 10 Aug 2021 03:13:13 +0000
+Message-ID: <112494.c895695241@nixpkgs.nixlore.dev>
+In-Reply-To: <112494@nixpkgs.nixlore.dev>
+References: <112494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112538#issuecomment-895694987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112494#issuecomment-895695241
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
