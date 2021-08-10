@@ -1,27 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nitsky" <nitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lvm2: fix musl patches
-Date: Tue, 10 Aug 2021 14:48:32 +0000
-Message-ID: <133338.rc686093538@nixpkgs.nixlore.dev>
-In-Reply-To: <133338.rc685866950@nixpkgs.nixlore.dev>
-References: <133338@nixpkgs.nixlore.dev> <133338.rc685866950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasm-bindgen-cli: 0.2.74 -> 0.2.75
+Date: Tue, 10 Aug 2021 14:51:59 +0000
+Message-ID: <133392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133338#discussion_r686093538
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133392
+X-GitHub-Login: nitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-> @@ -67,23 +67,14 @@ stdenv.mkDerivation rec {
-> [...]
-> -    (fetchpatch {
-> -      name = "fix-stdio-usage.patch";
-> -      url = "https://git.alpinelinux.org/aports/plain/main/lvm2/fix-stdio-usage.patch?h=3.7-stable&id=31bd4a8c2dc00ae79a821f6fe0ad2f23e1534f50";
-> -      sha256 = "0m6wr6qrvxqi2d2h054cnv974jq1v65lqxy05g1znz946ga73k3p";
-> -    })
-> +  patches = [
-> +    # Musl fixes from Alpine.
-> +    ./fix-stdio-usage.patch
+###### Motivation for this change
 
-There's an exotic platform team that I'm in, maybe that's the one to use?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133392
+base-commit: fe01052444c1d66ed6ef76df2af798c9769e9e79
