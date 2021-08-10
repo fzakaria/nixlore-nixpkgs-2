@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obs-studio, libcef: support aarch64
-Date: Tue, 10 Aug 2021 21:26:33 +0000
-Message-ID: <133428.c896326355@nixpkgs.nixlore.dev>
-In-Reply-To: <133428@nixpkgs.nixlore.dev>
-References: <133428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.env-canada: 0.4.1 -> 0.5.0
+Date: Tue, 10 Aug 2021 21:27:21 +0000
+Message-ID: <133408.merged.1628630841@nixpkgs.nixlore.dev>
+In-Reply-To: <133408@nixpkgs.nixlore.dev>
+References: <133408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133428#issuecomment-896326355
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133408
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~cc @puffnfresh as maintainer of libcef: just so you're aware, nixpkgs libcef only builds on x86_64. It can probably be fixed; it appears spotify offers libcef builds for other architectures and the nix expression is just hardcoded to grab the x86_64 one.~~ done
+Merged into master as 5a90d053f891c0908e300bb735dfb9ef6c1541eb.
