@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] argyllcms: 2.1.2 -> 2.2.0
-Date: Sun, 08 Aug 2021 21:00:52 +0000
-Message-ID: <121892.closed.1628456452@nixpkgs.nixlore.dev>
-In-Reply-To: <121892@nixpkgs.nixlore.dev>
-References: <121892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aqbanking: 6.2.10 -> 6.3.0
+Date: Tue, 10 Aug 2021 21:49:05 +0000
+Message-ID: <121815.c896336444@nixpkgs.nixlore.dev>
+In-Reply-To: <121815@nixpkgs.nixlore.dev>
+References: <121815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121892
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121815#issuecomment-896336444
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@cillianderoiste , you are listed as maintainer. Can you review this please?
