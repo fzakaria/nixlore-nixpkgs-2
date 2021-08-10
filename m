@@ -1,37 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.deezer-py: 1.1.1 -> 1.1.2
-Date: Tue, 10 Aug 2021 10:48:31 +0000
-Message-ID: <133355.patch.3e2939af92db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.deemix: 3.4.1 -> 3.4.2
+Date: Tue, 10 Aug 2021 10:48:32 +0000
+Message-ID: <133355.patch.1acb054c8af2@nixpkgs.nixlore.dev>
 In-Reply-To: <133355@nixpkgs.nixlore.dev>
 References: <133355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133355/commits/3e2939af92db61fb4d01ded0ad5a6c35bf2d878a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133355/commits/1acb054c8af2f65313255deccf11e5c01d85676c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deezer-py/default.nix | 4 ++--
+ pkgs/development/python-modules/deemix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deezer-py/default.nix b/pkgs/development/python-modules/deezer-py/default.nix
-index de5c076a4288..1ae219e25c11 100644
---- a/pkgs/development/python-modules/deezer-py/default.nix
-+++ b/pkgs/development/python-modules/deezer-py/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/deemix/default.nix b/pkgs/development/python-modules/deemix/default.nix
+index b34c54d91f1f..bf9b22658762 100644
+--- a/pkgs/development/python-modules/deemix/default.nix
++++ b/pkgs/development/python-modules/deemix/default.nix
+@@ -12,12 +12,12 @@
  
  buildPythonPackage rec {
-   pname = "deezer-py";
--  version = "1.1.1";
-+  version = "1.1.2";
-   disabled = pythonOlder "3.6";
+   pname = "deemix";
+-  version = "3.4.1";
++  version = "3.4.2";
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-EAiGMSLrRsF03FMLkizy3Fm+nAldSTxe9KdXFFep0iQ=";
-+    sha256 = "sha256-xkPbKFGULq5On13xuuV0Bqb5ATTXonH6mCPf3mwwv8A=";
+-    sha256 = "sha256-FGzMFJOoKQPNq4tGI1KsMO+i9iBZhoz5Z67BFLEuv48=";
++    sha256 = "sha256-kGE3JLMaDSQsz/b+vgQ5GGTp+itiqMymamaNO0NM2L0=";
    };
  
-   propagatedBuildInputs = [ requests ];
+   propagatedBuildInputs = [
