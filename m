@@ -1,74 +1,68 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] bisq-desktop: format, cleanup, use hooks instead of manually calling copyDesktopItems
-Date: Tue, 10 Aug 2021 08:29:39 +0000
-Message-ID: <133332.patch.e566af7f40d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] wxsqlite3: format, cleanup
+Date: Tue, 10 Aug 2021 08:29:40 +0000
+Message-ID: <133332.patch.97cf8539801f@nixpkgs.nixlore.dev>
 In-Reply-To: <133332@nixpkgs.nixlore.dev>
 References: <133332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133332/commits/e566af7f40d37fe1f34d695916fd8df7b3ec8283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133332/commits/97cf8539801f9d65b96516f29f22aa3bd6cf9e89
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/bisq-desktop/default.nix             | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/wxsqlite3/default.nix | 12 ++++++++----
+ pkgs/top-level/all-packages.nix                  |  2 ++
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
-index ffc19765d4f6..715de18a8fa3 100644
---- a/pkgs/applications/blockchains/bisq-desktop/default.nix
-+++ b/pkgs/applications/blockchains/bisq-desktop/default.nix
-@@ -13,6 +13,7 @@
- , tor
- , psmisc
+diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
+index 5fdac25eb97f..d1f6903961b7 100644
+--- a/pkgs/development/libraries/wxsqlite3/default.nix
++++ b/pkgs/development/libraries/wxsqlite3/default.nix
+@@ -1,9 +1,13 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , autoreconfHook
+ , wxGTK
+ , sqlite
+-, darwin
++, Cocoa
++, setfile
++, rez
++, derez
  }:
-+
- let
-   bisq-launcher = writeScript "bisq-launcher" ''
-     #! ${bash}/bin/bash
-@@ -46,15 +47,16 @@ let
-   '';
- in
+ 
  stdenv.mkDerivation rec {
--  version = "1.7.0";
-   pname = "bisq-desktop";
--  nativeBuildInputs = [ makeWrapper copyDesktopItems dpkg ];
-+  version = "1.7.0";
+@@ -20,13 +24,13 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook ];
  
-   src = fetchurl {
-     url = "https://github.com/bisq-network/bisq/releases/download/v${version}/Bisq-64bit-${version}.deb";
-     sha256 = "0crry5k7crmrqn14wxiyrnhk09ac8a9ksqrwwky7jsnyah0bx5k4";
-   };
- 
-+  nativeBuildInputs = [ makeWrapper copyDesktopItems dpkg ];
-+
-   desktopItems = [
-     (makeDesktopItem {
-       name = "Bisq";
-@@ -71,6 +73,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/lib $out/bin
-     cp opt/bisq/lib/app/desktop-${version}-all.jar $out/lib
- 
-@@ -80,13 +84,13 @@ stdenv.mkDerivation rec {
-     makeWrapper ${bisq-launcher} $out/bin/bisq-desktop \
-       --prefix PATH : $out/bin
- 
--    copyDesktopItems
--
-     for n in 16 24 32 48 64 96 128 256; do
-       size=$n"x"$n
-       ${imagemagick}/bin/convert opt/bisq/lib/Bisq.png -resize $size bisq.png
-       install -Dm644 -t $out/share/icons/hicolor/$size/apps bisq.png
-     done;
-+
-+    runHook postInstall
-   '';
+   buildInputs = [ wxGTK sqlite ]
+-    ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa darwin.stubs.setfile darwin.stubs.rez darwin.stubs.derez ];
++    ++ lib.optionals stdenv.isDarwin [ Cocoa setfile rez derez ];
  
    meta = with lib; {
+     homepage = "https://utelle.github.io/wxsqlite3/";
+     description = "A C++ wrapper around the public domain SQLite 3.x for wxWidgets";
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ vrthra ];
+-    license = [ licenses.lgpl3Plus licenses.gpl3Plus ];
++    license = with licenses; [ lgpl3Plus gpl3Plus ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 36e092e7fc6f..4c335cb4f40a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32309,6 +32309,8 @@ with pkgs;
+ 
+   wxsqlite3 = callPackage ../development/libraries/wxsqlite3 {
+     wxGTK = wxGTK30;
++    inherit (darwin.apple_sdk.frameworks) Cocoa;
++    inherit (darwin.stubs) setfile rez derez;
+   };
+ 
+   wxsqliteplus = callPackage ../development/libraries/wxsqliteplus {
