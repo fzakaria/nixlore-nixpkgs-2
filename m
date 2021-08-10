@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: explain bulk package set updates
-Date: Mon, 09 Aug 2021 12:59:17 +0000
-Message-ID: <127427.rc685170236@nixpkgs.nixlore.dev>
-In-Reply-To: <127427.rc685030411@nixpkgs.nixlore.dev>
-References: <127427@nixpkgs.nixlore.dev> <127427.rc685030411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-langservers-extracted: init at 2.4.0
+Date: Tue, 10 Aug 2021 17:37:56 +0000
+Message-ID: <127480.c896182377@nixpkgs.nixlore.dev>
+In-Reply-To: <127480@nixpkgs.nixlore.dev>
+References: <127480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127427#discussion_r685170236
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127480#issuecomment-896182377
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1602,3 +1602,33 @@ The following rules are desired to be respected:
-> [...]
-> +
-> +There is a tool to update alot of python libraries in bulk, it exists at
-> +`maintainers/scripts/update-python-libraries` with this repository.
-> +
-> +It can quickly update minor or major versions for all packages selected
-> +and create update commits, and supports the `fetchPypi`, `fetchurl` and
-> +`fetchFromGitHub` fetchers. When updating lots of packages that are
-> +hosted on GitHub, exporting a `GITHUB_API_TOKEN` is recommended.
+The more recent #132803 also adds `vscode-langservers-extracted`, but I prefer this PR since the commit message follows our guidelines. Both PRs currently have conflicts and need to be rebased, though.
 
-Applied.
+Once rebased I'll see that this gets merged soon. I'm quite keen to get this into nixpkgs.
