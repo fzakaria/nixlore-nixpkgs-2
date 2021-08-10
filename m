@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroad: make sure hydra builds zeroad-unwrapped
-Date: Tue, 10 Aug 2021 06:37:22 +0000
-Message-ID: <133289.c895768310@nixpkgs.nixlore.dev>
-In-Reply-To: <133289@nixpkgs.nixlore.dev>
-References: <133289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emscripten: 2.0.10 -> 2.0.26
+Date: Tue, 10 Aug 2021 06:46:17 +0000
+Message-ID: <133217.c895772245@nixpkgs.nixlore.dev>
+In-Reply-To: <133217@nixpkgs.nixlore.dev>
+References: <133217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133289#issuecomment-895768310
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217#issuecomment-895772245
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, I didn't pay enough attention at that moment.
-
-I believe this PR will do what we want.  Instead of the explicit top-level attribute, you could simply remove `dontRecurseIntoAttrs`, in case you prefer that (not much difference to me).
-
-`hydraPlatforms` "does not propagate", as we can see.  I wonder if we should document this property (it's contrary to `.platforms` and `.broken`) or try to change it.
+I marked it as broken on darwin, <del>but out of curiousity: Did the emscripten 2.0.10 packaging (what is currently on master) work on darwin?</del> Ah yes, I can see in Hydra that it worked before.
