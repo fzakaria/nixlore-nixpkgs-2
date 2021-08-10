@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.deezer-py: 1.1.1 -> 1.1.2, python3Packages.deemix: 3.4.1 -> 3.4.2
-Date: Tue, 10 Aug 2021 13:35:35 +0000
-Message-ID: <133355.merged.1628602535@nixpkgs.nixlore.dev>
-In-Reply-To: <133355@nixpkgs.nixlore.dev>
-References: <133355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-ares: fix missing input validation on hostname
+Date: Tue, 10 Aug 2021 13:35:59 +0000
+Message-ID: <133378.c896034839@nixpkgs.nixlore.dev>
+In-Reply-To: <133378@nixpkgs.nixlore.dev>
+References: <133378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133355
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133378#issuecomment-896034839
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d7cd5d6a075c332b7a1e7c2993303b05b6b7b9c.
+Looks more sensible indeed.
