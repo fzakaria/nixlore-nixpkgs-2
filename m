@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: discord-chat-exporter
-Date: Mon, 09 Aug 2021 19:21:08 +0000
-Message-ID: <122143.closed.1628536868@nixpkgs.nixlore.dev>
-In-Reply-To: <122143@nixpkgs.nixlore.dev>
-References: <122143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblscp: 0.6.0 -> 0.9.2
+Date: Tue, 10 Aug 2021 00:02:37 +0000
+Message-ID: <122404.merged.1628553757@nixpkgs.nixlore.dev>
+In-Reply-To: <122404@nixpkgs.nixlore.dev>
+References: <122404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122143
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122404
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a99d3f195a66e51b54bf533934787944d6923ad0.
