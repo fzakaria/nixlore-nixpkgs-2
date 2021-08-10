@@ -1,26 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cryptpad: 3.20.1 -> 4.9.0
-Date: Tue, 10 Aug 2021 12:57:43 +0000
-Message-ID: <133202.rc685991116@nixpkgs.nixlore.dev>
-In-Reply-To: <133202.rc684873687@nixpkgs.nixlore.dev>
-References: <133202@nixpkgs.nixlore.dev> <133202.rc684873687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsd: 3.22 -> 3.23
+Date: Tue, 10 Aug 2021 13:03:43 +0000
+Message-ID: <133216.c896009347@nixpkgs.nixlore.dev>
+In-Reply-To: <133216@nixpkgs.nixlore.dev>
+References: <133216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133202#discussion_r685991116
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133216#issuecomment-896009347
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/cryptpad/generate.sh b/pkgs/servers/web-apps/cryptpad/generate.sh
-> @@ -1,11 +1,16 @@
->  #!/usr/bin/env nix-shell
-> -#! nix-shell -i bash  -I nixpkgs=../../../.. -p nodePackages.node2nix nodePackages.bower2nix
-> +#! nix-shell -i bash  -I nixpkgs=../../../.. -p nodePackages.node2nix -p nix
-> +
-> +cryptpadSrc=$(nix eval '(import ../../../.. {}).cryptpad.src' --raw)
-> +echo "cryptpad src: $cryptpadSrc"
-> +
-> +nix-shell -I nixpkgs=https://github.com/nixos/nixpkgs/tarball/18.03 -p nodePackages.bower2nix --run "bower2nix $cryptpadSrc/bower.json bower-packages.nix"
-
-Thank you for the info!
+The process '/usr/bin/git' failed with exit code 1
