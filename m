@@ -1,17 +1,23 @@
-From: "brechtcs" <brechtcs@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lighttpd: add new mod_authn_* modules
-Date: Tue, 10 Aug 2021 20:53:02 +0000
-Message-ID: <133427.c896309069@nixpkgs.nixlore.dev>
-In-Reply-To: <133427@nixpkgs.nixlore.dev>
-References: <133427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.phonenumbers: 8.12.28 -> 8.12.29
+Date: Tue, 10 Aug 2021 20:55:24 +0000
+Message-ID: <133421.c896310370@nixpkgs.nixlore.dev>
+In-Reply-To: <133421@nixpkgs.nixlore.dev>
+References: <133421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133427#issuecomment-896309069
-X-GitHub-Login: brechtcs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133421#issuecomment-896310370
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (Module updates) Added a release notes entry if the change is significant
+Result of `nixpkgs-review pr 133421` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not quite sure if this change would be considered significant enough for the release notes. If so, I'll still add the entry before this is merged.
+  5 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- mautrix-signal
+- python38Packages.phonenumbers
+- python39Packages.phonenumbers
