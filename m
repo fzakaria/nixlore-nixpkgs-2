@@ -1,27 +1,15 @@
-From: "complexspaces" <complexspaces@users.noreply.github.com>
+From: "compactcode" <compactcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [DRAFT] Add 1Password-GUI with BrowserHelper & KeyringHelper-Support
-Date: Tue, 10 Aug 2021 02:07:11 +0000
-Message-ID: <130652.rc685637814@nixpkgs.nixlore.dev>
-In-Reply-To: <130652.rc683794503@nixpkgs.nixlore.dev>
-References: <130652@nixpkgs.nixlore.dev> <130652.rc683794503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam/fhsenv: re-order VK_ICD files
+Date: Tue, 10 Aug 2021 09:18:01 +0000
+Message-ID: <130984.c895869133@nixpkgs.nixlore.dev>
+In-Reply-To: <130984@nixpkgs.nixlore.dev>
+References: <130984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130652#discussion_r685637814
-X-GitHub-Login: complexspaces
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130984#issuecomment-895869133
+X-GitHub-Login: compactcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/1password-gui.nix b/nixos/modules/programs/1password-gui.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +        _1password-browser-support = {
-> +          # source = "${pkgs._1password-gui.out}/share/1password/1Password-BrowserSupport";
-> +          source = "${pkgs._1password-gui.out}/share/1password/1Password-BrowserSupport-Real";
-> +          owner = "root";
-> +          group = "onepassword";
-> +          # permissions = "u+rxs,g+rxs,o+rx";
-> +          # capabilities = "cap_setpcap+ep";
-> +          setuid = true;
-
-What are the current errors you are getting in `~/.config/1password/logs/KeyringHelper/`? That seems like a good start.
+I believe I'm hitting this issue and would like to test this fix out. I'm new to testing out nixpkgs patches, would you be able to point me toward some info on how to check out and test this patch on my local nixos(unstable) machine?
