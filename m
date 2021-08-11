@@ -1,15 +1,19 @@
-From: "skogsbrus" <skogsbrus@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: disable the gdm services as it is redundant
-Date: Wed, 11 Aug 2021 17:20:30 +0000
-Message-ID: <133304.c897007614@nixpkgs.nixlore.dev>
-In-Reply-To: <133304@nixpkgs.nixlore.dev>
-References: <133304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zathura: 0.4.7 -> 0.4.8
+Date: Wed, 11 Aug 2021 17:34:11 +0000
+Message-ID: <133491.c897017034@nixpkgs.nixlore.dev>
+In-Reply-To: <133491@nixpkgs.nixlore.dev>
+References: <133491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133304#issuecomment-897007614
-X-GitHub-Login: skogsbrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133491#issuecomment-897017034
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Super new to Nix / Nix OS, so not sure how to test the change. I couldn't find any relevant tips in [the manual](https://nixos.org/manual/nixpkgs/stable/#reviewing-contributions-module-updates) on how to review module changes. Would love to give it a try if I get some guidance! :)
+Result of `nixpkgs-review pr 133491` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zathura
