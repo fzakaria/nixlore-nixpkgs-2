@@ -1,18 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "winston0410" <winston0410@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: 2.4pre20210707_02dd6bb -> 2.4pre20210802_47e96bb
-Date: Wed, 11 Aug 2021 07:37:37 +0000
-Message-ID: <132739.c896575545@nixpkgs.nixlore.dev>
-In-Reply-To: <132739@nixpkgs.nixlore.dev>
-References: <132739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add prettier_d_slim and vscode-langservers-extracted
+Date: Wed, 11 Aug 2021 07:56:04 +0000
+Message-ID: <132803.closed.1628668564@nixpkgs.nixlore.dev>
+In-Reply-To: <132803@nixpkgs.nixlore.dev>
+References: <132803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132739#issuecomment-896575545
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132803
+X-GitHub-Login: winston0410
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nooooooooooooooo.
-How did I miss this.
-Do you mean after I merged on master ?
-I checked before merging and all the checks where green.
+Closed without merging.
