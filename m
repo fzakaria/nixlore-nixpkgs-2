@@ -1,32 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lambdadog" <lambdadog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Sat, 07 Aug 2021 10:13:41 +0000
-Message-ID: <119719.rc684614598@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.patch.32e6d672bc70@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.patch.32e6d672bc70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] plover.dev-with-plugins: init
+Date: Wed, 11 Aug 2021 17:35:54 +0000
+Message-ID: <119702.rc687039275@nixpkgs.nixlore.dev>
+In-Reply-To: <119702.patch.125ef20bb0b6@nixpkgs.nixlore.dev>
+References: <119702@nixpkgs.nixlore.dev> <119702.patch.125ef20bb0b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r684614598
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119702#discussion_r687039275
+X-GitHub-Login: lambdadog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/seafile-server/libevhtp.nix b/pkgs/servers/seafile-server/libevhtp.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
+> @@ -24,32 +29,78 @@
 > [...]
-> +    sha256 = "1rf0jcy2lf8jbzpkhfgv289hc8zdy5zs6sn36k4vlqvilginxiid";
+> +      description = "OpenSteno Plover stenography software plugin manager";
+> +      homepage = "https://github.com/benoit-pierre/plover_plugins_manager";
+> +      license = licenses.gpl2Plus;
+> +      maintainers = with maintainers; [ evils ];
+> +    };
 > +  };
 > +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  buildInputs = [ libevent ];
-> +
-> +  cmakeFlags = "-DEVHTP_DISABLE_SSL=ON -DEVHTP_BUILD_SHARED=ON";
+> +  dev-with-plugins = dev.overrideAttrs (old: {
 
-```suggestion
-  cmakeFlags = [
-    "-DEVHTP_DISABLE_SSL=ON"
-    "-DEVHTP_BUILD_SHARED=ON"
-  ];
+I can only echo my thoughts on #110658 that including the plugin manager is expected functionality with the dev branch of plover. It's what you'll get if you're installing plover dev with any other package manager, or the appimage, or whatever else.
+
+If anything, now that my experience with Nix has grown, I'd like to see an argument that can be overridden (to `false`) on plover dev that enables the package manager by default, rather than creating two separate derivations that are built, something like
+
+```nix
+plover.dev.override {
+  withPluginManager = false;
+}
 ```
