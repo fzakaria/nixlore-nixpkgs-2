@@ -1,17 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libspf2: Fix CVE-2021-20314
-Date: Wed, 11 Aug 2021 19:42:14 +0000
-Message-ID: <133528.r727885575@nixpkgs.nixlore.dev>
-In-Reply-To: <133528@nixpkgs.nixlore.dev>
-References: <133528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginac: 1.8.0 -> 1.8.1
+Date: Wed, 11 Aug 2021 20:01:14 +0000
+Message-ID: <133322.merged.1628712074@nixpkgs.nixlore.dev>
+In-Reply-To: <133322@nixpkgs.nixlore.dev>
+References: <133322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133528#pullrequestreview-727885575
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133322
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pacien <pacien@users.noreply.github.com>
+Merged into master as 8ebdf7ec6ba170acd8cc0f26e0c5207adc6710ab.
