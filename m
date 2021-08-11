@@ -1,30 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] bat: add SuperSandro2000 as maintainer
-Date: Wed, 11 Aug 2021 15:26:34 +0000
-Message-ID: <133516.patch.0aa980dd4148@nixpkgs.nixlore.dev>
-In-Reply-To: <133516@nixpkgs.nixlore.dev>
-References: <133516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: support foo-over-udp encapsulation
+Date: Wed, 11 Aug 2021 15:28:00 +0000
+Message-ID: <133486.rc686941096@nixpkgs.nixlore.dev>
+In-Reply-To: <133486.patch.3e444d4022fc@nixpkgs.nixlore.dev>
+References: <133486@nixpkgs.nixlore.dev> <133486.patch.3e444d4022fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133516/commits/0aa980dd4148ee841eeab4972bc14ebb9c6b9b9d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133486#discussion_r686941096
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bat/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+> @@ -380,6 +380,50 @@ let
+> [...]
+> +              fou3-fou-encap.after = after;
+> +              fou5-fou-encap.after = after;
+> +            };
+> +      };
+> +      testScript = { ... }:
+> +        ''
+> +          machine.wait_for_unit("network.target")
+> +          machine.succeed("ip addr >&2")
 
-diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
-index 81b910117f17..423f1abd8b56 100644
---- a/pkgs/tools/misc/bat/default.nix
-+++ b/pkgs/tools/misc/bat/default.nix
-@@ -48,6 +48,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/sharkdp/bat";
-     changelog = "https://github.com/sharkdp/bat/raw/v${version}/CHANGELOG.md";
-     license = with licenses; [ asl20 /* or */ mit ];
--    maintainers = with maintainers; [ dywedir lilyball zowoq ];
-+    maintainers = with maintainers; [ dywedir lilyball zowoq SuperSandro2000 ];
-   };
- }
+This looks like debug output that we shouldn't need in the final test?
