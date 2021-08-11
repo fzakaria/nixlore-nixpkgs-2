@@ -1,39 +1,38 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] thunderbird, thunderbird-bin: 78.12.0 -> 78.13.0 [High securigy fixes]
-Date: Wed, 11 Aug 2021 05:09:00 +0000
-Message-ID: <133456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] thunderbird: 78.12.0 -> 78.13.0
+Date: Wed, 11 Aug 2021 05:09:01 +0000
+Message-ID: <133456.patch.13a68b47c4d3@nixpkgs.nixlore.dev>
+In-Reply-To: <133456@nixpkgs.nixlore.dev>
+References: <133456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133456/commits/13a68b47c4d36d38b692b1f3ed6cf28bbdabd74f
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- High security fixes.
-- Other fixes and updates.
-
-https://www.thunderbird.net/en-US/thunderbird/78.13.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2021-35/
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133456
-base-commit: 6b9dc66a14e3e9aaf927d8071388043e98a5aa9e
+ .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index 7b74cdc0208c..a5a8ab861edd 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -74,13 +74,13 @@ assert waylandSupport -> gtk3Support == true;
+ 
+ stdenv.mkDerivation rec {
+   pname = "thunderbird";
+-  version = "78.12.0";
++  version = "78.13.0";
+ 
+   src = fetchurl {
+     url =
+       "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+     sha512 =
+-      "8a9275f6a454b16215e9440d8b68926e56221dbb416f77ea0cd0a42853bdd26f35514e792564879c387271bd43d8ee966577f133f8ae7781f43e8bec9ab78696";
++      "daee9ea9e57bdfce231a35029807f279a06f8790d71efc8998c78eb42d99a93cf98623170947df99202da038f949ba9111a7ff7adbd43c161794deb6791370a0";
+   };
+ 
+   nativeBuildInputs = [
