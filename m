@@ -1,21 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "N0lim" <N0lim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plugwise: 0.11.2 -> 0.12.0
-Date: Wed, 11 Aug 2021 07:26:11 +0000
-Message-ID: <133458.c896568602@nixpkgs.nixlore.dev>
-In-Reply-To: <133458@nixpkgs.nixlore.dev>
-References: <133458@nixpkgs.nixlore.dev>
+Subject: Liberation Circuit
+Date: Wed, 11 Aug 2021 07:26:37 +0000
+Message-ID: <133473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133458#issuecomment-896568602
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133473
+X-GitHub-Login: N0lim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133458` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**RTS/game with programming on simplified C**
 
-  3 packages built:
+**Metadata**
+* version: 1.3
 
-- home-assistant
-- python38Packages.plugwise
-- python39Packages.plugwise
+* homepage URL: https://linleyh.itch.io/liberation-circuit
+* source URL: https://github.com/linleyh/liberation-circuit
+* license: GPLv3
+* platforms: GNU/Linux, Windows, IOS
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/133473
