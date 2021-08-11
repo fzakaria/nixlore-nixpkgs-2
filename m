@@ -1,41 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infracost: 0.9.4 -> 0.9.5
-Date: Wed, 11 Aug 2021 21:07:59 +0000
-Message-ID: <133545.patch.3059ee0c4974@nixpkgs.nixlore.dev>
-In-Reply-To: <133545@nixpkgs.nixlore.dev>
-References: <133545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cryptpad: add meta longDescription and mainProgram
+Date: Wed, 11 Aug 2021 21:08:28 +0000
+Message-ID: <133546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133545/commits/3059ee0c49745f5f5352bb1eaae5604289fd1311
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133546
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/infracost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/infracost/default.nix b/pkgs/tools/misc/infracost/default.nix
-index 3d91dd6d9abb..fc078ca64dfd 100644
---- a/pkgs/tools/misc/infracost/default.nix
-+++ b/pkgs/tools/misc/infracost/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "infracost";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "infracost";
-     rev = "v${version}";
-     repo = "infracost";
--    sha256 = "sha256-OQwMO9bhPK+Wjob8rAFYJQRpAYf1bPdRi2BjETjpSpE=";
-+    sha256 = "sha256-B9byIortXH9v1aZNVU55uXA+5w7rdLijoE+JNq3OZlE=";
-   };
--  vendorSha256 = "sha256-zMEtVPyzwW4SrbpydDFDqgHEC0/khkrSxlEnQ5I0he8=";
-+  vendorSha256 = "sha256-TfaT5xPzdyTR0sH+EsZKCNXONkfjDRvT/jevAVQt+Zg=";
- 
-   ldflags = [ "-s" "-w" "-X github.com/infracost/infracost/internal/version.Version=v${version}" ];
- 
+followup of https://github.com/NixOS/nixpkgs/pull/133202
+
+see https://github.com/ngi-nix/ngi/issues/43
+
+###### Things done
+added attributes `meta.longDescription` and `meta.mainProgram`
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133546
+base-commit: d9fd066b882ab6826609ccec86404cd0eac12411
