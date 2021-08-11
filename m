@@ -1,15 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Allow creation of unit directories
-Date: Wed, 11 Aug 2021 18:44:34 +0000
-Message-ID: <133532.c897064028@nixpkgs.nixlore.dev>
-In-Reply-To: <133532@nixpkgs.nixlore.dev>
-References: <133532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mingw: Disalbe FORTIFY_SOURCE by default.
+Date: Wed, 11 Aug 2021 18:51:08 +0000
+Message-ID: <133479.c897068059@nixpkgs.nixlore.dev>
+In-Reply-To: <133479@nixpkgs.nixlore.dev>
+References: <133479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133532#issuecomment-897064028
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133479#issuecomment-897068059
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add a usage of that new "feature" to one of the systemd VM tests?
+> @SuperSandro2000 We'd have to add it to all links with fortify enabled, but just adding -lssp when fortify is given results in failed autoconf checks. Would need to track down the proper fix.
+
+That's more or less the conclusion I reached in https://github.com/NixOS/nixpkgs/pull/132188#issuecomment-890566691
