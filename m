@@ -1,23 +1,16 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] R: 4.0.4 -> 4.1.0
-Date: Wed, 11 Aug 2021 11:31:14 +0000
-Message-ID: <127798.rc686742511@nixpkgs.nixlore.dev>
-In-Reply-To: <127798.rc686621955@nixpkgs.nixlore.dev>
-References: <127798@nixpkgs.nixlore.dev> <127798.rc686621955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireless: use udev to wait for interfaces
+Date: Wed, 11 Aug 2021 22:46:52 +0000
+Message-ID: <127595.c897210278@nixpkgs.nixlore.dev>
+In-Reply-To: <127595@nixpkgs.nixlore.dev>
+References: <127595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127798#discussion_r686742511
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127595#issuecomment-897210278
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-> @@ -30,19 +30,6 @@ stdenv.mkDerivation rec {
->  
->    patches = [
->      ./no-usr-local-search-paths.patch
-> -  ] ++ lib.optionals (!withRecommendedPackages) [
-> -    (fetchpatch {
-
-Done
+I fixed a subtle shell issue with the piping of `udevadm` and `grep`.
+I tested everything again and on two machines with different network cards. It should be pretty safe to merge, now.
