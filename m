@@ -1,35 +1,36 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fontforge: Apply patch to avoid segfault.
-Date: Wed, 11 Aug 2021 11:32:22 +0000
-Message-ID: <133490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fontforge: Apply patch to avoid segfault.
+Date: Wed, 11 Aug 2021 11:32:23 +0000
+Message-ID: <133490.patch.17b06412675e@nixpkgs.nixlore.dev>
+In-Reply-To: <133490@nixpkgs.nixlore.dev>
+References: <133490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133490/commits/17b06412675e9c235e1190ec52d59aef86ab860a
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This segfault appears when trying to build some fonts such as openmoji. See https://github.com/NixOS/nixpkgs/pull/70177 for discussion.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133490
-base-commit: 807d3ec359e43082566660a08888f75e7ae8d02e
+ pkgs/tools/misc/fontforge/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
+index 5f64057c46c3..72879fdb9d1e 100644
+--- a/pkgs/tools/misc/fontforge/default.nix
++++ b/pkgs/tools/misc/fontforge/default.nix
+@@ -30,6 +30,12 @@ stdenv.mkDerivation rec {
+       url = "https://salsa.debian.org/fonts-team/fontforge/raw/76bffe6ccf8ab20a0c81476a80a87ad245e2fd1c/debian/patches/0001-add-extra-cmake-install-rules.patch";
+       sha256 = "u3D9od2xLECNEHhZ+8dkuv9818tPkdP6y/Tvd9CADJg=";
+     })
++    # Fix segmentation fault with some fonts.
++    # This is merged and should be present in the next release.
++    (fetchpatch {
++      url = "https://github.com/fontforge/fontforge/commit/69e263b2aff29ad22f97f13935cfa97a1eabf207.patch";
++      sha256 = "06yyf90605aq6ppfiz83mqkdmnaq5418axp9jgsjyjq78b00xb29";
++    })
+   ];
+ 
+   # use $SOURCE_DATE_EPOCH instead of non-deterministic timestamps
