@@ -1,36 +1,39 @@
-From: "Angus Trau" <me@angus.ws>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cffi: 1.14.5 -> 1.14.6
-Date: Wed, 11 Aug 2021 04:02:17 +0000
-Message-ID: <133448.patch.074947e4012e@nixpkgs.nixlore.dev>
-In-Reply-To: <133448@nixpkgs.nixlore.dev>
-References: <133448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pymunk: add x86_64-darwin support
+Date: Wed, 11 Aug 2021 04:06:34 +0000
+Message-ID: <133449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133448/commits/074947e4012ec0aad1b7822fc0a5cab6a3e7f7e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133449
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cffi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
-index 92899ed85e58..e33d3f834ee2 100644
---- a/pkgs/development/python-modules/cffi/default.nix
-+++ b/pkgs/development/python-modules/cffi/default.nix
-@@ -2,11 +2,11 @@
- 
- if isPyPy then null else buildPythonPackage rec {
-   pname = "cffi";
--  version = "1.14.5";
-+  version = "1.14.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fd78e5fee591709f32ef6edb9a015b4aa1a5022598e36227500c8f4e02328d9c";
-+    sha256 = "1pb5jwd368dcl8lc3p6a3mxrp42p7i9xsx22g23jiqvzkp77ba69";
-   };
- 
-   outputs = [ "out" "dev" ];
+Fixes builds on Intel macOS. Apple Silicon support is currently broken, throwing this error during the test phase:
+```
+MemoryError: Cannot allocate write+execute memory for ffi.callback(). You might be running on a system that prevents this. For more information, see https://cffi.readthedocs.io/en/latest/using.html#callbacks
+```
+This appears to be nix specific and not to a bug with the upstream project, as compiling it from source in a normal python environment works.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133449
+base-commit: e33cb80739db2f13e8db2fbf20772e5da2281253
