@@ -1,78 +1,156 @@
 From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.pymanopt: init at 0.2.5
-Date: Wed, 11 Aug 2021 19:25:32 +0000
-Message-ID: <133539.patch.1d89758e85d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.pot: minor fixes from PR review
+Date: Wed, 11 Aug 2021 19:25:33 +0000
+Message-ID: <133539.patch.eb683a5d7753@nixpkgs.nixlore.dev>
 In-Reply-To: <133539@nixpkgs.nixlore.dev>
 References: <133539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539/commits/1d89758e85d90b02b1247091f09e0e2150496d87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539/commits/eb683a5d7753168523c9eb5b9166937f83327e62
 X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymanopt/default.nix       | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymanopt/default.nix
+ .../python-modules/POT/default.nix            | 54 ------------------
+ .../python-modules/pot/default.nix            | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 56 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/POT/default.nix
+ create mode 100644 pkgs/development/python-modules/pot/default.nix
 
-diff --git a/pkgs/development/python-modules/pymanopt/default.nix b/pkgs/development/python-modules/pymanopt/default.nix
+diff --git a/pkgs/development/python-modules/POT/default.nix b/pkgs/development/python-modules/POT/default.nix
+deleted file mode 100644
+index a72303f6b4cc..000000000000
+--- a/pkgs/development/python-modules/POT/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ lib
+-, fetchPypi
+-, buildPythonPackage
+-, numpy
+-, scipy
+-, cython
+-, matplotlib
+-, scikit-learn
+-, cupy
+-, pymanopt
+-, autograd
+-, pytestCheckHook
+-, enableDimensionalityReduction ? false
+-, enableGPU ? false
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pot";
+-  version = "0.7.0";
+-
+-  src = fetchPypi {
+-    pname = "POT";
+-    inherit version;
+-    sha256 = "01mdsiv8rlgqzvm3bds9aj49khnn33i523c2cqqrl10zg742pb6l";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--cov-report= --cov=ot" \
+-                ""
+-  '';
+-
+-  nativeBuildInputs = [ numpy cython ];
+-  propagatedBuildInputs = [ numpy scipy ]
+-    ++ lib.optionals enableGPU [ cupy ]
+-    ++ lib.optionals enableDimensionalityReduction [ pymanopt autograd ];
+-  checkInputs = [ matplotlib scikit-learn pytestCheckHook ];
+-
+-  preCheck = ''
+-    rm -r ot
+-  '';
+-
+-  # GPU tests are always skipped because of sandboxing
+-  disabledTests = [ "warnings" ];
+-
+-  pythonImportsCheck = [ "ot" "ot.lp" ];
+-
+-  meta = {
+-    description = "Python Optimal Transport Library";
+-    homepage = "https://pythonot.github.io/";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ yl3dy ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/pot/default.nix b/pkgs/development/python-modules/pot/default.nix
 new file mode 100644
-index 000000000000..5763c79a566d
+index 000000000000..431c2e40487f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pymanopt/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/pot/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
-+, fetchFromGitHub
++, fetchPypi
 +, buildPythonPackage
 +, numpy
 +, scipy
++, cython
++, matplotlib
++, scikit-learn
++, cupy
++, pymanopt
 +, autograd
-+, nose2
 +, pytestCheckHook
++, enableDimensionalityReduction ? false
++, enableGPU ? false
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pymanopt";
-+  version = "0.2.5";
++  pname = "pot";
++  version = "0.7.0";
 +
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0zk775v281375sangc5qkwrkb8yc9wx1g8b1917s4s8wszzkp8k6";
++  src = fetchPypi {
++    pname = "POT";
++    inherit version;
++    sha256 = "01mdsiv8rlgqzvm3bds9aj49khnn33i523c2cqqrl10zg742pb6l";
 +  };
 +
-+  propagatedBuildInputs = [ numpy scipy ];
-+  checkInputs = [ nose2 autograd pytestCheckHook ];
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "--cov-report= --cov=ot" ""
++  '';
 +
-+  disabledTestPaths = [
-+    "tests/test_problem.py"
-+    "tests/test_tensorflow.py"
-+    "tests/test_theano.py"
-+  ];
++  nativeBuildInputs = [ numpy cython ];
++  propagatedBuildInputs = [ numpy scipy ]
++    ++ lib.optionals enableGPU [ cupy ]
++    ++ lib.optionals enableDimensionalityReduction [ pymanopt autograd ];
++  checkInputs = [ matplotlib scikit-learn pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "pymanopt" ];
++  # To prevent importing of an incomplete package from the build directory
++  # instead of nix store (`ot` is the top-level package name).
++  preCheck = ''
++    rm -r ot
++  '';
++
++  # GPU tests are always skipped because of sandboxing
++  disabledTests = [ "warnings" ];
++
++  pythonImportsCheck = [ "ot" "ot.lp" ];
 +
 +  meta = {
-+    description = "Python toolbox for optimization on Riemannian manifolds with support for automatic differentiation";
-+    homepage = "https://www.pymanopt.org/";
-+    license = lib.licenses.bsd3;
++    description = "Python Optimal Transport Library";
++    homepage = "https://pythonot.github.io/";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ yl3dy ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e64ac018cbbd..d138ed3039cc 100644
+index d138ed3039cc..62f8b77232e6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6273,6 +6273,8 @@ in {
+@@ -5571,7 +5571,7 @@ in {
  
-   pymaging_png = callPackage ../development/python-modules/pymaging_png { };
+   postorius = callPackage ../servers/mail/mailman/postorius.nix { };
  
-+  pymanopt = callPackage ../development/python-modules/pymanopt { };
-+
-   pymata-express = callPackage ../development/python-modules/pymata-express { };
+-  POT = callPackage ../development/python-modules/POT { };
++  pot = callPackage ../development/python-modules/pot { };
  
-   pymatgen = callPackage ../development/python-modules/pymatgen { };
+   potr = callPackage ../development/python-modules/potr { };
+ 
