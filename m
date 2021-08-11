@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsx: 1.0.5 -> 1.0.6
-Date: Wed, 11 Aug 2021 07:38:52 +0000
-Message-ID: <133471.merged.1628667532@nixpkgs.nixlore.dev>
-In-Reply-To: <133471@nixpkgs.nixlore.dev>
-References: <133471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clair: 4.1.2 -> 4.2.0
+Date: Wed, 11 Aug 2021 07:39:25 +0000
+Message-ID: <133465.c896576605@nixpkgs.nixlore.dev>
+In-Reply-To: <133465@nixpkgs.nixlore.dev>
+References: <133465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133465#issuecomment-896576605
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf05bc722d56b45b6053f6543faa13211861f7b5.
+Result of `nixpkgs-review pr 133465` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- clair
