@@ -1,40 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: can't recompile xmonad.
-Date: Wed, 11 Aug 2021 05:04:59 +0000
-Message-ID: <133455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] thunderbird, thunderbird-bin: 78.12.0 -> 78.13.0 [High securigy fixes]
+Date: Wed, 11 Aug 2021 05:09:00 +0000
+Message-ID: <133456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133455
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133456
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello and sorry to ask such a minor thing. Basically I can't recompile xmonad. As I haven't tried doing this in a very long time, I can't say if it stoped working when I switched my nixos config to flakes, when stack broke at some point and I stopped using it or after updating to 21.05 (I think it's maybe the last one). I tried many recipies spread over the internet, but still I can't get it to work and also I can't find any oficial/recent/working docs to start from scratch. Sorry for the spam if I missed something.
+###### Motivation for this change
 
-Error: 
-```
-xmonad.hs:1:1: error:
-    Could not load module ‘XMonad’
-    It is a member of the hidden package ‘xmonad-0.15’.
-    You can run ‘:set -package xmonad’ to expose it.
-    (Note: this unloads all the modules in the current scope.)
-    Use -v (or `:set -v` in ghci) to see a list of the files searched for.
-  |
-1 | import XMonad
-  | ^^^^^^^^^^^^^
-```
+- High security fixes.
+- Other fixes and updates.
 
-Config:
-```
-    windowManager.xmonad = {
-      enable = true;
-      enableContribAndExtras = true;
-    };
-     displayManager.defaultSession = "none+xmonad";
-```
+https://www.thunderbird.net/en-US/thunderbird/78.13.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2021-35/
 
-Adding ghc and haskellPackages.xmonad to environment.systemPackages seems to have no effect on this.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133455
+GitHub: https://github.com/NixOS/nixpkgs/pull/133456
+base-commit: 6b9dc66a14e3e9aaf927d8071388043e98a5aa9e
