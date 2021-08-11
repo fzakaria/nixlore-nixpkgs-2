@@ -1,22 +1,33 @@
-From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix libnvidia-container when running x-server on intel
-Date: Wed, 11 Aug 2021 14:24:03 +0000
-Message-ID: <132655.rc686882709@nixpkgs.nixlore.dev>
-In-Reply-To: <132655.rc684844058@nixpkgs.nixlore.dev>
-References: <132655@nixpkgs.nixlore.dev> <132655.rc684844058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sd-card: add armv7l rpi4 support, add extraRpiFirmwareConfig option
+Date: Wed, 11 Aug 2021 15:09:25 +0000
+Message-ID: <132677.rc686924838@nixpkgs.nixlore.dev>
+In-Reply-To: <132677.rc683928341@nixpkgs.nixlore.dev>
+References: <132677@nixpkgs.nixlore.dev> <132677.rc683928341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132655#discussion_r686882709
-X-GitHub-Login: moritzschaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132677#discussion_r686924838
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/libnvidia-container/default.nix b/pkgs/applications/virtualization/libnvidia-container/default.nix
-> @@ -7,6 +7,7 @@
->  , libseccomp
->  , rpcsvc-proto
->  , libtirpc
-> +, linuxPackages
+> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+> @@ -150,6 +150,15 @@ in
+> [...]
+> +    extraRpiFirmwareConfig = mkOption {
+> +      type = types.lines;
+> +      default = "";
+> +      description = ''
+> +        Extra options that will be appended to the <literal>/boot/firmware/config.txt</literal> file.
+> +        For possible values, see: https://www.raspberrypi.org/documentation/configuration/config-txt/
+> +      '';
+> +    };
 
-I just noticed that nvidia_x11 is passed a lot via this mechanism so I just copied it.
+`listOf lines` that sounds good to me. It provides at least some level of composability.
+
+> I'm a don't-let-perfect-be-the-enemy-of-good type of person.
+
+Especially so invoking the value of practical progress. :+1: 
+
+I had to read up the filtering rules and indeed it seems a bit difficult. Since we are usually mapping settings to individual hosts in `nix`, this whole filtering is probably not necessary and `[all]` is a good catchall.
