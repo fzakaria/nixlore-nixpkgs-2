@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherlock: init at 0.14.0
-Date: Wed, 11 Aug 2021 14:06:12 +0000
-Message-ID: <133224.rc686866090@nixpkgs.nixlore.dev>
-In-Reply-To: <133224@nixpkgs.nixlore.dev>
-References: <133224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod: enable futex/futex2
+Date: Wed, 11 Aug 2021 14:08:13 +0000
+Message-ID: <133501.merged.1628690893@nixpkgs.nixlore.dev>
+In-Reply-To: <133501@nixpkgs.nixlore.dev>
+References: <133501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133224#discussion_r686866090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133501
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sherlock/fix-resources-location.patch b/pkgs/tools/security/sherlock/fix-resources-location.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/sherlock/sherlock.py
-> ++++ b/sherlock/sherlock.py
-> +@@ -562,7 +562,7 @@ def main():
-> +     # Create object with all information about sites we are aware of.
-> +     try:
-> +         if args.local:
-> +-            sites = SitesInformation(os.path.join(os.path.dirname(__file__), 'resources/data.json'))
-> ++            sites = SitesInformation(os.path.join('/share', 'resources/data.json'))
-
-I am not sure if that will work when we are in a nix-shell or with home-manager.
+Merged into master as ca5b2fb7b625455ba5d0958a0745443436ef9b61.
