@@ -1,38 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glab: 1.19.0 -> 1.20.0
-Date: Wed, 11 Aug 2021 11:43:17 +0000
-Message-ID: <133492.patch.c20f28657f15@nixpkgs.nixlore.dev>
-In-Reply-To: <133492@nixpkgs.nixlore.dev>
-References: <133492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] clojure: fix clj script
+Date: Wed, 11 Aug 2021 11:47:05 +0000
+Message-ID: <133493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133492/commits/c20f28657f1550f30c33142ca45cf73eb677eeb2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133493
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/glab/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+At some point the clj script stopped just calling clojure, but instead
+$bin_dir/clojure. As a result we now need to additionally substitute
+BINDIR in the clj script.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/glab/default.nix b/pkgs/applications/version-management/git-and-tools/glab/default.nix
-index 954d147cfd91..c06c70e26789 100644
---- a/pkgs/applications/version-management/git-and-tools/glab/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/glab/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "glab";
--  version = "1.19.0";
-+  version = "1.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "profclems";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-bg0uLivvLYnDS8h13RkmU8gSEa8q2yxUWN9TN19qjxQ=";
-+    sha256 = "sha256-MHNhl6lrBqHZ6M4fVOnSDxEcF6RqfWHWx5cvUhRXJKw=";
-   };
- 
-   vendorSha256 = "sha256-9+WBKc8PI0v6bnkC+78Ygv/eocQ3D7+xBb8lcv16QTE=";
+Thanks to @leahneukirchen for pointing this out.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133493
+base-commit: 2d6ab6c6b92f7aaf8bc53baba9754b9bfdce56f2
