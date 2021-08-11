@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opening an editor window for replying to a message in Evolution mail reboots my machine
-Date: Wed, 11 Aug 2021 08:25:57 +0000
-Message-ID: <133414.c896616340@nixpkgs.nixlore.dev>
-In-Reply-To: <133414@nixpkgs.nixlore.dev>
-References: <133414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openimageio2: 2.2.12.0 -> 2.2.17.0
+Date: Wed, 11 Aug 2021 08:37:17 +0000
+Message-ID: <133441.merged.1628671037@nixpkgs.nixlore.dev>
+In-Reply-To: <133441@nixpkgs.nixlore.dev>
+References: <133441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133414#issuecomment-896616340
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133441
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c, thanks for pointing this out to me. Would you mind indicating what would be the right setup for Intel GPU (Skylake HD Graphics 520)?
+Merged into master as 064bb6e82762e80f8a6522d07e03d4b2cb4820b6.
