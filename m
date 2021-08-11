@@ -1,15 +1,18 @@
-From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima: 0.5.0 -> 0.6.0
-Date: Wed, 11 Aug 2021 22:21:00 +0000
-Message-ID: <132750.c897200147@nixpkgs.nixlore.dev>
-In-Reply-To: <132750@nixpkgs.nixlore.dev>
-References: <132750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkShellMinimal: Create an ultra minimal nix-shell
+Date: Wed, 11 Aug 2021 22:29:33 +0000
+Message-ID: <132617.c897203744@nixpkgs.nixlore.dev>
+In-Reply-To: <132617@nixpkgs.nixlore.dev>
+References: <132617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132750#issuecomment-897200147
-X-GitHub-Login: voanhduy1512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#issuecomment-897203744
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq Just checking, am i expected to receive an invite email?
+@zimbatm any interest in contributing to this or merging the two into nixpkgs?
+I think there's room here to make progress.
+
+We can chat over Matrix or something. Cheers.
