@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] octoprint: 1.5.3 -> 1.6.1
-Date: Wed, 11 Aug 2021 09:33:28 +0000
-Message-ID: <132164.rc686663951@nixpkgs.nixlore.dev>
-In-Reply-To: <132164.rc685529240@nixpkgs.nixlore.dev>
-References: <132164@nixpkgs.nixlore.dev> <132164.rc685529240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 0.46.0 -> 0.49.0
+Date: Wed, 11 Aug 2021 09:39:17 +0000
+Message-ID: <132426.c896673735@nixpkgs.nixlore.dev>
+In-Reply-To: <132426@nixpkgs.nixlore.dev>
+References: <132426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132164#discussion_r686663951
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132426#issuecomment-896673735
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/immutabledict/default.nix b/pkgs/development/python-modules/immutabledict/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "0ylnddj3x1zvak4fp69bk2c56k3zbfgrf2q5jk9kvlj61zrvhgv7";
-> +  };
-> +
-> +  # No tests in PyPI archive
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
+Result of `nixpkgs-review pr 132426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We won't accept packages without maintainers.
+  1 package built:
+
+- buf
