@@ -1,56 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyopenuv: 2.0.2 -> 2.1.0
-Date: Wed, 11 Aug 2021 10:54:50 +0000
-Message-ID: <133487.patch.47abc18bb3b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.hass-nabucasa: 0.45.1 -> 0.46.0
+Date: Wed, 11 Aug 2021 10:54:51 +0000
+Message-ID: <133487.patch.d4381aaae3e7@nixpkgs.nixlore.dev>
 In-Reply-To: <133487@nixpkgs.nixlore.dev>
 References: <133487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133487/commits/47abc18bb3b335a9599cea1d447fec4ac8a68727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133487/commits/d4381aaae3e773c8cc11409d4e47ce07826f2bbd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyopenuv/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopenuv/default.nix b/pkgs/development/python-modules/pyopenuv/default.nix
-index 130b44c09694..5560f3811fa3 100644
---- a/pkgs/development/python-modules/pyopenuv/default.nix
-+++ b/pkgs/development/python-modules/pyopenuv/default.nix
-@@ -2,6 +2,7 @@
- , aiohttp
- , aresponses
- , asynctest
-+, backoff
- , buildPythonPackage
- , fetchFromGitHub
- , poetry-core
-@@ -13,19 +14,22 @@
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 556576459695..1bd8fd5f63cc 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -15,13 +15,13 @@
  
  buildPythonPackage rec {
-   pname = "pyopenuv";
--  version = "2.0.2";
-+  version = "2.1.0";
-   format = "pyproject";
+   pname = "hass-nabucasa";
+-  version = "0.45.1";
++  version = "0.46.0";
  
    src = fetchFromGitHub {
-     owner = "bachya";
+     owner = "nabucasa";
      repo = pname;
      rev = version;
--    sha256 = "sha256-QVgNwu/NXSV9nbRN0POBCdKCv6xdp4uSEzFAiHkhVaQ=";
-+    sha256 = "sha256-S2X7cTArjiWOFjQGnrZ4AuhgN8t18wf9d6i9X5thRZg=";
+-    sha256 = "sha256-ZDPlYoLAQLXiV+LUMdu/8v3TrG5/Zz4+r4PtThrLAas=";
++    sha256 = "109ma1qlhifj5hs530zfnvc6mqv5grfmcq3s57wawq9nzq0gpfy8";
    };
  
-   nativeBuildInputs = [ poetry-core ];
- 
--  propagatedBuildInputs = [ aiohttp ];
-+  propagatedBuildInputs = [
-+    aiohttp
-+    backoff
-+  ];
- 
-   checkInputs = [
-     aresponses
+   propagatedBuildInputs = [
