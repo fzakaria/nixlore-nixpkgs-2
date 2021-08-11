@@ -1,35 +1,42 @@
 From: "Tom Repetti" <trepetti@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] svlint: fix build by reverting to Rust 1.45
-Date: Wed, 11 Aug 2021 00:20:46 +0000
-Message-ID: <133443.patch.862424374c19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] svls: 0.1.27 -> 0.1.28
+Date: Wed, 11 Aug 2021 00:20:47 +0000
+Message-ID: <133443.patch.2c94a5efded2@nixpkgs.nixlore.dev>
 In-Reply-To: <133443@nixpkgs.nixlore.dev>
 References: <133443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133443/commits/862424374c199e109d47a2a6ba99977bd684491d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133443/commits/2c94a5efded2cefb181aa0c0746d014d1a7931fb
 X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/svls/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e9edbebedf8..440ea81ce2ff 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14328,7 +14328,11 @@ in
+diff --git a/pkgs/development/tools/misc/svls/default.nix b/pkgs/development/tools/misc/svls/default.nix
+index 13b529147995..b0ab98515d05 100644
+--- a/pkgs/development/tools/misc/svls/default.nix
++++ b/pkgs/development/tools/misc/svls/default.nix
+@@ -5,16 +5,16 @@
  
-   summon = callPackage ../development/tools/summon { };
+ rustPlatform.buildRustPackage rec {
+   pname = "svls";
+-  version = "0.1.27";
++  version = "0.1.28";
  
--  svlint = callPackage ../development/tools/analysis/svlint { };
-+  svlint = callPackage ../development/tools/analysis/svlint {
-+    # Version 0.4.18 has a dependency on lexical_core 0.7.4 that will not build with Rust 1.53.
-+    # To be fixed in the next release.
-+    rustPlatform = rustPackages_1_45.rustPlatform;
-+  };
+   src = fetchFromGitHub {
+     owner = "dalance";
+     repo = "svls";
+     rev = "v${version}";
+-    sha256 = "sha256-+/4D0pRZs1Gy6DJnsDZA8wWi1FKhr7gRS0oq1TyWpuE=";
++    sha256 = "0k3njqdhcbgj6l1rwyk6crylpwzgg70fsh5yfgp4p2zvynw4hrx2";
+   };
  
-   svls = callPackage ../development/tools/misc/svls { };
+-  cargoSha256 = "sha256-xkRlUXlkXQwvzIuhExf+tSSBi+8BZv58btvln05UI+k=";
++  cargoSha256 = "0aj5d0ca70ggiarjkrj4z34zbdpwlhbsssqf3l9ypblqhfvq2wvl";
  
+   meta = with lib; {
+     description = "SystemVerilog language server";
