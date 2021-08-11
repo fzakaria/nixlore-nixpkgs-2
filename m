@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod: enable futex/futex2
-Date: Wed, 11 Aug 2021 14:08:13 +0000
-Message-ID: <133501.merged.1628690893@nixpkgs.nixlore.dev>
-In-Reply-To: <133501@nixpkgs.nixlore.dev>
-References: <133501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ossutil: init at 1.7.6
+Date: Wed, 11 Aug 2021 14:09:44 +0000
+Message-ID: <133413.rc686869328@nixpkgs.nixlore.dev>
+In-Reply-To: <133413.rc686349854@nixpkgs.nixlore.dev>
+References: <133413@nixpkgs.nixlore.dev> <133413.rc686349854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133413#discussion_r686869328
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca5b2fb7b625455ba5d0958a0745443436ef9b61.
+> diff --git a/pkgs/tools/admin/ossutil/use_go_mod.patch b/pkgs/tools/admin/ossutil/use_go_mod.patch
+> @@ -0,0 +1,125 @@
+> +From 64067e979fb24ffb198a0c4eca718e81b63f514e Mon Sep 17 00:00:00 2001
+
+This patch file has been removed, I've opened a PR on the original repo [here](https://github.com/aliyun/ossutil/pull/155), and this now uses fetchpatch!
