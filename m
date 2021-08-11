@@ -1,95 +1,34 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpdPackages.mod_auth_mellon: 0.17.0 -> 0.18.0
-Date: Wed, 11 Aug 2021 12:47:47 +0000
-Message-ID: <133499.patch.3f4692120b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <133499@nixpkgs.nixlore.dev>
-References: <133499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tts: 0.1.3 -> 0.2.0
+Date: Wed, 11 Aug 2021 12:53:42 +0000
+Message-ID: <133500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133499/commits/3f4692120b6b6285f147c6adb431ea39b9020dad
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133500
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mod_auth_mellon/default.nix               | 10 ++----
- .../mod_auth_mellon/fixdeps.patch             | 34 -------------------
- 2 files changed, 3 insertions(+), 41 deletions(-)
- delete mode 100644 pkgs/servers/http/apache-modules/mod_auth_mellon/fixdeps.patch
+###### Motivation for this change
 
-diff --git a/pkgs/servers/http/apache-modules/mod_auth_mellon/default.nix b/pkgs/servers/http/apache-modules/mod_auth_mellon/default.nix
-index c8cb13022e26..8763591d05e3 100644
---- a/pkgs/servers/http/apache-modules/mod_auth_mellon/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_auth_mellon/default.nix
-@@ -3,19 +3,15 @@
- stdenv.mkDerivation rec {
- 
-   pname = "mod_auth_mellon";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "latchset";
-     repo = "mod_auth_mellon";
-     rev = "v${version}";
--    sha256 = "03bkvqkmqq72ff1a8cpvpcxngnlz1p6433y2fkkynpjfr19cna2s";
-+    sha256 = "0alfa8hz09jdg29bi1mvhwyr2nl0nvss2a2kybrcjvdw1fx6vijn";
-   };
- 
--  patches = [
--    ./fixdeps.patch
--  ];
--
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
-   buildInputs = [ apacheHttpd autoconf automake curl glib lasso libtool libxml2 libxslt openssl xmlsec ];
- 
-@@ -29,7 +25,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    homepage = "https://github.com/UNINETT/mod_auth_mellon";
-+    homepage = "https://github.com/latchset/mod_auth_mellon";
-     description = "An Apache module with a simple SAML 2.0 service provider";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-diff --git a/pkgs/servers/http/apache-modules/mod_auth_mellon/fixdeps.patch b/pkgs/servers/http/apache-modules/mod_auth_mellon/fixdeps.patch
-deleted file mode 100644
-index 4f814ad60368..000000000000
---- a/pkgs/servers/http/apache-modules/mod_auth_mellon/fixdeps.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--diff --git a/Makefile.in b/Makefile.in
--index 1388c91..ab28982 100644
----- a/Makefile.in
--+++ b/Makefile.in
--@@ -42,7 +42,7 @@ DISTFILES=$(SRC) \
-- all:	mod_auth_mellon.la
-- 
-- mod_auth_mellon.la: $(SRC) auth_mellon.h auth_mellon_compat.h
---	@APXS2@ -Wc,"-std=c99 @MELLON_CFLAGS@ @OPENSSL_CFLAGS@ @LASSO_CFLAGS@ @CURL_CFLAGS@ @GLIB_CFLAGS@ @CFLAGS@" -Wl,"@OPENSSL_LIBS@ @LASSO_LIBS@ @CURL_LIBS@ @GLIB_LIBS@" -Wc,-Wall -Wc,-g -c $(SRC)
--+	@APXS2@ -Wc,"-std=c99 @MELLON_CFLAGS@ @OPENSSL_CFLAGS@ @LASSO_CFLAGS@ @CURL_CFLAGS@ @GLIB_CFLAGS@ @CFLAGS@ @LIBXML2_CFLAGS@ @XMLSEC_CFLAGS@ @CFLAGS@" -Wl,"@OPENSSL_LIBS@ @LASSO_LIBS@ @CURL_LIBS@ @GLIB_LIBS@ @LIBXML2_LIBS@ @XMLSEC_LIBS@" -Wc,-Wall -Wc,-g -c $(SRC)
-- 
-- 
-- # Building configure (for distribution)
--diff --git a/configure.ac b/configure.ac
--index 421b952..e62768e 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -91,6 +91,16 @@ AC_SUBST(GLIB_LIBS)
-- 
-- AC_SUBST(MELLON_CFLAGS)
-- 
--+#include <libxml/uri.h>
--+PKG_CHECK_MODULES(LIBXML2, libxml-2.0)
--+AC_SUBST(LIBXML2_CFLAGS)
--+AC_SUBST(LIBXML2_LIBS)
--+
--+#include <xmlsec/xmlenc.h>
--+PKG_CHECK_MODULES(XMLSEC, xmlsec1-openssl)
--+AC_SUBST(XMLSEC_CFLAGS)
--+AC_SUBST(XMLSEC_LIBS)
--+
-- # Test to see if we can include lasso/utils.h
-- # AC_CHECK_HEADER won't work correctly unless we specifiy the include directories
-- # found in the LASSO_CFLAGS. Save and restore CFLAGS and CPPFLAGS.
+https://github.com/coqui-ai/TTS/releases/tag/v0.2.0
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133500
+base-commit: 911b8a569cd44d3e3f2e8c39f5e1162506e7941c
