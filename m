@@ -1,27 +1,18 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: 2.3.56.5 -> 2.3.56.8
-Date: Wed, 11 Aug 2021 15:31:31 +0000
-Message-ID: <130028.rc686944340@nixpkgs.nixlore.dev>
-In-Reply-To: <130028.rc686902898@nixpkgs.nixlore.dev>
-References: <130028@nixpkgs.nixlore.dev> <130028.rc686902898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nheko Matrix client with with Spaces support
+Date: Wed, 11 Aug 2021 18:32:20 +0000
+Message-ID: <129715.c897056236@nixpkgs.nixlore.dev>
+In-Reply-To: <129715@nixpkgs.nixlore.dev>
+References: <129715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130028#discussion_r686944340
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129715#issuecomment-897056236
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-> @@ -10,17 +10,20 @@ let
-> [...]
-> -      sha256 = "sha256-Gg+LT1YKyUGNJE9XvWE1LSlIQ6Vq5GfVBTUw/A7Qx7E=";
-> +      sha256 = "sha256-W+0lbwWoaqaKqUWyFdETi6F/5dMfad+aUhNohG7O+Mg=";
->        rev = version;
->        fetchSubmodules = true;
->      };
->  
->      # We don't need PS overrides anymore, and gcode-viewer is embedded in the binary.
->      postInstall = null;
+I’m just leaving here my overlay for building Nheko from `master` branch:  
+https://github.com/unclechu/nixos-config/commit/a305c097af5feaa8ea682f9873aff2c0e273e783
 
-Is it really synonymous?
+Maybe this could be useful for someone. I also took some configs from this merge request.
