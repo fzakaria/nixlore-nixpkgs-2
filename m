@@ -1,35 +1,31 @@
-From: "ylh" <ylh@users.noreply.github.com>
+From: "Yestin L. Harrison" <yestin@ylh.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plan9port: unmark as broken on darwin
-Date: Wed, 11 Aug 2021 18:57:19 +0000
-Message-ID: <133535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plan9port: unmark as broken on darwin
+Date: Wed, 11 Aug 2021 18:57:20 +0000
+Message-ID: <133535.patch.07deb55d5d18@nixpkgs.nixlore.dev>
+In-Reply-To: <133535@nixpkgs.nixlore.dev>
+References: <133535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133535/commits/07deb55d5d18f9212e7109c389fe5d55968b16c8
 X-GitHub-Login: ylh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Builds and runs just fine on Darwin with an overlay filtering out the broken attr.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Builds and runs just fine with an overlay filtering out the broken attr
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133535
-base-commit: 62ca1cc769207f3d64baad30cf73eacdddbfc4be
+ pkgs/tools/system/plan9port/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
+index 78db6e2037ee..a735e35624f7 100644
+--- a/pkgs/tools/system/plan9port/default.nix
++++ b/pkgs/tools/system/plan9port/default.nix
+@@ -90,7 +90,6 @@ stdenv.mkDerivation {
+       kovirobi
+     ];
+     platforms = platforms.unix;
+-    broken = stdenv.isDarwin;
+   };
+ }
+ # TODO: investigate the mouse chording support patch
