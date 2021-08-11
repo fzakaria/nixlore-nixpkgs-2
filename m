@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aqbanking: 6.2.10 -> 6.3.0
-Date: Wed, 11 Aug 2021 07:28:50 +0000
-Message-ID: <121815.merged.1628666930@nixpkgs.nixlore.dev>
-In-Reply-To: <121815@nixpkgs.nixlore.dev>
-References: <121815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optparse-bash: Init at 2021-06-13
+Date: Wed, 11 Aug 2021 13:49:54 +0000
+Message-ID: <121937.merged.1628689794@nixpkgs.nixlore.dev>
+In-Reply-To: <121937@nixpkgs.nixlore.dev>
+References: <121937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121937
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3f550f70702270bb3311b42094c29cb9e4e8ae2.
+Merged into master as 6d96191fe5a2c03abb5023c5c62dfdee8d1066dc.
