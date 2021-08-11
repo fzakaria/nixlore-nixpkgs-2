@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad-autoscaler: init at 0.3.3
-Date: Mon, 09 Aug 2021 15:10:30 +0000
-Message-ID: <128117.c895306465@nixpkgs.nixlore.dev>
-In-Reply-To: <128117@nixpkgs.nixlore.dev>
-References: <128117@nixpkgs.nixlore.dev>
+Subject: Re: Cryptpad version 4.7.0 is out, but nixpkgs' is at 3.20.1
+Date: Wed, 11 Aug 2021 02:05:28 +0000
+Message-ID: <128154.c896442213@nixpkgs.nixlore.dev>
+In-Reply-To: <128154@nixpkgs.nixlore.dev>
+References: <128154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128117#issuecomment-895306465
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128154#issuecomment-896442213
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #133265 for `release-21.05`.
+The PR was just merged, when you have a moment to test, please open an issue if there is anything.
