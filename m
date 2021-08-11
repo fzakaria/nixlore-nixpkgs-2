@@ -1,70 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.responses: enable tests and add meta
-Date: Wed, 11 Aug 2021 10:19:58 +0000
-Message-ID: <133484.patch.8141e2f2d50d@nixpkgs.nixlore.dev>
-In-Reply-To: <133484@nixpkgs.nixlore.dev>
-References: <133484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hydra-unstable: add missing perl deps
+Date: Wed, 11 Aug 2021 10:20:34 +0000
+Message-ID: <133482.rc686697765@nixpkgs.nixlore.dev>
+In-Reply-To: <133482.patch.94a5b4ecf73c@nixpkgs.nixlore.dev>
+References: <133482@nixpkgs.nixlore.dev> <133482.patch.94a5b4ecf73c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133484/commits/8141e2f2d50dfc8d12d1b8678ab0eca5c599f89b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133482#discussion_r686697765
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/responses/default.nix      | 38 +++++++++++++++++--
- 1 file changed, 34 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -2150,6 +2150,21 @@ let
+> [...]
+>    };
+>  
+> +  CatalystPluginPrometheusTiny = buildPerlPackage {
+> +    pname = "Catalyst-Plugin-PrometheusTiny";
+> +    version = "0.005";
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/S/SY/SYSPETE/Catalyst-Plugin-PrometheusTiny-0.005.tar.gz";
+> +      sha256 = "a42ef09efdc3053899ae007c41220d3ed7207582cc86e491b4f534539c992c5a";
 
-diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
-index 2c2814592c1a..ebb4716cd895 100644
---- a/pkgs/development/python-modules/responses/default.nix
-+++ b/pkgs/development/python-modules/responses/default.nix
-@@ -1,5 +1,15 @@
--{ buildPythonPackage, fetchPypi
--, cookies, mock, requests, six }:
-+{ lib
-+, buildPythonPackage
-+, cookies
-+, fetchPypi
-+, mock
-+, pytest-localserver
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+, six
-+, urllib3
-+}:
- 
- buildPythonPackage rec {
-   pname = "responses";
-@@ -10,7 +20,27 @@ buildPythonPackage rec {
-     sha256 = "sha256-lHZ3XYVtPCSuZgu+vin7bXidStFqzXI++/tu4gmQuJk=";
-   };
- 
--  propagatedBuildInputs = [ cookies mock requests six ];
-+  propagatedBuildInputs = [
-+    requests
-+    urllib3
-+    six
-+  ] ++ lib.optionals (pythonOlder "3.4") [
-+    cookies
-+  ] ++ lib.optionals (pythonOlder "3.3") [
-+    mock
-+  ];
- 
--  doCheck = false;
-+  checkInputs = [
-+    pytest-localserver
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "responses" ];
-+
-+  meta = with lib; {
-+    description = "Python module for mocking out the requests Python library";
-+    homepage = "https://github.com/getsentry/responses";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
- }
+```suggestion
+      url = "mirror://cpan/authors/id/S/SY/SYSPETE/Catalyst-Plugin-PrometheusTiny-0.006.tar.gz";
+      sha256 = "1hd2nv21c2mq3yvhsys4a276bdwr5igs4b73m99v7ymzpabvjf9b";
+```
