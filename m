@@ -1,36 +1,37 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] WIP phosh: 0.12.1 -> 0.13.0
-Date: Wed, 11 Aug 2021 23:53:43 +0000
-Message-ID: <133562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] phosh: migrate to gitlab.gnome.org
+Date: Wed, 11 Aug 2021 23:53:44 +0000
+Message-ID: <133562.patch.43d54d7a9e8d@nixpkgs.nixlore.dev>
+In-Reply-To: <133562@nixpkgs.nixlore.dev>
+References: <133562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133562/commits/43d54d7a9e8dbd3978a26761ad4ef6a84857c89d
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://gitlab.gnome.org/World/Phosh/phosh/-/releases/v0.13.0
+Per https://source.puri.sm/Librem5/phosh :
 
-###### Things done
-
-This not currently build successfully, but I figured I'd raise this to let people know I was working on it.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+> As of 2021-08-02 Upstream development moved to GNOME's gitlab. The new location for code and issues is at https://gitlab.gnome.org/World/Phosh/phosh.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133562
-base-commit: 17b4b7097f1899628f926c415a7b9a2cfebaf440
+ pkgs/applications/window-managers/phosh/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+index 985814a0a132..07b90c6f7216 100644
+--- a/pkgs/applications/window-managers/phosh/default.nix
++++ b/pkgs/applications/window-managers/phosh/default.nix
+@@ -40,8 +40,9 @@ in stdenv.mkDerivation rec {
+   version = "0.12.1";
+ 
+   src = fetchFromGitLab {
+-    domain = "source.puri.sm";
+-    owner = "Librem5";
++    domain = "gitlab.gnome.org";
++    group = "World";
++    owner = "Phosh";
+     repo = pname;
+     rev = "v${version}";
+     sha256 = "048g5sp9jgfiwq6n8my4msm7wy3pdhbg0wxqxvps4m8qf8wa7ffq";
