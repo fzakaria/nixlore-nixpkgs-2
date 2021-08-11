@@ -1,38 +1,78 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.hass-nabucasa: 0.45.1 -> 0.46.0
-Date: Wed, 11 Aug 2021 10:54:51 +0000
-Message-ID: <133487.patch.d4381aaae3e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: 2021.8.5 -> 2021.8.6
+Date: Wed, 11 Aug 2021 10:54:52 +0000
+Message-ID: <133487.patch.07768ee06836@nixpkgs.nixlore.dev>
 In-Reply-To: <133487@nixpkgs.nixlore.dev>
 References: <133487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133487/commits/d4381aaae3e773c8cc11409d4e47ce07826f2bbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133487/commits/07768ee06836e0fda1c222530f895bc9cf8d0dd6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../home-assistant/component-packages.nix     |  2 +-
+ pkgs/servers/home-assistant/default.nix       | 21 ++-----------------
+ 2 files changed, 3 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index 556576459695..1bd8fd5f63cc 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 6677be105bb9..0231c5fb6053 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "hass-nabucasa";
--  version = "0.45.1";
-+  version = "0.46.0";
+ {
+-  version = "2021.8.5";
++  version = "2021.8.6";
+   components = {
+     "abode" = ps: with ps; [ abodepy ];
+     "accuweather" = ps: with ps; [ accuweather ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 384766852c2e..060a00006052 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -62,23 +62,6 @@ let
+     (mkOverride "pylast" "4.2.0"
+       "0zd0dn2l738ndz62vpa751z0ldnm91dcz9zzbvxv53r08l0s9yf3")
  
-   src = fetchFromGitHub {
-     owner = "nabucasa";
-     repo = pname;
+-    # Pinned due to API changes in pyopenuv>=1.1.0
+-    (self: super: {
+-      pyopenuv = super.pyopenuv.overridePythonAttrs (oldAttrs: rec {
+-        version = "1.0.13";
+-        src = fetchFromGitHub {
+-          owner = "bachya";
+-          repo = "pyopenuv";
+-          rev = version;
+-          sha256 = "1gx9xjkyvqqy8410lnbshq1j5y4cb0cdc4m505g17rwdzdwb01y8";
+-        };
+-        postPatch = ''
+-          substituteInPlace pyproject.toml \
+-            --replace "poetry.masonry.api" "poetry.core.masonry.api"
+-        '';
+-      });
+-    })
+-
+     # Pinned due to API changes in pyruckus>0.12
+     (self: super: {
+       pyruckus = super.pyruckus.overridePythonAttrs (oldAttrs: rec {
+@@ -138,7 +121,7 @@ let
+   extraBuildInputs = extraPackages py.pkgs;
+ 
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2021.8.5";
++  hassVersion = "2021.8.6";
+ 
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -155,7 +138,7 @@ in with py.pkgs; buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
      rev = version;
--    sha256 = "sha256-ZDPlYoLAQLXiV+LUMdu/8v3TrG5/Zz4+r4PtThrLAas=";
-+    sha256 = "109ma1qlhifj5hs530zfnvc6mqv5grfmcq3s57wawq9nzq0gpfy8";
+-    sha256 = "0alyr87vm0szljw1lgdsv7085rl0m9r16nwdprwskhcjlwllk1bh";
++    sha256 = "1hahxvvlk32dbmv2lhn67w1ii5g24znvjqgsq318qv8c2qh5z5ws";
    };
  
-   propagatedBuildInputs = [
+   # leave this in, so users don't have to constantly update their downstream patch handling
