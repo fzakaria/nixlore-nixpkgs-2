@@ -1,36 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dyncall: subsitute version
-Date: Wed, 11 Aug 2021 15:28:32 +0000
-Message-ID: <133517.patch.dcc3512bfeb3@nixpkgs.nixlore.dev>
-In-Reply-To: <133517@nixpkgs.nixlore.dev>
-References: <133517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: support foo-over-udp encapsulation
+Date: Wed, 11 Aug 2021 15:28:41 +0000
+Message-ID: <133486.rc686941780@nixpkgs.nixlore.dev>
+In-Reply-To: <133486.patch.3e444d4022fc@nixpkgs.nixlore.dev>
+References: <133486@nixpkgs.nixlore.dev> <133486.patch.3e444d4022fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133517/commits/dcc3512bfeb363efe121f7e60c468e7ea5e9442e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133486#discussion_r686941780
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/dyncall/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+> @@ -380,6 +380,50 @@ let
+> [...]
+> +              fou5-fou-encap.after = after;
+> +            };
+> +      };
+> +      testScript = { ... }:
+> +        ''
+> +          machine.wait_for_unit("network.target")
+> +          machine.succeed("ip addr >&2")
+> +          fous = machine.succeed("ip fou show")
 
-diff --git a/pkgs/development/libraries/dyncall/default.nix b/pkgs/development/libraries/dyncall/default.nix
-index 8a829aa3c91c..f92f2f0affe4 100644
---- a/pkgs/development/libraries/dyncall/default.nix
-+++ b/pkgs/development/libraries/dyncall/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "dyncall";
-   version = "1.2";
- 
-   src = fetchurl {
--    url = "https://www.dyncall.org/r1.2/dyncall-1.2.tar.gz";
-+    url = "https://www.dyncall.org/r${version}/dyncall-${version}.tar.gz";
-     # https://www.dyncall.org/r1.2/SHA256
-     sha256 = "sha256-6IFUwCQ0IVYHBPXHKUr73snpka+gYB1a3/UELqgYCNc=";
-   };
+You are aware of the JSON output option of `ip`? You could make this check "proper". This is likely good enough but just in case you want to go the extra mile.
