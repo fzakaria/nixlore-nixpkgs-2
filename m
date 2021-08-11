@@ -1,75 +1,84 @@
-From: "Angus Trau" <me@angus.ws>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymunk: add x86_64-darwin support
-Date: Wed, 11 Aug 2021 04:06:35 +0000
-Message-ID: <133449.patch.a375bbc5f061@nixpkgs.nixlore.dev>
-In-Reply-To: <133449@nixpkgs.nixlore.dev>
-References: <133449@nixpkgs.nixlore.dev>
+Subject: cpython: tkinter missing on aarch64-darwin
+Date: Wed, 11 Aug 2021 04:28:17 +0000
+Message-ID: <133450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133449/commits/a375bbc5f06144bafa4972c74add063d212429da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133450
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymunk/default.nix | 9 ++++++++-
- pkgs/top-level/python-packages.nix                 | 4 +++-
- 2 files changed, 11 insertions(+), 2 deletions(-)
+### Describe the bug
+The tkinter library is missing from `python3Full` on Apple Silicon.
 
-diff --git a/pkgs/development/python-modules/pymunk/default.nix b/pkgs/development/python-modules/pymunk/default.nix
-index 92918efa8ed8..4ee22feed1df 100644
---- a/pkgs/development/python-modules/pymunk/default.nix
-+++ b/pkgs/development/python-modules/pymunk/default.nix
-@@ -1,9 +1,11 @@
--{ lib
-+{ stdenv
-+, lib
- , buildPythonPackage
- , fetchPypi
- , python
- , cffi
- , pytestCheckHook
-+, ApplicationServices
- }:
- 
- buildPythonPackage rec {
-@@ -17,6 +19,9 @@ buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = [ cffi ];
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    ApplicationServices
-+  ];
- 
-   preBuild = ''
-     ${python.interpreter} setup.py build_ext --inplace
-@@ -26,11 +31,13 @@ buildPythonPackage rec {
-   pytestFlagsArray = [
-     "pymunk/tests"
-   ];
-+  pythonImportsCheck = [ "pymunk" ];
- 
-   meta = with lib; {
-     description = "2d physics library";
-     homepage = "https://www.pymunk.org";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ angustrau ];
-+    platforms = platforms.linux ++ [ "x86_64-darwin" ];
-   };
- }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b30dfe4511bf..5c5c71396ec0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6323,7 +6323,9 @@ in {
- 
-   pymumble = callPackage ../development/python-modules/pymumble { };
- 
--  pymunk = callPackage ../development/python-modules/pymunk { };
-+  pymunk = callPackage ../development/python-modules/pymunk {
-+    inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices;
-+  };
- 
-   pymupdf = callPackage ../development/python-modules/pymupdf { };
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```
+> nix-build . -A python3Full
+/nix/store/i5h41g0iyi2z6pm5j0zzvsd5x3irh71f-python3-3.9.6
+
+> ./result/bin/python3
+Python 3.9.6 (default, Jul 26 2021, 23:27:45) 
+[Clang 11.1.0 ] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import tkinter
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/Users/angustrau/Documents/git/nixpkgs/result/lib/python3.9/tkinter/__init__.py", line 37, in <module>
+    import _tkinter # If this fails your Python may not be configured for Tk
+ModuleNotFoundError: No module named '_tkinter'
+```
+This was tested on master at `e221bcae106168e7e679767ac944f6adc961a933`.
+
+### Expected behavior
+This is the expected output, as recorded on an Intel mac:
+```
+> nix-build . -A python3Full
+these paths will be fetched (12.25 MiB download, 55.34 MiB unpacked):
+  /nix/store/b6xhm410fm5f25l4d7rwfq3156f47c72-tix-8.4.3
+  /nix/store/k7a135szn4jxc1rjq0lsja22sl8zhnqx-python3-3.9.6
+  /nix/store/x18zjwb2d8jga5qcnzl74x1isyy9h640-tcl-8.6.11
+copying path '/nix/store/x18zjwb2d8jga5qcnzl74x1isyy9h640-tcl-8.6.11' from 'https://cache.nixos.org'...
+copying path '/nix/store/b6xhm410fm5f25l4d7rwfq3156f47c72-tix-8.4.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/k7a135szn4jxc1rjq0lsja22sl8zhnqx-python3-3.9.6' from 'https://cache.nixos.org'...
+/nix/store/k7a135szn4jxc1rjq0lsja22sl8zhnqx-python3-3.9.6
+> ./result/bin/python3      
+Python 3.9.6 (default, Jul 26 2021, 12:01:57) 
+[Clang 7.1.0 (tags/RELEASE_710/final)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import tkinter
+```
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+The `python3Packages.tkinter` package and all dependants are unavailable on M1 because of this bug.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 20.6.0, macOS 11.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
+ - channels(angustrau): `""`
+ - channels(root): `"nixpkgs-21.11pre303315.16105403bdd"`
+ - nixpkgs: `/etc/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- python39Packages.tkinter
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/133450
