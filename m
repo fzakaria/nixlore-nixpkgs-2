@@ -1,18 +1,15 @@
-From: "nberlee" <nberlee@users.noreply.github.com>
+From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: pam_mkhomedir umask to 0077
-Date: Wed, 11 Aug 2021 20:58:13 +0000
-Message-ID: <133006.c897147528@nixpkgs.nixlore.dev>
-In-Reply-To: <133006@nixpkgs.nixlore.dev>
-References: <133006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: 0.5.0 -> 0.6.0
+Date: Wed, 11 Aug 2021 22:21:00 +0000
+Message-ID: <132750.c897200147@nixpkgs.nixlore.dev>
+In-Reply-To: <132750@nixpkgs.nixlore.dev>
+References: <132750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133006#issuecomment-897147528
-X-GitHub-Login: nberlee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132750#issuecomment-897200147
+X-GitHub-Login: voanhduy1512
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit message should be split into title+body, though.
-
-Sorry, first MR here.
-Looking at the `CONTRIBUTING.md` I think you mean split by an extra new line. If so, that is now done.
+@zowoq Just checking, am i expected to receive an invite email?
