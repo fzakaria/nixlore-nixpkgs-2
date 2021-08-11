@@ -1,29 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fstar: 0.9.6.0 -> 2021.07.24
-Date: Wed, 11 Aug 2021 13:48:32 +0000
-Message-ID: <131542.rc686849238@nixpkgs.nixlore.dev>
-In-Reply-To: <131542.patch.1b209f948dc7@nixpkgs.nixlore.dev>
-References: <131542@nixpkgs.nixlore.dev> <131542.patch.1b209f948dc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use dependabot to bump GitHub Actions
+Date: Wed, 11 Aug 2021 13:49:00 +0000
+Message-ID: <131445.r727509675@nixpkgs.nixlore.dev>
+In-Reply-To: <131445@nixpkgs.nixlore.dev>
+References: <131445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131542#discussion_r686849238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131445#pullrequestreview-727509675
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/fstar/default.nix b/pkgs/development/compilers/fstar/default.nix
-> @@ -2,35 +2,37 @@
-> [...]
-> +    zarith sedlex_2 ppxlib yojson pprint fileutils process ppx_deriving ppx_deriving_yojson ocamlbuild
->    ];
->  
->    makeFlags = [ "PREFIX=$(out)" ];
->  
->    preBuild = ''
->      patchShebangs src/tools
->      patchShebangs bin
+Approved.
 
-```suggestion
-    patchShebangs bin src/tools
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
