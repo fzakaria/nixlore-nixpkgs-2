@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] conftest: 0.26.0 -> 0.27.0
-Date: Wed, 11 Aug 2021 11:35:16 +0000
-Message-ID: <133467.r727371056@nixpkgs.nixlore.dev>
+Date: Wed, 11 Aug 2021 11:35:40 +0000
+Message-ID: <133467.merged.1628681740@nixpkgs.nixlore.dev>
 In-Reply-To: <133467@nixpkgs.nixlore.dev>
 References: <133467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133467#pullrequestreview-727371056
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133467
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Merged into master as 911b8a569cd44d3e3f2e8c39f5e1162506e7941c.
