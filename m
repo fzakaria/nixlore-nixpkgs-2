@@ -1,33 +1,89 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] archivebox: init at 0.6.2
-Date: Wed, 11 Aug 2021 07:56:09 +0000
-Message-ID: <133476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archivebox: init at 0.6.2
+Date: Wed, 11 Aug 2021 07:56:10 +0000
+Message-ID: <133476.patch.e5fd43a1559d@nixpkgs.nixlore.dev>
+In-Reply-To: <133476@nixpkgs.nixlore.dev>
+References: <133476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133476/commits/e5fd43a1559ddecfdedf99aea5437dce64bcfe37
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133476
-base-commit: 0ac49d7c7b5625a2554f393ddfba72128c8f0f5d
+ pkgs/applications/misc/archivebox/default.nix | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/applications/misc/archivebox/default.nix
+
+diff --git a/pkgs/applications/misc/archivebox/default.nix b/pkgs/applications/misc/archivebox/default.nix
+new file mode 100644
+index 000000000000..c36db657c07a
+--- /dev/null
++++ b/pkgs/applications/misc/archivebox/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, buildPythonApplication
++, fetchPypi
++, requests
++, mypy-extensions
++, django_3
++, django_extensions
++, dateparser
++, youtube-dl
++, python-crontab
++, croniter
++, w3lib
++, ipython
++}:
++
++buildPythonApplication rec {
++  pname = "archivebox";
++  version = "0.6.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-zHty7lTra6yab9d0q3EqsPG3F+lrnZL6PjQAbL1A2NY=";
++  };
++
++  # Relax some dependencies
++  postPatch = ''
++    substituteInPlace setup.py --replace '"django>=3.1.3,<3.2"' '"django>=3.1.3"'
++  '';
++
++  propagatedBuildInputs = [
++    requests
++    mypy-extensions
++    django_3
++    django_extensions
++    dateparser
++    youtube-dl
++    python-crontab
++    croniter
++    w3lib
++    ipython
++  ];
++
++  meta = with lib; {
++    description = "Open source self-hosted web archiving";
++    homepage = "https://archivebox.io";
++    license = licenses.mit;
++    maintainers = with maintainers; [ siraben ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4ac1624d7977..858848ee3b60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1124,6 +1124,8 @@ with pkgs;
+ 
+   ArchiSteamFarm = callPackage ../applications/misc/ArchiSteamFarm { };
+ 
++  archivebox = python3Packages.callPackage ../applications/misc/archivebox { };
++
+   archivemount = callPackage ../tools/filesystems/archivemount { };
+ 
+   archivy = python3Packages.callPackage ../applications/misc/archivy { };
