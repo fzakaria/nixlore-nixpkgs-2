@@ -1,39 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.awesomeversion: 21.6.0 -> 21.8.0
-Date: Wed, 11 Aug 2021 18:30:59 +0000
-Message-ID: <133531.patch.a4f75a3f79af@nixpkgs.nixlore.dev>
-In-Reply-To: <133531@nixpkgs.nixlore.dev>
-References: <133531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: Allow creation of unit directories
+Date: Wed, 11 Aug 2021 18:36:46 +0000
+Message-ID: <133532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133531/commits/a4f75a3f79afc9740953d5d8951c10f255a5eac8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133532
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awesomeversion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/awesomeversion/default.nix b/pkgs/development/python-modules/awesomeversion/default.nix
-index eed172868056..7b7d432f0c6b 100644
---- a/pkgs/development/python-modules/awesomeversion/default.nix
-+++ b/pkgs/development/python-modules/awesomeversion/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "awesomeversion";
--  version = "21.6.0";
-+  version = "21.8.0";
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "ludeeus";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-TODlLaj3bcNVHrly614oKe2OkhmowsJojpR7apUIojc=";
-+    sha256 = "sha256-j5y3f6F+8PzOPxpBHE3LKF3kdRzP4d21N/1Bd6v+MQg=";
-   };
- 
-   postPatch = ''
+This patch allows creation of files like
+/etc/systemd/system/user-.slice.d/limits.conf with
+
+    systemd.units."user-.slice.d/limits.conf" = {
+      text = ''
+        [Slice]
+        CPUAccounting=yes
+        CPUQuota=50%
+      '';
+    };
+
+which previously threw an error. This file specifically allows limiting resource usage of all users.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133532
+base-commit: d96a67d15672df117e1ba56aa98c74176d747f66
