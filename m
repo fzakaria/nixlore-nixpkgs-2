@@ -1,33 +1,36 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kea: 1.9.9 -> 1.9.10
-Date: Wed, 11 Aug 2021 16:07:56 +0000
-Message-ID: <133522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kea: 1.9.9 -> 1.9.10
+Date: Wed, 11 Aug 2021 16:07:57 +0000
+Message-ID: <133522.patch.4dfa596f93f7@nixpkgs.nixlore.dev>
+In-Reply-To: <133522@nixpkgs.nixlore.dev>
+References: <133522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133522/commits/4dfa596f93f76c528e02856216b8f218cac4796c
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133522
-base-commit: 10bb036486138341e4c760c4c98ddadef56fff7b
+ pkgs/tools/networking/kea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/kea/default.nix b/pkgs/tools/networking/kea/default.nix
+index e3e4a67c131f..8928215dccb7 100644
+--- a/pkgs/tools/networking/kea/default.nix
++++ b/pkgs/tools/networking/kea/default.nix
+@@ -14,11 +14,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kea";
+-  version = "1.9.9";
++  version = "1.9.10";
+ 
+   src = fetchurl {
+     url = "https://ftp.isc.org/isc/${pname}/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-iVSWBR1+SkXlkwMii2PXpcxFSXYigz4lfNnMZBvS2kM=";
++    sha256 = "08pr2qav87jmrf074v8zbqyjkl51wf6r9hhgbkzhdav9d4f9kny3";
+   };
+ 
+   patches = [ ./dont-create-var.patch ];
