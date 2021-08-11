@@ -1,15 +1,31 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] translatepy: init at 2.0
-Date: Wed, 11 Aug 2021 21:53:26 +0000
-Message-ID: <133513.closed.1628718806@nixpkgs.nixlore.dev>
-In-Reply-To: <133513@nixpkgs.nixlore.dev>
-References: <133513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.gudhi: init + several dependencies
+Date: Wed, 11 Aug 2021 21:55:34 +0000
+Message-ID: <133539.rc687222628@nixpkgs.nixlore.dev>
+In-Reply-To: <133539.patch.eb683a5d7753@nixpkgs.nixlore.dev>
+References: <133539@nixpkgs.nixlore.dev> <133539.patch.eb683a5d7753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133513
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539#discussion_r687222628
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/POT/default.nix b/pkgs/development/python-modules/POT/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, autograd
+> +, pytestCheckHook
+> +, enableDimensionalityReduction ? false
+> +, enableGPU ? false
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "POT";
+
+```suggestion
+  pname = "pot";
+```
+
+Please follow PEP 503 -> https://nixos.org/manual/nixpkgs/stable/#contributing
