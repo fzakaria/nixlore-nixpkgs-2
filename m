@@ -1,27 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bash: upgrade default version to 5
-Date: Wed, 11 Aug 2021 14:04:30 +0000
-Message-ID: <133495.rc686864524@nixpkgs.nixlore.dev>
-In-Reply-To: <133495.rc686766382@nixpkgs.nixlore.dev>
-References: <133495@nixpkgs.nixlore.dev> <133495.rc686766382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherlock: init at 0.14.0
+Date: Wed, 11 Aug 2021 14:06:12 +0000
+Message-ID: <133224.rc686866090@nixpkgs.nixlore.dev>
+In-Reply-To: <133224@nixpkgs.nixlore.dev>
+References: <133224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133495#discussion_r686864524
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133224#discussion_r686866090
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10507,20 +10507,20 @@ with pkgs;
+> diff --git a/pkgs/tools/security/sherlock/fix-resources-location.patch b/pkgs/tools/security/sherlock/fix-resources-location.patch
+> @@ -0,0 +1,13 @@
 > [...]
-> -  bashInteractive_5 = lowPrio (callPackage ../shells/bash/5.1.nix {
-> +  bashInteractive = lowPrio (callPackage ../shells/bash/5.1.nix {
->      binutils = stdenv.cc.bintools;
->      interactive = true;
->      withDocs = true;
->    });
->  
->    # WARNING: this attribute is used by nix-shell so it shouldn't be removed/renamed
+> +--- a/sherlock/sherlock.py
+> ++++ b/sherlock/sherlock.py
+> +@@ -562,7 +562,7 @@ def main():
+> +     # Create object with all information about sites we are aware of.
+> +     try:
+> +         if args.local:
+> +-            sites = SitesInformation(os.path.join(os.path.dirname(__file__), 'resources/data.json'))
+> ++            sites = SitesInformation(os.path.join('/share', 'resources/data.json'))
 
-thank you
+I am not sure if that will work when we are in a nix-shell or with home-manager.
