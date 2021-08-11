@@ -1,29 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portmidi: 217 -> 234
-Date: Wed, 11 Aug 2021 22:12:32 +0000
-Message-ID: <133485.c897196099@nixpkgs.nixlore.dev>
-In-Reply-To: <133485@nixpkgs.nixlore.dev>
-References: <133485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.gudhi: init + several dependencies
+Date: Wed, 11 Aug 2021 22:19:03 +0000
+Message-ID: <133539.rc687233520@nixpkgs.nixlore.dev>
+In-Reply-To: <133539.rc687217741@nixpkgs.nixlore.dev>
+References: <133539@nixpkgs.nixlore.dev> <133539.rc687217741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133485#issuecomment-897196099
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539#discussion_r687233520
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macos 10.15:
+> diff --git a/pkgs/development/python-modules/pymanopt/default.nix b/pkgs/development/python-modules/pymanopt/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "pymanopt";
+> +  version = "0.2.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = pname;
+> +    repo = pname;
+> +    rev = "refs/tags/${version}";
 
-```
-builder for '/nix/store/8f0737fwyva2a9p9nfg7zzg6nxl3gsfl-portmidi-234.drv' failed with exit code 1; last 10 log lines:
-  patching file CMakeLists.txt
-  patching file pm_common/CMakeLists.txt
-  patching file pm_dylib/CMakeLists.txt
-  patching file pm_java/CMakeLists.txt
-  applying patch /nix/store/vw57rc6il3gnszrmb9j2gapkl5f3jg8c-remove-darwin-variables.diff
-  patching file CMakeLists.txt
-  patching file pm_common/CMakeLists.txt
-  Hunk #1 FAILED at 22.
-  1 out of 2 hunks FAILED -- saving rejects to file pm_common/CMakeLists.txt.rej
-  patching file pm_dylib/CMakeLists.txt
-```
+Thanks a lot, will fix the packages!
