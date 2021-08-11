@@ -1,42 +1,35 @@
 From: "Tom Repetti" <trepetti@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] svls: 0.1.27 -> 0.1.28
-Date: Wed, 11 Aug 2021 00:20:47 +0000
-Message-ID: <133443.patch.2c94a5efded2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] svls: fix build by reverting to Rust 1.45
+Date: Wed, 11 Aug 2021 00:20:48 +0000
+Message-ID: <133443.patch.96175362e050@nixpkgs.nixlore.dev>
 In-Reply-To: <133443@nixpkgs.nixlore.dev>
 References: <133443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133443/commits/2c94a5efded2cefb181aa0c0746d014d1a7931fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133443/commits/96175362e050a7ca039c0a8dd663906d2bc5ffed
 X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/svls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/svls/default.nix b/pkgs/development/tools/misc/svls/default.nix
-index 13b529147995..b0ab98515d05 100644
---- a/pkgs/development/tools/misc/svls/default.nix
-+++ b/pkgs/development/tools/misc/svls/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svls";
--  version = "0.1.27";
-+  version = "0.1.28";
- 
-   src = fetchFromGitHub {
-     owner = "dalance";
-     repo = "svls";
-     rev = "v${version}";
--    sha256 = "sha256-+/4D0pRZs1Gy6DJnsDZA8wWi1FKhr7gRS0oq1TyWpuE=";
-+    sha256 = "0k3njqdhcbgj6l1rwyk6crylpwzgg70fsh5yfgp4p2zvynw4hrx2";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 440ea81ce2ff..63a8269b3eb5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14334,7 +14334,11 @@ in
+     rustPlatform = rustPackages_1_45.rustPlatform;
    };
  
--  cargoSha256 = "sha256-xkRlUXlkXQwvzIuhExf+tSSBi+8BZv58btvln05UI+k=";
-+  cargoSha256 = "0aj5d0ca70ggiarjkrj4z34zbdpwlhbsssqf3l9ypblqhfvq2wvl";
+-  svls = callPackage ../development/tools/misc/svls { };
++  svls = callPackage ../development/tools/misc/svls {
++    # Version 0.1.28 has a dependency on lexical_core 0.7.4 that will not build with Rust 1.53.
++    # To be fixed in the next release.
++    rustPlatform = rustPackages_1_45.rustPlatform;
++  };
  
-   meta = with lib; {
-     description = "SystemVerilog language server";
+   swarm = callPackage ../development/tools/analysis/swarm { };
+ 
