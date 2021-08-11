@@ -1,27 +1,18 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker: 20.10.7 -> 20.10.8
-Date: Wed, 11 Aug 2021 10:53:30 +0000
-Message-ID: <132717.rc686718909@nixpkgs.nixlore.dev>
-In-Reply-To: <132717.rc686007836@nixpkgs.nixlore.dev>
-References: <132717@nixpkgs.nixlore.dev> <132717.rc686007836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: pam_mkhomedir umask to 0077
+Date: Wed, 11 Aug 2021 11:04:09 +0000
+Message-ID: <133006.c896732739@nixpkgs.nixlore.dev>
+In-Reply-To: <133006@nixpkgs.nixlore.dev>
+References: <133006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132717#discussion_r686718909
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133006#issuecomment-896732739
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/containerd/1.4.nix b/pkgs/applications/virtualization/containerd/1.4.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  nativeBuildInputs = [ go-md2man installShellFiles util-linux ];
-> +
-> +  buildInputs = [ btrfs-progs ];
-> +
-> +  buildFlags = [ "VERSION=v${version}" "REVISION=${src.rev}" ];
-> +
-> +  BUILDTAGS = [ ]
-> +    ++ lib.optional (btrfs-progs == null) "no_btrfs";
+The change LGTM, and I agree it's a good idea to use 0077 by default.
+Or maybe even make an option out of it...
 
-Dropped the conditional.
+The commit message should be split into title+body, though.
