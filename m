@@ -1,29 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "brechtcs" <brechtcs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnbd: 1.9.2 -> 1.9.3
-Date: Wed, 11 Aug 2021 17:08:52 +0000
-Message-ID: <133498.c896999867@nixpkgs.nixlore.dev>
-In-Reply-To: <133498@nixpkgs.nixlore.dev>
-References: <133498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lighttpd: add new mod_authn_* modules
+Date: Wed, 11 Aug 2021 17:15:43 +0000
+Message-ID: <133427.rc687025240@nixpkgs.nixlore.dev>
+In-Reply-To: <133427.rc686336430@nixpkgs.nixlore.dev>
+References: <133427@nixpkgs.nixlore.dev> <133427.rc686336430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133498#issuecomment-896999867
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133427#discussion_r687025240
+X-GitHub-Login: brechtcs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133498` at 8321ff1b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
+> @@ -69,6 +69,6 @@ stdenv.mkDerivation rec {
+>      homepage = "http://www.lighttpd.net/";
+>      license = lib.licenses.bsd3;
+>      platforms = platforms.linux ++ platforms.darwin;
+> -    maintainers = [ maintainers.bjornfor ];
+> +    maintainers = [ maintainers.bjornfor maintainers.brecht ];
 
-  2 packages built successfully:
-
-- libnbd
-- poke
-
---------
-
-Result of `nixpkgs-review pr 133498` at 8321ff1b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- libnbd
-- poke
+Done
