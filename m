@@ -1,45 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.starlette: 0.14.2 -> 0.16.0
-Date: Wed, 11 Aug 2021 14:42:47 +0000
-Message-ID: <133510.c896887844@nixpkgs.nixlore.dev>
-In-Reply-To: <133510@nixpkgs.nixlore.dev>
-References: <133510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] canon-cups-ufr2: deprecate phases
+Date: Wed, 11 Aug 2021 14:43:28 +0000
+Message-ID: <133514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133510#issuecomment-896887844
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133514
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133510` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+#28910
+having the `autoreconfHook` breaks things, so i believe adding `autoconf` and `automake` is desired.
 
-  19 packages failed to build:
+###### Things done
 
-- dyndnsc
-- esphome
-- home-assistant
-- platformio
-- python38Packages.dependency-injector
-- python38Packages.fastapi
-- python38Packages.json-logging
-- python38Packages.slowapi
-- python39Packages.dependency-injector
-- python39Packages.envoy-reader
-- python39Packages.fastapi
-- python39Packages.ha-philipsjs
-- python39Packages.ismartgate
-- python39Packages.json-logging
-- python39Packages.respx
-- python39Packages.slowapi
-- python39Packages.starlette
-- theharvester
-- wapiti
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  5 packages built:
-
-- python38Packages.envoy-reader
-- python38Packages.ha-philipsjs
-- python38Packages.ismartgate
-- python38Packages.respx
-- python38Packages.starlette
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133514
+base-commit: 4b88ab8c5cc3afd36e24224b16740082a91bd3f2
