@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kiyui" <kiyui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbredir: 0.9.0 -> 0.10.0
-Date: Tue, 10 Aug 2021 14:18:09 +0000
-Message-ID: <129318.merged.1628605089@nixpkgs.nixlore.dev>
-In-Reply-To: <129318@nixpkgs.nixlore.dev>
-References: <129318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] protonvpn-gui, protonvpn-cli: init at 1.0.1, 3.7.2
+Date: Wed, 11 Aug 2021 08:29:27 +0000
+Message-ID: <129333.c896618647@nixpkgs.nixlore.dev>
+In-Reply-To: <129333@nixpkgs.nixlore.dev>
+References: <129333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129318
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129333#issuecomment-896618647
+X-GitHub-Login: kiyui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc000ffa21636bb2d47ff275657f407c08d33987.
+Just bumping this, I updated with the [version 1.2.0](https://github.com/ProtonVPN/linux-app/releases/tag/1.2.0) locally and it's working great. Thanks for working on this!
