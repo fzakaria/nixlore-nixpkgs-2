@@ -1,355 +1,195 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/networking: add foo-over-udp endpoint support
-Date: Wed, 11 Aug 2021 10:54:18 +0000
-Message-ID: <133486.patch.0a3c68cadf18@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/networking: support FOU encapsulation for sits
+Date: Wed, 11 Aug 2021 10:54:19 +0000
+Message-ID: <133486.patch.3e444d4022fc@nixpkgs.nixlore.dev>
 In-Reply-To: <133486@nixpkgs.nixlore.dev>
 References: <133486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133486/commits/0a3c68cadf181563c07493e269418b8e01c404a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133486/commits/3e444d4022fc5b996bd1dbd2a88cac637a4414ad
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-allows configuration of foo-over-udp decapsulation endpoints. sadly networkd
-seems to lack the features necessary to support local and peer address
-configuration, so those are only supported when using scripted configuration.
 ---
- .../from_md/release-notes/rl-2111.section.xml | 13 ++++
- .../manual/release-notes/rl-2111.section.md   |  4 ++
- nixos/modules/system/boot/networkd.nix        | 26 +++++++
- .../tasks/network-interfaces-scripted.nix     | 34 +++++++++
- .../tasks/network-interfaces-systemd.nix      | 20 ++++++
- nixos/modules/tasks/network-interfaces.nix    | 69 ++++++++++++++++++-
- nixos/tests/networking.nix                    | 46 +++++++++++++
- 7 files changed, 211 insertions(+), 1 deletion(-)
+ .../from_md/release-notes/rl-2111.section.xml |  6 +++
+ .../manual/release-notes/rl-2111.section.md   |  2 +
+ .../tasks/network-interfaces-scripted.nix     |  7 +++-
+ .../tasks/network-interfaces-systemd.nix      | 12 +++++-
+ nixos/modules/tasks/network-interfaces.nix    | 41 ++++++++++++++++++-
+ nixos/tests/networking.nix                    | 27 ++++++++++--
+ 6 files changed, 89 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index 73baf71f5ef5..c0f407e11a93 100644
+index c0f407e11a93..023f0f57a9b2 100644
 --- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
 +++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -1535,6 +1535,19 @@ Superuser created successfully.
-           release notes</link> for changes and upgrade instructions.
+@@ -1548,6 +1548,12 @@ Superuser created successfully.
+           Foo-over-UDP encapsulations.
          </para>
        </listitem>
 +      <listitem>
 +        <para>
-+          The <literal>systemd.network</literal> module has gained
-+          support for the FooOverUDP link type.
-+        </para>
-+      </listitem>
-+      <listitem>
-+        <para>
-+          The <literal>networking</literal> module has a new
-+          <literal>networking.fooOverUDP</literal> option to configure
-+          Foo-over-UDP encapsulations.
++          <literal>networking.sits</literal> now supports Foo-over-UDP
++          encapsulation.
 +        </para>
 +      </listitem>
      </itemizedlist>
    </section>
  </section>
 diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index b7fa2cf0f254..6dadcde3ccc8 100644
+index 6dadcde3ccc8..658f3b59da67 100644
 --- a/nixos/doc/manual/release-notes/rl-2111.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -443,3 +443,7 @@ In addition to numerous new and upgraded packages, this release has the followin
- - Three new options, [xdg.mime.addedAssociations](#opt-xdg.mime.addedAssociations), [xdg.mime.defaultApplications](#opt-xdg.mime.defaultApplications), and [xdg.mime.removedAssociations](#opt-xdg.mime.removedAssociations) have been added to the [xdg.mime](#opt-xdg.mime.enable) module to allow the configuration of `/etc/xdg/mimeapps.list`.
+@@ -447,3 +447,5 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - The `systemd.network` module has gained support for the FooOverUDP link type.
  
- - Kopia was upgraded from 0.8.x to 0.9.x. Please read the [upstream release notes](https://github.com/kopia/kopia/releases/tag/v0.9.0) for changes and upgrade instructions.
+ - The `networking` module has a new `networking.fooOverUDP` option to configure Foo-over-UDP encapsulations.
 +
-+- The `systemd.network` module has gained support for the FooOverUDP link type.
-+
-+- The `networking` module has a new `networking.fooOverUDP` option to configure Foo-over-UDP encapsulations.
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 51e105bf6276..662dfe2db989 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -250,6 +250,16 @@ let
-         (assertRange "ERSPANIndex" 1 1048575)
-       ];
- 
-+      sectionFooOverUDP = checkUnitConfig "FooOverUDP" [
-+        (assertOnlyFields [
-+          "Port"
-+          "Encapsulation"
-+          "Protocol"
-+        ])
-+        (assertPort "Port")
-+        (assertValueOneOf "Encapsulation" ["FooOverUDP" "GenericUDPEncapsulation"])
-+      ];
-+
-       sectionPeer = checkUnitConfig "Peer" [
-         (assertOnlyFields [
-           "Name"
-@@ -919,6 +929,18 @@ let
-       '';
-     };
- 
-+    fooOverUDPConfig = mkOption {
-+      default = { };
-+      example = { Port = 9001; };
-+      type = types.addCheck (types.attrsOf unitOption) check.netdev.sectionFooOverUDP;
-+      description = ''
-+        Each attribute in this set specifies an option in the
-+        <literal>[FooOverUDP]</literal> section of the unit.  See
-+        <citerefentry><refentrytitle>systemd.netdev</refentrytitle>
-+        <manvolnum>5</manvolnum></citerefentry> for details.
-+      '';
-+    };
-+
-     peerConfig = mkOption {
-       default = {};
-       example = { Name = "veth2"; };
-@@ -1449,6 +1471,10 @@ let
-           [Tunnel]
-           ${attrsToSection def.tunnelConfig}
-         ''
-+        + optionalString (def.fooOverUDPConfig != { }) ''
-+          [FooOverUDP]
-+          ${attrsToSection def.fooOverUDPConfig}
-+        ''
-         + optionalString (def.peerConfig != { }) ''
-           [Peer]
-           ${attrsToSection def.peerConfig}
++- `networking.sits` now supports Foo-over-UDP encapsulation.
 diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index 79624ec7072c..055580e3ea2f 100644
+index 055580e3ea2f..e8e2de090b32 100644
 --- a/nixos/modules/tasks/network-interfaces-scripted.nix
 +++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -466,6 +466,39 @@ let
+@@ -519,7 +519,12 @@ let
+                 ${optionalString (v.remote != null) "remote \"${v.remote}\""} \
+                 ${optionalString (v.local != null) "local \"${v.local}\""} \
+                 ${optionalString (v.ttl != null) "ttl ${toString v.ttl}"} \
+-                ${optionalString (v.dev != null) "dev \"${v.dev}\""}
++                ${optionalString (v.dev != null) "dev \"${v.dev}\""} \
++                ${optionalString (v.encapsulation != null)
++                  "encap ${v.encapsulation.type} encap-dport ${toString v.encapsulation.port} ${
++                    optionalString (v.encapsulation.sourcePort != null)
++                      "encap-sport ${toString v.encapsulation.sourcePort}"
++                  }"}
+               ip link set "${n}" up
              '';
-           });
- 
-+        createFouEncapsulation = n: v: nameValuePair "${n}-fou-encap"
-+          (let
-+            # if we have a device to bind to we can wait for its addresses to be
-+            # configured, otherwise external sequencing is required.
-+            deps = optionals (v.local != null && v.local.dev != null)
-+              (deviceDependency v.local.dev ++ [ "network-addresses-${v.local.dev}.service" ]);
-+            fouSpec = "port ${toString v.port} ${
-+              if v.protocol != null then "ipproto ${toString v.protocol}" else "gue"
-+            } ${
-+              optionalString (v.local != null) "local ${escapeShellArg v.local.address} ${
-+                optionalString (v.local.dev != null) "dev ${escapeShellArg v.local.dev}"
-+              }"
-+            }";
-+          in
-+          { description = "FOU endpoint ${n}";
-+            wantedBy = [ "network-setup.service" (subsystemDevice n) ];
-+            bindsTo = deps;
-+            partOf = [ "network-setup.service" ];
-+            after = [ "network-pre.target" ] ++ deps;
-+            before = [ "network-setup.service" ];
-+            serviceConfig.Type = "oneshot";
-+            serviceConfig.RemainAfterExit = true;
-+            path = [ pkgs.iproute2 ];
-+            script = ''
-+              # always remove previous incarnation since show can't filter
-+              ip fou del ${fouSpec} >/dev/null 2>&1 || true
-+              ip fou add ${fouSpec}
-+            '';
-+            postStop = ''
-+              ip fou del ${fouSpec} || true
-+            '';
-+          });
-+
-         createSitDevice = n: v: nameValuePair "${n}-netdev"
-           (let
-             deps = deviceDependency v.dev;
-@@ -530,6 +563,7 @@ let
-          // mapAttrs' createVswitchDevice cfg.vswitches
-          // mapAttrs' createBondDevice cfg.bonds
-          // mapAttrs' createMacvlanDevice cfg.macvlans
-+         // mapAttrs' createFouEncapsulation cfg.fooOverUDP
-          // mapAttrs' createSitDevice cfg.sits
-          // mapAttrs' createVlanDevice cfg.vlans
-          // {
+             postStop = ''
 diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 225f9dc67fcc..516764b87db6 100644
+index 516764b87db6..ccfd7fd4132b 100644
 --- a/nixos/modules/tasks/network-interfaces-systemd.nix
 +++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -47,6 +47,9 @@ in
-     } ] ++ flip mapAttrsToList cfg.bridges (n: { rstp, ... }: {
-       assertion = !rstp;
-       message = "networking.bridges.${n}.rstp is not supported by networkd.";
-+    }) ++ flip mapAttrsToList cfg.fooOverUDP (n: { local, ... }: {
-+      assertion = local == null;
-+      message = "networking.fooOverUDP.${n}.local is not supported by networkd.";
-     });
- 
-     networking.dhcpcd.enable = mkDefault false;
-@@ -194,6 +197,23 @@ in
-           macvlan = [ name ];
-         } ]);
-       })))
-+      (mkMerge (flip mapAttrsToList cfg.fooOverUDP (name: fou: {
-+        netdevs."40-${name}" = {
-+          netdevConfig = {
-+            Name = name;
-+            Kind = "fou";
-+          };
-+          # unfortunately networkd cannot encode dependencies of netdevs on addresses/routes,
-+          # so we cannot specify Local=, Peer=, PeerPort=. this looks like a missing feature
-+          # in networkd.
-+          fooOverUDPConfig = {
-+            Port = fou.port;
-+            Encapsulation = if fou.protocol != null then "FooOverUDP" else "GenericUDPEncapsulation";
-+          } // (optionalAttrs (fou.protocol != null) {
-+            Protocol = fou.protocol;
-+          });
-+        };
-+      })))
-       (mkMerge (flip mapAttrsToList cfg.sits (name: sit: {
-         netdevs."40-${name}" = {
-           netdevConfig = {
+@@ -227,7 +227,17 @@ in
+               Local = sit.local;
+             }) // (optionalAttrs (sit.ttl != null) {
+               TTL = sit.ttl;
+-            });
++            }) // (optionalAttrs (sit.encapsulation != null) (
++              {
++                FooOverUDP = true;
++                Encapsulation =
++                  if sit.encapsulation.type == "fou"
++                  then "FooOverUDP"
++                  else "GenericUDPEncapsulation";
++                FOUDestinationPort = sit.encapsulation.port;
++              } // (optionalAttrs (sit.encapsulation.sourcePort != null) {
++                FOUSourcePort = sit.encapsulation.sourcePort;
++              })));
+         };
+         networks = mkIf (sit.dev != null) {
+           "40-${sit.dev}" = (mkMerge [ (genericNetwork (mkOverride 999)) {
 diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 313b0fac7dab..a3b41326168a 100644
+index a3b41326168a..4e20ec118464 100644
 --- a/nixos/modules/tasks/network-interfaces.nix
 +++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -10,6 +10,7 @@ let
+@@ -10,7 +10,8 @@ let
    hasVirtuals = any (i: i.virtual) interfaces;
    hasSits = cfg.sits != { };
    hasBonds = cfg.bonds != { };
-+  hasFous = cfg.fooOverUDP != { };
+-  hasFous = cfg.fooOverUDP != { };
++  hasFous = cfg.fooOverUDP != { }
++    || filterAttrs (_: s: s.encapsulation != null) cfg.sits != { };
  
    slaves = concatMap (i: i.interfaces) (attrValues cfg.bonds)
      ++ concatMap (i: i.interfaces) (attrValues cfg.bridges)
-@@ -823,6 +824,71 @@ in
-       });
-     };
+@@ -948,6 +949,44 @@ in
+             '';
+           };
  
-+    networking.fooOverUDP = mkOption {
-+      default = { };
-+      example =
-+        {
-+          primary = { port = 9001; local = { address = "192.0.2.1"; dev = "eth0"; }; };
-+          backup =  { port = 9002; };
-+        };
-+      description = ''
-+        This option allows you to configure Foo Over UDP and Generic UDP Encapsulation
-+        endpoints. See <citerefentry><refentrytitle>ip-fou</refentrytitle>
-+        <manvolnum>8</manvolnum></citerefentry> for details.
-+      '';
-+      type = with types; attrsOf (submodule {
-+        options = {
-+          port = mkOption {
-+            type = port;
-+            description = ''
-+              Local port of the encapsulation UDP socket.
-+            '';
-+          };
-+
-+          protocol = mkOption {
-+            type = nullOr (ints.between 1 255);
-+            default = null;
-+            description = ''
-+              Protocol number of the encapsulated packets. Specifying <literal>null</literal>
-+              (the default) creates a GUE endpoint, specifying a protocol number will create
-+              a FOU endpoint.
-+            '';
-+          };
-+
-+          local = mkOption {
++          encapsulation = with types; mkOption {
 +            type = nullOr (submodule {
 +              options = {
-+                address = mkOption {
-+                  type = types.str;
++                type = mkOption {
++                  type = enum [ "fou" "gue" ];
 +                  description = ''
-+                    Local address to bind to. The address must be available when the FOU
-+                    endpoint is created, using the scripted network setup this can be achieved
-+                    either by setting <literal>dev</literal> or adding dependency information to
-+                    <literal>systemd.services.&lt;name&gt;-fou-encap</literal>; it isn't supported
-+                    when using networkd.
++                    Selects encapsulation type. See
++                    <citerefentry><refentrytitle>ip-link</refentrytitle>
++                    <manvolnum>8</manvolnum></citerefentry> for details.
 +                  '';
 +                };
 +
-+                dev = mkOption {
-+                  type = nullOr str;
-+                  default = null;
-+                  example = "eth0";
++                port = mkOption {
++                  type = port;
++                  example = 9001;
 +                  description = ''
-+                    Network device to bind to.
++                    Destination port for encapsulated packets.
++                  '';
++                };
++
++                sourcePort = mkOption {
++                  type = nullOr types.port;
++                  default = null;
++                  example = 9002;
++                  description = ''
++                    Source port for encapsulated packets. Will be chosen automatically by
++                    the kernel if unset.
 +                  '';
 +                };
 +              };
 +            });
 +            default = null;
-+            example = { address = "203.0.113.22"; };
++            example = { type = "fou"; port = 9001; };
 +            description = ''
-+              Local address (and optionally device) to bind to using the given port.
++              Configures encapsulation in UDP packets.
 +            '';
 +          };
-+        };
-+      });
-+    };
 +
-     networking.sits = mkOption {
-       default = { };
-       example = literalExpression ''
-@@ -1116,7 +1182,8 @@ in
-     boot.kernelModules = [ ]
-       ++ optional hasVirtuals "tun"
-       ++ optional hasSits "sit"
--      ++ optional hasBonds "bonding";
-+      ++ optional hasBonds "bonding"
-+      ++ optional hasFous "fou";
+         };
  
-     boot.extraModprobeConfig =
-       # This setting is intentional as it prevents default bond devices
+       });
 diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-index 8b947ddf0cf4..fdcf67f1126c 100644
+index fdcf67f1126c..647c8942b37d 100644
 --- a/nixos/tests/networking.nix
 +++ b/nixos/tests/networking.nix
-@@ -380,6 +380,52 @@ let
-               router.wait_until_succeeds("ping -c 1 192.168.1.3")
-         '';
-     };
-+    fou = {
-+      name = "foo-over-udp";
-+      nodes.machine = { ... }: {
-+        virtualisation.vlans = [ 1 ];
-+        networking = {
-+          useNetworkd = networkd;
-+          useDHCP = false;
-+          interfaces.eth1.ipv4.addresses = mkOverride 0
-+            [ { address = "192.168.1.1"; prefixLength = 24; } ];
-+          fooOverUDP = {
-+            fou1 = { port = 9001; };
-+            fou2 = { port = 9002; protocol = 41; };
-+            fou3 = mkIf (!networkd)
-+              { port = 9003; local.address = "192.168.1.1"; };
-+            fou4 = mkIf (!networkd)
-+              { port = 9004; local = { address = "192.168.1.1"; dev = "eth1"; }; };
-+          };
-+        };
-+        systemd.services = {
-+          fou3-fou-encap.after = optional (!networkd) "network-addresses-eth1.service";
-+        };
-+      };
-+      testScript = { ... }:
-+        ''
-+          import json
-+
-+          machine.wait_for_unit("network.target")
-+          fous = json.loads(machine.succeed("ip -json fou show"))
-+          assert {"port": 9001, "gue": None, "family": "inet"} in fous, "fou1 exists"
-+          assert {"port": 9002, "ipproto": 41, "family": "inet"} in fous, "fou2 exists"
-+        '' + optionalString (!networkd) ''
-+          assert {
-+              "port": 9003,
-+              "gue": None,
-+              "family": "inet",
-+              "local": "192.168.1.1",
-+          } in fous, "fou3 exists"
-+          assert {
-+              "port": 9004,
-+              "gue": None,
-+              "family": "inet",
-+              "local": "192.168.1.1",
-+              "dev": "eth1",
-+          } in fous, "fou4 exists"
-+        '';
-+    };
-     sit = let
-       node = { address4, remote, address6 }: { pkgs, ... }: with pkgs.lib; {
+@@ -431,7 +431,6 @@ let
          virtualisation.vlans = [ 1 ];
+         networking = {
+           useNetworkd = networkd;
+-          firewall.enable = false;
+           useDHCP = false;
+           sits.sit = {
+             inherit remote;
+@@ -446,8 +445,30 @@ let
+       };
+     in {
+       name = "Sit";
+-      nodes.client1 = node { address4 = "192.168.1.1"; remote = "192.168.1.2"; address6 = "fc00::1"; };
+-      nodes.client2 = node { address4 = "192.168.1.2"; remote = "192.168.1.1"; address6 = "fc00::2"; };
++      # note on firewalling: the two nodes are explicitly asymmetric.
++      # client1 sends SIT packets in UDP, but accepts only proto-41 incoming.
++      # client2 does the reverse, sending in proto-41 and accepting only UDP incoming.
++      # that way we'll notice when either SIT itself or FOU breaks.
++      nodes.client1 = args@{ pkgs, ... }:
++        mkMerge [
++          (node { address4 = "192.168.1.1"; remote = "192.168.1.2"; address6 = "fc00::1"; } args)
++          {
++            networking = {
++              firewall.extraCommands = "iptables -A INPUT -p 41 -j ACCEPT";
++              sits.sit.encapsulation = { type = "fou"; port = 9001; };
++            };
++          }
++        ];
++      nodes.client2 = args@{ pkgs, ... }:
++        mkMerge [
++          (node { address4 = "192.168.1.2"; remote = "192.168.1.1"; address6 = "fc00::2"; } args)
++          {
++            networking = {
++              firewall.allowedUDPPorts = [ 9001 ];
++              fooOverUDP.fou1 = { port = 9001; protocol = 41; };
++            };
++          }
++        ];
+       testScript = { ... }:
+         ''
+           start_all()
