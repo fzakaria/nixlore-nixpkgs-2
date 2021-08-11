@@ -1,27 +1,37 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.gudhi: init + several dependencies
-Date: Wed, 11 Aug 2021 22:19:03 +0000
-Message-ID: <133539.rc687233520@nixpkgs.nixlore.dev>
-In-Reply-To: <133539.rc687217741@nixpkgs.nixlore.dev>
-References: <133539@nixpkgs.nixlore.dev> <133539.rc687217741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luarocks: 3.2.1 -> 3.7.0
+Date: Wed, 11 Aug 2021 22:35:17 +0000
+Message-ID: <133553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539#discussion_r687233520
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133553
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymanopt/default.nix b/pkgs/development/python-modules/pymanopt/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "pymanopt";
-> +  version = "0.2.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = pname;
-> +    repo = pname;
-> +    rev = "refs/tags/${version}";
+I want to update luarocks-nix
 
-Thanks a lot, will fix the packages!
+TODO: remove the darwin patch if the new version  works without it
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133553
+base-commit: 4b88ab8c5cc3afd36e24224b16740082a91bd3f2
