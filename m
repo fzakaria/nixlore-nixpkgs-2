@@ -1,38 +1,39 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptpad: add meta longDescription and mainProgram
-Date: Wed, 11 Aug 2021 21:08:28 +0000
-Message-ID: <133546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptpad: add meta longDescription and mainProgram
+Date: Wed, 11 Aug 2021 21:08:29 +0000
+Message-ID: <133546.patch.593dba2496e6@nixpkgs.nixlore.dev>
+In-Reply-To: <133546@nixpkgs.nixlore.dev>
+References: <133546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133546/commits/593dba2496e6dba2d1692e8dff08bacaa611ac92
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-followup of https://github.com/NixOS/nixpkgs/pull/133202
-
-see https://github.com/ngi-nix/ngi/issues/43
-
-###### Things done
-added attributes `meta.longDescription` and `meta.mainProgram`
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133546
-base-commit: d9fd066b882ab6826609ccec86404cd0eac12411
+ pkgs/servers/web-apps/cryptpad/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/web-apps/cryptpad/default.nix b/pkgs/servers/web-apps/cryptpad/default.nix
+index 3cb15c1e9765..4e8daf38453c 100644
+--- a/pkgs/servers/web-apps/cryptpad/default.nix
++++ b/pkgs/servers/web-apps/cryptpad/default.nix
+@@ -75,7 +75,15 @@ let
+       chmod +x $out/bin/cryptpad
+     '';
+ 
+-    meta.maintainers = with lib.maintainers; [ davhau ];
++    meta = {
++      longDescription = ''
++        CryptPad is a collaboration suite that is end-to-end-encrypted and open-source.
++        It is built to enable collaboration, synchronizing changes to documents in real time.
++        Because all data is encrypted, the service and its administrators have no way of seeing the content being edited and stored.
++      '';
++      maintainers = with lib.maintainers; [ davhau ];
++      mainProgram = "cryptpad";
++    };
+ 
+   };
+ in
