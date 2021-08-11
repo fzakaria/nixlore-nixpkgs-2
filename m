@@ -1,15 +1,35 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opening an editor window for replying to a message in Evolution mail reboots my machine
-Date: Wed, 11 Aug 2021 09:36:11 +0000
-Message-ID: <133414.c896671630@nixpkgs.nixlore.dev>
-In-Reply-To: <133414@nixpkgs.nixlore.dev>
-References: <133414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hydra-unstable: add missing perl deps
+Date: Wed, 11 Aug 2021 09:40:19 +0000
+Message-ID: <133482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133414#issuecomment-896671630
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133482
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After removing `"intel"` from `services.xserver.videoDrivers`, and also `pkgs.vaapiIntel` and `pkgs.intel-ocl` from `hardware.opengl.extraPackages`, i could not reproduce the issue.
+###### Motivation for this change
+
+Follow-up for #132739.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133482
+base-commit: 32cdb3956c54d34a46e0b18c50c98048aefbddba
