@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-bindgen: use a better drv name for fakeRustup
-Date: Wed, 11 Aug 2021 10:41:49 +0000
-Message-ID: <132545.c896713262@nixpkgs.nixlore.dev>
-In-Reply-To: <132545@nixpkgs.nixlore.dev>
-References: <132545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sweethome3d: 6.5.2 -> 6.6
+Date: Wed, 11 Aug 2021 10:52:16 +0000
+Message-ID: <132308.merged.1628679136@nixpkgs.nixlore.dev>
+In-Reply-To: <132308@nixpkgs.nixlore.dev>
+References: <132308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132545#issuecomment-896713262
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132308
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ralith would you mind taking another look at this please?
+Merged into master as 0068900832a1c944eee809a823f16e2ad18d0465.
