@@ -1,68 +1,43 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] emscripten: 2.0.10 -> 2.0.26
-Date: Wed, 11 Aug 2021 03:40:17 +0000
-Message-ID: <133217.c896475079@nixpkgs.nixlore.dev>
-In-Reply-To: <133217@nixpkgs.nixlore.dev>
-References: <133217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yfinance: 0.1.61 -> 0.1.63
+Date: Wed, 11 Aug 2021 03:47:14 +0000
+Message-ID: <133423.c896476969@nixpkgs.nixlore.dev>
+In-Reply-To: <133423@nixpkgs.nixlore.dev>
+References: <133423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217#issuecomment-896475079
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133423#issuecomment-896476969
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133217` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 133423` at 652340f7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages marked as broken and skipped:
+  6 packages built successfully:
 
-- fast-cli
-- pdal
-- puppeteer-cli
-- python38Packages.tiledb
-- python39Packages.tiledb
-- zig
+- python38Packages.qiskit
+- python38Packages.qiskit-aqua
+- python38Packages.yfinance
+- python39Packages.qiskit
+- python39Packages.qiskit-aqua
+- python39Packages.yfinance
 
-  11 packages failed to build:
+--------
 
-- emscripten
-- lld_13 (llvmPackages_13.lld)
-- lldb_13 (llvmPackages_13.lldb)
-- llvmPackages_13.clang (llvmPackages_13.libcxxClang)
-- llvmPackages_13.clangNoLibc
-- llvmPackages_13.clangNoLibcxx
-- llvmPackages_13.clangUseLLVM
-- llvmPackages_13.compiler-rt (llvmPackages_13.compiler-rt-libc ,llvmPackages_13.compiler-rt-no-libc)
-- llvmPackages_13.stdenv (llvmPackages_13.libcxxStdenv)
-- llvmPackages_13.libstdcxxClang
-- llvmPackages_13.libunwind
+Result of `nixpkgs-review pr 133423` at 652340f7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  27 packages built:
+  4 packages failed to build:
 
-- bat-extras.prettybat
-- binaryen
-- ccls
-- clang-analyzer
-- clang-tools
-- clang_12 (llvmPackages_12.clang ,llvmPackages_12.libcxxClang ,llvmPackages_latest.clang ,llvmPackages_latest.libcxxClang)
-- include-what-you-use
-- lldb (lldb_12 ,llvmPackages_12.lldb ,llvmPackages_latest.lldb)
-- llvmPackages_12.clang-manpages (llvmPackages_latest.clang-manpages)
-- llvmPackages_12.libclang (llvmPackages_12.clang-unwrapped ,llvmPackages_latest.clang-unwrapped ,llvmPackages_latest.libclang)
-- llvmPackages_12.clangNoCompilerRt (llvmPackages_latest.clangNoCompilerRt)
-- llvmPackages_12.clangNoCompilerRtWithLibc (llvmPackages_latest.clangNoCompilerRtWithLibc)
-- llvmPackages_12.clangNoLibc (llvmPackages_latest.clangNoLibc)
-- llvmPackages_12.clangNoLibcxx (llvmPackages_latest.clangNoLibcxx)
-- llvmPackages_12.clangUseLLVM (llvmPackages_latest.clangUseLLVM)
-- llvmPackages_12.stdenv (llvmPackages_12.libcxxStdenv ,llvmPackages_latest.libcxxStdenv ,llvmPackages_latest.stdenv)
-- llvmPackages_12.libstdcxxClang (llvmPackages_latest.libstdcxxClang)
-- llvmPackages_13.clang-manpages
-- llvmPackages_13.libclang (llvmPackages_13.clang-unwrapped)
-- llvmPackages_13.clangNoCompilerRt
-- llvmPackages_13.clangNoCompilerRtWithLibc
-- llvm_13 (llvmPackages_13.llvm)
-- llvmPackages_13.llvm-manpages
-- llvmPackages_13.openmp
-- rust-bindgen
-- tiledb
-- vscode-extensions.vadimcn.vscode-lldb
+- python38Packages.qiskit <https://gist.github.com/b7ed3eb58709435c8cfda815e1f966ad>
+- python38Packages.qiskit-aqua <https://gist.github.com/78fe9e1e85a8946b12224984a80d3a06>
+- python39Packages.qiskit <https://gist.github.com/0f84e91f2fb048917562ff2b54c6b7b4>
+- python39Packages.qiskit-aqua <https://gist.github.com/514a7d1caacc2bf43991727dbcbb8db2>
+
+  2 packages built successfully:
+
+- python38Packages.yfinance
+- python39Packages.yfinance
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
