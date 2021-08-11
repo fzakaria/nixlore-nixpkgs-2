@@ -1,34 +1,54 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tts: 0.1.3 -> 0.2.0
-Date: Wed, 11 Aug 2021 12:53:42 +0000
-Message-ID: <133500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tts: 0.1.3 -> 0.2.0
+Date: Wed, 11 Aug 2021 12:53:43 +0000
+Message-ID: <133500.patch.394c34d7bba8@nixpkgs.nixlore.dev>
+In-Reply-To: <133500@nixpkgs.nixlore.dev>
+References: <133500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133500/commits/394c34d7bba86338a6b9e958352742561208994d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/coqui-ai/TTS/releases/tag/v0.2.0
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133500
-base-commit: 911b8a569cd44d3e3f2e8c39f5e1162506e7941c
+ pkgs/tools/audio/tts/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
+index bb5eda93a59b..dfc5f6646456 100644
+--- a/pkgs/tools/audio/tts/default.nix
++++ b/pkgs/tools/audio/tts/default.nix
+@@ -16,13 +16,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "tts";
+-  version = "0.1.3";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "coqui-ai";
+     repo = "TTS";
+     rev = "v${version}";
+-    sha256 = "0akhiaaqz53bf5zyps3vgjifmgh5wvcc9r4lrq9hmj3dds03vkjq";
++    sha256 = "sha256-FlxR1bPkUZT3SPuWiK0oAuI9dKfurEZurB0NhyDgOyY=";
+   };
+ 
+   postPatch = ''
+@@ -40,6 +40,7 @@ python3.pkgs.buildPythonApplication rec {
+     anyascii
+     coqpit
+     flask
++    fsspec
+     gruut
+     gdown
+     inflect
+@@ -104,6 +105,7 @@ python3.pkgs.buildPythonApplication rec {
+     "tests/vocoder_tests/test_vocoder_tf_melgan_generator.py"
+     "tests/tts_tests/test_tacotron2_tf_model.py"
+     # RuntimeError: fft: ATen not compiled with MKL support
++    "tests/tts_tests/test_vits_train.py"
+     "tests/vocoder_tests/test_fullband_melgan_train.py"
+     "tests/vocoder_tests/test_hifigan_train.py"
+     "tests/vocoder_tests/test_melgan_train.py"
