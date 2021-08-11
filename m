@@ -1,87 +1,34 @@
-From: "Justinas Stankevicius" <justinas@justinas.org>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teleport: 6.2.8 -> 7.0.0
-Date: Wed, 11 Aug 2021 13:11:51 +0000
-Message-ID: <133503.patch.27f21204507d@nixpkgs.nixlore.dev>
-In-Reply-To: <133503@nixpkgs.nixlore.dev>
-References: <133503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: Added checks for new addon behaviour since v91
+Date: Wed, 11 Aug 2021 13:15:08 +0000
+Message-ID: <133504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133503/commits/27f21204507da2e2f3680eca82edf2415ad59f4c
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133504
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/teleport/default.nix | 31 ++++++++++---------------------
- 1 file changed, 10 insertions(+), 21 deletions(-)
+###### Motivation for this change
+Firefox v91 does not support addons with invalid signature anymore. Firefox ESR needs to be used for nix addon support.
 
-diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-index 57866388b465..fc5910a1ae53 100644
---- a/pkgs/servers/teleport/default.nix
-+++ b/pkgs/servers/teleport/default.nix
-@@ -4,26 +4,26 @@ let
-   webassets = fetchFromGitHub {
-     owner = "gravitational";
-     repo = "webassets";
--    rev = "c63397375632f1a4323918dde78334472f3ffbb9";
--    sha256 = "sha256-6YKk0G3s+35PRsUBkKgu/tNoSSwjJ5bTn8DACF4gYr4=";
-+    rev = "2891baa0de7283f61c08ff2fa4494e53f9d4afc1";
-+    sha256 = "sha256-AvhCOLa+mgty9METlOCARlUOEDMAW6Kk1esSmBbVcok=";
-   };
- in
--
- buildGoModule rec {
-   pname = "teleport";
--  version = "6.2.8";
-+  version = "7.0.0";
- 
-   # This repo has a private submodule "e" which fetchgit cannot handle without failing.
-   src = fetchFromGitHub {
-     owner = "gravitational";
-     repo = "teleport";
-     rev = "v${version}";
--    sha256 = "sha256-TVjdz97CUXBKCQh9bYrvtcH4StblBMsXiQ9Gix/NIm4=";
-+    sha256 = "sha256-2GQ3IP5jfT6vSni5hfDex09wXrnUmTpcvH2S6zc399I=";
-   };
- 
-   vendorSha256 = null;
- 
-   subPackages = [ "tool/tctl" "tool/teleport" "tool/tsh" ];
-+  tags = [ "webassets_embed" ];
- 
-   nativeBuildInputs = [ zip makeWrapper ];
- 
-@@ -34,27 +34,16 @@ buildGoModule rec {
-     ./test.patch
-   ];
- 
--  postBuild = ''
--    pushd .
-+  # Reduce closure size for client machines
-+  outputs = [ "out" "client" ];
-+
-+  preBuild = ''
-     mkdir -p build
-     echo "making webassets"
-     cp -r ${webassets}/* webassets/
--    make build/webassets.zip
--    cat build/webassets.zip >> $NIX_BUILD_TOP/go/bin/teleport
--    rm -fr build/webassets.zip
--    cd $NIX_BUILD_TOP/go/bin
--    zip -q -A teleport
--    popd
-+    make lib/web/build/webassets.zip
-   '';
- 
--  # Do not strip the embedded web assets
--  dontStrip = true;
--
--  # Reduce closure size for client machines
--  outputs = [ "out" "client" ];
--
--  buildTargets = [ "full" ];
--
-   preCheck = ''
-     export HOME=$(mktemp -d)
-   '';
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133504
+base-commit: 039d86bb111c602f3e05338d796622de6ac48187
