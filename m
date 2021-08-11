@@ -1,35 +1,46 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.opensimplex: remove unneeded dependencies
-Date: Wed, 11 Aug 2021 04:37:23 +0000
-Message-ID: <133451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.opensimplex: remove unneeded dependencies
+Date: Wed, 11 Aug 2021 04:37:24 +0000
+Message-ID: <133451.patch.74521637c720@nixpkgs.nixlore.dev>
+In-Reply-To: <133451@nixpkgs.nixlore.dev>
+References: <133451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133451/commits/74521637c7208d7e494912515386bd3cebe53409
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Removes unnecessary dev dependencies that were mistakenly added to the check phase. Those dependencies were causing the build to fail on aarch64-darwin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133451
-base-commit: 6b9dc66a14e3e9aaf927d8071388043e98a5aa9e
+ pkgs/development/python-modules/opensimplex/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opensimplex/default.nix b/pkgs/development/python-modules/opensimplex/default.nix
+index d95aa846965d..6832266b87ad 100644
+--- a/pkgs/development/python-modules/opensimplex/default.nix
++++ b/pkgs/development/python-modules/opensimplex/default.nix
+@@ -1,10 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, autopep8
+ , nose
+-, pycodestyle
+-, twine
+ }:
+ 
+ buildPythonPackage rec {
+@@ -18,10 +15,11 @@ buildPythonPackage rec {
+     sha256 = "idF5JQGnAye6z3c3YU9rsHaebB3rlHJfA8vSpjDnFeM=";
+   };
+ 
+-  checkInputs = [ autopep8 nose pycodestyle twine ];
++  checkInputs = [ nose ];
+   checkPhase = ''
+     nosetests tests/
+   '';
++  pythonImportsCheck = [ "opensimplex" ];
+ 
+   meta = with lib; {
+     description = "OpenSimplex Noise functions for 2D, 3D and 4D";
