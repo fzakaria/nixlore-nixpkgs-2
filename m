@@ -1,35 +1,38 @@
-From: "robertodr" <robertodr@users.noreply.github.com>
+From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] betterlockscreen: 4.0.0 -> 4.0.1
-Date: Wed, 11 Aug 2021 07:25:48 +0000
-Message-ID: <133472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betterlockscreen: 4.0.0 -> 4.0.1
+Date: Wed, 11 Aug 2021 07:25:49 +0000
+Message-ID: <133472.patch.82358d47b0dd@nixpkgs.nixlore.dev>
+In-Reply-To: <133472@nixpkgs.nixlore.dev>
+References: <133472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133472/commits/82358d47b0dde2d838832c5f176c5b3584a10506
 X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bugfix release of [`betterlockscreen`](https://github.com/pavanjadhaw/betterlockscreen/releases/tag/v4.0.1)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133472
-base-commit: cf427857a50390b17c382c75a0aa147ec297f48a
+ pkgs/misc/screensavers/betterlockscreen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/screensavers/betterlockscreen/default.nix b/pkgs/misc/screensavers/betterlockscreen/default.nix
+index b7f8ce99b533..e449de9ca255 100644
+--- a/pkgs/misc/screensavers/betterlockscreen/default.nix
++++ b/pkgs/misc/screensavers/betterlockscreen/default.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "betterlockscreen";
+-  version = "4.0.0";
++  version = "4.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "pavanjadhaw";
+     repo = "betterlockscreen";
+     rev = "v${version}";
+-    sha256 = "1ha1yddrcmbsdljdg3gn7i42csbw8h3zgf4i3mcsmbz8nsvc2wdc";
++    sha256 = "sha256-eteuNEGc1BOlYgV7/hwe7z4zqqs/6EJzB88126U1jiU=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
