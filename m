@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exoscale-cli: 1.39.0 -> 1.40.0
-Date: Wed, 11 Aug 2021 07:51:25 +0000
-Message-ID: <133475.patch.a5a771c88142@nixpkgs.nixlore.dev>
-In-Reply-To: <133475@nixpkgs.nixlore.dev>
-References: <133475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archivebox: init at 0.6.2
+Date: Wed, 11 Aug 2021 07:56:09 +0000
+Message-ID: <133476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133475/commits/a5a771c88142242ecd1b6a9019e3130da6bf3a15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133476
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/exoscale-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-index 7ad304519693..902521743442 100644
---- a/pkgs/tools/admin/exoscale-cli/default.nix
-+++ b/pkgs/tools/admin/exoscale-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "exoscale-cli";
--  version = "1.39.0";
-+  version = "1.40.0";
- 
-   src = fetchFromGitHub {
-     owner  = "exoscale";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "sha256-tCvncpD89OYTWW83pScSZqpoxoactARAZDRfEoPaqsc=";
-+    sha256 = "sha256-zhVG9mtkW0avMTtSnJ36qkxuy4SiiAENrKZqE5mXvaA=";
-   };
- 
-   goPackagePath = "github.com/exoscale/cli";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133476
+base-commit: 0ac49d7c7b5625a2554f393ddfba72128c8f0f5d
