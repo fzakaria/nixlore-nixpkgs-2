@@ -1,55 +1,102 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwupd: 1.5.7 -> 1.5.12
-Date: Wed, 11 Aug 2021 16:28:46 +0000
-Message-ID: <133524.patch.2f24078a0135@nixpkgs.nixlore.dev>
-In-Reply-To: <133524@nixpkgs.nixlore.dev>
-References: <133524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portmidi: 217 -> 234
+Date: Wed, 11 Aug 2021 16:28:48 +0000
+Message-ID: <133485.c896971991@nixpkgs.nixlore.dev>
+In-Reply-To: <133485@nixpkgs.nixlore.dev>
+References: <133485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133524/commits/2f24078a0135b050bc187c3d9cef630c0731db29
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133485#issuecomment-896971991
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/fwupd/fwupd/releases/tag/1.5.8
-- https://github.com/fwupd/fwupd/releases/tag/1.5.9
-- https://github.com/fwupd/fwupd/releases/tag/1.5.10
-- https://github.com/fwupd/fwupd/releases/tag/1.5.11
-- https://github.com/fwupd/fwupd/releases/tag/1.5.12
+Result of `nixpkgs-review pr 133485` at e9597a06 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 2f3e3c788e071ec3c8b3b7e743f07b453248803e)
----
- pkgs/os-specific/linux/firmware/fwupd/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+  1 package marked as broken and skipped:
 
-diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-index 24e23f2b7e97..4f3c3a79f5b0 100644
---- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-@@ -91,7 +91,7 @@ let
- 
-   self = stdenv.mkDerivation rec {
-     pname = "fwupd";
--    version = "1.5.7";
-+    version = "1.5.12";
- 
-     # libfwupd goes to lib
-     # daemon, plug-ins and libfwupdplugin go to out
-@@ -100,7 +100,7 @@ let
- 
-     src = fetchurl {
-       url = "https://people.freedesktop.org/~hughsient/releases/fwupd-${version}.tar.xz";
--      sha256 = "16isrrv6zhdgccbfnz7km5g1cnvfnip7aiidkfhf5dlnrnyb2sxh";
-+      sha256 = "sha256-BluwLlm6s/2H/USARQpAvDR0+X8WP/q0h8VvxA6Qftc=";
-     };
- 
-     patches = [
-@@ -296,7 +296,6 @@ let
-         "fwupd/thunderbolt.conf"
-         "fwupd/upower.conf"
-         "fwupd/uefi_capsule.conf"
--        "pki/fwupd/GPG-KEY-Hughski-Limited"
-         "pki/fwupd/GPG-KEY-Linux-Foundation-Firmware"
-         "pki/fwupd/GPG-KEY-Linux-Vendor-Firmware-Service"
-         "pki/fwupd/LVFS-CA.pem"
+- impressive
+
+  3 packages failed to build:
+
+- purePackages.midi <https://gist.github.com/897644f97a3533abf1f0f6e47905ce50>
+- python38Packages.rl-coach <https://gist.github.com/10e8ede7175a474a1a6aa7b705f436c6>
+- python39Packages.rl-coach <https://gist.github.com/14bf1ffe02b5384a2b94527aed72689b>
+
+  1 package skipped due to time constraints:
+
+- musescore
+
+  21 packages built successfully:
+
+- _20kly
+- cantoolz
+- denemo
+- endgame-singularity
+- frescobaldi
+- gnome.aisleriot
+- lenmus
+- mixxx
+- orca-c
+- portmidi
+- pysolfc
+- python38Packages.mido
+- python38Packages.pygame
+- python38Packages.pygame-gui
+- python38Packages.pytmx
+- python39Packages.mido
+- python39Packages.pygame
+- python39Packages.pygame-gui
+- python39Packages.pytmx
+- video2midi
+- xjadeo
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 133485` at 677f1be5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- impressive
+
+  4 packages failed to build:
+
+- lenmus <https://gist.github.com/96944bbbe4ca3392b0348ce2969acd52>
+- purePackages.midi <https://gist.github.com/495657233f06f642f6df99aff03adcdc>
+- python38Packages.rl-coach <https://gist.github.com/39f9d1a438280acdaa4a8ceb21e845c7>
+- python39Packages.rl-coach <https://gist.github.com/81368acd6181ce425295aeaef5396a86>
+
+  2 packages skipped due to time constraints:
+
+- mixxx
+- musescore
+
+  20 packages built successfully:
+
+- _20kly
+- brutalmaze
+- cantoolz
+- denemo
+- endgame-singularity
+- frescobaldi
+- gnome.aisleriot
+- orca-c
+- portmidi
+- pysolfc
+- python38Packages.mido
+- python38Packages.pygame
+- python38Packages.pygame-gui
+- python38Packages.pytmx
+- python39Packages.mido
+- python39Packages.pygame
+- python39Packages.pygame-gui
+- python39Packages.pytmx
+- video2midi
+- xjadeo
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
