@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] clojure: fix clj script
-Date: Wed, 11 Aug 2021 11:47:05 +0000
-Message-ID: <133493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clojure: fix clj script
+Date: Wed, 11 Aug 2021 11:47:06 +0000
+Message-ID: <133493.patch.5b0ee956c6c3@nixpkgs.nixlore.dev>
+In-Reply-To: <133493@nixpkgs.nixlore.dev>
+References: <133493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133493/commits/5b0ee956c6c3ca579ff1ebedf825e4a50eadd63b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,19 @@ Content-Transfer-Encoding: 8bit
 At some point the clj script stopped just calling clojure, but instead
 $bin_dir/clojure. As a result we now need to additionally substitute
 BINDIR in the clj script.
-
-Thanks to @leahneukirchen for pointing this out.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133493
-base-commit: 2d6ab6c6b92f7aaf8bc53baba9754b9bfdce56f2
+ pkgs/development/interpreters/clojure/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+index c7608ae02779..008885d37d3d 100644
+--- a/pkgs/development/interpreters/clojure/default.nix
++++ b/pkgs/development/interpreters/clojure/default.nix
+@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
+ 
+       echo "Installing clojure and clj into $bin_dir"
+       substituteInPlace clojure --replace PREFIX $out
++      substituteInPlace clj --replace BINDIR $bin_dir
+       install -Dm755 clojure "$bin_dir/clojure"
+       install -Dm755 clj "$bin_dir/clj"
+ 
