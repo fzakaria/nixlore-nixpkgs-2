@@ -1,63 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.12.2 -> 1.13.0
-Date: Tue, 10 Aug 2021 23:59:57 +0000
-Message-ID: <133442.patch.e8f74e79261f@nixpkgs.nixlore.dev>
-In-Reply-To: <133442@nixpkgs.nixlore.dev>
-References: <133442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squeak: 4.10.2.2614 -> 5.3-19459
+Date: Wed, 11 Aug 2021 00:11:36 +0000
+Message-ID: <133310.rc686401953@nixpkgs.nixlore.dev>
+In-Reply-To: <133310.rc686075788@nixpkgs.nixlore.dev>
+References: <133310@nixpkgs.nixlore.dev> <133310.rc686075788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133442/commits/e8f74e79261f8b760a6ead718032aec091552f61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133310#discussion_r686401953
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix     |  6 +++---
- pkgs/development/web/deno/librusty_v8.nix | 10 +++++-----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/compilers/squeak/default.nix b/pkgs/development/compilers/squeak/default.nix
+> @@ -1,33 +1,195 @@
+> [...]
+> +, autoconf, automake, autoreconfHook, bash, clang, dos2unix, file, gzip, perl
+> +, pkg-config
+> +, alsaLib, coreutils, freetype, glib, glibc, gnugrep, libpulseaudio, libtool
+> +, libuuid, openssl, pango, xorg
+> +, squeakImageVersion ? null, squeakImageHash ? null
+> +, squeakSourcesHash ? null, squeakSourcesVersion ? null, squeakVersion ? null
+> +, squeakVmVersion ? null, squeakVmVersionRelease ? null
+> +, squeakVmCommitHash ? null, squeakVmCommitHashHash ? null
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 308cf7b8f54f..a6c879f77fea 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -17,15 +17,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.12.2";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xIFJv/roTD7sq7vCy4JDwe8gYDMuZd34vyjS08xeijI=";
-+    sha256 = "sha256-iSL9YAcYdeZ9E5diAJG1oHzujPmfblOvheewOu9QIu8=";
-   };
--  cargoSha256 = "sha256-aETAFh5yTE+ZonDC0ITdaZ2YN3/SpYROsXP47aNEICE=";
-+  cargoSha256 = "sha256-1aibJwZ3o3bU5PWPVPBsRpjGo4JgOsNAgnPVAk1ZQHE=";
- 
-   # Install completions post-install
-   nativeBuildInputs = [ installShellFiles ];
-diff --git a/pkgs/development/web/deno/librusty_v8.nix b/pkgs/development/web/deno/librusty_v8.nix
-index a85d2bf76f2d..15c20cf4d768 100644
---- a/pkgs/development/web/deno/librusty_v8.nix
-+++ b/pkgs/development/web/deno/librusty_v8.nix
-@@ -11,11 +11,11 @@ let
-   };
- in
- fetch_librusty_v8 {
--  version = "0.25.3";
-+  version = "0.26.0";
-   shas = {
--    x86_64-linux = "sha256-Z3lEJT3QVhP8PoDiM6Fw0sm5rXWvasBqASBO5tZA5zM=";
--    aarch64-linux = "sha256-pbcd1zV7IIEqCIp8vsRiO0KBGrOv52SvMZ4gthxuN/I=";
--    x86_64-darwin = "sha256-BwYdgd1kK8EQFfDc9RgtNvwvx7agt9hYNVmBGwHoqz0=";
--    aarch64-darwin = "sha256-/RHeNuR7VjhfwdjZXWMMX3UnweAjJblSCUq9eIwGvWc=";
-+    x86_64-linux = "sha256-eYvfsgkLuV//4NmnxTNgB5vGoQ2JdSpXwF34d1kNxBw=";
-+    aarch64-linux = "sha256-t+0/bJI4q2XElYz398aig/widJEOAascOmv4qnnKMQY=";
-+    x86_64-darwin = "sha256-lYJcx5Oe/nuF3l5coH4WIMbBbiFMwxNWlIYojrdiJfI=";
-+    aarch64-darwin = "sha256-5blisZ4Z/f68fZg7aDr5WK4MNvL5IRZZSJrvFb9N5oY=";
-   };
- }
+> This is the sanest way I could think of to not make version overrides require copying & pasting this source into a new expression.
+
+you could put the "builder" in a separate nix file
