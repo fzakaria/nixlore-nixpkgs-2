@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: 2.4pre20210707_02dd6bb -> 2.4pre20210802_47e96bb
-Date: Wed, 11 Aug 2021 06:14:48 +0000
-Message-ID: <132739.merged.1628662488@nixpkgs.nixlore.dev>
-In-Reply-To: <132739@nixpkgs.nixlore.dev>
-References: <132739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs: Propagate overriden scope to emacs package in set
+Date: Wed, 11 Aug 2021 06:46:03 +0000
+Message-ID: <132674.rc686544054@nixpkgs.nixlore.dev>
+In-Reply-To: <132674.rc684859053@nixpkgs.nixlore.dev>
+References: <132674@nixpkgs.nixlore.dev> <132674.rc684859053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132739
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132674#discussion_r686544054
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 247b53f48491cdebded4ead91d0a0863961b92d3.
+> diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+> @@ -71,7 +76,12 @@ in makeScope pkgs'.newScope (self: makeOverridable ({
+> [...]
+>    // {
+>  
+> -    inherit emacs;
+> +    # Propagate overriden scope
+> +    emacs = emacs'.overrideAttrs(old: {
+> +      passthru = old.passthru // {
+> +        pkgs = dontRecurseIntoAttrs self;
+> +      };
+
+This also breaks the emacs-overlay.
