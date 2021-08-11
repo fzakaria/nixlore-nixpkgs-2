@@ -1,17 +1,21 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: Replace package without rebuilding world
-Date: Wed, 11 Aug 2021 02:28:30 +0000
-Message-ID: <132749.c896451429@nixpkgs.nixlore.dev>
-In-Reply-To: <132749@nixpkgs.nixlore.dev>
-References: <132749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixUnstable: 2.4pre20210707_02dd6bb -> 2.4pre20210802_47e96bb
+Date: Wed, 11 Aug 2021 02:56:10 +0000
+Message-ID: <132739.c896460450@nixpkgs.nixlore.dev>
+In-Reply-To: <132739@nixpkgs.nixlore.dev>
+References: <132739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132749#issuecomment-896451429
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132739#issuecomment-896460450
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bergkvist I'm not familiar with this field, but the beta-stage "Content-Addressed Nix" might be interesting to you.
+Result of `nixpkgs-review pr 132739` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/content-addressed-nix-call-for-testers/12881
+  3 packages failed to build:
+
+- nix-update
+- nixUnstable
+- nixpkgs-review
