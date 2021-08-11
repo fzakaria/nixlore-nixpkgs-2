@@ -1,51 +1,35 @@
-From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
+From: "p-h" <p-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.pymanopt: tests now use nose2 (from PR review)
-Date: Wed, 11 Aug 2021 19:25:35 +0000
-Message-ID: <133539.patch.8c01dd2ca07c@nixpkgs.nixlore.dev>
-In-Reply-To: <133539@nixpkgs.nixlore.dev>
-References: <133539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] analog: Fix substitution so it can find its language files
+Date: Wed, 11 Aug 2021 19:26:18 +0000
+Message-ID: <133540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539/commits/8c01dd2ca07caa1361265e86018aa25ed30ef0dd
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133540
+X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pymanopt/default.nix            | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Program crashed on startup
 
-diff --git a/pkgs/development/python-modules/pymanopt/default.nix b/pkgs/development/python-modules/pymanopt/default.nix
-index 5763c79a566d..8b1c4f2fd4cd 100644
---- a/pkgs/development/python-modules/pymanopt/default.nix
-+++ b/pkgs/development/python-modules/pymanopt/default.nix
-@@ -5,7 +5,6 @@
- , scipy
- , autograd
- , nose2
--, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-@@ -20,13 +19,14 @@ buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = [ numpy scipy ];
--  checkInputs = [ nose2 autograd pytestCheckHook ];
-+  checkInputs = [ nose2 autograd ];
- 
--  disabledTestPaths = [
--    "tests/test_problem.py"
--    "tests/test_tensorflow.py"
--    "tests/test_theano.py"
--  ];
-+  checkPhase = ''
-+    # nose2 doesn't properly support excludes
-+    rm tests/test_{problem,tensorflow,theano}.py
-+
-+    nose2 tests -v
-+  '';
- 
-   pythonImportsCheck = [ "pymanopt" ];
- 
+###### Things done
+fixed sed command
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133540
+base-commit: 6ba79a5320e82b139452d49e6620c5ddfc2f02e8
