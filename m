@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: harden systemd units
-Date: Sun, 08 Aug 2021 13:50:25 +0000
-Message-ID: <123258.merged.1628430625@nixpkgs.nixlore.dev>
-In-Reply-To: <123258@nixpkgs.nixlore.dev>
-References: <123258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stderred: init
+Date: Wed, 11 Aug 2021 22:04:53 +0000
+Message-ID: <123152.c897192012@nixpkgs.nixlore.dev>
+In-Reply-To: <123152@nixpkgs.nixlore.dev>
+References: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123258
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152#issuecomment-897192012
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f49b03c40b42721132fc1c6c4c6165ab4d24f27a.
+oh god what have I done
