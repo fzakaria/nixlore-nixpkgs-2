@@ -1,36 +1,27 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zathura: 0.4.7 -> 0.4.8
-Date: Wed, 11 Aug 2021 11:35:57 +0000
-Message-ID: <133491.patch.527be413963f@nixpkgs.nixlore.dev>
-In-Reply-To: <133491@nixpkgs.nixlore.dev>
-References: <133491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hydra-unstable: add missing perl deps
+Date: Wed, 11 Aug 2021 11:36:27 +0000
+Message-ID: <133482.c896752381@nixpkgs.nixlore.dev>
+In-Reply-To: <133482@nixpkgs.nixlore.dev>
+References: <133482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133491/commits/527be413963f6a318e5934e242d00f107e32bbc0
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133482#issuecomment-896752381
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zathura/core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Next I have a failure on `nix log /nix/store/d647781w73bfyzzxwn8vwjvj7nc5p7x7-nix-perl-2.4pre20210802_47e96bb.drv`
+not sure this is supposed to be fixed, perhaps this is why hydra unstable doesn't build on darwin.
 
-diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-index 0b6a57492c5c..000fc06bbf1b 100644
---- a/pkgs/applications/misc/zathura/core/default.nix
-+++ b/pkgs/applications/misc/zathura/core/default.nix
-@@ -10,11 +10,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "zathura";
--  version = "0.4.7";
-+  version = "0.4.8";
- 
-   src = fetchurl {
-     url = "https://pwmt.org/projects/${pname}/download/${pname}-${version}.tar.xz";
--    sha256 = "1rx1fk9s556fk59lmqgvhwrmv71ashh89bx9adjq46wq5gzdn4p0";
-+    sha256 = "1nr0ym1mi2afk4ycdf1ppmkcv7i7hyzwn4p3r4m0j2qm3nvaiami";
-   };
- 
-   outputs = [ "bin" "man" "dev" "out" ];
+```
+build flags: SHELL=/nix/store/715y5lnw12vdcc3hh9sc9vbkdi6c83x6-bash-4.4-p23/bin/bash
+  GEN    Makefile.config
+  GEN    lib/Nix/Store.cc
+  CXX    lib/Nix/Store.o
+  LD     lib/Nix/Store.dylib
+ld: file not found: /System/Library/Frameworks/Security.framework/Versions/A/Security for architecture x86
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [mk/lib.mk:117: lib/Nix/Store.dylib] Error 1
+```
