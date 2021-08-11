@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: 2.4pre20210707_02dd6bb -> 2.4pre20210802_47e96bb
-Date: Wed, 11 Aug 2021 15:35:17 +0000
-Message-ID: <132739.c896930083@nixpkgs.nixlore.dev>
-In-Reply-To: <132739@nixpkgs.nixlore.dev>
-References: <132739@nixpkgs.nixlore.dev>
+Subject: Re: SuperTuxKart crashes unless launched in fullscreen
+Date: Wed, 11 Aug 2021 16:19:19 +0000
+Message-ID: <132921.c896964786@nixpkgs.nixlore.dev>
+In-Reply-To: <132921@nixpkgs.nixlore.dev>
+References: <132921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132739#issuecomment-896930083
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132921#issuecomment-896964786
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #133519 for `release-21.05`.
+>you got anything strange in dmesg
+
+Nope, nothing, this is on a laptop with Ivy Bridge integrated graphics.
