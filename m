@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyanrip: init at 0.7.0
-Date: Wed, 11 Aug 2021 14:38:24 +0000
-Message-ID: <132071.merged.1628692704@nixpkgs.nixlore.dev>
-In-Reply-To: <132071@nixpkgs.nixlore.dev>
-References: <132071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] (WIP) Added pdcurses and asciiportal
+Date: Wed, 11 Aug 2021 14:39:29 +0000
+Message-ID: <132084.rc686897310@nixpkgs.nixlore.dev>
+In-Reply-To: <132084.patch.b704ce6f09d1@nixpkgs.nixlore.dev>
+References: <132084@nixpkgs.nixlore.dev> <132084.patch.b704ce6f09d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132084#discussion_r686897310
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b35454ac3449eb932fad5d9f9a3e74595cfd483.
+> diff --git a/pkgs/development/libraries/PDCurses/default.nix b/pkgs/development/libraries/PDCurses/default.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +    // lib.attrsets.optionalAttrs (installPhase != null){
+> +      installPhase = ''
+> +        runHook preInstall
+> +
+> +        ${installPhase}
+> +
+> +        runHook postInstall
+> +      '';
+
+This can be simplied with dontInstall.
