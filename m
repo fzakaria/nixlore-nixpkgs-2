@@ -1,16 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] bash: default to 5
-Date: Wed, 11 Aug 2021 11:52:59 +0000
-Message-ID: <131681.c896761651@nixpkgs.nixlore.dev>
+Date: Wed, 11 Aug 2021 11:57:47 +0000
+Message-ID: <131681.closed.1628683067@nixpkgs.nixlore.dev>
 In-Reply-To: <131681@nixpkgs.nixlore.dev>
 References: <131681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681#issuecomment-896761651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131681
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes :-)
-I'm creating a new branch and then It shows i should not stay in front of the computer anymore.
+Closed without merging.
