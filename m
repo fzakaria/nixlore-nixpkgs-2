@@ -1,26 +1,15 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add Pocket Casts
-Date: Wed, 11 Aug 2021 18:28:50 +0000
-Message-ID: <133530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agi: 2.1.0-dev-20210804 -> 2.1.0-dev-20210809
+Date: Wed, 11 Aug 2021 18:29:56 +0000
+Message-ID: <133358.merged.1628706596@nixpkgs.nixlore.dev>
+In-Reply-To: <133358@nixpkgs.nixlore.dev>
+References: <133358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133530
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133358
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Add a new package for Pocket Casts.
-
-**Metadata**
-
-* homepage URL: https://github.com/felicianotech/pocket-casts-desktop-app
-* source URL: https://github.com/felicianotech/pocket-casts-desktop-app
-* license: mit
-* platforms: linux
-
-This is an Electorn wrapper for the Pocket Casts site.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/133530
+Merged into master as 62ca1cc769207f3d64baad30cf73eacdddbfc4be.
