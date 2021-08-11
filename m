@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teleport: 6.2.7 -> 6.2.8
 Date: Wed, 11 Aug 2021 15:42:06 +0000
-Message-ID: <131505.c896935479@nixpkgs.nixlore.dev>
+Message-ID: <131505.closed.1628696526@nixpkgs.nixlore.dev>
 In-Reply-To: <131505@nixpkgs.nixlore.dev>
 References: <131505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131505#issuecomment-896935479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131505
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-newer version on master
+Closed without merging.
