@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linux: kernels update 2021-07-28
-Date: Wed, 11 Aug 2021 16:27:09 +0000
-Message-ID: <131845.closed.1628699229@nixpkgs.nixlore.dev>
-In-Reply-To: <131845@nixpkgs.nixlore.dev>
-References: <131845@nixpkgs.nixlore.dev>
+Subject: Re: Latest stable and unstable sees sporadic reboots with watchdog enabled
+Date: Wed, 11 Aug 2021 17:17:03 +0000
+Message-ID: <131920.c897005384@nixpkgs.nixlore.dev>
+In-Reply-To: <131920@nixpkgs.nixlore.dev>
+References: <131920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131845
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131920#issuecomment-897005384
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The PRs have been merged and are in unstable now, is the issue fixed @peterhoeg?
