@@ -1,27 +1,35 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydra-unstable: add missing perl deps
-Date: Wed, 11 Aug 2021 11:36:27 +0000
-Message-ID: <133482.c896752381@nixpkgs.nixlore.dev>
-In-Reply-To: <133482@nixpkgs.nixlore.dev>
-References: <133482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glab: 1.19.0 -> 1.20.0
+Date: Wed, 11 Aug 2021 11:43:15 +0000
+Message-ID: <133492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133482#issuecomment-896752381
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133492
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next I have a failure on `nix log /nix/store/d647781w73bfyzzxwn8vwjvj7nc5p7x7-nix-perl-2.4pre20210802_47e96bb.drv`
-not sure this is supposed to be fixed, perhaps this is why hydra unstable doesn't build on darwin.
+###### Motivation for this change
 
-```
-build flags: SHELL=/nix/store/715y5lnw12vdcc3hh9sc9vbkdi6c83x6-bash-4.4-p23/bin/bash
-  GEN    Makefile.config
-  GEN    lib/Nix/Store.cc
-  CXX    lib/Nix/Store.o
-  LD     lib/Nix/Store.dylib
-ld: file not found: /System/Library/Frameworks/Security.framework/Versions/A/Security for architecture x86
-clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-make: *** [mk/lib.mk:117: lib/Nix/Store.dylib] Error 1
-```
+Update, expose version, enable tests.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133492
+base-commit: 911b8a569cd44d3e3f2e8c39f5e1162506e7941c
