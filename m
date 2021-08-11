@@ -1,19 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CuboCore.packages: added
-Date: Wed, 11 Aug 2021 11:10:15 +0000
-Message-ID: <133118.rc686729352@nixpkgs.nixlore.dev>
-In-Reply-To: <133118.rc686637183@nixpkgs.nixlore.dev>
-References: <133118@nixpkgs.nixlore.dev> <133118.rc686637183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hydra-unstable: add missing perl deps
+Date: Wed, 11 Aug 2021 11:14:10 +0000
+Message-ID: <133482.rc686731794@nixpkgs.nixlore.dev>
+In-Reply-To: <133482.patch.94a5b4ecf73c@nixpkgs.nixlore.dev>
+References: <133482@nixpkgs.nixlore.dev> <133482.patch.94a5b4ecf73c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133118#discussion_r686729352
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133482#discussion_r686731794
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cubocore-packages.nix b/pkgs/top-level/cubocore-packages.nix
-> @@ -0,0 +1,93 @@
-> +{ newScope, lxqt, lib, libsForQt5 }:
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -9416,6 +9445,20 @@ let
+> [...]
+> +  HashSharedMem = buildPerlModule {
+> +    pname = "Hash-SharedMem";
+> +    version = "0.005";
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/Z/ZE/ZEFRAM/Hash-SharedMem-0.005.tar.gz";
+> +      sha256 = "324776808602f7bdc44adaa937895365454029a926fa611f321c9bf6b940bb5e";
+> +    };
+> +    buildInputs = [ ScalarString ];
 
-Most of the lines below are not formatted with the right amount of spaces. You can use nixpkgs-fmt to get it right.
+```suggestion
+    buildInputs = [ ScalarString ];
+     # perl5.32.1-Hash-SharedMem> t/octet.t .......... 1/756 can't open shared hash /private/tmp/nix-build-perl5.32.1-Hash-SharedMem-0.005.drv-0/rA5cK5erwN/t3foo: Illegal byte sequence at t/octet.t line 695.
+      doCheck = !stdenv.isDarwin;
+```
