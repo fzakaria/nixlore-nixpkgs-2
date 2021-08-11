@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yeelight: 0.6.3 -> 0.7.2
-Date: Wed, 11 Aug 2021 08:11:07 +0000
-Message-ID: <133426.merged.1628669467@nixpkgs.nixlore.dev>
-In-Reply-To: <133426@nixpkgs.nixlore.dev>
-References: <133426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] sparse: add perl to buildInputs
+Date: Wed, 11 Aug 2021 08:13:46 +0000
+Message-ID: <133477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133426
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133477
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b862fdb44bc4bf4331afed6868c2fcdf232a5528.
+Bot-based backport to `release-21.05`, triggered by a label in #133462.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133477
+base-commit: 2d6ab6c6b92f7aaf8bc53baba9754b9bfdce56f2
