@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.18.1 -> 1.19.0
-Date: Wed, 11 Aug 2021 11:25:45 +0000
-Message-ID: <133394.merged.1628681145@nixpkgs.nixlore.dev>
-In-Reply-To: <133394@nixpkgs.nixlore.dev>
-References: <133394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnspeep: init at 0.1.2
+Date: Wed, 11 Aug 2021 11:26:58 +0000
+Message-ID: <133157.merged.1628681218@nixpkgs.nixlore.dev>
+In-Reply-To: <133157@nixpkgs.nixlore.dev>
+References: <133157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133394
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133157
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75485563d593032b6d5b02d6477ee2d4963d8363.
+Merged into master as dc547ee75e705982e4c3c2b040f58b026c1c4241.
