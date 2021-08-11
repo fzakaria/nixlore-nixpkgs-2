@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.fritzconnection: 1.5.0 -> 1.6.0
-Date: Wed, 11 Aug 2021 14:04:00 +0000
-Message-ID: <131488.c896855101@nixpkgs.nixlore.dev>
+Date: Wed, 11 Aug 2021 14:04:01 +0000
+Message-ID: <131488.closed.1628690641@nixpkgs.nixlore.dev>
 In-Reply-To: <131488@nixpkgs.nixlore.dev>
 References: <131488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131488#issuecomment-896855101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131488
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already in master
+Closed without merging.
