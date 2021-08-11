@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dosage: 2018.04.08 -> 2.17
-Date: Wed, 11 Aug 2021 17:36:56 +0000
-Message-ID: <132535.c897018828@nixpkgs.nixlore.dev>
-In-Reply-To: <132535@nixpkgs.nixlore.dev>
-References: <132535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bind: Do not hardcode default zone access
+Date: Wed, 11 Aug 2021 22:18:31 +0000
+Message-ID: <132265.c897199057@nixpkgs.nixlore.dev>
+In-Reply-To: <132265@nixpkgs.nixlore.dev>
+References: <132265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132535#issuecomment-897018828
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132265#issuecomment-897199057
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I must've missed the notification or something. Let me know if there's anything else to add.
+I generally agree with the change, but I am unable to test it, not a BIND user. At the very least this change requires a release notes entry, because it is an unexpected change. Not sure what the default is.
