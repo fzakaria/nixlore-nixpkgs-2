@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sendgrid: 6.7.1 -> 6.8.0
-Date: Wed, 11 Aug 2021 22:10:31 +0000
-Message-ID: <133551.c897195068@nixpkgs.nixlore.dev>
-In-Reply-To: <133551@nixpkgs.nixlore.dev>
-References: <133551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.gudhi: init + several dependencies
+Date: Wed, 11 Aug 2021 22:11:03 +0000
+Message-ID: <133539.rc687230036@nixpkgs.nixlore.dev>
+In-Reply-To: <133539.rc687217711@nixpkgs.nixlore.dev>
+References: <133539@nixpkgs.nixlore.dev> <133539.rc687217711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133551#issuecomment-897195068
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539#discussion_r687230036
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/pymanopt/default.nix b/pkgs/development/python-modules/pymanopt/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    "tests/test_tensorflow.py"
+> +    "tests/test_theano.py"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Python toolbox for optimization on Riemannian manifolds with support for automatic differentiation";
+> +    homepage = "https://www.pymanopt.org/";
+> +    license = lib.licenses.bsd3;
 
-  2 packages built:
-
-- python38Packages.sendgrid
-- python39Packages.sendgrid
+How a maintainer should be specified? Should I ask someone, leave a `maintainer = [ ];`, or fill in myself as a maintainer?
