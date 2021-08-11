@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bobcat: 5.05.00 -> 5.07.00
-Date: Tue, 10 Aug 2021 00:05:25 +0000
-Message-ID: <109895.closed.1628553925@nixpkgs.nixlore.dev>
-In-Reply-To: <109895@nixpkgs.nixlore.dev>
-References: <109895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-blosc: 1.20.1 -> 1.21.0
+Date: Wed, 11 Aug 2021 11:24:45 +0000
+Message-ID: <109740.c896745734@nixpkgs.nixlore.dev>
+In-Reply-To: <109740@nixpkgs.nixlore.dev>
+References: <109740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109895
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109740#issuecomment-896745734
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+-_- I got trolled by old ofborg results.
