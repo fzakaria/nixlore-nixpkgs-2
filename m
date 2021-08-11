@@ -1,56 +1,46 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ossutil: init at 1.7.6
-Date: Wed, 11 Aug 2021 06:42:26 +0000
-Message-ID: <133413.c896544662@nixpkgs.nixlore.dev>
-In-Reply-To: <133413@nixpkgs.nixlore.dev>
-References: <133413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CONTRIBUTING.md: Move to repo root, where it is more visible.
+Date: Wed, 11 Aug 2021 06:44:21 +0000
+Message-ID: <133468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133413#issuecomment-896544662
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133468
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133413` at be53eb4a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We found that many users found it difficult to locate this document.
 
-  1 package built successfully:
+Github supports it in the root, see:
+https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors
 
-- ossutil
+(cherry picked from commit 3c29ced243cc032806f680ae67845b9b3a879183)
 
-  3 suggestions:
+This fixes the links on the nixos.org website, the stable branch
+docs point to master on github, so both master and the release branch
+need to have the file in the same location.
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+fixes https://github.com/NixOS/nixos-homepage/issues/736
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/admin/ossutil/default.nix:13:15:
-```
-   |
-13 |   patches = [ ./use_go_mod.patch ];
-   |               ^
-```
-- warning: unused-argument
+###### Motivation for this change
 
-Unused argument: `stdenv`.
-Near pkgs/tools/admin/ossutil/default.nix:1:3:
-```
-  |
-1 | { stdenv, lib, buildGoModule, fetchFromGitHub, fetchpatch }:
-  |   ^
-```
-- warning: unused-argument
+###### Things done
 
-Unused argument: `fetchpatch`.
-Near pkgs/tools/admin/ossutil/default.nix:1:48:
-```
-  |
-1 | { stdenv, lib, buildGoModule, fetchFromGitHub, fetchpatch }:
-  |                                                ^
-```
---------
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 133413` at 134b4a64 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- ossutil
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133468
+base-commit: 2d6ab6c6b92f7aaf8bc53baba9754b9bfdce56f2
