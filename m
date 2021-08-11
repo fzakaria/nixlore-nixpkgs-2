@@ -1,15 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydra-unstable: add missing perl deps
-Date: Wed, 11 Aug 2021 10:50:06 +0000
-Message-ID: <133482.c896717749@nixpkgs.nixlore.dev>
-In-Reply-To: <133482@nixpkgs.nixlore.dev>
-References: <133482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabnine: 3.5.15 -> 3.5.37
+Date: Wed, 11 Aug 2021 10:51:00 +0000
+Message-ID: <133197.rc686717404@nixpkgs.nixlore.dev>
+In-Reply-To: <133197.patch.816b3decda2c@nixpkgs.nixlore.dev>
+References: <133197@nixpkgs.nixlore.dev> <133197.patch.816b3decda2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133482#issuecomment-896717749
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133197#discussion_r686717404
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing the proposed fix on darwin.
+> diff --git a/pkgs/development/tools/tabnine/default.nix b/pkgs/development/tools/tabnine/default.nix
+> @@ -1,19 +1,20 @@
+>  { stdenv, lib, fetchurl, unzip }:
+>  
+>  let
+> -  version = "3.5.15";
+> +  # You can check the latest version with `curl -sS https://update.tabnine.com/bundles/version`
+
+Could we write an update script for this?
