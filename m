@@ -1,15 +1,46 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mariadb: 10.5.11 -> 10.6.3, mariadb-galera: 26.4.8 -> 26.4.9, libmysqlclient: 3.1.13 -> 3.2.3
-Date: Thu, 12 Aug 2021 05:01:21 +0000
-Message-ID: <132916.c897349841@nixpkgs.nixlore.dev>
-In-Reply-To: <132916@nixpkgs.nixlore.dev>
-References: <132916@nixpkgs.nixlore.dev>
+Subject: Re: R: command not found when building R program
+Date: Thu, 12 Aug 2021 06:43:13 +0000
+Message-ID: <132877.c897389581@nixpkgs.nixlore.dev>
+In-Reply-To: <132877@nixpkgs.nixlore.dev>
+References: <132877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132916#issuecomment-897349841
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132877#issuecomment-897389581
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124 by default the galera plugin only supports asio 1.10.8 - https://github.com/codership/galera/commit/ec18fa64db2d1ffda9b8da3d9975f62858fe40ef
+I'm not the maintainer, but I work with R in nixos and I have packaged up a few R github packages for my R environment. Unfortuately I don't use flakes yet.
+
+I'm surprised that `final.rPackages.buildRPackage {` worked at all, I didn't think buildRPackage was returned by `callPackage ../development/r-modules` at the top level.
+
+I have been including a snippet in any .nix file that builds an R package:
+```
+let
+
+  buildRPackage = pkgs.callPackage <nixpkgs/nixpkgs/pkgs/development/r-modules/generic-builder.nix> {
+    inherit R;
+    inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa Foundation;
+    inherit (pkgs) gettext gfortran;
+  };
+
+in
+```
+For you, try including that in the `let` block here:
+```
+project-stats = let
+
+      in
+```
+so it looks like
+```
+project-stats = let
+  buildRPackage = pkgs.callPackage <nixpkgs/nixpkgs/pkgs/development/r-modules/generic-builder.nix> {
+    inherit R;
+    inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa Foundation;
+    inherit (pkgs) gettext gfortran;
+  };
+      in
+buildRPackage {
