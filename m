@@ -1,41 +1,49 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linux: 5.13.9 -> 5.13.10
-Date: Thu, 12 Aug 2021 17:27:25 +0000
-Message-ID: <133640.patch.08b33c754dba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linux-rt_5_4: 5.4.129-rt61 -> 5.4.138-rt62
+Date: Thu, 12 Aug 2021 17:27:26 +0000
+Message-ID: <133640.patch.1cd2856e049f@nixpkgs.nixlore.dev>
 In-Reply-To: <133640@nixpkgs.nixlore.dev>
 References: <133640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133640/commits/08b33c754dba9d033112b264ebad47332e727479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133640/commits/1cd2856e049f1f12b707d009ec72a58636cebffe
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff1408d8b0d0baadb5e61f93904b820d0232bbbb)
+(cherry picked from commit 89a50ded986523e04028e8ebc1b12274c52ea96d)
 ---
- pkgs/os-specific/linux/kernel/linux-5.13.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-rt-5.4.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.13.nix b/pkgs/os-specific/linux/kernel/linux-5.13.nix
-index 4086299c0c35..736259133549 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.13.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.13.nix
-@@ -3,7 +3,7 @@
- with lib;
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
+index 03ee0f3238f8..b1fcfd0da0a5 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
+@@ -6,7 +6,7 @@
+ , ... } @ args:
  
- buildLinux (args // rec {
--  version = "5.13.9";
-+  version = "5.13.10";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,7 +13,7 @@ buildLinux (args // rec {
+ let
+-  version = "5.4.129-rt61"; # updated by ./update-rt.sh
++  version = "5.4.138-rt62"; # updated by ./update-rt.sh
+   branch = lib.versions.majorMinor version;
+   kversion = builtins.elemAt (lib.splitString "-" version) 0;
+ in buildLinux (args // {
+@@ -14,14 +14,14 @@ in buildLinux (args // {
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "16hm6sb64f1hlr0qmf2w81zv55s6flj1x8jr2q326d9ny30przkj";
-+    sha256 = "01fpj02q4vdn7i6f6710lly0w33cd5gfvn6avgrjglcbiwdzbjih";
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
+-    sha256 = "1ps64gx85lmbriq445hd2hcv4g4b1d1cwf4r3nd90x6i2cj4c9j4";
++    sha256 = "0mw6k9zrcmv1j4b3han5c0q8xbh38bka2wkkbl1y3ralg9r5ffd4";
    };
  
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_13 ];
+   kernelPatches = let rt-patch = {
+     name = "rt";
+     patch = fetchurl {
+       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-      sha256 = "0b3hp6a7afkjqd7an4hj423nq6flwzd42kjcyk4pifv5fx6c7pgq";
++      sha256 = "1zw7806fxx9cai9n6siv534x5r52d8fc13r07ypgw461pijcy5p6";
+     };
+   }; in [ rt-patch ] ++ lib.remove rt-patch kernelPatches;
+ 
