@@ -1,38 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfsec: 0.57.1 -> 0.58.0
-Date: Thu, 12 Aug 2021 09:32:40 +0000
-Message-ID: <133600.patch.e24327a97502@nixpkgs.nixlore.dev>
-In-Reply-To: <133600@nixpkgs.nixlore.dev>
-References: <133600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cmake: 3.19.7 -> 3.21.1
+Date: Thu, 12 Aug 2021 09:33:39 +0000
+Message-ID: <133601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133600/commits/e24327a975028d64a7e3da466b25268c5e5428c4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133601
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tfsec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index edcaddbd9ce7..d6b56b4ccff0 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoPackage rec {
-   pname = "tfsec";
--  version = "0.57.1";
-+  version = "0.58.0";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0g3yq2y9z7vnaznmdmdb98djsv8nbai8jvbhfs2g12q55dlm3vf3";
-+    sha256 = "sha256-aQlsqmssF9Be4vaUfBZxNQAyg6MsS3lAooalPQKRns0=";
-   };
- 
-   goPackagePath = "github.com/aquasecurity/tfsec";
+Continuation of https://github.com/NixOS/nixpkgs/pull/131969, targeting staging again.
+I tested that this version can bootstrap on darwin, but didn't have time to build the normal `cmake` package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@SuperSandro2000 should I squash the revert and patch update?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133601
+base-commit: ad3ed169292942d5bd17683e533eb3f2fdc69596
