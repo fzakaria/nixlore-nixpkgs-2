@@ -1,15 +1,15 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.6.0 -> 3.9.0
-Date: Thu, 12 Aug 2021 13:34:22 +0000
-Message-ID: <131979.c897644419@nixpkgs.nixlore.dev>
-In-Reply-To: <131979@nixpkgs.nixlore.dev>
-References: <131979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Thu, 12 Aug 2021 14:47:17 +0000
+Message-ID: <131928.c897702592@nixpkgs.nixlore.dev>
+In-Reply-To: <131928@nixpkgs.nixlore.dev>
+References: <131928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131979#issuecomment-897644419
-X-GitHub-Login: t0yv0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928#issuecomment-897702592
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm interesting, this is on Nix OS? I've heard at least one more report of this. Anything you can write down for me to repro is helpful @mudrii
+@r-burns could be worth it to try a build with --enable-debug for libffi, to see if that helps anything. Might set that up this evening, but don't have much time over the weekend.
