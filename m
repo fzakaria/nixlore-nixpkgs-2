@@ -1,13 +1,13 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] thunderbird, thunderbird-bin: 78.12.0 -> 78.13.0 [High securigy fixes]
-Date: Thu, 12 Aug 2021 05:52:57 +0000
-Message-ID: <133456.rc687407843@nixpkgs.nixlore.dev>
-In-Reply-To: <133456.patch.df5e0bb67887@nixpkgs.nixlore.dev>
-References: <133456@nixpkgs.nixlore.dev> <133456.patch.df5e0bb67887@nixpkgs.nixlore.dev>
+Date: Thu, 12 Aug 2021 05:56:44 +0000
+Message-ID: <133456.rc687409331@nixpkgs.nixlore.dev>
+In-Reply-To: <133456.rc687407843@nixpkgs.nixlore.dev>
+References: <133456@nixpkgs.nixlore.dev> <133456.rc687407843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133456#discussion_r687407843
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133456#discussion_r687409331
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,9 @@ Content-Transfer-Encoding: 8bit
 > -    name = "thunderbird-bin-${version}";
 > +    pname = "thunderbird-bin";
 
-I don't see an `inherit version;`?
+It is used as a name of a shell script.  Version is not required.
+
+`pkgs/applications/networking/browsers/firefox-bin/update.nix`:
+```
+in writeScript "update-${pname}" ''
+```
