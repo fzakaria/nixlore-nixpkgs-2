@@ -1,61 +1,57 @@
 From: "Brecht Savelkoul" <brecht.savelkoul@alumni.lse.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/lighttpd: support new authentication modules
-Date: Thu, 12 Aug 2021 19:24:07 +0000
-Message-ID: <133658.patch.0b9eb291545b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lighttpd: remove null defaults for input packages
+Date: Thu, 12 Aug 2021 19:24:08 +0000
+Message-ID: <133658.patch.5710a74b3ae0@nixpkgs.nixlore.dev>
 In-Reply-To: <133658@nixpkgs.nixlore.dev>
 References: <133658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133658/commits/0b9eb291545ba0bcf153c36ce1a7935d7418f4c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133658/commits/5710a74b3ae0434c57d1146be4cd27236392532f
 X-GitHub-Login: brechtcs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-servers/lighttpd/default.nix      | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/servers/http/lighttpd/default.nix | 26 ++++++++------------------
+ 1 file changed, 8 insertions(+), 18 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/lighttpd/default.nix b/nixos/modules/services/web-servers/lighttpd/default.nix
-index 7a691aa78915..05e897c8cc94 100644
---- a/nixos/modules/services/web-servers/lighttpd/default.nix
-+++ b/nixos/modules/services/web-servers/lighttpd/default.nix
-@@ -38,10 +38,13 @@ let
-     "mod_rrdtool"
-     "mod_accesslog"
-     # Remaining list of modules, order assumed to be unimportant.
-+    "mod_authn_dbi"
-     "mod_authn_file"
-     "mod_authn_gssapi"
-     "mod_authn_ldap"
-     "mod_authn_mysql"
-+    "mod_authn_pam"
-+    "mod_authn_sasl"
-     "mod_cml"
-     "mod_deflate"
-     "mod_evasive"
-@@ -132,6 +135,15 @@ in
-         '';
-       };
+diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
+index 0856d082302b..4f98e3c7dab3 100644
+--- a/pkgs/servers/http/lighttpd/default.nix
++++ b/pkgs/servers/http/lighttpd/default.nix
+@@ -1,26 +1,16 @@
+ { lib, stdenv, buildPackages, fetchurl, pkg-config, pcre, libxml2, zlib, bzip2, which, file
+ , openssl
+-, enableDbi ? false, libdbi ? null
+-, enableMagnet ? false, lua5_1 ? null
+-, enableMysql ? false, libmysqlclient ? null
+-, enableLdap ? false, openldap ? null
+-, enablePam ? false, linux-pam ? null
+-, enableSasl ? false, cyrus_sasl ? null
+-, enableWebDAV ? false, sqlite ? null, libuuid ? null
+-, enableExtendedAttrs ? false, attr ? null
++, enableDbi ? false, libdbi
++, enableMagnet ? false, lua5_1
++, enableMysql ? false, libmysqlclient
++, enableLdap ? false, openldap
++, enablePam ? false, linux-pam
++, enableSasl ? false, cyrus_sasl
++, enableWebDAV ? false, sqlite, libuuid
++, enableExtendedAttrs ? false, attr
+ , perl
+ }:
  
-+      package = mkOption {
-+        default = pkgs.lighttpd;
-+        defaultText = "pkgs.lighttpd";
-+        type = types.package;
-+        description = ''
-+          lighttpd package to use.
-+        '';
-+      };
-+
-       port = mkOption {
-         default = 80;
-         type = types.port;
-@@ -240,7 +252,7 @@ in
-       description = "Lighttpd Web Server";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
--      serviceConfig.ExecStart = "${pkgs.lighttpd}/sbin/lighttpd -D -f ${configFile}";
-+      serviceConfig.ExecStart = "${cfg.package}/sbin/lighttpd -D -f ${configFile}";
-       # SIGINT => graceful shutdown
-       serviceConfig.KillSignal = "SIGINT";
-     };
+-assert enableDbi -> libdbi != null;
+-assert enableMagnet -> lua5_1 != null;
+-assert enableMysql -> libmysqlclient != null;
+-assert enableLdap -> openldap != null;
+-assert enablePam -> linux-pam != null;
+-assert enableSasl -> cyrus_sasl != null;
+-assert enableWebDAV -> sqlite != null;
+-assert enableWebDAV -> libuuid != null;
+-assert enableExtendedAttrs -> attr != null;
+-
+ stdenv.mkDerivation rec {
+   pname = "lighttpd";
+   version = "1.4.59";
