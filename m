@@ -1,10 +1,12 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Vladimir Serov" <me@cab404.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos.system.boot.kernel: stronger constraints for kernelParam type
-Date: Thu, 12 Aug 2021 14:40:45 +0000
-Message-ID: <133625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos.system.boot.kernel: stronger constraints for kernelParam type
+Date: Thu, 12 Aug 2021 14:40:46 +0000
+Message-ID: <133625.patch.a868222d6504@nixpkgs.nixlore.dev>
+In-Reply-To: <133625@nixpkgs.nixlore.dev>
+References: <133625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133625/commits/a868222d6504e0af76fc98716a679f19651ec920
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,28 +15,24 @@ Content-Transfer-Encoding: 8bit
 Checks whether all spaces are inside double quotes, thus ensuring that one
 string parses as no more than one kernel param.
 
-###### Motivation for this change
-
-Users often add spaces in expressions like "a = 12", and having them parsed as 3 separate params is not user friendly.
-
-###### Things done
-
-kernelParams type changed to a string match.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: pennae <82953136+pennae@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133625
-base-commit: f38ee4de53487c1520db3f929f4be76dbcc79267
+ nixos/modules/system/boot/kernel.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index 46f2e3fec04c..4a9da9394519 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -83,7 +83,10 @@ in
+     };
+ 
+     boot.kernelParams = mkOption {
+-      type = types.listOf types.str;
++      type = types.listOf (types.strMatching ''([^"[:space:]]|"[^"]*")+'' // {
++        name = "kernelParam";
++        description = "string, with spaces inside double quotes";
++      });
+       default = [ ];
+       description = "Parameters added to the kernel command line.";
+     };
