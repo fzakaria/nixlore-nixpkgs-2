@@ -1,15 +1,38 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_5_12: remove
-Date: Thu, 12 Aug 2021 06:45:21 +0000
-Message-ID: <133587.r728233086@nixpkgs.nixlore.dev>
-In-Reply-To: <133587@nixpkgs.nixlore.dev>
-References: <133587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phosh: 0.12.1 -> 0.13.1
+Date: Thu, 12 Aug 2021 07:19:52 +0000
+Message-ID: <133559.c897407990@nixpkgs.nixlore.dev>
+In-Reply-To: <133559@nixpkgs.nixlore.dev>
+References: <133559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133587#pullrequestreview-728233086
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133559#issuecomment-897407990
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not using 5.12 hardened anywhere, but I wonder if there is a potential user impact with this downgrade 🤔 Does it make sense to wait for [5.13](https://github.com/anthraxx/linux-hardened/issues/60)?
+Result of `nixpkgs-review pr 133559` at abf286ec run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- phosh
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `writeText`.
+Near pkgs/applications/window-managers/phosh/default.nix:29:3:
+```
+   |
+29 | , writeText
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 133559` at abf286ec run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- phosh
