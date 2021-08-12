@@ -1,87 +1,131 @@
 From: "Pooya Moradi" <pvonmoradi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/25] uisp: move the directory to pkgs/development/embedded/
-Date: Thu, 12 Aug 2021 19:02:36 +0000
-Message-ID: <133653.patch.4ed61ca8bcad@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/25] cc-tool: move the directory to pkgs/development/embedded/
+Date: Thu, 12 Aug 2021 19:02:37 +0000
+Message-ID: <133653.patch.832cdd2850ed@nixpkgs.nixlore.dev>
 In-Reply-To: <133653@nixpkgs.nixlore.dev>
 References: <133653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133653/commits/4ed61ca8bcad6e4631ece7b892bddb390b0ca82b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133653/commits/832cdd2850ed1d646f681655d8db87123f6f656a
 X-GitHub-Login: pvonmoradi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/embedded/uisp/default.nix   | 20 ++++++++++++++++++++
- pkgs/development/tools/misc/uisp/default.nix | 20 --------------------
- pkgs/top-level/all-packages.nix              |  2 +-
- 3 files changed, 21 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/embedded/uisp/default.nix
- delete mode 100644 pkgs/development/tools/misc/uisp/default.nix
+ pkgs/development/embedded/cc-tool/default.nix | 42 +++++++++++++++++++
+ .../tools/misc/cc-tool/default.nix            | 42 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 43 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/development/embedded/cc-tool/default.nix
+ delete mode 100644 pkgs/development/tools/misc/cc-tool/default.nix
 
-diff --git a/pkgs/development/embedded/uisp/default.nix b/pkgs/development/embedded/uisp/default.nix
+diff --git a/pkgs/development/embedded/cc-tool/default.nix b/pkgs/development/embedded/cc-tool/default.nix
 new file mode 100644
-index 000000000000..986a560ff6e8
+index 000000000000..e2a511a0e328
 --- /dev/null
-+++ b/pkgs/development/embedded/uisp/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, stdenv, fetchurl }:
++++ b/pkgs/development/embedded/cc-tool/default.nix
+@@ -0,0 +1,42 @@
++{ lib, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, boost
++, libusb1
++, pkg-config
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "uisp";
-+  version = "20050207";
++  pname = "cc-tool";
++  version = "unstable-2020-05-19";
 +
-+  src = fetchurl {
-+    url = "https://savannah.nongnu.org/download/uisp/uisp-${version}.tar.gz";
-+    sha256 = "1bncxp5yxh9r1yrp04vvhfiva8livi1pwic7v8xj99q09zrwahvw";
++  src = fetchFromGitHub {
++    owner = "dashesy";
++    repo = pname;
++    rev = "19e707eafaaddee8b996ad27a9f3e1aafcb900d2";
++    hash = "sha256:1f78j498fdd36xbci57jkgh25gq14g3b6xmp76imdpar0jkpyljv";
 +  };
 +
-+  NIX_CFLAGS_COMPILE = "-Wno-error";
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  buildInputs = [ boost libusb1 ];
 +
-+  meta = {
-+    description = "Tool for AVR microcontrollers which can interface to many hardware in-system programmers";
-+    license = lib.licenses.gpl2;
-+    homepage = "https://savannah.nongnu.org/projects/uisp";
-+    platforms = lib.platforms.linux;
++  postPatch = ''
++    substituteInPlace udev/90-cc-debugger.rules \
++      --replace 'MODE="0666"' 'MODE="0660", GROUP="plugdev", TAG+="uaccess"'
++  '';
++
++  postInstall = ''
++    install -D udev/90-cc-debugger.rules $out/lib/udev/rules.d/90-cc-debugger.rules
++  '';
++
++  meta = with lib; {
++    description = "Command line tool for the Texas Instruments CC Debugger";
++    longDescription = ''
++      cc-tool provides support for Texas Instruments CC Debugger
++    '';
++    homepage = "https://github.com/dashesy/cc-tool";
++    license = licenses.gpl2;
++    platforms = with platforms; linux ++ darwin;
++    maintainers = [ maintainers.CRTified ];
 +  };
 +}
-diff --git a/pkgs/development/tools/misc/uisp/default.nix b/pkgs/development/tools/misc/uisp/default.nix
+diff --git a/pkgs/development/tools/misc/cc-tool/default.nix b/pkgs/development/tools/misc/cc-tool/default.nix
 deleted file mode 100644
-index 986a560ff6e8..000000000000
---- a/pkgs/development/tools/misc/uisp/default.nix
+index e2a511a0e328..000000000000
+--- a/pkgs/development/tools/misc/cc-tool/default.nix
 +++ /dev/null
-@@ -1,20 +0,0 @@
--{ lib, stdenv, fetchurl }:
+@@ -1,42 +0,0 @@
+-{ lib, stdenv
+-, fetchFromGitHub
+-, autoreconfHook
+-, boost
+-, libusb1
+-, pkg-config
+-}:
 -
 -stdenv.mkDerivation rec {
--  pname = "uisp";
--  version = "20050207";
+-  pname = "cc-tool";
+-  version = "unstable-2020-05-19";
 -
--  src = fetchurl {
--    url = "https://savannah.nongnu.org/download/uisp/uisp-${version}.tar.gz";
--    sha256 = "1bncxp5yxh9r1yrp04vvhfiva8livi1pwic7v8xj99q09zrwahvw";
+-  src = fetchFromGitHub {
+-    owner = "dashesy";
+-    repo = pname;
+-    rev = "19e707eafaaddee8b996ad27a9f3e1aafcb900d2";
+-    hash = "sha256:1f78j498fdd36xbci57jkgh25gq14g3b6xmp76imdpar0jkpyljv";
 -  };
 -
--  NIX_CFLAGS_COMPILE = "-Wno-error";
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [ boost libusb1 ];
 -
--  meta = {
--    description = "Tool for AVR microcontrollers which can interface to many hardware in-system programmers";
--    license = lib.licenses.gpl2;
--    homepage = "https://savannah.nongnu.org/projects/uisp";
--    platforms = lib.platforms.linux;
+-  postPatch = ''
+-    substituteInPlace udev/90-cc-debugger.rules \
+-      --replace 'MODE="0666"' 'MODE="0660", GROUP="plugdev", TAG+="uaccess"'
+-  '';
+-
+-  postInstall = ''
+-    install -D udev/90-cc-debugger.rules $out/lib/udev/rules.d/90-cc-debugger.rules
+-  '';
+-
+-  meta = with lib; {
+-    description = "Command line tool for the Texas Instruments CC Debugger";
+-    longDescription = ''
+-      cc-tool provides support for Texas Instruments CC Debugger
+-    '';
+-    homepage = "https://github.com/dashesy/cc-tool";
+-    license = licenses.gpl2;
+-    platforms = with platforms; linux ++ darwin;
+-    maintainers = [ maintainers.CRTified ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 422386212971..6eaa1b778ac9 100644
+index 6eaa1b778ac9..fa02513a1807 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14596,7 +14596,7 @@ with pkgs;
-     boost = boost17x;
-   };
+@@ -13403,7 +13403,7 @@ with pkgs;
  
--  uisp = callPackage ../development/tools/misc/uisp { };
-+  uisp = callPackage ../development/embedded/uisp { };
+   cbrowser = callPackage ../development/tools/misc/cbrowser { };
  
-   uncrustify = callPackage ../development/tools/misc/uncrustify { };
+-  cc-tool = callPackage ../development/tools/misc/cc-tool { };
++  cc-tool = callPackage ../development/embedded/cc-tool { };
  
+   ccache = callPackage ../development/tools/misc/ccache {
+     asciidoc = asciidoc-full;
