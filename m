@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] thunderbird: 78.13.0 -> 91.0 and use firefox expression
-Date: Thu, 12 Aug 2021 09:05:19 +0000
-Message-ID: <130116.rc687528373@nixpkgs.nixlore.dev>
-In-Reply-To: <130116.rc670833371@nixpkgs.nixlore.dev>
-References: <130116@nixpkgs.nixlore.dev> <130116.rc670833371@nixpkgs.nixlore.dev>
+Date: Thu, 12 Aug 2021 09:05:40 +0000
+Message-ID: <130116.rc687528675@nixpkgs.nixlore.dev>
+In-Reply-To: <130116.rc670833115@nixpkgs.nixlore.dev>
+References: <130116@nixpkgs.nixlore.dev> <130116.rc670833115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#discussion_r687528373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#discussion_r687528675
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
