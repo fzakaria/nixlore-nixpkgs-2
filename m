@@ -1,48 +1,37 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] caf: 0.18.3 -> 0.18.5
-Date: Thu, 12 Aug 2021 02:15:44 +0000
-Message-ID: <133574.patch.fa46b31168a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zeek: 4.0.3 -> 4.1.0
+Date: Thu, 12 Aug 2021 02:15:45 +0000
+Message-ID: <133574.patch.2f33e927564c@nixpkgs.nixlore.dev>
 In-Reply-To: <133574@nixpkgs.nixlore.dev>
 References: <133574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133574/commits/fa46b31168a4e050e24fe70631cc7e010bb7e1b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133574/commits/2f33e927564c5a83a9b98f24120717f2c1055d84
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/actor-framework/actor-framework/releases/tag/0.18.4
-https://github.com/actor-framework/actor-framework/releases/tag/0.18.5
+https://github.com/zeek/zeek/releases/tag/v4.1.0
 ---
- pkgs/development/libraries/caf/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/ids/zeek/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/caf/default.nix b/pkgs/development/libraries/caf/default.nix
-index 60281e7e0c9f..045595a84fde 100644
---- a/pkgs/development/libraries/caf/default.nix
-+++ b/pkgs/development/libraries/caf/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/networking/ids/zeek/default.nix b/pkgs/applications/networking/ids/zeek/default.nix
+index 979d765e9e6e..e70d6c187c2e 100644
+--- a/pkgs/applications/networking/ids/zeek/default.nix
++++ b/pkgs/applications/networking/ids/zeek/default.nix
+@@ -21,11 +21,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "actor-framework";
--  version = "0.18.3";
-+  version = "0.18.5";
+   pname = "zeek";
+-  version = "4.0.3";
++  version = "4.1.0";
  
-   src = fetchFromGitHub {
-     owner = "actor-framework";
-     repo = "actor-framework";
-     rev = version;
--    sha256 = "sha256-9oQVsfh2mUVr64PjNXYD1wRBNJ8dCLO9eI5WnZ1SSww=";
-+    sha256 = "04b4kjisb5wzq6pilh8xzbxn7qcjgppl8k65hfv0zi0ja8fyp1xk";
+   src = fetchurl {
+     url = "https://download.zeek.org/zeek-${version}.tar.gz";
+-    sha256 = "1nrkwaj0dilyzhfl6yma214vyakvpi97acyffdr7n4kdm4m6pvik";
++    sha256 = "165kva8dgf152ahizqdk0g2y466ij2gyxja5fjxlkxcxr5p357pj";
    };
  
-   nativeBuildInputs = [ cmake ];
-@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://actor-framework.org/";
-     license = licenses.bsd3;
-     platforms = platforms.unix;
-+    changelog = "https://github.com/actor-framework/actor-framework/raw/${version}/CHANGELOG.md";
-     maintainers = with maintainers; [ bobakker tobim ];
-   };
- }
+   nativeBuildInputs = [ cmake flex bison file ];
