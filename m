@@ -1,17 +1,22 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mingw: Disalbe FORTIFY_SOURCE by default.
-Date: Thu, 12 Aug 2021 10:26:23 +0000
-Message-ID: <133479.c897524409@nixpkgs.nixlore.dev>
-In-Reply-To: <133479@nixpkgs.nixlore.dev>
-References: <133479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: Added checks for new addon behaviour since v91
+Date: Thu, 12 Aug 2021 11:04:32 +0000
+Message-ID: <133504.rc687610330@nixpkgs.nixlore.dev>
+In-Reply-To: <133504.rc687070354@nixpkgs.nixlore.dev>
+References: <133504@nixpkgs.nixlore.dev> <133504.rc687070354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133479#issuecomment-897524409
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133504#discussion_r687610330
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pstn Apologies for the lack of precision, I did mean gmp cross-compiled to mingw in that commit.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24470,6 +24470,7 @@ with pkgs;
+>    firefox-esr-wayland = wrapFirefox firefox-esr-91-unwrapped { forceWayland = true; };
+>    firefox-esr-78 = wrapFirefox firefox-esr-78-unwrapped { };
+>    firefox-esr-91 = wrapFirefox firefox-esr-91-unwrapped { };
+> +  firefox-esr-unwrapped = firefoxPackages.firefox-esr-91;
 
-I don't know what you mean by "feel the need to imply constantly." I just put that in one commit message to explain why this was needed now and not before.
+No. Just look through the commit history.
