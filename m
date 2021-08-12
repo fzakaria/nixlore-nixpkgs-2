@@ -1,57 +1,33 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fontforge: remove ? null on darwin packages and format a little
-Date: Thu, 12 Aug 2021 10:11:08 +0000
-Message-ID: <133606.patch.10a0b42996a7@nixpkgs.nixlore.dev>
-In-Reply-To: <133606@nixpkgs.nixlore.dev>
-References: <133606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ssh: cleanup UseDNS setting
+Date: Thu, 12 Aug 2021 10:13:20 +0000
+Message-ID: <133607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133606/commits/10a0b42996a75f8f09108b5f483a41d11e062875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133607
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fontforge/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
-index 5f64057c46c3..0f66fa55acad 100644
---- a/pkgs/tools/misc/fontforge/default.nix
-+++ b/pkgs/tools/misc/fontforge/default.nix
-@@ -7,7 +7,7 @@
- , withGUI ? withGTK
- , withPython ? true
- , withExtras ? true
--, Carbon ? null, Cocoa ? null
-+, Carbon, Cocoa
- }:
- 
- assert withGTK -> withGUI;
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-     readline uthash woff2 zeromq libuninameslist
-     python freetype zlib glib giflib libpng libjpeg libtiff libxml2
-   ]
--    ++ lib.optionals withSpiro [libspiro]
-+    ++ lib.optionals withSpiro [ libspiro ]
-     ++ lib.optionals withGUI [ gtk3 cairo pango ]
-     ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa ];
- 
-@@ -71,11 +71,11 @@ stdenv.mkDerivation rec {
-       rm -r "$out/share/fontforge/python"
-     '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "A font editor";
--    homepage = "http://fontforge.github.io";
--    platforms = lib.platforms.all;
--    license = lib.licenses.bsd3;
--    maintainers = [ lib.maintainers.erictapen ];
-+    homepage = "https://fontforge.github.io";
-+    platforms = platforms.all;
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.erictapen ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133607
+base-commit: 1c074b7bf99c897727fd6de67d5b97d181ce30e2
