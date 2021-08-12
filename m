@@ -1,31 +1,34 @@
 From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] pkgs/plex: add version to package path
-Date: Thu, 12 Aug 2021 06:40:17 +0000
-Message-ID: <133591.patch.d0417f598ce7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] pkgs/ovftool: add version to path of internal unpacker
+Date: Thu, 12 Aug 2021 06:40:18 +0000
+Message-ID: <133591.patch.259aaf066eaa@nixpkgs.nixlore.dev>
 In-Reply-To: <133591@nixpkgs.nixlore.dev>
 References: <133591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133591/commits/d0417f598ce7eeec1606f2fef9763806a264d48f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133591/commits/259aaf066eaa3e0b2fd38cb9a866e9a2039beec7
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+While this doesn't show up in the final derivation, it makes it more
+obvious why the store path was created if you run across it in GC or
+whatever
 ---
- pkgs/servers/plex/default.nix | 2 +-
+ pkgs/tools/virtualization/ovftool/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
-index 3d69d2197803..5b979112be35 100644
---- a/pkgs/servers/plex/default.nix
-+++ b/pkgs/servers/plex/default.nix
-@@ -10,7 +10,7 @@
- }:
+diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
+index cc4af17b47d0..a75f167199d9 100644
+--- a/pkgs/tools/virtualization/ovftool/default.nix
++++ b/pkgs/tools/virtualization/ovftool/default.nix
+@@ -8,7 +8,7 @@ let
  
- buildFHSUserEnv {
--  name = "plexmediaserver";
-+  name = "plexmediaserver-${plexRaw.version}";
-   inherit (plexRaw) meta;
- 
-   # This script is run when we start our Plex binary
+   # FHS environment required to unpack ovftool on x86.
+   ovftoolX86Unpacker = buildFHSUserEnv rec {
+-    name = "ovftool-unpacker";
++    name = "ovftool-unpacker-${version}";
+     targetPkgs = pkgs: [ pkgs.bash ];
+     multiPkgs = targetPkgs;
+     runScript = "bash";
