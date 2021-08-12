@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: fix animated WebP support
-Date: Thu, 12 Aug 2021 21:54:23 +0000
-Message-ID: <133666.c897993008@nixpkgs.nixlore.dev>
-In-Reply-To: <133666@nixpkgs.nixlore.dev>
-References: <133666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod: 5.13.9 -> 5.13.10
+Date: Thu, 12 Aug 2021 21:55:47 +0000
+Message-ID: <133677.r729108129@nixpkgs.nixlore.dev>
+In-Reply-To: <133677@nixpkgs.nixlore.dev>
+References: <133677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133666#issuecomment-897993008
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133677#pullrequestreview-729108129
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #133682 for `release-21.05`.
+Approved.
+
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
