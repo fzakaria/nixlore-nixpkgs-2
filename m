@@ -1,17 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tools/graphics: replace name with pname&version
-Date: Thu, 12 Aug 2021 23:54:12 +0000
-Message-ID: <133649.r729162572@nixpkgs.nixlore.dev>
-In-Reply-To: <133649@nixpkgs.nixlore.dev>
-References: <133649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nomacs: fix animated WebP support
+Date: Thu, 12 Aug 2021 23:55:54 +0000
+Message-ID: <133682.merged.1628812554@nixpkgs.nixlore.dev>
+In-Reply-To: <133682@nixpkgs.nixlore.dev>
+References: <133682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133649#pullrequestreview-729162572
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133682
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
+Merged into release-21.05 as 6de09630fbe4d60f388f85545845cf7ac9eeea45.
