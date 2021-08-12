@@ -1,25 +1,39 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdk_aac: 2.0.1 -> 2.0.2
-Date: Thu, 12 Aug 2021 02:48:26 +0000
-Message-ID: <133567.c897305558@nixpkgs.nixlore.dev>
-In-Reply-To: <133567@nixpkgs.nixlore.dev>
-References: <133567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kitty: fix build on aarch64-darwin
+Date: Thu, 12 Aug 2021 03:15:38 +0000
+Message-ID: <133579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133567#issuecomment-897305558
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133579
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-built some random packages
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 133567` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Fixing the following issue:
+```
+kitty/cocoa_window.m:179:37: error: 'NSUserNotificationCenter' is deprecated:
+  first deprecated in macOS 11.0 - All NSUserNotifications API should be replaced
+  with UserNotifications.frameworks API [-Werror,-Wdeprecated-declarations]
+```
+###### Things done
 
-  5 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS (aarch64)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- apostrophe
-- baresip
-- calls
-- cawbird
-- cog
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133579
+base-commit: 1f29c36fe842c2012b74c07a772d17c4620e03b6
