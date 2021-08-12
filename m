@@ -1,28 +1,41 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nextpnr: bump
-Date: Thu, 12 Aug 2021 05:36:04 +0000
-Message-ID: <133586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nextpnr: 2021.07.28 -> 2021.08.06
+Date: Thu, 12 Aug 2021 05:36:05 +0000
+Message-ID: <133586.patch.892c6cfd95dc@nixpkgs.nixlore.dev>
+In-Reply-To: <133586@nixpkgs.nixlore.dev>
+References: <133586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133586/commits/892c6cfd95dcd8ede91fe24690a84458724893a8
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Just a regular update with a few small bugfixes. I might add yosys to this as well...
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133586
-base-commit: 1f29c36fe842c2012b74c07a772d17c4620e03b6
+ pkgs/development/compilers/nextpnr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+index c812a3bb8233..2516d9c8100b 100644
+--- a/pkgs/development/compilers/nextpnr/default.nix
++++ b/pkgs/development/compilers/nextpnr/default.nix
+@@ -14,14 +14,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "nextpnr";
+-  version = "2021.07.28";
++  version = "2021.08.06";
+ 
+   srcs = [
+     (fetchFromGitHub {
+       owner  = "YosysHQ";
+       repo   = "nextpnr";
+-      rev    = "39a7381928359934788aefd670c835dedbbf2cd7";
+-      sha256 = "1rs95vp5m3fdvhmjilj2r2g54xlabd3vy8wii1ammajqkyamy8x3";
++      rev    = "dd6376433154e008045695f5420469670b0c3a88";
++      sha256 = "197k0a3cjnwinr4nnx7gqvpfi0wdhnmsmvcx12166jg7m1va5kw7";
+       name   = "nextpnr";
+     })
+     (fetchFromGitHub {
