@@ -1,48 +1,50 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/test-driver: start interactive mode if `testScript` is empty
-Date: Thu, 12 Aug 2021 21:06:15 +0000
-Message-ID: <133675.patch.e1ec5acd3137@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/testing: only create `nixos-run-vms` for `nixos-build-vms(8)`
+Date: Thu, 12 Aug 2021 21:06:16 +0000
+Message-ID: <133675.patch.1ba3f7927f9a@nixpkgs.nixlore.dev>
 In-Reply-To: <133675@nixpkgs.nixlore.dev>
 References: <133675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133675/commits/e1ec5acd3137d3af247f9a938d9cc086d8111377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133675/commits/1ba3f7927f9a8a982994ff6bdf1adc3949812128
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is relevant for `nixos-build-vms(8)` which doesn't have a
-test-script. In that case it's more intuitive to directly go into the
-interactive mode which is IMHO more intuitive.
----
- nixos/lib/test-driver/test-driver.py | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+This is the case when the test-script is empty. `nixos-build-vms(8)` is
+primarily supposed to be used as tool to test changes or to reproduce
+bugs (IMHO) where "just spinning up a few VMs" is the primary use-case.
 
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index 1720e553d733..0372148cb33c 100755
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -1029,10 +1029,11 @@ if __name__ == "__main__":
+In the ongoing discussion about these changes[1] it was suggested to
+only expose it when needed (i.e. in the case I described above) to keep
+the API surface as slim as possible.
+
+[1] https://github.com/NixOS/nixpkgs/pull/133675#discussion_r688112485
+---
+ nixos/lib/testing-python.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 070a3a7ddc21..e95ebe16ecac 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -187,11 +187,13 @@ rec {
+           --set testScript "$out/test-script" \
+           --set vlans '${toString vlans}'
  
-     args = arg_parser.parse_args()
-     global test_script
-+    testscript = pathlib.Path(args.testscript).read_text()
+-        ln -s ${testDriver}/bin/nixos-test-driver $out/bin/nixos-run-vms
+-        wrapProgram $out/bin/nixos-run-vms \
+-          --set startScripts "''${vmStartScripts[*]}" \
+-          --set testScript "${pkgs.writeText "start-all" "start_all(); join_all();"}" \
+-          --set vlans '${toString vlans}'
++        ${lib.optionalString (testScript == "") ''
++          ln -s ${testDriver}/bin/nixos-test-driver $out/bin/nixos-run-vms
++          wrapProgram $out/bin/nixos-run-vms \
++            --set startScripts "''${vmStartScripts[*]}" \
++            --set testScript "${pkgs.writeText "start-all" "start_all(); join_all();"}" \
++            --set vlans '${toString vlans}'
++        ''}
+       '');
  
-     def test_script() -> None:
-         with log.nested("running the VM test script"):
--            exec(pathlib.Path(args.testscript).read_text(), globals())
-+            exec(testscript, globals())
- 
-     log = Logger()
- 
-@@ -1061,7 +1062,8 @@ if __name__ == "__main__":
-                 process.terminate()
-         log.close()
- 
-+    interactive = args.interactive or (not bool(testscript))
-     tic = time.time()
--    run_tests(args.interactive)
-+    run_tests(interactive)
-     toc = time.time()
-     print("test script finished in {:.2f}s".format(toc - tic))
+   # Make a full-blown test
