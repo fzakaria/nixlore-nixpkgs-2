@@ -1,15 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/{syncoid,sanoid}: Improve ZFS permission delegation
-Date: Thu, 12 Aug 2021 15:48:30 +0000
-Message-ID: <131118.c897750865@nixpkgs.nixlore.dev>
-In-Reply-To: <131118@nixpkgs.nixlore.dev>
-References: <131118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] varnish: update & fix
+Date: Thu, 12 Aug 2021 16:01:45 +0000
+Message-ID: <131537.c897760793@nixpkgs.nixlore.dev>
+In-Reply-To: <131537@nixpkgs.nixlore.dev>
+References: <131537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131118#issuecomment-897750865
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131537#issuecomment-897760793
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu I can reproduce. Using `sudo zfs recv` exits successfully. And after bisecting on the missing `zfs allow` permissions, just adding `change-key` to the list also exits successfully for me :)
+Yes, please do!
