@@ -1,35 +1,68 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upwork: 5.5.0.11 -> 5.6.7.13
-Date: Thu, 12 Aug 2021 16:02:04 +0000
-Message-ID: <133631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upwork: 5.5.0.11 -> 5.6.7.13
+Date: Thu, 12 Aug 2021 16:02:05 +0000
+Message-ID: <133631.patch.4c3354e17efd@nixpkgs.nixlore.dev>
+In-Reply-To: <133631@nixpkgs.nixlore.dev>
+References: <133631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133631/commits/4c3354e17efdd0d66c09cdeca1b9cd0b6bcb295e
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version Update.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133631
-base-commit: 03e23f72320d96c8b84cd0ca876c0409375a9421
+ pkgs/applications/misc/upwork/default.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/misc/upwork/default.nix b/pkgs/applications/misc/upwork/default.nix
+index 976aae781710..e70b875e6f2c 100644
+--- a/pkgs/applications/misc/upwork/default.nix
++++ b/pkgs/applications/misc/upwork/default.nix
+@@ -1,16 +1,16 @@
+ { lib, stdenv, fetchurl, dpkg, wrapGAppsHook, autoPatchelfHook
+ , alsa-lib, atk, at-spi2-atk, at-spi2-core, cairo, cups, dbus, expat, fontconfig, freetype
+-, gdk-pixbuf, glib, gtk3, libnotify, libX11, libXcomposite, libXcursor, libXdamage, libuuid
+-, libXext, libXfixes, libXi, libXrandr, libXrender, libXtst, nspr, nss, libxcb
+-, pango, systemd, libXScrnSaver, libcxx, libpulseaudio }:
++, gdk-pixbuf, glib, gtk3, libcxx, libdrm, libnotify, libpulseaudio, libuuid, libX11, libxcb
++, libXcomposite, libXcursor, libXdamage, libXext, libXfixes, libXi, libXrandr, libXrender
++, libXScrnSaver, libXtst, mesa, nspr, nss, pango, systemd }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "upwork";
+-  version = "5.5.0.11";
++  version = "5.6.7.13";
+ 
+   src = fetchurl {
+-    url = "https://upwork-usw2-desktopapp.upwork.com/binaries/v5_5_0_11_61df9c99b6df4e7b/${pname}_${version}_amd64.deb";
+-    sha256 = "db83d5fb1b5383992c6156284f6f3cd3a6b23f727ce324ba90c82817553fb4f7";
++    url = "https://upwork-usw2-desktopapp.upwork.com/binaries/v5_6_7_13_9f0e0a44a59e4331/${pname}_${version}_amd64.deb";
++    sha256 = "f1d3168cda47f77100192ee97aa629e2452fe62fb364dd59ad361adbc0d1da87";
+   };
+ 
+   dontWrapGApps = true;
+@@ -23,10 +23,10 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     libcxx systemd libpulseaudio
+-    stdenv.cc.cc alsa-lib atk at-spi2-atk at-spi2-core cairo cups dbus expat fontconfig freetype
+-    gdk-pixbuf glib gtk3 libnotify libX11 libXcomposite libuuid
+-    libXcursor libXdamage libXext libXfixes libXi libXrandr libXrender
+-    libXtst nspr nss libxcb pango systemd libXScrnSaver
++    stdenv.cc.cc alsa-lib atk at-spi2-atk at-spi2-core cairo cups
++    dbus expat fontconfig freetype gdk-pixbuf glib gtk3 libdrm libnotify
++    libuuid libX11 libxcb libXcomposite libXcursor libXdamage libXext libXfixes
++    libXi libXrandr libXrender libXScrnSaver libXtst mesa nspr nss pango systemd
+   ];
+ 
+   libPath = lib.makeLibraryPath buildInputs;
+@@ -40,7 +40,6 @@ stdenv.mkDerivation rec {
+     mv usr $out
+     mv opt $out
+     sed -e "s|/opt/Upwork|$out/bin|g" -i $out/share/applications/upwork.desktop
+-
+     makeWrapper $out/opt/Upwork/upwork \
+       $out/bin/upwork \
+       --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
