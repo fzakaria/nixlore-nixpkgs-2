@@ -1,17 +1,15 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] uboot: init (firmwareOdroidC2/C4, ubootOdroidC4) Hardkernel's Odroid C4 and Odroid C2 board support, drop Armbian dependency
-Date: Tue, 10 Aug 2021 16:55:52 +0000
-Message-ID: <101454.c896149793@nixpkgs.nixlore.dev>
-In-Reply-To: <101454@nixpkgs.nixlore.dev>
-References: <101454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plata-theme: 0.9.8 -> 0.9.9
+Date: Thu, 12 Aug 2021 02:56:37 +0000
+Message-ID: <101093.merged.1628736997@nixpkgs.nixlore.dev>
+In-Reply-To: <101093@nixpkgs.nixlore.dev>
+References: <101093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101454#issuecomment-896149793
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101093
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am able to boot my Odroid HC4 with this PR, it works perfectly!
-
-My Odroid HC4 is now running NixOS 21.05 using <https://github.com/NixOS/nixpkgs/blob/nixos-21.05/nixos/modules/installer/sd-card/sd-image-aarch64-new-kernel-installer.nix> and I removed Petitboot (instructions on https://www.armbian.com/odroid-hc4/).
+Merged into master as b08ed414694f81ca36f93af3450e69f216f5159c.
