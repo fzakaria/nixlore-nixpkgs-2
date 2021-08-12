@@ -1,27 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "k4leg" <k4leg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ventoy-bin: init at 1.0.51
-Date: Thu, 12 Aug 2021 09:34:34 +0000
-Message-ID: <130824.rc687550184@nixpkgs.nixlore.dev>
-In-Reply-To: <130824.patch.c6de81559eb1@nixpkgs.nixlore.dev>
-References: <130824@nixpkgs.nixlore.dev> <130824.patch.c6de81559eb1@nixpkgs.nixlore.dev>
+Date: Thu, 12 Aug 2021 20:48:02 +0000
+Message-ID: <130824.rc688073877@nixpkgs.nixlore.dev>
+In-Reply-To: <130824.rc687549746@nixpkgs.nixlore.dev>
+References: <130824@nixpkgs.nixlore.dev> <130824.rc687549746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130824#discussion_r687550184
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130824#discussion_r688073877
+X-GitHub-Login: k4leg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/cd-dvd/ventoy-bin/default.nix b/pkgs/tools/cd-dvd/ventoy-bin/default.nix
-> @@ -0,0 +1,100 @@
+> diff --git a/pkgs/tools/cd-dvd/ventoy-bin/fix-for-read-only-file-system.patch b/pkgs/tools/cd-dvd/ventoy-bin/fix-for-read-only-file-system.patch
+> @@ -0,0 +1,118 @@
 > [...]
-> +                --prefix PATH : ${lib.makeBinPath buildInputs} \
-> +                --run "cd '$VENTOY_PATH' || exit 1"
-> +    makeWrapper "$VENTOY_PATH"/CreatePersistentImg.sh \
-> +                "$out"/bin/ventoy-persistent \
-> +                --prefix PATH : ${lib.makeBinPath buildInputs}
-> +    makeWrapper "$VENTOY_PATH"/ExtendPersistentImg.sh \
-> +                "$out"/bin/ventoy-extend-persistent \
-> +                --prefix PATH : ${lib.makeBinPath buildInputs}
+> +-        exit 1
+> +-    fi
+> +-fi
+> +-
+> +-
+> +@@ -322 +310 @@ if [ "$MODE" = "install" ]; then
+> +-        mkdir ./tmp_mnt
+> ++        path_to_mnt="$(mktemp -d)"
 
-This can be deduped with for ``f in ... ; do ...; done``.
+No if script crashes (\<C-c>, \<C-\\> or similar, not permission denied or similar). Yes if `boot.cleanTmpDir` is enabled (after reboot).
+May just add the `-ventoy` suffix to identify the files to be deleted. However if another instance is running during start it may delete more files than expected.
