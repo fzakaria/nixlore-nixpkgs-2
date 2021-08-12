@@ -1,22 +1,20 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/test-driver: minor fixes for `nixos-build-vms(8)`
-Date: Thu, 12 Aug 2021 21:56:14 +0000
-Message-ID: <133675.rc688111437@nixpkgs.nixlore.dev>
-In-Reply-To: <133675.patch.e1ec5acd3137@nixpkgs.nixlore.dev>
-References: <133675@nixpkgs.nixlore.dev> <133675.patch.e1ec5acd3137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] signal-desktop: 5.12.2 -> 5.13.0
+Date: Thu, 12 Aug 2021 21:56:31 +0000
+Message-ID: <133684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133675#discussion_r688111437
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133684
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -1061,7 +1062,8 @@ def clean_up() -> None:
->                  process.terminate()
->          log.close()
->  
-> +    interactive = args.interactive or (not bool(testscript))
+Bot-based backport to `release-21.05`, triggered by a label in #133678.
 
-nice!
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133684
+base-commit: 7bd542a5e93f5a82a3cfcc80175182b5ff6614e6
