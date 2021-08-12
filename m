@@ -1,17 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Eclipse is missing libsecret (keyring support)
-Date: Thu, 12 Aug 2021 20:53:12 +0000
-Message-ID: <133628.c897960124@nixpkgs.nixlore.dev>
-In-Reply-To: <133628@nixpkgs.nixlore.dev>
-References: <133628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa: fix on aarch64-darwin
+Date: Thu, 12 Aug 2021 20:55:56 +0000
+Message-ID: <133660.r729066756@nixpkgs.nixlore.dev>
+In-Reply-To: <133660@nixpkgs.nixlore.dev>
+References: <133660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133628#issuecomment-897960124
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133660#pullrequestreview-729066756
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I could fix the issue locally by adding libsecret here:
-
-I don't have a problem with that fix -- please open a PR so we can get some more opinions.  Thanks!
+Please add a comment why we can't build the man page on aarch64-darwin.
