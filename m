@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] varnish: update & fix
-Date: Thu, 12 Aug 2021 00:39:21 +0000
-Message-ID: <131537.c897258519@nixpkgs.nixlore.dev>
-In-Reply-To: <131537@nixpkgs.nixlore.dev>
-References: <131537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use dependabot to bump GitHub Actions
+Date: Thu, 12 Aug 2021 05:02:23 +0000
+Message-ID: <131445.c897350205@nixpkgs.nixlore.dev>
+In-Reply-To: <131445@nixpkgs.nixlore.dev>
+References: <131445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131537#issuecomment-897258519
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131445#issuecomment-897350205
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't want to have to rebase this a bunch more times. @risicle do these changes seem alright to you? If so, I'll rebase and merge.
+With 6k forks we could even ask them if they could disable it for the other ones for us?
