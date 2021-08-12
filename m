@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fdk_aac: 2.0.1 -> 2.0.2
-Date: Thu, 12 Aug 2021 01:28:18 +0000
-Message-ID: <121138.reopened.1628731698@nixpkgs.nixlore.dev>
+Date: Thu, 12 Aug 2021 01:28:45 +0000
+Message-ID: <121138.closed.1628731725@nixpkgs.nixlore.dev>
 In-Reply-To: <121138@nixpkgs.nixlore.dev>
 References: <121138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
