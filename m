@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "q60" <q60@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fennel: 0.9.2 -> 0.10.0
-Date: Thu, 12 Aug 2021 11:31:26 +0000
-Message-ID: <133615.patch.8b085dac8f86@nixpkgs.nixlore.dev>
-In-Reply-To: <133615@nixpkgs.nixlore.dev>
-References: <133615@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] profetch: init at 0.1.6
+Date: Thu, 12 Aug 2021 11:36:11 +0000
+Message-ID: <133616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133615/commits/8b085dac8f86c6295e593ed1172952724f8ea7c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133616
+X-GitHub-Login: q60
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/fennel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+profetch is a system information fetcher written in GNU/Prolog
 
-diff --git a/pkgs/development/compilers/fennel/default.nix b/pkgs/development/compilers/fennel/default.nix
-index 6165a522c3aa..bae976a9b68f 100644
---- a/pkgs/development/compilers/fennel/default.nix
-+++ b/pkgs/development/compilers/fennel/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fennel";
--  version = "0.9.2";
-+  version = "0.10.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~technomancy";
-     repo = pname;
-     rev = version;
--    sha256 = "1kpm3lzxzwkhxm4ghpbx8iw0ni7gb73y68lsc3ll2rcx0fwv9303";
-+    sha256 = "sha256-/xCnaDNZJTBGxIgjPUVeEyMVeRWg8RCNuo5nPpLrJXY=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133616
+base-commit: 3c4854964a2dbdec0e1047a6f52d61dd5ccc0e9e
