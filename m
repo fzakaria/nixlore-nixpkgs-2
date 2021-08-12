@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmake: 3.19.7 -> 3.21.1
-Date: Thu, 12 Aug 2021 11:16:40 +0000
-Message-ID: <133601.r728474235@nixpkgs.nixlore.dev>
-In-Reply-To: <133601@nixpkgs.nixlore.dev>
-References: <133601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 0.57.1 -> 0.58.0
+Date: Thu, 12 Aug 2021 11:18:08 +0000
+Message-ID: <133600.c897555033@nixpkgs.nixlore.dev>
+In-Reply-To: <133600@nixpkgs.nixlore.dev>
+References: <133600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133601#pullrequestreview-728474235
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133600#issuecomment-897555033
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 133600` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- tfsec
