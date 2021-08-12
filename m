@@ -1,27 +1,89 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OMPython: OpenModelica interface for Python
-Date: Thu, 12 Aug 2021 09:48:51 +0000
-Message-ID: <131504.rc687560980@nixpkgs.nixlore.dev>
-In-Reply-To: <131504.patch.cb80c167e877@nixpkgs.nixlore.dev>
-References: <131504@nixpkgs.nixlore.dev> <131504.patch.cb80c167e877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/{syncoid,sanoid}: Improve ZFS permission delegation
+Date: Thu, 12 Aug 2021 10:21:08 +0000
+Message-ID: <131118.c897521205@nixpkgs.nixlore.dev>
+In-Reply-To: <131118@nixpkgs.nixlore.dev>
+References: <131118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131504#discussion_r687560980
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131118#issuecomment-897521205
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ompython/default.nix b/pkgs/development/python-modules/ompython/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "6ff325723db358f96d64d1c0621ca2fd8b3cd41c1a6dfe122b761facafa05c8c";
-> +  };
-> +
-> +  propagatedBuildInputs = [ numpy future pyparsing psutil pyzmq ];
-> +
+@ju1m my setup looks something like this:
 
-Missing checkInputs and pythonImportsCheck.
+```bash
+#!/usr/bin/env bash
+sudo fallocate -l 128M /tmp/opool.zfs
+sudo fallocate -l 128M /tmp/bpool.zfs
+
+echo -e "passwd12345\npasswd12345" | sudo zpool create -f \
+    -O atime=off -O xattr=sa -O acltype=posixacl \
+    -O encryption=on \
+    -O keyformat=passphrase \
+    -O mountpoint=none \
+    opool \
+    /tmp/opool.zfs
+
+sudo zpool create -f \
+    -O atime=off -O xattr=sa -O acltype=posixacl \
+    -O mountpoint=none \
+    bpool \
+    /tmp/bpool.zfs
+
+origin=opool/safe
+backup=bpool/backup
+
+sudo zfs create -o mountpoint=none $origin
+sudo zfs create -o mountpoint=legacy $origin/root
+sudo zfs snapshot -r $origin@snap
+
+sudo zfs create -o mountpoint=none $backup
+
+sudo zfs allow $(whoami) compression,create,destroy,mount,mountpoint,receive,rollback,send,snapshot,bookmark,hold $backup
+
+sudo zfs send -vwR $origin@snap | zfs recv -uvsF $backup/myhost
+echo errno=$?
+
+zfs list -t all -o name | grep $backup
+
+sudo zpool destroy opool
+sudo zpool destroy bpool
+
+sudo rm /tmp/opool.zfs
+sudo rm /tmp/bpool.zfs
+
+```
+
+```
+$ sudo bash ./test.sh
+full send of opool/safe@snap estimated size is 49.6K
+full send of opool/safe/root@snap estimated size is 49.6K
+total estimated size is 99.2K
+receiving full stream of opool/safe@snap into bpool/backup/myhost@snap
+received 16.7K stream in 1 seconds (16.7K/sec)
+receiving full stream of opool/safe/root@snap into bpool/backup/myhost/root@snap
+received 16.7K stream in 1 seconds (16.7K/sec)
+errno=0
+bpool/backup
+bpool/backup/myhost
+bpool/backup/myhost@snap
+bpool/backup/myhost/root
+bpool/backup/myhost/root@snap
+$ bash ./test.sh
+full send of opool/safe@snap estimated size is 49.6K
+full send of opool/safe/root@snap estimated size is 49.6K
+total estimated size is 99.2K
+receiving full stream of opool/safe@snap into bpool/backup/myhost@snap
+received 16.7K stream in 1 seconds (16.7K/sec)
+receiving full stream of opool/safe/root@snap into bpool/backup/myhost/root@snap
+received 16.7K stream in 1 seconds (16.7K/sec)
+errno=1
+bpool/backup
+bpool/backup/myhost
+bpool/backup/myhost@snap
+bpool/backup/myhost/root
+bpool/backup/myhost/root@snap
+```
