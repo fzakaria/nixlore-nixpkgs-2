@@ -1,36 +1,22 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pmbootstrap at version 1.30 but already is at 1.35
-Date: Thu, 12 Aug 2021 10:52:56 +0000
-Message-ID: <133612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btcpayserver: 1.1.2 -> 1.2.0
+Date: Thu, 12 Aug 2021 10:59:22 +0000
+Message-ID: <133609.r728460125@nixpkgs.nixlore.dev>
+In-Reply-To: <133609@nixpkgs.nixlore.dev>
+References: <133609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133612
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133609#pullrequestreview-728460125
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Approved.
 
-New pmbootstrap version is out. Seems that they release only with git tags and don't use the release page anymore https://gitlab.com/postmarketOS/pmbootstrap/-/tags
+Things tested:
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- `refetch=1 pkgs/applications/blockchains/btcpayserver/update.sh` produces the same content as this PR.
+- The package builds and the nix-bitcoin VM test succeeds.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: pmbootstrap
-
-current version: 1.30
-desired version: 1.35
-
-###### Notify maintainers
-
-maintainers: @payas
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/133612
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
