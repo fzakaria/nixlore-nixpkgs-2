@@ -1,35 +1,32 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-lsp-server: 1.2.0 -> 1.2.1
-Date: Thu, 12 Aug 2021 08:18:37 +0000
-Message-ID: <133592.c897441727@nixpkgs.nixlore.dev>
-In-Reply-To: <133592@nixpkgs.nixlore.dev>
-References: <133592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.chess: init at 1.6.1
+Date: Thu, 12 Aug 2021 08:18:55 +0000
+Message-ID: <133578.rc687492753@nixpkgs.nixlore.dev>
+In-Reply-To: <133578@nixpkgs.nixlore.dev>
+References: <133578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133592#issuecomment-897441727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133578#discussion_r687492753
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/python-chess/default.nix b/pkgs/development/python-modules/python-chess/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  };
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "A chess library for Python, with move generation, move validation, and support for common formats.";
+> +    homepage = "https://github.com/niklasf/python-chess";
+> +    license = licenses.gpl3Plus;
 
-  1 package failed to build:
+New packages need a maintainer.
 
-- cq-editor
-
-  13 packages built:
-
-- python38Packages.pyls-flake8
-- python38Packages.pyls-isort
-- python38Packages.pyls-spyder
-- python38Packages.pylsp-mypy
-- python38Packages.python-lsp-black
-- python38Packages.python-lsp-server
-- python38Packages.spyder
-- python39Packages.pyls-flake8
-- python39Packages.pyls-isort
-- python39Packages.pyls-spyder
-- python39Packages.pylsp-mypy
-- python39Packages.python-lsp-black
-- python39Packages.python-lsp-server
+```suggestion
+    license = licenses.gpl3Plus;
+    maintainers = with maintainers; [ smancill ];
+```
