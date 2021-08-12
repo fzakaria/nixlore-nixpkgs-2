@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSUserEnvBubblewrap: generalize for non-x86_64
-Date: Wed, 11 Aug 2021 07:51:00 +0000
-Message-ID: <110303.c896583844@nixpkgs.nixlore.dev>
-In-Reply-To: <110303@nixpkgs.nixlore.dev>
-References: <110303@nixpkgs.nixlore.dev>
+Subject: Re: DreymaR's Big Bag of Keyboard Tricks
+Date: Thu, 12 Aug 2021 09:34:40 +0000
+Message-ID: <110362.c897491494@nixpkgs.nixlore.dev>
+In-Reply-To: <110362@nixpkgs.nixlore.dev>
+References: <110362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110303#issuecomment-896583844
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110362#issuecomment-897491494
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've lost track of this PR, and I don't have the time or the energy to folllow up. Reopen if someone wants to take over.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/overlay-for-xkeyboard-config-causing-a-lot-of-other-packages-to-recompile-why/14483/4
