@@ -1,323 +1,175 @@
 From: "Pooya Moradi" <pvonmoradi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/25] blackmagic: move the directory to pkgs/development/embedded/
-Date: Thu, 12 Aug 2021 19:02:17 +0000
-Message-ID: <133653.patch.1b76de8268ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/25] betaflight: move the directory to pkgs/development/embedded/stm32/
+Date: Thu, 12 Aug 2021 19:02:18 +0000
+Message-ID: <133653.patch.0fc658246659@nixpkgs.nixlore.dev>
 In-Reply-To: <133653@nixpkgs.nixlore.dev>
 References: <133653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133653/commits/1b76de8268ece6622d8bf19c634b456c0a2ca79a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133653/commits/0fc6582466599de0589af3b13140f356d3454ccb
 X-GitHub-Login: pvonmoradi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../embedded/blackmagic/default.nix           | 78 +++++++++++++++++++
- .../development/embedded/blackmagic/helper.sh | 52 +++++++++++++
- .../tools/misc/blackmagic/default.nix         | 78 -------------------
- .../tools/misc/blackmagic/helper.sh           | 52 -------------
+ .../embedded/stm32/betaflight/default.nix     | 64 +++++++++++++++++++
+ .../misc/stm32/betaflight/default.nix         | 64 -------------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 5 files changed, 131 insertions(+), 131 deletions(-)
- create mode 100644 pkgs/development/embedded/blackmagic/default.nix
- create mode 100755 pkgs/development/embedded/blackmagic/helper.sh
- delete mode 100644 pkgs/development/tools/misc/blackmagic/default.nix
- delete mode 100755 pkgs/development/tools/misc/blackmagic/helper.sh
+ 3 files changed, 65 insertions(+), 65 deletions(-)
+ create mode 100644 pkgs/development/embedded/stm32/betaflight/default.nix
+ delete mode 100644 pkgs/development/misc/stm32/betaflight/default.nix
 
-diff --git a/pkgs/development/embedded/blackmagic/default.nix b/pkgs/development/embedded/blackmagic/default.nix
+diff --git a/pkgs/development/embedded/stm32/betaflight/default.nix b/pkgs/development/embedded/stm32/betaflight/default.nix
 new file mode 100644
-index 000000000000..f3b3b0b2d04b
+index 000000000000..1ecf9be5d8d0
 --- /dev/null
-+++ b/pkgs/development/embedded/blackmagic/default.nix
-@@ -0,0 +1,78 @@
-+{ stdenv, lib, fetchFromGitHub, fetchpatch
-+, gcc-arm-embedded, libftdi1, libusb-compat-0_1, pkg-config
-+, python3
-+}:
-+
-+with lib;
++++ b/pkgs/development/embedded/stm32/betaflight/default.nix
+@@ -0,0 +1,64 @@
++{ lib, stdenv, fetchFromGitHub
++, gcc-arm-embedded, binutils-arm-embedded, python2
++, skipTargets ? [
++  # These targets do not build, for the reasons listed, along with the last version checked.
++  # Probably all of the issues with these targets need to be addressed upstream.
++  "AG3X"       # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
++  "ALIENWHOOP" # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
++  "FURYF3"     # 3.4.0-rc4: flash region overflow
++  "OMNINXT"    # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
++]}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "blackmagic";
-+  version = "unstable-2020-08-05";
-+  # `git describe --always`
-+  firmwareVersion = "v1.6.1-539-gdd74ec8";
++
++  pname = "betaflight";
++  version = "3.4.0-rc4";
 +
 +  src = fetchFromGitHub {
-+    owner = "blacksphere";
-+    repo = "blackmagic";
-+    rev = "dd74ec8e6f734302daa1ee361af88dfb5043f166";
-+    sha256 = "18w8y64fs7wfdypa4vm3migk5w095z8nbd8qp795f322mf2bz281";
-+    fetchSubmodules = true;
++    owner = "betaflight";
++    repo = "betaflight";
++    rev = "8e9e7574481b1abba9354b24f41eb31054943785"; # Always use a commit id here!
++    sha256 = "1wyp23p876xbfi9z6gm4xn1nwss3myvrjjjq9pd3s0vf5gkclkg5";
 +  };
 +
-+  patches = [
-+    # Fix deprecation warning with libftdi 1.5
-+    (fetchpatch {
-+      url = "https://github.com/blacksphere/blackmagic/commit/dea4be2539c5ea63836ec78dca08b52fa8b26ab5.patch";
-+      sha256 = "0f81simij1wdhifsxaavalc6yxzagfbgwry969dbjmxqzvrsrds5";
-+    })
-+  ];
-+
 +  nativeBuildInputs = [
-+    gcc-arm-embedded pkg-config
-+    python3
++    gcc-arm-embedded binutils-arm-embedded
++    python2
 +  ];
-+
-+  buildInputs = [
-+    libftdi1
-+    libusb-compat-0_1
-+  ];
-+
-+  strictDeps = true;
 +
 +  postPatch = ''
-+    # Prevent calling out to `git' to generate a version number:
-+    substituteInPlace src/Makefile \
-+      --replace '$(shell git describe --always --dirty)' '${firmwareVersion}'
++    sed -ri "s/REVISION.*=.*git log.*/REVISION = ${builtins.substring 0 10 src.rev}/" Makefile # Simulate abbrev'd rev.
++    sed -ri "s/binary hex/hex/" Makefile # No need for anything besides .hex
 +
-+    # Fix scripts that generate headers:
-+    for f in $(find scripts libopencm3/scripts -type f); do
-+      patchShebangs "$f"
-+    done
++    substituteInPlace Makefile \
++      --replace "--specs=nano.specs" ""
 +  '';
-+
-+  buildPhase = "${stdenv.shell} ${./helper.sh}";
-+  dontInstall = true;
 +
 +  enableParallelBuilding = true;
 +
-+  meta = {
-+    description = "In-application debugger for ARM Cortex microcontrollers";
-+    longDescription = ''
-+      The Black Magic Probe is a modern, in-application debugging tool
-+      for embedded microprocessors. It allows you to see what is going
-+      on "inside" an application running on an embedded microprocessor
-+      while it executes.
++  preBuild = ''
++    buildFlagsArray=(
++      "NOBUILD_TARGETS=${toString skipTargets}"
++      "GCC_REQUIRED_VERSION=$(arm-none-eabi-gcc -dumpversion)"
++      all
++    )
++  '';
 +
-+      This package builds the firmware for all supported platforms,
-+      placing them in separate directories under the firmware
-+      directory.  It also places the FTDI version of the blackmagic
-+      executable in the bin directory.
-+    '';
-+    homepage = "https://github.com/blacksphere/blackmagic";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ pjones emily sorki ];
-+    # fails on darwin with
-+    # arm-none-eabi-gcc: error: unrecognized command line option '-iframework'
-+    platforms = platforms.linux;
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp obj/*.hex $out
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Flight controller software (firmware) used to fly multi-rotor craft and fixed wing craft";
++    homepage = "https://github.com/betaflight/betaflight";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ elitak ];
++    broken = true;
 +  };
-+}
-diff --git a/pkgs/development/embedded/blackmagic/helper.sh b/pkgs/development/embedded/blackmagic/helper.sh
-new file mode 100755
-index 000000000000..bae57f633cfb
---- /dev/null
-+++ b/pkgs/development/embedded/blackmagic/helper.sh
-@@ -0,0 +1,52 @@
-+################################################################################
-+# Build all of the platforms manually since the `all_platforms' target
-+# doesn't preserve all of the build outputs and overrides CFLAGS.
-+set -e
-+set -u
-+
-+################################################################################
-+# Prevent a warning from shellcheck:
-+out=${out:-/tmp}
-+
-+################################################################################
-+export CFLAGS=$NIX_CFLAGS_COMPILE
-+export MAKEFLAGS="\
-+  ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}"
-+
-+################################################################################
-+PRODUCTS="blackmagic.bin blackmagic.hex blackmagic_dfu.bin blackmagic_dfu.hex"
-+
-+################################################################################
-+make_platform() {
-+  echo "Building for hardware platform $1"
-+
-+  make clean
-+  make PROBE_HOST="$1"
-+
-+  if [ "$1" = "hosted" ]; then
-+    install -m 0555 blackmagic "$out/bin"
-+  fi
-+
-+  for f in $PRODUCTS; do
-+    if [ -r "$f" ]; then
-+      mkdir -p "$out/firmware/$1"
-+      install -m 0444 "$f" "$out/firmware/$1"
-+    fi
-+  done
 +
 +}
-+
-+################################################################################
-+# Start by building libopencm3:
-+make -C libopencm3
-+
-+################################################################################
-+# And now all of the platforms:
-+cd src
-+
-+mkdir -p "$out/bin"
-+
-+for platform in platforms/*/Makefile.inc; do
-+  probe=$(basename "$(dirname "$platform")")
-+  make_platform "$probe"
-+done
-diff --git a/pkgs/development/tools/misc/blackmagic/default.nix b/pkgs/development/tools/misc/blackmagic/default.nix
+diff --git a/pkgs/development/misc/stm32/betaflight/default.nix b/pkgs/development/misc/stm32/betaflight/default.nix
 deleted file mode 100644
-index f3b3b0b2d04b..000000000000
---- a/pkgs/development/tools/misc/blackmagic/default.nix
+index 1ecf9be5d8d0..000000000000
+--- a/pkgs/development/misc/stm32/betaflight/default.nix
 +++ /dev/null
-@@ -1,78 +0,0 @@
--{ stdenv, lib, fetchFromGitHub, fetchpatch
--, gcc-arm-embedded, libftdi1, libusb-compat-0_1, pkg-config
--, python3
--}:
--
--with lib;
+@@ -1,64 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub
+-, gcc-arm-embedded, binutils-arm-embedded, python2
+-, skipTargets ? [
+-  # These targets do not build, for the reasons listed, along with the last version checked.
+-  # Probably all of the issues with these targets need to be addressed upstream.
+-  "AG3X"       # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
+-  "ALIENWHOOP" # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
+-  "FURYF3"     # 3.4.0-rc4: flash region overflow
+-  "OMNINXT"    # 3.4.0-rc4: has not specified a valid STM group, must be one of F1, F3, F405, F411 or F7x5. Have you prepared a valid target.mk?
+-]}:
 -
 -stdenv.mkDerivation rec {
--  pname = "blackmagic";
--  version = "unstable-2020-08-05";
--  # `git describe --always`
--  firmwareVersion = "v1.6.1-539-gdd74ec8";
+-
+-  pname = "betaflight";
+-  version = "3.4.0-rc4";
 -
 -  src = fetchFromGitHub {
--    owner = "blacksphere";
--    repo = "blackmagic";
--    rev = "dd74ec8e6f734302daa1ee361af88dfb5043f166";
--    sha256 = "18w8y64fs7wfdypa4vm3migk5w095z8nbd8qp795f322mf2bz281";
--    fetchSubmodules = true;
+-    owner = "betaflight";
+-    repo = "betaflight";
+-    rev = "8e9e7574481b1abba9354b24f41eb31054943785"; # Always use a commit id here!
+-    sha256 = "1wyp23p876xbfi9z6gm4xn1nwss3myvrjjjq9pd3s0vf5gkclkg5";
 -  };
 -
--  patches = [
--    # Fix deprecation warning with libftdi 1.5
--    (fetchpatch {
--      url = "https://github.com/blacksphere/blackmagic/commit/dea4be2539c5ea63836ec78dca08b52fa8b26ab5.patch";
--      sha256 = "0f81simij1wdhifsxaavalc6yxzagfbgwry969dbjmxqzvrsrds5";
--    })
--  ];
--
 -  nativeBuildInputs = [
--    gcc-arm-embedded pkg-config
--    python3
+-    gcc-arm-embedded binutils-arm-embedded
+-    python2
 -  ];
--
--  buildInputs = [
--    libftdi1
--    libusb-compat-0_1
--  ];
--
--  strictDeps = true;
 -
 -  postPatch = ''
--    # Prevent calling out to `git' to generate a version number:
--    substituteInPlace src/Makefile \
--      --replace '$(shell git describe --always --dirty)' '${firmwareVersion}'
+-    sed -ri "s/REVISION.*=.*git log.*/REVISION = ${builtins.substring 0 10 src.rev}/" Makefile # Simulate abbrev'd rev.
+-    sed -ri "s/binary hex/hex/" Makefile # No need for anything besides .hex
 -
--    # Fix scripts that generate headers:
--    for f in $(find scripts libopencm3/scripts -type f); do
--      patchShebangs "$f"
--    done
+-    substituteInPlace Makefile \
+-      --replace "--specs=nano.specs" ""
 -  '';
--
--  buildPhase = "${stdenv.shell} ${./helper.sh}";
--  dontInstall = true;
 -
 -  enableParallelBuilding = true;
 -
--  meta = {
--    description = "In-application debugger for ARM Cortex microcontrollers";
--    longDescription = ''
--      The Black Magic Probe is a modern, in-application debugging tool
--      for embedded microprocessors. It allows you to see what is going
--      on "inside" an application running on an embedded microprocessor
--      while it executes.
+-  preBuild = ''
+-    buildFlagsArray=(
+-      "NOBUILD_TARGETS=${toString skipTargets}"
+-      "GCC_REQUIRED_VERSION=$(arm-none-eabi-gcc -dumpversion)"
+-      all
+-    )
+-  '';
 -
--      This package builds the firmware for all supported platforms,
--      placing them in separate directories under the firmware
--      directory.  It also places the FTDI version of the blackmagic
--      executable in the bin directory.
--    '';
--    homepage = "https://github.com/blacksphere/blackmagic";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ pjones emily sorki ];
--    # fails on darwin with
--    # arm-none-eabi-gcc: error: unrecognized command line option '-iframework'
--    platforms = platforms.linux;
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-    cp obj/*.hex $out
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "Flight controller software (firmware) used to fly multi-rotor craft and fixed wing craft";
+-    homepage = "https://github.com/betaflight/betaflight";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ elitak ];
+-    broken = true;
 -  };
--}
-diff --git a/pkgs/development/tools/misc/blackmagic/helper.sh b/pkgs/development/tools/misc/blackmagic/helper.sh
-deleted file mode 100755
-index bae57f633cfb..000000000000
---- a/pkgs/development/tools/misc/blackmagic/helper.sh
-+++ /dev/null
-@@ -1,52 +0,0 @@
--################################################################################
--# Build all of the platforms manually since the `all_platforms' target
--# doesn't preserve all of the build outputs and overrides CFLAGS.
--set -e
--set -u
--
--################################################################################
--# Prevent a warning from shellcheck:
--out=${out:-/tmp}
--
--################################################################################
--export CFLAGS=$NIX_CFLAGS_COMPILE
--export MAKEFLAGS="\
--  ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}"
--
--################################################################################
--PRODUCTS="blackmagic.bin blackmagic.hex blackmagic_dfu.bin blackmagic_dfu.hex"
--
--################################################################################
--make_platform() {
--  echo "Building for hardware platform $1"
--
--  make clean
--  make PROBE_HOST="$1"
--
--  if [ "$1" = "hosted" ]; then
--    install -m 0555 blackmagic "$out/bin"
--  fi
--
--  for f in $PRODUCTS; do
--    if [ -r "$f" ]; then
--      mkdir -p "$out/firmware/$1"
--      install -m 0444 "$f" "$out/firmware/$1"
--    fi
--  done
 -
 -}
--
--################################################################################
--# Start by building libopencm3:
--make -C libopencm3
--
--################################################################################
--# And now all of the platforms:
--cd src
--
--mkdir -p "$out/bin"
--
--for platform in platforms/*/Makefile.inc; do
--  probe=$(basename "$(dirname "$platform")")
--  make_platform "$probe"
--done
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ef662fd3969..60dca482826b 100644
+index 60dca482826b..871b63347fa8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13369,7 +13369,7 @@ with pkgs;
+@@ -13003,7 +13003,7 @@ with pkgs;
  
-   black-macchiato = with python3Packages; toPythonApplication black-macchiato;
+   avr8burnomat = callPackage ../development/misc/avr8-burn-omat { };
  
--  blackmagic = callPackage ../development/tools/misc/blackmagic { };
-+  blackmagic = callPackage ../development/embedded/blackmagic { };
- 
-   bloaty = callPackage ../development/tools/bloaty { };
- 
+-  betaflight = callPackage ../development/misc/stm32/betaflight {
++  betaflight = callPackage ../development/embedded/stm32/betaflight {
+     gcc-arm-embedded = pkgsCross.arm-embedded.buildPackages.gcc;
+     binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
+   };
