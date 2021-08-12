@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 0.1.15663 -> 0.1.15801
-Date: Thu, 12 Aug 2021 17:32:30 +0000
-Message-ID: <133570.merged.1628789550@nixpkgs.nixlore.dev>
-In-Reply-To: <133570@nixpkgs.nixlore.dev>
-References: <133570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] profetch: init at 0.1.6
+Date: Thu, 12 Aug 2021 17:32:56 +0000
+Message-ID: <133616.rc687949401@nixpkgs.nixlore.dev>
+In-Reply-To: <133616.patch.61bae5655709@nixpkgs.nixlore.dev>
+References: <133616@nixpkgs.nixlore.dev> <133616.patch.61bae5655709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133570
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133616#discussion_r687949401
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d70f909831f37ec6d0c7336adb7d559561b4584.
+> diff --git a/pkgs/tools/misc/profetch/default.nix b/pkgs/tools/misc/profetch/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "profetch";
+> +  version = "v0.1.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "RustemB";
+> +    repo = "profetch";
+> +    rev = "v0.1.6";
+
+use pname and version, instead of hardcoding repo name and revision.
