@@ -1,37 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "critbase" <critbase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zeek: 4.0.3 -> 4.1.0
-Date: Thu, 12 Aug 2021 02:15:45 +0000
-Message-ID: <133574.patch.2f33e927564c@nixpkgs.nixlore.dev>
-In-Reply-To: <133574@nixpkgs.nixlore.dev>
-References: <133574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bump yabridge: 3.3.1 -> 3.5.2; also add bitbridge support
+Date: Thu, 12 Aug 2021 02:17:23 +0000
+Message-ID: <133575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133574/commits/2f33e927564c5a83a9b98f24120717f2c1055d84
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133575
+X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zeek/zeek/releases/tag/v4.1.0
----
- pkgs/applications/networking/ids/zeek/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Bump yabridge and yabridgectl to the latest version; also add in bitbridge support.
 
-diff --git a/pkgs/applications/networking/ids/zeek/default.nix b/pkgs/applications/networking/ids/zeek/default.nix
-index 979d765e9e6e..e70d6c187c2e 100644
---- a/pkgs/applications/networking/ids/zeek/default.nix
-+++ b/pkgs/applications/networking/ids/zeek/default.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zeek";
--  version = "4.0.3";
-+  version = "4.1.0";
- 
-   src = fetchurl {
-     url = "https://download.zeek.org/zeek-${version}.tar.gz";
--    sha256 = "1nrkwaj0dilyzhfl6yma214vyakvpi97acyffdr7n4kdm4m6pvik";
-+    sha256 = "165kva8dgf152ahizqdk0g2y466ij2gyxja5fjxlkxcxr5p357pj";
-   };
- 
-   nativeBuildInputs = [ cmake flex bison file ];
+closes #132935
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133575
+base-commit: c108863a23ca50259620b9161dc7fff6458a2497
