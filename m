@@ -1,35 +1,72 @@
 From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add smancill
-Date: Thu, 12 Aug 2021 02:41:47 +0000
-Message-ID: <133578.patch.2dc20f27f1ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.chess: init at 1.6.1
+Date: Thu, 12 Aug 2021 02:41:48 +0000
+Message-ID: <133578.patch.c8697d07d98d@nixpkgs.nixlore.dev>
 In-Reply-To: <133578@nixpkgs.nixlore.dev>
 References: <133578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133578/commits/2dc20f27f1ed0cd70a4503443543f2a90721b929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133578/commits/c8697d07d98de5c4bce703f41f91b9e7c6d2c008
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/chess/default.nix          | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/chess/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fdc0cd3c458d..393b98723237 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10006,6 +10006,12 @@
-       fingerprint = "6F8A 18AE 4101 103F 3C54  24B9 6AA2 3A11 93B7 064B";
-     }];
-   };
-+  smancill = {
-+    email = "smancill@smancill.dev";
-+    github = "smancill";
-+    githubId = 238528;
-+    name = "Sebastián Mancilla";
+diff --git a/pkgs/development/python-modules/chess/default.nix b/pkgs/development/python-modules/chess/default.nix
+new file mode 100644
+index 000000000000..baef04eab5b5
+--- /dev/null
++++ b/pkgs/development/python-modules/chess/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, python
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "chess";
++  version = "1.6.1";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "niklasf";
++    repo = "python-${pname}";
++    rev = "v${version}";
++    sha256 = "sha256-2pyABmr6q1Y2/ivtvMYqRHE2Zjlyz2QO0us0w4l2HQM=";
 +  };
-   smaret = {
-     email = "sebastien.maret@icloud.com";
-     github = "smaret";
++
++  pythonImportsCheck = [ "chess" ];
++
++  checkPhase = ''
++    ${python.interpreter} ./test.py -v
++  '';
++
++  meta = with lib; {
++    description = "A chess library for Python, with move generation, move validation, and support for common formats";
++    homepage = "https://github.com/niklasf/python-chess";
++    maintainers = with maintainers; [ smancill ];
++    license = licenses.gpl3Plus;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index abd21cf5c92d..dc0b2f97e097 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1427,6 +1427,8 @@ in {
+ 
+   cherrypy = callPackage ../development/python-modules/cherrypy { };
+ 
++  chess = callPackage ../development/python-modules/chess { };
++
+   chevron = callPackage ../development/python-modules/chevron { };
+ 
+   chiabip158 = callPackage ../development/python-modules/chiabip158 { };
