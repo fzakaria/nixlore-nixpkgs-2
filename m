@@ -1,51 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sledgehammervampire" <sledgehammervampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chess: init at 1.6.1
-Date: Thu, 12 Aug 2021 19:07:38 +0000
-Message-ID: <133578.c897896317@nixpkgs.nixlore.dev>
-In-Reply-To: <133578@nixpkgs.nixlore.dev>
-References: <133578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] hotspot: add rust demangling support (merge with next hotspot release)
+Date: Thu, 12 Aug 2021 19:07:46 +0000
+Message-ID: <133655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133578#issuecomment-897896317
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133655
+X-GitHub-Login: sledgehammervampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133578` at 555f58a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+I use Hotspot to profile Rust code, and symbol demangling makes reading flamegraphs much easier.
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.python-chess
-- python39Packages.python-chess
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/python-chess/default.nix:22:0:
-```
-   |
-22 |     description = "A chess library for Python, with move generation, move validation, and support for common formats.";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/python-chess/default.nix:21:3:
-```
-   |
-21 |   meta = with lib; {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 133578` at c8697d07 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.chess
-- python39Packages.chess
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133655
+base-commit: 509699b37ef172654ed3566028a7e38d3cad6070
