@@ -1,34 +1,36 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sharutils: replace name with pname&version
-Date: Thu, 12 Aug 2021 19:49:58 +0000
-Message-ID: <133662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sharutils: replace name with pname&version
+Date: Thu, 12 Aug 2021 19:49:59 +0000
+Message-ID: <133662.patch.31d7bd0d59ae@nixpkgs.nixlore.dev>
+In-Reply-To: <133662@nixpkgs.nixlore.dev>
+References: <133662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133662/commits/31d7bd0d59ae3a4da272de9111d6c8ccee017ee7
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#103997
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133662
-base-commit: 1321a0b86ceaae6d65d16e0a317d80dea4afb588
+ pkgs/tools/archivers/sharutils/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/archivers/sharutils/default.nix b/pkgs/tools/archivers/sharutils/default.nix
+index c785211e682f..ec0f096915f1 100644
+--- a/pkgs/tools/archivers/sharutils/default.nix
++++ b/pkgs/tools/archivers/sharutils/default.nix
+@@ -1,10 +1,11 @@
+ { lib, stdenv, fetchurl, gettext, coreutils }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "sharutils-4.15.2";
++  pname = "sharutils";
++  version = "4.15.2";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/sharutils/${name}.tar.xz";
++    url = "mirror://gnu/sharutils/sharutils-${version}.tar.xz";
+     sha256 = "16isapn8f39lnffc3dp4dan05b7x6mnc76v6q5nn8ysxvvvwy19b";
+   };
+ 
