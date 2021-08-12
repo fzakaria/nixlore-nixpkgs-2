@@ -1,20 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thunderbird: 78.13.0 -> 91.0 and use firefox expression
-Date: Thu, 12 Aug 2021 09:38:20 +0000
-Message-ID: <130116.c897493715@nixpkgs.nixlore.dev>
-In-Reply-To: <130116@nixpkgs.nixlore.dev>
-References: <130116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-compute-image: Add a setting for GZIP compression level
+Date: Thu, 12 Aug 2021 11:24:49 +0000
+Message-ID: <130265.r728480737@nixpkgs.nixlore.dev>
+In-Reply-To: <130265@nixpkgs.nixlore.dev>
+References: <130265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#issuecomment-897493715
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130265#pullrequestreview-728480737
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130116` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM, this should be uncontroversial since it doesn't change the default.
 
-- thunderbird-78-unwrapped (thunderbirdPackages.thunderbird-78)
-- thunderbird-unwrapped (thunderbirdPackages.thunderbird)
+Reviewed-by: solson <solson@users.noreply.github.com>
