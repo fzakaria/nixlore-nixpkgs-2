@@ -1,25 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "putchar" <putchar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tools/graphics: replace name with pname&version
-Date: Thu, 12 Aug 2021 22:55:58 +0000
-Message-ID: <133649.rc688136540@nixpkgs.nixlore.dev>
-In-Reply-To: <133649.rc688120981@nixpkgs.nixlore.dev>
-References: <133649@nixpkgs.nixlore.dev> <133649.rc688120981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.3.0 -> 3.3.1
+Date: Thu, 12 Aug 2021 22:58:24 +0000
+Message-ID: <133668.c898025036@nixpkgs.nixlore.dev>
+In-Reply-To: <133668@nixpkgs.nixlore.dev>
+References: <133668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133649#discussion_r688136540
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133668#issuecomment-898025036
+X-GitHub-Login: putchar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/escrotum/default.nix b/pkgs/tools/graphics/escrotum/default.nix
-> @@ -2,7 +2,8 @@
->  }:
->  
->  with python2Packages; buildPythonApplication {
-> -  name = "escrotum-2019-06-10";
-> +  pname = "escrotum";
-> +  version = "unstable-2019-06-10";
+Result of `nixpkgs-review pr 133668` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-thanks nice to know.
-is your suggestion to remove the `unstable` part?
+  1 package built:
+
+- nextcloud-client
