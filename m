@@ -1,33 +1,33 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] discourse.plugins.discourse-solved: Update
-Date: Thu, 12 Aug 2021 10:49:34 +0000
-Message-ID: <133611.patch.92b758266e61@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] discourse.plugins.discourse-data-explorer: Update
+Date: Thu, 12 Aug 2021 10:49:35 +0000
+Message-ID: <133611.patch.6f2652735817@nixpkgs.nixlore.dev>
 In-Reply-To: <133611@nixpkgs.nixlore.dev>
 References: <133611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133611/commits/92b758266e61b2efe078973a3d020b3d1a2c363d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133611/commits/6f2652735817e22c55de3b6e137faf7cdbc3fd2a
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../web-apps/discourse/plugins/discourse-solved/default.nix   | 4 ++--
+ .../discourse/plugins/discourse-data-explorer/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-solved/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-solved/default.nix
-index 2d451418bdd9..c92c5a1016aa 100644
---- a/pkgs/servers/web-apps/discourse/plugins/discourse-solved/default.nix
-+++ b/pkgs/servers/web-apps/discourse/plugins/discourse-solved/default.nix
+diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-data-explorer/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-data-explorer/default.nix
+index 983c8b7fe83f..90218759cac5 100644
+--- a/pkgs/servers/web-apps/discourse/plugins/discourse-data-explorer/default.nix
++++ b/pkgs/servers/web-apps/discourse/plugins/discourse-data-explorer/default.nix
 @@ -5,8 +5,8 @@ mkDiscoursePlugin {
    src = fetchFromGitHub {
      owner = "discourse";
-     repo = "discourse-solved";
--    rev = "b96374bf4ab7e6d5cecb0761918b060a524eb9bf";
--    sha256 = "0zrv70p0wz93akpcj6gpwjkw7az3iz9bx4n2z630kyrlmxdbj32a";
-+    rev = "8bf54370200fe9d94541f69339430a7dc1019d62";
-+    sha256 = "1sk91h4dilkxm1wpv8zw59wgw860ywwlcgiw2kd23ybdk9n7b3lh";
+     repo = "discourse-data-explorer";
+-    rev = "7a348aaa8b2a6b3a75db72e99a7370a1a6fcb2b8";
+-    sha256 = "sha256-4X0oor3dIKrQO5IrScQ9+DBr39R7PJJ8dg9UQseV6IU=";
++    rev = "23287ece952cb45203819e7b470ebc194c58cb13";
++    sha256 = "1vc2072r72fkvcfpy6vpn9x4gl9lpjk29pnj8095xs22im8j5in1";
    };
    meta = with lib; {
-     homepage = "https://github.com/discourse/discourse-solved";
+     homepage = "https://github.com/discourse/discourse-data-explorer";
