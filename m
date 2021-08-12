@@ -1,15 +1,18 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autoPatchelfHook fails with libmpi.dbg
-Date: Wed, 04 Aug 2021 22:43:26 +0000
-Message-ID: <91946.c893022239@nixpkgs.nixlore.dev>
-In-Reply-To: <91946@nixpkgs.nixlore.dev>
-References: <91946@nixpkgs.nixlore.dev>
+Subject: Re: neovim's :ruby is nonfunctional
+Date: Thu, 12 Aug 2021 15:25:54 +0000
+Message-ID: <91760.c897733555@nixpkgs.nixlore.dev>
+In-Reply-To: <91760@nixpkgs.nixlore.dev>
+References: <91760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91946#issuecomment-893022239
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91760#issuecomment-897733555
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> Still an issue for me.
+
+Can you provide steps to reproduce something here?
+On NixOS I can run `:ruby "puts 'foo'"` without errors, but can't really see any output, `:checkhealth` also seems in order
