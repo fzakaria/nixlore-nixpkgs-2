@@ -1,12 +1,12 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nextpnr: 2021.07.28 -> 2021.08.06
-Date: Thu, 12 Aug 2021 05:36:05 +0000
-Message-ID: <133586.patch.892c6cfd95dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yosys: 0.9+4221 -> 0.9+4272
+Date: Thu, 12 Aug 2021 05:36:06 +0000
+Message-ID: <133586.patch.972922a3af7b@nixpkgs.nixlore.dev>
 In-Reply-To: <133586@nixpkgs.nixlore.dev>
 References: <133586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133586/commits/892c6cfd95dcd8ede91fe24690a84458724893a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133586/commits/972922a3af7b07dc0f803952939abf072f1c2133
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/development/compilers/nextpnr/default.nix | 6 +++---
+ pkgs/development/compilers/yosys/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
-index c812a3bb8233..2516d9c8100b 100644
---- a/pkgs/development/compilers/nextpnr/default.nix
-+++ b/pkgs/development/compilers/nextpnr/default.nix
-@@ -14,14 +14,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nextpnr";
--  version = "2021.07.28";
-+  version = "2021.08.06";
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+index 08f0ee22714d..e483fbe2934d 100644
+--- a/pkgs/development/compilers/yosys/default.nix
++++ b/pkgs/development/compilers/yosys/default.nix
+@@ -34,13 +34,13 @@
  
-   srcs = [
-     (fetchFromGitHub {
-       owner  = "YosysHQ";
-       repo   = "nextpnr";
--      rev    = "39a7381928359934788aefd670c835dedbbf2cd7";
--      sha256 = "1rs95vp5m3fdvhmjilj2r2g54xlabd3vy8wii1ammajqkyamy8x3";
-+      rev    = "dd6376433154e008045695f5420469670b0c3a88";
-+      sha256 = "197k0a3cjnwinr4nnx7gqvpfi0wdhnmsmvcx12166jg7m1va5kw7";
-       name   = "nextpnr";
-     })
-     (fetchFromGitHub {
+ stdenv.mkDerivation rec {
+   pname   = "yosys";
+-  version = "0.9+4221";
++  version = "0.9+4272";
+ 
+   src = fetchFromGitHub {
+     owner  = "YosysHQ";
+     repo   = "yosys";
+-    rev    = "9600f20be887b707f6d5d3f74dec58b336e2464e";
+-    sha256 = "0xbvbnhc6qvcq1c8zxfyf4ws959c824z660nrghfxyzkrjl8wi1h";
++    rev    = "83c0f82dc842fc859dfb4b19e766b23f965cfbb3";
++    sha256 = "08lyx2fp34fvnv0lj77r5v3s9a0zr32ywpcz0v8i6wwscjfbp8ba";
+   };
+ 
+   enableParallelBuilding = true;
