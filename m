@@ -1,32 +1,40 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tools/graphics: replace name with pname&version
-Date: Thu, 12 Aug 2021 22:50:27 +0000
-Message-ID: <133649.rc688134459@nixpkgs.nixlore.dev>
-In-Reply-To: <133649.rc688120981@nixpkgs.nixlore.dev>
-References: <133649@nixpkgs.nixlore.dev> <133649.rc688120981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
+Date: Thu, 12 Aug 2021 22:51:22 +0000
+Message-ID: <133621.c898021768@nixpkgs.nixlore.dev>
+In-Reply-To: <133621@nixpkgs.nixlore.dev>
+References: <133621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133649#discussion_r688134459
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#issuecomment-898021768
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/escrotum/default.nix b/pkgs/tools/graphics/escrotum/default.nix
-> @@ -2,7 +2,8 @@
->  }:
->  
->  with python2Packages; buildPythonApplication {
-> -  name = "escrotum-2019-06-10";
-> +  pname = "escrotum";
-> +  version = "unstable-2019-06-10";
+Result of `nixpkgs-review pr 133621` at 8064cf77 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If that didn’t change, Nix does not know about `pname`/`version`—it only knows `name`.
+  1 package failed to build:
 
-If you look at mkDerivation, the `meta.name` is always set from either `name` or `${pname}-${version}`: https://github.com/NixOS/nixpkgs/blob/0a1dca4bf2cb2ca77830f6bddcc790cae7d314e7/pkgs/stdenv/generic/make-derivation.nix#L340
+- hasura-cli <https://gist.github.com/c073aa4ea73a1d67f3c03e466bc37c7e>
 
-The top-level `name` is set similarly from `name` or `pname`-`version`: https://github.com/NixOS/nixpkgs/blob/3e49dac3e4d8b9f7f9cf887e73c31e56062b8333/pkgs/stdenv/generic/make-derivation.nix#L202-L223
+  3 packages built successfully:
 
-So for Nix it does not matter whether you put “unstable” in pname or version—they’ll get concatenated and parsed anyway.
+- haskellPackages.graphql-parser
+- haskellPackages.odbc
+- haskellPackages.pg-client
 
-For package search, it’ll be a breaking change either way. The good news is that the `nix-env -iA` command does not use name at all—it’s an attribute name in `all-packages.nix` and that does not change.
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/haskell-modules/generic-builder.nix:663:3:
+```
+    |
+663 |   meta = { inherit homepage license platforms; }
+    |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
