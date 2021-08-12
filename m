@@ -1,33 +1,36 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fdk_aac: 2.0.1 -> 2.0.2
-Date: Thu, 12 Aug 2021 01:35:23 +0000
-Message-ID: <133567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fdk_aac: 2.0.1 -> 2.0.2
+Date: Thu, 12 Aug 2021 01:35:24 +0000
+Message-ID: <133567.patch.7fe7746b3630@nixpkgs.nixlore.dev>
+In-Reply-To: <133567@nixpkgs.nixlore.dev>
+References: <133567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133567/commits/7fe7746b3630b272791fc3ace6d72dfd07eaa419
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133567
-base-commit: b806d35c3f7565b5150ced7dc26145dd7b2377ff
+ pkgs/development/libraries/fdk-aac/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/fdk-aac/default.nix b/pkgs/development/libraries/fdk-aac/default.nix
+index dc64a6edce04..725593ead145 100644
+--- a/pkgs/development/libraries/fdk-aac/default.nix
++++ b/pkgs/development/libraries/fdk-aac/default.nix
+@@ -5,11 +5,11 @@
+ with lib;
+ stdenv.mkDerivation rec {
+   pname = "fdk-aac";
+-  version = "2.0.1";
++  version = "2.0.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/opencore-amr/fdk-aac/${pname}-${version}.tar.gz";
+-    sha256 = "0wgjjc0dfkm2w966lc9c8ir8f671vl1ppch3mya3h58jjjm360c4";
++    sha256 = "sha256-yehjDPnUM/POrXSQahUg0iI/ibzT+pJUhhAXRAuOsi8=";
+   };
+ 
+   configureFlags = [ ]
