@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: Do not apply screen scaling twice
-Date: Thu, 12 Aug 2021 16:01:40 +0000
-Message-ID: <133398.c897760727@nixpkgs.nixlore.dev>
-In-Reply-To: <133398@nixpkgs.nixlore.dev>
-References: <133398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libint: cmake build and SSE
+Date: Thu, 12 Aug 2021 16:12:17 +0000
+Message-ID: <133258.c897768642@nixpkgs.nixlore.dev>
+In-Reply-To: <133258@nixpkgs.nixlore.dev>
+References: <133258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133398#issuecomment-897760727
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133258#issuecomment-897768642
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #133630 for `release-21.05`.
+If you want the same environment as the derivation during `nix-build` sees, I would try: `nix-shell --pure -A libint` this is as close as you get (no sandboxing though).
