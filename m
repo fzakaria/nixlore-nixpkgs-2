@@ -1,35 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromiumBeta: 93.0.4577.25 -> 93.0.4577.42
-Date: Thu, 12 Aug 2021 20:51:58 +0000
-Message-ID: <133673.patch.badee4e70a70@nixpkgs.nixlore.dev>
-In-Reply-To: <133673@nixpkgs.nixlore.dev>
-References: <133673@nixpkgs.nixlore.dev>
+Subject: Re: Eclipse is missing libsecret (keyring support)
+Date: Thu, 12 Aug 2021 20:53:12 +0000
+Message-ID: <133628.c897960124@nixpkgs.nixlore.dev>
+In-Reply-To: <133628@nixpkgs.nixlore.dev>
+References: <133628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133673/commits/badee4e70a70b126830fb3964c90e72edfafa1bc
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133628#issuecomment-897960124
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I could fix the issue locally by adding libsecret here:
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 8c6c0ba4afe4..e6912cc212d4 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
-     }
-   },
-   "beta": {
--    "version": "93.0.4577.25",
--    "sha256": "09v7wyy9xwrpzmsa030j8jjww30jps3lbvlq4bzppdg04fk6rbsn",
--    "sha256bin64": "1l86aqym4dxsrp81ppv5cwyki4wnh7cpqy4dw88kdxgqbiwwii27",
-+    "version": "93.0.4577.42",
-+    "sha256": "180lywcimhlcwbxmn37814hd96bqnqrp3whbzv6ln3hwca2da4hl",
-+    "sha256bin64": "19px9h9vf9p2ipirv8ryaxvhfkls0nfiw7jz1d4h61r3r6ay5fc4",
-     "deps": {
-       "gn": {
-         "version": "2021-07-08",
+I don't have a problem with that fix -- please open a PR so we can get some more opinions.  Thanks!
