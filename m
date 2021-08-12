@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] nomacs: fix animated WebP support
-Date: Thu, 12 Aug 2021 21:54:21 +0000
-Message-ID: <133682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomacs: fix animated WebP support
+Date: Thu, 12 Aug 2021 21:54:22 +0000
+Message-ID: <133682.patch.d64de005c07b@nixpkgs.nixlore.dev>
+In-Reply-To: <133682@nixpkgs.nixlore.dev>
+References: <133682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133682/commits/d64de005c07bd7b7818a177eb3494c46808f8758
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #133666.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit e7e995ec2f50b5ecf202dba4eab65f4a919fec4a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133682
-base-commit: 7bd542a5e93f5a82a3cfcc80175182b5ff6614e6
+ pkgs/applications/graphics/nomacs/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
+index 142c76b2f6d5..9f3c1e453f8d 100644
+--- a/pkgs/applications/graphics/nomacs/default.nix
++++ b/pkgs/applications/graphics/nomacs/default.nix
+@@ -8,6 +8,7 @@
+ , qtbase
+ , qttools
+ , qtsvg
++, qtimageformats
+ 
+ , exiv2
+ , opencv4
+@@ -46,6 +47,7 @@ mkDerivation rec {
+   buildInputs = [qtbase
+                  qttools
+                  qtsvg
++                 qtimageformats
+                  exiv2
+                  opencv4
+                  libraw
