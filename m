@@ -1,13 +1,13 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "complexspaces" <complexspaces@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [DRAFT] Add 1Password-GUI with BrowserHelper & KeyringHelper-Support
-Date: Thu, 12 Aug 2021 02:52:25 +0000
-Message-ID: <130652.rc687328182@nixpkgs.nixlore.dev>
+Date: Thu, 12 Aug 2021 03:00:41 +0000
+Message-ID: <130652.rc687330734@nixpkgs.nixlore.dev>
 In-Reply-To: <130652.rc683794503@nixpkgs.nixlore.dev>
 References: <130652@nixpkgs.nixlore.dev> <130652.rc683794503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130652#discussion_r687328182
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130652#discussion_r687330734
+X-GitHub-Login: complexspaces
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          # capabilities = "cap_setpcap+ep";
 > +          setuid = true;
 
-Yeah I understand, but if KeyringHelper is required it can't work as far as I understand, 1Password confirmed an issue (with an older release but haven't heard news) with Binary Verification when KeyringHelper can't be suid directly/is suid by wrapper like in NixOS.
-
-Current relevant log entry from last Beta `8.1.2-82.BETA`:
-`
-WARN  2021-08-12T02:51:32.972 op_executor:invocation_loop(ThreadId(22)) [1P:foundation/op-linux/src/kernel_keyring.rs:824] failed to initialize keyring helper, its functionality will be unavailable: Io(Error { kind: UnexpectedEof, message: "failed to fill whole buffer" })
-`
-
-Old error for reference (from above):
-`
-ERROR 2021-07-19T20:39:11.506 main(ThreadId(1)) [1P:foundation/op-linux/src/bin/keyring_helper.rs:174] failed to verify keyring helper process permissions, aborting: BinaryPermissions
-WARN 2021-07-19T20:39:11.506 op_executor:invocation_loop(ThreadId(20)) [1P:foundation/op-linux/src/kernel_keyring.rs:824] failed to initialize keyring helper, its functionality will be unavailable: Io(Error { kind: UnexpectedEof, message: "failed to fill whole buffer" })
-`
+These look like logs from 1password itself, but not anything from the keyringhelper 🤔. What is inside `~/.config/1Password/logs/BrowserSupport/KeyringHelper`? Do you get any more info setting `OP_LOG_LEVEL=debug`?
