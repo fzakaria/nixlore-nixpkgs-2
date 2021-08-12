@@ -1,22 +1,24 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox: Added checks for new addon behaviour since v91
-Date: Thu, 12 Aug 2021 11:04:32 +0000
-Message-ID: <133504.rc687610330@nixpkgs.nixlore.dev>
-In-Reply-To: <133504.rc687070354@nixpkgs.nixlore.dev>
-References: <133504@nixpkgs.nixlore.dev> <133504.rc687070354@nixpkgs.nixlore.dev>
+Date: Thu, 12 Aug 2021 11:12:31 +0000
+Message-ID: <133504.r728470868@nixpkgs.nixlore.dev>
+In-Reply-To: <133504@nixpkgs.nixlore.dev>
+References: <133504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133504#discussion_r687610330
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133504#pullrequestreview-728470868
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24470,6 +24470,7 @@ with pkgs;
->    firefox-esr-wayland = wrapFirefox firefox-esr-91-unwrapped { forceWayland = true; };
->    firefox-esr-78 = wrapFirefox firefox-esr-78-unwrapped { };
->    firefox-esr-91 = wrapFirefox firefox-esr-91-unwrapped { };
-> +  firefox-esr-unwrapped = firefoxPackages.firefox-esr-91;
+Changes requested.
 
-No. Just look through the commit history.
+> I will bump firefox-esr
+
+That's honestly not up to you, leave that to us maintainers, please.
+
+
+> a mistake by a previous committer as firefox-esr-wayland is v91.
+
+The sole reason I created `firefox-esr-wayland` based on 91esr is that I didn't want to introduce this on old 78esr, which I never actually tested on wayland. I'm much more confident in 91 for this and there didn't need to be any backward compat, because it was newly introduced.
