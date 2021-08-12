@@ -1,72 +1,37 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: i686-linux bash segfaults in QEMU VM on x86_64 host
-Date: Thu, 12 Aug 2021 10:27:42 +0000
-Message-ID: <133608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btcpayserver: 1.1.2 -> 1.2.0
+Date: Thu, 12 Aug 2021 10:38:02 +0000
+Message-ID: <133609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133608
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133609
+X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Edit:
-Wow this is much more complicated (to reproduce). Will probably have to open a bug in QEMU or something.
+###### Motivation for this change
 
-### Describe the bug
-A clear and concise description of what the bug is.
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-1. Create a QEMU VM with CPU model host-passthru on a Ryzen host
-1. In the VM: `nix-build "<nixpkgs>" -A bash --system i686-linux`
-2. In the VM: `result/bin/bash`
-3. If it segfaulted: yay, you reproduced it, if not: close the shell, goto step 2
+You can run the tests with [this self-contained script](https://gist.github.com/nixbitcoin/78a06c9599543e508132b47db1dabaca).
 
-### Expected behavior
-
-It should work reliably on all i686 and x86_64 CPUs
-
-### Additional context
-
-I found this while building robotnix: https://github.com/danielfullmer/robotnix/issues/109
-It builds something like this:
-```
-with import <nixpkgs> {};
-
-buildFHSUserEnv {
-  name = "chromium-fhs";
-  multiPkgs = pkgs: with pkgs; [
-    libgcc
-  ];
-}
-```
-Which will fail on my systems, because the bash used by i686 stdenv in the libgcc build segfaults:
-```
-builder for '/nix/store/6d4sagmni5znazlis98vif102s2mxm2r-stdenv-linux.drv' failed due to signal 11 (Segmentation fault)
-cannot build derivation '/nix/store/kpaa8jvydclzxbhr8n07a5wq6fbc2kls-libgcc-10.3.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/zm1bvxshp6wmc5983wzfyrhs5ahwnnay-chromium-fhs-usr-multi.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/36pbxikhh8x9p5sp10pzhcbvp4rs4csl-chromium-fhs-fhs.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/fhkxy0617kl2rcndwv79gaax2swgfgig-chromium-fhs-init.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/c2cf73glh6vcqlbg0jgfvv07gzi9qx06-chromium-fhs.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/c2cf73glh6vcqlbg0jgfvv07gzi9qx06-chromium-fhs.drv' failed
-```### Notify maintainers
-
-@peti @dtzWill
-
-### Metadata
-
-nixpkgs 9924d9231d07d8610b866b9011cf1d02fd4df616
-AMD Ryzen 9 3950X
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: bash
-# a list of nixos modules affected by the problem
-module:
-```
+@erikarvstedt
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133608
+GitHub: https://github.com/NixOS/nixpkgs/pull/133609
+base-commit: 7d75a19c60e8e74b6b312f5bf64ea8cffe402cd0
