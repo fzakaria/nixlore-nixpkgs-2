@@ -1,12 +1,12 @@
 From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] listadmin: init at 2.73
-Date: Thu, 12 Aug 2021 08:56:58 +0000
-Message-ID: <133596.rc687522091@nixpkgs.nixlore.dev>
-In-Reply-To: <133596.rc687512642@nixpkgs.nixlore.dev>
-References: <133596@nixpkgs.nixlore.dev> <133596.rc687512642@nixpkgs.nixlore.dev>
+Date: Thu, 12 Aug 2021 08:58:08 +0000
+Message-ID: <133596.rc687522977@nixpkgs.nixlore.dev>
+In-Reply-To: <133596.rc687514056@nixpkgs.nixlore.dev>
+References: <133596@nixpkgs.nixlore.dev> <133596.rc687514056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133596#discussion_r687522091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133596#discussion_r687522977
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/listadmin/default.nix b/pkgs/applications/networking/listadmin/default.nix
 > @@ -0,0 +1,50 @@
 > [...]
-> +
-> +  buildInputs = [ perlPackages.perl ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  configurePhase = ''
+> +  buildPhase = ''
+> +    true
 > +  '';
 > +
-> +  buildPhase = ''
+> +  installPhase = ''
+> +    mkdir -p $out/bin $out/share/man/man1
+> +    install -m 755 listadmin.pl $out/bin/listadmin
+> +    gzip -c listadmin.1 > $out/share/man/man1/listadmin.1.gz
 
-Then it calls `make` and that does stuff that isn't needed and prints warning. I’ll add a comment.
+Thanks. I guess I should also fix https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/sieve-connect/default.nix#L30 (in a separate PR), right?
