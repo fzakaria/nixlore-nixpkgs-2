@@ -1,15 +1,21 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] aws-client-vpn: init at 1.0.0
-Date: Thu, 12 Aug 2021 14:12:47 +0000
-Message-ID: <128262.c897674515@nixpkgs.nixlore.dev>
-In-Reply-To: <128262@nixpkgs.nixlore.dev>
-References: <128262@nixpkgs.nixlore.dev>
+Subject: Re: Cryptpad version 4.7.0 is out, but nixpkgs' is at 3.20.1
+Date: Thu, 12 Aug 2021 16:49:11 +0000
+Message-ID: <128154.c897799509@nixpkgs.nixlore.dev>
+In-Reply-To: <128154@nixpkgs.nixlore.dev>
+References: <128154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#issuecomment-897674515
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128154#issuecomment-897799509
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mausch Thanks for the review! I'm on vacation for another week but planning to come back to this when I return. The example dot net derivation you referenced looks useful.
+Hmmm, that's intriguing. I tried with both Firefox, and Chromium (and on a laptop with which I never had visited my pad with...), and I still get the same failure...
+
+> I assume the message you posted is in the browser console?
+
+Yes, that's an error I see in the web console.
+
+Did you update your `nginx` configuration?
