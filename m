@@ -1,159 +1,101 @@
 From: "Pooya Moradi" <pvonmoradi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/25] inav: move the directory to pkgs/development/embedded/stm32/
-Date: Thu, 12 Aug 2021 19:02:19 +0000
-Message-ID: <133653.patch.5194c3580c22@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/25] stm32flash: move the directory to pkgs/development/embedded/stm32/
+Date: Thu, 12 Aug 2021 19:02:20 +0000
+Message-ID: <133653.patch.4c16ff4e4a09@nixpkgs.nixlore.dev>
 In-Reply-To: <133653@nixpkgs.nixlore.dev>
 References: <133653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133653/commits/5194c3580c22d3eb9ee9ed52cfc74db4b30edd5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133653/commits/4c16ff4e4a09ab13cccecbe081e21822b250b835
 X-GitHub-Login: pvonmoradi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../embedded/stm32/inav/default.nix           | 56 +++++++++++++++++++
- pkgs/development/misc/stm32/inav/default.nix  | 56 -------------------
+ .../embedded/stm32/stm32flash/default.nix     | 27 +++++++++++++++++++
+ .../tools/misc/stm32flash/default.nix         | 27 -------------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 57 insertions(+), 57 deletions(-)
- create mode 100644 pkgs/development/embedded/stm32/inav/default.nix
- delete mode 100644 pkgs/development/misc/stm32/inav/default.nix
+ 3 files changed, 28 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/embedded/stm32/stm32flash/default.nix
+ delete mode 100644 pkgs/development/tools/misc/stm32flash/default.nix
 
-diff --git a/pkgs/development/embedded/stm32/inav/default.nix b/pkgs/development/embedded/stm32/inav/default.nix
+diff --git a/pkgs/development/embedded/stm32/stm32flash/default.nix b/pkgs/development/embedded/stm32/stm32flash/default.nix
 new file mode 100644
-index 000000000000..c1f762e47d86
+index 000000000000..bc33d417f885
 --- /dev/null
-+++ b/pkgs/development/embedded/stm32/inav/default.nix
-@@ -0,0 +1,56 @@
-+{ lib, stdenv, fetchFromGitHub
-+, gcc-arm-embedded, binutils-arm-embedded, ruby
-+}:
++++ b/pkgs/development/embedded/stm32/stm32flash/default.nix
+@@ -0,0 +1,27 @@
++{ lib, stdenv, fetchurl }:
 +
 +stdenv.mkDerivation rec {
++  pname = "stm32flash";
++  version = "0.5";
 +
-+  pname = "inav";
-+  version = "2.0.0-rc2";
-+
-+  src = fetchFromGitHub {
-+    owner = "iNavFlight";
-+    repo = "inav";
-+    rev = "a8415e89c2956d133d8175827c079bcf3bc3766c"; # Always use a commit id here!
-+    sha256 = "15zai8qf43b06fmws1sbkmdgip51zp7gkfj7pp9b6gi8giarzq3y";
++  src = fetchurl {
++    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "01p396daqw3zh6nijffbfbwyqza33bi2k4q3m5yjzs02xwi99alp";
 +  };
 +
-+  nativeBuildInputs = [
-+    gcc-arm-embedded binutils-arm-embedded
-+    ruby
-+  ];
-+
-+  postPatch = ''
-+    sed -ri "s/REVISION.*=.*shell git.*/REVISION = ${builtins.substring 0 10 src.rev}/" Makefile # Simulate abbrev'd rev.
-+    sed -ri "s/-j *[0-9]+//" Makefile # Eliminate parallel build args in submakes
-+    sed -ri "s/binary hex/hex/" Makefile # No need for anything besides .hex
-+
-+    substituteInPlace Makefile \
-+      --replace "--specs=nano.specs" ""
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  preBuild = ''
-+    buildFlagsArray=(
-+      all
-+    )
-+  '';
++  buildFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
 +
 +  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp obj/*.hex $out
-+
-+    runHook postInstall
++    # Manually copy, make install copies to /usr/local/bin
++    mkdir -pv $out/bin/
++    cp stm32flash $out/bin/
 +  '';
 +
 +  meta = with lib; {
-+    description = "Navigation-enabled flight control software";
-+    homepage = "https://inavflight.github.io";
-+    license = licenses.gpl3;
++    description = "Open source flash program for the STM32 ARM processors using the ST bootloader";
++    homepage = "https://sourceforge.net/projects/stm32flash/";
++    license = lib.licenses.gpl2;
++    platforms = platforms.all; # Should work on all platforms
 +    maintainers = with maintainers; [ elitak ];
-+    broken = true;
 +  };
-+
 +}
-diff --git a/pkgs/development/misc/stm32/inav/default.nix b/pkgs/development/misc/stm32/inav/default.nix
+diff --git a/pkgs/development/tools/misc/stm32flash/default.nix b/pkgs/development/tools/misc/stm32flash/default.nix
 deleted file mode 100644
-index c1f762e47d86..000000000000
---- a/pkgs/development/misc/stm32/inav/default.nix
+index bc33d417f885..000000000000
+--- a/pkgs/development/tools/misc/stm32flash/default.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
--{ lib, stdenv, fetchFromGitHub
--, gcc-arm-embedded, binutils-arm-embedded, ruby
--}:
+@@ -1,27 +0,0 @@
+-{ lib, stdenv, fetchurl }:
 -
 -stdenv.mkDerivation rec {
+-  pname = "stm32flash";
+-  version = "0.5";
 -
--  pname = "inav";
--  version = "2.0.0-rc2";
--
--  src = fetchFromGitHub {
--    owner = "iNavFlight";
--    repo = "inav";
--    rev = "a8415e89c2956d133d8175827c079bcf3bc3766c"; # Always use a commit id here!
--    sha256 = "15zai8qf43b06fmws1sbkmdgip51zp7gkfj7pp9b6gi8giarzq3y";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "01p396daqw3zh6nijffbfbwyqza33bi2k4q3m5yjzs02xwi99alp";
 -  };
 -
--  nativeBuildInputs = [
--    gcc-arm-embedded binutils-arm-embedded
--    ruby
--  ];
--
--  postPatch = ''
--    sed -ri "s/REVISION.*=.*shell git.*/REVISION = ${builtins.substring 0 10 src.rev}/" Makefile # Simulate abbrev'd rev.
--    sed -ri "s/-j *[0-9]+//" Makefile # Eliminate parallel build args in submakes
--    sed -ri "s/binary hex/hex/" Makefile # No need for anything besides .hex
--
--    substituteInPlace Makefile \
--      --replace "--specs=nano.specs" ""
--  '';
--
--  enableParallelBuilding = true;
--
--  preBuild = ''
--    buildFlagsArray=(
--      all
--    )
--  '';
+-  buildFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
 -
 -  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out
--    cp obj/*.hex $out
--
--    runHook postInstall
+-    # Manually copy, make install copies to /usr/local/bin
+-    mkdir -pv $out/bin/
+-    cp stm32flash $out/bin/
 -  '';
 -
 -  meta = with lib; {
--    description = "Navigation-enabled flight control software";
--    homepage = "https://inavflight.github.io";
--    license = licenses.gpl3;
+-    description = "Open source flash program for the STM32 ARM processors using the ST bootloader";
+-    homepage = "https://sourceforge.net/projects/stm32flash/";
+-    license = lib.licenses.gpl2;
+-    platforms = platforms.all; # Should work on all platforms
 -    maintainers = with maintainers; [ elitak ];
--    broken = true;
 -  };
--
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 871b63347fa8..803840ae0eaf 100644
+index 803840ae0eaf..5500a64c1362 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13061,7 +13061,7 @@ with pkgs;
-     guile = guile_2_0;
-   };
+@@ -14473,7 +14473,7 @@ with pkgs;
  
--  inav = callPackage ../development/misc/stm32/inav {
-+  inav = callPackage ../development/embedded/stm32/inav {
-     gcc-arm-embedded = pkgsCross.arm-embedded.buildPackages.gcc;
-     binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
-   };
+   stm32cubemx = callPackage ../development/tools/misc/stm32cubemx { };
+ 
+-  stm32flash = callPackage ../development/tools/misc/stm32flash { };
++  stm32flash = callPackage ../development/embedded/stm32/stm32flash { };
+ 
+   strace = callPackage ../development/tools/misc/strace { };
+ 
