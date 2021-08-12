@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add .redist flag for licenses and auto-build all redist packages
-Date: Wed, 11 Aug 2021 17:48:27 +0000
-Message-ID: <97789.closed.1628704107@nixpkgs.nixlore.dev>
-In-Reply-To: <97789@nixpkgs.nixlore.dev>
-References: <97789@nixpkgs.nixlore.dev>
+Subject: Re: SDDM Crashes when displayManager.autoLogin is set
+Date: Thu, 12 Aug 2021 00:36:49 +0000
+Message-ID: <97795.closed.1628728609@nixpkgs.nixlore.dev>
+In-Reply-To: <97795@nixpkgs.nixlore.dev>
+References: <97795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97789
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97795
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
