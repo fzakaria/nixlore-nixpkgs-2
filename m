@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liberation-circuit: init at 1.3
-Date: Thu, 12 Aug 2021 18:44:54 +0000
-Message-ID: <133619.c897882359@nixpkgs.nixlore.dev>
-In-Reply-To: <133619@nixpkgs.nixlore.dev>
-References: <133619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.18.531 -> 0.18.537
+Date: Thu, 12 Aug 2021 18:47:27 +0000
+Message-ID: <133638.merged.1628794047@nixpkgs.nixlore.dev>
+In-Reply-To: <133638@nixpkgs.nixlore.dev>
+References: <133638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133619#issuecomment-897882359
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133638
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg failure seems to be a fetchpatch hash mismatch.
+Merged into master as 90978815fc92580bcb466f9ab12123c36acb65a4.
