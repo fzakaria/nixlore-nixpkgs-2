@@ -1,49 +1,59 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Re-add ghcjs
-Date: Thu, 12 Aug 2021 22:21:26 +0000
-Message-ID: <133271.c898006310@nixpkgs.nixlore.dev>
-In-Reply-To: <133271@nixpkgs.nixlore.dev>
-References: <133271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catch2: 2.13.4 -> 2.13.7
+Date: Thu, 12 Aug 2021 22:34:59 +0000
+Message-ID: <133266.c898012412@nixpkgs.nixlore.dev>
+In-Reply-To: <133266@nixpkgs.nixlore.dev>
+References: <133266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133271#issuecomment-898006310
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133266#issuecomment-898012412
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some more progress. As of my previous comment, `${bootGhcjs}` builds; now I'm working on getting `buildPhase` in `development/compilers/ghcjs-ng/default.nix` to work.
 
-Currently, I'm stuck on a confusing problem: when `ghcjs-boot` is running, the first package's `Setup` script complains that `ghcjs` and `ghcjs-pkg` were built with different ghc versions:
-```
-...
-jodid25519@1.0.2 /nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5/lib/ghcjs-node/node_modules/jodid25519
-source-map@0.2.0 /nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5/lib/ghcjs-node/node_modules/source-map
-/nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5/lib$ current directory: /nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5/lib
-/nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5/lib$ [ghc]: /nix/store/kp4hnhfkd7c6gf3fnb8z897nwnpvg5w7-ghc-8.10.4/bin/ghc "-c" "empty.c"
-RTS prepared
-configuring package: ghc-prim
-/build/configured-ghcjs-src/lib/boot/pkg/ghc-prim$ /nix/store/kp4hnhfkd7c6gf3fnb8z897nwnpvg5w7-ghc-8.10.4/bin/ghc "Setup.hs"
-[1 of 1] Compiling Main             ( Setup.hs, Setup.o )
+Result of `nixpkgs-review pr 133266` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Setup.hs:18:1: warning: [-Wdeprecations]
-    Module `System.Cmd' is deprecated: Use "System.Process" instead
-   |
-18 | import System.Cmd
-   | ^^^^^^^^^^^^^^^^^
-Linking Setup ...
-/nix/store/hy3lz2vfv9qq2v5jz9nzlx6mmiaq79rj-binutils-2.35.1/bin/ld.gold: warning: /nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47/lib/crt1.o: unknown program property type 0xc0008002 in .note.gnu.property section
-/build/configured-ghcjs-src/lib/boot/pkg/ghc-prim$ ./Setup "configure" "--global" "--ghcjs" "--builddir" "dist" "--with-compiler" "/nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5/bin/ghcjs" "--with-hc-pkg" "/nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5/bin/ghcjs-pkg" "--with-haddock" "/nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5/bin/haddock" "--with-gcc" "/nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5/lib/bin/emcc" "--prefix" "/nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5" "--configure-option" "--host=js-unknown-ghcjs" "--ghcjs-options=-fwrite-ide-info" "--enable-debug-info" "--disable-library-stripping" "--disable-executable-stripping" "-fghci" "--enable-profiling" "--enable-shared"
-Configuring ghc-prim-0.6.1...
-Setup: Version mismatch between ghcjs and ghcjs-pkg:
-/nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5/bin/ghcjs was built
-with GHC version 8.10.4
-/nix/store/pwf36mvrl8hqqq0vkfksg0ikk430jbbs-ghcjs-8.10.5/bin/ghcjs-pkg was
-built with GHC version 8.10.5
+  3 packages marked as broken and skipped:
 
-fatal: program ./Setup returned a nonzero exit code
-```
+- keyfinder
+- python38Packages.tiledb
+- python39Packages.tiledb
 
-I don't understand how they could end up being built with different ghc versions. As far as I understand, both are built by `8.10/stage0.nix`, which I'm guessing simply asks `cabal` to build everything. I don't see any magic in `ghcjs.cabal` that indicates the `Executable ghcjs` and `Executable ghcjs-pkg` binaries should be built with different ghc versions. As far as I know, the only ghc 8.10.5 that's getting built is ghcjs itself.
+  34 packages built:
 
-The above output is from commit https://github.com/falsifian/nixpkgs/commit/492400ab28dac6f7ed97db4ba989500c6e647b9e, which fixes some other issues with running `boot-ghcjs`.
+- beets
+- beetsExternalPlugins.alternatives
+- beetsExternalPlugins.copyartifacts
+- beetsExternalPlugins.extrafiles
+- catch2
+- cloudcompare
+- d-seams
+- fcppt
+- giada
+- grip-search
+- imgbrd-grabber
+- irods
+- irods-icommands
+- keyfinder-cli
+- libjson-rpc-cpp
+- libkeyfinder
+- mixxx
+- nuspell
+- pc-ble-driver
+- pdal
+- python38Packages.pc-ble-driver-py
+- python38Packages.qiskit
+- python38Packages.qiskit-aer
+- python38Packages.qiskit-aqua
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.qiskit-ignis
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-aqua
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- tiledb
+- yuzu-ea
+- yuzu-mainline
