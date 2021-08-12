@@ -1,44 +1,75 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] discourse: Remove leftover link to unused plugins directory
-Date: Thu, 12 Aug 2021 14:19:26 +0000
-Message-ID: <133624.patch.639e1d96399d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] discourse.tests: Test the appropriate discourse package
+Date: Thu, 12 Aug 2021 14:19:27 +0000
+Message-ID: <133624.patch.080e4e43fb06@nixpkgs.nixlore.dev>
 In-Reply-To: <133624@nixpkgs.nixlore.dev>
 References: <133624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133624/commits/639e1d96399d82bec6df28448e61a0e450113d29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133624/commits/080e4e43fb065704262f1f3f99b885740226f00c
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb14315d51a1c35304dfd82ff5c1faeaaf2c450c)
----
- nixos/modules/services/web-apps/discourse.nix | 1 -
- pkgs/servers/web-apps/discourse/default.nix   | 1 -
- 2 files changed, 2 deletions(-)
+Perform the tests on the package that the `tests` attribute is a child
+of, i.e. if `discourseAllPlugins.tests` is built, the tests will run
+with the `discourseAllPlugins` package, not the `discourse` package as
+previously.
 
-diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
-index 8d5302ba267b..050e4ee3d329 100644
---- a/nixos/modules/services/web-apps/discourse.nix
-+++ b/nixos/modules/services/web-apps/discourse.nix
-@@ -771,7 +771,6 @@ in
-           "tmp"
-           "assets/javascripts/plugins"
-           "public"
--          "plugins"
-           "sockets"
-         ];
-         RuntimeDirectoryMode = 0750;
+(cherry picked from commit 6fd5a40ccaf0b4da1362803a387bf46d381dd66a)
+---
+ nixos/tests/discourse.nix                   | 4 ++--
+ pkgs/servers/web-apps/discourse/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/discourse.nix b/nixos/tests/discourse.nix
+index 2ed6fb957c20..7dd39085a007 100644
+--- a/nixos/tests/discourse.nix
++++ b/nixos/tests/discourse.nix
+@@ -4,7 +4,7 @@
+ #  3. replying to that message via email.
+ 
+ import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
++  { pkgs, lib, package ? pkgs.discourse, ... }:
+   let
+     certs = import ./common/acme/server/snakeoil-certs.nix;
+     clientDomain = "client.fake.domain";
+@@ -55,7 +55,7 @@ import ./make-test-python.nix (
+ 
+         services.discourse = {
+           enable = true;
+-          inherit admin;
++          inherit admin package;
+           hostname = discourseDomain;
+           sslCertificate = "${certs.${discourseDomain}.cert}";
+           sslCertificateKey = "${certs.${discourseDomain}.key}";
 diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index 8f680ac575de..52fbafe6b5aa 100644
+index 52fbafe6b5aa..abe12fe0d8cf 100644
 --- a/pkgs/servers/web-apps/discourse/default.nix
 +++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -273,7 +273,6 @@ let
-       ln -sf /run/discourse/config $out/share/discourse/config
-       ln -sf /run/discourse/assets/javascripts/plugins $out/share/discourse/app/assets/javascripts/plugins
-       ln -sf /run/discourse/public $out/share/discourse/public
--      ln -sf /run/discourse/plugins $out/share/discourse/plugins
-       ln -sf ${assets} $out/share/discourse/public.dist/assets
-       ${lib.concatMapStringsSep "\n" (p: "ln -sf ${p} $out/share/discourse/plugins/${p.pluginName or ""}") plugins}
+@@ -1,4 +1,4 @@
+-{ stdenv, makeWrapper, runCommandNoCC, lib, nixosTests, writeShellScript
++{ stdenv, pkgs, makeWrapper, runCommandNoCC, lib, writeShellScript
+ , fetchFromGitHub, bundlerEnv, callPackage
  
+ , ruby, replace, gzip, gnutar, git, cacert, util-linux, gawk
+@@ -6,7 +6,7 @@
+ , redis, postgresql, which, brotli, procps, rsync, nodePackages, v8
+ 
+ , plugins ? []
+-}:
++}@args:
+ 
+ let
+   version = "2.7.7";
+@@ -292,7 +292,7 @@ let
+       enabledPlugins = plugins;
+       plugins = callPackage ./plugins/all-plugins.nix { inherit mkDiscoursePlugin; };
+       ruby = rubyEnv.wrappedRuby;
+-      tests = nixosTests.discourse;
++      tests = import ../../../../nixos/tests/discourse.nix { package = pkgs.discourse.override args; };
+     };
+   };
+ in discourse
