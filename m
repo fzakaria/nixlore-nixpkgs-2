@@ -1,36 +1,59 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
-Date: Thu, 12 Aug 2021 12:24:56 +0000
-Message-ID: <133621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskellPackages.odbc: add freetds, unbreak
+Date: Thu, 12 Aug 2021 12:24:57 +0000
+Message-ID: <133621.patch.3b1a6b95d482@nixpkgs.nixlore.dev>
+In-Reply-To: <133621@nixpkgs.nixlore.dev>
+References: <133621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621/commits/3b1a6b95d482d6380cb5cd7ebe250dc5170294b3
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update and fix hasura graphql-engine. Not sure how to fix odbc the right way, so it will persist and not be broken again with the next upgrade
-
-###### Things done
-Hasura
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133621
-base-commit: d5f8216275412a74715cca9f68de3ee56c1b02d6
+ .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
+ pkgs/development/haskell-modules/configuration-nix.nix         | 3 +++
+ pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 11a78272fa4b..213edaa9f4fa 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3322,7 +3322,6 @@ broken-packages:
+   - oblivious-transfer
+   - ocaml-export
+   - Octree
+-  - odbc
+   - OddWord
+   - oden-go-packages
+   - oeis2
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 1c96024fc0d6..7a820af6b574 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -224,6 +224,9 @@ self: super: builtins.intersectAttrs super {
+   # Test suite wants to connect to $DISPLAY.
+   hsqml = dontCheck (addExtraLibraries (super.hsqml.override { qt5 = pkgs.qt5Full; }) [pkgs.libGLU pkgs.libGL]);
+ 
++  # Wants to check against a real DB, Needs freetds
++  odbc = dontCheck (addExtraLibraries super.odbc [ pkgs.freetds ]);
++
+   # Tests attempt to use NPM to install from the network into
+   # /homeless-shelter. Disabled.
+   purescript = dontCheck super.purescript;
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 72b6f88a9fb8..b1e63e5940d8 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -191956,8 +191956,6 @@ self: {
+        benchmarkHaskellDepends = [ async base text weigh ];
+        description = "Haskell binding to the ODBC API, aimed at SQL Server driver";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {inherit (pkgs) unixODBC;};
+ 
+   "odd-jobs" = callPackage
