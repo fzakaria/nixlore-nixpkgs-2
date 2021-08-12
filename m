@@ -1,36 +1,58 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/hqplayerd: allow configuration from Nix
-Date: Thu, 12 Aug 2021 09:38:05 +0000
-Message-ID: <133603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/hqplayerd: sort options
+Date: Thu, 12 Aug 2021 09:38:06 +0000
+Message-ID: <133603.patch.7c122d687b19@nixpkgs.nixlore.dev>
+In-Reply-To: <133603@nixpkgs.nixlore.dev>
+References: <133603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133603/commits/7c122d687b196cd87112cc92a1bfb7f908480fd5
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- nixos/hqplayerd: sort options
-- nixos/hqplayerd: also open controller port
-- nixos/hqplayerd: allow configuration from Nix
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133603
-base-commit: 8de09802e08c72a541208a6e39d38dc483291f62
+ nixos/modules/services/audio/hqplayerd.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/services/audio/hqplayerd.nix b/nixos/modules/services/audio/hqplayerd.nix
+index 6eeaffce1b15..3da3635eb98b 100644
+--- a/nixos/modules/services/audio/hqplayerd.nix
++++ b/nixos/modules/services/audio/hqplayerd.nix
+@@ -14,17 +14,6 @@ in
+     services.hqplayerd = {
+       enable = mkEnableOption "HQPlayer Embedded";
+ 
+-      licenseFile = mkOption {
+-        type = types.nullOr types.path;
+-        default = null;
+-        description = ''
+-          Path to the HQPlayer license key file.
+-
+-          Without this, the service will run in trial mode and restart every 30
+-          minutes.
+-        '';
+-      };
+-
+       auth = {
+         username = mkOption {
+           type = types.nullOr types.str;
+@@ -49,6 +38,17 @@ in
+         };
+       };
+ 
++      licenseFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        description = ''
++          Path to the HQPlayer license key file.
++
++          Without this, the service will run in trial mode and restart every 30
++          minutes.
++        '';
++      };
++
+       openFirewall = mkOption {
+         type = types.bool;
+         default = false;
