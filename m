@@ -1,38 +1,35 @@
-From: "Vladimir Serov" <me@cab404.ru>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos.system.boot.kernel: stronger constraints for kernelParam type
-Date: Thu, 12 Aug 2021 14:40:46 +0000
-Message-ID: <133625.patch.a868222d6504@nixpkgs.nixlore.dev>
-In-Reply-To: <133625@nixpkgs.nixlore.dev>
-References: <133625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appeditor: 1.1.0 -> 1.1.1
+Date: Thu, 12 Aug 2021 14:42:32 +0000
+Message-ID: <133626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133625/commits/a868222d6504e0af76fc98716a679f19651ec920
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133626
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checks whether all spaces are inside double quotes, thus ensuring that one
-string parses as no more than one kernel param.
+###### Motivation for this change
 
-Co-authored-by: pennae <82953136+pennae@users.noreply.github.com>
+https://github.com/donadigo/appeditor/releases/tag/1.1.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/system/boot/kernel.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-index 46f2e3fec04c..4a9da9394519 100644
---- a/nixos/modules/system/boot/kernel.nix
-+++ b/nixos/modules/system/boot/kernel.nix
-@@ -83,7 +83,10 @@ in
-     };
- 
-     boot.kernelParams = mkOption {
--      type = types.listOf types.str;
-+      type = types.listOf (types.strMatching ''([^"[:space:]]|"[^"]*")+'' // {
-+        name = "kernelParam";
-+        description = "string, with spaces inside double quotes";
-+      });
-       default = [ ];
-       description = "Parameters added to the kernel command line.";
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/133626
+base-commit: 4138cbd913fad85073e59007710e3f083d0eb7c6
