@@ -1,38 +1,60 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] discourse: 2.7.5 -> 2.7.7
-Date: Thu, 12 Aug 2021 10:49:31 +0000
-Message-ID: <133611.patch.c97ae4ad8e78@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] discourse.plugins.discourse-calendar: Update
+Date: Thu, 12 Aug 2021 10:49:32 +0000
+Message-ID: <133611.patch.d1a63bf19c6c@nixpkgs.nixlore.dev>
 In-Reply-To: <133611@nixpkgs.nixlore.dev>
 References: <133611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133611/commits/c97ae4ad8e782765b333840d8d1aa83903f82b7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133611/commits/d1a63bf19c6c75430393dab94f5e939b258ffdb6
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/discourse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../web-apps/discourse/plugins/discourse-calendar/Gemfile     | 3 +++
+ .../discourse/plugins/discourse-calendar/Gemfile.lock         | 2 +-
+ .../web-apps/discourse/plugins/discourse-calendar/default.nix | 4 ++--
+ 3 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index 7f3a46d941c7..230d9371ae9d 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -9,13 +9,13 @@
- }:
+diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/Gemfile b/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/Gemfile
+index 8c192fc0385c..bda8e6ec3cf3 100644
+--- a/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/Gemfile
++++ b/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/Gemfile
+@@ -2,4 +2,7 @@
  
- let
--  version = "2.7.5";
-+  version = "2.7.7";
+ source "https://rubygems.org"
  
++git_source(:github) { |repo_name| "https://github.com/#{repo_name}" }
++
++# gem "rails"
+ gem 'rrule', '0.4.2', require: false
+diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/Gemfile.lock b/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/Gemfile.lock
+index b3c21c857d4c..d5622c0ac377 100644
+--- a/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/Gemfile.lock
++++ b/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/Gemfile.lock
+@@ -18,7 +18,7 @@ GEM
+     zeitwerk (2.4.2)
+ 
+ PLATFORMS
+-  x86_64-linux
++  ruby
+ 
+ DEPENDENCIES
+   rrule (= 0.4.2)
+diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/default.nix
+index f4f179c07c06..b610a5c21a1b 100644
+--- a/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/default.nix
++++ b/pkgs/servers/web-apps/discourse/plugins/discourse-calendar/default.nix
+@@ -6,8 +6,8 @@ mkDiscoursePlugin {
    src = fetchFromGitHub {
      owner = "discourse";
-     repo = "discourse";
-     rev = "v${version}";
--    sha256 = "sha256-OykWaiBAHcZy41i+aRzBHCRgwnfQUBijHjb+ofIk25M=";
-+    sha256 = "sha256-rhcTQyirgPX0ITjgotJAYLLSU957GanxAYYhy9j123U=";
+     repo = "discourse-calendar";
+-    rev = "567712d8c02640574fbab081eb54b2f26349c88d";
+-    sha256 = "sha256-r6rfbi/ScbM+SiAjeijXmr5R9wpJxzxGl52X5oV++5w=";
++    rev = "519cf403ae3003291de20145aca243e2ffbcb4a2";
++    sha256 = "0398cf7k03i7j7v5w1mysjzk2npbkvr7icj5sjwa8i8xzg34gck4";
    };
- 
-   runtimeDeps = [
+   meta = with lib; {
+     homepage = "https://github.com/discourse/discourse-calendar";
