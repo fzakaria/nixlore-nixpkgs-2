@@ -1,17 +1,40 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
-Date: Thu, 12 Aug 2021 14:35:58 +0000
-Message-ID: <133621.c897693500@nixpkgs.nixlore.dev>
-In-Reply-To: <133621@nixpkgs.nixlore.dev>
-References: <133621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos.system.boot.kernel: stronger constraints for kernelParam type
+Date: Thu, 12 Aug 2021 14:40:45 +0000
+Message-ID: <133625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#issuecomment-897693500
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133625
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will do 1 & 2 tomorrow or so, thanks! yes they are generated with cabal2nix. I also touched the versions and added myself to maintainers. should all of this happen in `configuration-common.nix` ?
-3. I don't know. it is a weird "bug", and I'm no big haskell expert. I wanted to get rid of it and ideally fix it upstream anyway. If someone can take a look why it fails I would really appreciate it. otherwise I will try to figure it out on my own :)
-4. I don't know anyone upstream. the issue tracker seems pretty "full" But I can try to find an issue or create one if I can't find one.
+Checks whether all spaces are inside double quotes, thus ensuring that one
+string parses as no more than one kernel param.
+
+###### Motivation for this change
+
+Users often add spaces in expressions like "a = 12", and having them parsed as 3 separate params is not user friendly.
+
+###### Things done
+
+kernelParams type changed to a string match.
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133625
+base-commit: f38ee4de53487c1520db3f929f4be76dbcc79267
