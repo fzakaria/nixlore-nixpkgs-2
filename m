@@ -1,22 +1,21 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: Added checks for new addon behaviour since v91
-Date: Thu, 12 Aug 2021 08:47:19 +0000
-Message-ID: <133504.rc687514664@nixpkgs.nixlore.dev>
-In-Reply-To: <133504.rc687070354@nixpkgs.nixlore.dev>
-References: <133504@nixpkgs.nixlore.dev> <133504.rc687070354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.responses: 0.13.3 -> 0.13.4
+Date: Thu, 12 Aug 2021 08:56:54 +0000
+Message-ID: <133484.c897466067@nixpkgs.nixlore.dev>
+In-Reply-To: <133484@nixpkgs.nixlore.dev>
+References: <133484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133504#discussion_r687514664
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133484#issuecomment-897466067
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24470,6 +24470,7 @@ with pkgs;
->    firefox-esr-wayland = wrapFirefox firefox-esr-91-unwrapped { forceWayland = true; };
->    firefox-esr-78 = wrapFirefox firefox-esr-78-unwrapped { };
->    firefox-esr-91 = wrapFirefox firefox-esr-91-unwrapped { };
-> +  firefox-esr-unwrapped = firefoxPackages.firefox-esr-91;
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-True, but it seems a mistake by a previous committer as firefox-esr-wayland is v91. I will bump firefox-esr
+Result of `nixpkgs-review pr 133484` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- home-assistant
