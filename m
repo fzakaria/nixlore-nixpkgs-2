@@ -1,61 +1,66 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] discourse.mkDiscoursePlugin: Handle repos with `gems` directories
-Date: Thu, 12 Aug 2021 14:19:31 +0000
-Message-ID: <133624.patch.ba5434c984b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] discourse: update.py: Remove native platforms in plugin lock files..
+Date: Thu, 12 Aug 2021 14:19:32 +0000
+Message-ID: <133624.patch.18902d1e12ae@nixpkgs.nixlore.dev>
 In-Reply-To: <133624@nixpkgs.nixlore.dev>
 References: <133624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133624/commits/ba5434c984b3c0e1b350be6d2476c067fb51d023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133624/commits/18902d1e12aef35b0f7e7e0c3831e3c0e4827d45
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some plugin repos already have a `gems` directory. This lets the
-packager choose whether it should be kept and the nix packaged ruby
-gems should be copied into it or if it should be removed in favor of
-our ruby gems.
+...and add ruby.
 
-(cherry picked from commit 04e6b03fa91603c7f1961cfcdcf5880c91fe6b05)
+(cherry picked from commit 12ff4b79e48d9c4aa5660d2ec7ce52a21806d8e4)
 ---
- pkgs/servers/web-apps/discourse/default.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ pkgs/servers/web-apps/discourse/update.py | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index 41f0bf915033..59e3d4b18e96 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -55,6 +55,7 @@ let
-     , version ? null
-     , meta ? null
-     , bundlerEnvArgs ? {}
-+    , preserveGemsDir ? false
-     , src
-     , ...
-     }@args:
-@@ -71,11 +72,20 @@ let
-           runHook preInstall
-           mkdir -p $out
-           cp -r * $out/
--        '' + lib.optionalString (bundlerEnvArgs != {}) ''
--          ln -sf ${rubyEnv}/lib/ruby/gems $out/gems
--        '' + ''
-+        '' + lib.optionalString (bundlerEnvArgs != {}) (
-+          if preserveGemsDir then ''
-+            cp -r ${rubyEnv}/lib/ruby/gems/* $out/gems/
-+          ''
-+          else ''
-+            if [[ -e $out/gems ]]; then
-+              echo "Warning: The repo contains a 'gems' directory which will be removed!"
-+              echo "         If you need to preserve it, set 'preserveGemsDir = true'."
-+              rm -r $out/gems
-+            fi
-+            ln -sf ${rubyEnv}/lib/ruby/gems $out/gems
-+          '' + ''
-           runHook postInstall
--        '';
-+        '');
-       });
+diff --git a/pkgs/servers/web-apps/discourse/update.py b/pkgs/servers/web-apps/discourse/update.py
+index c77cb06e1203..127088dafbfb 100755
+--- a/pkgs/servers/web-apps/discourse/update.py
++++ b/pkgs/servers/web-apps/discourse/update.py
+@@ -116,6 +116,18 @@ def _diff_file(filepath: str, old_version: str, new_version: str):
+     return
  
-   rake = runCommandNoCC "discourse-rake" {
+ 
++def _remove_platforms(rubyenv_dir: Path):
++    for platform in ['arm64-darwin-20', 'x86_64-darwin-18',
++                     'x86_64-darwin-19', 'x86_64-darwin-20',
++                     'x86_64-linux']:
++        with open(rubyenv_dir / 'Gemfile.lock', 'r') as f:
++            for line in f:
++                if platform in line:
++                    subprocess.check_output(
++                        ['bundle', 'lock', '--remove-platform', platform], cwd=rubyenv_dir)
++                    break
++
++
+ @click_log.simple_verbosity_option(logger)
+ 
+ 
+@@ -178,10 +190,7 @@ def update(rev):
+             f.write(repo.get_file(fn, rev))
+ 
+     subprocess.check_output(['bundle', 'lock'], cwd=rubyenv_dir)
+-    for platform in ['arm64-darwin-20', 'x86_64-darwin-18',
+-                     'x86_64-darwin-19', 'x86_64-darwin-20',
+-                     'x86_64-linux']:
+-        subprocess.check_output(['bundle', 'lock', '--remove-platform', platform], cwd=rubyenv_dir)
++    _remove_platforms(rubyenv_dir)
+     subprocess.check_output(['bundix'], cwd=rubyenv_dir)
+ 
+     _call_nix_update('discourse', repo.rev2version(rev))
+@@ -299,7 +308,9 @@ def update_plugins():
+             with open(gemfile, 'a') as f:
+                 f.write(gemfile_text)
+ 
++            subprocess.check_output(['bundle', 'lock', '--add-platform', 'ruby'], cwd=rubyenv_dir)
+             subprocess.check_output(['bundle', 'lock', '--update'], cwd=rubyenv_dir)
++            _remove_platforms(rubyenv_dir)
+             subprocess.check_output(['bundix'], cwd=rubyenv_dir)
+ 
+ 
