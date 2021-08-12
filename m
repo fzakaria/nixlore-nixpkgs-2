@@ -1,44 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sndio: 1.8.0 -> 1.8.1
-Date: Thu, 12 Aug 2021 04:39:32 +0000
-Message-ID: <133547.c897343406@nixpkgs.nixlore.dev>
-In-Reply-To: <133547@nixpkgs.nixlore.dev>
-References: <133547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plan9port: unmark as broken on darwin
+Date: Thu, 12 Aug 2021 05:03:18 +0000
+Message-ID: <133535.c897350559@nixpkgs.nixlore.dev>
+In-Reply-To: <133535@nixpkgs.nixlore.dev>
+References: <133535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133547#issuecomment-897343406
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133535#issuecomment-897350559
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133547` at 71d4f8d7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages skipped due to time constraints:
-
-- lutris
-- lutris-free
-
-  6 packages built successfully:
-
-- aucatctl
-- ryujinx
-- sndio
-- waybar
-- yuzu-ea
-- yuzu-mainline
-
---------
-
-Result of `nixpkgs-review pr 133547` at 71d4f8d7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages skipped due to time constraints:
-
-- yuzu-ea
-- yuzu-mainline
-
-  3 packages built successfully:
-
-- aucatctl
-- sndio
-- waybar
+if you wanna run nixpkgs-review from your mac, since CI seems to be held up, I'll merge with a successful build. If even that proves difficult, just give me your word that you've personally built and used the package, and we're good :+1:
