@@ -1,114 +1,36 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod: 5.13.9 -> 5.13.10
-Date: Thu, 12 Aug 2021 21:36:08 +0000
-Message-ID: <133677.c897984206@nixpkgs.nixlore.dev>
-In-Reply-To: <133677@nixpkgs.nixlore.dev>
-References: <133677@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_development/{arduino/compilers/interpreters}:_repla?= =?utf-8?q?ce_name_with_pname=E2=80=A6?=
+Date: Thu, 12 Aug 2021 21:42:16 +0000
+Message-ID: <133679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133677#issuecomment-897984206
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133679
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+…&version
 
-  9 packages marked as broken and skipped:
+###### Motivation for this change
+#103997
 
-- linuxPackages_xanmod.anbox
-- linuxPackages_xanmod.ixgbevf
-- linuxPackages_xanmod.mxu11x0
-- linuxPackages_xanmod.ndiswrapper
-- linuxPackages_xanmod.phc-intel
-- linuxPackages_xanmod.r8125
-- linuxPackages_xanmod.rtl8723bs
-- linuxPackages_xanmod.sch_cake
-- linuxPackages_xanmod.tbs
+###### Things done
 
-  5 packages failed to build:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- linuxPackages_xanmod.amdgpu-pro
-- linuxPackages_xanmod.nvidia_x11_legacy340
-- linuxPackages_xanmod.nvidia_x11_legacy390
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta
-- linuxPackages_xanmod.perf
-
-  76 packages built:
-
-- linuxPackages_xanmod.acpi_call
-- linuxPackages_xanmod.akvcam
-- linuxPackages_xanmod.apfs
-- linuxPackages_xanmod.asus-wmi-sensors
-- linuxPackages_xanmod.batman_adv
-- linuxPackages_xanmod.bbswitch
-- linuxPackages_xanmod.bcc
-- linuxPackages_xanmod.bpftrace
-- linuxPackages_xanmod.broadcom_sta
-- linuxPackages_xanmod.can-isotp
-- linuxPackages_xanmod.chipsec
-- linuxPackages_xanmod.cpupower
-- linuxPackages_xanmod.cryptodev
-- linuxPackages_xanmod.ddcci-driver
-- linuxPackages_xanmod.digimend
-- linuxPackages_xanmod.dpdk-kmods
-- linuxPackages_xanmod.ena
-- linuxPackages_xanmod.evdi
-- linuxPackages_xanmod.facetimehd
-- linuxPackages_xanmod.fwts-efi-runtime
-- linuxPackages_xanmod.gcadapter-oc-kmod
-- linuxPackages_xanmod.hid-nintendo
-- linuxPackages_xanmod.hyperv-daemons
-- linuxPackages_xanmod.intel-speed-select
-- linuxPackages_xanmod.isgx
-- linuxPackages_xanmod.it87
-- linuxPackages_xanmod.jool
-- linuxPackages_xanmod.kernel
-- linuxPackages_xanmod.kvmfr
-- linuxPackages_xanmod.lttng-modules
-- linuxPackages_xanmod.mba6x_bl
-- linuxPackages_xanmod.mbp2018-bridge-drv
-- linuxPackages_xanmod.mwprocapture
-- linuxPackages_xanmod.netatop
-- linuxPackages_xanmod.nvidia_x11
-- linuxPackages_xanmod.nvidia_x11_beta
-- linuxPackages_xanmod.nvidiabl
-- linuxPackages_xanmod.oci-seccomp-bpf-hook
-- linuxPackages_xanmod.openafs
-- linuxPackages_xanmod.openafs_1_9
-- linuxPackages_xanmod.openrazer
-- linuxPackages_xanmod.ply
-- linuxPackages_xanmod.r8168
-- linuxPackages_xanmod.rtl8188eus-aircrack
-- linuxPackages_xanmod.rtl8192eu
-- linuxPackages_xanmod.rtl8812au
-- linuxPackages_xanmod.rtl8814au
-- linuxPackages_xanmod.rtl8821au
-- linuxPackages_xanmod.rtl8821ce
-- linuxPackages_xanmod.rtl8821cu
-- linuxPackages_xanmod.rtl88x2bu
-- linuxPackages_xanmod.rtl88xxau-aircrack
-- linuxPackages_xanmod.rtlwifi_new
-- linuxPackages_xanmod.rtw89
-- linuxPackages_xanmod.sysdig
-- linuxPackages_xanmod.system76
-- linuxPackages_xanmod.system76-acpi
-- linuxPackages_xanmod.system76-io
-- linuxPackages_xanmod.systemtap
-- linuxPackages_xanmod.tmon
-- linuxPackages_xanmod.tp_smapi
-- linuxPackages_xanmod.turbostat
-- linuxPackages_xanmod.tuxedo-keyboard
-- linuxPackages_xanmod.usbip
-- linuxPackages_xanmod.v4l2loopback
-- linuxPackages_xanmod.v86d
-- linuxPackages_xanmod.veikk-linux-driver
-- linuxPackages_xanmod.vendor-reset
-- linuxPackages_xanmod.vhba
-- linuxPackages_xanmod.virtualbox
-- linuxPackages_xanmod.virtualboxGuestAdditions
-- linuxPackages_xanmod.x86_energy_perf_policy
-- linuxPackages_xanmod.xmm7360-pci
-- linuxPackages_xanmod.xpadneo
-- linuxPackages_xanmod.zenpower
-- linuxPackages_xanmod.zfs (linuxPackages_xanmod.zfsUnstable)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133679
+base-commit: 77506e4f258f1922148986a73a713006318e9fe9
