@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/options: Better mergeEqualOption error for uncomparable types
-Date: Thu, 12 Aug 2021 08:58:15 +0000
-Message-ID: <133402.c897466987@nixpkgs.nixlore.dev>
-In-Reply-To: <133402@nixpkgs.nixlore.dev>
-References: <133402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Luarocks pyupdater followup
+Date: Thu, 12 Aug 2021 09:06:10 +0000
+Message-ID: <133296.merged.1628759170@nixpkgs.nixlore.dev>
+In-Reply-To: <133296@nixpkgs.nixlore.dev>
+References: <133296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133402#issuecomment-897466987
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133296
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind adding a test case?
+Merged into master as 4de33380ef1cf626ceb18e80a6e3707235ab3f0e.
