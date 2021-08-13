@@ -1,15 +1,19 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 59.0.0 -> 60.0.0
-Date: Fri, 13 Aug 2021 04:57:02 +0000
-Message-ID: <133688.c898190965@nixpkgs.nixlore.dev>
-In-Reply-To: <133688@nixpkgs.nixlore.dev>
-References: <133688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.asyncpg: 0.23.0 -> 0.24.0
+Date: Fri, 13 Aug 2021 05:15:43 +0000
+Message-ID: <133643.r729268331@nixpkgs.nixlore.dev>
+In-Reply-To: <133643@nixpkgs.nixlore.dev>
+References: <133643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133688#issuecomment-898190965
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133643#pullrequestreview-729268331
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried it and the GUI runs fine on NixOS and on Manjaro.
+Approved.
+
+lgtm as long as signal and telegram still work
+
+Reviewed-by: expipiplus1 <expipiplus1@users.noreply.github.com>
