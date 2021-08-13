@@ -1,27 +1,15 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rigsofrods: 0.4.7.0 -> 2021.04
-Date: Thu, 12 Aug 2021 20:14:27 +0000
-Message-ID: <131564.rc688053247@nixpkgs.nixlore.dev>
-In-Reply-To: <131564.rc687557516@nixpkgs.nixlore.dev>
-References: <131564@nixpkgs.nixlore.dev> <131564.rc687557516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Fri, 13 Aug 2021 01:54:09 +0000
+Message-ID: <131928.c898099525@nixpkgs.nixlore.dev>
+In-Reply-To: <131928@nixpkgs.nixlore.dev>
+References: <131928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131564#discussion_r688053247
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131928#issuecomment-898099525
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ogre/default.nix b/pkgs/development/libraries/ogre/default.nix
-> @@ -34,12 +54,13 @@ stdenv.mkDerivation rec {
->       libXxf86vm libICE
->       libXrender
->       SDL2
-> +     pugixml
->     ] ++ lib.optional withNvidiaCg nvidia_cg_toolkit;
->  
->    meta = {
-
-I got told not to do this https://github.com/NixOS/nixpkgs/pull/89793#discussion_r523732488
-
-But I plan on rewriting ogre packages, because it's messy and full of duplication.
+re: libffi/tracker timeouts, I bisected libffi src to https://github.com/libffi/libffi/commit/9ba559217bea0803263a9a9a0bafcf9203606f5b and didn't see an obvious fix. Might be best to revert for now and follow up separately
