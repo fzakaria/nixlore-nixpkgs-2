@@ -1,21 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnfc: 1.7.1 -> 1.8.0
-Date: Fri, 13 Aug 2021 20:35:13 +0000
-Message-ID: <133805.c898707008@nixpkgs.nixlore.dev>
-In-Reply-To: <133805@nixpkgs.nixlore.dev>
-References: <133805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add isMachO helper function
+Date: Fri, 13 Aug 2021 20:36:30 +0000
+Message-ID: <133808.rc688767624@nixpkgs.nixlore.dev>
+In-Reply-To: <133808.patch.95fa04c88964@nixpkgs.nixlore.dev>
+References: <133808@nixpkgs.nixlore.dev> <133808.patch.95fa04c88964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133805#issuecomment-898707008
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133808#discussion_r688767624
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you need to add yourself here 
-https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
-to be able to add yourself as a maintainer. it needs to be in a separate commit, use git rebase to reorder
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -199,6 +199,29 @@ isELF() {
+>      if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
+>  }
+>  
+> +# Return success if the specified file is a Mach-O object.
+> +isMACHO() {
 
-the title and the commit name should be
-`libnfc: 1.7.1 -> 1.8.0`
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+```suggestion
+isMachO() {
+```
