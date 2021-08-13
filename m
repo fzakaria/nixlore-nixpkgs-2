@@ -1,19 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-bash-completion: init at 0.17.0
-Date: Fri, 13 Aug 2021 08:36:12 +0000
-Message-ID: <133721.c898286883@nixpkgs.nixlore.dev>
-In-Reply-To: <133721@nixpkgs.nixlore.dev>
-References: <133721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tartube: 2.3.110 -> 2.3.332
+Date: Fri, 13 Aug 2021 08:38:52 +0000
+Message-ID: <133704.merged.1628843932@nixpkgs.nixlore.dev>
+In-Reply-To: <133704@nixpkgs.nixlore.dev>
+References: <133704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133721#issuecomment-898286883
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133704
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133721` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- yarn-bash-completion
+Merged into master as d5e28f98aa86761233f4f9eafe44678f62a753e5.
