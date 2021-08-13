@@ -1,32 +1,49 @@
-From: "Alex" <74795488+alyaeanyx@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python39Package -> python3Packages
-Date: Fri, 13 Aug 2021 15:44:57 +0000
-Message-ID: <133781.patch.82fc15e6ae1e@nixpkgs.nixlore.dev>
-In-Reply-To: <133781@nixpkgs.nixlore.dev>
-References: <133781@nixpkgs.nixlore.dev>
+Subject: Plasma system monitor bot showing any measurements
+Date: Fri, 13 Aug 2021 15:53:55 +0000
+Message-ID: <133782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133781/commits/82fc15e6ae1e45711851f0528576b6679b031746
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133782
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/friture/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+System monitor shows list of apps but not graphs of resource usage
 
-diff --git a/pkgs/applications/audio/friture/default.nix b/pkgs/applications/audio/friture/default.nix
-index 5be36b22b804..8383bdbebc67 100644
---- a/pkgs/applications/audio/friture/default.nix
-+++ b/pkgs/applications/audio/friture/default.nix
-@@ -1,7 +1,7 @@
--{ lib, fetchFromGitHub, python39Packages, wrapQtAppsHook }:
-+{ lib, fetchFromGitHub, python3Packages, wrapQtAppsHook }:
- 
- let
--  py = python39Packages;
-+  py = python3Packages;
- in py.buildPythonApplication rec {
-   pname = "friture";
-   version = "0.47";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Update to Plasma 5.22
+2. Run `systemmonitor`
+
+
+### Expected behavior
+CPU, memory and other resource usage graphs are shown
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/6931743/129385552-27a925e0-8806-43d1-9aee-0c7c4b21e112.png)
+
+### Notify maintainers
+@ttuegel @nyanloutre
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.12.19, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
+ - nixpkgs: `/nix/store/v7g142952hmz1ss1cpbp38n6xp6q28jk-source`
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: plasma-systemmonitor
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/133782
