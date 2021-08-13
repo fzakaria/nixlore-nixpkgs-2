@@ -1,44 +1,38 @@
-From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/40] perlPackages.LogAnyAdapterTAP: init at 0.003003
+Subject: [PATCH 1/1] python38Packages.azure-mgmt-containerregistry: 8.0.0 -> 8.1.0
 Date: Fri, 13 Aug 2021 12:05:21 +0000
-Message-ID: <133753.patch.680ed2e7c7a6@nixpkgs.nixlore.dev>
-In-Reply-To: <133753@nixpkgs.nixlore.dev>
-References: <133753@nixpkgs.nixlore.dev>
+Message-ID: <133754.patch.2e998080267d@nixpkgs.nixlore.dev>
+In-Reply-To: <133754@nixpkgs.nixlore.dev>
+References: <133754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/680ed2e7c7a6717fe2e0e3a8487b9e4325c89a26
-X-GitHub-Login: inkpot-monkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133754/commits/2e998080267d4ebc71ad4b56d8d0172a63415c38
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../python-modules/azure-mgmt-containerregistry/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 415fd0b97b32..d36837740163 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -12146,6 +12146,21 @@ let
-     };
+diff --git a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
+index 8bc79a7df2ff..92658dc60758 100644
+--- a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
+@@ -6,13 +6,13 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "8.0.0";
++  version = "8.1.0";
+   pname = "azure-mgmt-containerregistry";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "480eb5d1bb910da4e87a5d7047e2f3e426083b14911ac64c48badd0218e9e756";
++    sha256 = "62efbb03275d920894d79879ad0ed59605163abd32177dcf24e90c1862ebccbd";
+     extension = "zip";
    };
  
-+  LogAnyAdapterTAP = buildPerlPackage {
-+    pname = "Log-Any-Adapter-TAP";
-+    version = "0.003003";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/N/NE/NERDVANA/Log-Any-Adapter-TAP-0.003003.tar.gz";
-+      sha256 = "131f0689b2b42b1b31449714c6eda8f811dd96a7c86748f1e03b239cfd0121c0";
-+    };
-+    propagatedBuildInputs = [ LogAny TryTiny ];
-+    meta = {
-+      homepage = "https://github.com/silverdirk/perl-Log-Any-Adapter-TAP";
-+      description = "Logger suitable for use with TAP test files";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   LogContextual = buildPerlPackage {
-     pname = "Log-Contextual";
-     version = "0.008001";
