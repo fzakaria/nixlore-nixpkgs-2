@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wireguard maintenance (Summer of Nix issue 63)
-Date: Fri, 13 Aug 2021 14:48:04 +0000
-Message-ID: <133763.rc688571910@nixpkgs.nixlore.dev>
-In-Reply-To: <133763.rc688490566@nixpkgs.nixlore.dev>
-References: <133763@nixpkgs.nixlore.dev> <133763.rc688490566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: replace `fetchurl` with `fetchPypi`
+Date: Fri, 13 Aug 2021 14:49:27 +0000
+Message-ID: <133757.rc688572895@nixpkgs.nixlore.dev>
+In-Reply-To: <133757.patch.d44da310ea9b@nixpkgs.nixlore.dev>
+References: <133757@nixpkgs.nixlore.dev> <133757.patch.d44da310ea9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133763#discussion_r688571910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133757#discussion_r688572895
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
-> @@ -2,17 +2,15 @@
+> diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+> @@ -15,13 +15,10 @@
 > [...]
+> -  # to the latest stable release.
+>    version = "2021.06.06";
 >  
->    src = fetchzip {
->      url = "https://git.zx2c4.com/wireguard-go/snapshot/wireguard-go-${version}.tar.xz";
-> -    sha256 = "0fy4qsss3i3pkq1rpgjds4aipbwlh1dr9hbbf7jn2a1c63kfks0r";
-> +    sha256 = "RUUueSsfEi1H+ckrnPKqbVlWONhCplMMftlyAmwK+ss=";
->    };
->  
-> -  patches = [ ./0001-Fix-darwin-build.patch ];
+> -  src = fetchurl {
+> -    url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+> +  src = fetchPypi {
+> +    inherit pname version;
+>      sha256 = "1hqan9h55x9gfdakw554vic68w9gpvhblchwxlw265zxp56hxjrw";
 
-Should be fine. If not someone darwin needs to step up and fix it.
+Did you verify this hash?
