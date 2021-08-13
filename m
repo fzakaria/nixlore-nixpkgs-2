@@ -1,12 +1,12 @@
 From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] R: 4.0.4 -> 4.1.0
-Date: Fri, 13 Aug 2021 00:20:50 +0000
-Message-ID: <127798.rc688165449@nixpkgs.nixlore.dev>
+Date: Fri, 13 Aug 2021 00:21:15 +0000
+Message-ID: <127798.rc688165590@nixpkgs.nixlore.dev>
 In-Reply-To: <127798.rc686621955@nixpkgs.nixlore.dev>
 References: <127798@nixpkgs.nixlore.dev> <127798.rc686621955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127798#discussion_r688165449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127798#discussion_r688165590
 X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  ] ++ lib.optionals (!withRecommendedPackages) [
 > -    (fetchpatch {
 
-Latest commit removes fetchpatch from function inputs.
+Thanks for your feedback @SuperSandro2000
