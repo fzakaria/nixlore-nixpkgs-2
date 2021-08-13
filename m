@@ -1,15 +1,52 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodejs: 12.22.4 -> 12.22.5, 14.17.4 -> 14.17.5, 16.6.1 -> 16.6.2
-Date: Fri, 13 Aug 2021 03:05:12 +0000
-Message-ID: <133573.merged.1628823912@nixpkgs.nixlore.dev>
-In-Reply-To: <133573@nixpkgs.nixlore.dev>
-References: <133573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.05] git-sync: Wrap both binaries
+Date: Fri, 13 Aug 2021 04:11:40 +0000
+Message-ID: <133654.c898177844@nixpkgs.nixlore.dev>
+In-Reply-To: <133654@nixpkgs.nixlore.dev>
+References: <133654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133573
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133654#issuecomment-898177844
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 898660842e9cde1e9b8ef154b25361cdaee3b612.
+Result of `nixpkgs-review pr 133654` at 54b8add4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- git-sync
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/version-management/git-and-tools/git-sync/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 133654` at 54b8add4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- git-sync
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/version-management/git-and-tools/git-sync/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
