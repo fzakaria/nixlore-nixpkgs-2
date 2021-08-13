@@ -1,37 +1,40 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eid-mw: 5.0.23 -> 5.0.28
-Date: Fri, 13 Aug 2021 14:24:56 +0000
-Message-ID: <133776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eid-mw: 5.0.23 -> 5.0.28
+Date: Fri, 13 Aug 2021 14:24:57 +0000
+Message-ID: <133776.patch.18993ff63c15@nixpkgs.nixlore.dev>
+In-Reply-To: <133776@nixpkgs.nixlore.dev>
+References: <133776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133776/commits/18993ff63c1554a8e337b7ec208301d99a7adc90
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package bump.
-
-###### Things done
-
-Using this in my nixos config, was able to log in to a government website and use the viewer to view my id card details.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133776
-base-commit: d48bb58f313571d0525d99218033b395d29be407
+ pkgs/tools/security/eid-mw/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/eid-mw/default.nix b/pkgs/tools/security/eid-mw/default.nix
+index a2a6caf2b117..2b373360965b 100644
+--- a/pkgs/tools/security/eid-mw/default.nix
++++ b/pkgs/tools/security/eid-mw/default.nix
+@@ -21,13 +21,13 @@
+ stdenv.mkDerivation rec {
+   pname = "eid-mw";
+   # NOTE: Don't just blindly update to the latest version/tag. Releases are always for a specific OS.
+-  version = "5.0.23";
++  version = "5.0.28";
+ 
+   src = fetchFromGitHub {
+-    rev = "v${version}";
+-    sha256 = "0annkm0hqhkpjmfa6ywvzgn1n9619baqdzdbhjfhzfi4hf7mml1d";
+-    repo = "eid-mw";
+     owner = "Fedict";
++    repo = "eid-mw";
++    rev = "v${version}";
++    sha256 = "rrrzw8i271ZZkwY3L6aRw2Nlz+GmDr/1ahYYlUBvtzo=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config makeWrapper ];
