@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] liberation-circuit: init at 1.3
-Date: Fri, 13 Aug 2021 11:47:18 +0000
-Message-ID: <133748.merged.1628855238@nixpkgs.nixlore.dev>
-In-Reply-To: <133748@nixpkgs.nixlore.dev>
-References: <133748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.5.2 -> 0.6.0
+Date: Fri, 13 Aug 2021 11:49:19 +0000
+Message-ID: <133749.c898402235@nixpkgs.nixlore.dev>
+In-Reply-To: <133749@nixpkgs.nixlore.dev>
+References: <133749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133748
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133749#issuecomment-898402235
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 5ece35e8b4505f33a8c5a758a5abe0eee8bf09de.
+Result of `nixpkgs-review pr 133749` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- headscale
