@@ -1,35 +1,47 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dbeaver: 21.1.2 -> 21.1.4
-Date: Fri, 13 Aug 2021 06:41:46 +0000
-Message-ID: <133712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dbeaver: 21.1.2 -> 21.1.4
+Date: Fri, 13 Aug 2021 06:41:47 +0000
+Message-ID: <133712.patch.157c41a9cfad@nixpkgs.nixlore.dev>
+In-Reply-To: <133712@nixpkgs.nixlore.dev>
+References: <133712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133712/commits/157c41a9cfad1268de06f993afd868d28f45460e
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133712
-base-commit: 2c4fbdab1d01d36fe0af48d5824081b8d61575e3
+ pkgs/applications/misc/dbeaver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index a15157a9370b..6b402de744ab 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dbeaver";
+-  version = "21.1.2"; # When updating also update fetchedMavenDeps.sha256
++  version = "21.1.4"; # When updating also update fetchedMavenDeps.sha256
+ 
+   src = fetchFromGitHub {
+     owner = "dbeaver";
+     repo = "dbeaver";
+     rev = version;
+-    sha256 = "sha256-3q5LTllyqw7s8unJHTuasBCM4iaJ9lLpwgbXwBGUtIw=";
++    sha256 = "jW4ZSHnjBHckfbcvhl+uTuNJb1hu77D6dzoSTA6y8l4=";
+   };
+ 
+   fetchedMavenDeps = stdenv.mkDerivation {
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+     dontFixup = true;
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "sha256-QPDnIXP3yB1Dn0LBbBBLvRDbCyguWvG9Zzb1Vjh72UA=";
++    outputHash = "1K3GvNUT+zC7e8pD15UUCHDRWD7dtxtl8MfAJIsuaYs=";
+   };
+ 
+   nativeBuildInputs = [
