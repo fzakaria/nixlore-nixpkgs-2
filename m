@@ -1,12 +1,12 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/40] perlPackages.TypeTinyXS: init at 0.022
-Date: Fri, 13 Aug 2021 12:05:28 +0000
-Message-ID: <133753.patch.be3f72291ff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/40] perlPackages.LocaleMaketextLexiconGetcontext: init at 0.05
+Date: Fri, 13 Aug 2021 12:05:29 +0000
+Message-ID: <133753.patch.26754d7ab4de@nixpkgs.nixlore.dev>
 In-Reply-To: <133753@nixpkgs.nixlore.dev>
 References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/be3f72291ff41d61e9c5759839039d6420b5a2e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/26754d7ab4de3953d72503ac28e086e15188d84e
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 11e471c28cde..9eefcebdaa27 100644
+index 9eefcebdaa27..80c409a4ed71 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -23432,6 +23432,20 @@ let
-     buildInputs = [ TestMemoryCycle ];
+@@ -11979,6 +11979,20 @@ let
+     LANG="C";
    };
  
-+  TypeTinyXS = buildPerlPackage {
-+    pname = "Type-Tiny-XS";
-+    version = "0.022";
++  LocaleMaketextLexiconGetcontext = buildPerlPackage {
++    pname = "Locale-Maketext-Lexicon-Getcontext";
++    version = "0.05";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TO/TOBYINK/Type-Tiny-XS-0.022.tar.gz";
-+      sha256 = "bcc34a31f7dc1d30cc803889b5c8f90e4773b73b5becbdb3860f5abe7e22ff00";
++      url = "mirror://cpan/authors/id/S/SA/SAPER/Locale-Maketext-Lexicon-Getcontext-0.05.tar.gz";
++      sha256 = "75cb33df9472a5962de54082f42c6a76b260fc405ba10ca53246fb1f82c09208";
 +    };
++    propagatedBuildInputs = [ LocaleMaketextLexicon ];
 +    meta = {
-+      homepage = "https://metacpan.org/release/Type-Tiny-XS";
-+      description = "Provides an XS boost for some of Type::Tiny's built-in type constraints";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
++      description = "PO file parser for Maketext";
++      license = lib.licenses.mit;
 +    };
 +  };
 +
-   TypesSerialiser = buildPerlPackage {
-      pname = "Types-Serialiser";
-      version = "1.01";
+   LocaleMOFile = buildPerlPackage {
+      pname = "Locale-MO-File";
+      version = "0.09";
