@@ -1,35 +1,46 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-kcov: ensure kcov is in PATH
-Date: Fri, 13 Aug 2021 09:11:32 +0000
-Message-ID: <133728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-kcov: ensure kcov is in PATH
+Date: Fri, 13 Aug 2021 09:11:33 +0000
+Message-ID: <133728.patch.9261db9db4f3@nixpkgs.nixlore.dev>
+In-Reply-To: <133728@nixpkgs.nixlore.dev>
+References: <133728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133728/commits/9261db9db4f3f333897ad6a0152811054c4ae25e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The tool is non-functional without this.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133728
-base-commit: 95c7f7ed587025f4f65eaf2b623d09ff9333a963
+ pkgs/tools/package-management/cargo-kcov/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/tools/package-management/cargo-kcov/default.nix b/pkgs/tools/package-management/cargo-kcov/default.nix
+index c37a73063680..f94c4fa5c0f0 100644
+--- a/pkgs/tools/package-management/cargo-kcov/default.nix
++++ b/pkgs/tools/package-management/cargo-kcov/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, makeWrapper
++, kcov
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -17,6 +19,13 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "0m5gfyjzzwd8wkbb388vmd785dy334x0migq3ssi7dlah9zx62bj";
+   doCheck = false;
+ 
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/cargo-kcov \
++        --prefix PATH : ${lib.makeBinPath [ kcov ]}
++  '';
++
+   meta = with lib; {
+     description = "Cargo subcommand to run kcov to get coverage report on Linux";
+     homepage = "https://github.com/kennytm/cargo-kcov";
