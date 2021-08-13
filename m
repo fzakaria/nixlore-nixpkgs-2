@@ -1,62 +1,41 @@
-From: "Utku Demir" <me@utdemir.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chrysalis: Expose udev rules
-Date: Fri, 13 Aug 2021 12:40:34 +0000
-Message-ID: <133761.patch.ef5f625c5c23@nixpkgs.nixlore.dev>
-In-Reply-To: <133761@nixpkgs.nixlore.dev>
-References: <133761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yt-dlp: 2021.08.02 -> 2021.08.10
+Date: Fri, 13 Aug 2021 12:47:06 +0000
+Message-ID: <133762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133761/commits/ef5f625c5c23ffada8ad34aae5d162a394bde084
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133762
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/chrysalis/default.nix | 24 ++++++++++++++++----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/chrysalis/default.nix b/pkgs/applications/misc/chrysalis/default.nix
-index 4d6a6943cdeb..55560c50f13f 100644
---- a/pkgs/applications/misc/chrysalis/default.nix
-+++ b/pkgs/applications/misc/chrysalis/default.nix
-@@ -3,12 +3,15 @@
- let
-   pname = "chrysalis";
-   version = "0.8.4";
--in appimageTools.wrapType2 rec {
-+in appimageTools.wrapAppImage rec {
-   name = "${pname}-${version}-binary";
- 
--  src = fetchurl {
--    url = "https://github.com/keyboardio/${pname}/releases/download/v${version}/${pname}-${version}.AppImage";
--    sha256 = "b41f3e23dac855b1588cff141e3d317f96baff929a0543c79fccee0c6f095bc7";
-+  src = appimageTools.extract {
-+    inherit name;
-+    src = fetchurl {
-+      url = "https://github.com/keyboardio/${pname}/releases/download/v${version}/${pname}-${version}.AppImage";
-+      sha256 = "b41f3e23dac855b1588cff141e3d317f96baff929a0543c79fccee0c6f095bc7";
-+    };
-   };
- 
-   profile = ''
-@@ -20,7 +23,18 @@ in appimageTools.wrapType2 rec {
-     p.glib
-   ];
- 
--  extraInstallCommands = "mv $out/bin/${name} $out/bin/${pname}";
-+  # Also expose the udev rules here, so it can be used as:
-+  #   services.udev.packages = [ pkgs.chrysalis ];
-+  # to allow non-root modifications to the keyboards.
-+
-+  extraInstallCommands = ''
-+    mv $out/bin/${name} $out/bin/${pname}
-+
-+    mkdir -p $out/lib/udev/rules.d
-+    ln -s \
-+      --target-directory=$out/lib/udev/rules.d \
-+      ${src}/resources/static/udev/60-kaleidoscope.rules
-+  '';
- 
-   meta = with lib; {
-     description = "A graphical configurator for Kaleidoscope-powered keyboards";
+https://github.com/yt-dlp/yt-dlp/releases/tag/2021.08.10
+
+This also switches to use the pypi package which
+
+- Fix wrong version number in the program (the version is bumped after the git tag)
+- Brings shell completions
+- Brings manpage
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133762
+base-commit: 5fc7992364b278e2aa93914a6adccffefcf2ed67
