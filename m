@@ -1,40 +1,43 @@
-From: "Kenny Ballou" <kb@devnulllabs.io>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/57] elisp-packages: add perl5 and ncurses to buildInputs via overrideAttrs
-Date: Fri, 13 Aug 2021 01:56:15 +0000
-Message-ID: <133695.patch.a0849d4d3fa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/57] emacsWithPackages: Fix auto-complete-clang-async and irony
+Date: Fri, 13 Aug 2021 01:56:16 +0000
+Message-ID: <133695.patch.7f05fa2cd388@nixpkgs.nixlore.dev>
 In-Reply-To: <133695@nixpkgs.nixlore.dev>
 References: <133695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/a0849d4d3fa6511f383c11d8032f416bce868d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/7f05fa2cd3882c1fff71f5b427a2cf78f66cfa86
 X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Erlang mode needs perl5 and ncurses to build, add buildInputs override.
-
-Signed-off-by: Kenny Ballou <kb@devnulllabs.io>
-(cherry picked from commit c06126fe26f39f0dc0a87875d531b24e39208639)
+(cherry picked from commit 5123bf1f746b3e47ef4374508e29c8229e5e462f)
 ---
- .../editors/emacs/elisp-packages/melpa-packages.nix        | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../editors/emacs/elisp-packages/melpa-packages.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 9e7662fe4902..79290b5859ef 100644
+index 79290b5859ef..e55a920e36a1 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -116,6 +116,13 @@ let
-           stripDebugList = [ "share" ];
+@@ -80,8 +80,8 @@ let
+ 
+         auto-complete-clang-async = super.auto-complete-clang-async.overrideAttrs (old: {
+           buildInputs = old.buildInputs ++ [ pkgs.llvmPackages.llvm ];
+-          CFLAGS = "-I${pkgs.llvmPackages.clang}/include";
+-          LDFLAGS = "-L${pkgs.llvmPackages.clang}/lib";
++          CFLAGS = "-I${pkgs.llvmPackages.libclang.lib}/include";
++          LDFLAGS = "-L${pkgs.llvmPackages.libclang.lib}/lib";
          });
  
-+        erlang = super.erlang.overrideAttrs (attrs: {
-+          buildInputs = attrs.buildInputs ++ [
-+            pkgs.perl
-+            pkgs.ncurses
-+          ];
-+        });
-+
-         # https://github.com/syl20bnr/evil-escape/pull/86
-         evil-escape = super.evil-escape.overrideAttrs (attrs: {
-           postPatch = ''
+         # part of a larger package
+@@ -195,7 +195,7 @@ let
+           dontUseCmakeBuildDir = true;
+           doCheck = true;
+           packageRequires = [ self.emacs ];
+-          nativeBuildInputs = [ pkgs.cmake pkgs.llvmPackages.llvm pkgs.llvmPackages.clang ];
++          nativeBuildInputs = [ pkgs.cmake pkgs.llvmPackages.llvm pkgs.llvmPackages.libclang ];
+         });
+ 
+         # tries to write a log file to $HOME
