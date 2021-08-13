@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tartube: 2.3.110 -> 2.3.332
-Date: Fri, 13 Aug 2021 06:02:24 +0000
-Message-ID: <133704.patch.71dc2805fdca@nixpkgs.nixlore.dev>
-In-Reply-To: <133704@nixpkgs.nixlore.dev>
-References: <133704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtsp-simple-server: 0.15.4 -> 0.17.1
+Date: Fri, 13 Aug 2021 06:06:52 +0000
+Message-ID: <133690.rc688266192@nixpkgs.nixlore.dev>
+In-Reply-To: <133690.patch.8c64f5f057bb@nixpkgs.nixlore.dev>
+References: <133690@nixpkgs.nixlore.dev> <133690.patch.8c64f5f057bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133704/commits/71dc2805fdca84acd2dd7aae74c806939cd83453
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133690#discussion_r688266192
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/tartube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/rtsp-simple-server/default.nix b/pkgs/servers/rtsp-simple-server/default.nix
+> @@ -5,22 +5,22 @@
+> [...]
+> -  vendorSha256 = "sha256-T5LWbxYsKnG5eaYLR/rms6+2DXv2lV9o39BvF7HapZY=";
+> +  vendorSha256 = "sha256-buQW5jMnHyHc/oYdmfTnoktFRG3V3SNxn7t5mAwmiJI=";
+>  
+>    # Tests need docker
+>    doCheck = false;
+>  
+>    buildFlagsArray = [
+> -    "-ldflags=-X main.Version=${version}"
 
-diff --git a/pkgs/applications/video/tartube/default.nix b/pkgs/applications/video/tartube/default.nix
-index 69f777541a46..74ce4446a195 100644
---- a/pkgs/applications/video/tartube/default.nix
-+++ b/pkgs/applications/video/tartube/default.nix
-@@ -15,13 +15,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "tartube";
--  version = "2.3.110";
-+  version = "2.3.332";
- 
-   src = fetchFromGitHub {
-     owner = "axcore";
-     repo = "tartube";
-     rev = "v${version}";
--    sha256 = "0sdbd2lsc4bvgkwi55arjwbzwmq05abfmv6vsrvz4gsdv8s8wha5";
-+    sha256 = "1m7p4chpvbh4mswsymh89dksdgwhmnkpfbx9zi2jzqgkinfd6a2k";
-   };
- 
-   nativeBuildInputs = [
+Are you sure this does not work? Upstream seems to be still using this:
+
+https://github.com/aler9/rtsp-simple-server/blob/d7f1c04711a995459c6ec6f5930d8b3cbdc99fdd/Makefile#L233
