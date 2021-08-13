@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: is the code for kvm-intel/kvm-amd still needed?
-Date: Fri, 13 Aug 2021 22:56:17 +0000
-Message-ID: <112983.c898758951@nixpkgs.nixlore.dev>
-In-Reply-To: <112983@nixpkgs.nixlore.dev>
-References: <112983@nixpkgs.nixlore.dev>
+Subject: Re: [NixOS manual] `use-binary-caches` -> `substitute`
+Date: Fri, 13 Aug 2021 22:56:19 +0000
+Message-ID: <112907.c898758959@nixpkgs.nixlore.dev>
+In-Reply-To: <112907@nixpkgs.nixlore.dev>
+References: <112907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112983#issuecomment-898758951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112907#issuecomment-898758959
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
