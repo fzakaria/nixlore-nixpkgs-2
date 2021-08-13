@@ -1,17 +1,22 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thunderbird: 78.13.0 -> 91.0 and use firefox expression
-Date: Fri, 13 Aug 2021 11:13:37 +0000
-Message-ID: <130116.c898382997@nixpkgs.nixlore.dev>
-In-Reply-To: <130116@nixpkgs.nixlore.dev>
-References: <130116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Pantheon 6.0.2
+Date: Fri, 13 Aug 2021 12:02:31 +0000
+Message-ID: <130380.c898409536@nixpkgs.nixlore.dev>
+In-Reply-To: <130380@nixpkgs.nixlore.dev>
+References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#issuecomment-898382997
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-898409536
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thunderbird 78 will receive its last planned maintenance update on October 5th, 2021. So just as with Firefox ESR, we should get 91 backported on nixos-21.05. Should we backport all of these changes (using the Firefox expression)?
+I decided to split `touchegg` to `touchegg` and `pantheon.touchegg` so default user experience on other DEs won't change.
 
-I would prefer to wait for a month at least.
+Seems that GNOME Epiphany also needs patching, I will also create a `pantheon.epiphany` package for this.
+
+- https://github.com/elementary/browser/blob/main/dark-style.patch
+- https://github.com/elementary/browser/blob/main/navigation-buttons.patch
+
+Update: Done.
