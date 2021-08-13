@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2021.08.02 -> 2021.08.10
-Date: Fri, 13 Aug 2021 14:50:11 +0000
-Message-ID: <133762.rc688573471@nixpkgs.nixlore.dev>
-In-Reply-To: <133762.rc688487908@nixpkgs.nixlore.dev>
-References: <133762@nixpkgs.nixlore.dev> <133762.rc688487908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] perlPackages.mod_perl2: fix build on perl-5.34.0, add nixos test
+Date: Fri, 13 Aug 2021 14:54:19 +0000
+Message-ID: <133768.c898513759@nixpkgs.nixlore.dev>
+In-Reply-To: <133768@nixpkgs.nixlore.dev>
+References: <133768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133762#discussion_r688573471
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133768#issuecomment-898513759
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-> @@ -10,18 +9,20 @@
-> [...]
-> -    repo = "yt-dlp";
-> -    rev = version;
-> -    sha256 = "QEJKOZGVQNXLU8GfTbwBx2Zv3KO++ozTJcXLWxXA4hI=";
-> +  version = "2021.08.10";
-> +
-> +  src = fetchPypi {
-> +    inherit pname;
-> +    version = with lib; concatMapStringsSep "." (removePrefix "0") (with versions; [(major version) (minor version) (patch version)]);
-
-We can also just change the version number.
+@GrahamcOfBorg perlPackages.mod_perl2 perl532Packages.mod_perl2
+@GrahamcOfBorg apacheHttpdPackages.mod_perl
