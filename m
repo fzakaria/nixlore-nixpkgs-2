@@ -1,73 +1,91 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] perlPackages.mod_perl2: fix build on perl-5.34.0
-Date: Fri, 13 Aug 2021 13:22:21 +0000
-Message-ID: <133768.patch.c4095d0e4129@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/mod_perl: add test
+Date: Fri, 13 Aug 2021 13:22:22 +0000
+Message-ID: <133768.patch.5e13c58f78b6@nixpkgs.nixlore.dev>
 In-Reply-To: <133768@nixpkgs.nixlore.dev>
 References: <133768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133768/commits/c4095d0e4129dd7914a885a0f4088b2ff8f0b2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133768/commits/5e13c58f78b685f1d9fd451160dfb1adc9c4ce07
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../perl-modules/mod_perl2-PL_hash_seed.patch       | 13 +++++++++++++
- .../http/apache-modules/mod_perl/default.nix        |  5 +++++
- pkgs/top-level/perl-packages.nix                    |  6 ++++++
- 3 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/perl-modules/mod_perl2-PL_hash_seed.patch
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/mod_perl.nix  | 53 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 nixos/tests/mod_perl.nix
 
-diff --git a/pkgs/development/perl-modules/mod_perl2-PL_hash_seed.patch b/pkgs/development/perl-modules/mod_perl2-PL_hash_seed.patch
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7e657878509c..450b65b8b667 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -255,6 +255,7 @@ in
+   miniflux = handleTest ./miniflux.nix {};
+   minio = handleTest ./minio.nix {};
+   misc = handleTest ./misc.nix {};
++  mod_perl = handleTest ./mod_perl.nix {};
+   moinmoin = handleTest ./moinmoin.nix {};
+   mongodb = handleTest ./mongodb.nix {};
+   moodle = handleTest ./moodle.nix {};
+diff --git a/nixos/tests/mod_perl.nix b/nixos/tests/mod_perl.nix
 new file mode 100644
-index 000000000000..a8aac88de319
+index 000000000000..29a1eb6503fd
 --- /dev/null
-+++ b/pkgs/development/perl-modules/mod_perl2-PL_hash_seed.patch
-@@ -0,0 +1,13 @@
-+From https://github.com/Perl/perl5/issues/18617#issuecomment-822056978 by Leont
++++ b/nixos/tests/mod_perl.nix
+@@ -0,0 +1,53 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }: {
++  name = "mod_perl";
 +
-+--- a/src/modules/perl/modperl_perl.c
-++++ a/src/modules/perl/modperl_perl.c
-+@@ -268,7 +268,7 @@
-+ #ifdef MP_NEED_HASH_SEED_FIXUP
-+     if (MP_init_hash_seed_set) {
-+ #if MP_PERL_VERSION_AT_LEAST(5, 17, 6)
-+-        memcpy(&PL_hash_seed, &MP_init_hash_seed,
-++        memcpy(PL_hash_seed, &MP_init_hash_seed,
-+                 sizeof(PL_hash_seed) > sizeof(MP_init_hash_seed) ?
-+                     sizeof(MP_init_hash_seed) : sizeof(PL_hash_seed));
-+         PL_hash_seed_set   = MP_init_hash_seed_set;
-diff --git a/pkgs/servers/http/apache-modules/mod_perl/default.nix b/pkgs/servers/http/apache-modules/mod_perl/default.nix
-index 2762f636f592..febbaf768b71 100644
---- a/pkgs/servers/http/apache-modules/mod_perl/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_perl/default.nix
-@@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0x3gq4nz96y202cymgrf56n8spm7bffkd1p74dh9q3zrrlc9wana";
-   };
- 
-+  patches = [
-+    # Fix build on perl-5.34.0, https://github.com/Perl/perl5/issues/18617
-+    ../../../../development/perl-modules/mod_perl2-PL_hash_seed.patch
-+  ];
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ sgo ];
++  };
 +
-   buildInputs = [ apacheHttpd perl ];
-   buildPhase = ''
-     perl Makefile.PL \
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 93e7acff553d..90938b265bb7 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -13678,6 +13678,12 @@ let
-       url = "mirror://cpan/authors/id/S/SH/SHAY/mod_perl-2.0.11.tar.gz";
-       sha256 = "0x3gq4nz96y202cymgrf56n8spm7bffkd1p74dh9q3zrrlc9wana";
-     };
-+
-+    patches = [
-+      # Fix build on perl-5.34.0, https://github.com/Perl/perl5/issues/18617
-+      ../development/perl-modules/mod_perl2-PL_hash_seed.patch
-+    ];
-+
-     makeMakerFlags = "MP_AP_DESTDIR=$out";
-     buildInputs = [ pkgs.apacheHttpd ];
-     doCheck = false; # would try to start Apache HTTP server
++  machine = { config, lib, pkgs, ... }: {
++    services.httpd = {
++      enable = true;
++      adminAddr = "admin@localhost";
++      virtualHosts."modperl" =
++        let
++          inc = pkgs.writeTextDir "ModPerlTest.pm" ''
++            package ModPerlTest;
++            use strict;
++            use Apache2::RequestRec ();
++            use Apache2::RequestIO ();
++            use Apache2::Const -compile => qw(OK);
++            sub handler {
++              my $r = shift;
++              $r->content_type('text/plain');
++              print "Hello mod_perl!\n";
++              return Apache2::Const::OK;
++            }
++            1;
++          '';
++          startup = pkgs.writeScript "startup.pl" ''
++            use lib "${inc}",
++              split ":","${with pkgs.perl.pkgs; makeFullPerlPath ([ mod_perl2 ])}";
++            1;
++          '';
++        in
++        {
++          extraConfig = ''
++            PerlRequire ${startup}
++          '';
++          locations."/modperl" = {
++            extraConfig = ''
++              SetHandler perl-script
++              PerlResponseHandler ModPerlTest
++            '';
++          };
++        };
++      enablePerl = true;
++    };
++  };
++  testScript = { ... }: ''
++    machine.wait_for_unit("httpd.service")
++    response = machine.succeed("curl -fvvv -s http://127.0.0.1:80/modperl")
++    assert "Hello mod_perl!" in response, "/modperl handler did not respond"
++  '';
++})
