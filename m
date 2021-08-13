@@ -1,58 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.slack-sdk: 3.8.0 -> 3.9.0
-Date: Fri, 13 Aug 2021 21:50:38 +0000
-Message-ID: <133827.patch.5dd2fc3d8fc3@nixpkgs.nixlore.dev>
-In-Reply-To: <133827@nixpkgs.nixlore.dev>
-References: <133827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.adax: 0.1.0 -> 0.1.1
+Date: Fri, 13 Aug 2021 21:53:59 +0000
+Message-ID: <133828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133827/commits/5dd2fc3d8fc3c7c21f3d1b2058455c11af596764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133828
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slack-sdk/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.1.1
 
-diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
-index a52d3144aadf..fcf0cdd06d84 100644
---- a/pkgs/development/python-modules/slack-sdk/default.nix
-+++ b/pkgs/development/python-modules/slack-sdk/default.nix
-@@ -8,7 +8,8 @@
- , fetchFromGitHub
- , flake8
- , flask-sockets
--, isPy3k
-+, moto
-+, pythonOlder
- , psutil
- , pytest-asyncio
- , pytestCheckHook
-@@ -19,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "slack-sdk";
--  version = "3.8.0";
--  disabled = !isPy3k;
-+  version = "3.9.0";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "slackapi";
-     repo = "python-slack-sdk";
-     rev = "v${version}";
--    sha256 = "sha256-r3GgcU4K2jj+4aIytpY2HiVqHzChynn2BCn1VNTL2t0=";
-+    sha256 = "sha256-9iV/l2eX4WB8PkTz+bMJIshdD/Q3K0ig8hIK9R8S/oM=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -43,6 +44,7 @@ buildPythonPackage rec {
-     databases
-     flake8
-     flask-sockets
-+    moto
-     psutil
-     pytest-asyncio
-     pytestCheckHook
+Change log: https://github.com/Danielhiversen/pyAdax/releases/tag/0.1.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133828
+base-commit: 7a8063e84beb566a27a7abd16176212163e1e5af
