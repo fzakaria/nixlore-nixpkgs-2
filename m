@@ -1,45 +1,43 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/40] perlPackages.EncodePunycode: init at 1.002
-Date: Fri, 13 Aug 2021 12:04:56 +0000
-Message-ID: <133753.patch.2da91b27a312@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/40] perlPackages.AlgorithmCheckDigits: init at 1.3.5
+Date: Fri, 13 Aug 2021 12:04:57 +0000
+Message-ID: <133753.patch.63e8ea56dd24@nixpkgs.nixlore.dev>
 In-Reply-To: <133753@nixpkgs.nixlore.dev>
 References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/2da91b27a3121ad55a02de1a8c417446dd937153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/63e8ea56dd2457c2fabb5071af879b4c9c92bd90
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e17d2f6347f3..aaa34152230d 100644
+index aaa34152230d..697c0437a663 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7275,6 +7275,22 @@ let
-      };
+@@ -140,6 +140,20 @@ let
+     };
    };
  
-+  EncodePunycode = buildPerlPackage {
-+    pname = "Encode-Punycode";
-+    version = "1.002";
++  AlgorithmCheckDigits = buildPerlModule {
++    pname = "Algorithm-CheckDigits";
++    version = "1.3.5";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/C/CF/CFAERBER/Encode-Punycode-1.002.tar.gz";
-+      sha256 = "ca3aceecdb80b5d45aa10e1cde8fec4e90b4f8c9189c7504dd8658f071f77194";
++      url = "mirror://cpan/authors/id/M/MA/MAMAWE/Algorithm-CheckDigits-v1.3.5.tar.gz";
++      sha256 = "a956d0517180d6d9042f47d73aa6a2728b75fcbd546940d2dbe0a7e7cf428f73";
 +    };
-+    buildInputs = [ TestNoWarnings ];
-+    propagatedBuildInputs = [ NetIDNEncode ];
++    buildInputs = [ ProbePerl ];
 +    meta = {
-+      homepage = "http://search.cpan.org/dist/Encode-Punycode";
-+      description = "Encode plugin for Punycode (RFC 3492)";
++      description = "Perl extension to generate and test check digits";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   enum = buildPerlPackage {
-     pname = "enum";
-     version = "1.11";
+   AlgorithmDiff = buildPerlPackage {
+     pname = "Algorithm-Diff";
+     version = "1.1903";
