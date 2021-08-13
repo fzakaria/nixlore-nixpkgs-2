@@ -1,69 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.dash-html-components: 1.1.3 -> 1.1.4
-Date: Fri, 13 Aug 2021 22:43:14 +0000
-Message-ID: <133810.c898755567@nixpkgs.nixlore.dev>
-In-Reply-To: <133810@nixpkgs.nixlore.dev>
-References: <133810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.systembridge: 2.0.4 -> 2.1.0
+Date: Fri, 13 Aug 2021 22:44:28 +0000
+Message-ID: <133835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133810#issuecomment-898755567
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133835
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133810` at 7d0232a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 2.1.0
 
-  2 packages failed to build:
+CHange log: https://github.com/timmo001/system-bridge-connector-py/releases/tag/v2.1.0
 
-- python38Packages.dash <https://gist.github.com/c0ebf3ba452961f4a3922ed60f08ecb6>
-- python39Packages.dash <https://gist.github.com/873e450ab07ad017349dd9e464143221>
+###### Things done
 
-  2 packages built successfully:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python38Packages.dash-html-components
-- python39Packages.dash-html-components
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/dash-html-components/default.nix:19:0:
-```
-   |
-19 |     description = "HTML components for Dash";
-   | ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 133810` at 7d0232a5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python38Packages.dash <https://gist.github.com/25e0a597167ea7fb20304227ccde2c43>
-- python39Packages.dash <https://gist.github.com/c726106ccd1920865dc584a05f6d5d7b>
-
-  2 packages built successfully:
-
-- python38Packages.dash-html-components
-- python39Packages.dash-html-components
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/dash-html-components/default.nix:19:0:
-```
-   |
-19 |     description = "HTML components for Dash";
-   | ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133835
+base-commit: 5f1c7b7fd120bbd93bc2df87781eb54b0f39cb32
