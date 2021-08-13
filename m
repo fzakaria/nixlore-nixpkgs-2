@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdnf: add zchunk support
-Date: Fri, 13 Aug 2021 14:42:37 +0000
-Message-ID: <133769.merged.1628865757@nixpkgs.nixlore.dev>
-In-Reply-To: <133769@nixpkgs.nixlore.dev>
-References: <133769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] footswitch: init at unstable-2021-03-17
+Date: Fri, 13 Aug 2021 14:43:53 +0000
+Message-ID: <133691.c898507000@nixpkgs.nixlore.dev>
+In-Reply-To: <133691@nixpkgs.nixlore.dev>
+References: <133691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133691#issuecomment-898507000
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21ca2cb922e8ab9b9358c5480015dc0a24e8eff8.
+Thanks for the review!
