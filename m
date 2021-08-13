@@ -1,52 +1,47 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/57] emacs.pkgs.manualPackages: Remove legacy aliases
-Date: Fri, 13 Aug 2021 01:56:59 +0000
-Message-ID: <133695.patch.06253b0a1e6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/57] emacsPackages.matrix-client: Fix build
+Date: Fri, 13 Aug 2021 01:57:00 +0000
+Message-ID: <133695.patch.dcb9eb233edb@nixpkgs.nixlore.dev>
 In-Reply-To: <133695@nixpkgs.nixlore.dev>
 References: <133695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/06253b0a1e6b2286fa53e284a4c85de3eeee4564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/dcb9eb233edbc63220bcd968ef3d4cbff05a1ebd
 X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These aliases have been deprecated for years and there isn't a good
-reason to keep them around.
+Build was broken by https://github.com/NixOS/nixpkgs/pull/129458.
 
-(cherry picked from commit 04855119e9a334cdae57e9c7708d566cf4f0f6b9)
+(cherry picked from commit c65c395b177829d772b9f2be455a88d91706c16b)
 ---
- .../emacs/elisp-packages/melpa-packages.nix   | 19 +------------------
- 1 file changed, 1 insertion(+), 18 deletions(-)
+ .../editors/emacs/elisp-packages/manual-packages.nix     | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 051759cb8c74..4854f060157d 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -517,24 +517,7 @@ let
-         });
-       };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 462ff485dc28..28d84883752a 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -134,14 +134,19 @@
+     };
+   };
  
--      # Deprecated legacy aliases for backwards compat
--      aliases = lib.listToAttrs (lib.attrValues (lib.mapAttrs (n: v: { name = v; value = builtins.trace "Melpa attribute '${v}' is a legacy alias that will be removed in 21.05, use '${n}' instead" melpaPackages.${n}; }) (lib.filterAttrs (n: v: lib.hasAttr n melpaPackages) {
--        "auto-complete-clang-async" = "emacsClangCompleteAsync";
--        "vterm" = "emacs-libvterm";
--        "0xc" = "_0xc";
--        "2048-game" = "_2048-game";
--        "4clojure" = "_4clojure";
--        "@" = "at";
--        "term+" = "term-plus";
--        "term+key-intercept" = "term-plus-key-intercept";
--        "term+mux" = "term-plus-mux";
--        "xml+" = "xml-plus";
--      })));
--
--      melpaPackages = lib.mapAttrs (n: v: if lib.hasAttr n overrides then overrides.${n} else v) super;
--
--    in
--    melpaPackages // aliases);
-+    in lib.mapAttrs (n: v: if lib.hasAttr n overrides then overrides.${n} else v) super);
+-  matrix-client = melpaBuild {
++  matrix-client = let
++    rev = "d2ac55293c96d4c95971ed8e2a3f6f354565c5ed";
++  in melpaBuild
++  {
+     pname = "matrix-client";
+     version = "0.3.0";
  
- in
- generateMelpa { }
++    commit = rev;
++
+     src = pkgs.fetchFromGitHub {
+       owner = "alphapapa";
+       repo = "matrix-client.el";
+-      rev = "d2ac55293c96d4c95971ed8e2a3f6f354565c5ed";
++      inherit rev;
+       sha256 = "1scfv1502yg7x4bsl253cpr6plml1j4d437vci2ggs764sh3rcqq";
+     };
+ 
