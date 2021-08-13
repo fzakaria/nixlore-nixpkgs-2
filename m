@@ -1,42 +1,45 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/40] perlPackages.MathFibonacci: init at 1.5
-Date: Fri, 13 Aug 2021 12:05:09 +0000
-Message-ID: <133753.patch.2181d11cd75f@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/40] perlPackages.ModuleBuildPluggableCPANfile: init at 0.05
+Date: Fri, 13 Aug 2021 12:05:10 +0000
+Message-ID: <133753.patch.d272d0d27c8f@nixpkgs.nixlore.dev>
 In-Reply-To: <133753@nixpkgs.nixlore.dev>
 References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/2181d11cd75f2265ecd12c2ae7242e22ff43e098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/d272d0d27c8f6aa8b6ea1273cb1d7462bfbb38c6
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f723024e015c..f95b7bdc3920 100644
+index f95b7bdc3920..45e5d0008fac 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12747,6 +12747,19 @@ let
-     };
+@@ -13452,6 +13452,22 @@ let
+     buildInputs = [ TestSharedFork ];
    };
  
-+  MathFibonacci = buildPerlPackage {
-+    pname = "Math-Fibonacci";
-+    version = "1.5";
++  ModuleBuildPluggableCPANfile = buildPerlModule {
++    pname = "Module-Build-Pluggable-CPANfile";
++    version = "0.05";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/V/VI/VIPUL/Math-Fibonacci-1.5.tar.gz";
-+      sha256 = "70a8286e94558df99dc92f52d83e1e20a7b8f7852bcc3a1de7d9e338260b99ba";
++      url = "mirror://cpan/authors/id/K/KA/KAZEBURO/Module-Build-Pluggable-CPANfile-0.05.tar.gz";
++      sha256 = "4aec6cba240cb6e78016406b6a3a875634cc2aec08ffc5f1572da1cdc40e1e7c";
 +    };
++    buildInputs = [ CaptureTiny TestRequires TestSharedFork ];
++    propagatedBuildInputs = [ ModuleBuildPluggable ModuleCPANfile ];
 +    meta = {
-+      description = "This module provides a few functions related to Fibonacci numbers";
-+      license = lib.licenses.artistic2;
++      homepage = "https://github.com/kazeburo/Module-Build-Pluggable-CPANfile";
++      description = "Include cpanfile";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   MathGMP = buildPerlPackage {
-     pname = "Math-GMP";
-     version = "2.20";
+   ModuleBuildPluggablePPPort = buildPerlModule {
+     pname = "Module-Build-Pluggable-PPPort";
+     version = "0.04";
