@@ -1,32 +1,24 @@
-From: "Joachim Breitner" <mail@joachim-breitner.de>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/networking/sieve-connect/default.nix
-Date: Fri, 13 Aug 2021 08:09:10 +0000
-Message-ID: <133717.patch.9df172fab0f2@nixpkgs.nixlore.dev>
-In-Reply-To: <133717@nixpkgs.nixlore.dev>
-References: <133717@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sieve-connect:_Don=E2=80=99t_manually_gzip_manp?= =?utf-8?q?age?=
+Date: Fri, 13 Aug 2021 08:09:19 +0000
+Message-ID: <133605.rc688327392@nixpkgs.nixlore.dev>
+In-Reply-To: <133605.rc688075788@nixpkgs.nixlore.dev>
+References: <133605@nixpkgs.nixlore.dev> <133605.rc688075788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133717/commits/9df172fab0f2f082248d44b28eaf8f4644192510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133605#discussion_r688327392
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Artturi <Artturin@artturin.com>
----
- pkgs/applications/networking/sieve-connect/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/sieve-connect/default.nix b/pkgs/applications/networking/sieve-connect/default.nix
+> @@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+>    installPhase = ''
+>      mkdir -p $out/bin $out/share/man/man1
+>      install -m 755 sieve-connect $out/bin
+> -    gzip -c sieve-connect.1 > $out/share/man/man1/sieve-connect.1.gz
+> +    install -m 644 sieve-connect.1 $out/share/man/man1
 
-diff --git a/pkgs/applications/networking/sieve-connect/default.nix b/pkgs/applications/networking/sieve-connect/default.nix
-index 38893690d1fe..d752dab1567e 100644
---- a/pkgs/applications/networking/sieve-connect/default.nix
-+++ b/pkgs/applications/networking/sieve-connect/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   buildFlags = [ "PERL5LIB=${perlPackages.makePerlPath [ perlPackages.FileSlurp ]}" "bin" "man" ];
- 
-   installPhase = ''
--    mkdir -p $out/bin $out/share/man/man1
-+    mkdir -p $out/bin
-     install -m 755 sieve-connect $out/bin
-     installManPage sieve-connect.1
- 
+Replacing one line with three? Sure :-)
+https://github.com/NixOS/nixpkgs/pull/133717
