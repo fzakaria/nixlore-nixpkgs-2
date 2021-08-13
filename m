@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.swagger-ui-py: init at 0.3.0
-Date: Tue, 10 Aug 2021 03:12:43 +0000
-Message-ID: <102996.c895695030@nixpkgs.nixlore.dev>
-In-Reply-To: <102996@nixpkgs.nixlore.dev>
-References: <102996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules/config/pulseaudio: add support for custom ALSA paths and profiles
+Date: Fri, 13 Aug 2021 22:55:51 +0000
+Message-ID: <102691.c898758823@nixpkgs.nixlore.dev>
+In-Reply-To: <102691@nixpkgs.nixlore.dev>
+References: <102691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102996#issuecomment-895695030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102691#issuecomment-898758823
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
