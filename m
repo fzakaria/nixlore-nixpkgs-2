@@ -1,13 +1,13 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] thunderbird: 78.13.0 -> 91.0 and use firefox expression
-Date: Fri, 13 Aug 2021 10:06:31 +0000
-Message-ID: <130116.rc688399572@nixpkgs.nixlore.dev>
-In-Reply-To: <130116.patch.fb9860709c25@nixpkgs.nixlore.dev>
-References: <130116@nixpkgs.nixlore.dev> <130116.patch.fb9860709c25@nixpkgs.nixlore.dev>
+Date: Fri, 13 Aug 2021 10:21:21 +0000
+Message-ID: <130116.rc688407837@nixpkgs.nixlore.dev>
+In-Reply-To: <130116.rc688399572@nixpkgs.nixlore.dev>
+References: <130116@nixpkgs.nixlore.dev> <130116.rc688399572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#discussion_r688399572
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#discussion_r688407837
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +    updateScript = callPackage ./update.nix {
 
-This is referencing an unexisting update.nix which breaks hydra https://hydra.nixos.org/build/149924720/nixlog/1
-which is a channel stopper at the moment.
-
-A potential fix would be to reference the update script from firefox and override the `baseUrl` attribute.
-I don't have a nixos machine at hand to test it though.
+I will take care of it!
