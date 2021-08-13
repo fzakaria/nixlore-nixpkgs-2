@@ -1,41 +1,41 @@
 From: "Brian Leung" <leungbk@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/57] emacsPackages.isearch-plus: init at 2021-01-01
-Date: Fri, 13 Aug 2021 01:56:17 +0000
-Message-ID: <133695.patch.d13290118fc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/57] emacsPackages.isearch-prop: init at 2019-05-01
+Date: Fri, 13 Aug 2021 01:56:18 +0000
+Message-ID: <133695.patch.3406fde5c5a0@nixpkgs.nixlore.dev>
 In-Reply-To: <133695@nixpkgs.nixlore.dev>
 References: <133695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/d13290118fc22ec89f694f913054f073c1ffd9b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/3406fde5c5a00cb5c25695f93ba09b9ee0599065
 X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5c14e587c7ebd6f8e02120c41eb7b6e986e03f94)
+(cherry picked from commit 473f1423432dafaad42684b131aedebcd3238178)
 ---
- .../elisp-packages/isearch-plus/default.nix   | 36 +++++++++++++++++++
+ .../elisp-packages/isearch-prop/default.nix   | 36 +++++++++++++++++++
  .../emacs/elisp-packages/manual-packages.nix  |  2 ++
  2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix b/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix b/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
 new file mode 100644
-index 000000000000..64cfbde98b77
+index 000000000000..0db28255f70c
 --- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
 @@ -0,0 +1,36 @@
 +{ stdenv, fetchFromGitHub, emacs, lib }:
 +
 +stdenv.mkDerivation {
-+  pname = "isearch-plus";
-+  version = "2021-01-01";
++  pname = "isearch-prop";
++  version = "2019-05-01";
 +
 +  src = fetchFromGitHub {
 +    owner = "emacsmirror";
-+    repo = "isearch-plus";
-+    rev = "376a8f9f8a9666d7e61d125abcdb645847cb8619";
-+    sha256 = "sha256-Kd5vpu+mI1tJPcsu7EpnnBcPVdVAijkAeTz+bLB3WlQ=";
++    repo = "isearch-prop";
++    rev = "4a2765f835dd115d472142da05215c4c748809f4";
++    sha256 = "sha256-A1Kt4nm7iRV9J5yaLupwiNL5g7ddZvQs79dggmqZ7Rk=";
 +  };
 +
 +  buildInputs = [ emacs ];
@@ -54,22 +54,22 @@ index 000000000000..64cfbde98b77
 +  '';
 +
 +  meta = {
-+    description = "Extensions to isearch";
-+    homepage = "https://www.emacswiki.org/emacs/download/isearch%2b.el";
-+    license = lib.licenses.gpl2Plus;
++    description = "Search text- or overlay-property contexts";
++    homepage = "https://www.emacswiki.org/emacs/download/isearch-prop.el";
++    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ leungbk ];
 +    platforms = emacs.meta.platforms;
 +  };
 +}
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 80cc7578b4fb..fc71bc574b6a 100644
+index fc71bc574b6a..061d58fbc5bc 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -111,6 +111,8 @@
+@@ -113,6 +113,8 @@
  
-   helm-words = callPackage ./helm-words { };
+   isearch-plus = callPackage ./isearch-plus { };
  
-+  isearch-plus = callPackage ./isearch-plus { };
++  isearch-prop = callPackage ./isearch-prop { };
 +
    jam-mode = callPackage ./jam-mode { };
  
