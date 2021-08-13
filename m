@@ -1,31 +1,35 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/libraries/live555/default.nix
-Date: Fri, 13 Aug 2021 09:29:09 +0000
-Message-ID: <133732.patch.371401cf6e0f@nixpkgs.nixlore.dev>
-In-Reply-To: <133732@nixpkgs.nixlore.dev>
-References: <133732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tartube-yt-dlp: init
+Date: Fri, 13 Aug 2021 09:29:38 +0000
+Message-ID: <133733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133732/commits/371401cf6e0feaa26f8bad2104ab8a0c8fef42c9
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133733
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/live555/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/live555/default.nix b/pkgs/development/libraries/live555/default.nix
-index d118a6262fb1..081fa2f175bb 100644
---- a/pkgs/development/libraries/live555/default.nix
-+++ b/pkgs/development/libraries/live555/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-       i686-linux = "linux";
-       x86_64-linux = "linux-64bit";
-       aarch64-linux = "linux-64bit";
--    }.${stdenv.hostPlatform.system} or (throw "Unsupported platform ${system}")}
-+    }.${stdenv.hostPlatform.system} or (throw "Unsupported platform ${stdenv.hostPlatform.system}")}
- 
-     runHook postConfigure
-   '';
+This adds another flavour of tartube with yt-dlp used instead of youtube-dl
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133733
+base-commit: 95c7f7ed587025f4f65eaf2b623d09ff9333a963
