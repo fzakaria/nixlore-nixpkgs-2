@@ -1,15 +1,29 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hqplayerd: don't add config to restartTriggers when it doesn't exist
-Date: Fri, 13 Aug 2021 22:40:03 +0000
-Message-ID: <133834.merged.1628894403@nixpkgs.nixlore.dev>
-In-Reply-To: <133834@nixpkgs.nixlore.dev>
-References: <133834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-iot: 2.1.0 -> 2.2.1
+Date: Fri, 13 Aug 2021 22:42:03 +0000
+Message-ID: <133822.c898755226@nixpkgs.nixlore.dev>
+In-Reply-To: <133822@nixpkgs.nixlore.dev>
+References: <133822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133834
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133822#issuecomment-898755226
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f1c7b7fd120bbd93bc2df87781eb54b0f39cb32.
+Result of `nixpkgs-review pr 133822` at 2368e780 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.google-cloud-iot
+- python39Packages.google-cloud-iot
+
+--------
+
+Result of `nixpkgs-review pr 133822` at 2368e780 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.google-cloud-iot
+- python39Packages.google-cloud-iot
