@@ -1,46 +1,44 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/40] perlPackages.CLDRNumber: init at 0.19
-Date: Fri, 13 Aug 2021 12:04:59 +0000
-Message-ID: <133753.patch.1df277ab64a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/40] perlPackages.DataDumperAutoEncode: init at 1.00
+Date: Fri, 13 Aug 2021 12:05:00 +0000
+Message-ID: <133753.patch.1e2f66e0f9da@nixpkgs.nixlore.dev>
 In-Reply-To: <133753@nixpkgs.nixlore.dev>
 References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/1df277ab64a5c68decad8667a5246fffca3d3ec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/1e2f66e0f9dacb26b1fbd568c00dbe1b63a74a23
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 31420a5760d8..61040aa9cf54 100644
+index 61040aa9cf54..91b4585516bd 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3154,6 +3154,23 @@ let
+@@ -4747,6 +4747,21 @@ let
      };
    };
  
-+  CLDRNumber = buildPerlModule {
-+    pname = "CLDR-Number";
-+    version = "0.19";
++  DataDumperAutoEncode = buildPerlModule {
++    pname = "Data-Dumper-AutoEncode";
++    version = "1.00";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PA/PATCH/CLDR-Number-0.19.tar.gz";
-+      sha256 = "c6716488e65fe779ff79a83f0f2036ad94463efe3d0f349c6b99112975bd85fc";
++      url = "mirror://cpan/authors/id/B/BA/BAYASHI/Data-Dumper-AutoEncode-1.00.tar.gz";
++      sha256 = "2d9a0262ad443d321dc489ef6dfa7b3eed11a2708a75d397d371bb2585e5eca1";
 +    };
-+    buildInputs = [ SoftwareLicense TestDifferences TestException TestWarn ];
-+    propagatedBuildInputs =
-+      [ ClassMethodModifiers MathRound Moo namespaceclean ];
++    buildInputs = [ ModuleBuildPluggable ModuleBuildPluggableCPANfile ];
++    propagatedBuildInputs = [ IOInteractiveTiny ];
 +    meta = {
-+      homepage = "https://github.com/patch/cldr-number-pm5";
-+      description = "Localized number formatters using the Unicode CLDR";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
++      description = "Dump with recursive encoding";
++      license = lib.licenses.artistic2;
 +    };
 +  };
 +
-   CLIHelpers = buildPerlPackage {
-     pname = "CLI-Helpers";
-     version = "1.8";
+   DataDumperConcise = buildPerlPackage {
+     pname = "Data-Dumper-Concise";
+     version = "2.023";
