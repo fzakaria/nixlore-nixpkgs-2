@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] drawterm: init at unstable-2021-08-02
-Date: Fri, 13 Aug 2021 15:04:45 +0000
-Message-ID: <133664.c898520786@nixpkgs.nixlore.dev>
+Date: Fri, 13 Aug 2021 15:04:49 +0000
+Message-ID: <133664.merged.1628867089@nixpkgs.nixlore.dev>
 In-Reply-To: <133664@nixpkgs.nixlore.dev>
 References: <133664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133664#issuecomment-898520786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133664
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Closes #111002
-
-This needs to be in the first post.
+Merged into master as 6aef4cb18ac8539dd40995c289f830915ae73232.
