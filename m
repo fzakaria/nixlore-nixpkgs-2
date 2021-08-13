@@ -1,33 +1,36 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kid3: 3.8.6 -> 3.8.7
-Date: Fri, 13 Aug 2021 17:51:03 +0000
-Message-ID: <133796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kid3: 3.8.6 -> 3.8.7
+Date: Fri, 13 Aug 2021 17:51:04 +0000
+Message-ID: <133796.patch.0aada0e458d5@nixpkgs.nixlore.dev>
+In-Reply-To: <133796@nixpkgs.nixlore.dev>
+References: <133796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133796/commits/0aada0e458d5dc5f43c64a2e10d29dfc33ca0e21
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133796
-base-commit: c93884185aae0b1ccbab6766482c5629b1b9cbd2
+ pkgs/applications/audio/kid3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/kid3/default.nix b/pkgs/applications/audio/kid3/default.nix
+index 7f8015e71437..7dd5594a9a93 100644
+--- a/pkgs/applications/audio/kid3/default.nix
++++ b/pkgs/applications/audio/kid3/default.nix
+@@ -28,11 +28,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kid3";
+-  version = "3.8.6";
++  version = "3.8.7";
+ 
+   src = fetchurl {
+     url = "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-R4gAWlCw8RezhYbw1XDo+wdp797IbLoM3wqHwr+ul6k=";
++    sha256 = "sha256-Dr+NLh5ajG42jRKt1Swq6mccPfuAXRvhhoTNuO8lnI0=";
+   };
+ 
+   nativeBuildInputs = [
