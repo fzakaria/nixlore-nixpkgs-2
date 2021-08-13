@@ -1,95 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.babelfish: 0.5.5 -> 0.6.0
-Date: Fri, 13 Aug 2021 17:07:54 +0000
-Message-ID: <133777.c898602453@nixpkgs.nixlore.dev>
-In-Reply-To: <133777@nixpkgs.nixlore.dev>
-References: <133777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: fix breakage introduced by upgrade to 1.22
+Date: Fri, 13 Aug 2021 17:10:53 +0000
+Message-ID: <133793.c898604056@nixpkgs.nixlore.dev>
+In-Reply-To: <133793@nixpkgs.nixlore.dev>
+References: <133793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133777#issuecomment-898602453
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133793#issuecomment-898604056
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133777` at be3fca0d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- mnamer <https://gist.github.com/cf735f273cf567bafc40a1f28fc01324>
-
-  7 packages built successfully:
-
-- flexget
-- python38Packages.babelfish
-- python38Packages.guessit
-- python38Packages.subliminal
-- python39Packages.babelfish
-- python39Packages.guessit
-- python39Packages.subliminal
-
-  2 suggestions:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/babelfish/default.nix:16:0:
-```
-   |
-16 |     description = "A module to work with countries and languages";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/babelfish/default.nix:14:3:
-```
-   |
-14 |   meta = with lib; {
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 133777` at be3fca0d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- mnamer <https://gist.github.com/8078ec87bf72caac2e65f4db6c5abe25>
-
-  7 packages built successfully:
-
-- flexget
-- python38Packages.babelfish
-- python38Packages.guessit
-- python38Packages.subliminal
-- python39Packages.babelfish
-- python39Packages.guessit
-- python39Packages.subliminal
-
-  2 suggestions:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/babelfish/default.nix:16:0:
-```
-   |
-16 |     description = "A module to work with countries and languages";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/babelfish/default.nix:14:3:
-```
-   |
-14 |   meta = with lib; {
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+As a reminder, we don't have #132087 merged yet, so the tests still sometimes fail when kube-apiserver runs out of restarts waiting for certificates to appear.  We just have to re-run the tests a few times until they succeed.  Also, the way to run all the tests now is `nix-build --no-out-link -A kubernetes.passthru.tests`.  Any other method probably requires that you list the 4 tests one by one.
