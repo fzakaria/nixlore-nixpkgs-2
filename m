@@ -1,47 +1,64 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/57] emacsPackages.matrix-client: Fix build
-Date: Fri, 13 Aug 2021 01:57:00 +0000
-Message-ID: <133695.patch.dcb9eb233edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/57] emacs.pkgs.elisp-ffi: Fix build
+Date: Fri, 13 Aug 2021 01:57:01 +0000
+Message-ID: <133695.patch.a97699af0e30@nixpkgs.nixlore.dev>
 In-Reply-To: <133695@nixpkgs.nixlore.dev>
 References: <133695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/dcb9eb233edbc63220bcd968ef3d4cbff05a1ebd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/a97699af0e304efe3bfaaafa0a1cd8ce967c3a9d
 X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build was broken by https://github.com/NixOS/nixpkgs/pull/129458.
-
-(cherry picked from commit c65c395b177829d772b9f2be455a88d91706c16b)
+(cherry picked from commit dcde308964f0b46576bc7fa7c56869c4993173d3)
 ---
- .../editors/emacs/elisp-packages/manual-packages.nix     | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../emacs/elisp-packages/manual-packages.nix  | 22 +++++++++++++------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 462ff485dc28..28d84883752a 100644
+index 28d84883752a..8664e2bfa3d9 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -134,14 +134,19 @@
-     };
-   };
+@@ -1,25 +1,33 @@
+ { lib, pkgs }: self: with self; with lib.licenses; {
  
--  matrix-client = melpaBuild {
-+  matrix-client = let
-+    rev = "d2ac55293c96d4c95971ed8e2a3f6f354565c5ed";
-+  in melpaBuild
-+  {
-     pname = "matrix-client";
-     version = "0.3.0";
- 
-+    commit = rev;
+-  elisp-ffi = melpaBuild rec {
++  elisp-ffi = let
++    rev = "da37c516a0e59bdce63fb2dc006a231dee62a1d9";
++  in melpaBuild {
+     pname = "elisp-ffi";
+-    version = "1.0.0";
++    version = "20170518.0";
 +
++    commit = rev;
+ 
      src = pkgs.fetchFromGitHub {
-       owner = "alphapapa";
-       repo = "matrix-client.el";
--      rev = "d2ac55293c96d4c95971ed8e2a3f6f354565c5ed";
+       owner = "skeeto";
+       repo = "elisp-ffi";
+-      rev = version;
+-      sha256 = "0z2n3h5l5fj8wl8i1ilfzv11l3zba14sgph6gz7dx7q12cnp9j22";
 +      inherit rev;
-       sha256 = "1scfv1502yg7x4bsl253cpr6plml1j4d437vci2ggs764sh3rcqq";
++      sha256 = "sha256-StOezQEnNTjRmjY02ub5FRh59aL6gWfw+qgboz0wF94=";
      };
  
++    nativeBuildInputs = [ pkgs.pkg-config ];
++
+     buildInputs = [ pkgs.libffi ];
+ 
+-    preBuild = "make";
++    preBuild = ''
++      mv ffi.el elisp-ffi.el
++      make
++    '';
+ 
+     recipe = pkgs.writeText "recipe" ''
+       (elisp-ffi
+       :repo "skeeto/elisp-ffi"
+-      :fetcher github
+-      :files ("ffi-glue" "ffi.el"))
++      :fetcher github)
+     '';
+ 
+     meta = {
