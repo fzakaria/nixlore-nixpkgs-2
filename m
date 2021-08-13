@@ -1,12 +1,12 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/57] emacs.pkgs.manualPackages: Remove legacy aliases from deprecated infra
-Date: Fri, 13 Aug 2021 01:56:58 +0000
-Message-ID: <133695.patch.cbb79e830438@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/57] emacs.pkgs.manualPackages: Remove legacy aliases
+Date: Fri, 13 Aug 2021 01:56:59 +0000
+Message-ID: <133695.patch.06253b0a1e6b@nixpkgs.nixlore.dev>
 In-Reply-To: <133695@nixpkgs.nixlore.dev>
 References: <133695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/cbb79e830438ce72292bbc08490364dccdaf45b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/06253b0a1e6b2286fa53e284a4c85de3eeee4564
 X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,51 +15,38 @@ Content-Transfer-Encoding: 8bit
 These aliases have been deprecated for years and there isn't a good
 reason to keep them around.
 
-(cherry picked from commit 590b6cd4018d1bc2302a07571cf4e1cb6dd13ecd)
+(cherry picked from commit 04855119e9a334cdae57e9c7708d566cf4f0f6b9)
 ---
- .../emacs/elisp-packages/manual-packages.nix  | 34 -------------------
- 1 file changed, 34 deletions(-)
+ .../emacs/elisp-packages/melpa-packages.nix   | 19 +------------------
+ 1 file changed, 1 insertion(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index b2a66c92aea2..462ff485dc28 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -250,38 +250,4 @@
-   rectMark = rect-mark;
-   sunriseCommander = sunrise-commander;
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 051759cb8c74..4854f060157d 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -517,24 +517,7 @@ let
+         });
+       };
  
--  # Legacy aliases, these try to mostly map to melpa stable because it's
--  # closer to the old outdated package infra.
--  #
--  # Ideally this should be dropped some time during/after 20.03
+-      # Deprecated legacy aliases for backwards compat
+-      aliases = lib.listToAttrs (lib.attrValues (lib.mapAttrs (n: v: { name = v; value = builtins.trace "Melpa attribute '${v}' is a legacy alias that will be removed in 21.05, use '${n}' instead" melpaPackages.${n}; }) (lib.filterAttrs (n: v: lib.hasAttr n melpaPackages) {
+-        "auto-complete-clang-async" = "emacsClangCompleteAsync";
+-        "vterm" = "emacs-libvterm";
+-        "0xc" = "_0xc";
+-        "2048-game" = "_2048-game";
+-        "4clojure" = "_4clojure";
+-        "@" = "at";
+-        "term+" = "term-plus";
+-        "term+key-intercept" = "term-plus-key-intercept";
+-        "term+mux" = "term-plus-mux";
+-        "xml+" = "xml-plus";
+-      })));
 -
--  autoComplete = self.melpaStablePackages.auto-complete;
--  bbdb3 = self.melpaStablePackages.bbdb;
--  colorTheme = self.color-theme;
--  cryptol = self.melpaStablePackages.cryptol-mode;
--  d = self.melpaStablePackages.d-mode;
--  emacsw3m = self.w3m;
--  erlangMode = self.melpaStablePackages.erlang;
--  flymakeCursor = self.melpaStablePackages.flymake-cursor;
--  graphvizDot = self.melpaStablePackages.graphviz-dot-mode;
--  haskellMode = self.melpaStablePackages.haskell-mode;
--  hsc3Mode = self.hsc3-mode;
--  idris = self.melpaStablePackages.idris-mode;
--  jade = self.jade-mode;
--  js2 = self.melpaStablePackages.js2-mode;
--  loremIpsum = self.lorem-ipsum;
--  markdownMode = self.melpaStablePackages.markdown-mode;
--  maudeMode = self.maude-mode;
--  phpMode = self.melpaStablePackages.php-mode;
--  prologMode = self.prolog-mode;
--  proofgeneral = self.melpaStablePackages.proof-general;
--  proofgeneral_HEAD = self.proof-general;
--  rainbowDelimiters = self.melpaStablePackages.rainbow-delimiters;
--  sbtMode = self.melpaStablePackages.sbt-mode;
--  scalaMode1 = self.melpaStablePackages.scala-mode;
--  # scalaMode2 = null;  # No clear mapping as of now
--  structuredHaskellMode = self.melpaStablePackages.shm;
--  tuaregMode = self.melpaStablePackages.tuareg;
--  writeGood = self.melpaStablePackages.writegood-mode;
--  xmlRpc = self.melpaStablePackages.xml-rpc;
- }
+-      melpaPackages = lib.mapAttrs (n: v: if lib.hasAttr n overrides then overrides.${n} else v) super;
+-
+-    in
+-    melpaPackages // aliases);
++    in lib.mapAttrs (n: v: if lib.hasAttr n overrides then overrides.${n} else v) super);
+ 
+ in
+ generateMelpa { }
