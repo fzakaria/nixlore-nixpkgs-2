@@ -1,43 +1,76 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Brian Leung" <leungbk@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/57] emacsWithPackages: Fix auto-complete-clang-async and irony
-Date: Fri, 13 Aug 2021 01:56:16 +0000
-Message-ID: <133695.patch.7f05fa2cd388@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/57] emacsPackages.isearch-plus: init at 2021-01-01
+Date: Fri, 13 Aug 2021 01:56:17 +0000
+Message-ID: <133695.patch.d13290118fc2@nixpkgs.nixlore.dev>
 In-Reply-To: <133695@nixpkgs.nixlore.dev>
 References: <133695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/7f05fa2cd3882c1fff71f5b427a2cf78f66cfa86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/d13290118fc22ec89f694f913054f073c1ffd9b8
 X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5123bf1f746b3e47ef4374508e29c8229e5e462f)
+(cherry picked from commit 5c14e587c7ebd6f8e02120c41eb7b6e986e03f94)
 ---
- .../editors/emacs/elisp-packages/melpa-packages.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../elisp-packages/isearch-plus/default.nix   | 36 +++++++++++++++++++
+ .../emacs/elisp-packages/manual-packages.nix  |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 79290b5859ef..e55a920e36a1 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -80,8 +80,8 @@ let
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix b/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
+new file mode 100644
+index 000000000000..64cfbde98b77
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchFromGitHub, emacs, lib }:
++
++stdenv.mkDerivation {
++  pname = "isearch-plus";
++  version = "2021-01-01";
++
++  src = fetchFromGitHub {
++    owner = "emacsmirror";
++    repo = "isearch-plus";
++    rev = "376a8f9f8a9666d7e61d125abcdb645847cb8619";
++    sha256 = "sha256-Kd5vpu+mI1tJPcsu7EpnnBcPVdVAijkAeTz+bLB3WlQ=";
++  };
++
++  buildInputs = [ emacs ];
++
++  buildPhase = ''
++    runHook preBuild
++    emacs -L . --batch -f batch-byte-compile *.el
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -d $out/share/emacs/site-lisp
++    install *.el *.elc $out/share/emacs/site-lisp
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Extensions to isearch";
++    homepage = "https://www.emacswiki.org/emacs/download/isearch%2b.el";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ leungbk ];
++    platforms = emacs.meta.platforms;
++  };
++}
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 80cc7578b4fb..fc71bc574b6a 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -111,6 +111,8 @@
  
-         auto-complete-clang-async = super.auto-complete-clang-async.overrideAttrs (old: {
-           buildInputs = old.buildInputs ++ [ pkgs.llvmPackages.llvm ];
--          CFLAGS = "-I${pkgs.llvmPackages.clang}/include";
--          LDFLAGS = "-L${pkgs.llvmPackages.clang}/lib";
-+          CFLAGS = "-I${pkgs.llvmPackages.libclang.lib}/include";
-+          LDFLAGS = "-L${pkgs.llvmPackages.libclang.lib}/lib";
-         });
+   helm-words = callPackage ./helm-words { };
  
-         # part of a larger package
-@@ -195,7 +195,7 @@ let
-           dontUseCmakeBuildDir = true;
-           doCheck = true;
-           packageRequires = [ self.emacs ];
--          nativeBuildInputs = [ pkgs.cmake pkgs.llvmPackages.llvm pkgs.llvmPackages.clang ];
-+          nativeBuildInputs = [ pkgs.cmake pkgs.llvmPackages.llvm pkgs.llvmPackages.libclang ];
-         });
++  isearch-plus = callPackage ./isearch-plus { };
++
+   jam-mode = callPackage ./jam-mode { };
  
-         # tries to write a log file to $HOME
+   llvm-mode = trivialBuild {
