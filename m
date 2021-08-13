@@ -1,19 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] listadmin: init at 2.73
-Date: Fri, 13 Aug 2021 15:22:25 +0000
-Message-ID: <133596.r729729740@nixpkgs.nixlore.dev>
-In-Reply-To: <133596@nixpkgs.nixlore.dev>
-References: <133596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] discourse: 2.7.5 -> 2.7.7, plugin updates and fixes
+Date: Fri, 13 Aug 2021 15:22:56 +0000
+Message-ID: <133611.rc688596615@nixpkgs.nixlore.dev>
+In-Reply-To: <133611.patch.6fd5a40ccaf0@nixpkgs.nixlore.dev>
+References: <133611@nixpkgs.nixlore.dev> <133611.patch.6fd5a40ccaf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133596#pullrequestreview-729729740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133611#discussion_r688596615
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/discourse.nix b/nixos/tests/discourse.nix
+> @@ -4,7 +4,7 @@
+>  #  3. replying to that message via email.
+>  
+>  import ./make-test-python.nix (
+> -  { pkgs, lib, ... }:
+> +  { pkgs, lib, pkg ? pkgs.discourse, ... }:
 
-except stigs remark
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+  { pkgs, lib, package ? pkgs.discourse, ... }:
+```
