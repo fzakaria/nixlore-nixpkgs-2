@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bastimeyer" <bastimeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liberation-circuit: init at 1.3
-Date: Fri, 13 Aug 2021 10:53:06 +0000
-Message-ID: <133619.merged.1628851986@nixpkgs.nixlore.dev>
-In-Reply-To: <133619@nixpkgs.nixlore.dev>
-References: <133619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink-twitch-gui-bin: fix missing player error
+Date: Fri, 13 Aug 2021 10:53:30 +0000
+Message-ID: <133568.c898372061@nixpkgs.nixlore.dev>
+In-Reply-To: <133568@nixpkgs.nixlore.dev>
+References: <133568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133619
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133568#issuecomment-898372061
+X-GitHub-Login: bastimeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9380d37830ff0c7aacbde2c2d555925e8deeebe.
+> Is vlc a hard dependency of either streamlink or streamlink-gui?
+
+As said, neither have it as a hard dependency. Both let you choose whichever player you want, and Streamlink defaults to `vlc` (read from `PATH`) if no `--player` has been set via its CLI or via its config file(s). Streamlink Twitch GUI defaults to the default behavior of Streamlink, so it doesn't have any player dependencies at all and you shouldn't set one here.
