@@ -1,25 +1,17 @@
-From: "samdoshi" <samdoshi@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Calibre does not find jeepney Python module
-Date: Fri, 13 Aug 2021 20:28:25 +0000
-Message-ID: <133595.c898704016@nixpkgs.nixlore.dev>
-In-Reply-To: <133595@nixpkgs.nixlore.dev>
-References: <133595@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.formats.yaml does not generate the well known YAML although JSON is a subset of YAML
+Date: Fri, 13 Aug 2021 20:30:02 +0000
+Message-ID: <133802.c898704744@nixpkgs.nixlore.dev>
+In-Reply-To: <133802@nixpkgs.nixlore.dev>
+References: <133802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133595#issuecomment-898704016
-X-GitHub-Login: samdoshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133802#issuecomment-898704744
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've submitted a PR for this, but if you need a temporary fix replace `calibre` in your `systemPackages` with:
+That was a schema error :facepalm: 
 
-```
-(calibre.overrideAttrs (o: { nativeBuildInputs = o.nativeBuildInputs ++ [ python3Packages.jeepney ];}))
-```
-
-or if you also wish to get the DeDRM plugin working too:
-
-```
-(calibre.overrideAttrs (o: { nativeBuildInputs = o.nativeBuildInputs ++ [ python3Packages.pycryptodome python3Packages.jeepney ];}))
-```
+BTW why is there a YAML format exporter if it's the same as JSON?
