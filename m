@@ -1,36 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.debian: 0.1.39 -> 0.1.40
-Date: Fri, 13 Aug 2021 20:07:10 +0000
-Message-ID: <133811.patch.a08f65b1f131@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python39Packages.debian: format, add import check, update meta
+Date: Fri, 13 Aug 2021 20:07:11 +0000
+Message-ID: <133811.patch.309048fbc813@nixpkgs.nixlore.dev>
 In-Reply-To: <133811@nixpkgs.nixlore.dev>
 References: <133811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133811/commits/a08f65b1f131352f7304c1b6998fc9f12da8908b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133811/commits/309048fbc8136514174b4b7075eeec22c8b63c96
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/debian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/debian/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/debian/default.nix b/pkgs/development/python-modules/debian/default.nix
-index e97c3420f454..e2b21bb7f11c 100644
+index e2b21bb7f11c..48b5b015b11a 100644
 --- a/pkgs/development/python-modules/debian/default.nix
 +++ b/pkgs/development/python-modules/debian/default.nix
-@@ -3,11 +3,11 @@
+@@ -1,5 +1,9 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, chardet, six}:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, chardet
++, six
++}:
  
  buildPythonPackage rec {
    pname = "python-debian";
--  version = "0.1.39";
-+  version = "0.1.40";
+@@ -15,8 +19,11 @@ buildPythonPackage rec {
+   # No tests in archive
+   doCheck = false;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6cca96239b5981f5203216d2113fea522477628607ed0a8427e15094a792541c";
-+    sha256 = "385dfb965eca75164d256486c7cf9bae772d24144249fd18b9d15d3cffb70eea";
+-  meta = {
++  pythonImportsCheck = [ "debian" ];
++
++  meta = with lib; {
+     description = "Debian package related modules";
+-    license = lib.licenses.gpl2;
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ ];
    };
- 
-   propagatedBuildInputs = [ chardet six ];
+ }
