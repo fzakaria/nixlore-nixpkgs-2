@@ -1,27 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] thunderbird: 78.13.0 -> 91.0 and use firefox expression
-Date: Fri, 13 Aug 2021 10:21:21 +0000
-Message-ID: <130116.rc688407837@nixpkgs.nixlore.dev>
-In-Reply-To: <130116.rc688399572@nixpkgs.nixlore.dev>
-References: <130116@nixpkgs.nixlore.dev> <130116.rc688399572@nixpkgs.nixlore.dev>
+Date: Fri, 13 Aug 2021 11:13:37 +0000
+Message-ID: <130116.c898382997@nixpkgs.nixlore.dev>
+In-Reply-To: <130116@nixpkgs.nixlore.dev>
+References: <130116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#discussion_r688407837
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#issuecomment-898382997
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +      maintainers = with maintainers; [ eelco lovesegfault pierron vcunat ];
-> +      platforms = platforms.unix;
-> +      badPlatforms = platforms.darwin;
-> +      broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-> +                                             # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-> +      license = licenses.mpl20;
-> +    };
-> +    updateScript = callPackage ./update.nix {
+> Thunderbird 78 will receive its last planned maintenance update on October 5th, 2021. So just as with Firefox ESR, we should get 91 backported on nixos-21.05. Should we backport all of these changes (using the Firefox expression)?
 
-I will take care of it!
+I would prefer to wait for a month at least.
