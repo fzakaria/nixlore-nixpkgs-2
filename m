@@ -1,38 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.azure-mgmt-containerregistry: 8.0.0 -> 8.1.0
-Date: Fri, 13 Aug 2021 12:05:21 +0000
-Message-ID: <133754.patch.2e998080267d@nixpkgs.nixlore.dev>
-In-Reply-To: <133754@nixpkgs.nixlore.dev>
-References: <133754@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/40] perlPackages.ApacheDB: init at 0.18
+Date: Fri, 13 Aug 2021 12:05:22 +0000
+Message-ID: <133753.patch.962407c66088@nixpkgs.nixlore.dev>
+In-Reply-To: <133753@nixpkgs.nixlore.dev>
+References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133754/commits/2e998080267d4ebc71ad4b56d8d0172a63415c38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/962407c6608808b0f3eca52d268fe5b1e37de907
+X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-containerregistry/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-index 8bc79a7df2ff..92658dc60758 100644
---- a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-@@ -6,13 +6,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "8.0.0";
-+  version = "8.1.0";
-   pname = "azure-mgmt-containerregistry";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "480eb5d1bb910da4e87a5d7047e2f3e426083b14911ac64c48badd0218e9e756";
-+    sha256 = "62efbb03275d920894d79879ad0ed59605163abd32177dcf24e90c1862ebccbd";
-     extension = "zip";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index d36837740163..abcb865a098c 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -546,6 +546,19 @@ let
+     };
    };
  
++  ApacheDB = buildPerlPackage {
++    pname = "Apache-DB";
++    version = "0.18";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/L/LZ/LZE/Apache-DB-0.18.tar.gz";
++      sha256 = "6527f4f1598270bea07bec787b71bdf0ec2b572548be7438cf74f2b9a600bfed";
++    };
++    meta = {
++      description = "Run the interactive Perl debugger under mod_perl";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   ApacheLogFormatCompiler = buildPerlModule {
+     pname = "Apache-LogFormat-Compiler";
+     version = "0.36";
