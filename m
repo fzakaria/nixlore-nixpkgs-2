@@ -1,45 +1,42 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/40] perlPackages.ModuleBuildPluggableCPANfile: init at 0.05
-Date: Fri, 13 Aug 2021 12:05:10 +0000
-Message-ID: <133753.patch.d272d0d27c8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/40] perlPackages.IOInteractiveTiny: init at 0.2
+Date: Fri, 13 Aug 2021 12:05:11 +0000
+Message-ID: <133753.patch.55eeed8ce556@nixpkgs.nixlore.dev>
 In-Reply-To: <133753@nixpkgs.nixlore.dev>
 References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/d272d0d27c8f6aa8b6ea1273cb1d7462bfbb38c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/55eeed8ce556d2915d4624543be85f060d0fa6a4
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f95b7bdc3920..45e5d0008fac 100644
+index 45e5d0008fac..f571c45be974 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13452,6 +13452,22 @@ let
-     buildInputs = [ TestSharedFork ];
+@@ -10751,6 +10751,19 @@ let
+     };
    };
  
-+  ModuleBuildPluggableCPANfile = buildPerlModule {
-+    pname = "Module-Build-Pluggable-CPANfile";
-+    version = "0.05";
++  IOInteractiveTiny = buildPerlPackage {
++    pname = "IO-Interactive-Tiny";
++    version = "0.2";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/K/KA/KAZEBURO/Module-Build-Pluggable-CPANfile-0.05.tar.gz";
-+      sha256 = "4aec6cba240cb6e78016406b6a3a875634cc2aec08ffc5f1572da1cdc40e1e7c";
++      url = "mirror://cpan/authors/id/D/DM/DMUEY/IO-Interactive-Tiny-0.2.tar.gz";
++      sha256 = "45c0696505c7e4347845f5cd2512b7b1bc78fbce4cbed2b58008283fc95ea5f9";
 +    };
-+    buildInputs = [ CaptureTiny TestRequires TestSharedFork ];
-+    propagatedBuildInputs = [ ModuleBuildPluggable ModuleCPANfile ];
 +    meta = {
-+      homepage = "https://github.com/kazeburo/Module-Build-Pluggable-CPANfile";
-+      description = "Include cpanfile";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
++      description = "Is_interactive() without large deps";
++      license = lib.licenses.artistic2;
 +    };
 +  };
 +
-   ModuleBuildPluggablePPPort = buildPerlModule {
-     pname = "Module-Build-Pluggable-PPPort";
-     version = "0.04";
+   IOLockedFile = buildPerlPackage {
+     pname = "IO-LockedFile";
+     version = "0.23";
