@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adax: 0.1.0 -> 0.1.1
-Date: Fri, 13 Aug 2021 22:06:18 +0000
-Message-ID: <133828.c898743709@nixpkgs.nixlore.dev>
-In-Reply-To: <133828@nixpkgs.nixlore.dev>
-References: <133828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: replace bugzilla patch with local file.
+Date: Fri, 13 Aug 2021 22:07:01 +0000
+Message-ID: <133818.c898743945@nixpkgs.nixlore.dev>
+In-Reply-To: <133818@nixpkgs.nixlore.dev>
+References: <133818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133828#issuecomment-898743709
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133818#issuecomment-898743945
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.adax
-- python39Packages.adax
+@Mic92 I think I'll also try to backport it to 21.05, otherwise those builds will be broken in there. Does that sound reasonable?
