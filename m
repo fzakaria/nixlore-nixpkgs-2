@@ -1,57 +1,51 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/57] emacs.pkgs.ebuild-mode: init at 1.52
-Date: Fri, 13 Aug 2021 01:56:33 +0000
-Message-ID: <133695.patch.e016fc50eef8@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/57] org-packages 2021-07-01
+Date: Fri, 13 Aug 2021 01:56:34 +0000
+Message-ID: <133695.patch.f59d2d31ee8d@nixpkgs.nixlore.dev>
 In-Reply-To: <133695@nixpkgs.nixlore.dev>
 References: <133695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/e016fc50eef8e8003d74fc5e669d675ad40f4130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/f59d2d31ee8d017e340cc9396a31a226cee841bf
 X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee8bdde2cea283e4ca01736d07626852fda7d3bc)
+(cherry picked from commit 073329ebd87cb65aeeb6fae83f24c48bdb5eee6c)
 ---
- .../elisp-packages/ebuild-mode/default.nix      | 17 +++++++++++++++++
- .../emacs/elisp-packages/manual-packages.nix    |  2 ++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix
+ .../editors/emacs/elisp-packages/org-generated.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix
-new file mode 100644
-index 000000000000..1e4036b4c27d
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/ebuild-mode/default.nix
-@@ -0,0 +1,17 @@
-+{ lib, trivialBuild, fetchurl }:
-+
-+trivialBuild rec {
-+  pname = "ebuild-mode";
-+  version = "1.52";
-+
-+  src = fetchurl {
-+    url = "https://dev.gentoo.org/~ulm/emacs/ebuild-mode-${version}.tar.xz";
-+    sha256 = "10nikbbwh612qlnms2i31963a0h3ccyg85vrxlizdpsqs4cjpg6h";
-+  };
-+
-+  meta = with lib; {
-+    description = "Major modes for Gentoo package files";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ qyliss ];
-+  };
-+}
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 7ccd96a9ca08..b2a66c92aea2 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -199,6 +199,8 @@
- 
-   # Packages made the classical callPackage way
- 
-+  ebuild-mode = callPackage ./ebuild-mode { };
-+
-   emacspeak = callPackage ./emacspeak { };
- 
-   ess-R-object-popup = callPackage ./ess-R-object-popup { };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+index b70032982c01..e5f6f1aa7c9e 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+@@ -4,10 +4,10 @@
+       elpaBuild {
+         pname = "org";
+         ename = "org";
+-        version = "20210607";
++        version = "20210628";
+         src = fetchurl {
+-          url = "https://orgmode.org/elpa/org-20210607.tar";
+-          sha256 = "178z9bnzcdaymnwxf0kkw1yzlzkj5dmdjjwdklc9qb9iv6rckfji";
++          url = "https://orgmode.org/elpa/org-20210628.tar";
++          sha256 = "1sn2yyynndk8qf43ss8bayll33r4ina8xfx4ywzcs3m1lm6xy1zl";
+         };
+         packageRequires = [];
+         meta = {
+@@ -19,10 +19,10 @@
+       elpaBuild {
+         pname = "org-plus-contrib";
+         ename = "org-plus-contrib";
+-        version = "20210607";
++        version = "20210628";
+         src = fetchurl {
+-          url = "https://orgmode.org/elpa/org-plus-contrib-20210607.tar";
+-          sha256 = "03liivgfcmp0lh6p57bh2gyn85n3sc4p91y374kq8kzc7fzrgzyr";
++          url = "https://orgmode.org/elpa/org-plus-contrib-20210628.tar";
++          sha256 = "0r4kxp1hbhkwvi7939fglng8db4h4n7vigy8pd2gia3a02xcw8l5";
+         };
+         packageRequires = [];
+         meta = {
