@@ -1,74 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.braintree: 4.10.0 -> 4.11.0
-Date: Fri, 13 Aug 2021 22:53:42 +0000
-Message-ID: <133790.c898758267@nixpkgs.nixlore.dev>
-In-Reply-To: <133790@nixpkgs.nixlore.dev>
-References: <133790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyhomematic: 0.1.73 -> 0.1.74
+Date: Fri, 13 Aug 2021 22:54:06 +0000
+Message-ID: <133838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133790#issuecomment-898758267
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133838
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133790` at 3790a093 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.1.74
 
-  2 packages built successfully:
+Change log: https://github.com/danielperna84/pyhomematic/releases/tag/0.1.74
 
-- python38Packages.braintree
-- python39Packages.braintree
+###### Things done
 
-  2 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/braintree/default.nix:25:5:
-```
-   |
-25 |     maintainers = with maintainers; [ ];
-   |     ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/braintree/default.nix:22:0:
-```
-   |
-22 |     description = "Python library for integration with Braintree";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 133790` at 3790a093 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.braintree
-- python39Packages.braintree
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/braintree/default.nix:25:5:
-```
-   |
-25 |     maintainers = with maintainers; [ ];
-   |     ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/braintree/default.nix:22:0:
-```
-   |
-22 |     description = "Python library for integration with Braintree";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133838
+base-commit: 5f1c7b7fd120bbd93bc2df87781eb54b0f39cb32
