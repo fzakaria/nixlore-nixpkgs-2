@@ -1,56 +1,29 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/libreddit: remove redirect option
-Date: Fri, 13 Aug 2021 13:54:18 +0000
-Message-ID: <133771.patch.29bcdaade355@nixpkgs.nixlore.dev>
-In-Reply-To: <133771@nixpkgs.nixlore.dev>
-References: <133771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/test-driver: minor fixes for `nixos-build-vms(8)`
+Date: Fri, 13 Aug 2021 13:59:28 +0000
+Message-ID: <133675.rc688536683@nixpkgs.nixlore.dev>
+In-Reply-To: <133675.rc688112485@nixpkgs.nixlore.dev>
+References: <133675@nixpkgs.nixlore.dev> <133675.rc688112485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133771/commits/29bcdaade355680132add66fc676ca86e2aaf88d
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133675#discussion_r688536683
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/libreddit.nix | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+> @@ -186,6 +186,12 @@ rec {
+> [...]
+>            --set testScript "$out/test-script" \
+>            --set vlans '${toString vlans}'
+> +
+> +        ln -s ${testDriver}/bin/nixos-test-driver $out/bin/nixos-run-vms
+> +        wrapProgram $out/bin/nixos-run-vms \
+> +          --set startScripts "''${vmStartScripts[*]}" \
+> +          --set testScript "${pkgs.writeText "start-all" "start_all(); join_all();"}" \
+> +          --set vlans '${toString vlans}'
 
-diff --git a/nixos/modules/services/misc/libreddit.nix b/nixos/modules/services/misc/libreddit.nix
-index bed6e9775c11..e21a88447844 100644
---- a/nixos/modules/services/misc/libreddit.nix
-+++ b/nixos/modules/services/misc/libreddit.nix
-@@ -2,14 +2,13 @@
- 
- with lib;
- 
--  let
--    cfg = config.services.libreddit;
--
--    args = concatStringsSep " " ([
--      "--port ${toString cfg.port}"
--      "--address ${cfg.address}"
--    ] ++ optional cfg.redirect "--redirect-https");
-+let
-+  cfg = config.services.libreddit;
- 
-+  args = concatStringsSep " " ([
-+    "--port ${toString cfg.port}"
-+    "--address ${cfg.address}"
-+  ]);
- in
- {
-   options = {
-@@ -30,12 +29,6 @@ in
-         description = "The port to listen on";
-       };
- 
--      redirect = mkOption {
--        type = types.bool;
--        default = false;
--        description = "Enable the redirecting to HTTPS";
--      };
--
-       openFirewall = mkOption {
-         type = types.bool;
-         default = false;
+Since I use `nixos-build-vms(8)` rather frequently as a maintainer to reproduce bugs or to test modules, I have a fairly strong opinion about it, but the test-driver itself can work without `nixos-run-vms` as well (in other words: no strong opinion about).
+
+I'll check today if there's a reasonably trivial way to implement this and if yes, I'd just make that change.
