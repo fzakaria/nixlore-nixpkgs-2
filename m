@@ -1,37 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.azure-batch: 10.0.0 -> 11.0.0
-Date: Fri, 13 Aug 2021 09:15:50 +0000
-Message-ID: <133729.patch.96d3260bb600@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python39Packages.azure-batch: add import check
+Date: Fri, 13 Aug 2021 09:15:51 +0000
+Message-ID: <133729.patch.6f0036ea64c4@nixpkgs.nixlore.dev>
 In-Reply-To: <133729@nixpkgs.nixlore.dev>
 References: <133729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133729/commits/96d3260bb6005721521e6a87ed2f477f5c0729f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133729/commits/6f0036ea64c4ab50453927079bcca591228a18cf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-batch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/azure-batch/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/azure-batch/default.nix b/pkgs/development/python-modules/azure-batch/default.nix
-index 942ae218fdd8..734f9ee04725 100644
+index 734f9ee04725..9202919ae6dd 100644
 --- a/pkgs/development/python-modules/azure-batch/default.nix
 +++ b/pkgs/development/python-modules/azure-batch/default.nix
-@@ -8,12 +8,12 @@
+@@ -25,6 +25,8 @@ buildPythonPackage rec {
+   # has no tests
+   doCheck = false;
  
- buildPythonPackage rec {
-   pname = "azure-batch";
--  version = "10.0.0";
-+  version = "11.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "83d7a2b0be42ca456ac2b56fa3dc6ce704c130e888d37d924072c1d3718f32d0";
-+    sha256 = "ce5fdb0ec962eddfe85cd82205e9177cb0bbdb445265746e38b3bbbf1f16dc73";
-   };
- 
-   propagatedBuildInputs = [
++  pythonImportsCheck = [ "azure.batch" ];
++
+   meta = with lib; {
+     description = "This is the Microsoft Azure Batch Client Library";
+     homepage = "https://github.com/Azure/azure-sdk-for-python";
