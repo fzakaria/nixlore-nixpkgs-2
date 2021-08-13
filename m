@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] byacc: 20210802 -> 20210808
-Date: Fri, 13 Aug 2021 00:23:00 +0000
-Message-ID: <133314.merged.1628814180@nixpkgs.nixlore.dev>
-In-Reply-To: <133314@nixpkgs.nixlore.dev>
-References: <133314@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.pullImage: errors from skopeo about --src-tls-verify (difficult to repro)
+Date: Fri, 13 Aug 2021 00:55:39 +0000
+Message-ID: <133515.c898071917@nixpkgs.nixlore.dev>
+In-Reply-To: <133515@nixpkgs.nixlore.dev>
+References: <133515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133314
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133515#issuecomment-898071917
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c95cad76f562d99ce96bb566561040254d40256.
+Update: I think I have found out what reproduces this issue - not having downloaded the image in your store _and_ in your docker. I'd used `nix-prefetch-docker` to get the SHAs and image tags & whatnot to test with, which warmed the cache and prevented the code path that triggers that error from getting hit.
+
+I think this may just be it, then: Invoking this version of skopeo with the options in dockerTools will raise the error above.
