@@ -1,15 +1,20 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jljusten" <jljusten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thunderbird: 78.13.0 -> 91.0 and use firefox expression
-Date: Thu, 12 Aug 2021 23:02:21 +0000
-Message-ID: <130116.merged.1628809341@nixpkgs.nixlore.dev>
-In-Reply-To: <130116@nixpkgs.nixlore.dev>
-References: <130116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] spirv-llvm-translator: 8.0.1 -> 12.0.0
+Date: Fri, 13 Aug 2021 08:25:47 +0000
+Message-ID: <130127.c898281314@nixpkgs.nixlore.dev>
+In-Reply-To: <130127@nixpkgs.nixlore.dev>
+References: <130127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130127#issuecomment-898281314
+X-GitHub-Login: jljusten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e02a42d531eae6600d035c397b18261aa97ba77.
+This upgrade could be useful for libclc, which as of version 12 can produce spirv (*.spv) files. Mesa is starting to make use of the spv files.
+
+Refs:
+ * https://github.com/llvm/llvm-project/commit/c37145cab12168798a603e22af6b6bf6f606b705
+ * https://src.fedoraproject.org/rpms/libclc/c/cde53954336ff6e4f505950766c06d1f0728f646?branch=rawhide
+ * https://gitlab.freedesktop.org/mesa/mesa/-/commit/f33b417652ceae711cc34601f51d62beec2d22f1#93dfb713e212614482b153b67399f7b70c5e0086_769_780
