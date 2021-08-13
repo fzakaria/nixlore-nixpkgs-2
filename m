@@ -1,17 +1,29 @@
-From: "bastimeyer" <bastimeyer@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink-twitch-gui-bin: fix missing player error
-Date: Fri, 13 Aug 2021 10:53:30 +0000
-Message-ID: <133568.c898372061@nixpkgs.nixlore.dev>
-In-Reply-To: <133568@nixpkgs.nixlore.dev>
-References: <133568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: add javascript section
+Date: Fri, 13 Aug 2021 10:53:59 +0000
+Message-ID: <133593.rc688425217@nixpkgs.nixlore.dev>
+In-Reply-To: <133593.rc687509043@nixpkgs.nixlore.dev>
+References: <133593@nixpkgs.nixlore.dev> <133593.rc687509043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133568#issuecomment-898372061
-X-GitHub-Login: bastimeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133593#discussion_r688425217
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is vlc a hard dependency of either streamlink or streamlink-gui?
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -0,0 +1,113 @@
+> [...]
+> +- Some lock files contain particular version of a package that has been pulled off npm for some reason. In that case, you can recreate upstream lock (by removing the original and `npm install`, `yarn`, ...) and commit this to nixpkgs.
+> +- The only tool that supports workspaces (a feature of npm that helps manage sub-directories with different package.json from a single top level package.json) is yarn2nix. If upstream has workspaces you should try yarn2nix.
+> +
+> +### Try to use upstream package.json
+> +
+> +Exceptions to this rule are
+> +
+> +- Sometimes some dependencies are assumed to global to the upstream repo. In that case you can add them manually to the upstream package.json (`yarn add xxx` or `npm install xxx`, ...). Dependencies that are installed locally can be executed with `npx` for cli tools. (e.g. `npx postcss ...`, this is how you can call those dependencies in the phases).
 
-As said, neither have it as a hard dependency. Both let you choose whichever player you want, and Streamlink defaults to `vlc` (read from `PATH`) if no `--player` has been set via its CLI or via its config file(s). Streamlink Twitch GUI defaults to the default behavior of Streamlink, so it doesn't have any player dependencies at all and you shouldn't set one here.
+```suggestion
+- Sometimes the upstream repo assumes some dependencies to be installed globally. In that case you can add them manually to the upstream package.json (`yarn add xxx` or `npm install xxx`, ...). Dependencies that are installed locally can be executed with `npx` for cli tools. (e.g. `npx postcss ...`, this is how you can call those dependencies in the phases).
+```
