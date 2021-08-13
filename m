@@ -1,15 +1,19 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmus: on macOS, CoreAudio support is broken because AudioUnit dependency is not provided; @oxij
-Date: Fri, 13 Aug 2021 04:10:52 +0000
-Message-ID: <112459.c898177586@nixpkgs.nixlore.dev>
-In-Reply-To: <112459@nixpkgs.nixlore.dev>
-References: <112459@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: default = {} for submodule not respected
+Date: Fri, 13 Aug 2021 08:54:44 +0000
+Message-ID: <112494.c898297845@nixpkgs.nixlore.dev>
+In-Reply-To: <112494@nixpkgs.nixlore.dev>
+References: <112494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112459#issuecomment-898177586
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112494#issuecomment-898297845
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this was closed by #112461
+> a high-level explanation why we can't just pass default = {} and get {} out.
+
+The `default` is a module, not the final value. Its "`options` and `config` values", which are none, are combined with the existing options, which have defaults, and those show up in the final value.
+
+Other option types can transform their config values too.
