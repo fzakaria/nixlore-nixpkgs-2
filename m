@@ -1,38 +1,16 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python39Packages.babelfish: update meta, add import check, disable tests
-Date: Fri, 13 Aug 2021 14:54:59 +0000
-Message-ID: <133777.patch.4608fefb32f6@nixpkgs.nixlore.dev>
-In-Reply-To: <133777@nixpkgs.nixlore.dev>
-References: <133777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] perlPackages.mod_perl2: fix build on perl-5.34.0, add nixos test
+Date: Fri, 13 Aug 2021 14:55:46 +0000
+Message-ID: <133768.c898514657@nixpkgs.nixlore.dev>
+In-Reply-To: <133768@nixpkgs.nixlore.dev>
+References: <133768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133777/commits/4608fefb32f65c32a6cf4f2b7f62d26a62580f2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133768#issuecomment-898514657
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/babelfish/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/python-modules/babelfish/default.nix b/pkgs/development/python-modules/babelfish/default.nix
-index 63480b0fe4f7..4f64e65bae03 100644
---- a/pkgs/development/python-modules/babelfish/default.nix
-+++ b/pkgs/development/python-modules/babelfish/default.nix
-@@ -11,9 +11,15 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ setuptools ];
- 
-+  # no tests executed
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "babelfish" ];
-+
-   meta = with lib; {
-     homepage = "https://pypi.python.org/pypi/babelfish";
-     description = "A module to work with countries and languages";
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
-   };
- }
+@GrahamcOfBorg perlPackages.mod_perl2 perl532Packages.mod_perl2
+@GrahamcOfBorg apacheHttpdPackages.mod_perl
