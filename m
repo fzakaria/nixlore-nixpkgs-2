@@ -1,45 +1,44 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/40] perlPackages.BSON: init at 1.12.2
-Date: Fri, 13 Aug 2021 12:05:19 +0000
-Message-ID: <133753.patch.db66f2d06691@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/40] perlPackages.UUIDURandom: init at 0.001
+Date: Fri, 13 Aug 2021 12:05:20 +0000
+Message-ID: <133753.patch.f8d9a3952271@nixpkgs.nixlore.dev>
 In-Reply-To: <133753@nixpkgs.nixlore.dev>
 References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/db66f2d06691496c1a32976cbb0612912172c334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/f8d9a395227189b8bff1c155108b5a51610d2665
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8e049ec12780..fc36398e184c 100644
+index fc36398e184c..415fd0b97b32 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1476,6 +1476,22 @@ let
+@@ -23658,6 +23658,21 @@ let
      };
    };
  
-+  BSON = buildPerlPackage {
-+    pname = "BSON";
-+    version = "1.12.2";
++  UUIDURandom = buildPerlPackage {
++    pname = "UUID-URandom";
++    version = "0.001";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MO/MONGODB/BSON-v1.12.2.tar.gz";
-+      sha256 = "f4612c0c354310741b99ab6d26451226823150ca27109b1b391232d5cfdda6db";
++      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/UUID-URandom-0.001.tar.gz";
++      sha256 = "3f13631b13b9604fb489e2989490c99f103743a837239bdafae9d6baf55f8f46";
 +    };
-+    buildInputs = [ JSONMaybeXS PathTiny TestDeep TestFatal ];
-+    propagatedBuildInputs = [ CryptURandom Moo TieIxHash boolean namespaceclean ];
++    propagatedBuildInputs = [ CryptURandom ];
 +    meta = {
-+      homepage = "https://github.com/mongodb-labs/mongo-perl-bson";
-+      description = "BSON serialization and deserialization (EOL)";
++      homepage = "https://github.com/dagolden/UUID-URandom";
++      description = "UUIDs based on /dev/urandom or the Windows Crypto API";
 +      license = lib.licenses.asl20;
 +    };
 +  };
 +
-   BUtils = buildPerlPackage {
-      pname = "B-Utils";
-      version = "0.27";
+   VariableMagic = buildPerlPackage {
+     pname = "Variable-Magic";
+     version = "0.62";
