@@ -1,35 +1,89 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] KDE Gear 21.08.0
-Date: Fri, 13 Aug 2021 16:43:25 +0000
-Message-ID: <133788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mlt: 6.24.0 -> 7.0.1
+Date: Fri, 13 Aug 2021 16:43:26 +0000
+Message-ID: <133788.patch.67b954df74e8@nixpkgs.nixlore.dev>
+In-Reply-To: <133788@nixpkgs.nixlore.dev>
+References: <133788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133788/commits/67b954df74e8ade06af7d11e859066018d932175
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Regular update to the KDE Gear packages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133788
-base-commit: 944cb4a1be661b29b9f0ab7643cbee12f6a98cf8
+ pkgs/development/libraries/mlt/qt-5.nix | 34 +++----------------------
+ 1 file changed, 4 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
+index 5a4b6e34e9dc..6d4ba69cdd61 100644
+--- a/pkgs/development/libraries/mlt/qt-5.nix
++++ b/pkgs/development/libraries/mlt/qt-5.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, cmake
+ , SDL
+ , ffmpeg
+ , frei0r
+@@ -26,13 +27,13 @@
+ let inherit (lib) getDev; in
+ mkDerivation rec {
+   pname = "mlt";
+-  version = "6.24.0";
++  version = "7.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mltframework";
+     repo = "mlt";
+     rev = "v${version}";
+-    sha256 = "1my43ica2qax2622307dv4gn3w8hkchy643i9pq8r9yh2hd4pvs9";
++    sha256 = "13c5miph9jjbz69dhy0zvbkk5zbb05dr3vraaci0d5fdbrlhyscf";
+   };
+ 
+   buildInputs = [
+@@ -56,42 +57,15 @@ mkDerivation rec {
+     ladspaPlugins
+   ];
+ 
+-  nativeBuildInputs = [ which ];
++  nativeBuildInputs = [ cmake which ];
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  # Mostly taken from:
+-  # http://www.kdenlive.org/user-manual/downloading-and-installing-kdenlive/installing-source/installing-mlt-rendering-engine
+-  configureFlags = [
+-    "--avformat-swscale"
+-    "--enable-gpl"
+-    "--enable-gpl3"
+-    "--enable-opengl"
+-  ];
+-
+-  # mlt is unable to cope with our multi-prefix Qt build
+-  # because it does not use CMake or qmake.
+-  NIX_CFLAGS_COMPILE = "-I${getDev qtsvg}/include/QtSvg";
+-
+-  CXXFLAGS = "-std=c++11";
+-
+   qtWrapperArgs = [
+     "--prefix FREI0R_PATH : ${frei0r}/lib/frei0r-1"
+     "--prefix LADSPA_PATH : ${ladspaPlugins}/lib/ladspa"
+   ];
+ 
+-  postInstall = ''
+-    # Remove an unnecessary reference to movit.dev.
+-    s=${movit.dev}/include
+-    t=$(for ((i = 0; i < ''${#s}; i++)); do echo -n X; done)
+-    sed -i $out/lib/mlt/libmltopengl.so -e "s|$s|$t|g"
+-
+-    # Remove an unnecessary reference to movit.dev.
+-    s=${qtbase.dev}/include
+-    t=$(for ((i = 0; i < ''${#s}; i++)); do echo -n X; done)
+-    sed -i $out/lib/mlt/libmltqt.so -e "s|$s|$t|g"
+-  '';
+-
+   passthru = {
+     inherit ffmpeg;
+   };
