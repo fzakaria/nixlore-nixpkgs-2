@@ -1,53 +1,34 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: HiDPI support in Steam
-Date: Fri, 13 Aug 2021 07:40:38 +0000
-Message-ID: <133715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/syncoid: add global and per-dataset permissions options
+Date: Fri, 13 Aug 2021 07:43:07 +0000
+Message-ID: <133716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133715
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133716
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-It would be good if Steam automatically would take into account either the `hardware.video.hidpi.enable` or `services.xserver.dpi` setting to scale the UI, or if there was a separate setting to scale it. The default UI on a 13 inch 4k screen is pretty much impossible to read.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/131118#issuecomment-898107115
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Acquire a HiDPI monitor
-2. Install GNOME, Wayland and Steam
-3. Run Steam in GNOME/Wayland
+###### Things done
 
-### Expected behavior
-
-The text should be similar in size to the default GNOME UI text
-
-### Screenshots
-Compare the window decoration to the Steam menu:
-
-![Screenshot from 2021-08-13 19-38-10](https://user-images.githubusercontent.com/168301/129321781-3d74aadb-c71b-4634-b006-a6f8f8dd00b1.png)
-
-### Metadata 
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.52, NixOS, 21.05.2001.d4590d21006 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.05.2455.ad6e733d633"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133715
+GitHub: https://github.com/NixOS/nixpkgs/pull/133716
+base-commit: 739f0b22b74a35f65e5b862108db4d4380feecc8
