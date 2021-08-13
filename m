@@ -1,36 +1,53 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.dropbox: 11.11.0 -> 11.16.0
-Date: Fri, 13 Aug 2021 20:28:08 +0000
-Message-ID: <133817.patch.b1a6eebcb7b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python39Packages.dropbox: remove pytest-runner, update meta, add import check
+Date: Fri, 13 Aug 2021 20:28:09 +0000
+Message-ID: <133817.patch.7670dd4b7e31@nixpkgs.nixlore.dev>
 In-Reply-To: <133817@nixpkgs.nixlore.dev>
 References: <133817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133817/commits/b1a6eebcb7b79daa5c9eca72394e3787322968d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133817/commits/7670dd4b7e31410192627f09e593824c1e664139
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dropbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dropbox/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
-index f5a9274a0d18..88b7a1e09708 100644
+index 88b7a1e09708..73b0b87b0108 100644
 --- a/pkgs/development/python-modules/dropbox/default.nix
 +++ b/pkgs/development/python-modules/dropbox/default.nix
-@@ -3,11 +3,11 @@
+@@ -1,5 +1,5 @@
+ { lib, buildPythonPackage, fetchPypi
+-, pytest-runner, requests, urllib3, mock, setuptools, stone }:
++, requests, urllib3, mock, setuptools, stone }:
  
  buildPythonPackage rec {
    pname = "dropbox";
--  version = "11.11.0";
-+  version = "11.16.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "14dd51e0e3981cb81384a8e13a308de0df13c7c4b6ba7f080177ede947761cbb";
-+    sha256 = "99e84367d5b983815a3680eea2c7e67bff14637c4702010c5c58611eb714dfe2";
-   };
+@@ -12,18 +12,20 @@ buildPythonPackage rec {
  
    postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "pytest-runner == 5.2.0" "pytest-runner"
++      --replace "'pytest-runner == 5.2.0'," ""
+   '';
+ 
++  propagatedBuildInputs = [ requests urllib3 mock setuptools stone ];
++
+   # Set DROPBOX_TOKEN environment variable to a valid token.
+   doCheck = false;
+ 
+-  nativeBuildInputs = [ pytest-runner ];
+-  propagatedBuildInputs = [ requests urllib3 mock setuptools stone ];
++  pythonImportsCheck = [ "dropbox" ];
+ 
+   meta = with lib; {
+     description = "A Python library for Dropbox's HTTP-based Core and Datastore APIs";
+     homepage = "https://www.dropbox.com/developers/core/docs";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }
