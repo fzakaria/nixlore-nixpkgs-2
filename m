@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk11: fix the share/man symlink on darwin
-Date: Fri, 13 Aug 2021 20:21:08 +0000
-Message-ID: <133806.c898700904@nixpkgs.nixlore.dev>
-In-Reply-To: <133806@nixpkgs.nixlore.dev>
-References: <133806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sieve-connect: use installManPage
+Date: Fri, 13 Aug 2021 20:22:21 +0000
+Message-ID: <133717.merged.1628886141@nixpkgs.nixlore.dev>
+In-Reply-To: <133717@nixpkgs.nixlore.dev>
+References: <133717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133806#issuecomment-898700904
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133717
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #133814 for `release-21.05`.
+Merged into master as 0f37ce9a4c95e089955fcb139bd642236a8e9534.
