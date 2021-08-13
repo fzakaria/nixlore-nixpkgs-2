@@ -1,32 +1,32 @@
-From: "Danielle Lancashire" <dani@builds.terrible.systems>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] nomad_1_0: 1.0.7 -> 1.0.8
-Date: Fri, 13 Aug 2021 11:25:52 +0000
-Message-ID: <133750.patch.1ab753b5b1f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] nomad_1_0: 1.0.8 -> 1.0.9
+Date: Fri, 13 Aug 2021 11:25:53 +0000
+Message-ID: <133750.patch.571e90be6e9d@nixpkgs.nixlore.dev>
 In-Reply-To: <133750@nixpkgs.nixlore.dev>
 References: <133750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133750/commits/1ab753b5b1f0dc4aade771e061a6f0d3e31e15b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133750/commits/571e90be6e9df2968ba09a19dbd323a0c292ac0c
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d4655879fbf14b7b26cec31a072d38a91c379530)
+(cherry picked from commit f6eb8281ad7426120bd7112708015777ecd912d9)
 ---
  pkgs/applications/networking/cluster/nomad/1.0.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/nomad/1.0.nix b/pkgs/applications/networking/cluster/nomad/1.0.nix
-index 0c9ced385fed..ac6938e4ddc0 100644
+index ac6938e4ddc0..4966c42b9a42 100644
 --- a/pkgs/applications/networking/cluster/nomad/1.0.nix
 +++ b/pkgs/applications/networking/cluster/nomad/1.0.nix
 @@ -6,6 +6,6 @@
  
  callPackage ./generic.nix {
    inherit buildGoPackage nvidia_x11 nvidiaGpuSupport;
--  version = "1.0.7";
--  sha256 = "12izilr2x9qw8dxhjqcivakwzhf6jc86g0pmxf52fr9rwaqmpc95";
-+  version = "1.0.8";
-+  sha256 = "1kjwa9lnxh5zfzijqgkp94wslkzn6kspwi42kf46vrn0qkiz39f2";
+-  version = "1.0.8";
+-  sha256 = "1kjwa9lnxh5zfzijqgkp94wslkzn6kspwi42kf46vrn0qkiz39f2";
++  version = "1.0.9";
++  sha256 = "0ml6l5xq1310ib5zqfdwlxmsmhpc5ybd05z7pc6zgxbma1brxdv4";
  }
