@@ -1,24 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd-efi: init at 1.1, fwupd: 1.5.12 -> 1.7.1
-Date: Fri, 13 Aug 2021 11:30:01 +0000
-Message-ID: <133550.rc688443195@nixpkgs.nixlore.dev>
-In-Reply-To: <133550.patch.0b546fc53f64@nixpkgs.nixlore.dev>
-References: <133550@nixpkgs.nixlore.dev> <133550.patch.0b546fc53f64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cffi: 1.14.5 -> 1.14.6
+Date: Fri, 13 Aug 2021 11:31:43 +0000
+Message-ID: <133448.c898392656@nixpkgs.nixlore.dev>
+In-Reply-To: <133448@nixpkgs.nixlore.dev>
+References: <133448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133550#discussion_r688443195
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133448#issuecomment-898392656
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/fix-paths.patch b/pkgs/os-specific/linux/firmware/fwupd/fix-paths.patch
-> @@ -4,5 +4,5 @@ index c7a430c0..e69de29b 100644
->  +++ b/data/builder/meson.build
->  @@ -1,3 +0,0 @@
->  -install_data('README.md',
-> --  install_dir : join_paths(localstatedir, 'lib', 'fwupd', 'builder')
-> +-  install_dir : join_paths(datadir, 'doc', 'fwupd', 'builder')
->  -)
-
-Is this patch necessary? Writing to datadir should not cause issues.
+Closed as this PR turned into a bit of a mess, and the update isn't immediately required.
