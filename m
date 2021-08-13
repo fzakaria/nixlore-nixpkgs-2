@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] live555: fix eval on unsupported platforms
-Date: Fri, 13 Aug 2021 09:36:21 +0000
-Message-ID: <133732.rc688381852@nixpkgs.nixlore.dev>
-In-Reply-To: <133732.patch.371401cf6e0f@nixpkgs.nixlore.dev>
-References: <133732@nixpkgs.nixlore.dev> <133732.patch.371401cf6e0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] footswitch: init at unstable-2021-03-17
+Date: Fri, 13 Aug 2021 09:36:26 +0000
+Message-ID: <133691.rc688381903@nixpkgs.nixlore.dev>
+In-Reply-To: <133691.patch.b461164ebcf1@nixpkgs.nixlore.dev>
+References: <133691@nixpkgs.nixlore.dev> <133691.patch.b461164ebcf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133732#discussion_r688381852
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133691#discussion_r688381903
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/live555/default.nix b/pkgs/development/libraries/live555/default.nix
-> @@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
->        i686-linux = "linux";
->        x86_64-linux = "linux-64bit";
->        aarch64-linux = "linux-64bit";
-> -    }.${stdenv.hostPlatform.system}}
-> +    }.${stdenv.hostPlatform.system} or (throw "Unsupported platform ${system}")}
+> diff --git a/pkgs/tools/inputmethods/footswitch/default.nix b/pkgs/tools/inputmethods/footswitch/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, stdenv, fetchFromGitHub, pkg-config, hidapi }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "footswitch";
+> +  version = "1.0+20210317.aa0b10f";
+
+The [nixpkgs manual requires](https://nixos.org/manual/nixpkgs/stable/#sec-package-naming) the usage of the `unstable-YYYY-MM-DD` format for packaging unreleased software.
 
 ```suggestion
-    }.${stdenv.hostPlatform.system} or (throw "Unsupported platform ${stdenv.hostPlatform.system}")}
+  version = "unstable-2021-03-17";
 ```
