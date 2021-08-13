@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] footswitch: init at unstable-2021-03-17
-Date: Fri, 13 Aug 2021 15:10:08 +0000
-Message-ID: <133691.rc688588040@nixpkgs.nixlore.dev>
-In-Reply-To: <133691.patch.b461164ebcf1@nixpkgs.nixlore.dev>
-References: <133691@nixpkgs.nixlore.dev> <133691.patch.b461164ebcf1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: replace `fetchurl` with `fetchPypi`
+Date: Fri, 13 Aug 2021 15:10:21 +0000
+Message-ID: <133757.rc688588206@nixpkgs.nixlore.dev>
+In-Reply-To: <133757.rc688572895@nixpkgs.nixlore.dev>
+References: <133757@nixpkgs.nixlore.dev> <133757.rc688572895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133691#discussion_r688588040
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133757#discussion_r688588206
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/footswitch/default.nix b/pkgs/tools/inputmethods/footswitch/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+> @@ -15,13 +15,10 @@
 > [...]
-> +    rev = "aa0b10f00d3e76dac27b55b88c8d44c0c406f7f0";
-> +    sha256 = "sha256-SikYiBN7jbH5I1x5wPCF+buwFp1dt35cVxAN6lWkTN0=";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ hidapi ];
-> +
-> +  patchPhase = ''
+> -  # to the latest stable release.
+>    version = "2021.06.06";
+>  
+> -  src = fetchurl {
+> -    url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+> +  src = fetchPypi {
+> +    inherit pname version;
+>      sha256 = "1hqan9h55x9gfdakw554vic68w9gpvhblchwxlw265zxp56hxjrw";
 
-```suggestion
-  postPatch = ''
-```
+Yeah the hash is certainly wrong because I have checked the two archives are different. But Nix is not rebuilding things for some reason. I will mark this as draft and try to figure it out.
