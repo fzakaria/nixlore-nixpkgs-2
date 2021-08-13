@@ -1,23 +1,17 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nuget-to-nix: init
-Date: Fri, 13 Aug 2021 07:08:27 +0000
-Message-ID: <133588.rc688293303@nixpkgs.nixlore.dev>
-In-Reply-To: <133588.patch.1ad800d91980@nixpkgs.nixlore.dev>
-References: <133588@nixpkgs.nixlore.dev> <133588.patch.1ad800d91980@nixpkgs.nixlore.dev>
+Date: Fri, 13 Aug 2021 07:10:57 +0000
+Message-ID: <133588.r729325237@nixpkgs.nixlore.dev>
+In-Reply-To: <133588@nixpkgs.nixlore.dev>
+References: <133588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133588#discussion_r688293303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133588#pullrequestreview-729325237
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/nuget-to-nix/default.nix b/pkgs/build-support/nuget-to-nix/default.nix
-> @@ -0,0 +1,6 @@
-> +{ runCommand }:
-> +
-> +runCommand "nuget-to-nix" { preferLocalBuild = true; } ''
+Approved.
 
-```suggestion
-runCommandNoCC  "nuget-to-nix" { preferLocalBuild = true; } ''
-```
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
