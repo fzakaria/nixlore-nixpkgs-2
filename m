@@ -1,56 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.azure-mgmt-media: 7.0.0 -> 8.0.0
-Date: Fri, 13 Aug 2021 23:11:43 +0000
-Message-ID: <133737.c898763307@nixpkgs.nixlore.dev>
-In-Reply-To: <133737@nixpkgs.nixlore.dev>
-References: <133737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: add missing jeepney dependency
+Date: Fri, 13 Aug 2021 23:16:45 +0000
+Message-ID: <133816.merged.1628896605@nixpkgs.nixlore.dev>
+In-Reply-To: <133816@nixpkgs.nixlore.dev>
+References: <133816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133737#issuecomment-898763307
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133816
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133737` at 0886db59 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- azure-cli
-- python38Packages.azure-mgmt-media
-- python39Packages.azure-mgmt-media
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/azure-mgmt-media/default.nix:35:0:
-```
-   |
-35 |     description = "This is the Microsoft Azure Media Services Client Library";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 133737` at 0886db59 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- azure-cli
-- python38Packages.azure-mgmt-media
-- python39Packages.azure-mgmt-media
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/azure-mgmt-media/default.nix:35:0:
-```
-   |
-35 |     description = "This is the Microsoft Azure Media Services Client Library";
-   | ^
-```
+Merged into master as 119ae5331bd51b16afa7eb1b273c2644d6604028.
