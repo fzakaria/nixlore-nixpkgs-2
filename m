@@ -1,19 +1,23 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.asyncpg: 0.23.0 -> 0.24.0
-Date: Fri, 13 Aug 2021 05:15:43 +0000
-Message-ID: <133643.r729268331@nixpkgs.nixlore.dev>
-In-Reply-To: <133643@nixpkgs.nixlore.dev>
-References: <133643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 59.0.0 -> 60.0.0
+Date: Fri, 13 Aug 2021 05:28:25 +0000
+Message-ID: <133688.rc688252570@nixpkgs.nixlore.dev>
+In-Reply-To: <133688.rc688237834@nixpkgs.nixlore.dev>
+References: <133688@nixpkgs.nixlore.dev> <133688.rc688237834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133643#pullrequestreview-729268331
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133688#discussion_r688252570
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+> @@ -89,7 +88,7 @@ mkDerivation rec {
+>      xdg-utils
+>      zlib
+>    ]
+> -  ++ optional withGUI cmark
+> +  ++ optionals withGUI [ cmark wrapQtAppsHook ]
 
-lgtm as long as signal and telegram still work
-
-Reviewed-by: expipiplus1 <expipiplus1@users.noreply.github.com>
+My bad, I thought I was adding it to `nativeBuildInputs`. I'll fix it.
