@@ -1,15 +1,15 @@
-From: "juliosueiras" <juliosueiras@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [package request]: NordVPN
-Date: Fri, 30 Jul 2021 14:59:47 +0000
-Message-ID: <101864.c889950693@nixpkgs.nixlore.dev>
-In-Reply-To: <101864@nixpkgs.nixlore.dev>
-References: <101864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eyewitness: init at v20201021.1
+Date: Fri, 13 Aug 2021 22:55:40 +0000
+Message-ID: <101893.c898758771@nixpkgs.nixlore.dev>
+In-Reply-To: <101893@nixpkgs.nixlore.dev>
+References: <101893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864#issuecomment-889950693
-X-GitHub-Login: juliosueiras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101893#issuecomment-898758771
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will make a draft PR in a bit
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
