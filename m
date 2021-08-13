@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.djangoql: 0.15.0 -> 0.15.2
-Date: Fri, 13 Aug 2021 20:11:51 +0000
-Message-ID: <133812.patch.e55b1b84c093@nixpkgs.nixlore.dev>
-In-Reply-To: <133812@nixpkgs.nixlore.dev>
-References: <133812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: fix plenary rockspec
+Date: Fri, 13 Aug 2021 20:14:56 +0000
+Message-ID: <133785.rc688757285@nixpkgs.nixlore.dev>
+In-Reply-To: <133785.rc688679022@nixpkgs.nixlore.dev>
+References: <133785@nixpkgs.nixlore.dev> <133785.rc688679022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133812/commits/e55b1b84c093671f7eb670960e42d2d4c66651e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133785#discussion_r688757285
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/djangoql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -1618,8 +1618,8 @@ plenary-nvim = buildLuarocksPackage {
+>    version = "scm-1";
+>  
+>    knownRockspec = (fetchurl {
+> -    url    = "https://luarocks.org/plenary.nvim-scm-1.rockspec";
+> -    sha256 = "1xgqq0skg3vxahlnh1libc5dvhafp11k6k8cs65jcr9sw6xjycwh";
+> +    url    = "https://raw.githubusercontent.com/nvim-lua/plenary.nvim/master/plenary.nvim-scm-1.rockspec";
 
-diff --git a/pkgs/development/python-modules/djangoql/default.nix b/pkgs/development/python-modules/djangoql/default.nix
-index c538a373148a..bceb8526559b 100644
---- a/pkgs/development/python-modules/djangoql/default.nix
-+++ b/pkgs/development/python-modules/djangoql/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "djangoql";
--  version = "0.15.0";
-+  version = "0.15.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ddd876b640faf941aface6e8554dc7e79a79ec00fee12da8a20f9f74301f7943";
-+    sha256 = "bd9d3accc5e84c439d22211676cf74ab746e557da9bc57afb27fee0ccd00e563";
-   };
- 
-   propagatedBuildInputs = [ ply ];
+I just followed how other packages are doing it. It's important to note that the commit reference below doesn't have an up-to-date rockspec (it got out of sync, the next commit - currently master - fixes this).
