@@ -1,21 +1,66 @@
-From: "putchar" <putchar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bimmer-connected: 0.7.15 -> 0.7.18
-Date: Fri, 13 Aug 2021 00:01:00 +0000
-Message-ID: <133644.c898050886@nixpkgs.nixlore.dev>
-In-Reply-To: <133644@nixpkgs.nixlore.dev>
-References: <133644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [21.05] discourse: 2.7.5 -> 2.7.7, plugins and fixes
+Date: Fri, 13 Aug 2021 00:08:52 +0000
+Message-ID: <133624.c898054656@nixpkgs.nixlore.dev>
+In-Reply-To: <133624@nixpkgs.nixlore.dev>
+References: <133624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133644#issuecomment-898050886
-X-GitHub-Login: putchar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133624#issuecomment-898054656
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 133624` at c1305b48 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  1 package built successfully:
 
-- home-assistant
-- python38Packages.bimmer-connected
-- python39Packages.bimmer-connected
+- discourseAllPlugins
+
+  4 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `meta`.
+Near pkgs/servers/web-apps/discourse/default.nix:56:7:
+```
+   |
+56 |     , meta ? null
+   |       ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+bundler is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/servers/web-apps/discourse/default.nix:218:5:
+```
+    |
+218 |     buildInputs = [
+    |     ^
+```
+- warning: unused-argument
+
+Unused argument: `replace`.
+Near pkgs/servers/web-apps/discourse/default.nix:4:9:
+```
+  |
+4 | , ruby, replace, gzip, gnutar, git, cacert, util-linux, gawk
+  |         ^
+```
+- warning: unused-argument
+
+Unused argument: `src`.
+Near pkgs/servers/web-apps/discourse/default.nix:58:7:
+```
+   |
+58 |     , src
+   |       ^
+```
+--------
+
+Result of `nixpkgs-review pr 133624` at c1305b48 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- discourseAllPlugins
