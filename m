@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove minergate?
-Date: Fri, 13 Aug 2021 04:35:08 +0000
-Message-ID: <133127.closed.1628829308@nixpkgs.nixlore.dev>
-In-Reply-To: <133127@nixpkgs.nixlore.dev>
-References: <133127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.amqtt: 0.10.0-alpha.4 -> 0.10.0
+Date: Fri, 13 Aug 2021 06:23:54 +0000
+Message-ID: <133552.merged.1628835834@nixpkgs.nixlore.dev>
+In-Reply-To: <133552@nixpkgs.nixlore.dev>
+References: <133552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133127
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133552
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1b2710b53fd761d262f3fdf1a4e06fe13af842a0.
