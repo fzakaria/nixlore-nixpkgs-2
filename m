@@ -1,48 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python39Packages.debian: format, add import check, update meta
-Date: Fri, 13 Aug 2021 20:07:11 +0000
-Message-ID: <133811.patch.309048fbc813@nixpkgs.nixlore.dev>
-In-Reply-To: <133811@nixpkgs.nixlore.dev>
-References: <133811@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.formats.yaml does not generate the well known YAML although JSON is a subset of YAML
+Date: Fri, 13 Aug 2021 20:08:20 +0000
+Message-ID: <133802.c898694609@nixpkgs.nixlore.dev>
+In-Reply-To: <133802@nixpkgs.nixlore.dev>
+References: <133802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133811/commits/309048fbc8136514174b4b7075eeec22c8b63c96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133802#issuecomment-898694609
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/debian/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+If you mean https://github.com/federico-terzi/espanso it should work because it uses https://github.com/federico-terzi/espanso/search?q=yaml https://github.com/dtolnay/serde-yaml which uses https://github.com/chyh1990/yaml-rust which claims to support YAML 1.2.
 
-diff --git a/pkgs/development/python-modules/debian/default.nix b/pkgs/development/python-modules/debian/default.nix
-index e2b21bb7f11c..48b5b015b11a 100644
---- a/pkgs/development/python-modules/debian/default.nix
-+++ b/pkgs/development/python-modules/debian/default.nix
-@@ -1,5 +1,9 @@
--{ lib, buildPythonPackage, fetchPypi
--, chardet, six}:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, chardet
-+, six
-+}:
- 
- buildPythonPackage rec {
-   pname = "python-debian";
-@@ -15,8 +19,11 @@ buildPythonPackage rec {
-   # No tests in archive
-   doCheck = false;
- 
--  meta = {
-+  pythonImportsCheck = [ "debian" ];
-+
-+  meta = with lib; {
-     description = "Debian package related modules";
--    license = lib.licenses.gpl2;
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ ];
-   };
- }
+Is there an error message that indicates this is not the case or may there be an other issue?
