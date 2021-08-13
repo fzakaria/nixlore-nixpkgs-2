@@ -1,33 +1,41 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] listadmin: init at 2.73
-Date: Fri, 13 Aug 2021 10:37:57 +0000
-Message-ID: <133596.rc688416742@nixpkgs.nixlore.dev>
-In-Reply-To: <133596.patch.53fc34dcf0dc@nixpkgs.nixlore.dev>
-References: <133596@nixpkgs.nixlore.dev> <133596.patch.53fc34dcf0dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink-twitch-gui-bin: fix missing player error
+Date: Fri, 13 Aug 2021 10:42:26 +0000
+Message-ID: <133568.c898366599@nixpkgs.nixlore.dev>
+In-Reply-To: <133568@nixpkgs.nixlore.dev>
+References: <133568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133596#discussion_r688416742
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133568#issuecomment-898366599
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/listadmin/default.nix b/pkgs/applications/networking/listadmin/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +    wrapProgram $out/bin/listadmin \
-> +      --prefix PERL5LIB : "${with perl.pkgs; makePerlPath [
-> +        HTMLParser LWP LWPUserAgent MIMEBase64 HTMLTagset
-> +        HTTPMessage URI HTTPDate TryTiny TextReform
-> +        IOSocketSSL NetSSLeay NetINET6Glue EncodeLocale
-> +        LWPProtocolhttps NetHTTP
-> +        ]}"
+Result of `nixpkgs-review pr 133568` at 5d4534d4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`makeFullPerlPath` will also recursively resolve dependencies. (Sorry - missed this first time around)
+  1 package built successfully:
 
-```suggestion
-      --prefix PERL5LIB : "${with perl.pkgs; makeFullPerlPath [
-        TextReform NetINET6Glue LWPProtocolhttps
-        ]}"
+- streamlink-twitch-gui-bin
+
+  2 suggestions:
+
+- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
+
+URI literals are deprecated.
+Near pkgs/applications/video/streamlink-twitch-gui/bin.nix:125:20:
+```
+    |
+125 |     downloadPage = https://github.com/streamlink/streamlink-twitch-gui/releases;
+    |                    ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/video/streamlink-twitch-gui/bin.nix:94:3:
+```
+   |
+94 |   installPhase = ''
+   |   ^
 ```
