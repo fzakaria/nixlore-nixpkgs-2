@@ -1,30 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.djangoql: 0.15.0 -> 0.15.2
-Date: Fri, 13 Aug 2021 22:39:43 +0000
-Message-ID: <133812.c898754603@nixpkgs.nixlore.dev>
-In-Reply-To: <133812@nixpkgs.nixlore.dev>
-References: <133812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hqplayerd: don't add config to restartTriggers when it doesn't exist
+Date: Fri, 13 Aug 2021 22:40:03 +0000
+Message-ID: <133834.merged.1628894403@nixpkgs.nixlore.dev>
+In-Reply-To: <133834@nixpkgs.nixlore.dev>
+References: <133834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133812#issuecomment-898754603
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133834
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133812` at e55b1b84 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.djangoql
-- python39Packages.djangoql
-
---------
-
-Result of `nixpkgs-review pr 133812` at e55b1b84 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- paperless
-- python38Packages.djangoql
-- python39Packages.djangoql
+Merged into master as 5f1c7b7fd120bbd93bc2df87781eb54b0f39cb32.
