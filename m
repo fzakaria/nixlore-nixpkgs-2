@@ -1,28 +1,28 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.dash-table: 4.11.3 -> 4.12.0
-Date: Fri, 13 Aug 2021 22:42:07 +0000
-Message-ID: <133752.c898755246@nixpkgs.nixlore.dev>
-In-Reply-To: <133752@nixpkgs.nixlore.dev>
-References: <133752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.dash-html-components: 1.1.3 -> 1.1.4
+Date: Fri, 13 Aug 2021 22:43:14 +0000
+Message-ID: <133810.c898755567@nixpkgs.nixlore.dev>
+In-Reply-To: <133810@nixpkgs.nixlore.dev>
+References: <133810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133752#issuecomment-898755246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133810#issuecomment-898755567
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133752` at ed605d4a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 133810` at 7d0232a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages failed to build:
 
-- python38Packages.dash <https://gist.github.com/b6e231324361afc439c258a91fe7ef4e>
-- python39Packages.dash <https://gist.github.com/275250ed892bfd7295bac24525929aa5>
+- python38Packages.dash <https://gist.github.com/c0ebf3ba452961f4a3922ed60f08ecb6>
+- python39Packages.dash <https://gist.github.com/873e450ab07ad017349dd9e464143221>
 
   2 packages built successfully:
 
-- python38Packages.dash-table
-- python39Packages.dash-table
+- python38Packages.dash-html-components
+- python39Packages.dash-html-components
 
   1 suggestion:
 
@@ -30,10 +30,10 @@ Result of `nixpkgs-review pr 133752` at ed605d4a run on x86_64-linux [1](https:/
 
 Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-Near pkgs/development/python-modules/dash-table/default.nix:19:0:
+Near pkgs/development/python-modules/dash-html-components/default.nix:19:0:
 ```
    |
-19 |     description = "A First-Class Interactive DataTable for Dash";
+19 |     description = "HTML components for Dash";
    | ^
 ```
 Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
@@ -41,17 +41,17 @@ Please exercise your independent judgement. Does something look off? Please file
 
 --------
 
-Result of `nixpkgs-review pr 133752` at ed605d4a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 133810` at 7d0232a5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages failed to build:
 
-- python38Packages.dash <https://gist.github.com/ae5f3ba3e2569dd2c919f186db2471bd>
-- python39Packages.dash <https://gist.github.com/5f78e5db86c6cfe44c644fb833505761>
+- python38Packages.dash <https://gist.github.com/25e0a597167ea7fb20304227ccde2c43>
+- python39Packages.dash <https://gist.github.com/c726106ccd1920865dc584a05f6d5d7b>
 
   2 packages built successfully:
 
-- python38Packages.dash-table
-- python39Packages.dash-table
+- python38Packages.dash-html-components
+- python39Packages.dash-html-components
 
   1 suggestion:
 
@@ -59,10 +59,10 @@ Result of `nixpkgs-review pr 133752` at ed605d4a run on aarch64-linux [1](https:
 
 Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-Near pkgs/development/python-modules/dash-table/default.nix:19:0:
+Near pkgs/development/python-modules/dash-html-components/default.nix:19:0:
 ```
    |
-19 |     description = "A First-Class Interactive DataTable for Dash";
+19 |     description = "HTML components for Dash";
    | ^
 ```
 Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
