@@ -1,44 +1,45 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/40] perlPackages.ExcelWriterXLSX: init at 1.09
-Date: Fri, 13 Aug 2021 12:04:54 +0000
-Message-ID: <133753.patch.446e1e18e753@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/40] perlPackages.MongoDB: init at 2.2.2
+Date: Fri, 13 Aug 2021 12:04:55 +0000
+Message-ID: <133753.patch.1a935cd38006@nixpkgs.nixlore.dev>
 In-Reply-To: <133753@nixpkgs.nixlore.dev>
 References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/446e1e18e7534c979a000a515e7828477898fcba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/1a935cd38006bfc358d768bd869a072b0ad21269
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ae752ca82e6c..b96efbe6b9f0 100644
+index b96efbe6b9f0..e17d2f6347f3 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7360,6 +7360,21 @@ let
+@@ -14043,6 +14043,22 @@ let
      };
    };
  
-+  ExcelWriterXLSX = buildPerlPackage {
-+    pname = "Excel-Writer-XLSX";
-+    version = "1.09";
++  MongoDB = buildPerlPackage {
++    pname = "MongoDB";
++    version = "2.2.2";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/J/JM/JMCNAMARA/Excel-Writer-XLSX-1.09.tar.gz";
-+      sha256 = "d679c6ac19e93c32ab77594c793e41b948c7bb3873b600e70ad637d093dca187";
++      url = "mirror://cpan/authors/id/M/MO/MONGODB/MongoDB-v2.2.2.tar.gz";
++      sha256 = "201935f92dac94f39c35de73661e8b252439e496f228657db85ff93257c3268f";
 +    };
-+    propagatedBuildInputs = [ ArchiveZip ];
++    buildInputs = [ JSONMaybeXS PathTiny TestDeep TestFatal TimeMoment ];
++    propagatedBuildInputs = [ AuthenSASLSASLprep AuthenSCRAM BSON IOSocketSSL NetSSLeay ClassXSAccessor BSONXS TypeTinyXS MozillaCA Moo NetDNS SafeIsa SubQuote TieIxHash TypeTiny UUIDURandom boolean namespaceclean ];
 +    meta = {
-+      homepage = "http://jmcnamara.github.com/excel-writer-xlsx/";
-+      description = "Create a new file in the Excel 2007+ XLSX format";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
++      homepage = "https://github.com/mongodb-labs/mongo-perl-driver";
++      description = "Official MongoDB Driver for Perl (EOL)";
++      license = lib.licenses.asl20;
 +    };
 +  };
 +
-   ExceptionBase = buildPerlModule {
-     pname = "Exception-Base";
-     version = "0.2501";
+   MonitoringPlugin = buildPerlPackage {
+     pname = "Monitoring-Plugin";
+     version = "0.40";
