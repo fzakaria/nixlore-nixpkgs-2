@@ -1,33 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fdk-aac: cleanup, format
-Date: Fri, 13 Aug 2021 15:11:54 +0000
-Message-ID: <133780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fdk-aac: cleanup, format
+Date: Fri, 13 Aug 2021 15:11:55 +0000
+Message-ID: <133780.patch.14b2250e419c@nixpkgs.nixlore.dev>
+In-Reply-To: <133780@nixpkgs.nixlore.dev>
+References: <133780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133780/commits/14b2250e419c0dac9fcbf04dd6895b66c84a3735
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133780
-base-commit: 290d6692df36bf2ba0330c00de15364982d582c4
+ pkgs/development/libraries/fdk-aac/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/fdk-aac/default.nix b/pkgs/development/libraries/fdk-aac/default.nix
+index 725593ead145..a94c204c2f78 100644
+--- a/pkgs/development/libraries/fdk-aac/default.nix
++++ b/pkgs/development/libraries/fdk-aac/default.nix
+@@ -1,8 +1,9 @@
+-{ lib, stdenv, fetchurl
++{ lib
++, stdenv
++, fetchurl
+ , exampleSupport ? false # Example encoding program
+ }:
+ 
+-with lib;
+ stdenv.mkDerivation rec {
+   pname = "fdk-aac";
+   version = "2.0.2";
+@@ -12,14 +13,13 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-yehjDPnUM/POrXSQahUg0iI/ibzT+pJUhhAXRAuOsi8=";
+   };
+ 
+-  configureFlags = [ ]
+-    ++ optional exampleSupport "--enable-example";
++  configureFlags = lib.optional exampleSupport "--enable-example";
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A high-quality implementation of the AAC codec from Android";
+-    homepage    = "https://sourceforge.net/projects/opencore-amr/";
+-    license     = licenses.asl20;
++    homepage = "https://sourceforge.net/projects/opencore-amr/";
++    license = licenses.asl20;
+     maintainers = with maintainers; [ codyopel ];
+-    platforms   = platforms.all;
++    platforms = platforms.all;
+   };
+ }
