@@ -1,29 +1,33 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.dash-table: 4.11.3 -> 4.12.0
-Date: Fri, 13 Aug 2021 21:40:14 +0000
-Message-ID: <133752.c898733747@nixpkgs.nixlore.dev>
-In-Reply-To: <133752@nixpkgs.nixlore.dev>
-References: <133752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] filezilla: 3.55.0 -> 3.55.1
+Date: Fri, 13 Aug 2021 21:44:53 +0000
+Message-ID: <133825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133752#issuecomment-898733747
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133825
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either need to relax some dependencies on `dash` or do a parallel bump:
+###### Motivation for this change
 
-```
-builder for '/nix/store/173vw26lyhxxr777ggyr6d26p1j8wbbm-python3.9-dash-1.20.0.drv' failed with exit code 1; last 10 log lines:
-  Processing ./dash-1.20.0-py3-none-any.whl
-  Requirement already satisfied: plotly in /nix/store/5y2d9nbd7dly0j792dbfaww7fcln0wjj-python3.9-plotly-4.14.3/lib/python3.9/site-packages (from dash==1.20.0) (4.14.3)
-  Requirement already satisfied: Flask>=1.0.4 in /nix/store/7c9idz78gfaai1qjj3fddilpdq5cnxns-python3.9-Flask-2.0.1/lib/python3.9/site-packages (from dash==1.20.0) (2.0.1)
-  Requirement already satisfied: dash-html-components==1.1.3 in /nix/store/qra2xklr1cs0bp6rg1wk31i6ydyxhpnk-python3.9-dash_html_components-1.1.3/lib/python3.9/site-packages (from dash==1.20.0) (1.1.3)
-  Requirement already satisfied: dash-renderer==1.9.1 in /nix/store/860w435m4v7k0llsdmmshdbpf5f888b3-python3.9-dash_renderer-1.9.1/lib/python3.9/site-packages (from dash==1.20.0) (1.9.1)
-  Requirement already satisfied: dash-core-components==1.16.0 in /nix/store/d6abfwqdab5vhxw60larfikrbvmsd6cf-python3.9-dash_core_components-1.16.0/lib/python3.9/site-packages (from dash==1.20.0) (1.16.0)
-  Requirement already satisfied: flask-compress in /nix/store/91w37k6awfp7xi5vv712w310p9l0rzm1-python3.9-Flask-Compress-1.10.1/lib/python3.9/site-packages (from dash==1.20.0) (1.10.1)
-  Requirement already satisfied: future in /nix/store/2drx7fvajvnid3ai906ynn2fj4svwmaj-python3.9-future-0.18.2/lib/python3.9/site-packages (from dash==1.20.0) (0.18.2)
-  ERROR: Could not find a version that satisfies the requirement dash-table==4.11.3 (from dash) (from versions: none)
-  ERROR: No matching distribution found for dash-table==4.11.3
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133825
+base-commit: a39464a4b73d9600ef589a1bf2361cf046712dd6
