@@ -1,15 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sndio: 1.8.0 -> 1.8.1
-Date: Fri, 13 Aug 2021 12:21:20 +0000
-Message-ID: <133547.merged.1628857280@nixpkgs.nixlore.dev>
-In-Reply-To: <133547@nixpkgs.nixlore.dev>
-References: <133547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libint: cmake build and SSE
+Date: Fri, 13 Aug 2021 13:40:33 +0000
+Message-ID: <133258.rc688522641@nixpkgs.nixlore.dev>
+In-Reply-To: <133258.patch.2fef603ef397@nixpkgs.nixlore.dev>
+References: <133258@nixpkgs.nixlore.dev> <133258.patch.2fef603ef397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133547
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133258#discussion_r688522641
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a1a420afbb6e02ed9bc5d4b776325a3bb989654.
+> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
+> @@ -1,76 +1,101 @@
+> [...]
+>      license = with licenses; [ lgpl3Only gpl3Only ];
+> -    maintainers = [ maintainers.markuskowa ];
+> +    maintainers = with maintainers; [ markuskowa sheepforce ];
+>      platforms = [ "x86_64-linux" ];
+>    };
+> -}
+> +
+> +  codeGen = stdenv.mkDerivation rec {
+
+```suggestion
+  codeGen = stdenv.mkDerivation {
+```
