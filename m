@@ -1,15 +1,15 @@
 From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk-3.x: bugzilla patch breaks compilation
-Date: Fri, 13 Aug 2021 23:05:30 +0000
-Message-ID: <133787.closed.1628895930@nixpkgs.nixlore.dev>
-In-Reply-To: <133787@nixpkgs.nixlore.dev>
-References: <133787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: replace bugzilla patch with local file.
+Date: Fri, 13 Aug 2021 23:05:51 +0000
+Message-ID: <133818.c898761678@nixpkgs.nixlore.dev>
+In-Reply-To: <133818@nixpkgs.nixlore.dev>
+References: <133818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133818#issuecomment-898761678
 X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+21.05 Backport here: https://github.com/NixOS/nixpkgs/pull/133841
