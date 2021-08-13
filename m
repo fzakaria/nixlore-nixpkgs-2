@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: fix update script
-Date: Fri, 13 Aug 2021 10:46:21 +0000
-Message-ID: <133744.merged.1628851581@nixpkgs.nixlore.dev>
-In-Reply-To: <133744@nixpkgs.nixlore.dev>
-References: <133744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liberation-circuit: init at 1.3
+Date: Fri, 13 Aug 2021 10:53:06 +0000
+Message-ID: <133619.merged.1628851986@nixpkgs.nixlore.dev>
+In-Reply-To: <133619@nixpkgs.nixlore.dev>
+References: <133619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133744
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133619
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acc802ec9af5736168b54e83d3309d7f92ee6397.
+Merged into master as f9380d37830ff0c7aacbde2c2d555925e8deeebe.
