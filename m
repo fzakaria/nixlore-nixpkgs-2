@@ -1,23 +1,34 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add isMachO helper function
-Date: Fri, 13 Aug 2021 20:44:36 +0000
-Message-ID: <133808.rc688771466@nixpkgs.nixlore.dev>
-In-Reply-To: <133808.rc688767624@nixpkgs.nixlore.dev>
-References: <133808@nixpkgs.nixlore.dev> <133808.rc688767624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 0.3.0 -> 0.4.0
+Date: Fri, 13 Aug 2021 20:47:48 +0000
+Message-ID: <133799.rc688772803@nixpkgs.nixlore.dev>
+In-Reply-To: <133799.patch.4b818d89d2d6@nixpkgs.nixlore.dev>
+References: <133799@nixpkgs.nixlore.dev> <133799.patch.4b818d89d2d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133808#discussion_r688771466
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133799#discussion_r688772803
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -199,6 +199,29 @@ isELF() {
->      if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
->  }
+> diff --git a/pkgs/applications/editors/helix/default.nix b/pkgs/applications/editors/helix/default.nix
+> @@ -1,20 +1,23 @@
+> [...]
+> -  cargoSha256 = "sha256-l3Ikr4IyUsHItJIC4BaIZZb6vio3bchumbbPI+nxIjQ=";
+> +  cargoSha256 = "sha256-sqXPgtLMXa3kMQlnw2xDBEsVfjeRXO6Zp6NEFS/0h20=";
 >  
-> +# Return success if the specified file is a Mach-O object.
-> +isMACHO() {
+> -  cargoBuildFlags = [ "--features embed_runtime" ];
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  postInstall = "cp -r runtime $out/runtime";
+> +  postFixup = "wrapProgram $out/bin/hx --set HELIX_RUNTIME $out/runtime";
 
-Done.
+```suggestion
+  postInstall = ''
+    install -Dm644 runtime $out/lib/
+  '';
+  postFixup = ''
+    wrapProgram $out/bin/hx --set HELIX_RUNTIME $out/lib/runtime
+  '';
+```
