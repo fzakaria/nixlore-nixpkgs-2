@@ -1,42 +1,42 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/57] emacsPackages.nano-theme: init at 2021-06-05
-Date: Fri, 13 Aug 2021 01:56:25 +0000
-Message-ID: <133695.patch.4d1fdc8b9022@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/57] emacsPackages.power-mode: init at 2021-06-06
+Date: Fri, 13 Aug 2021 01:56:26 +0000
+Message-ID: <133695.patch.aafd8c961d7c@nixpkgs.nixlore.dev>
 In-Reply-To: <133695@nixpkgs.nixlore.dev>
 References: <133695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/4d1fdc8b9022418e1d8ff09c3902e0b058d802b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695/commits/aafd8c961d7caad7fddda7543a14734885612c03
 X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1ded9d599b7ca491942062a581476181734bc33)
+(cherry picked from commit 6d5ddfd909bea66b14390e938b4fab6fafe78501)
 ---
  .../emacs/elisp-packages/manual-packages.nix  |  2 ++
- .../elisp-packages/nano-theme/default.nix     | 30 +++++++++++++++++++
+ .../elisp-packages/power-mode/default.nix     | 30 +++++++++++++++++++
  2 files changed, 32 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/power-mode/default.nix
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index f862a1ae8a54..e0e25db788d3 100644
+index e0e25db788d3..336c500900ea 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -207,6 +207,8 @@
- 
-   perl-completion =
-     callPackage ./perl-completion { };
-+  nano-theme = callPackage ./nano-theme { };
-+
+@@ -212,6 +212,8 @@
  
    pod-mode = callPackage ./pod-mode { };
  
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix b/pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix
++  power-mode = callPackage ./power-mode { };
++
+   railgun = callPackage ./railgun { };
+ 
+   structured-haskell-mode = self.shm;
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/power-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/power-mode/default.nix
 new file mode 100644
-index 000000000000..8034f41a72d6
+index 000000000000..035c906c8ab3
 --- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/power-mode/default.nix
 @@ -0,0 +1,30 @@
 +{ lib
 +, stdenv
@@ -45,14 +45,14 @@ index 000000000000..8034f41a72d6
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "nano-theme";
-+  version = "2021-06-05";
++  pname = "power-mode";
++  version = "2021-06-06";
 +
 +  src = fetchFromGitHub {
-+    owner = "rougier";
-+    repo  = pname;
-+    rev = "99ff1c5e78296a073c6e63b966045e0d83a136e7";
-+    hash = "sha256-IDVnl4J4hx2mlLaiA+tKxxRGcIyBULr2HBeY/GMHD90=";
++    owner = "elizagamedev";
++    repo  = "power-mode.el";
++    rev = "940e0aa36220f863e8f43840b4ed634b464fbdbb";
++    hash = "sha256-Wy8o9QTWqvH9cP7xsTpF5QSd4mWNIPXJTadoADKeHWY=";
 +  };
 +
 +  installPhase = ''
@@ -64,7 +64,7 @@ index 000000000000..8034f41a72d6
 +
 +  meta = {
 +    homepage = "https://github.com/rougier/nano-theme";
-+    description = "GNU Emacs / N Λ N O Theme";
++    description = "Imbue Emacs with power!";
 +    inherit (emacs.meta) platforms;
 +  };
 +}
