@@ -1,28 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "afrepues" <afrepues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/test-driver: minor fixes for `nixos-build-vms(8)`
-Date: Fri, 13 Aug 2021 15:42:01 +0000
-Message-ID: <133675.rc688609547@nixpkgs.nixlore.dev>
-In-Reply-To: <133675.rc688112485@nixpkgs.nixlore.dev>
-References: <133675@nixpkgs.nixlore.dev> <133675.rc688112485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/57] Backport 21.05 emacs pkgs updates
+Date: Fri, 13 Aug 2021 15:42:26 +0000
+Message-ID: <133695.c898552564@nixpkgs.nixlore.dev>
+In-Reply-To: <133695@nixpkgs.nixlore.dev>
+References: <133695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133675#discussion_r688609547
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695#issuecomment-898552564
+X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-> @@ -186,6 +186,12 @@ rec {
-> [...]
->            --set testScript "$out/test-script" \
->            --set vlans '${toString vlans}'
-> +
-> +        ln -s ${testDriver}/bin/nixos-test-driver $out/bin/nixos-run-vms
-> +        wrapProgram $out/bin/nixos-run-vms \
-> +          --set startScripts "''${vmStartScripts[*]}" \
-> +          --set testScript "${pkgs.writeText "start-all" "start_all(); join_all();"}" \
-> +          --set vlans '${toString vlans}'
+> That'ts quite a lot of changes just to fix magit. Is there a way of just backporting the fix?
 
-Updated the PR :) 
-Is the removal from the API surface sufficient for you then?
+The initial motivation was fixing Magit, but after looking at al the changes that had gone into master after the creation of the release branch I decided for cherry-picking all these changes because:
+
+- it would be more work to extract just Magit and its dependencies, mainly because some of the transitive dependencies might need updating
+- doing the above and/or picking only a few commits _could_ make harder to backport other updates/fixes in the future
+- there are other important fixes, like making the `overrideScope` work
+
+The only commit that worries me is the one changing the build phases, it is tree wide, but not including it could make backporting harder in the future. Alternatively, I could modify that commit to leave only the changes that affect the Emacs packages, or even remove it completely.
