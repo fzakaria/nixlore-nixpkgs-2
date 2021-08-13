@@ -1,19 +1,21 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.5.2 -> 0.6.0
-Date: Fri, 13 Aug 2021 11:49:19 +0000
-Message-ID: <133749.c898402235@nixpkgs.nixlore.dev>
-In-Reply-To: <133749@nixpkgs.nixlore.dev>
-References: <133749@nixpkgs.nixlore.dev>
+Subject: Re: perlPackages.mod_perl2 fails to build on master
+Date: Fri, 13 Aug 2021 11:50:40 +0000
+Message-ID: <133751.c898403006@nixpkgs.nixlore.dev>
+In-Reply-To: <133751@nixpkgs.nixlore.dev>
+References: <133751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133749#issuecomment-898402235
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133751#issuecomment-898403006
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133749` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Thx for reporting.
 
-  1 package built:
+This affects perl-5.34 and mod_perl-2.0.11, perl-5.32 is not affected.
 
-- headscale
+Bug and patch discussed here: https://github.com/Perl/perl5/issues/18617
+
+Patch incoming
