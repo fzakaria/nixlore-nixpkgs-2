@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.braintree: 4.10.0 -> 4.11.0
-Date: Fri, 13 Aug 2021 16:51:43 +0000
-Message-ID: <133790.patch.3790a093835e@nixpkgs.nixlore.dev>
-In-Reply-To: <133790@nixpkgs.nixlore.dev>
-References: <133790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-apimanagement: 2.0.0 -> 2.1.0
+Date: Fri, 13 Aug 2021 16:56:31 +0000
+Message-ID: <133734.c898596106@nixpkgs.nixlore.dev>
+In-Reply-To: <133734@nixpkgs.nixlore.dev>
+References: <133734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133790/commits/3790a093835ee6bb068304a7f2f2ee4a583d1f38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133734#issuecomment-898596106
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/braintree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 133734` at c423e0bf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/braintree/default.nix b/pkgs/development/python-modules/braintree/default.nix
-index 6d64def54ab6..eccb1e0bc36d 100644
---- a/pkgs/development/python-modules/braintree/default.nix
-+++ b/pkgs/development/python-modules/braintree/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "braintree";
--  version = "4.10.0";
-+  version = "4.11.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f934a329c7a2b3f7058d5c733cc95da694f66afb5a789162ec701ba4d26a0d90";
-+    sha256 = "85eacc5a191a8c472744900814c42fdb4677167bb60725a8795518fd501ce7a2";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+  3 packages built successfully:
+
+- azure-cli
+- python38Packages.azure-mgmt-apimanagement
+- python39Packages.azure-mgmt-apimanagement
+
+--------
+
+Result of `nixpkgs-review pr 133734` at c423e0bf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- azure-cli
+- python38Packages.azure-mgmt-apimanagement
+- python39Packages.azure-mgmt-apimanagement
