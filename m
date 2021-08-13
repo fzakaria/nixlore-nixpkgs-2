@@ -1,23 +1,34 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 59.0.0 -> 60.0.0
-Date: Fri, 13 Aug 2021 05:28:25 +0000
-Message-ID: <133688.rc688252570@nixpkgs.nixlore.dev>
-In-Reply-To: <133688.rc688237834@nixpkgs.nixlore.dev>
-References: <133688@nixpkgs.nixlore.dev> <133688.rc688237834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/v2ray: add an option for specifying v2ray package used in the systemd service
+Date: Fri, 13 Aug 2021 05:35:13 +0000
+Message-ID: <133700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133688#discussion_r688252570
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133700
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-> @@ -89,7 +88,7 @@ mkDerivation rec {
->      xdg-utils
->      zlib
->    ]
-> -  ++ optional withGUI cmark
-> +  ++ optionals withGUI [ cmark wrapQtAppsHook ]
+###### Motivation for this change
+To use a v2ray package with overridden GeoIP data in the systemd service.
 
-My bad, I thought I was adding it to `nativeBuildInputs`. I'll fix it.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133700
+base-commit: 729d1d6ba5297d19ef3222e583c6bc33f843290d
