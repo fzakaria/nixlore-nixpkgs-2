@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphene-hardened-malloc: 2 -> 8, overhaul tests
-Date: Fri, 13 Aug 2021 18:38:36 +0000
-Message-ID: <133556.c898650132@nixpkgs.nixlore.dev>
-In-Reply-To: <133556@nixpkgs.nixlore.dev>
-References: <133556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 59.0.0 -> 60.0.0
+Date: Fri, 13 Aug 2021 18:41:59 +0000
+Message-ID: <133688.merged.1628880119@nixpkgs.nixlore.dev>
+In-Reply-To: <133688@nixpkgs.nixlore.dev>
+References: <133688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133556#issuecomment-898650132
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133688
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I've also noticed that my method of running the tests from `nixosTests.hardened` slightly defeats the point, because it wraps them in a `preload-hardened-malloc` call meaning we're not _actually_ testing the `environment.memoryAllocator.provider` setting's correct operation.
+Merged into master as cfda443b6874f37a2373626a616c005de5635a94.
