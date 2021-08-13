@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Multiple perl packages
-Date: Fri, 13 Aug 2021 14:46:34 +0000
-Message-ID: <133753.c898508755@nixpkgs.nixlore.dev>
-In-Reply-To: <133753@nixpkgs.nixlore.dev>
-References: <133753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] footswitch: init at unstable-2021-03-17
+Date: Fri, 13 Aug 2021 14:47:11 +0000
+Message-ID: <133691.r729695798@nixpkgs.nixlore.dev>
+In-Reply-To: <133691@nixpkgs.nixlore.dev>
+References: <133691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753#issuecomment-898508755
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133691#pullrequestreview-729695798
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For some reason the github check marks wont let me check "Fits CONTRIBUTING.md." but instead checks "Tested execution of all binary files (usually in ./result/bin/)"
-> 
-> This should be the other way round
+Approved.
 
-IDK, GitHub is buggy. Just edit the post.
+Reviewed-by: sbruder <sbruder@users.noreply.github.com>
