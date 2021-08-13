@@ -1,43 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ethereum: 1.10.6 -> 1.10.7
-Date: Fri, 13 Aug 2021 10:31:36 +0000
-Message-ID: <133745.patch.734965565d72@nixpkgs.nixlore.dev>
-In-Reply-To: <133745@nixpkgs.nixlore.dev>
-References: <133745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] listadmin: init at 2.73
+Date: Fri, 13 Aug 2021 10:37:57 +0000
+Message-ID: <133596.rc688416742@nixpkgs.nixlore.dev>
+In-Reply-To: <133596.patch.53fc34dcf0dc@nixpkgs.nixlore.dev>
+References: <133596@nixpkgs.nixlore.dev> <133596.patch.53fc34dcf0dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133745/commits/734965565d7283aa0513fe6e20452cc9bf04af08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133596#discussion_r688416742
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/go-ethereum/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/listadmin/default.nix b/pkgs/applications/networking/listadmin/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +    wrapProgram $out/bin/listadmin \
+> +      --prefix PERL5LIB : "${with perl.pkgs; makePerlPath [
+> +        HTMLParser LWP LWPUserAgent MIMEBase64 HTMLTagset
+> +        HTTPMessage URI HTTPDate TryTiny TextReform
+> +        IOSocketSSL NetSSLeay NetINET6Glue EncodeLocale
+> +        LWPProtocolhttps NetHTTP
+> +        ]}"
 
-diff --git a/pkgs/applications/blockchains/go-ethereum/default.nix b/pkgs/applications/blockchains/go-ethereum/default.nix
-index 28a7b22a24f9..f087741254a6 100644
---- a/pkgs/applications/blockchains/go-ethereum/default.nix
-+++ b/pkgs/applications/blockchains/go-ethereum/default.nix
-@@ -9,17 +9,17 @@ let
- 
- in buildGoModule rec {
-   pname = "go-ethereum";
--  version = "1.10.6";
-+  version = "1.10.7";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-4lapkoxSKdXlD6rmUxnlSKrfH+DeV6/wV05CqJjuzjA=";
-+    sha256 = "sha256-P0+XPSpvVsjia21F3FIg7KO6Qe2ZbY90tM/dRwBBuBk=";
-   };
- 
-   runVend = true;
--  vendorSha256 = "sha256-5qi01y0SIEI0WRYu2I2RN94QFS8rrlioFvnRqqp6wtk=";
-+  vendorSha256 = "sha256-51jt5oBb/3avZnDRfo/NKAtZAU6QBFkzNdVxFnJ+erM=";
- 
-   doCheck = false;
- 
+`makeFullPerlPath` will also recursively resolve dependencies. (Sorry - missed this first time around)
+
+```suggestion
+      --prefix PERL5LIB : "${with perl.pkgs; makeFullPerlPath [
+        TextReform NetINET6Glue LWPProtocolhttps
+        ]}"
+```
