@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/formats: fix #133802
-Date: Fri, 13 Aug 2021 22:08:43 +0000
-Message-ID: <133807.r730000865@nixpkgs.nixlore.dev>
-In-Reply-To: <133807@nixpkgs.nixlore.dev>
-References: <133807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.bitarray: 2.2.1 -> 2.2.5
+Date: Fri, 13 Aug 2021 22:09:36 +0000
+Message-ID: <133783.r730002358@nixpkgs.nixlore.dev>
+In-Reply-To: <133783@nixpkgs.nixlore.dev>
+References: <133783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133807#pullrequestreview-730000865
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133783#pullrequestreview-730002358
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the commit message (follow the `subsystem: message` format) and also add a better description.
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
