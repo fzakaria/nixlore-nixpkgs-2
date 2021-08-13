@@ -1,42 +1,44 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/40] perlPackages.TextFuzzy: init at 0.29
-Date: Fri, 13 Aug 2021 12:05:02 +0000
-Message-ID: <133753.patch.d3df49e7782e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/40] perlPackages.SpreadsheetCSV: init at 0.20
+Date: Fri, 13 Aug 2021 12:05:03 +0000
+Message-ID: <133753.patch.2deb8e1e7c18@nixpkgs.nixlore.dev>
 In-Reply-To: <133753@nixpkgs.nixlore.dev>
 References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/d3df49e7782e9e0c8d825eece30316cbcf1e08e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/2deb8e1e7c188449a8e5fcc8c525902046d6e2ba
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f63484891d98..986f90992f61 100644
+index 986f90992f61..f5afc0992bc4 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -22118,6 +22118,19 @@ let
+@@ -18897,6 +18897,21 @@ let
      };
    };
  
-+  TextFuzzy = buildPerlPackage {
-+    pname = "Text-Fuzzy";
-+    version = "0.29";
++  SpreadsheetCSV = buildPerlPackage {
++    pname = "Spreadsheet-CSV";
++    version = "0.20";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/B/BK/BKB/Text-Fuzzy-0.29.tar.gz";
-+      sha256 = "3df5cfd2ca1a4c5ca7ff7bab3cc8d53ad2064e134cbf11004f3cf8c4b9055bff";
++      url = "mirror://cpan/authors/id/D/DD/DDICK/Spreadsheet-CSV-0.20.tar.gz";
++      sha256 = "070bb252a8fe8b938a1ce4fc90525f833d4e619b6d4673b0ae0a23408d514ab6";
 +    };
++    nativeBuildInputs = [ CGI ];
++    propagatedBuildInputs = [ ArchiveZip SpreadsheetParseExcel TextCSV_XS XMLParser ];
 +    meta = {
-+      description = "Partial string matching using edit distances";
++      description = "Drop-in replacement for Text::CSV_XS with spreadsheet support";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   TextGerman = buildPerlPackage {
-      pname = "Text-German";
-      version = "0.06";
+   SpreadsheetParseExcel = buildPerlPackage {
+     pname = "Spreadsheet-ParseExcel";
+     version = "0.65";
