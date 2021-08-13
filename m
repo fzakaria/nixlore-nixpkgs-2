@@ -1,31 +1,35 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/inputmethods/footswitch/default.nix
-Date: Fri, 13 Aug 2021 01:12:34 +0000
-Message-ID: <133691.patch.b461164ebcf1@nixpkgs.nixlore.dev>
-In-Reply-To: <133691@nixpkgs.nixlore.dev>
-References: <133691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pygame: add darwin support
+Date: Fri, 13 Aug 2021 01:16:11 +0000
+Message-ID: <133692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133691/commits/b461164ebcf13b62cdcd5b12bb518e5c92f2d59c
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133692
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/footswitch/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/inputmethods/footswitch/default.nix b/pkgs/tools/inputmethods/footswitch/default.nix
-index 18af6fd1cc15..9cfdbd393bd9 100644
---- a/pkgs/tools/inputmethods/footswitch/default.nix
-+++ b/pkgs/tools/inputmethods/footswitch/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ hidapi ];
- 
--  patchPhase = ''
-+  postPatch = ''
-     substituteInPlace Makefile \
-       --replace /usr/local $out \
-       --replace /usr/bin/install install \
+Adds macOS support for pygame (and dependent projects). It has been tested on x86-64_linux, x86-64_darwin, and aarch64-darwin. Requires #133356 to pass the full test suite on darwin.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133692
+base-commit: 62f746b630d5189b2eedc19688ddcfb8021c1c71
