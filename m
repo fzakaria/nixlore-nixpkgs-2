@@ -1,15 +1,56 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update.py: fix vim's updater script
-Date: Fri, 13 Aug 2021 23:11:05 +0000
-Message-ID: <133832.merged.1628896265@nixpkgs.nixlore.dev>
-In-Reply-To: <133832@nixpkgs.nixlore.dev>
-References: <133832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.azure-mgmt-media: 7.0.0 -> 8.0.0
+Date: Fri, 13 Aug 2021 23:11:43 +0000
+Message-ID: <133737.c898763307@nixpkgs.nixlore.dev>
+In-Reply-To: <133737@nixpkgs.nixlore.dev>
+References: <133737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133832
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133737#issuecomment-898763307
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0ef2714a7086057185dbf8da3eb53565e485115.
+Result of `nixpkgs-review pr 133737` at 0886db59 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- azure-cli
+- python38Packages.azure-mgmt-media
+- python39Packages.azure-mgmt-media
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/azure-mgmt-media/default.nix:35:0:
+```
+   |
+35 |     description = "This is the Microsoft Azure Media Services Client Library";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 133737` at 0886db59 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- azure-cli
+- python38Packages.azure-mgmt-media
+- python39Packages.azure-mgmt-media
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/azure-mgmt-media/default.nix:35:0:
+```
+   |
+35 |     description = "This is the Microsoft Azure Media Services Client Library";
+   | ^
+```
