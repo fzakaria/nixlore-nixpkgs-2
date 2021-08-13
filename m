@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_development/{arduino/compilers/interpreters}:_r?= =?utf-8?q?eplace_name_with_pname=E2=80=A6?=
-Date: Fri, 13 Aug 2021 06:45:03 +0000
-Message-ID: <133679.c898230013@nixpkgs.nixlore.dev>
-In-Reply-To: <133679@nixpkgs.nixlore.dev>
-References: <133679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinentry: fix darwin-aarch64 build
+Date: Fri, 13 Aug 2021 06:45:40 +0000
+Message-ID: <133669.merged.1628837140@nixpkgs.nixlore.dev>
+In-Reply-To: <133669@nixpkgs.nixlore.dev>
+References: <133669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133679#issuecomment-898230013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133669
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-another case for staging.
+Merged into master as 5fb818d5d0e945231fbabbc186739ee7af498c32.
