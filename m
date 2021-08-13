@@ -1,29 +1,27 @@
 From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clojupyter: init at 0.3.2
-Date: Fri, 13 Aug 2021 11:47:32 +0000
-Message-ID: <103560.rc688452561@nixpkgs.nixlore.dev>
-In-Reply-To: <103560.rc675597046@nixpkgs.nixlore.dev>
-References: <103560@nixpkgs.nixlore.dev> <103560.rc675597046@nixpkgs.nixlore.dev>
+Date: Fri, 13 Aug 2021 11:49:28 +0000
+Message-ID: <103560.rc688453577@nixpkgs.nixlore.dev>
+In-Reply-To: <103560.rc675707057@nixpkgs.nixlore.dev>
+References: <103560@nixpkgs.nixlore.dev> <103560.rc675707057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103560#discussion_r688452561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103560#discussion_r688453577
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jupyter-kernels/clojupyter/default.nix b/pkgs/applications/editors/jupyter-kernels/clojupyter/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +# $(nix-build -E 'with import <nixpkgs> {}; jupyter.override { definitions = { clojure = clojupyter.definition; }; }')/bin/jupyter-notebook
+> diff --git a/pkgs/applications/editors/jupyter-kernels/clojupyter/update.sh b/pkgs/applications/editors/jupyter-kernels/clojupyter/update.sh
+> @@ -0,0 +1,16 @@
+> +#! /bin/sh
 > +
-> +let
-> +  cljdeps = import ./deps.nix { inherit pkgs; };
-> +  classp  = cljdeps.makeClasspaths {};
+> +### To update clj2nix
+> +# $ nix-prefetch-github hlolli clj2nix
 > +
-> +  shellScript = writeShellScript "clojupyter" ''
-> +    ${jre}/bin/java -cp ${classp} clojupyter.kernel.core $*
+> +nix-shell  --run "clj2nix deps.edn deps.nix" -E '
+> +with import <nixpkgs> { };
 
-Good point, fixed the arguments to be `"$@"`.
+I just changed it to a relative path and confirmed it works, although I tend to agree with @bendlas that it makes more sense to use `<nixpkgs>` since this update script is only for maintainers, and this relative path makes it more fragile to moving the file around etc.
 
-I don't think using `exec` will allow us to get rid of the wrapper (since `exec` is a shell primitive, and afaik the argv is not guaranteed to run in a shell) so I'm inclined to leave it as-is.
+Either way, this PR is ready for another look!
