@@ -1,33 +1,21 @@
-From: "efim" <efim.wool@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] wireguard-go: licence update
-Date: Fri, 13 Aug 2021 12:53:11 +0000
-Message-ID: <133763.patch.774bf82869cc@nixpkgs.nixlore.dev>
-In-Reply-To: <133763@nixpkgs.nixlore.dev>
-References: <133763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 21.1.6 -> 21.1.7
+Date: Fri, 13 Aug 2021 12:53:31 +0000
+Message-ID: <133617.c898437349@nixpkgs.nixlore.dev>
+In-Reply-To: <133617@nixpkgs.nixlore.dev>
+References: <133617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133763/commits/774bf82869cc07f9b3931ac77d0a61dd262dd8ed
-X-GitHub-Login: efim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133617#issuecomment-898437349
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.zx2c4.com/wireguard-go/tree/LICENSE
-is the MIT licence
----
- pkgs/tools/networking/wireguard-go/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Mesa isn't such a large rebuild anymore. As a compromise, we typically target `staging-next` nowadays. (actually "we" meant `@primeos` in practice)
 
-diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
-index 15db9879fbf6..3fa487a7dc6d 100644
---- a/pkgs/tools/networking/wireguard-go/default.nix
-+++ b/pkgs/tools/networking/wireguard-go/default.nix
-@@ -24,7 +24,7 @@ buildGoPackage rec {
-   meta = with lib; {
-     description = "Userspace Go implementation of WireGuard";
-     homepage = "https://git.zx2c4.com/wireguard-go/about/";
--    license = licenses.gpl2;
-+    license = licenses.mit;
-     maintainers = with maintainers; [ elseym kirelagin yegortimoshenko zx2c4 ];
-   };
- }
+Hmm, that makes me a bit uncomfortable, since the manual says
+
+> It must only see non-breaking commits that are fixing issues blocking it from being merged into the `master` branch.
+
+Are the staging next mergers okay with it?
