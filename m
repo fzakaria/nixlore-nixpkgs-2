@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imlib2: 1.7.1 -> 1.7.2
-Date: Fri, 13 Aug 2021 11:14:58 +0000
-Message-ID: <131900.merged.1628853298@nixpkgs.nixlore.dev>
-In-Reply-To: <131900@nixpkgs.nixlore.dev>
-References: <131900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Luarocks nix bump
+Date: Fri, 13 Aug 2021 13:18:45 +0000
+Message-ID: <132004.c898452144@nixpkgs.nixlore.dev>
+In-Reply-To: <132004@nixpkgs.nixlore.dev>
+References: <132004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131900
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132004#issuecomment-898452144
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e67c07f09824c3e57c2b4db9e36cd446d099241a.
+```console
+$ sudo nixos-rebuild switch --upgrade --show-trace
+. . .
+building '/nix/store/axl3dqaqhwfc6gjqnh44rvwmpwj35j53-lua5.1-plenary.nvim-scm-1.drv'...
+unpacking sources
+unpacking source archive /nix/store/jbwlgm4fnb5kalgfhccqx60688lp86my-plenary.nvim-adf9d62
+source root is plenary.nvim-adf9d62
+patching sources
+configuring
+building
+installing
+
+cp: cannot stat 'lua/plenary/popup.lua': No such file or directory
+
+Error: Build error: Failed installing lua/plenary/popup.lua in /nix/store/dqa8ip5nc0g7z2dxccqf0ksfx035w1yz-lua5.1-plenary.nvim-scm-1/plenary.nvim-scm-1-rocks/plenary.nvim/scm-1/lua/plenary/popup.lua: Failed copying lua/plenary/popup.lua to /nix/store/dqa8ip5nc0g7z2dxccqf0ksfx035w1yz-lua5.1-plenary.nvim-scm-1/plenary.nvim-scm-1-rocks/plenary.nvim/scm-1/lua/plenary/popup.lua
+```
+
+This related?
