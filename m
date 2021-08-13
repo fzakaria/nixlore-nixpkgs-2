@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: replace bugzilla patch with local file.
-Date: Fri, 13 Aug 2021 21:48:28 +0000
-Message-ID: <133818.merged.1628891308@nixpkgs.nixlore.dev>
-In-Reply-To: <133818@nixpkgs.nixlore.dev>
-References: <133818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.django-webpack-loader: 0.7.0 -> 1.1.0
+Date: Fri, 13 Aug 2021 21:49:01 +0000
+Message-ID: <133813.c898736904@nixpkgs.nixlore.dev>
+In-Reply-To: <133813@nixpkgs.nixlore.dev>
+References: <133813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133818
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133813#issuecomment-898736904
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c66a67e9539af87a1f70654055b342e8258b09f8.
+_Builds_ happily, macos 10.15 & nixos x86_64, but no tests enabled and no pythonImportsCheck so :shrug:
