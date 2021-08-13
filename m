@@ -1,43 +1,44 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/40] perlPackages.XMLEncoding: init at 2.11
-Date: Fri, 13 Aug 2021 12:04:53 +0000
-Message-ID: <133753.patch.d69bb5f6bafd@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/40] perlPackages.ExcelWriterXLSX: init at 1.09
+Date: Fri, 13 Aug 2021 12:04:54 +0000
+Message-ID: <133753.patch.446e1e18e753@nixpkgs.nixlore.dev>
 In-Reply-To: <133753@nixpkgs.nixlore.dev>
 References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/d69bb5f6bafd7596e7e62458e7496b097083d367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/446e1e18e7534c979a000a515e7828477898fcba
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fb2f2db19d81..ae752ca82e6c 100644
+index ae752ca82e6c..b96efbe6b9f0 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -23629,6 +23629,20 @@ let
+@@ -7360,6 +7360,21 @@ let
      };
    };
  
-+  XMLEncoding = buildPerlPackage {
-+    pname = "XML-Encoding";
-+    version = "2.11";
++  ExcelWriterXLSX = buildPerlPackage {
++    pname = "Excel-Writer-XLSX";
++    version = "1.09";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/S/SH/SHAY/XML-Encoding-2.11.tar.gz";
-+      sha256 = "a50e41af0a79b882d48816b95681f38a55af1e6a88828dcd96374a8bde2305a1";
++      url = "mirror://cpan/authors/id/J/JM/JMCNAMARA/Excel-Writer-XLSX-1.09.tar.gz";
++      sha256 = "d679c6ac19e93c32ab77594c793e41b948c7bb3873b600e70ad637d093dca187";
 +    };
-+    propagatedBuildInputs = [ XMLParser ];
++    propagatedBuildInputs = [ ArchiveZip ];
 +    meta = {
-+      description = "A perl module for parsing XML encoding maps";
++      homepage = "http://jmcnamara.github.com/excel-writer-xlsx/";
++      description = "Create a new file in the Excel 2007+ XLSX format";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   XMLDOM = buildPerlPackage {
-     pname = "XML-DOM";
-     version = "1.46";
+   ExceptionBase = buildPerlModule {
+     pname = "Exception-Base";
+     version = "0.2501";
