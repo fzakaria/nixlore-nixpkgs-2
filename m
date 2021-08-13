@@ -1,36 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-miio: 0.5.6 -> 0.5.7
-Date: Fri, 13 Aug 2021 23:08:53 +0000
-Message-ID: <133843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-miio: 0.5.6 -> 0.5.7
+Date: Fri, 13 Aug 2021 23:08:54 +0000
+Message-ID: <133843.patch.91935f8b3432@nixpkgs.nixlore.dev>
+In-Reply-To: <133843@nixpkgs.nixlore.dev>
+References: <133843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133843/commits/91935f8b34326318e39e2cf54c02ea6deb1f8236
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.5.7
-
-Change log: https://github.com/rytilahti/python-miio/releases/tag/0.5.7
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133843
-base-commit: 61410045626fa50d7950982c81cf79b1e8ff426b
+ pkgs/development/python-modules/python-miio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-miio/default.nix b/pkgs/development/python-modules/python-miio/default.nix
+index b441971d44da..4daaaa1617d1 100644
+--- a/pkgs/development/python-modules/python-miio/default.nix
++++ b/pkgs/development/python-modules/python-miio/default.nix
+@@ -24,13 +24,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-miio";
+-  version = "0.5.6";
++  version = "0.5.7";
+   disabled = pythonOlder "3.6";
+   format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-tmGt50xBDV++/pqyXsuxHdrwv+XbkjvtrzsYBzQh7zE=";
++    sha256 = "sha256-Dl/9aiCb8RYcSGEkO9X51Oaqg7FOv5mWYIDZs9fpOIg=";
+   };
+ 
+   postPatch = ''
