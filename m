@@ -1,42 +1,43 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/40] perlPackages.IOInteractiveTiny: init at 0.2
-Date: Fri, 13 Aug 2021 12:05:11 +0000
-Message-ID: <133753.patch.55eeed8ce556@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/40] perlPackages.Filechmod: init at 0.42
+Date: Fri, 13 Aug 2021 12:05:12 +0000
+Message-ID: <133753.patch.ab2ae072b054@nixpkgs.nixlore.dev>
 In-Reply-To: <133753@nixpkgs.nixlore.dev>
 References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/55eeed8ce556d2915d4624543be85f060d0fa6a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753/commits/ab2ae072b054d1bdd0405e5f6b7ab81edefd2d01
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 45e5d0008fac..f571c45be974 100644
+index f571c45be974..49c0c1d8353b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10751,6 +10751,19 @@ let
+@@ -7975,6 +7975,20 @@ let
      };
    };
  
-+  IOInteractiveTiny = buildPerlPackage {
-+    pname = "IO-Interactive-Tiny";
-+    version = "0.2";
++  Filechmod = buildPerlPackage {
++    pname = "File-chmod";
++    version = "0.42";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/D/DM/DMUEY/IO-Interactive-Tiny-0.2.tar.gz";
-+      sha256 = "45c0696505c7e4347845f5cd2512b7b1bc78fbce4cbed2b58008283fc95ea5f9";
++      url = "mirror://cpan/authors/id/X/XE/XENO/File-chmod-0.42.tar.gz";
++      sha256 = "6cafafff68bc84215168b55ede0d191dcb57f9a3201b51d61edb2858a2407795";
 +    };
 +    meta = {
-+      description = "Is_interactive() without large deps";
-+      license = lib.licenses.artistic2;
++      homepage = "https://metacpan.org/dist/File-chmod";
++      description = "Implements symbolic and ls chmod modes";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   IOLockedFile = buildPerlPackage {
-     pname = "IO-LockedFile";
-     version = "0.23";
+   FilechmodRecursive = buildPerlPackage {
+     pname = "File-chmod-Recursive";
+     version = "1.0.3";
