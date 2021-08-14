@@ -1,35 +1,75 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/httpd: add virtualHosts.<name>.listenAddresses option
-Date: Sat, 14 Aug 2021 12:40:49 +0000
-Message-ID: <134008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/httpd: add virtualHosts.<name>.listenAddresses option
+Date: Sat, 14 Aug 2021 12:40:50 +0000
+Message-ID: <134008.patch.98e354074fdd@nixpkgs.nixlore.dev>
+In-Reply-To: <134008@nixpkgs.nixlore.dev>
+References: <134008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134008/commits/98e354074fdd30c23b8d64f5bc963d6a2c87a231
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- https://github.com/NixOS/nixpkgs/pull/131962
-- [Keeping up with the Joneses](https://en.wikipedia.org/wiki/Keeping_up_with_the_Joneses)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134008
-base-commit: 47790d05f4e9d9985ff843f18b85ba9a948c4dd4
+ .../web-servers/apache-httpd/default.nix      | 11 +++++-----
+ .../apache-httpd/vhost-options.nix            | 21 +++++++++++++++++--
+ 2 files changed, 25 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index df7035c03cc2..17cfdfb24462 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -36,11 +36,12 @@ let
+   dependentCertNames = unique (map (hostOpts: hostOpts.certName) acmeEnabledVhosts);
+ 
+   mkListenInfo = hostOpts:
+-    if hostOpts.listen != [] then hostOpts.listen
+-    else (
+-      optional (hostOpts.onlySSL || hostOpts.addSSL || hostOpts.forceSSL) { ip = "*"; port = 443; ssl = true; } ++
+-      optional (!hostOpts.onlySSL) { ip = "*"; port = 80; ssl = false; }
+-    );
++    if hostOpts.listen != [] then
++      hostOpts.listen
++    else
++      optionals (hostOpts.onlySSL || hostOpts.addSSL || hostOpts.forceSSL) (map (addr: { ip = addr; port = 443; ssl = true; }) hostOpts.listenAddresses) ++
++      optionals (!hostOpts.onlySSL) (map (addr: { ip = addr; port = 80; ssl = false; }) hostOpts.listenAddresses)
++    ;
+ 
+   listenInfo = unique (concatMap mkListenInfo vhosts);
+ 
+diff --git a/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix b/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix
+index 394f9a305546..3f732a5c9f33 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix
+@@ -47,10 +47,27 @@ in
+       ];
+       description = ''
+         Listen addresses and ports for this virtual host.
+-        <note><para>
++        <note>
++        <para>
+           This option overrides <literal>addSSL</literal>, <literal>forceSSL</literal> and <literal>onlySSL</literal>.
+-        </para></note>
++        </para>
++        <para>
++          If you only want to set the addresses manually and not the ports, take a look at <literal>listenAddresses</literal>.
++        </para>
++        </note>
++      '';
++    };
++
++    listenAddresses = mkOption {
++      type = with types; nonEmptyListOf str;
++
++      description = ''
++        Listen addresses for this virtual host.
++        Compared to <literal>listen</literal> this only sets the addreses
++        and the ports are chosen automatically.
+       '';
++      default = [ "*" ];
++      example = [ "127.0.0.1" ];
+     };
+ 
+     enableSSL = mkOption {
