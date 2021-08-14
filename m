@@ -1,17 +1,15 @@
-From: "dbirks" <dbirks@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microplane: 0.0.32 -> 0.0.33
-Date: Sat, 14 Aug 2021 21:08:22 +0000
-Message-ID: <134042.r730132711@nixpkgs.nixlore.dev>
-In-Reply-To: <134042@nixpkgs.nixlore.dev>
-References: <134042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] libffi: disable new static trampolines feature
+Date: Sat, 14 Aug 2021 21:14:36 +0000
+Message-ID: <133821.c898959556@nixpkgs.nixlore.dev>
+In-Reply-To: <133821@nixpkgs.nixlore.dev>
+References: <133821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134042#pullrequestreview-730132711
-X-GitHub-Login: dbirks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133821#issuecomment-898959556
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dbirks <dbirks@users.noreply.github.com>
+Yeah true. Would you prefer this be controlled by a `withStaticTramp ? true` feature? Then we'd only have to disable it for problematic packages such as ghc and gobject-introspection/glib, avoiding the stdenv rebuild. The downside would be some closure bloat when both flavors of libffi are used by dependencies.
