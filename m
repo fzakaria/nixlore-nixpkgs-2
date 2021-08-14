@@ -1,15 +1,31 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "jgarte" <jgarte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs.dockertools.buildLayeredImage: customisable layering strategy
-Date: Wed, 11 Aug 2021 19:11:00 +0000
-Message-ID: <122608.c897081313@nixpkgs.nixlore.dev>
-In-Reply-To: <122608@nixpkgs.nixlore.dev>
-References: <122608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sc-im: 0.8.1 -> 0.8.2
+Date: Sat, 14 Aug 2021 07:09:06 +0000
+Message-ID: <122895.c898849671@nixpkgs.nixlore.dev>
+In-Reply-To: <122895@nixpkgs.nixlore.dev>
+References: <122895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#issuecomment-897081313
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122895#issuecomment-898849671
+X-GitHub-Login: jgarte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, I have been busy with a new project, I might be able to get back to it in about a month or so. Alternatively I could set up a bounty and contribute some $ to it if anyone would be interested in taking this up
+@dotlambda 
+
+wdyt of enabling tests on this package, now that they exist?
+
+I'm trying to figure out how to run the test suite.
+
+It requires valgrind as an additional dependency.
+
+https://github.com/andmarti1424/sc-im/tree/main/tests
+
+The author is vendoring [assert.sh](https://github.com/lehmannro/assert.sh
+) for the test suite: 
+
+https://github.com/andmarti1424/sc-im/blob/main/tests/assert.sh
+
+
+Maybe assert.sh is something else that we need to package in order to enable the tests since it is not in nixpkgs...
