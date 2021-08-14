@@ -1,79 +1,49 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] gitlab: 14.1.0 -> 14.1.1
-Date: Sat, 14 Aug 2021 08:41:00 +0000
-Message-ID: <133913.patch.274b5f5099a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] nixos/tests/gitlab: disable gitlab-pages tests
+Date: Sat, 14 Aug 2021 08:41:01 +0000
+Message-ID: <133913.patch.ff1ea3a36c1d@nixpkgs.nixlore.dev>
 In-Reply-To: <133913@nixpkgs.nixlore.dev>
 References: <133913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133913/commits/274b5f5099a57d8b9b67c31077276780f5c84e03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133913/commits/ff1ea3a36c1dfafdf0490e0d144c5a0ed0891bb9
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://about.gitlab.com/releases/2021/07/28/gitlab-14-1-1-released/
-(cherry picked from commit 5a69fb930d7621376a17fb144ba57da99e2814a9)
+(cherry picked from commit 6b021012c5d8e53a7129c08996aa3d8c7067d407)
 ---
- pkgs/applications/version-management/gitlab/data.json  | 10 +++++-----
- .../version-management/gitlab/gitaly/default.nix       |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix                |  2 +-
- 3 files changed, 8 insertions(+), 8 deletions(-)
+ nixos/tests/gitlab.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index c46aaffbbd21..ec91ef3ccc66 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,13 +1,13 @@
- {
--  "version": "14.1.0",
--  "repo_hash": "1a61jc8rsbdbyh891nwygl7qlsj0lm8v59s66hn22csg0dvn6qk6",
-+  "version": "14.1.1",
-+  "repo_hash": "1cygdllhqxah7d8lmx4hcx880wijwfvbbs6dfkdzcn0cd3czpcv8",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v14.1.0-ee",
-+  "rev": "v14.1.1-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "14.1.0",
-+    "GITALY_SERVER_VERSION": "14.1.1",
-     "GITLAB_PAGES_VERSION": "1.41.0",
-     "GITLAB_SHELL_VERSION": "13.19.0",
--    "GITLAB_WORKHORSE_VERSION": "14.1.0"
-+    "GITLAB_WORKHORSE_VERSION": "14.1.1"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index bdc5eb922499..87f200a20fc5 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -21,14 +21,14 @@ let
-       };
-   };
- in buildGoModule rec {
--  version = "14.1.0";
-+  version = "14.1.1";
-   pname = "gitaly";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitaly";
-     rev = "v${version}";
--    sha256 = "sha256-k9Vz/b5ZKz93/7nzEA5mnQI8U++CB3E9b8gJBefl2b0=";
-+    sha256 = "sha256-UCWN9TXbfysNLMOU8bDcjrwYtz7+kTCDQmRAl84ysWU=";
-   };
- 
-   vendorSha256 = "sha256-/SZJGRUg0qV7RYCUSGDE/HL9CmzGVffhL6BmZ316tU0=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 39bb89722e50..beee2c2c894c 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "14.1.0";
-+  version = "14.1.1";
- 
-   src = fetchFromGitLab {
-     owner = data.owner;
+diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
+index a629bf749ca9..5c9aac469613 100644
+--- a/nixos/tests/gitlab.nix
++++ b/nixos/tests/gitlab.nix
+@@ -51,10 +51,11 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
+             host = "localhost";
+             port = 143;
+           };
+-          pages = {
+-            enabled = true;
+-            host = "localhost";
+-          };
++          # https://github.com/NixOS/nixpkgs/issues/132295
++          # pages = {
++          #   enabled = true;
++          #   host = "localhost";
++          # };
+         };
+         secrets = {
+           secretFile = pkgs.writeText "secret" "Aig5zaic";
+@@ -92,7 +93,8 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
+       waitForServices = ''
+         gitlab.wait_for_unit("gitaly.service")
+         gitlab.wait_for_unit("gitlab-workhorse.service")
+-        gitlab.wait_for_unit("gitlab-pages.service")
++        # https://github.com/NixOS/nixpkgs/issues/132295
++        # gitlab.wait_for_unit("gitlab-pages.service")
+         gitlab.wait_for_unit("gitlab-mailroom.service")
+         gitlab.wait_for_unit("gitlab.service")
+         gitlab.wait_for_unit("gitlab-sidekiq.service")
