@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.60.0 -> 0.61.0
-Date: Sat, 14 Aug 2021 17:30:50 +0000
-Message-ID: <133878.merged.1628962250@nixpkgs.nixlore.dev>
-In-Reply-To: <133878@nixpkgs.nixlore.dev>
-References: <133878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] nixos/sourcehut: updates, fixes, hardening
+Date: Sat, 14 Aug 2021 17:30:53 +0000
+Message-ID: <133984.rc688972137@nixpkgs.nixlore.dev>
+In-Reply-To: <133984.patch.42da4f78d8b6@nixpkgs.nixlore.dev>
+References: <133984@nixpkgs.nixlore.dev> <133984.patch.42da4f78d8b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133878
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#discussion_r688972137
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e02ebafe29833979f4cc0a07a2ad1cf329b5ed4.
+> diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+> @@ -94,105 +133,985 @@ in
+> [...]
+> +            default = "${cfg.python}/bin/hgsrht-hook-changegroup";
+> +            defaultText = "\${cfg.python}/bin/hgsrht-hook-changegroup";
+> +          };
+> +          repos = mkOption {
+> +            description = ''
+> +              Path to mercurial repositories on disk.
+> +              If changing the default, you must ensure that
+> +              the hgsrht's user as read and write access to it.
+
+> the hgsrht's user **has** read and write access to it.
