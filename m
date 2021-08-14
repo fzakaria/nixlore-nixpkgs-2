@@ -1,15 +1,42 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcompare: 4.3.7.25118 -> 4.4.0.25886
-Date: Sat, 14 Aug 2021 02:01:48 +0000
-Message-ID: <133865.c898794387@nixpkgs.nixlore.dev>
-In-Reply-To: <133865@nixpkgs.nixlore.dev>
-References: <133865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update python3Packages.dash* packages
+Date: Sat, 14 Aug 2021 02:09:33 +0000
+Message-ID: <133866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133865#issuecomment-898794387
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133866
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate: #133863
+Result of `nixpkgs-review pr 133866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python38Packages.dash
+- python38Packages.dash-core-components
+- python38Packages.dash-html-components
+- python38Packages.dash-table
+- python39Packages.dash
+- python39Packages.dash-core-components
+- python39Packages.dash-html-components
+- python39Packages.dash-table
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133866
+base-commit: 3ab2932354695349408afc6f390b86300cd421f4
