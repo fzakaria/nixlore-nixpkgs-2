@@ -1,23 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] Darwin stdenv bump LLVM to 11
-Date: Wed, 11 Aug 2021 16:47:53 +0000
-Message-ID: <126411.rc687005623@nixpkgs.nixlore.dev>
-In-Reply-To: <126411.rc684865648@nixpkgs.nixlore.dev>
-References: <126411@nixpkgs.nixlore.dev> <126411.rc684865648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc: 8.10.4 -> 8.10.6
+Date: Sat, 14 Aug 2021 17:20:22 +0000
+Message-ID: <126195.c898933001@nixpkgs.nixlore.dev>
+In-Reply-To: <126195@nixpkgs.nixlore.dev>
+References: <126195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#discussion_r687005623
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126195#issuecomment-898933001
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19471,6 +19471,8 @@ in
->    };
->  
->    pulseaudio = callPackage ../servers/pulseaudio ({
-> +    inherit (darwin) Libc;
-> +    inherit (darwin.apple_sdk) sdk;
+Built 8.10.6 and quite a few packages on `x86_64-linux` and `x86_64-darwin`, so far so good.
 
-Thanks for pointing this out. I think we're in luck. `libpulseaudio` doesn't actually seem to require the SDK, Libc and the frameworks suffice to build it.
+If @maralorn is up for it, we could try doing a set rebuild on `haskell-updates`.
