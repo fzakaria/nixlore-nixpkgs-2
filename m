@@ -1,36 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.howdoi: 2.0.16 -> 2.0.17
-Date: Sat, 14 Aug 2021 15:56:20 +0000
-Message-ID: <134044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.howdoi: 2.0.16 -> 2.0.17
+Date: Sat, 14 Aug 2021 15:56:21 +0000
+Message-ID: <134044.patch.757d12a40cda@nixpkgs.nixlore.dev>
+In-Reply-To: <134044@nixpkgs.nixlore.dev>
+References: <134044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134044/commits/757d12a40cda9a575d0f7e9ad83707fc46090940
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.0.17
-
-Change log: https://github.com/gleitz/howdoi/blob/master/CHANGES.txt
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134044
-base-commit: e2afb80535088f8f3c0c4f5d5cfc261da28876ec
+ pkgs/development/python-modules/howdoi/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/howdoi/default.nix b/pkgs/development/python-modules/howdoi/default.nix
+index b886e3c8b4fa..fb67c1b37cfb 100644
+--- a/pkgs/development/python-modules/howdoi/default.nix
++++ b/pkgs/development/python-modules/howdoi/default.nix
+@@ -11,17 +11,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "howdoi";
+-  version = "2.0.16";
++  version = "2.0.17";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0257fbb328eb3a15ed3acc498314902f00908b130209073509eec21cb7235b2b";
++    sha256 = "sha256-ea7KIDYgDWCi1skZKlbzhHASfwHqwbfvWDuNOxGRhek=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py --replace 'cachelib==0.1' 'cachelib'
+-  '';
+-
+   propagatedBuildInputs = [ six pygments pyquery cachelib appdirs keep ];
+ 
+   # author hasn't included page_cache directory (which allows tests to run without
