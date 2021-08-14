@@ -1,33 +1,44 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] catgirl: fix compiler warning, remove unneeded buildInput
-Date: Sat, 14 Aug 2021 10:38:39 +0000
-Message-ID: <133942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] catgirl: fix warnings related to flock not being defined
+Date: Sat, 14 Aug 2021 10:38:40 +0000
+Message-ID: <133942.patch.711b572d22a1@nixpkgs.nixlore.dev>
+In-Reply-To: <133942@nixpkgs.nixlore.dev>
+References: <133942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133942/commits/711b572d22a1f2dd285a86feb85781334b572948
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+There were a few complaints about this, so ppl seem to care about C
+compiler's warnings.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133942
-base-commit: e95d93663ec698cef3236e3e16b443a770353828
+ pkgs/applications/networking/irc/catgirl/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/irc/catgirl/default.nix b/pkgs/applications/networking/irc/catgirl/default.nix
+index 1bc51def0cd2..1c25d43bc105 100644
+--- a/pkgs/applications/networking/irc/catgirl/default.nix
++++ b/pkgs/applications/networking/irc/catgirl/default.nix
+@@ -1,4 +1,4 @@
+-{ ctags, fetchurl, lib, libressl, man, ncurses, pkg-config, stdenv }:
++{ ctags, fetchurl, fetchpatch, lib, libressl, man, ncurses, pkg-config, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "catgirl";
+@@ -9,6 +9,13 @@ stdenv.mkDerivation rec {
+     sha256 = "182l7yryqm1ffxqgz3i4lcnzwzpbpm2qvadddmj0xc8dh8513s0w";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://git.causal.agency/catgirl/patch/?id=3f3585d0f32e66ad5c8c6c713f315e14810230eb";
++      sha256 = "1vrgimvf007bxz8blxm3vjc7g3xwxplwxyrblnsryq54cqaw0xv3";
++    })
++  ];
++
+   nativeBuildInputs = [ ctags pkg-config ];
+   buildInputs = [ libressl man ncurses ];
+   strictDeps = true;
