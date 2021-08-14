@@ -1,46 +1,33 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python39Packages.limnoria: minor cleanups, comment that import check cannot be added
-Date: Sat, 14 Aug 2021 02:55:27 +0000
-Message-ID: <133870.patch.aec8dc33d032@nixpkgs.nixlore.dev>
-In-Reply-To: <133870@nixpkgs.nixlore.dev>
-References: <133870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38Packages.pytwitchapi: init at 2.3.2
+Date: Sat, 14 Aug 2021 03:37:44 +0000
+Message-ID: <133871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133870/commits/aec8dc33d032861924c493ba4778d5c4387354fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133871
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/limnoria/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
-index ab46ade406f8..0afd8902d956 100644
---- a/pkgs/development/python-modules/limnoria/default.nix
-+++ b/pkgs/development/python-modules/limnoria/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , isPy27
--, pkgs
-+, git
- }:
- 
- buildPythonPackage rec {
-@@ -15,11 +15,12 @@ buildPythonPackage rec {
-     sha256 = "80ca1db9648e7678f81b373dab04d06025ec6532e68a9be773ddbd159de54e4c";
-   };
- 
--  patchPhase = ''
-+  postPatch = ''
-     sed -i 's/version=version/version="${version}"/' setup.py
-   '';
--  buildInputs = [ pkgs.git ];
-+  buildInputs = [ git ];
- 
-+  # cannot be imported
-   doCheck = false;
- 
-   meta = with lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133871
+base-commit: 89309c7b5953da34404cc871ac7e3c25b53c23c2
