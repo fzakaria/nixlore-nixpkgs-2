@@ -1,38 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpg_query: 13-2.0.5 -> 13-2.0.7
-Date: Sat, 14 Aug 2021 12:10:48 +0000
-Message-ID: <134003.patch.6929f2b29b17@nixpkgs.nixlore.dev>
-In-Reply-To: <134003@nixpkgs.nixlore.dev>
-References: <134003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.05] libsndfile: 1.0.30 -> 1.0.31
+Date: Sat, 14 Aug 2021 12:17:15 +0000
+Message-ID: <134004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134003/commits/6929f2b29b1756871ca00a23e67c4bfa6f8a054e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134004
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpg_query/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-21.05`, triggered by a label in #132689.
 
-diff --git a/pkgs/development/libraries/libpg_query/default.nix b/pkgs/development/libraries/libpg_query/default.nix
-index 98f657e293d2..110a2167fd31 100644
---- a/pkgs/development/libraries/libpg_query/default.nix
-+++ b/pkgs/development/libraries/libpg_query/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libpg_query";
--  version = "13-2.0.5";
-+  version = "13-2.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "pganalyze";
-     repo = "libpg_query";
-     rev = version;
--    sha256 = "1jr95hrqmxdqvn1546x04hdhp1aq7dv7881rspar14ksz7f7382r";
-+    sha256 = "sha256-xplp7Z17NlYbXIbBdN7EWDN4numdZUBIIVg5EowFMPA=";
-   };
- 
-   nativeBuildInputs = [ which ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134004
+base-commit: d54801368ddaee1f978c52333f83cbb21550a41a
