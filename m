@@ -1,41 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-servicebus: 7.3.1 -> 7.3.2
-Date: Sat, 14 Aug 2021 04:58:00 +0000
-Message-ID: <133778.c898820040@nixpkgs.nixlore.dev>
-In-Reply-To: <133778@nixpkgs.nixlore.dev>
-References: <133778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2021.08.02 -> 2021.08.10
+Date: Sat, 14 Aug 2021 05:04:31 +0000
+Message-ID: <133762.rc688864805@nixpkgs.nixlore.dev>
+In-Reply-To: <133762.rc688487908@nixpkgs.nixlore.dev>
+References: <133762@nixpkgs.nixlore.dev> <133762.rc688487908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133778#issuecomment-898820040
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133762#discussion_r688864805
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133778` at e5b6d371 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
+> @@ -10,18 +9,20 @@
+> [...]
+> -    repo = "yt-dlp";
+> -    rev = version;
+> -    sha256 = "QEJKOZGVQNXLU8GfTbwBx2Zv3KO++ozTJcXLWxXA4hI=";
+> +  version = "2021.08.10";
+> +
+> +  src = fetchPypi {
+> +    inherit pname;
+> +    version = with lib; concatMapStringsSep "." (removePrefix "0") (with versions; [(major version) (minor version) (patch version)]);
 
-  23 packages built successfully:
+Another way would be to do
 
-- python38Packages.azure-servicebus
-- python38Packages.celery
-- python38Packages.django-raster
-- python38Packages.djmail
-- python38Packages.flower
-- python38Packages.kombu
-- python39Packages.azure-servicebus
-- python39Packages.celery
-- python39Packages.django-raster
-- python39Packages.djmail
-- python39Packages.flower
-- python39Packages.kombu
-- sourcehut.buildsrht
-- sourcehut.coresrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
+```nix
+builtins.replaceStrings [ ".0" ] [ "." ] "2020.01.01"
+```
+
+I think that should be slightly faster to compute
