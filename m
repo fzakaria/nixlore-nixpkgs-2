@@ -1,27 +1,15 @@
 From: "DavidRConnell" <DavidRConnell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neo4j: resolve compgen dependency error
-Date: Sat, 14 Aug 2021 19:27:15 +0000
-Message-ID: <130857.rc688983002@nixpkgs.nixlore.dev>
-In-Reply-To: <130857.rc688936629@nixpkgs.nixlore.dev>
-References: <130857@nixpkgs.nixlore.dev> <130857.rc688936629@nixpkgs.nixlore.dev>
+Date: Sat, 14 Aug 2021 19:28:54 +0000
+Message-ID: <130857.c898949173@nixpkgs.nixlore.dev>
+In-Reply-To: <130857@nixpkgs.nixlore.dev>
+References: <130857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130857#discussion_r688983002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130857#issuecomment-898949173
 X-GitHub-Login: DavidRConnell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
-> @@ -11,18 +11,24 @@ stdenv.mkDerivation rec {
-> [...]
-> 
->    installPhase = ''
->      mkdir -p "$out/share/neo4j"
->      cp -R * "$out/share/neo4j"
-> 
->      mkdir -p "$out/bin"
-> +    compgen_wrapper="$out/share/neo4j/bin/compgen"
-> +    cat << _EOF_ > $compgen_wrapper
-
-I'm used to having file redirects being at the end of the line and didn't even think about it. But think your way is clearer. Made the change.
+If we're updating java might as well bump to version 4. If there's a reason not to go ahead with that I can go back and change the commit to just update java.
