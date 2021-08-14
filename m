@@ -1,30 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 105: traefik-2.4.8: 1 advisory [8.1]
-Date: Sat, 14 Aug 2021 10:46:57 +0000
-Message-ID: <133978@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 105: tuxguitar-1.5.4: 1 advisory [7.5]
+Date: Sat, 14 Aug 2021 10:46:58 +0000
+Message-ID: <133979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133979
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=traefik&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=traefik+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=tuxguitar&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=tuxguitar+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-32813](https://nvd.nist.gov/vuln/detail/CVE-2021-32813) CVSSv3=8.1 (nixos-21.05)
+* [ ] [CVE-2020-14940](https://nvd.nist.gov/vuln/detail/CVE-2020-14940) CVSSv3=7.5 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-32813
+### CVE-2020-14940
 
-Traefik is an HTTP reverse proxy and load balancer. Prior to version 2.4.13, there exists a potential header vulnerability in Traefik's handling of the Connection header. Active exploitation of this issue is unlikely, as it requires that a removed header would lead to a privilege escalation, however, the Traefik team has addressed this issue to prevent any potential abuse. If one has a chain of Traefik middlewares, and one of them sets a request header, then sending a request with a certain Connection header will cause it to be removed before the request is sent. In this case, the backend does not see the request header. A patch is available in version 2.4.13. There are no known workarounds aside from upgrading.
+An issue was discovered in io/gpx/GPXDocumentReader.java in TuxGuitar 1.5.4. It uses misconfigured XML parsers, leading to XXE while loading GP6 (.gpx) and GP7 (.gp) tablature files.
 
 -----
-Scanned versions: nixos-21.05: ad6e733d633.
+Scanned versions: nixos-unstable: 4138cbd913f.
 
-Cc @kalbasit
-Cc @vdemeester
+Cc @ardumont
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133978
+GitHub: https://github.com/NixOS/nixpkgs/issues/133979
