@@ -1,29 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: add virtualHosts.<name>.listenAddresses option
-Date: Sat, 14 Aug 2021 20:22:39 +0000
-Message-ID: <134008.rc688988102@nixpkgs.nixlore.dev>
-In-Reply-To: <134008.patch.98e354074fdd@nixpkgs.nixlore.dev>
-References: <134008@nixpkgs.nixlore.dev> <134008.patch.98e354074fdd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 2021-07-16 -> 2021-08-03
+Date: Sat, 14 Aug 2021 20:25:12 +0000
+Message-ID: <134014.merged.1628972712@nixpkgs.nixlore.dev>
+In-Reply-To: <134014@nixpkgs.nixlore.dev>
+References: <134014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134008#discussion_r688988102
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134014
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix b/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix
-> @@ -47,10 +47,27 @@ in
-> [...]
-> +      type = with types; listOf str;
-> +
-> +      description = ''
-> +        Listen addresses for this virtual host.
-> +        Compared to <literal>listen</literal> this only sets the addreses
-> +        and the ports are choosen automatically.
->        '';
-> +      default = [];
-
-```suggestion
-      default = [ "*" ];
-```
+Merged into master as 72526765df7f270d6203b2b0c0936a207212e1d2.
