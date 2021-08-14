@@ -1,37 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xscreensaver: 6.00 -> 6.01
-Date: Sat, 14 Aug 2021 04:30:44 +0000
-Message-ID: <133875.patch.1f0f1f43dc53@nixpkgs.nixlore.dev>
-In-Reply-To: <133875@nixpkgs.nixlore.dev>
-References: <133875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-servicebus: 7.3.1 -> 7.3.2
+Date: Sat, 14 Aug 2021 04:58:00 +0000
+Message-ID: <133778.c898820040@nixpkgs.nixlore.dev>
+In-Reply-To: <133778@nixpkgs.nixlore.dev>
+References: <133778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133875/commits/1f0f1f43dc539d3448d781ddea2c92c0ce6c6d0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133778#issuecomment-898820040
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/xscreensaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 133778` at e5b6d371 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
-index 6b90d6f58e15..05ebdde853e8 100644
---- a/pkgs/misc/screensavers/xscreensaver/default.nix
-+++ b/pkgs/misc/screensavers/xscreensaver/default.nix
-@@ -9,12 +9,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "6.00";
-+  version = "6.01";
-   pname = "xscreensaver";
- 
-   src = fetchurl {
-     url = "https://www.jwz.org/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "WFCIl0chuCjr1x/T67AZ0b8xITPJVurJZy1h9rSddwY=";
-+    sha256 = "sha256-CFSEZl2R9gtKHe2s2UvPm3Sw+wlrztyJ/xwkUWjlRzs=";
-   };
- 
-   nativeBuildInputs = [
+  23 packages built successfully:
+
+- python38Packages.azure-servicebus
+- python38Packages.celery
+- python38Packages.django-raster
+- python38Packages.djmail
+- python38Packages.flower
+- python38Packages.kombu
+- python39Packages.azure-servicebus
+- python39Packages.celery
+- python39Packages.django-raster
+- python39Packages.djmail
+- python39Packages.flower
+- python39Packages.kombu
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
