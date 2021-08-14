@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: simplify and document wifi setup
-Date: Sat, 14 Aug 2021 20:53:38 +0000
-Message-ID: <134030.c898957648@nixpkgs.nixlore.dev>
-In-Reply-To: <134030@nixpkgs.nixlore.dev>
-References: <134030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: update ca option
+Date: Sat, 14 Aug 2021 20:55:11 +0000
+Message-ID: <133671.c898957776@nixpkgs.nixlore.dev>
+In-Reply-To: <133671@nixpkgs.nixlore.dev>
+References: <133671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134030#issuecomment-898957648
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133671#issuecomment-898957776
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the small download _did_ waste your time. :thinking:
-
-I'd hate for more people to have to go through that, even with the instructions. Are you interested in packaging a similar tui for wpa supplicant? [A script](https://github.com/Chrysostomus/wpa_tui) exist but looks unmaintained.
+Thank you so much @davidak!
