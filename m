@@ -1,150 +1,37 @@
-From: "Angus Trau" <me@angus.ws>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fragments: init at 1.5
-Date: Sat, 14 Aug 2021 12:38:32 +0000
-Message-ID: <134007.patch.1a7238dd3234@nixpkgs.nixlore.dev>
-In-Reply-To: <134007@nixpkgs.nixlore.dev>
-References: <134007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxsqlite3: 4.6.4 -> 4.7.3
+Date: Sat, 14 Aug 2021 12:38:58 +0000
+Message-ID: <133925.c898889292@nixpkgs.nixlore.dev>
+In-Reply-To: <133925@nixpkgs.nixlore.dev>
+References: <133925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134007/commits/1a7238dd323483d3929865bea8c6223ae7cad484
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133925#issuecomment-898889292
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/p2p/fragments/default.nix      | 78 +++++++++++++++++++
- .../p2p/fragments/dependency-resolution.patch | 25 ++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 105 insertions(+)
- create mode 100644 pkgs/applications/networking/p2p/fragments/default.nix
- create mode 100644 pkgs/applications/networking/p2p/fragments/dependency-resolution.patch
+Result of `nixpkgs-review pr 133925` at 98a1dcf5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/p2p/fragments/default.nix b/pkgs/applications/networking/p2p/fragments/default.nix
-new file mode 100644
-index 000000000000..721f0ca259f0
---- /dev/null
-+++ b/pkgs/applications/networking/p2p/fragments/default.nix
-@@ -0,0 +1,78 @@
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, meson
-+, vala
-+, ninja
-+, pkg-config
-+, wrapGAppsHook
-+, desktop-file-utils
-+, appstream-glib
-+, python3
-+, glib
-+, gtk3
-+, libhandy
-+, libtransmission
-+, libb64
-+, libutp
-+, miniupnpc
-+, dht
-+, libnatpmp
-+, libevent
-+, curl
-+, openssl
-+, zlib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "fragments";
-+  version = "1.5";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "World";
-+    repo = "Fragments";
-+    rev = version;
-+    sha256 = "0x1kafhlgyi65l4w67c24r8mpvasg3q3c4wlgnjc9sxvp6ki7xbn";
-+  };
-+
-+  patches = [
-+    # Fix dependency resolution
-+    ./dependency-resolution.patch
-+  ];
-+
-+  nativeBuildInputs = [
-+    meson
-+    vala
-+    ninja
-+    pkg-config
-+    wrapGAppsHook
-+    desktop-file-utils
-+    appstream-glib
-+    python3
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk3
-+    libhandy
-+    libtransmission
-+    libb64
-+    libutp
-+    miniupnpc
-+    dht
-+    libnatpmp
-+    libevent
-+    curl
-+    openssl
-+    zlib
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.gnome.org/World/Fragments";
-+    description = "A GTK3 BitTorrent Client";
-+    maintainers = with maintainers; [ angustrau ];
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/applications/networking/p2p/fragments/dependency-resolution.patch b/pkgs/applications/networking/p2p/fragments/dependency-resolution.patch
-new file mode 100644
-index 000000000000..0446bc1390c7
---- /dev/null
-+++ b/pkgs/applications/networking/p2p/fragments/dependency-resolution.patch
-@@ -0,0 +1,25 @@
-+diff --git a/meson.build b/meson.build
-+index 5030d0c..6de7a20 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -32,10 +32,11 @@ transmission_dep = declare_dependency(
-+ 				meson.get_compiler('c').find_library('dht'),
-+ 				meson.get_compiler('c').find_library('natpmp'),
-+ 				meson.get_compiler('c').find_library('event'),
-+-				meson.get_compiler('c').find_library('libcurl'),
-+-				meson.get_compiler('c').find_library('libcrypto'),
-++				meson.get_compiler('c').find_library('curl'),
-++				meson.get_compiler('c').find_library('crypto'),
-++				meson.get_compiler('c').find_library('ssl'),
-+ 				meson.get_compiler('c').find_library('libpthread'),
-+-				meson.get_compiler('c').find_library('libz'),
-++				meson.get_compiler('c').find_library('z'),
-+ 				transmission_vapi,
-+ 				transmission_lib
-+ 			])
-+@@ -45,4 +46,4 @@ subdir('data')
-+ subdir('po')
-+ subdir('src')
-+ 
-+-meson.add_install_script('build-aux/postinstall.py')
-++meson.add_install_script('python3', '../build-aux/postinstall.py')
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 77931a010802..a5f710024cf6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24577,6 +24577,8 @@ with pkgs;
- 
-   fractal = callPackage ../applications/networking/instant-messengers/fractal { };
- 
-+  fragments = callPackage ../applications/networking/p2p/fragments { };
-+
-   freecad = libsForQt5.callPackage ../applications/graphics/freecad {
-     inherit (python3Packages)
-       GitPython
+  1 package failed to build:
+
+- lenmus <https://gist.github.com/2464ace16ece7525be74eeb6e7cd44ca>
+
+  2 packages built successfully:
+
+- wxsqlite3
+- wxsqliteplus
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 133925` at 98a1dcf5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- lenmus
+- wxsqlite3
+- wxsqliteplus
