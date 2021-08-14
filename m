@@ -1,38 +1,45 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/73] sourcehut.listssrht: 0.50.7 -> 0.51.0
-Date: Sat, 14 Aug 2021 11:11:39 +0000
-Message-ID: <133984.patch.d27b3b1cb4c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/73] sourcehut.metasrht: 0.57.1 -> 0.57.2
+Date: Sat, 14 Aug 2021 11:11:40 +0000
+Message-ID: <133984.patch.e3acbd536e2a@nixpkgs.nixlore.dev>
 In-Reply-To: <133984@nixpkgs.nixlore.dev>
 References: <133984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/d27b3b1cb4c2331de9143cd31821b08c57b0cb52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/e3acbd536e2acfcac3a4eabb491ed82776294c40
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/lists.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/sourcehut/meta.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/lists.nix b/pkgs/applications/version-management/sourcehut/lists.nix
-index 3754af57f025..3490796dda01 100644
---- a/pkgs/applications/version-management/sourcehut/lists.nix
-+++ b/pkgs/applications/version-management/sourcehut/lists.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "listssrht";
--  version = "0.50.7";
-+  version = "0.51.0";
+diff --git a/pkgs/applications/version-management/sourcehut/meta.nix b/pkgs/applications/version-management/sourcehut/meta.nix
+index 128df35851ea..74a00692b6c7 100644
+--- a/pkgs/applications/version-management/sourcehut/meta.nix
++++ b/pkgs/applications/version-management/sourcehut/meta.nix
+@@ -18,19 +18,19 @@
+ , python
+ }:
+ let
+-  version = "0.57.1";
++  version = "0.57.2";
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "lists.sr.ht";
+     repo = "meta.sr.ht";
      rev = version;
--    sha256 = "sha256-dVN3WrSM8P4QiZOe8mJyQwGuG9FWKOCM2pgfchsv5MQ=";
-+    sha256 = "sha256-iywZ6G5E4AJevg/Q1LoB7JMJxBcsAnbhiND++mFy/bw=";
+-    sha256 = "sha256-s1jTEZYp6SUnJMSxA7vg9HQ0iCuIc7Z39R7FllUqf8c=";
++    sha256 = "sha256-+ksfAOuch/fLkFLYU52Ug0Hf0EoERy+oCwa9g+GKuAA=";
    };
  
-   nativeBuildInputs = srht.nativeBuildInputs;
+   buildApi = src: buildGoModule {
+     inherit src version;
+     pname = "metasrht-api";
+-    vendorSha256 = "sha256-msad6OvKQnDwkl7azNIleCqwPVdLEDolDKJduhEw25g=";
++    vendorSha256 = "sha256-vo+YbMyo/Eal7hbFxP9hwIW2cePJcGFszoDRCCzFYdM=";
+   };
+ 
+ in
