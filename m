@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "q3k" <q3k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbtools: 0.9.3 -> 0.9.4
-Date: Sat, 14 Aug 2021 15:28:55 +0000
-Message-ID: <134041.patch.88721710e3f8@nixpkgs.nixlore.dev>
-In-Reply-To: <134041@nixpkgs.nixlore.dev>
-References: <134041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 4.202 -> 4.210
+Date: Sat, 14 Aug 2021 15:31:59 +0000
+Message-ID: <134031.c898908541@nixpkgs.nixlore.dev>
+In-Reply-To: <134031@nixpkgs.nixlore.dev>
+References: <134031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134041/commits/88721710e3f89944f789ec5435104028d471af58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134031#issuecomment-898908541
+X-GitHub-Login: q3k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mdbtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 134031` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/mdbtools/default.nix b/pkgs/tools/misc/mdbtools/default.nix
-index b25a850311e3..7eb57863575f 100644
---- a/pkgs/tools/misc/mdbtools/default.nix
-+++ b/pkgs/tools/misc/mdbtools/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mdbtools";
--  version = "0.9.3";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "mdbtools";
-     repo = "mdbtools";
-     rev = "v${version}";
--    sha256 = "11cv7hh8j8akpgm1a6pp7im6iacpgx6wzcg9n9rmb41j0fgxamdf";
-+    sha256 = "sha256-Hnub8h0a3qx5cxVn1tp/IVbz9aORjGGWizD3Z4rPl2s=";
-   };
- 
-   configureFlags = [ "--disable-scrollkeeper" ];
+  1 package built:
+
+- verilator
