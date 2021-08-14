@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folly: 2021.01.25.00 -> 2021.08.02.00
-Date: Sat, 14 Aug 2021 17:23:04 +0000
-Message-ID: <134062.patch.d273ad0310fe@nixpkgs.nixlore.dev>
-In-Reply-To: <134062@nixpkgs.nixlore.dev>
-References: <134062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cbftp: init at 1173
+Date: Sat, 14 Aug 2021 17:25:50 +0000
+Message-ID: <134063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134062/commits/d273ad0310fe29e95acb8ceb12cde34dcb3e424e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134063
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34892123a4edf8479c1d93e5b0c96feacf86a6a2)
----
- pkgs/development/libraries/folly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
-index 212b656adda5..a80a5cd9f8f0 100644
---- a/pkgs/development/libraries/folly/default.nix
-+++ b/pkgs/development/libraries/folly/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (rec {
-   pname = "folly";
--  version = "2021.01.25.00";
-+  version = "2021.08.02.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "folly";
-     rev = "v${version}";
--    sha256 = "sha256-n2cpXdjPZYNjvSHBZFFn3JFwqYCFWc8qSKwet80LtJE=";
-+    sha256 = "sha256-Y2CqPlhbfC++udbbURnI9mvRZswC8kmikp1HY0qJz4k=";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134063
+base-commit: 7467002f21bc4ccdf96c01da916928bd01245820
