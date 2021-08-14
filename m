@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-common: 0.6.8 -> 0.6.9
-Date: Sat, 14 Aug 2021 23:46:47 +0000
-Message-ID: <133857.merged.1628984807@nixpkgs.nixlore.dev>
-In-Reply-To: <133857@nixpkgs.nixlore.dev>
-References: <133857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.howdoi: 2.0.16 -> 2.0.17
+Date: Sat, 14 Aug 2021 23:47:11 +0000
+Message-ID: <134044.merged.1628984831@nixpkgs.nixlore.dev>
+In-Reply-To: <134044@nixpkgs.nixlore.dev>
+References: <134044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134044
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76ee53e33f656b154b81755428636d9c7848fe35.
+Merged into master as 938ca6aa75b143ff525fb710ee3b8db9bc8edbfb.
