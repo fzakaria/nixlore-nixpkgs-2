@@ -1,36 +1,37 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bigloo 4.3h -> 4.4b
-Date: Sat, 14 Aug 2021 00:36:03 +0000
-Message-ID: <133853.patch.8b96771f4b77@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hop: 3.3.0 -> 3.4.4
+Date: Sat, 14 Aug 2021 00:36:04 +0000
+Message-ID: <133853.patch.2f4c2f207a67@nixpkgs.nixlore.dev>
 In-Reply-To: <133853@nixpkgs.nixlore.dev>
 References: <133853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133853/commits/8b96771f4b77503fe75ae7372aa87866b28d236d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133853/commits/2f4c2f207a673ec989f9711edc263cfff7fa7b99
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/bigloo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/hop/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/bigloo/default.nix b/pkgs/development/compilers/bigloo/default.nix
-index a4f4287523f4..c4fa5712ea63 100644
---- a/pkgs/development/compilers/bigloo/default.nix
-+++ b/pkgs/development/compilers/bigloo/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/compilers/hop/default.nix b/pkgs/development/compilers/hop/default.nix
+index 8e5bd6a7df03..00900b6fffe4 100644
+--- a/pkgs/development/compilers/hop/default.nix
++++ b/pkgs/development/compilers/hop/default.nix
+@@ -7,10 +7,11 @@ let bigloo-release =
+ ; in
  
  stdenv.mkDerivation rec {
-   pname = "bigloo";
--  version = "4.3h";
-+  version = "4.4b";
- 
+-  name = "hop-3.3.0";
++  pname = "hop";
++  version = "3.4.4";
    src = fetchurl {
-     url = "ftp://ftp-sop.inria.fr/indes/fp/Bigloo/bigloo-${version}.tar.gz";
--    sha256 = "0fw08096sf8ma2cncipnidnysxii0h0pc7kcqkjhkhdchknp8vig";
-+    sha256 = "sha256-oxOSJwKWmwo7PYAwmeoFrKaYdYvmvQquWXyutolc488=";
+-    url = "ftp://ftp-sop.inria.fr/indes/fp/Hop/${name}.tar.gz";
+-    sha256 = "14gf9ihmw95zdnxsqhn5jymfivpfq5cg9v0y7yjd5i7c787dncp5";
++    url = "ftp://ftp-sop.inria.fr/indes/fp/Hop/hop-${version}.tar.gz";
++    sha256 = "sha256-GzXh4HC+SFFoUi7SMqu36iYRPAJ6tMnOHd+he6n9k1I=";
    };
  
-   nativeBuildInputs = [ autoconf automake libtool ];
+   postPatch = ''
