@@ -1,32 +1,37 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] nomad_1_0: 1.0.8 -> 1.0.9
-Date: Sat, 14 Aug 2021 08:41:16 +0000
-Message-ID: <133913.patch.571e90be6e9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] go_1_15: 1.15.14 -> 1.15.15
+Date: Sat, 14 Aug 2021 08:41:17 +0000
+Message-ID: <133913.patch.9b73e938184d@nixpkgs.nixlore.dev>
 In-Reply-To: <133913@nixpkgs.nixlore.dev>
 References: <133913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133913/commits/571e90be6e9df2968ba09a19dbd323a0c292ac0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133913/commits/9b73e938184d0ab2fe518cd348f666685a7bf3a8
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6eb8281ad7426120bd7112708015777ecd912d9)
+(cherry picked from commit 1d3f4cd77fd7ce68cc80f2dd33bd678a5633af93)
 ---
- pkgs/applications/networking/cluster/nomad/1.0.nix | 4 ++--
+ pkgs/development/compilers/go/1.15.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/nomad/1.0.nix b/pkgs/applications/networking/cluster/nomad/1.0.nix
-index ac6938e4ddc0..4966c42b9a42 100644
---- a/pkgs/applications/networking/cluster/nomad/1.0.nix
-+++ b/pkgs/applications/networking/cluster/nomad/1.0.nix
-@@ -6,6 +6,6 @@
+diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
+index 40ac312a86ad..a516c39f928e 100644
+--- a/pkgs/development/compilers/go/1.15.nix
++++ b/pkgs/development/compilers/go/1.15.nix
+@@ -50,11 +50,11 @@ in
  
- callPackage ./generic.nix {
-   inherit buildGoPackage nvidia_x11 nvidiaGpuSupport;
--  version = "1.0.8";
--  sha256 = "1kjwa9lnxh5zfzijqgkp94wslkzn6kspwi42kf46vrn0qkiz39f2";
-+  version = "1.0.9";
-+  sha256 = "0ml6l5xq1310ib5zqfdwlxmsmhpc5ybd05z7pc6zgxbma1brxdv4";
- }
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.15.14";
++  version = "1.15.15";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "sha256-YKSlxI1j0KE+yohJAJtiRin/QpyLxdGmqMPE2p805wo=";
++    sha256 = "sha256-BmKuOBMzAoDV8al6LuI7vb46Wnz6YAGySphzoZoNx+w=";
+   };
+ 
+   # perl is used for testing go vet
