@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kustomize-sops: 2.5.7 -> 2.6.0
-Date: Sat, 14 Aug 2021 11:21:45 +0000
-Message-ID: <133987.patch.7ed53bb84ec3@nixpkgs.nixlore.dev>
-In-Reply-To: <133987@nixpkgs.nixlore.dev>
-References: <133987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-c: 0.8.1 -> 0.9.2
+Date: Sat, 14 Aug 2021 11:22:35 +0000
+Message-ID: <133988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133987/commits/7ed53bb84ec3feeed8b1cb8d463501349b5d7ba1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133988
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kustomize/kustomize-sops.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This fixes a build error that was originally triggered by 1d1ef50501d0dd2d30394b5e0ca1d8aec8498988.
 
-diff --git a/pkgs/development/tools/kustomize/kustomize-sops.nix b/pkgs/development/tools/kustomize/kustomize-sops.nix
-index bea8a33a43d8..51c7d3340847 100644
---- a/pkgs/development/tools/kustomize/kustomize-sops.nix
-+++ b/pkgs/development/tools/kustomize/kustomize-sops.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kustomize-sops";
--  version = "2.5.7";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "viaduct-ai";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-CtVFCpj6YZUAjeyRAPOkbd30Js1PSmzapB12SwKZisc=";
-+    sha256 = "sha256-3dSWIDPIT4crsJuaB1TDfrUzobn8RfRlFAhqMXzZbKI=";
-   };
- 
--  vendorSha256 = "sha256-kNJkSivSj8LMeXobKazLy9MCTtWzrBn99GmvaH+qIUU=";
-+  vendorSha256 = "sha256-+MVViFwaApGZZxCyTwLzIEWTZDbr7WSx7e/yGbJ309Y=";
- 
-   installPhase = ''
-     mkdir -p $out/lib/viaduct.ai/v1/ksops-exec/
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133988
+base-commit: 053acde056ecf84d968dd531a8559525aa238ea2
