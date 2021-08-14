@@ -1,27 +1,21 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neo4j: resolve compgen dependency error
-Date: Sat, 14 Aug 2021 14:43:16 +0000
-Message-ID: <130857.rc688938388@nixpkgs.nixlore.dev>
-In-Reply-To: <130857.rc688936577@nixpkgs.nixlore.dev>
-References: <130857@nixpkgs.nixlore.dev> <130857.rc688936577@nixpkgs.nixlore.dev>
+Date: Sat, 14 Aug 2021 14:45:32 +0000
+Message-ID: <130857.c898903261@nixpkgs.nixlore.dev>
+In-Reply-To: <130857@nixpkgs.nixlore.dev>
+References: <130857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130857#discussion_r688938388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130857#issuecomment-898903261
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
-> @@ -11,18 +11,24 @@ stdenv.mkDerivation rec {
-> [...]
-> +  nativeBuildInputs = [ makeWrapper bashInteractive ];
->  
->    installPhase = ''
->      mkdir -p "$out/share/neo4j"
->      cp -R * "$out/share/neo4j"
->  
->      mkdir -p "$out/bin"
-> +    compgen_wrapper="$out/share/neo4j/bin/compgen"
+Just tested and it seems the fix is working fine
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-130857/results/neo4j/bin]$ neo4j version
+neo4j 3.5.14
+```
 
-oh, everything gets copied from the $out in the step above. Nevermind then.
+I'm curious about your opinion on the file redirection after the HEREDOC . I'm fine to merge both ways.
