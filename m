@@ -1,19 +1,17 @@
-From: "jgarte" <jgarte@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-im: 0.8.1 -> 0.8.2
-Date: Sat, 14 Aug 2021 07:15:24 +0000
-Message-ID: <122895.c898857815@nixpkgs.nixlore.dev>
-In-Reply-To: <122895@nixpkgs.nixlore.dev>
-References: <122895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
+Date: Sat, 14 Aug 2021 09:34:10 +0000
+Message-ID: <123046.r730081306@nixpkgs.nixlore.dev>
+In-Reply-To: <123046@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122895#issuecomment-898857815
-X-GitHub-Login: jgarte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#pullrequestreview-730081306
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, tests were not part of the 0.8.2 release. :)
+Approved.
 
-nm
-
-On the next one.
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
