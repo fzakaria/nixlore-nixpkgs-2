@@ -1,34 +1,82 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linkerd_edge: 21.7.4 -> 21.8.2
-Date: Sat, 14 Aug 2021 01:06:30 +0000
-Message-ID: <133856.patch.3a4fa8afc3ac@nixpkgs.nixlore.dev>
-In-Reply-To: <133856@nixpkgs.nixlore.dev>
-References: <133856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] openblas: 0.3.15 -> 0.3.17
+Date: Sat, 14 Aug 2021 01:17:17 +0000
+Message-ID: <133694.c898787694@nixpkgs.nixlore.dev>
+In-Reply-To: <133694@nixpkgs.nixlore.dev>
+References: <133694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133856/commits/3a4fa8afc3ac711a7cd4357e65f77e46ede22a56
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133694#issuecomment-898787694
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/linkerd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 133694` at 6bc10e34 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
-index 1e47ccc66f52..da77ffad3afc 100644
---- a/pkgs/applications/networking/cluster/linkerd/default.nix
-+++ b/pkgs/applications/networking/cluster/linkerd/default.nix
-@@ -64,8 +64,8 @@ in
-     };
-     edge = generic {
-       channel = "edge";
--      version = "21.7.4";
--      sha256 = "sha256-yorxP4SQVV6MWlx8+8l0f7qOaF7aJ1XiPfnMqKC8m/o=";
--      vendorSha256 = "sha256-2ZDsBiIV9ng8P0cDURbqDqMTxFKUFcBxHsPGWp5WjPo=";
-+      version = "21.8.2";
-+      sha256 = "sha256-jMYJ/mLWvuje4ZRuRbzMaqhz8kyn1bYGITJxkyw5Fyg=";
-+      vendorSha256 = "sha256-18QB2GOxHfnP4GQaF0aohY5kEOg0xN/c+Sp33Ww/1uQ=";
-     };
-   }
+  45 packages marked as broken and skipped:
+
+- blastem
+- cassandra_2_1
+- cassandra_2_2
+- curaByDagoma
+- cura_stable
+- displaycal
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- googleearth-pro
+- grass
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- hplipWithPlugin_3_16_11
+- hplip_3_16_11
+- impressive
+- invoice2data
+- julia
+- julia-lts
+- julia_10
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+- loxodo
+- metamorphose2
+- ocropus
+- odpdown
+- opentsdb
+- pig
+- plover.stable
+- rainbowstream
+- scribus
+- scyther
+- spark
+- termplay
+- torchat
+- unifi-video
+- volatility
+- winpdb
+
+  3912 packages skipped due to time constraints:
+
+- DisnixWebService
+- MACS2
+- MIDIVisualizer
+- R
+- abcl
+- actdiag (python39Packages.actdiag)
+- adafruit-ampy
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aiodnsbrute
+- ...
+
+  2 packages built successfully:
+
+- openblas
+- openblasCompat
