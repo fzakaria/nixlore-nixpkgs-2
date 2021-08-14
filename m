@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zd1211-firmware: less fixed-output derivation
-Date: Sat, 14 Aug 2021 23:15:09 +0000
-Message-ID: <133920.merged.1628982909@nixpkgs.nixlore.dev>
-In-Reply-To: <133920@nixpkgs.nixlore.dev>
-References: <133920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.howdoi: 2.0.16 -> 2.0.17
+Date: Sat, 14 Aug 2021 23:20:33 +0000
+Message-ID: <134044.c898970036@nixpkgs.nixlore.dev>
+In-Reply-To: <134044@nixpkgs.nixlore.dev>
+References: <134044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133920
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134044#issuecomment-898970036
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba3592ab96b4b220d5440f774e47a8f75902ef8e.
+Result of `nixpkgs-review pr 134044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.howdoi
+- python39Packages.howdoi
