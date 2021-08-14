@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 105: mosquitto-2.0.10: 2 advisories [7.5]
+Subject: Vulnerability roundup 105: mosquitto-2.0.11: 1 advisory [7.5]
 Date: Sat, 14 Aug 2021 10:41:16 +0000
-Message-ID: <133964@nixpkgs.nixlore.dev>
+Message-ID: <133965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133965
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,8 +12,7 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=mosquitto&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mosquitto+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-34432](https://nvd.nist.gov/vuln/detail/CVE-2021-34432) CVSSv3=7.5 (nixos-21.05)
-* [ ] [CVE-2021-34431](https://nvd.nist.gov/vuln/detail/CVE-2021-34431) CVSSv3=6.5 (nixos-21.05)
+* [ ] [CVE-2021-34432](https://nvd.nist.gov/vuln/detail/CVE-2021-34432) CVSSv3=7.5 (nixos-unstable)
 
 ## CVE details
 
@@ -21,14 +20,10 @@ Content-Transfer-Encoding: 8bit
 
 In Eclipse Mosquitto versions 2.07 and earlier, the server will crash if the client tries to send a PUBLISH packet with topic length = 0.
 
-### CVE-2021-34431
-
-In Eclipse Mosquitto version 1.6 to 2.0.10, if an authenticated client that had connected with MQTT v5 sent a crafted CONNECT message to the broker a memory leak would occur, which could be used to provide a DoS attack against the broker.
-
 -----
-Scanned versions: nixos-21.05: ad6e733d633.
+Scanned versions: nixos-unstable: 4138cbd913f.
 
 Cc @peterhoeg
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133964
+GitHub: https://github.com/NixOS/nixpkgs/issues/133965
