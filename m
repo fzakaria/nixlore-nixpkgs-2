@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-21.05] libsndfile: 1.0.30 -> 1.0.31
-Date: Sat, 14 Aug 2021 12:17:15 +0000
-Message-ID: <134004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsndfile: 1.0.30 -> 1.0.31
+Date: Sat, 14 Aug 2021 12:17:16 +0000
+Message-ID: <134004.patch.c39b79e04793@nixpkgs.nixlore.dev>
+In-Reply-To: <134004@nixpkgs.nixlore.dev>
+References: <134004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134004/commits/c39b79e047934fd304a1e8370cece13541413d4b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-21.05`, triggered by a label in #132689.
+Fixes CVE-2021-3246.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+https://github.com/libsndfile/libsndfile/releases/tag/1.0.31
+(cherry picked from commit 88c53421a729c9a3030c8e43f91844d5f1f2d146)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134004
-base-commit: d54801368ddaee1f978c52333f83cbb21550a41a
+ pkgs/development/libraries/libsndfile/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsndfile/default.nix b/pkgs/development/libraries/libsndfile/default.nix
+index 61e6d9cd7652..dbe108f586f4 100644
+--- a/pkgs/development/libraries/libsndfile/default.nix
++++ b/pkgs/development/libraries/libsndfile/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libsndfile";
+-  version = "1.0.30";
++  version = "1.0.31";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1rh79y4s4m2wcm2kahmzs2kijpdpayif2gyca6m71f3k7jbhgcwa";
++    rev = version;
++    sha256 = "1alba3iv8i7i2jb5fd6q5s7j9bcj48sf28nfjd3qigz2n2is5jl2";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook autogen pkg-config python3 ];
