@@ -1,40 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mockgen: 1.5.0 -> 1.6.0
-Date: Sat, 14 Aug 2021 16:15:53 +0000
-Message-ID: <134047.patch.dea2995b5ddd@nixpkgs.nixlore.dev>
-In-Reply-To: <134047@nixpkgs.nixlore.dev>
-References: <134047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib-ng: 2.0.2 -> 2.0.5
+Date: Sat, 14 Aug 2021 16:17:00 +0000
+Message-ID: <134016.r730117726@nixpkgs.nixlore.dev>
+In-Reply-To: <134016@nixpkgs.nixlore.dev>
+References: <134016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134047/commits/dea2995b5dddc360a69a884f43b1c3da845d9fb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134016#pullrequestreview-730117726
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mockgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/mockgen/default.nix b/pkgs/development/tools/mockgen/default.nix
-index 06004b9f779a..af3e21afc914 100644
---- a/pkgs/development/tools/mockgen/default.nix
-+++ b/pkgs/development/tools/mockgen/default.nix
-@@ -1,14 +1,14 @@
- { buildGoModule, lib, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "mockgen";
--  version = "1.5.0";
-+  version = "1.6.0";
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "mock";
-     rev = "v${version}";
--    sha256 = "sha256-YSPfe8/Ra72qk12+T78mTppvkag0Hw6O7WNyfhG4h4o=";
-+    sha256 = "sha256-5Kp7oTmd8kqUN+rzm9cLqp9nb3jZdQyltGGQDiRSWcE=";
-   };
--  vendorSha256 = "sha256-cL4a7iOSeaQiG6YO0im9bXxklCL1oyKhEDmB1BtEmEw=";
-+  vendorSha256 = "sha256-5gkrn+OxbNN8J1lbgbxM8jACtKA7t07sbfJ7gVJWpJM=";
- 
-   doCheck = false;
- 
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
