@@ -1,19 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prosody lacks ACME integration, requiring manual reload to avoid expired certificates
-Date: Sat, 14 Aug 2021 11:44:38 +0000
-Message-ID: <133904.c898883711@nixpkgs.nixlore.dev>
-In-Reply-To: <133904@nixpkgs.nixlore.dev>
-References: <133904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: Improve platform checkboxes
+Date: Sat, 14 Aug 2021 11:45:59 +0000
+Message-ID: <133995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133904#issuecomment-898883711
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133995
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also explicitly adding the dependency to the systemd service, as you currently do.
+Building with sandboxing is the standard now, and having this line merely confuses newcomers to Nixpkgs.
+See for example #132944.
+This person most likely didn't understand what the line means.
 
-I'm personally not in favor of having prosody triggering the ACME certificate generation. I prefer having an explicit let's encrypt configuration. In my experience, this kind of NixOS magic often backfires.
-
-However, I have no objections about adding a `managedByACME` or `acmeCert` boolean option to `sslOpts`, set to true when the host (or the vhost) ssl cert is supposed to be managed by the let's encrypt module. We'd then fold over the vhosts and introduce the ACME systemd target dependency when needed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133995
+base-commit: 456481aa3dd633038c86635f3bcf83d339254119
