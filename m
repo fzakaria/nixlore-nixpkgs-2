@@ -1,33 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] homebank: switch to pname + version
-Date: Sat, 14 Aug 2021 23:53:50 +0000
-Message-ID: <134079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] homebank: switch to pname + version
+Date: Sat, 14 Aug 2021 23:53:51 +0000
+Message-ID: <134079.patch.4591156e7052@nixpkgs.nixlore.dev>
+In-Reply-To: <134079@nixpkgs.nixlore.dev>
+References: <134079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134079/commits/4591156e7052da0576f5cf70ff64c8bf826eb6eb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134079
-base-commit: 12dc0a6072050152e3f9e8732103686b209dd651
+ pkgs/applications/office/homebank/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/office/homebank/default.nix b/pkgs/applications/office/homebank/default.nix
+index acef5578d670..54e09783dbef 100644
+--- a/pkgs/applications/office/homebank/default.nix
++++ b/pkgs/applications/office/homebank/default.nix
+@@ -2,15 +2,15 @@
+ , libsoup, gnome }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "homebank-5.5.3";
++  pname = "homebank";
++  version = "5.5.3";
+   src = fetchurl {
+-    url = "http://homebank.free.fr/public/${name}.tar.gz";
++    url = "http://homebank.free.fr/public/homebank-${version}.tar.gz";
+     sha256 = "sha256-BzYHkYqWEAh3kfNvWecNEmH+6OThFGpc/VhxodLZEJM=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+-  buildInputs = [ gtk libofx intltool libsoup
+-    gnome.adwaita-icon-theme ];
++  buildInputs = [ gtk libofx intltool libsoup gnome.adwaita-icon-theme ];
+ 
+   meta = with lib; {
+     description = "Free, easy, personal accounting for everyone";
