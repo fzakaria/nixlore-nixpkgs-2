@@ -1,38 +1,21 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klayout: 0.26.10 -> 0.27.3
-Date: Sat, 14 Aug 2021 15:03:00 +0000
-Message-ID: <134036.patch.452201c4596c@nixpkgs.nixlore.dev>
-In-Reply-To: <134036@nixpkgs.nixlore.dev>
-References: <134036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: fix plenary rockspec
+Date: Sat, 14 Aug 2021 15:03:14 +0000
+Message-ID: <133785.c898905250@nixpkgs.nixlore.dev>
+In-Reply-To: <133785@nixpkgs.nixlore.dev>
+References: <133785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134036/commits/452201c4596c4e514b2da8917853449600275b21
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133785#issuecomment-898905250
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/klayout/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/klayout/default.nix b/pkgs/applications/misc/klayout/default.nix
-index d1326848d2d6..2d75a9da818d 100644
---- a/pkgs/applications/misc/klayout/default.nix
-+++ b/pkgs/applications/misc/klayout/default.nix
-@@ -5,13 +5,13 @@
- 
- mkDerivation rec {
-   pname = "klayout";
--  version = "0.26.10";
-+  version = "0.27.3";
- 
-   src = fetchFromGitHub {
-     owner = "KLayout";
-     repo = "klayout";
-     rev = "v${version}";
--    sha256 = "sha256-h2jCmLZ2pRlK8VblQosBX0ZcoHDnn4oYeSqzA3y1Tzg=";
-+    sha256 = "sha256-6g/QoR16rhUfxhH4JxL6EERcoPVG/6MOxUlo6K/WoE0=";
-   };
- 
-   postPatch = ''
+@NickHU Hmm that's odd because my change should exactly do that, i.e. sync
+the rockspec and the git checkout. Have you tried out my change or is it
+just a feeling that it doesn't work? I'm asking because I have a very
+similar change in my overlay (
+https://github.com/michaeladler/nur-packages/blob/master/pkgs/lua-modules/default.nix)
+and it works like a charm. I can't try it myself at the moment because I
+don't have access to my computer right now :)
