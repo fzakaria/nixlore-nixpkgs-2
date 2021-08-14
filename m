@@ -1,43 +1,39 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.aws-lambda-builders: 1.4.0 -> 1.5.0
-Date: Sat, 14 Aug 2021 02:16:26 +0000
-Message-ID: <133727.c898797391@nixpkgs.nixlore.dev>
-In-Reply-To: <133727@nixpkgs.nixlore.dev>
-References: <133727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass2csv: init at 0.3.1
+Date: Sat, 14 Aug 2021 02:18:22 +0000
+Message-ID: <133824.c898797711@nixpkgs.nixlore.dev>
+In-Reply-To: <133824@nixpkgs.nixlore.dev>
+References: <133824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133727#issuecomment-898797391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133824#issuecomment-898797711
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133727` at f6a2934f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 133824` at 12907bc6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built successfully:
 
-- aws-sam-cli <https://gist.github.com/d29288be47c7cbf589dcf6ab77377e59>
+- pass2csv
 
-  2 packages built successfully:
+  1 suggestion:
 
-- python38Packages.aws-lambda-builders
-- python39Packages.aws-lambda-builders
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
+Near pkgs/applications/misc/pass2csv/default.nix:22:0:
+```
+   |
+22 |     description = "Export pass(1), \"the standard unix password manager\", to CSV";
+   | ^
+```
 --------
 
-Result of `nixpkgs-review pr 133727` at f6a2934f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 133824` at af17c7a0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built successfully:
 
-- aws-sam-cli <https://gist.github.com/7722d9ee571bb819a977a4a5cc785a0c>
-
-  2 packages built successfully:
-
-- python38Packages.aws-lambda-builders
-- python39Packages.aws-lambda-builders
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- pass2csv
