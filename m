@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xrandr-invert-colors: 0.01 -> 0.02
-Date: Sat, 14 Aug 2021 09:33:42 +0000
-Message-ID: <133924.patch.6b33a5e4b292@nixpkgs.nixlore.dev>
-In-Reply-To: <133924@nixpkgs.nixlore.dev>
-References: <133924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution-data-server: 3.40.3 -> 3.40.4
+Date: Sat, 14 Aug 2021 09:38:13 +0000
+Message-ID: <133899.r730081561@nixpkgs.nixlore.dev>
+In-Reply-To: <133899@nixpkgs.nixlore.dev>
+References: <133899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133924/commits/6b33a5e4b2925386b682eb6f1612a11daad154c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133899#pullrequestreview-730081561
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xrandr-invert-colors/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/xrandr-invert-colors/default.nix b/pkgs/applications/misc/xrandr-invert-colors/default.nix
-index f1a0f7b5ba1d..988bf29f2910 100644
---- a/pkgs/applications/misc/xrandr-invert-colors/default.nix
-+++ b/pkgs/applications/misc/xrandr-invert-colors/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, lib, stdenv, libXrandr}:
- 
- stdenv.mkDerivation rec {
--  version = "0.01";
-+  version = "0.02";
-   pname = "xrandr-invert-colors";
-   src = fetchurl {
-     url = "https://github.com/zoltanp/xrandr-invert-colors/archive/v${version}.tar.gz";
--    sha256 = "1z4hxn56rlflvqanb8ncqa1xqawnda85b1b37w6r2iqs8rw52d75";
-+    sha256 = "sha256-7rIiBV9zbiLzu5RO5legHfGiqUSU2BuwqOc1dX/7ozA=";
-   };
- 
-   buildInputs = [ libXrandr ];
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/evolution-data-server/3.40/evolution-data-server-3.40.4.news) look okay:
+
+> Evolution-Data-Server 3.40.4 2021-08-13
+> ---------------------------------------
+>
+> Bug Fixes:
+> 	I#346 <https://gitlab.gnome.org/GNOME/evolution-data-server/issues/346> - Camel: "Pipe to program" filter does not work (Milan Crha)
+> 	M!74 <https://gitlab.gnome.org/GNOME/evolution-data-server/merge_requests/74> - LDAP: Don't force LDAPS port to 636 (Christoph Ruegge)
+>
+> Miscellaneous:
+> 	CamelMimeFilterToHTML: Speed up read of long lines (Milan Crha)
+> 	CamelMimeFilterToHTML: Correct filtering of text without new line at the end (Milan Crha)
+> 	alarm-notify: Focus window on status icon click when shown (Milan Crha)
+> 	ESoupSession: Let it understand GSSAPI authentication method (Milan Crha)
+>
+> Translations:
+> 	Marek Černocký (cs)
+> 	Quentin PAGÈS (oc)
+>
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
