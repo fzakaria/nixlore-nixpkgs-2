@@ -1,33 +1,46 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_git: 2021-07-16 -> 2021-08-03
-Date: Sat, 14 Aug 2021 13:17:04 +0000
-Message-ID: <134014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_git: 2021-07-16 -> 2021-08-03
+Date: Sat, 14 Aug 2021 13:17:05 +0000
+Message-ID: <134014.patch.50fb63e197ab@nixpkgs.nixlore.dev>
+In-Reply-To: <134014@nixpkgs.nixlore.dev>
+References: <134014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134014/commits/50fb63e197abbb8bad465971ce38ca24926b173e
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134014
-base-commit: e3bea284ff1189afd99ea70b14214364233b32cd
+ pkgs/development/compilers/llvm/git/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
+index 35be7eb03c93..5ef24f8f45b1 100644
+--- a/pkgs/development/compilers/llvm/git/default.nix
++++ b/pkgs/development/compilers/llvm/git/default.nix
+@@ -18,11 +18,11 @@
+ }:
+ 
+ let
+-  release_version = "13.0.0";
++  release_version = "14.0.0";
+   candidate = ""; # empty or "rcN"
+   dash-candidate = lib.optionalString (candidate != "") "-${candidate}";
+-  rev = "f98ed74f6910f8b09e77497aeb30c860c433610d"; # When using a Git commit
+-  rev-version = "unstable-2021-07-16"; # When using a Git commit
++  rev = "7d9d926a1861e2f6876943d47f297e2a08a57392"; # When using a Git commit
++  rev-version = "unstable-2021-08-03"; # When using a Git commit
+   version = if rev != "" then rev-version else "${release_version}${dash-candidate}";
+   targetConfig = stdenv.targetPlatform.config;
+ 
+@@ -30,7 +30,7 @@ let
+     owner = "llvm";
+     repo = "llvm-project";
+     rev = if rev != "" then rev else "llvmorg-${version}";
+-    sha256 = "1dp0n3rpg60xr321mvn2gi268pfcs6ii4nnwgsi2lix0di4h3ccb";
++    sha256 = "0v9jk49raazy5vhccagnmf6c3cxjv56rwg3670k9x9snihx2782r";
+   };
+ 
+   llvm_meta = {
