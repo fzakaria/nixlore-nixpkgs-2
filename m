@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vassal: 3.5.3 -> 3.5.8
-Date: Sat, 14 Aug 2021 17:12:13 +0000
-Message-ID: <134061.patch.5c91293cdfe5@nixpkgs.nixlore.dev>
-In-Reply-To: <134061@nixpkgs.nixlore.dev>
-References: <134061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ulauncher: 5.9.0 -> 5.11.0
+Date: Sat, 14 Aug 2021 17:15:43 +0000
+Message-ID: <134056.c898932381@nixpkgs.nixlore.dev>
+In-Reply-To: <134056@nixpkgs.nixlore.dev>
+References: <134056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134061/commits/5c91293cdfe59f3c708d52a82bc812b9ccbf6e93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134056#issuecomment-898932381
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/vassal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/vassal/default.nix b/pkgs/games/vassal/default.nix
-index e1fc19fa05b2..1a08fbb4dd0b 100644
---- a/pkgs/games/vassal/default.nix
-+++ b/pkgs/games/vassal/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "VASSAL";
--  version = "3.5.3";
-+  version = "3.5.8";
- 
-   src = fetchzip {
-     url = "https://github.com/vassalengine/vassal/releases/download/${version}/${pname}-${version}-linux.tar.bz2";
--    sha256 = "sha256-r48k4Un623uYsYcdF5UAH6w/uIdgWz8WQ75BiwrApkA=";
-+    sha256 = "sha256-IJ3p7+0fs/2dCbE1BOb2580upR9W/1R2/e3xmkAsJ+M=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+may no longer need libappindicator in dependencies https://aur.archlinux.org/cgit/aur.git/commit/?h=ulauncher&id=97c537776d84a81f0ec0d38ea7125ea29f084a06
