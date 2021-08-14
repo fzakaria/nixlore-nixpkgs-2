@@ -1,29 +1,31 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 105: djv-2.0.8-unstable-2021-07-31: 1 advisory [9.8]
-Date: Sat, 14 Aug 2021 10:41:01 +0000
-Message-ID: <133950@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 105: fail2ban-0.11.2: 1 advisory [8.1]
+Date: Sat, 14 Aug 2021 10:41:02 +0000
+Message-ID: <133951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133951
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=djv&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=djv+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=fail2ban&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=fail2ban+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-28464](https://nvd.nist.gov/vuln/detail/CVE-2020-28464) CVSSv3=9.8 (nixos-unstable)
+* [ ] [CVE-2021-32749](https://nvd.nist.gov/vuln/detail/CVE-2021-32749) CVSSv3=8.1 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2020-28464
+### CVE-2021-32749
 
-This affects the package djv before 2.1.4. By controlling the schema file, an attacker can run arbitrary JavaScript code on the victim machine.
+fail2ban is a daemon to ban hosts that cause multiple authentication errors. In versions 0.9.7 and prior, 0.10.0 through 0.10.6, and 0.11.0 through 0.11.2, there is a vulnerability that leads to possible remote code execution in the mailing action mail-whois. Command `mail` from mailutils package used in mail actions like `mail-whois` can execute command if unescaped sequences (`\n~`) are available in "foreign" input (for instance in whois output). To exploit the vulnerability, an attacker would need to insert malicious characters into the response sent by the whois server, either via a MITM attack or by taking over a whois server. The issue is patched in versions 0.10.7 and 0.11.3. As a workaround, one may avoid the usage of action `mail-whois` or patch the vulnerability manually.
 
 -----
 Scanned versions: nixos-unstable: 4138cbd913f.
 
-Cc @blitz
+Cc @edolstra
+Cc @fpletz
+Cc @lovek323
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133950
+GitHub: https://github.com/NixOS/nixpkgs/issues/133951
