@@ -1,35 +1,42 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "Julius de Bruijn" <julius+github@nauk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pscale: 0.63.0 -> 0.65.0
-Date: Sat, 14 Aug 2021 08:18:11 +0000
-Message-ID: <133907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pscale: 0.63.0 -> 0.65.0
+Date: Sat, 14 Aug 2021 08:18:12 +0000
+Message-ID: <133907.patch.8a1fe40b2ec8@nixpkgs.nixlore.dev>
+In-Reply-To: <133907@nixpkgs.nixlore.dev>
+References: <133907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133907/commits/8a1fe40b2ec81eb922123164494eeb43d51f530b
 X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This time a bit larger update from the PlanetScale folks, so pushing it here too.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133907
-base-commit: c580b69c108d61e6dd95d08f4d636458001cc9f4
+ pkgs/development/tools/pscale/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/pscale/default.nix b/pkgs/development/tools/pscale/default.nix
+index 657b1965012e..477827b75a14 100644
+--- a/pkgs/development/tools/pscale/default.nix
++++ b/pkgs/development/tools/pscale/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "pscale";
+-  version = "0.63.0";
++  version = "0.65.0";
+ 
+   src = fetchFromGitHub {
+     owner = "planetscale";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "sha256-LYVR8vcMS6ErYH4sGRi1JT9E4ElYe5mloc3C1TudzSE=";
++    sha256 = "sha256-RIyxO2nTysJLdYQvlmhZpS8R2kkwN+XeTlk4Ocbk9C8=";
+   };
+ 
+-  vendorSha256 = "sha256-3LuzdvwLYSL7HaGbKDfrqBz2FV2yr6YUdI5kXXiIvbU=";
++  vendorSha256 = "sha256-8zgWM5e+aKggGbLoL/Fmy7AuALVlLa74eHBxNGjTSy4=";
+ 
+   meta = with lib; {
+     homepage = "https://www.planetscale.com/";
