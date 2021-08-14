@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.authlib: 0.15.3 -> 0.15.4
-Date: Sat, 14 Aug 2021 14:03:01 +0000
-Message-ID: <133718.merged.1628949781@nixpkgs.nixlore.dev>
-In-Reply-To: <133718@nixpkgs.nixlore.dev>
-References: <133718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/formats: fix #133802
+Date: Sat, 14 Aug 2021 14:04:27 +0000
+Message-ID: <133807.c898898688@nixpkgs.nixlore.dev>
+In-Reply-To: <133807@nixpkgs.nixlore.dev>
+References: <133807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133718
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133807#issuecomment-898898688
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3ed5d49c3651740c19f14fbaa19e9623cf2defe.
+@mohe2015 for real IDK, I've seen some examples that use literal or custom YAML generations not relying on this function.
+
+Maybe it can even generate but what kind of derivation rely on YAML generators? Configuration generators like home-manager, this can lead to a lot of derivations being rebuild but it should be only simple stuff on top of the tree.
