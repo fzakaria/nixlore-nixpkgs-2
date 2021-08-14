@@ -1,26 +1,50 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlog: 2.0.20 -> 2.0.23
-Date: Sat, 14 Aug 2021 23:54:09 +0000
-Message-ID: <133910.rc689005987@nixpkgs.nixlore.dev>
-In-Reply-To: <133910.patch.94f1a5d95093@nixpkgs.nixlore.dev>
-References: <133910@nixpkgs.nixlore.dev> <133910.patch.94f1a5d95093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/formats: fix #133802
+Date: Sat, 14 Aug 2021 23:58:31 +0000
+Message-ID: <133807.rc689006308@nixpkgs.nixlore.dev>
+In-Reply-To: <133807.rc689004657@nixpkgs.nixlore.dev>
+References: <133807@nixpkgs.nixlore.dev> <133807.rc689004657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133910#discussion_r689005987
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133807#discussion_r689006308
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/xlog/default.nix b/pkgs/applications/radio/xlog/default.nix
-> @@ -1,11 +1,11 @@
->  { lib, stdenv, fetchurl, glib, gtk2, pkg-config, hamlib }:
->  stdenv.mkDerivation rec {
->    pname = "xlog";
-> -  version = "2.0.20";
-> +  version = "2.0.23";
->  
->    src = fetchurl {
->      url = "https://download.savannah.gnu.org/releases/xlog/${pname}-${version}.tar.gz";
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -48,13 +48,19 @@ rec {
+> [...]
+>          description = "YAML value";
+>        };
+> +      generate = name: value: pkgs.runCommandNoCC name {
+> +        nativeBuildInputs = [ pkgs.yq ];
+> +        value = builtins.toJSON value;
+> +        passAsFile = [ "value" ];
+> +      } ''
+> +        yq --yaml-output '.' "$valuePath" > $out
 
-This should be in the mirror style.
+The closures overlap though. I get
+
+146499536 bytes for yq + remarshal
+129094960 bytes for remarshal, so
+17404576 bytes extra for adding yq or
+~17 MB
+
+That doesn't seem as bad.
+I don't have a kvconv in my nixpkgs, so I can't determine the overlap.
+
+`nix path-info` doesn't give you a total so I've used my `closure-size` script. You can feed it store paths as arguments.
+
+```
+#!/usr/bin/env bash
+nix-store -qR "$@" \
+  | ( t=0;
+      while read D; do
+         s=$(nix-store -q --size $D);
+         printf "%10s %s\n" $s $D; t=$[t+s];
+      done;
+      printf "%10s %s\n" $t total;
+    ) \
+  | sort -n
+```
