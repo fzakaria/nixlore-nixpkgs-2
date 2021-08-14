@@ -1,47 +1,38 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/73] sourcehut.gitsrht: 0.73.4 -> 0.73.6
+Subject: [PATCH 1/1] xmenu: 4.5.4 -> 4.5.5
 Date: Sat, 14 Aug 2021 11:11:12 +0000
-Message-ID: <133984.patch.9bad92753a86@nixpkgs.nixlore.dev>
-In-Reply-To: <133984@nixpkgs.nixlore.dev>
-References: <133984@nixpkgs.nixlore.dev>
+Message-ID: <133985.patch.19e8ed09d33d@nixpkgs.nixlore.dev>
+In-Reply-To: <133985@nixpkgs.nixlore.dev>
+References: <133985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/9bad92753a86a418eb7e1c534559b5fc5491597e
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133985/commits/19e8ed09d33da0682876dc71c7e3d27897712d40
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/git.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/xmenu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
-index 7795b489cf1d..21898faf8577 100644
---- a/pkgs/applications/version-management/sourcehut/git.nix
-+++ b/pkgs/applications/version-management/sourcehut/git.nix
-@@ -9,13 +9,13 @@
- , srht-keys
- }:
- let
--  version = "0.73.4";
-+  version = "0.73.6";
+diff --git a/pkgs/applications/misc/xmenu/default.nix b/pkgs/applications/misc/xmenu/default.nix
+index c6a37caf34da..9fe7ddf70b6b 100644
+--- a/pkgs/applications/misc/xmenu/default.nix
++++ b/pkgs/applications/misc/xmenu/default.nix
+@@ -2,13 +2,13 @@
  
-   src = fetchFromSourcehut {
-     owner = "~sircmpwn";
-     repo = "git.sr.ht";
-     rev = version;
--    sha256 = "sha256-MxmMneK5RKA9EQMHGGUjmjQUybHV3xaxFetzlaLAf+E=";
-+    sha256 = "sha256-9WdeHXmyX5K/ldaE9AbSWTRlsrSDuKtm8QhthEHfmuU=";
+ stdenv.mkDerivation rec {
+   pname = "xmenu";
+-  version = "4.5.4";
++  version = "4.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "phillbush";
+     repo = "xmenu";
+     rev = "v${version}";
+-    sha256 = "1dy3aqqczs7d3f8rf6h7xssgr3881g8m5y4waskizjy9z7chs64q";
++    sha256 = "sha256-Gg4hSBBVBOB/wlY44C5bJOuOnLoA/tPvcNZamXae/WE=";
    };
  
-   gitsrht-shell = buildGoModule {
-@@ -79,7 +79,7 @@ let
-     inherit src version;
-     sourceRoot = "source/gitsrht-update-hook";
-     pname = "gitsrht-update-hook";
--    vendorSha256 = "sha256-QWd4i9qnnKbgO4qdFwZI3wlcsSurCh2ydhLYEyEZyK8=";
-+    vendorSha256 = "sha256-L/tGwbBSwhtGhHcinCK/0lsp1ffXjiHXCmGgsY9s2Nc=";
- 
-     # What follows is only to update go-redis
-     # and thus also using a patched srht-keys.
+   buildInputs = [ imlib2 libX11 libXft libXinerama ];
