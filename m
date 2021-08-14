@@ -1,99 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.debian: 0.1.39 -> 0.1.40
-Date: Sat, 14 Aug 2021 01:25:17 +0000
-Message-ID: <133811.c898788580@nixpkgs.nixlore.dev>
-In-Reply-To: <133811@nixpkgs.nixlore.dev>
-References: <133811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linode-cli: 5.5.2 -> 5.6.0
+Date: Sat, 14 Aug 2021 01:26:32 +0000
+Message-ID: <133859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133811#issuecomment-898788580
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133859
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133811` at a08f65b1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+linode-cli: 5.5.2 -> 5.6.0
 
-  5 packages built successfully:
+###### Motivation for this change
 
-- diffoscope
-- diffoscopeMinimal
-- python38Packages.debian
-- python39Packages.debian
-- reuse
+###### Things done
 
-  3 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/debian/default.nix:19:0:
-```
-   |
-19 |     description = "Debian package related modules";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/debian/default.nix:18:3:
-```
-   |
-18 |   meta = {
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/debian/default.nix:20:5:
-```
-   |
-20 |     license = lib.licenses.gpl2;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 133811` at a08f65b1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- diffoscopeMinimal
-- python38Packages.debian
-- python39Packages.debian
-- reuse
-
-  3 suggestions:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/debian/default.nix:19:0:
-```
-   |
-19 |     description = "Debian package related modules";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/debian/default.nix:18:3:
-```
-   |
-18 |   meta = {
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/debian/default.nix:20:5:
-```
-   |
-20 |     license = lib.licenses.gpl2;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133859
+base-commit: 699928550a9c4d8bc8b6b2092acb905cb6d560b8
