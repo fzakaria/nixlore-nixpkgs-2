@@ -1,29 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NetForceExplorer" <NetForceExplorer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbftp: init at 1173
-Date: Sat, 14 Aug 2021 23:43:20 +0000
-Message-ID: <134063.rc689005226@nixpkgs.nixlore.dev>
-In-Reply-To: <134063.patch.be5a10a11e8d@nixpkgs.nixlore.dev>
-References: <134063@nixpkgs.nixlore.dev> <134063.patch.be5a10a11e8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Grace is a WYSIWYG 2D plotting tool for the X Window System and M*tif.
+Date: Sat, 14 Aug 2021 23:46:06 +0000
+Message-ID: <134067.rc689005360@nixpkgs.nixlore.dev>
+In-Reply-To: <134067.rc688995386@nixpkgs.nixlore.dev>
+References: <134067@nixpkgs.nixlore.dev> <134067.rc688995386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134063#discussion_r689005226
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134067#discussion_r689005360
+X-GitHub-Login: NetForceExplorer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/cbftp/default.nix b/pkgs/tools/networking/cbftp/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/tools/graphics/grace/default.nix b/pkgs/tools/graphics/grace/default.nix
+> @@ -0,0 +1,74 @@
 > [...]
-> +}:
+> +        ./configure --enable-grace-home=$out \
+> +                    --prefix=$out \
+> +                    --disable-debug \
+> +                    --with-bundled-t1lib=yes
+> +    '';
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "cbftp";
-> +  version = "1173";
-> +
-> +  src = fetchurl {
-> +    url = "https://cbftp.eu/${pname}-r${version}.tar.gz";
+> +    buildPhase = ''
+> +        NIX_CFLAGS_COMPILE="-Wno-implicit-function-declaration -Wno-format-security $NIX_CFLAGS_COMPILE"
 
-```suggestion
-    url = "https://cbftp.eu/cbftp-r${version}.tar.gz";
-```
+Performing further error checking, we can ignore -Wno-implicit-function-declaration. The crashing binary is only produced if clang is used.  But the -Wno-format-security is still necessary for a successful build due to the format strings. I deleted the build phase overwrite but what is the preferred way of setting of setting cflags?
+
+Now I use:
+`NIX_CFLAGS_COMPILE=-Wno-format-security `
+
+Thank you for your patience.
