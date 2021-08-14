@@ -1,35 +1,35 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add isMachO helper function
-Date: Sat, 14 Aug 2021 00:03:48 +0000
-Message-ID: <133808.rc688832368@nixpkgs.nixlore.dev>
-In-Reply-To: <133808.rc688830268@nixpkgs.nixlore.dev>
-References: <133808@nixpkgs.nixlore.dev> <133808.rc688830268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taxi: 0.0.1-unstable=2020-09-03 -> 2.0.2
+Date: Sat, 14 Aug 2021 00:07:01 +0000
+Message-ID: <133850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133808#discussion_r688832368
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133850
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -199,6 +199,29 @@ isELF() {
-> [...]
-> 
-> +# Return success if the specified file is a Mach-O object.
-> +isMachO() {
-> +    local fn="$1"
-> +    local fd
-> +    local magic
-> +    exec {fd}< "$fn"
-> +    read -r -n 4 -u "$fd" magic
+###### Motivation for this change
 
-`isELF` is doing it with `read` so I just followed.
+https://github.com/Alecaddd/taxi/releases/tag/2.0.2
 
-I don't know how robust is:
+###### Things done
 
-```
-$ file ~/.nix-profile/bin/nix | grep -q 'Mach-O'
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-There is [`libmagic`](https://man7.org/linux/man-pages/man3/libmagic.3.html) too, provided by `file`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133850
+base-commit: 1509e3cbaae31add55bd1e994db1f65c90926f5c
