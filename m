@@ -1,77 +1,41 @@
-From: "Malte Voos" <malte@malvo.org>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gnunet: improve service configuration
-Date: Sat, 14 Aug 2021 20:25:04 +0000
-Message-ID: <134070.patch.59d7d726f11b@nixpkgs.nixlore.dev>
-In-Reply-To: <134070@nixpkgs.nixlore.dev>
-References: <134070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools.pullImage: fix for skopeo 1.4.x
+Date: Sat, 14 Aug 2021 21:23:16 +0000
+Message-ID: <134071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134070/commits/59d7d726f11b8c759ab1b804fa71c15cc1b25627
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134071
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Michele Guerini Rocco <rnhmjoj@users.noreply.github.com>
-Co-authored-by: Aaron Andersen <aaron@fosslib.net>
----
- nixos/modules/services/networking/gnunet.nix | 22 ++++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/gnunet.nix b/nixos/modules/services/networking/gnunet.nix
-index 69d4ed047756..cf3d1841a979 100644
---- a/nixos/modules/services/networking/gnunet.nix
-+++ b/nixos/modules/services/networking/gnunet.nix
-@@ -6,12 +6,15 @@ let
- 
-   cfg = config.services.gnunet;
- 
--  homeDir = "/var/lib/gnunet";
-+  stateDir = "/var/lib/gnunet";
- 
--  configFile = with cfg; pkgs.writeText "gnunetd.conf"
-+  configFile = with cfg;
-     ''
-       [PATHS]
--      SERVICEHOME = ${homeDir}
-+      GNUNET_HOME = ${stateDir}
-+      GNUNET_RUNTIME_DIR = /run/gnunet
-+      GNUNET_USER_RUNTIME_DIR = /run/gnunet
-+      GNUNET_DATA_HOME = ${stateDir}/data
- 
-       [ats]
-       WAN_QUOTA_IN = ${toString load.maxNetDownBandwidth} b
-@@ -137,8 +140,6 @@ in
-     users.users.gnunet = {
-       group = "gnunet";
-       description = "GNUnet User";
--      home = homeDir;
--      createHome = true;
-       uid = config.ids.uids.gnunet;
-     };
- 
-@@ -148,17 +149,20 @@ in
-     # so install them globally.
-     environment.systemPackages = [ cfg.package ];
- 
-+    environment.etc."gnunet.conf".text = configFile;
-+
-     systemd.services.gnunet = {
-       description = "GNUnet";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-+      restartTriggers = [ configFile ];
-       path = [ cfg.package pkgs.miniupnpc ];
--      environment.TMPDIR = "/tmp";
--      serviceConfig.PrivateTmp = true;
--      serviceConfig.ExecStart = "${cfg.package}/lib/gnunet/libexec/gnunet-service-arm -c ${configFile}";
-+      serviceConfig.ExecStart = "${cfg.package}/lib/gnunet/libexec/gnunet-service-arm -c /etc/gnunet.conf";
-       serviceConfig.User = "gnunet";
-       serviceConfig.UMask = "0007";
--      serviceConfig.WorkingDirectory = homeDir;
-+      serviceConfig.WorkingDirectory = stateDir;
-+      serviceConfig.RuntimeDirectory = "gnunet";
-+      serviceConfig.StateDirectory = "gnunet";
-     };
- 
-   };
+Fixes #133515
+
+skopeo 1.4.x doesn't accept --src-tls-verify as a flag to the *program*,
+only as a flag to copy; we must pass it after the "copy" verb, or it
+will fail with:
+
+> FATA[0000] unknown flag: --src-tls-verify
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134071
+base-commit: 89309c7b5953da34404cc871ac7e3c25b53c23c2
