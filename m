@@ -1,34 +1,33 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 105: atomicparsley-20210124.204813.840499f: 2 advisories [9.8]
-Date: Sat, 14 Aug 2021 10:40:58 +0000
-Message-ID: <133947@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 105: claws-mail-3.17.8: 1 advisory [6.1]
+Date: Sat, 14 Aug 2021 10:40:59 +0000
+Message-ID: <133948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133948
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=atomicparsley&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=atomicparsley+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=claws-mail&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=claws-mail+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-37232](https://nvd.nist.gov/vuln/detail/CVE-2021-37232) CVSSv3=9.8 (nixos-21.05)
-* [ ] [CVE-2021-37231](https://nvd.nist.gov/vuln/detail/CVE-2021-37231) CVSSv3=5.5 (nixos-21.05)
+* [ ] [CVE-2021-37746](https://nvd.nist.gov/vuln/detail/CVE-2021-37746) CVSSv3=6.1 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-37232
+### CVE-2021-37746
 
-A stack overflow vulnerability occurs in Atomicparsley 20210124.204813.840499f through APar_read64() in src/util.cpp due to the lack of buffer size of uint32_buffer while reading more bytes in APar_read64.
-
-### CVE-2021-37231
-
-A stack-buffer-overflow occurs in Atomicparsley 20210124.204813.840499f through APar_readX() in src/util.cpp while parsing a crafted mp4 file because of the missing boundary check.
+textview_uri_security_check in textview.c in Claws Mail before 3.18.0, and Sylpheed through 3.7.0, does not have sufficient link checks before accepting a click.
 
 -----
 Scanned versions: nixos-21.05: ad6e733d633.
 
-Cc @pjones
+Cc @ajs124
+Cc @fpletz
+Cc @globin
+Cc @orivej
+Cc @oxzi
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133947
+GitHub: https://github.com/NixOS/nixpkgs/issues/133948
