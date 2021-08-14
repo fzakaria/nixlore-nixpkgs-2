@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjack2: 1.9.17 -> 1.9.19
-Date: Sat, 14 Aug 2021 11:59:29 +0000
-Message-ID: <134000.patch.0aa4ddd4ee20@nixpkgs.nixlore.dev>
-In-Reply-To: <134000@nixpkgs.nixlore.dev>
-References: <134000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redmine: 4.2.1 -> 4.2.2
+Date: Sat, 14 Aug 2021 12:00:15 +0000
+Message-ID: <134001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134000/commits/0aa4ddd4ee204aeb8af9eac66cc64f84cab3e36a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134001
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/jackaudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+- CVE-2021-37156
+- resolves #133975
 
-diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
-index 7474a304f032..21333d7859cf 100644
---- a/pkgs/misc/jackaudio/default.nix
-+++ b/pkgs/misc/jackaudio/default.nix
-@@ -27,13 +27,13 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "${prefix}jack2-${version}";
--  version = "1.9.17";
-+  version = "1.9.19";
- 
-   src = fetchFromGitHub {
-     owner = "jackaudio";
-     repo = "jack2";
-     rev = "v${version}";
--    sha256 = "sha256-T6UJpLsXrsIL3HaChfVP52w0v9DCs/sJqty2/kAWNfE=";
-+    sha256 = "sha256-h7MPobXclPf7AGJAQYu7mlWstEqB558fV7h/homJSAc=";
-   };
- 
-   nativeBuildInputs = [ pkg-config python makeWrapper wafHook ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134001
+base-commit: d855d4cccc01fcc7e700fcaff5887463c4b2069b
