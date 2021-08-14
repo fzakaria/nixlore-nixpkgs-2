@@ -1,52 +1,66 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zd1211-firmware: less fixed-output derivation
-Date: Sat, 14 Aug 2021 22:36:21 +0000
-Message-ID: <133920.c898966845@nixpkgs.nixlore.dev>
-In-Reply-To: <133920@nixpkgs.nixlore.dev>
-References: <133920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpqxx: 7.5.2 -> 7.6.0
+Date: Sat, 14 Aug 2021 22:44:39 +0000
+Message-ID: <134005.c898967421@nixpkgs.nixlore.dev>
+In-Reply-To: <134005@nixpkgs.nixlore.dev>
+References: <134005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133920#issuecomment-898966845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134005#issuecomment-898967421
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133920` at 523cf0d8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134005` at 6adf758f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  3 packages failed to build:
 
-- zd1211fw
+- pdal <https://gist.github.com/31afe08f7e79257f10b32ada0af18799>
+- python38Packages.tiledb <https://gist.github.com/035da65da1268206640478b126cb7dfa>
+- python39Packages.tiledb <https://gist.github.com/2c880cba2e5b2f7fc0818abeec7f020f>
 
-  1 suggestion:
+  1 package skipped due to time constraints:
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- cloudcompare
 
-Package does not have a maintainer. Consider adding yourself?
+  2 packages built successfully:
 
-Near pkgs/os-specific/linux/firmware/zd1211/default.nix:24:3:
-```
-   |
-24 |   meta = {
-   |   ^
-```
+- libpqxx
+- tiledb
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
 --------
 
-Result of `nixpkgs-review pr 133920` at 523cf0d8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134005` at 6adf758f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages failed to build:
 
-- zd1211fw
+- python38Packages.tiledb <https://gist.github.com/84dbb60276b07839786789cf06b76fb0>
+- python39Packages.tiledb <https://gist.github.com/6017295815cdd0a5c5fffd0ead1f7375>
+
+  6 packages built successfully:
+
+- cloudcompare
+- libpqxx
+- pdal
+- tiledb
+- unity3d
+- unityhub
 
   1 suggestion:
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
 
-Package does not have a maintainer. Consider adding yourself?
+`configureFlags` cannot contain spaces, please use `configureFlagsArray` in Bash.
 
-Near pkgs/os-specific/linux/firmware/zd1211/default.nix:24:3:
+Near pkgs/development/libraries/libpqxx/default.nix:21:3:
 ```
    |
-24 |   meta = {
+21 |   configureFlags = [ "--enable-shared --disable-documentation" ];
    |   ^
 ```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
