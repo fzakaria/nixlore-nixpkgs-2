@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk-3.x: bugzilla patch breaks compilation
-Date: Sat, 14 Aug 2021 12:48:47 +0000
-Message-ID: <133787.c898890269@nixpkgs.nixlore.dev>
-In-Reply-To: <133787@nixpkgs.nixlore.dev>
-References: <133787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 4.2.1 -> 4.2.2
+Date: Sat, 14 Aug 2021 12:49:07 +0000
+Message-ID: <134001.c898890301@nixpkgs.nixlore.dev>
+In-Reply-To: <134001@nixpkgs.nixlore.dev>
+References: <134001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133787#issuecomment-898890269
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134001#issuecomment-898890301
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue with gnome-common, [caribou](https://gitlab.gnome.org/GNOME/caribou/commit/13df8b92ae89c796238e669ee6ef4447a42d6355.patch), cogl and gtk2.
+@ofborg test redmine.mysql redmine.pgsql
