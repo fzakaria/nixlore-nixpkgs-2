@@ -1,29 +1,39 @@
-From: "NetForceExplorer" <NetForceExplorer@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Grace is a WYSIWYG 2D plotting tool for the X Window System and M*tif.
-Date: Sat, 14 Aug 2021 22:00:35 +0000
-Message-ID: <134067.rc688996649@nixpkgs.nixlore.dev>
-In-Reply-To: <134067.rc688995120@nixpkgs.nixlore.dev>
-References: <134067@nixpkgs.nixlore.dev> <134067.rc688995120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rabbitmq: Remove Profpatsch as maintainer
+Date: Sat, 14 Aug 2021 22:08:19 +0000
+Message-ID: <134075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134067#discussion_r688996649
-X-GitHub-Login: NetForceExplorer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134075
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/grace/default.nix b/pkgs/tools/graphics/grace/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +, libXext
-> +, libXmu
-> +, libXp
-> +, libXpm
-> +, libXt
-> +}:
-> +
-> +gccStdenv.mkDerivation rec {
+I have effectively not really maintained it in a while, since I had no use-case.
 
-Hi,
+Now that ryantm-bot has stopped reacting to updates of the package, I don’t see this improving.
 
-I used gccStdenv as clang failed to built but is the default on Darwin systems.
+I hope somebody else steps up, an up-to-date rabbitmq in nixpkgs is quite important.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134075
+base-commit: 5caebbb04078470ad573374618f0abcdd0e07066
