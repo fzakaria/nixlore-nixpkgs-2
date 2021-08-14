@@ -1,40 +1,103 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwacom: 1.10 -> 1.11
-Date: Sat, 14 Aug 2021 14:10:31 +0000
-Message-ID: <134021.patch.e44f6cd293d8@nixpkgs.nixlore.dev>
-In-Reply-To: <134021@nixpkgs.nixlore.dev>
-References: <134021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gocd-server, gocd-agent: 19.3.0-8959 -> 21.2.0-12498
+Date: Sat, 14 Aug 2021 14:11:22 +0000
+Message-ID: <133901.c898899458@nixpkgs.nixlore.dev>
+In-Reply-To: <133901@nixpkgs.nixlore.dev>
+References: <133901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134021/commits/e44f6cd293d8a2c137ef9a8ac927d9dbeef20bf1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133901#issuecomment-898899458
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libwacom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 133901` at 0f6e63a5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
-index 5bb6445ac38f..0d7caf8ba5c4 100644
---- a/pkgs/development/libraries/libwacom/default.nix
-+++ b/pkgs/development/libraries/libwacom/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libwacom";
--  version = "1.10";
-+  version = "1.11";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "linuxwacom";
-     repo = "libwacom";
-     rev = "libwacom-${version}";
--    sha256 = "sha256-Q7b54AMAxdIzN7TUuhIdlrXaVtj2szV4n3y9bAE0LsU=";
-+    sha256 = "sha256-HDBWycdZf/pUL7ZzCuF55tfby3GW0WW6Vq3htPWT1v4=";
-   };
- 
-   nativeBuildInputs = [ pkg-config meson ninja doxygen python3 ];
+  3 packages built successfully:
+
+- gocd-agent
+- gocd-server
+- nixos-install-tools
+
+  2 suggestions:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/tools/continuous-integration/gocd-agent/default.nix:4:3:
+```
+  |
+4 |   name = "gocd-agent-${version}-${rev}";
+  |   ^
+```
+Near pkgs/development/tools/continuous-integration/gocd-agent/default.nix:5:3:
+```
+  |
+5 |   version = "21.2.0";
+  |   ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/tools/continuous-integration/gocd-server/default.nix:4:3:
+```
+  |
+4 |   name = "gocd-server-${version}-${rev}";
+  |   ^
+```
+Near pkgs/development/tools/continuous-integration/gocd-server/default.nix:5:3:
+```
+  |
+5 |   version = "21.2.0";
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 133901` at 0f6e63a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- nixos-install-tools
+
+  2 packages built successfully:
+
+- gocd-agent
+- gocd-server
+
+  2 suggestions:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/tools/continuous-integration/gocd-agent/default.nix:4:3:
+```
+  |
+4 |   name = "gocd-agent-${version}-${rev}";
+  |   ^
+```
+Near pkgs/development/tools/continuous-integration/gocd-agent/default.nix:5:3:
+```
+  |
+5 |   version = "21.2.0";
+  |   ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/tools/continuous-integration/gocd-server/default.nix:4:3:
+```
+  |
+4 |   name = "gocd-server-${version}-${rev}";
+  |   ^
+```
+Near pkgs/development/tools/continuous-integration/gocd-server/default.nix:5:3:
+```
+  |
+5 |   version = "21.2.0";
+  |   ^
+```
