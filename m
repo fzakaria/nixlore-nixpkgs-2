@@ -1,38 +1,75 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maxcso: 1.12.0 -> 1.13.0
-Date: Sat, 14 Aug 2021 15:18:57 +0000
-Message-ID: <134039.patch.356be3f7d478@nixpkgs.nixlore.dev>
-In-Reply-To: <134039@nixpkgs.nixlore.dev>
-References: <134039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.flexmock: 0.10.4 -> 0.10.5
+Date: Sat, 14 Aug 2021 15:21:38 +0000
+Message-ID: <133820.c898907333@nixpkgs.nixlore.dev>
+In-Reply-To: <133820@nixpkgs.nixlore.dev>
+References: <133820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134039/commits/356be3f7d478eaaa5b91b3225476b0e6c4fbcccd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133820#issuecomment-898907333
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/maxcso/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 133820` at c6577117 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/archivers/maxcso/default.nix b/pkgs/tools/archivers/maxcso/default.nix
-index ed81a1825257..1e7fe73728de 100644
---- a/pkgs/tools/archivers/maxcso/default.nix
-+++ b/pkgs/tools/archivers/maxcso/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "maxcso";
--  version = "1.12.0";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "unknownbrackets";
-     repo = "maxcso";
-     rev = "v${version}";
--    sha256 = "10r0vb3ndpq1pw5224d48nim5xz8jj94zhlfy29br6h6jblq8zap";
-+    sha256 = "sha256-6LjR1ZMZsi6toz9swPzNmSAlrUykwvVdYi1mR8Ctq5U=";
-   };
- 
-   buildInputs = [ libuv lz4 zlib ];
+  4 packages failed to build:
+
+- python38Packages.ihatemoney <https://gist.github.com/980b161d5a799591a05146b8edc7b81f>
+- python38Packages.sqlalchemy-continuum <https://gist.github.com/9d3d1f58d1e8b4d774183ec585689f12>
+- python39Packages.ihatemoney <https://gist.github.com/08d01abcae9f9ce2099b5b1ff0431834>
+- python39Packages.sqlalchemy-continuum <https://gist.github.com/feb88dc95e58efdfed1d9c576244bc0d>
+
+  3 packages built successfully:
+
+- borgmatic
+- python38Packages.flexmock
+- python39Packages.flexmock
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/flexmock/default.nix:21:3:
+```
+   |
+21 |   meta = with lib; {
+   |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 133820` at c6577117 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python38Packages.ihatemoney <https://gist.github.com/7ea310b09b8c21ce407e26cda6c3f05e>
+- python38Packages.sqlalchemy-continuum <https://gist.github.com/ba85890f85bee627f65ae9b89e290bb1>
+- python39Packages.ihatemoney <https://gist.github.com/12534e6632cfa7f05bc453b82bf7b219>
+- python39Packages.sqlalchemy-continuum <https://gist.github.com/7dc6acbacdcd29f8b41e2773a5a2845e>
+
+  3 packages built successfully:
+
+- borgmatic
+- python38Packages.flexmock
+- python39Packages.flexmock
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/flexmock/default.nix:21:3:
+```
+   |
+21 |   meta = with lib; {
+   |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
