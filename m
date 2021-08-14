@@ -1,90 +1,106 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jack2: 1.9.17 -> 1.9.19
-Date: Sat, 14 Aug 2021 20:14:44 +0000
-Message-ID: <133933.c898954292@nixpkgs.nixlore.dev>
-In-Reply-To: <133933@nixpkgs.nixlore.dev>
-References: <133933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update python3Packages.dash* packages
+Date: Sat, 14 Aug 2021 20:16:04 +0000
+Message-ID: <133866.c898954398@nixpkgs.nixlore.dev>
+In-Reply-To: <133866@nixpkgs.nixlore.dev>
+References: <133866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133933#issuecomment-898954292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133866#issuecomment-898954398
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133933` at f36def80 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 133866` at 7e4e2367 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  12 packages marked as broken and skipped:
+  8 packages built successfully:
 
-- gnuradio3_7
-- gnuradio3_7Packages.ais
-- gnuradio3_7Packages.gnuradio
-- gnuradio3_7Packages.gsm
-- gnuradio3_7Packages.limesdr
-- gnuradio3_7Packages.nacl
-- gnuradio3_7Packages.osmosdr
-- gnuradio3_7Packages.rds
-- impressive
-- odpdown
-- termplay
-- vdrPlugins.xineliboutput
+- python38Packages.dash
+- python38Packages.dash-core-components
+- python38Packages.dash-html-components
+- python38Packages.dash-table
+- python39Packages.dash
+- python39Packages.dash-core-components
+- python39Packages.dash-html-components
+- python39Packages.dash-table
 
-  1091 packages skipped due to time constraints:
+  3 suggestions:
 
-- CHOWTapeModel
-- MIDIVisualizer
-- MMA
-- SDL_mixer
-- Sylk
-- _1oom
-- _20kly
-- a2jmidid
-- abbaye-des-morts
-- abuse
-- ...
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-  24 packages built successfully:
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-- SDL2_mixer
-- alsa-plugins
-- alsa-plugins-wrapper
-- baudline
-- castty
-- diopser
-- ebumeter
-- fluidsynth
-- fluidsynth_1
-- gst_all_1.gst-plugins-good
-- jaaa
-- jack_capture
-- jackmeter
-- japa
-- libjack2
-- libsoundio
-- pipewire_0_2
-- renoise
-- rtaudio
-- rtmidi
-- timidity
-- zita-ajbridge
-- zita-at1
-- zita-njbridge
-
-  1 suggestion:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/misc/jackaudio/default.nix:29:3:
+Near pkgs/development/python-modules/dash-table/default.nix:19:0:
 ```
    |
-29 |   name = "${prefix}jack2-${version}";
-   |   ^
+19 |     description = "A First-Class Interactive DataTable for Dash";
+   | ^
 ```
-Near pkgs/misc/jackaudio/default.nix:30:3:
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/dash-core-components/default.nix:19:0:
 ```
    |
-30 |   version = "1.9.19";
-   |   ^
+19 |     description = "A dash component starter pack";
+   | ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/dash-html-components/default.nix:19:0:
+```
+   |
+19 |     description = "HTML components for Dash";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 133866` at 7e4e2367 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built successfully:
+
+- python38Packages.dash
+- python38Packages.dash-core-components
+- python38Packages.dash-html-components
+- python38Packages.dash-table
+- python39Packages.dash
+- python39Packages.dash-core-components
+- python39Packages.dash-html-components
+- python39Packages.dash-table
+
+  3 suggestions:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/dash-table/default.nix:19:0:
+```
+   |
+19 |     description = "A First-Class Interactive DataTable for Dash";
+   | ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/dash-core-components/default.nix:19:0:
+```
+   |
+19 |     description = "A dash component starter pack";
+   | ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/dash-html-components/default.nix:19:0:
+```
+   |
+19 |     description = "HTML components for Dash";
+   | ^
 ```
