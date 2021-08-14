@@ -1,29 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 105: sylpheed-3.7.0: 1 advisory [6.1]
-Date: Sat, 14 Aug 2021 10:46:56 +0000
-Message-ID: <133977@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 105: traefik-2.4.8: 1 advisory [8.1]
+Date: Sat, 14 Aug 2021 10:46:57 +0000
+Message-ID: <133978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133978
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=sylpheed&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=sylpheed+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=traefik&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=traefik+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-37746](https://nvd.nist.gov/vuln/detail/CVE-2021-37746) CVSSv3=6.1 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32813](https://nvd.nist.gov/vuln/detail/CVE-2021-32813) CVSSv3=8.1 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-37746
+### CVE-2021-32813
 
-textview_uri_security_check in textview.c in Claws Mail before 3.18.0, and Sylpheed through 3.7.0, does not have sufficient link checks before accepting a click.
+Traefik is an HTTP reverse proxy and load balancer. Prior to version 2.4.13, there exists a potential header vulnerability in Traefik's handling of the Connection header. Active exploitation of this issue is unlikely, as it requires that a removed header would lead to a privilege escalation, however, the Traefik team has addressed this issue to prevent any potential abuse. If one has a chain of Traefik middlewares, and one of them sets a request header, then sending a request with a certain Connection header will cause it to be removed before the request is sent. In this case, the backend does not see the request header. A patch is available in version 2.4.13. There are no known workarounds aside from upgrading.
 
 -----
-Scanned versions: nixos-21.05: ad6e733d633; nixos-unstable: 4138cbd913f.
+Scanned versions: nixos-21.05: ad6e733d633.
 
-Cc @edolstra
+Cc @kalbasit
+Cc @vdemeester
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133977
+GitHub: https://github.com/NixOS/nixpkgs/issues/133978
