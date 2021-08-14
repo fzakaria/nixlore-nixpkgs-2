@@ -1,40 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightburn: 0.9.23 -> 1.0.00
-Date: Sat, 14 Aug 2021 14:30:02 +0000
-Message-ID: <134029.patch.bde1ee1865d4@nixpkgs.nixlore.dev>
-In-Reply-To: <134029@nixpkgs.nixlore.dev>
-References: <134029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/installer: simplify and document wifi setup
+Date: Sat, 14 Aug 2021 14:35:44 +0000
+Message-ID: <134030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134029/commits/bde1ee1865d4660a7279fe2391f0215bc771e735
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134030
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/lightburn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/lightburn/default.nix b/pkgs/applications/graphics/lightburn/default.nix
-index 7ff0b77e6fd3..5775ba2a5278 100644
---- a/pkgs/applications/graphics/lightburn/default.nix
-+++ b/pkgs/applications/graphics/lightburn/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lightburn";
--  version = "0.9.23";
-+  version = "1.0.00";
- 
-   nativeBuildInputs = [
-     p7zip
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/LightBurnSoftware/deployment/releases/download/${version}/LightBurn-Linux64-v${version}.7z";
--    sha256 = "sha256-OiW9UBophyEF3J0FOSMkbwDJ6d8SEDNrr+H0B4Ndo/Y=";
-+    sha256 = "sha256-jNqLykVQjer2lps1gnw4fd2FH+ZQrzqQILAsl4Z5Hqk=";
-   };
- 
-   buildInputs = [
+The wpa_supplicant service in the NixOS installer is unusable because
+the control socket is disabled and /etc/wpa_supplicant.conf ignored.
+
+The manual currently recommends manually starting the daemon and using
+wpa_passphrase, but this requires figuring out the interface name,
+driver and only works for WPA2 personal networks.
+
+By enabling the control socket, instead, a user can configure the
+network via wpa_cli (or wpa_gui in the graphical installer), which
+support more advanced network configurations.
+
+###### Things done
+
+- [x] Built `iso_minimal`
+- [x] Built manual
+- [x] Connected to a network using `wpa_cli`
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134030
+base-commit: 69e4da7a6c3f9c868a96186d6732419163959de0
