@@ -1,38 +1,65 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yacreader: 9.7.1 -> 9.8.2
-Date: Sat, 14 Aug 2021 12:42:42 +0000
-Message-ID: <134009.patch.a7d3afbbd9b6@nixpkgs.nixlore.dev>
-In-Reply-To: <134009@nixpkgs.nixlore.dev>
-References: <134009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.xapps: 2.0.6 -> 2.2.3
+Date: Sat, 14 Aug 2021 12:47:48 +0000
+Message-ID: <133928.c898890154@nixpkgs.nixlore.dev>
+In-Reply-To: <133928@nixpkgs.nixlore.dev>
+References: <133928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134009/commits/a7d3afbbd9b65222ff552dad25c276d8126b623a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133928#issuecomment-898890154
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/yacreader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 133928` at b1af5179 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/graphics/yacreader/default.nix b/pkgs/applications/graphics/yacreader/default.nix
-index 8fdd805803bc..0a25889c2dcd 100644
---- a/pkgs/applications/graphics/yacreader/default.nix
-+++ b/pkgs/applications/graphics/yacreader/default.nix
-@@ -5,13 +5,13 @@
- 
- mkDerivation rec {
-   pname = "yacreader";
--  version = "9.7.1";
-+  version = "9.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "YACReader";
-     repo = pname;
-     rev = version;
--    sha256 = "17kzh69sxpyk4n7c2gkbsvr9y4j14azdy1qxzghsbwp7ij4iw9kv";
-+    sha256 = "sha256-Xvf0xXtMs3x1fPgAvS4GJXrZgDZWhzIgrOF4yECr7/g=";
-   };
- 
-   nativeBuildInputs = [ qmake pkg-config ];
+  13 packages built successfully:
+
+- blueberry
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-screensaver
+- cinnamon.cinnamon-session
+- cinnamon.cjs
+- cinnamon.nemo
+- cinnamon.warpinator
+- cinnamon.xapps
+- cinnamon.xviewer
+- python38Packages.xapp
+- python39Packages.xapp
+- xed-editor
+- xplayer
+
+--------
+
+Result of `nixpkgs-review pr 133928` at b1af5179 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built successfully:
+
+- blueberry
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.cinnamon-session
+- cinnamon.cjs
+- cinnamon.nemo
+- cinnamon.warpinator
+- cinnamon.xapps
+- cinnamon.xviewer
+- python38Packages.xapp
+- python39Packages.xapp
+- xed-editor
+- xplayer
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/desktops/cinnamon/xapps/default.nix:95:5:
+```
+   |
+95 |     license = licenses.lgpl3;
+   |     ^
+```
