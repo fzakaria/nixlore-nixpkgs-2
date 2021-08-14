@@ -1,15 +1,29 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnunet: use public $TMPDIR
-Date: Sat, 14 Aug 2021 21:48:21 +0000
-Message-ID: <134070.c898962363@nixpkgs.nixlore.dev>
-In-Reply-To: <134070@nixpkgs.nixlore.dev>
-References: <134070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Grace is a WYSIWYG 2D plotting tool for the X Window System and M*tif.
+Date: Sat, 14 Aug 2021 21:50:00 +0000
+Message-ID: <134067.rc688995763@nixpkgs.nixlore.dev>
+In-Reply-To: <134067.patch.91a60cfdbf77@nixpkgs.nixlore.dev>
+References: <134067@nixpkgs.nixlore.dev> <134067.patch.91a60cfdbf77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134070#issuecomment-898962363
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134067#discussion_r688995763
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After merging this, the CLI utilities can be used as follows: `sudo -u gnunet sh -c 'TMPDIR=/tmp gnunet-arm -I'`
+> diff --git a/pkgs/tools/graphics/grace/default.nix b/pkgs/tools/graphics/grace/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +        make install
+> +    '';
+> +
+> +    meta = with lib; {
+> +      homepage = "https://plasma-gate.weizmann.ac.il/Grace/";
+> +      description = "Grace is a WYSIWYG 2D plotting tool for the X Window System and M*tif. Grace is a descendant of ACE/gr, also known as Xmgr, and runs on practically any version of Unix-like OS.";
+> +    platforms = platforms.linux ++ platforms.darwin;
+> +    license = {
+
+```suggestion
+    license = licenses.gpl2Only;
+```
