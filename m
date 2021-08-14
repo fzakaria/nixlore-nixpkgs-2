@@ -1,36 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.tzlocal: 2.1 -> 3.0
-Date: Sat, 14 Aug 2021 16:25:24 +0000
-Message-ID: <134052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tzlocal: 2.1 -> 3.0
+Date: Sat, 14 Aug 2021 16:25:25 +0000
+Message-ID: <134052.patch.222fd09e38b8@nixpkgs.nixlore.dev>
+In-Reply-To: <134052@nixpkgs.nixlore.dev>
+References: <134052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134052/commits/222fd09e38b8530bc3f3e97844af576b73da3016
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.0
-
-Change log: https://github.com/regebro/tzlocal/blob/master/CHANGES.txt
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134052
-base-commit: ee3f6da36808209684df0423f5de653a811104b8
+ .../python-modules/tzlocal/default.nix        | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tzlocal/default.nix b/pkgs/development/python-modules/tzlocal/default.nix
+index c5514cfa53a4..56f05779ae8f 100644
+--- a/pkgs/development/python-modules/tzlocal/default.nix
++++ b/pkgs/development/python-modules/tzlocal/default.nix
+@@ -1,17 +1,27 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, pytz }:
++{ lib
++, backports-zoneinfo
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, pytz
++}:
+ 
+ buildPythonPackage rec {
+   pname = "tzlocal";
+-  version = "2.1";
+-
+-  propagatedBuildInputs = [ pytz ];
++  version = "3.0";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "643c97c5294aedc737780a49d9df30889321cbe1204eac2c2ec6134035a92e44";
++    sha256 = "sha256-9ObjbbUEmeDZL3m2c2EEHwSOJgnRZuk0VrUHRtxK7xI=";
+   };
+ 
++  propagatedBuildInputs = [
++    pytz
++  ]  ++ lib.optionals (pythonOlder "3.9") [
++    backports-zoneinfo
++  ];
++
+   # test fail (timezone test fail)
+   doCheck = false;
+ 
