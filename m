@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asterisk: 13.38.2 -> 13.38.3, 16.17.0 -> 16.19.1, 17.9.3 -> 17.9.4, 18.3.0 -> 18.5.1
-Date: Sat, 14 Aug 2021 11:55:34 +0000
-Message-ID: <133009.c898884778@nixpkgs.nixlore.dev>
-In-Reply-To: <133009@nixpkgs.nixlore.dev>
-References: <133009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsndfile: 1.0.30 -> 1.0.31
+Date: Sat, 14 Aug 2021 12:13:48 +0000
+Message-ID: <132689.merged.1628943228@nixpkgs.nixlore.dev>
+In-Reply-To: <132689@nixpkgs.nixlore.dev>
+References: <132689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133009#issuecomment-898884778
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132689
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any interest in making `update.py` work as a `passthru.updateScript`?
+Merged into staging as e7beabca21cf979fd7be1d7d9ecd35188d60d403.
