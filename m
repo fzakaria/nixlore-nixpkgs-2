@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsndfile: 1.0.30 -> 1.0.31
-Date: Sat, 14 Aug 2021 12:17:17 +0000
-Message-ID: <132689.c898887046@nixpkgs.nixlore.dev>
-In-Reply-To: <132689@nixpkgs.nixlore.dev>
-References: <132689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asterisk: 13.38.2 -> 13.38.3, 16.17.0 -> 16.19.1, 17.9.3 -> 17.9.4, 18.3.0 -> 18.5.1
+Date: Sat, 14 Aug 2021 12:58:15 +0000
+Message-ID: <133009.merged.1628945895@nixpkgs.nixlore.dev>
+In-Reply-To: <133009@nixpkgs.nixlore.dev>
+References: <133009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132689#issuecomment-898887046
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133009
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #134004 for `staging-21.05`.
+Merged into master as 806ba375eaf5378572264181fe7a3d8dfa8af9c5.
