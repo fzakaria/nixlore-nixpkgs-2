@@ -1,29 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 105: suricata-6.0.2: 1 advisory [7.5]
-Date: Sat, 14 Aug 2021 10:46:55 +0000
-Message-ID: <133976@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 105: sylpheed-3.7.0: 1 advisory [6.1]
+Date: Sat, 14 Aug 2021 10:46:56 +0000
+Message-ID: <133977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133977
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=suricata&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=suricata+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=sylpheed&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=sylpheed+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-35063](https://nvd.nist.gov/vuln/detail/CVE-2021-35063) CVSSv3=7.5 (nixos-21.05)
+* [ ] [CVE-2021-37746](https://nvd.nist.gov/vuln/detail/CVE-2021-37746) CVSSv3=6.1 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-35063
+### CVE-2021-37746
 
-Suricata before 5.0.7 and 6.x before 6.0.3 has a "critical evasion."
+textview_uri_security_check in textview.c in Claws Mail before 3.18.0, and Sylpheed through 3.7.0, does not have sufficient link checks before accepting a click.
 
 -----
-Scanned versions: nixos-21.05: ad6e733d633.
+Scanned versions: nixos-21.05: ad6e733d633; nixos-unstable: 4138cbd913f.
 
-Cc @magenbluten
+Cc @edolstra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133976
+GitHub: https://github.com/NixOS/nixpkgs/issues/133977
