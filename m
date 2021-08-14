@@ -1,33 +1,85 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cbftp: init at 1173
-Date: Sat, 14 Aug 2021 17:25:50 +0000
-Message-ID: <134063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cbftp: init at 1173
+Date: Sat, 14 Aug 2021 17:25:51 +0000
+Message-ID: <134063.patch.be5a10a11e8d@nixpkgs.nixlore.dev>
+In-Reply-To: <134063@nixpkgs.nixlore.dev>
+References: <134063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134063/commits/be5a10a11e8d7a2393afd6ce2819d4b0450e7324
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134063
-base-commit: 7467002f21bc4ccdf96c01da916928bd01245820
+ pkgs/tools/networking/cbftp/default.nix | 46 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/networking/cbftp/default.nix
+
+diff --git a/pkgs/tools/networking/cbftp/default.nix b/pkgs/tools/networking/cbftp/default.nix
+new file mode 100644
+index 000000000000..e78b8a93dc67
+--- /dev/null
++++ b/pkgs/tools/networking/cbftp/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, stdenv
++, fetchurl
++, ncurses
++, openssl
++}:
++
++stdenv.mkDerivation rec {
++  pname = "cbftp";
++  version = "1173";
++
++  src = fetchurl {
++    url = "https://cbftp.eu/${pname}-r${version}.tar.gz";
++    hash = "sha256-DE6fnLzWsx6Skz2LRJAaijjIqrYFB8/HPp45P5CcEc8=";
++  };
++
++  buildInputs = [
++    ncurses
++    openssl
++  ];
++
++  dontConfigure = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D bin/* -t $out/bin/
++    install -D API README -t $out/share/doc/${pname}/
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://cbftp.eu/";
++    description = " An advanced multi-purpose FTP/FXP client";
++    longDescription = ''
++      Cbftp is an advanced multi-purpose FTP/FXP client that focuses on
++      efficient large-scale data spreading, while also supporting most regular
++      FTP/FXP use cases in a modern way. It runs in a terminal and provides a
++      semi-graphical user interface through ncurses.
++    '';
++    license = licenses.mit;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = with platforms; unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dbfbd62173cc..f7f71bf3cb0d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2231,6 +2231,8 @@ with pkgs;
+ 
+   croc = callPackage ../tools/networking/croc { };
+ 
++  cbftp = callPackage ../tools/networking/cbftp { };
++
+   cddl = callPackage ../development/tools/cddl { };
+ 
+   cedille = callPackage ../applications/science/logic/cedille
