@@ -1,38 +1,50 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/73] nixos/sourcehut: fix links to gitsrht-update-hook
-Date: Sat, 14 Aug 2021 11:11:07 +0000
-Message-ID: <133984.patch.e1549f5df926@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/73] sourcehut: cleanup update.sh
+Date: Sat, 14 Aug 2021 11:11:08 +0000
+Message-ID: <133984.patch.89fabacad045@nixpkgs.nixlore.dev>
 In-Reply-To: <133984@nixpkgs.nixlore.dev>
 References: <133984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/e1549f5df926ace00803b191b799b0c7a02ec2c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/89fabacad0451870c7a20c9d407085707c7c99f8
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/sourcehut/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../version-management/sourcehut/update.sh             | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index 2a7a45859f24..f482c3523972 100644
---- a/nixos/modules/services/misc/sourcehut/default.nix
-+++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -1004,6 +1004,15 @@ in
-       inherit configIniOfService;
-       mainService = mkMerge [ baseService {
-         serviceConfig.StateDirectory = [ "sourcehut/gitsrht" "sourcehut/gitsrht/repos" ];
-+        preStart = mkIf (!versionAtLeast config.system.stateVersion "22.05") (mkBefore ''
-+          # Fix Git hooks of repositories pre-dating https://github.com/NixOS/nixpkgs/pull/133984
-+          (
-+          set +f
-+          shopt -s nullglob
-+          for h in /var/lib/sourcehut/gitsrht/repos/~*/*/hooks/{pre-receive,update,post-update}
-+          do ln -fnsv /usr/bin/gitsrht-update-hook "$h"; done
-+          )
-+        '');
-       } ];
-       port = 5001;
-       webhooks = true;
+diff --git a/pkgs/applications/version-management/sourcehut/update.sh b/pkgs/applications/version-management/sourcehut/update.sh
+index fb78d39ec401..1638313697c7 100755
+--- a/pkgs/applications/version-management/sourcehut/update.sh
++++ b/pkgs/applications/version-management/sourcehut/update.sh
+@@ -1,6 +1,6 @@
+ #! /usr/bin/env nix-shell
+ #! nix-shell -i bash -p git mercurial common-updater-scripts
+-set -x
++set -eux -o pipefail
+ 
+ cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+ root=../../../..
+@@ -46,14 +46,16 @@ update_version() {
+     while IFS=' :' read -r origin hash; do
+       case "$origin" in
+         (expected|specified) oldHash="$hash";;
+-        (got) sed -i "s|$oldHash|$(nix hash to-sri --type sha256 "$hash")|" "$default_nix"; retry=true; break;;
++        (got) sed -i "s|$oldHash|$hash|" "$default_nix"; retry=true; break;;
+         (*) printf >&2 "%s\n" "$origin${hash:+:$hash}"
+       esac
+     done
+   done
+ 
+-  git add "$default_nix"
+-  git commit -m "sourcehut.$1: $oldVersion -> $version"
++  if [ "$oldVersion" != "$version" ]; then
++    git add "$default_nix"
++    git commit -m "sourcehut.$1: $oldVersion -> $version"
++  fi
+ }
+ 
+ if [ $# -gt 0 ]; then
