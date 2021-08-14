@@ -1,37 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.limnoria: 2021.06.15 -> 2021.07.21
-Date: Sat, 14 Aug 2021 02:55:26 +0000
-Message-ID: <133870.patch.5708e2a81e53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python39Packages.limnoria: minor cleanups, comment that import check cannot be added
+Date: Sat, 14 Aug 2021 02:55:27 +0000
+Message-ID: <133870.patch.aec8dc33d032@nixpkgs.nixlore.dev>
 In-Reply-To: <133870@nixpkgs.nixlore.dev>
 References: <133870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133870/commits/5708e2a81e533e8f53b73bec48fcc74b299ac879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133870/commits/aec8dc33d032861924c493ba4778d5c4387354fe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/limnoria/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/limnoria/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
-index b8b13fab29c2..ab46ade406f8 100644
+index ab46ade406f8..0afd8902d956 100644
 --- a/pkgs/development/python-modules/limnoria/default.nix
 +++ b/pkgs/development/python-modules/limnoria/default.nix
-@@ -7,12 +7,12 @@
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPy27
+-, pkgs
++, git
+ }:
  
  buildPythonPackage rec {
-   pname = "limnoria";
--  version = "2021.06.15";
-+  version = "2021.07.21";
-   disabled = isPy27; # abandoned upstream
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "47290281f3f945261a7f8d8c6f207dcb1d277b241f58827d5a76ab8cd453a1d0";
-+    sha256 = "80ca1db9648e7678f81b373dab04d06025ec6532e68a9be773ddbd159de54e4c";
+@@ -15,11 +15,12 @@ buildPythonPackage rec {
+     sha256 = "80ca1db9648e7678f81b373dab04d06025ec6532e68a9be773ddbd159de54e4c";
    };
  
-   patchPhase = ''
+-  patchPhase = ''
++  postPatch = ''
+     sed -i 's/version=version/version="${version}"/' setup.py
+   '';
+-  buildInputs = [ pkgs.git ];
++  buildInputs = [ git ];
+ 
++  # cannot be imported
+   doCheck = false;
+ 
+   meta = with lib; {
