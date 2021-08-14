@@ -1,35 +1,49 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsStatic.perl: Use `dontAddStaticConfigureFlags` instead of overriding
-Date: Sat, 14 Aug 2021 00:32:09 +0000
-Message-ID: <133851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsStatic.perl: Use `dontAddStaticConfigureFlags` instead of overriding
+Date: Sat, 14 Aug 2021 00:32:10 +0000
+Message-ID: <133851.patch.1dbb306b8755@nixpkgs.nixlore.dev>
+In-Reply-To: <133851@nixpkgs.nixlore.dev>
+References: <133851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133851/commits/1dbb306b8755b06fb2b6c0c4cebcb4da59d6cfc2
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With the current override `pkgsStatic.perl` doesn't build when using a different `stdenv`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Pamplemousse <xav.maso@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133851
-base-commit: c66a67e9539af87a1f70654055b342e8258b09f8
+ pkgs/development/interpreters/perl/default.nix | 2 ++
+ pkgs/top-level/static.nix                      | 5 -----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+index 3b39974c16b1..c1f1bfc0b4ad 100644
+--- a/pkgs/development/interpreters/perl/default.nix
++++ b/pkgs/development/interpreters/perl/default.nix
+@@ -86,6 +86,8 @@ let
+ 
+     configureScript = optionalString (!crossCompiling) "${stdenv.shell} ./Configure";
+ 
++    dontAddStaticConfigureFlags = true;
++
+     dontAddPrefix = !crossCompiling;
+ 
+     enableParallelBuilding = !crossCompiling;
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index 0c9af250e876..55bba46c7622 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -121,11 +121,6 @@ in {
+     if set ? overrideScope' then set.overrideScope' ocamlStaticAdapter else set
+   ) super.ocaml-ng;
+ 
+-  perl = super.perl.override {
+-    # Don’t use new stdenv zlib because
+-    # it doesn’t like the --disable-shared flag
+-    stdenv = super.stdenv;
+-  };
+ 
+   zlib = super.zlib.override {
+     # Don’t use new stdenv zlib because
