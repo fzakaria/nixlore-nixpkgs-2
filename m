@@ -1,38 +1,31 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/73] sourcehut.scmsrht: 0.22.9 -> 0.22.13
-Date: Sat, 14 Aug 2021 11:10:43 +0000
-Message-ID: <133984.patch.b69ca267db76@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/73] nixos/make-options-doc: fix invalid ':' in XML NCName (non-colonized name)
+Date: Sat, 14 Aug 2021 11:10:44 +0000
+Message-ID: <133984.patch.8b842173d0e6@nixpkgs.nixlore.dev>
 In-Reply-To: <133984@nixpkgs.nixlore.dev>
 References: <133984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/b69ca267db761aa5ac5c95d48def8be90ce6766d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/8b842173d0e6c6adf6a243a4a535eefe8d160dda
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/scm.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/lib/make-options-doc/options-to-docbook.xsl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/scm.nix b/pkgs/applications/version-management/sourcehut/scm.nix
-index 1f3852653601..bc6d79490022 100644
---- a/pkgs/applications/version-management/sourcehut/scm.nix
-+++ b/pkgs/applications/version-management/sourcehut/scm.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "scmsrht";
--  version = "0.22.9";
-+  version = "0.22.13";
- 
-   src = fetchFromSourcehut {
-     owner = "~sircmpwn";
-     repo = "scm.sr.ht";
-     rev = version;
--    sha256 = "sha256-327G6C8FW+iZx+167D7TQsFtV6FGc8MpMVo9L/cUUqU=";
-+    sha256 = "sha256-9iRmQBt4Cxr5itTk34b8iDRyXYDHTDfZjV0SIDT/kkM=";
-   };
- 
-   nativeBuildInputs = srht.nativeBuildInputs;
+diff --git a/nixos/lib/make-options-doc/options-to-docbook.xsl b/nixos/lib/make-options-doc/options-to-docbook.xsl
+index b9ac26450514..b286f7b5e2c0 100644
+--- a/nixos/lib/make-options-doc/options-to-docbook.xsl
++++ b/nixos/lib/make-options-doc/options-to-docbook.xsl
+@@ -20,7 +20,7 @@
+       <title>Configuration Options</title>
+       <variablelist xml:id="configuration-variable-list">
+         <xsl:for-each select="attrs">
+-          <xsl:variable name="id" select="concat('opt-', str:replace(str:replace(str:replace(attr[@name = 'name']/string/@value, '*', '_'), '&lt;', '_'), '>', '_'))" />
++          <xsl:variable name="id" select="concat('opt-', str:replace(str:replace(str:replace(str:replace(attr[@name = 'name']/string/@value, '*', '_'), '&lt;', '_'), '>', '_'), ':', '_'))" />
+           <varlistentry>
+             <term xlink:href="#{$id}">
+               <xsl:attribute name="xml:id"><xsl:value-of select="$id"/></xsl:attribute>
