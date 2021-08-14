@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alexander-c-b" <alexander-c-b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teip: init at 1.2.1
-Date: Mon, 09 Aug 2021 09:43:04 +0000
-Message-ID: <94094.rc685051245@nixpkgs.nixlore.dev>
-In-Reply-To: <94094.patch.cbb5cbd8b28f@nixpkgs.nixlore.dev>
-References: <94094@nixpkgs.nixlore.dev> <94094.patch.cbb5cbd8b28f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mfcj835dwlpr: init at 3.0.1-1, mfcj835dw-cupswrapper: init at 3.0.0-1
+Date: Sat, 14 Aug 2021 16:08:23 +0000
+Message-ID: <94461.c898912947@nixpkgs.nixlore.dev>
+In-Reply-To: <94461@nixpkgs.nixlore.dev>
+References: <94461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94094#discussion_r685051245
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94461#issuecomment-898912947
+X-GitHub-Login: alexander-c-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/teip/default.nix b/pkgs/tools/misc/teip/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  features = [ "oniguruma" ];
-> +
-> +  preFixup = ''
-> +    installManPage "$src/man/teip.1"
-> +
-> +    installShellCompletion --zsh $src/completion/zsh/_teip
-
-bash, fish?
+I would like to close this pull request since it is no longer relevant to me.  I have since moved to another printer, and don't have the time to test the package on a printer I won't be using.
