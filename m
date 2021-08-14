@@ -1,26 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make QMK actually work as per the official documentation
-Date: Sat, 14 Aug 2021 10:41:18 +0000
-Message-ID: <130847.r730085116@nixpkgs.nixlore.dev>
-In-Reply-To: <130847@nixpkgs.nixlore.dev>
-References: <130847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neo4j: resolve compgen dependency error
+Date: Sat, 14 Aug 2021 14:25:52 +0000
+Message-ID: <130857.rc688936577@nixpkgs.nixlore.dev>
+In-Reply-To: <130857.patch.13522b74b200@nixpkgs.nixlore.dev>
+References: <130857@nixpkgs.nixlore.dev> <130857.patch.13522b74b200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130847#pullrequestreview-730085116
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130857#discussion_r688936577
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
+> @@ -11,18 +11,24 @@ stdenv.mkDerivation rec {
+> [...]
+> +  nativeBuildInputs = [ makeWrapper bashInteractive ];
+>  
+>    installPhase = ''
+>      mkdir -p "$out/share/neo4j"
+>      cp -R * "$out/share/neo4j"
+>  
+>      mkdir -p "$out/bin"
+> +    compgen_wrapper="$out/share/neo4j/bin/compgen"
 
-- `qmk doctor` is green.
-- Verified that I can compile and flash my keymap into ARM-based Teensy 4.1 (with `teensy-loader-cli` on `PATH`).
-- Changes look okay:
-  - [pyusb 1.2.0](https://github.com/pyusb/pyusb/releases/tag/v1.2.0), [1.2.1](https://github.com/pyusb/pyusb/releases/tag/v1.2.1)
-  - [pyrsistent 0.18.0](https://github.com/tobgu/pyrsistent/blob/v0.18.0/CHANGES.txt#L3-L15)
-    - contains a [BC break](https://github.com/tobgu/pyrsistent/pull/209) but only has two other reverse dependencies:
-      - [`jsonschema`](https://github.com/Julian/jsonschema) does not seem to use freeze/thaw
-      - [`eliot`](https://github.com/itamarst/eliot) uses thaw but its tests still pass
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+small question.
+the mkdir above create `$out/share/neo4j`
+is the `bin` subdirectory created as well somehow ?
+cat won't create the subdirectory, I think.
