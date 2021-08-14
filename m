@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bigloo 4.3h -> 4.4b - hop: 3.3.0 -> 3.4.4
-Date: Sat, 14 Aug 2021 17:32:36 +0000
-Message-ID: <133853.merged.1628962356@nixpkgs.nixlore.dev>
-In-Reply-To: <133853@nixpkgs.nixlore.dev>
-References: <133853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] python38Packages.authlib: 0.15.3 -> 0.15.4
+Date: Sat, 14 Aug 2021 17:54:53 +0000
+Message-ID: <134026.r730123269@nixpkgs.nixlore.dev>
+In-Reply-To: <134026@nixpkgs.nixlore.dev>
+References: <134026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133853
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134026#pullrequestreview-730123269
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74593328f79308eebc2d6d8e79cedfc97dbd4315.
+Approved.
+
+`nixpkgs-review` happy for me, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
