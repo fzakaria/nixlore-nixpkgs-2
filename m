@@ -1,34 +1,44 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skrooge: 2.24.6 ->2.26.1
-Date: Sat, 14 Aug 2021 16:19:13 +0000
-Message-ID: <134048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skrooge: 2.24.6 -> 2.26.1
+Date: Sat, 14 Aug 2021 16:19:14 +0000
+Message-ID: <134048.patch.56db5aaf39b5@nixpkgs.nixlore.dev>
+In-Reply-To: <134048@nixpkgs.nixlore.dev>
+References: <134048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134048/commits/56db5aaf39b56fe3a6c07e51e2c0f37e25f43795
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Latest skrooge versions moved to qtwebkit and allowed woob 3.0 integration
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134048
-base-commit: ee3f6da36808209684df0423f5de653a811104b8
+ pkgs/applications/office/skrooge/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/skrooge/default.nix b/pkgs/applications/office/skrooge/default.nix
+index 8f5beee38451..f8dbd9b7e437 100644
+--- a/pkgs/applications/office/skrooge/default.nix
++++ b/pkgs/applications/office/skrooge/default.nix
+@@ -7,11 +7,11 @@
+ 
+ mkDerivation rec {
+   pname = "skrooge";
+-  version = "2.24.6";
++  version = "2.26.1";
+ 
+   src = fetchurl {
+     url = "http://download.kde.org/stable/skrooge/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-DReIm9lcq0j761wWTpJu7HnfEWz9QsRGgUtyVaXFs6A=";
++    sha256 = "sha256-66hoA+FDTeMbNAInr9TlTSnwUywJQjTRz87MkdNYn5Q=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,6 +30,7 @@ mkDerivation rec {
+   cmakeFlags = [
+     "-DSKG_DESIGNER=OFF"
+     "-DSKG_WEBENGINE=ON"
++    "-DSKG_WEBKIT=OFF"
+     "-DBUILD_TESTS=ON"
+   ];
+ 
