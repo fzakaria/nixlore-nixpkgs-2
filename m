@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: update ca option
-Date: Sat, 14 Aug 2021 20:55:11 +0000
-Message-ID: <133671.c898957776@nixpkgs.nixlore.dev>
-In-Reply-To: <133671@nixpkgs.nixlore.dev>
-References: <133671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pytwitchapi: init at 2.3.2
+Date: Sat, 14 Aug 2021 20:55:20 +0000
+Message-ID: <133871.rc688990962@nixpkgs.nixlore.dev>
+In-Reply-To: <133871.rc688946411@nixpkgs.nixlore.dev>
+References: <133871@nixpkgs.nixlore.dev> <133871.rc688946411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133671#issuecomment-898957776
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133871#discussion_r688990962
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much @davidak!
+> diff --git a/pkgs/development/python-modules/pyTwitchAPI/default.nix b/pkgs/development/python-modules/pyTwitchAPI/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +, aiohttp
+> +, python-dateutil
+> +, requests
+> +, websockets
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pyTwitchAPI";
+
+Changes implemented
