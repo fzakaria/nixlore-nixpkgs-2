@@ -1,30 +1,34 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 105: mattermost-5.32.1: 1 advisory [6.1]
-Date: Sat, 14 Aug 2021 10:41:15 +0000
-Message-ID: <133963@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 105: mosquitto-2.0.10: 2 advisories [7.5]
+Date: Sat, 14 Aug 2021 10:41:16 +0000
+Message-ID: <133964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133964
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=mattermost&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mattermost+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=mosquitto&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mosquitto+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-37859](https://nvd.nist.gov/vuln/detail/CVE-2021-37859) CVSSv3=6.1 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-34432](https://nvd.nist.gov/vuln/detail/CVE-2021-34432) CVSSv3=7.5 (nixos-21.05)
+* [ ] [CVE-2021-34431](https://nvd.nist.gov/vuln/detail/CVE-2021-34431) CVSSv3=6.5 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-37859
+### CVE-2021-34432
 
-Fixed a bypass for a reflected cross-site scripting vulnerability affecting OAuth-enabled instances of Mattermost.
+In Eclipse Mosquitto versions 2.07 and earlier, the server will crash if the client tries to send a PUBLISH packet with topic length = 0.
+
+### CVE-2021-34431
+
+In Eclipse Mosquitto version 1.6 to 2.0.10, if an authenticated client that had connected with MQTT v5 sent a crafted CONNECT message to the broker a memory leak would occur, which could be used to provide a DoS attack against the broker.
 
 -----
-Scanned versions: nixos-21.05: ad6e733d633; nixos-unstable: 4138cbd913f.
+Scanned versions: nixos-21.05: ad6e733d633.
 
-Cc @fpletz
-Cc @ryantm
+Cc @peterhoeg
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133963
+GitHub: https://github.com/NixOS/nixpkgs/issues/133964
