@@ -1,19 +1,25 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus: systemd unit hardening of exporters
-Date: Sat, 14 Aug 2021 13:10:16 +0000
-Message-ID: <133189.c898892866@nixpkgs.nixlore.dev>
-In-Reply-To: <133189@nixpkgs.nixlore.dev>
-References: <133189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinentry: remove multiple outputs
+Date: Sat, 14 Aug 2021 14:10:47 +0000
+Message-ID: <133542.rc688935084@nixpkgs.nixlore.dev>
+In-Reply-To: <133542.rc688076712@nixpkgs.nixlore.dev>
+References: <133542@nixpkgs.nixlore.dev> <133542.rc688076712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133189#issuecomment-898892866
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133542#discussion_r688935084
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Poking @mupdt @urbas for py-air-control-exporter, which has failing tests and therefore fails to build.
+> diff --git a/pkgs/development/python-modules/trezor_agent/default.nix b/pkgs/development/python-modules/trezor_agent/default.nix
+> @@ -10,7 +10,7 @@
+>  , semver
+>  , setuptools
+>  , wheel
+> -, pinentry
+> +, pinentry-gtk2
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/133247/commits/06a8b080e58d4394d750aa5d1cb42e4262ed7bf2. I just rebased this PR to include this fix.
+Right, I think we should just default to `pinentry-curses` for now and let the respective package maintainer decide what to do. My main issue here was that GUI based programs are normally not launched from a terminal, so the ncurses interface cannot be displayed and entering passphrases might not work if the application does not handle the failing pinentry gracefully. That's why using one of the GUI variants is a good idea for UX since they fall back to ncurses gracefully if not launched from within a graphical environment.
 
-OpenVPN exporter is still broken: `openvpn # [    6.935036] openvpn_exporter[801]: 2021/08/14 13:11:20 Failed to scrape showq socket: parsing time "2021-08-14 13:11:20" as "Mon Jan 2 15:04:05 2006": cannot parse "2021-08-14 13:11:20" as "Mon"`
+Ideally, applications using pinentry would just take the `pinentry` binary from `$PATH` which could contain the appropriate flavor for the user's environment or make it configurable like gpg & gpg-agent do.
