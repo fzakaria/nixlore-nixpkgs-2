@@ -1,15 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: simplify and document wifi setup
-Date: Sat, 14 Aug 2021 20:04:34 +0000
-Message-ID: <134030.c898953273@nixpkgs.nixlore.dev>
-In-Reply-To: <134030@nixpkgs.nixlore.dev>
-References: <134030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenaptx: 0.2.0 -> 0.2.1
+Date: Sat, 14 Aug 2021 20:12:45 +0000
+Message-ID: <134002.c898954119@nixpkgs.nixlore.dev>
+In-Reply-To: <134002@nixpkgs.nixlore.dev>
+References: <134002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134030#issuecomment-898953273
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134002#issuecomment-898954119
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This only applies to the minimal installer which doesn't have NetworkManager _if I understand correctly_. If you use the "graphical" installer, network manager is enabled and you can use `nmtui` which is far easier, being a terminal gui. I recall using `nmtui` when I didn't get a graphical session.
+Result of `nixpkgs-review pr 134002` at b1568db7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- libopenaptx
+- pulseaudio-hsphfpd
+
+--------
+
+Result of `nixpkgs-review pr 134002` at b1568db7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- libopenaptx
+- pulseaudio-hsphfpd
