@@ -1,37 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liburcu: 0.12.2 -> 0.13.0
-Date: Sat, 14 Aug 2021 16:22:40 +0000
-Message-ID: <134049.patch.eea9d67bb189@nixpkgs.nixlore.dev>
-In-Reply-To: <134049@nixpkgs.nixlore.dev>
-References: <134049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: fix update script indentation
+Date: Sat, 14 Aug 2021 16:23:12 +0000
+Message-ID: <134050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134049/commits/eea9d67bb189d9a241384ce667914539bb4579e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134050
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liburcu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/liburcu/default.nix b/pkgs/development/libraries/liburcu/default.nix
-index 6eb1bb93f6b8..b00b4cf9ac85 100644
---- a/pkgs/development/libraries/liburcu/default.nix
-+++ b/pkgs/development/libraries/liburcu/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, perl }:
- 
- stdenv.mkDerivation rec {
--  version = "0.12.2";
-+  version = "0.13.0";
-   pname = "liburcu";
- 
-   src = fetchurl {
-     url = "https://lttng.org/files/urcu/userspace-rcu-${version}.tar.bz2";
--    sha256 = "sha256-Tu/BHk9sIS/H2E2HHhzBOdoGaaRv8/2lV6b91NdMpns=";
-+    sha256 = "sha256-y7INvhqJLCpNiJi6xDFhduWFOSaT1Jh2bMu8aM8guiA=";
-   };
- 
-   checkInputs = [ perl ];
+`pkgs/misc/vim-plugins/update.py` generates extra indentation and editorconfig rules
+
+https://github.com/NixOS/nixpkgs/pull/133296#issuecomment-898765728
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134050
+base-commit: f48b16f4522801f04d2e97bb5fd20ac2ee87d5da
