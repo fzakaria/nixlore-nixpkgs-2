@@ -1,15 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] libffi: disable new static trampolines feature
-Date: Sat, 14 Aug 2021 21:14:36 +0000
-Message-ID: <133821.c898959556@nixpkgs.nixlore.dev>
-In-Reply-To: <133821@nixpkgs.nixlore.dev>
-References: <133821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libupnp: 1.14.6 -> 1.14.8
+Date: Sat, 14 Aug 2021 21:27:15 +0000
+Message-ID: <134020.r730133574@nixpkgs.nixlore.dev>
+In-Reply-To: <134020@nixpkgs.nixlore.dev>
+References: <134020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133821#issuecomment-898959556
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134020#pullrequestreview-730133574
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah true. Would you prefer this be controlled by a `withStaticTramp ? true` feature? Then we'd only have to disable it for problematic packages such as ghc and gobject-introspection/glib, avoiding the stdenv rebuild. The downside would be some closure bloat when both flavors of libffi are used by dependencies.
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
