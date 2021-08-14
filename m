@@ -1,19 +1,38 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: update ca option
+Subject: [PATCH 1/1] libxlsxwriter: 1.1.1 -> 1.1.3
 Date: Sat, 14 Aug 2021 14:16:40 +0000
-Message-ID: <133671.c898900056@nixpkgs.nixlore.dev>
-In-Reply-To: <133671@nixpkgs.nixlore.dev>
-References: <133671@nixpkgs.nixlore.dev>
+Message-ID: <134023.patch.75c43a5f8e28@nixpkgs.nixlore.dev>
+In-Reply-To: <134023@nixpkgs.nixlore.dev>
+References: <134023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133671#issuecomment-898900056
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134023/commits/75c43a5f8e28f4366f80e59841424ccd90258329
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133671` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
+ pkgs/development/libraries/libxlsxwriter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  1 test built:
-
-- nixosTests.caddy
+diff --git a/pkgs/development/libraries/libxlsxwriter/default.nix b/pkgs/development/libraries/libxlsxwriter/default.nix
+index 3681cb4ac5df..f1d4bd298ded 100644
+--- a/pkgs/development/libraries/libxlsxwriter/default.nix
++++ b/pkgs/development/libraries/libxlsxwriter/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libxlsxwriter";
+-  version = "1.1.1";
++  version = "1.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "jmcnamara";
+     repo = "libxlsxwriter";
+     rev = "RELEASE_${version}";
+-    sha256 = "1bi8a1pj18836yfqsnmfp45nqhq2d9r2r7gzi2v1y0qyk9jh6xln";
++    sha256 = "sha256-j+tplk8Fdx92YKj7PnchMZWctVmBmNirUmDw5ADmJy0=";
+   };
+ 
+   nativeBuildInputs = [
