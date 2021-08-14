@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmenu: 4.5.4 -> 4.5.5
-Date: Sat, 14 Aug 2021 11:11:12 +0000
-Message-ID: <133985.patch.19e8ed09d33d@nixpkgs.nixlore.dev>
-In-Reply-To: <133985@nixpkgs.nixlore.dev>
-References: <133985@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/73] sourcehut.hgsrht: 0.27.6 -> 0.28.1
+Date: Sat, 14 Aug 2021 11:11:13 +0000
+Message-ID: <133984.patch.521552b67c60@nixpkgs.nixlore.dev>
+In-Reply-To: <133984@nixpkgs.nixlore.dev>
+References: <133984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133985/commits/19e8ed09d33da0682876dc71c7e3d27897712d40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/521552b67c60013945bbdaedcf25021fa3b03520
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/xmenu/default.nix | 4 ++--
+ pkgs/applications/version-management/sourcehut/hg.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/xmenu/default.nix b/pkgs/applications/misc/xmenu/default.nix
-index c6a37caf34da..9fe7ddf70b6b 100644
---- a/pkgs/applications/misc/xmenu/default.nix
-+++ b/pkgs/applications/misc/xmenu/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
+index 1d6062d81cc4..e13b27d41394 100644
+--- a/pkgs/applications/version-management/sourcehut/hg.nix
++++ b/pkgs/applications/version-management/sourcehut/hg.nix
+@@ -10,12 +10,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "xmenu";
--  version = "4.5.4";
-+  version = "4.5.5";
+ buildPythonPackage rec {
+   pname = "hgsrht";
+-  version = "0.27.6";
++  version = "0.28.1";
  
-   src = fetchFromGitHub {
-     owner = "phillbush";
-     repo = "xmenu";
-     rev = "v${version}";
--    sha256 = "1dy3aqqczs7d3f8rf6h7xssgr3881g8m5y4waskizjy9z7chs64q";
-+    sha256 = "sha256-Gg4hSBBVBOB/wlY44C5bJOuOnLoA/tPvcNZamXae/WE=";
+   src = fetchhg {
+     url = "https://hg.sr.ht/~sircmpwn/hg.sr.ht";
+     rev = version;
+-    sha256 = "ibijvKjS4CiWTYrO6Qdh3RkD0EUE7BY8wjdPwrD6vkA=";
++    sha256 = "ERMPaCtExZebwV1BrjyE/gGK7p/Nvf7ia+ZBO472bdw=";
    };
  
-   buildInputs = [ imlib2 libX11 libXft libXinerama ];
+   nativeBuildInputs = srht.nativeBuildInputs;
