@@ -1,63 +1,63 @@
 From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dht: init at 0.25
-Date: Sat, 14 Aug 2021 12:38:29 +0000
-Message-ID: <134007.patch.54099a0676c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libutp: init at unstable-2017-01-02
+Date: Sat, 14 Aug 2021 12:38:30 +0000
+Message-ID: <134007.patch.adc89ca60d3d@nixpkgs.nixlore.dev>
 In-Reply-To: <134007@nixpkgs.nixlore.dev>
 References: <134007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134007/commits/54099a0676c1bc5c598dc475230d7c931a48abd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134007/commits/adc89ca60d3dada24549f00d65fe2fea1ce33c84
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/p2p/dht/default.nix            | 24 +++++++++++++++++++
+ .../networking/p2p/libutp/default.nix         | 24 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/networking/p2p/dht/default.nix
+ create mode 100644 pkgs/applications/networking/p2p/libutp/default.nix
 
-diff --git a/pkgs/applications/networking/p2p/dht/default.nix b/pkgs/applications/networking/p2p/dht/default.nix
+diff --git a/pkgs/applications/networking/p2p/libutp/default.nix b/pkgs/applications/networking/p2p/libutp/default.nix
 new file mode 100644
-index 000000000000..0088e517914f
+index 000000000000..6fba4faf50c0
 --- /dev/null
-+++ b/pkgs/applications/networking/p2p/dht/default.nix
++++ b/pkgs/applications/networking/p2p/libutp/default.nix
 @@ -0,0 +1,24 @@
 +{ stdenv, lib, fetchFromGitHub, cmake }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "dht";
-+  version = "0.25";
++  pname = "libutp";
++  version = "unstable-2017-01-02";
 +
 +  src = fetchFromGitHub {
-+    # Use transmission fork from post-0.25-transmission branch
++    # Use transmission fork from post-3.3-transmission branch
 +    owner = "transmission";
 +    repo = pname;
-+    rev = "25e12bb39eea3d433602de6390796fec8a8f3620";
-+    sha256 = "fksi8WBQPydgSlISaZMMnxzt4xN7/Hh7aN6QQ+g/L7s=";
++    rev = "fda9f4b3db97ccb243fcbed2ce280eb4135d705b";
++    sha256 = "CvuZLOBksIl/lS6LaqOIuzNvX3ihlIPjI3Eqwo7YJH0=";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
 +
 +  meta = with lib; {
-+    description = "BitTorrent DHT library";
-+    homepage = "https://github.com/transmission/dht";
++    description = "uTorrent Transport Protocol library";
++    homepage = "https://github.com/transmission/libutp";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ angustrau ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c22f05c298e..f6b1d0a49216 100644
+index f6b1d0a49216..77931a010802 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23875,6 +23875,8 @@ with pkgs;
+@@ -25699,6 +25699,8 @@ with pkgs;
  
-   dfilemanager = libsForQt5.callPackage ../applications/misc/dfilemanager { };
+   libvmi = callPackage ../development/libraries/libvmi { };
  
-+  dht = callPackage ../applications/networking/p2p/dht { };
++  libutp = callPackage ../applications/networking/p2p/libutp { };
 +
-   dia = callPackage ../applications/graphics/dia {
-     inherit (pkgs.gnome2) libart_lgpl libgnomeui;
-   };
+   lifelines = callPackage ../applications/misc/lifelines { };
+ 
+   liferea = callPackage ../applications/networking/newsreaders/liferea { };
