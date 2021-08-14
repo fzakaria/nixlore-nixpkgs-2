@@ -1,33 +1,31 @@
-From: "q60" <q60@users.noreply.github.com>
+From: "veleth" <llathasa@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: change github username
-Date: Sat, 14 Aug 2021 11:41:36 +0000
-Message-ID: <133993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: change github username
+Date: Sat, 14 Aug 2021 11:41:37 +0000
+Message-ID: <133993.patch.c253ba2825e9@nixpkgs.nixlore.dev>
+In-Reply-To: <133993@nixpkgs.nixlore.dev>
+References: <133993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133993/commits/c253ba2825e94012d75c3bb9196d8139434af918
 X-GitHub-Login: q60
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/133993
-base-commit: 57362d7d3ca6976c6c65fe4be85dc048152b7d3f
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fdc0cd3c458d..aba4884b9eef 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11277,7 +11277,7 @@
+   };
+   vel = {
+     email = "llathasa@outlook.com";
+-    github = "llathasa-veleth";
++    github = "q60";
+     githubId = 61933599;
+     name = "vel";
+   };
