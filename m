@@ -1,17 +1,17 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMaven: Update buildMaven to pure Nix
-Date: Tue, 10 Aug 2021 14:24:45 +0000
-Message-ID: <100634.c896075094@nixpkgs.nixlore.dev>
-In-Reply-To: <100634@nixpkgs.nixlore.dev>
-References: <100634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape: add option for extra python packages
+Date: Sat, 14 Aug 2021 08:08:41 +0000
+Message-ID: <100565.c898863147@nixpkgs.nixlore.dev>
+In-Reply-To: <100565@nixpkgs.nixlore.dev>
+References: <100565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100634#issuecomment-896075094
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100565#issuecomment-898863147
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea it's been a while since I posted it. ☺️
+> This shows this approach can work (...). It needs some work, for example to make sure texlive it properly recognized as a runtime dependency, but I think this is the direction to go in.
 
-I really like the link farm usage when I was using it since you can skip downloading artifacts if you change your pom file.
+Now proposed as #121711
