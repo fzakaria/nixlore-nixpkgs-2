@@ -1,38 +1,17 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmq: Remove Profpatsch as maintainer
-Date: Sat, 14 Aug 2021 22:08:20 +0000
-Message-ID: <134075.patch.f30428571b2e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq: Remove Profpatsch as maintainer
+Date: Sat, 14 Aug 2021 22:08:55 +0000
+Message-ID: <134075.c898964119@nixpkgs.nixlore.dev>
 In-Reply-To: <134075@nixpkgs.nixlore.dev>
 References: <134075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134075/commits/f30428571b2ed667676f13469043d3f14ac54b95
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134075#issuecomment-898964119
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have effectively not really maintained it in a while, since I had no
-use-case.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Now that ryantm-bot has stopped reacting to updates of the package, I
-don’t see this improving.
-
-I hope somebody else steps up, an up-to-date rabbitmq in nixpkgs is
-quite important.
----
- pkgs/servers/amqp/rabbitmq-server/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
-index bfee20310705..7ac41ec5438a 100644
---- a/pkgs/servers/amqp/rabbitmq-server/default.nix
-+++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
-@@ -83,6 +83,6 @@ stdenv.mkDerivation rec {
-     description = "An implementation of the AMQP messaging protocol";
-     license = licenses.mpl20;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ Profpatsch ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+https://discourse.nixos.org/t/rabbitmq-needs-a-new-maintainer/14545/1
