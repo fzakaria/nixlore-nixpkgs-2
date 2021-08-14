@@ -1,17 +1,54 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tridactyl-native: 1.20.4 -> 1.21.1
-Date: Sat, 14 Aug 2021 09:03:01 +0000
-Message-ID: <133914.c898868382@nixpkgs.nixlore.dev>
-In-Reply-To: <133914@nixpkgs.nixlore.dev>
-References: <133914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bigloo 4.3h -> 4.4b - hop: 3.3.0 -> 3.4.4
+Date: Sat, 14 Aug 2021 09:06:08 +0000
+Message-ID: <133853.c898868694@nixpkgs.nixlore.dev>
+In-Reply-To: <133853@nixpkgs.nixlore.dev>
+References: <133853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133914#issuecomment-898868382
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133853#issuecomment-898868694
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #114178 and #114720. We should switch to the new native messenger [1]. Help would be very welcome if you're interested in this.
+Result of `nixpkgs-review pr 133853` at 2f4c2f20 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[1] https://github.com/tridactyl/native_messenger
+  2 packages built successfully:
+
+- bigloo
+- hop
+
+  1 suggestion:
+
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/development/compilers/bigloo/default.nix:31:3:
+```
+   |
+31 |   patchPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 133853` at 2f4c2f20 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- bigloo
+- hop
+
+  1 suggestion:
+
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/development/compilers/bigloo/default.nix:31:3:
+```
+   |
+31 |   patchPhase = ''
+   |   ^
+```
