@@ -1,37 +1,38 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/73] sourcehut.hgsrht: 0.29.2 -> 0.29.3
-Date: Sat, 14 Aug 2021 11:11:38 +0000
-Message-ID: <133984.patch.d9099f025d65@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/73] sourcehut.listssrht: 0.50.7 -> 0.51.0
+Date: Sat, 14 Aug 2021 11:11:39 +0000
+Message-ID: <133984.patch.d27b3b1cb4c2@nixpkgs.nixlore.dev>
 In-Reply-To: <133984@nixpkgs.nixlore.dev>
 References: <133984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/d9099f025d6544a5e3bde3966b90efc6e235b553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/d27b3b1cb4c2331de9143cd31821b08c57b0cb52
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/hg.nix | 4 ++--
+ pkgs/applications/version-management/sourcehut/lists.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
-index dc7ecc057373..6716f643a7e1 100644
---- a/pkgs/applications/version-management/sourcehut/hg.nix
-+++ b/pkgs/applications/version-management/sourcehut/hg.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/applications/version-management/sourcehut/lists.nix b/pkgs/applications/version-management/sourcehut/lists.nix
+index 3754af57f025..3490796dda01 100644
+--- a/pkgs/applications/version-management/sourcehut/lists.nix
++++ b/pkgs/applications/version-management/sourcehut/lists.nix
+@@ -12,13 +12,13 @@
  
  buildPythonPackage rec {
-   pname = "hgsrht";
--  version = "0.29.2";
-+  version = "0.29.3";
+   pname = "listssrht";
+-  version = "0.50.7";
++  version = "0.51.0";
  
-   src = fetchhg {
-     url = "https://hg.sr.ht/~sircmpwn/hg.sr.ht";
+   src = fetchFromSourcehut {
+     owner = "~sircmpwn";
+     repo = "lists.sr.ht";
      rev = version;
--    sha256 = "a4xVTC5PFXUQStL7rawWoEZTqLGx64iUEJ7mJlG1wdY=";
-+    sha256 = "y8gKaamwD5lsYqO1SkxMcn3E2TWidHAo2slvEU+8ovg=";
+-    sha256 = "sha256-dVN3WrSM8P4QiZOe8mJyQwGuG9FWKOCM2pgfchsv5MQ=";
++    sha256 = "sha256-iywZ6G5E4AJevg/Q1LoB7JMJxBcsAnbhiND++mFy/bw=";
    };
  
    nativeBuildInputs = srht.nativeBuildInputs;
