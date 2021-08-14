@@ -1,43 +1,41 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools.pullImage: fix for skopeo 1.4.x
-Date: Sat, 14 Aug 2021 21:23:17 +0000
-Message-ID: <134071.patch.dbe9bf9848d7@nixpkgs.nixlore.dev>
-In-Reply-To: <134071@nixpkgs.nixlore.dev>
-References: <134071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] openvswitch: add patch for CVE-2021-36980
+Date: Sat, 14 Aug 2021 21:30:42 +0000
+Message-ID: <134072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134071/commits/dbe9bf9848d7789b8d89fd2b0a43e3ca91f51357
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134072
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-skopeo 1.4.x doesn't accept --src-tls-verify as a flag to the *program*,
-only as a flag to copy; we must pass it after the "copy" verb, or it
-will fail with:
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2021-36980
+#132151
 
-> FATA[0000] unknown flag: --src-tls-verify
+See #134066 for master.
+
+This patch is present on the 2.14.x branch, but it looks like upstream have just neglected to do a release lately.
+
+`openvswitch-lts` not vulnerable.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/docker/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 091984585459..d76efac55b1a 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -111,12 +111,13 @@ rec {
-         destNameTag = "${finalImageName}:${finalImageTag}";
-       } ''
-       skopeo \
--        --src-tls-verify=${lib.boolToString tlsVerify} \
-         --insecure-policy \
-         --tmpdir=$TMPDIR \
-         --override-os ${os} \
-         --override-arch ${arch} \
--        copy "$sourceURL" "docker-archive://$out:$destNameTag" \
-+        copy \
-+        --src-tls-verify=${lib.boolToString tlsVerify} \
-+        "$sourceURL" "docker-archive://$out:$destNameTag" \
-         | cat  # pipe through cat to force-disable progress bar
-     '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/134072
+base-commit: 4d5716f0f80c7c6fefd050ea6404d25cd6a39d9e
