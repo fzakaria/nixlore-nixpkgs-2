@@ -1,54 +1,37 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/73] sourcehut.gitsrht: 0.73.6 -> 0.76.2
-Date: Sat, 14 Aug 2021 11:11:22 +0000
-Message-ID: <133984.patch.ce2963aea74f@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/73] sourcehut.hgsrht: 0.28.1 -> 0.29.2
+Date: Sat, 14 Aug 2021 11:11:23 +0000
+Message-ID: <133984.patch.7fc3fd9015f3@nixpkgs.nixlore.dev>
 In-Reply-To: <133984@nixpkgs.nixlore.dev>
 References: <133984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/ce2963aea74f9e0b2c561caaf0e5a67675379096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/7fc3fd9015f31eebb9c10c2b76138e6141368a47
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/git.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/version-management/sourcehut/hg.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
-index 4469194ac985..4ae6799bf0ff 100644
---- a/pkgs/applications/version-management/sourcehut/git.nix
-+++ b/pkgs/applications/version-management/sourcehut/git.nix
-@@ -8,13 +8,13 @@
- , scmsrht
- }:
- let
--  version = "0.73.6";
-+  version = "0.76.2";
+diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
+index e13b27d41394..dc7ecc057373 100644
+--- a/pkgs/applications/version-management/sourcehut/hg.nix
++++ b/pkgs/applications/version-management/sourcehut/hg.nix
+@@ -10,12 +10,12 @@
  
-   src = fetchFromSourcehut {
-     owner = "~sircmpwn";
-     repo = "git.sr.ht";
+ buildPythonPackage rec {
+   pname = "hgsrht";
+-  version = "0.28.1";
++  version = "0.29.2";
+ 
+   src = fetchhg {
+     url = "https://hg.sr.ht/~sircmpwn/hg.sr.ht";
      rev = version;
--    sha256 = "sha256-9WdeHXmyX5K/ldaE9AbSWTRlsrSDuKtm8QhthEHfmuU=";
-+    sha256 = "sha256-JnMoQtoR4gXujO/+2WR3oM4MNXjrqWLbS66DO09mCP4=";
+-    sha256 = "ERMPaCtExZebwV1BrjyE/gGK7p/Nvf7ia+ZBO472bdw=";
++    sha256 = "a4xVTC5PFXUQStL7rawWoEZTqLGx64iUEJ7mJlG1wdY=";
    };
  
-   buildShell = src: buildGoModule {
-@@ -32,13 +32,13 @@ let
-   buildKeys = src: buildGoModule {
-     inherit src version;
-     pname = "gitsrht-keys";
--    vendorSha256 = "sha256-7ti8xCjSrxsslF7/1X/GY4FDl+69hPL4UwCDfjxmJLU=";
-+    vendorSha256 = "sha256-9pojS69HCKVHUceyOpGtv9ewcxFD4WsOVsEzkmWJkF4=";
-   };
- 
-   buildUpdateHook = src: buildGoModule {
-     inherit src version;
-     pname = "gitsrht-update-hook";
--    vendorSha256 = "sha256-q8DFk0k3UcmSIiovmZPGsbK2cFU21ID8+2F+LbI62sg=";
-+    vendorSha256 = "sha256-sBlG7EFqdDm7CkAHVX50Mf4N3sl1rPNmWExG/bfbfGA=";
-   };
- 
-   updateHook = buildUpdateHook "${src}/gitsrht-update-hook";
+   nativeBuildInputs = srht.nativeBuildInputs;
