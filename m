@@ -1,37 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 105: jenkins-2.289.3: 2 advisories [7.5]
-Date: Sat, 14 Aug 2021 10:41:14 +0000
-Message-ID: <133962@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 105: mattermost-5.32.1: 1 advisory [6.1]
+Date: Sat, 14 Aug 2021 10:41:15 +0000
+Message-ID: <133963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133963
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=jenkins&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=jenkins+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=mattermost&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mattermost+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-21671](https://nvd.nist.gov/vuln/detail/CVE-2021-21671) CVSSv3=7.5 (nixos-unstable)
-* [ ] [CVE-2021-21670](https://nvd.nist.gov/vuln/detail/CVE-2021-21670) CVSSv3=4.3 (nixos-unstable)
+* [ ] [CVE-2021-37859](https://nvd.nist.gov/vuln/detail/CVE-2021-37859) CVSSv3=6.1 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-21671
+### CVE-2021-37859
 
-Jenkins 2.299 and earlier, LTS 2.289.1 and earlier does not invalidate the previous session on login.
-
-### CVE-2021-21670
-
-Jenkins 2.299 and earlier, LTS 2.289.1 and earlier allows users to cancel queue items and abort builds of jobs for which they have Item/Cancel permission even when they do not have Item/Read permission.
+Fixed a bypass for a reflected cross-site scripting vulnerability affecting OAuth-enabled instances of Mattermost.
 
 -----
-Scanned versions: nixos-unstable: 4138cbd913f.
+Scanned versions: nixos-21.05: ad6e733d633; nixos-unstable: 4138cbd913f.
 
-Cc @coreyoconnor
-Cc @earldouglas
 Cc @fpletz
-Cc @nequissimus
+Cc @ryantm
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/133962
+GitHub: https://github.com/NixOS/nixpkgs/issues/133963
