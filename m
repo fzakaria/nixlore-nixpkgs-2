@@ -1,27 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphene-hardened-malloc: 2 -> 8, overhaul tests
-Date: Sat, 14 Aug 2021 10:53:09 +0000
-Message-ID: <133556.rc688915487@nixpkgs.nixlore.dev>
-In-Reply-To: <133556.rc688829891@nixpkgs.nixlore.dev>
-References: <133556@nixpkgs.nixlore.dev> <133556.rc688829891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gocd-server, gocd-agent: 19.3.0-8959 -> 21.2.0-12498
+Date: Sat, 14 Aug 2021 10:53:20 +0000
+Message-ID: <133901.rc688915495@nixpkgs.nixlore.dev>
+In-Reply-To: <133901.patch.91025323b6c2@nixpkgs.nixlore.dev>
+References: <133901@nixpkgs.nixlore.dev> <133901.patch.91025323b6c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133556#discussion_r688915487
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133901#discussion_r688915495
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/graphene-hardened-malloc/default.nix b/pkgs/development/libraries/graphene-hardened-malloc/default.nix
-> @@ -19,28 +28,52 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/continuous-integration/gocd-server/default.nix b/nixos/modules/services/continuous-integration/gocd-server/default.nix
+> @@ -67,9 +67,18 @@ in {
 > [...]
-> -    make
-> +      # reuse the projects tests to cover use with LD_PRELOAD. we have
-> +      # to convince the test programs to build as though they're naive
-> +      # standalone executables. this includes disabling tests for
-> +      # malloc_object_size, which doesn't make sense to use via LD_PRELOAD.
-> +      buildPhase = ''
-> +        pushd test/simple-memory-corruption
-> +        make LDLIBS= LDFLAGS=-Wl,--unresolved-symbols=ignore-all CXXFLAGS=-lstdc++
+> +        '';
+> +      };
+> +
+>        packages = mkOption {
+> -        default = [ pkgs.stdenv pkgs.jre pkgs.git config.programs.ssh.package pkgs.nix ];
+> -        defaultText = "[ pkgs.stdenv pkgs.jre pkgs.git config.programs.ssh.package pkgs.nix ]";
+> +        default = [ pkgs.stdenv pkgs.adoptopenjdk-hotspot-bin-15 pkgs.git config.programs.ssh.package pkgs.nix ];
+> +        defaultText = "[ pkgs.stdenv pkgs.adoptopenjdk-hotspot-bin-15 pkgs.git config.programs.ssh.package pkgs.nix ]";
 
-I'd rather this take 1 second instead of 0.5 seconds and not have to break the already-long line.
+(Same questions as above)
