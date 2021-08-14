@@ -1,27 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: add global and per-dataset permissions options
-Date: Sat, 14 Aug 2021 17:13:11 +0000
-Message-ID: <133716.rc688970384@nixpkgs.nixlore.dev>
-In-Reply-To: <133716.rc688792361@nixpkgs.nixlore.dev>
-References: <133716@nixpkgs.nixlore.dev> <133716.rc688792361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 0.49.0 -> 0.50.0
+Date: Sat, 14 Aug 2021 17:13:24 +0000
+Message-ID: <133868.merged.1628961204@nixpkgs.nixlore.dev>
+In-Reply-To: <133868@nixpkgs.nixlore.dev>
+References: <133868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133716#discussion_r688970384
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133868
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
-> @@ -79,6 +79,29 @@ in
-> [...]
-> +        for available permissions.
-> +      '';
-> +    };
-> +
-> +    targetAllow = mkOption {
-> +      type = types.listOf types.str;
-> +      default = [ "create" "mount" "receive" "rollback" ];
-> +      example = [ "change-key" "compression" "create" "mount" "mountpoint" "receive" "rollback" ];
-
-Done! I would appreciate if you could check if grammar is ok. I'm not good at English.
+Merged into master as 543bc5ffdfa7307250cc412d58fcd97e1b981c98.
