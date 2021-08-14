@@ -1,47 +1,38 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/73] sourcehut.buildsrht: 0.66.7 -> 0.71.6
-Date: Sat, 14 Aug 2021 11:10:32 +0000
-Message-ID: <133984.patch.c325cdb483fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/73] sourcehut.dispatchsrht: 0.15.8 -> 0.15.32
+Date: Sat, 14 Aug 2021 11:10:33 +0000
+Message-ID: <133984.patch.e79de4c14ece@nixpkgs.nixlore.dev>
 In-Reply-To: <133984@nixpkgs.nixlore.dev>
 References: <133984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/c325cdb483fab281536747c1906a046f94a4ff4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984/commits/e79de4c14ece655767f05188228ff31066ac5749
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/builds.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/version-management/sourcehut/dispatch.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/builds.nix b/pkgs/applications/version-management/sourcehut/builds.nix
-index c8163caf8eae..2c8767992ef9 100644
---- a/pkgs/applications/version-management/sourcehut/builds.nix
-+++ b/pkgs/applications/version-management/sourcehut/builds.nix
-@@ -11,13 +11,13 @@
- , python
- }:
- let
--  version = "0.66.7";
-+  version = "0.71.6";
+diff --git a/pkgs/applications/version-management/sourcehut/dispatch.nix b/pkgs/applications/version-management/sourcehut/dispatch.nix
+index 637c6f9c1df4..af2ea1e9a4fe 100644
+--- a/pkgs/applications/version-management/sourcehut/dispatch.nix
++++ b/pkgs/applications/version-management/sourcehut/dispatch.nix
+@@ -9,13 +9,13 @@
  
-   buildWorker = src: buildGoModule {
-     inherit src version;
-     pname = "builds-sr-ht-worker";
- 
--    vendorSha256 = "sha256-giOaldV46aBqXyFH/cQVsbUr6Rb4VMhbBO86o48tRZY=";
-+    vendorSha256 = "sha256-ZEarWM/33t+pNXUEIpfd/DkBkhu3UUg17Hh8XXWOepA=";
-   };
- in
  buildPythonPackage rec {
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   pname = "dispatchsrht";
+-  version = "0.15.8";
++  version = "0.15.32";
+ 
+   src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "builds.sr.ht";
+     repo = "dispatch.sr.ht";
      rev = version;
--    sha256 = "sha256-2MLs/DOXHjEYarXDVUcPZe3o0fmZbzVxn528SE72lhM=";
-+    sha256 = "sha256-c2xp2uIP8+WeRMz0efA1H58Nkot65bc03e7rrrZk3jo=";
+-    sha256 = "sha256-zWCGPjIgMKHXHJUs9aciV7IFgo0rpahon6KXHDwcfss=";
++    sha256 = "sha256-4P4cXhjcZ8IBzpRfmYIJkzl9U4Plo36a48Pf/KjmhFY=";
    };
  
    nativeBuildInputs = srht.nativeBuildInputs;
