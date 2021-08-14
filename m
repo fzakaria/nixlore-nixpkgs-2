@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yquake2: 7.43 -> 8.00
-Date: Sat, 14 Aug 2021 10:38:27 +0000
-Message-ID: <133941.patch.117ea32791b0@nixpkgs.nixlore.dev>
-In-Reply-To: <133941@nixpkgs.nixlore.dev>
-References: <133941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] catgirl: fix compiler warning, remove unneeded buildInput
+Date: Sat, 14 Aug 2021 10:38:39 +0000
+Message-ID: <133942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133941/commits/117ea32791b044dd971e44decab3a878ddff8ee0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133942
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/quake2/yquake2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/quake2/yquake2/default.nix b/pkgs/games/quake2/yquake2/default.nix
-index 57405d9abd38..b63736bccecb 100644
---- a/pkgs/games/quake2/yquake2/default.nix
-+++ b/pkgs/games/quake2/yquake2/default.nix
-@@ -15,13 +15,13 @@ let
- 
-   yquake2 = stdenv.mkDerivation rec {
-     pname = "yquake2";
--    version = "7.43";
-+    version = "8.00";
- 
-     src = fetchFromGitHub {
-       owner = "yquake2";
-       repo = "yquake2";
-       rev = "QUAKE2_${builtins.replaceStrings ["."] ["_"] version}";
--      sha256 = "1dszbvxlh1npq4nv9s4wv4lcyfgb01k92ncxrrczsxy1dddg86pp";
-+      sha256 = "sha256-fHzah2WmKvWxV9zAn6A/qHRBxM3mMDh9KwkEegGs13Y=";
-     };
- 
-     nativeBuildInputs = [ cmake ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/133942
+base-commit: e95d93663ec698cef3236e3e16b443a770353828
