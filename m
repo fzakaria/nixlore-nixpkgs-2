@@ -1,15 +1,37 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 105: imagemagick-6.9.12-19: 16 advisories [9.8]
-Date: Sat, 14 Aug 2021 10:41:13 +0000
-Message-ID: <133961.c898877700@nixpkgs.nixlore.dev>
-In-Reply-To: <133961@nixpkgs.nixlore.dev>
-References: <133961@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 105: jenkins-2.289.3: 2 advisories [7.5]
+Date: Sat, 14 Aug 2021 10:41:14 +0000
+Message-ID: <133962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133961#issuecomment-898877700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133962
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #132129
+[search](https://search.nix.gsc.io/?q=jenkins&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=jenkins+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-21671](https://nvd.nist.gov/vuln/detail/CVE-2021-21671) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2021-21670](https://nvd.nist.gov/vuln/detail/CVE-2021-21670) CVSSv3=4.3 (nixos-unstable)
+
+## CVE details
+
+### CVE-2021-21671
+
+Jenkins 2.299 and earlier, LTS 2.289.1 and earlier does not invalidate the previous session on login.
+
+### CVE-2021-21670
+
+Jenkins 2.299 and earlier, LTS 2.289.1 and earlier allows users to cancel queue items and abort builds of jobs for which they have Item/Cancel permission even when they do not have Item/Read permission.
+
+-----
+Scanned versions: nixos-unstable: 4138cbd913f.
+
+Cc @coreyoconnor
+Cc @earldouglas
+Cc @fpletz
+Cc @nequissimus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/133962
