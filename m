@@ -1,27 +1,29 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pytwitchapi: init at 2.3.2
-Date: Sat, 14 Aug 2021 20:55:33 +0000
-Message-ID: <133871.rc688990983@nixpkgs.nixlore.dev>
-In-Reply-To: <133871.rc688949408@nixpkgs.nixlore.dev>
-References: <133871@nixpkgs.nixlore.dev> <133871.rc688949408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: simplify and document wifi setup
+Date: Sat, 14 Aug 2021 20:56:23 +0000
+Message-ID: <134030.rc688991078@nixpkgs.nixlore.dev>
+In-Reply-To: <134030.patch.d857340c8e16@nixpkgs.nixlore.dev>
+References: <134030@nixpkgs.nixlore.dev> <134030.patch.d857340c8e16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133871#discussion_r688990983
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134030#discussion_r688991078
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyTwitchAPI/default.nix b/pkgs/development/python-modules/pyTwitchAPI/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  ];
-> +
-> +  doChecks = false;
-> +
-> +  pythonImportsCheck = [ "aiohttp" "dateutil" "requests" "twitchAPI" "websockets" ];
-> +
-> +  meta = with lib; {
-> +    description = "A Python 3.7 implementation of the Twitch API and its Webhook";
+> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
+> @@ -69,9 +69,42 @@
+>     </para>
+> 
+>     <para>
+> -    To manually configure the wifi on the minimal installer, run
+> -    <command>wpa_supplicant -B -i interface -c &lt;(wpa_passphrase 'SSID'
+> -    'key')</command>.
+> +    To configure the wifi on the minimal installer, first start wpa_supplicant
 
-Changes implemented
+```suggestion
+    If you're using the graphical installer non-graphically, use `nmtui` to configure wifi.
+
+    On the minimal installer, first start wpa_supplicant
+```
