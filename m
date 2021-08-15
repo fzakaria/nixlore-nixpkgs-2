@@ -1,18 +1,19 @@
-From: "landorg" <landorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bitwig Studio 4.0.1: can't open gtk file dialog
-Date: Sun, 15 Aug 2021 15:35:47 +0000
-Message-ID: <133554.c899068163@nixpkgs.nixlore.dev>
-In-Reply-To: <133554@nixpkgs.nixlore.dev>
-References: <133554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchzip: add extension parameter
+Date: Sun, 15 Aug 2021 16:08:54 +0000
+Message-ID: <133350.r730201494@nixpkgs.nixlore.dev>
+In-Reply-To: <133350@nixpkgs.nixlore.dev>
+References: <133350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133554#issuecomment-899068163
-X-GitHub-Login: landorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133350#pullrequestreview-730201494
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just because I changed some lines does not make me knowledgeable about this issue.
+Approved.
 
-Sorry for that. I just did what the bug report template told me:
-> Please @ people who are in the `meta.maintainers` list of the offending package or module. If in doubt, check `git blame` for whoever last touched something.
+This is great!  I have a handful of pkgs dowloading src files where the URL does not have the extension and hack around it on a per-pkg manual basis these days with postFetch hooks.
+
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
