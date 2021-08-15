@@ -1,33 +1,47 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unipicker: cleanup
-Date: Sun, 15 Aug 2021 09:45:42 +0000
-Message-ID: <134153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unipicker: cleanup
+Date: Sun, 15 Aug 2021 09:45:43 +0000
+Message-ID: <134153.patch.bf18158da7ec@nixpkgs.nixlore.dev>
+In-Reply-To: <134153@nixpkgs.nixlore.dev>
+References: <134153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134153/commits/bf18158da7ec1261266da749fa9ecadfaebb2353
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134153
-base-commit: 52d753be32a3a6514a22819adeb33e80926d8a13
+ pkgs/applications/misc/unipicker/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/unipicker/default.nix b/pkgs/applications/misc/unipicker/default.nix
+index 718548842723..26db71e9b483 100644
+--- a/pkgs/applications/misc/unipicker/default.nix
++++ b/pkgs/applications/misc/unipicker/default.nix
+@@ -17,10 +17,12 @@ stdenv.mkDerivation rec {
+    ];
+ 
+    preInstall = ''
+-      substituteInPlace unipicker --replace "/etc/unipickerrc" "$out/etc/unipickerrc"
+-      substituteInPlace unipickerrc --replace "/usr/local" "$out"
+-      substituteInPlace unipicker --replace "fzf" "${fzf}/bin/fzf"
+-      substituteInPlace unipickerrc --replace "fzf" "${fzf}/bin/fzf"
++      substituteInPlace unipicker \
++        --replace "/etc/unipickerrc" "$out/etc/unipickerrc" \
++        --replace "fzf" "${fzf}/bin/fzf"
++      substituteInPlace unipickerrc \
++        --replace "/usr/local" "$out" \
++        --replace "fzf" "${fzf}/bin/fzf"
+    '';
+ 
+    makeFlags = [
+@@ -33,6 +35,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/jeremija/unipicker";
+     license = licenses.mit;
+     maintainers = with maintainers; [ kiyengar ];
+-    platforms = with platforms; unix;
++    platforms = platforms.unix;
+    };
+ }
