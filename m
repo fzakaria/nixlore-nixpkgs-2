@@ -1,20 +1,19 @@
 From: "putchar" <putchar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matomo: 4.3.1 -> 4.4.1
-Date: Sun, 15 Aug 2021 17:28:37 +0000
-Message-ID: <134111.c899085152@nixpkgs.nixlore.dev>
+Date: Sun, 15 Aug 2021 17:29:39 +0000
+Message-ID: <134111.r730206648@nixpkgs.nixlore.dev>
 In-Reply-To: <134111@nixpkgs.nixlore.dev>
 References: <134111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134111#issuecomment-899085152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134111#pullrequestreview-730206648
 X-GitHub-Login: putchar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134111` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM
 
-- piwik (matomo)
-- matomo-beta
+Reviewed-by: putchar <putchar@users.noreply.github.com>
