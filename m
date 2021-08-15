@@ -1,35 +1,61 @@
-From: "tekeri" <tekeri@users.noreply.github.com>
+From: "tekeri" <47343275+tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: add zfsPatches attribute
-Date: Sun, 15 Aug 2021 07:18:08 +0000
-Message-ID: <134118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: add zfsPatches attribute
+Date: Sun, 15 Aug 2021 07:18:09 +0000
+Message-ID: <134118.patch.0592635de81b@nixpkgs.nixlore.dev>
+In-Reply-To: <134118@nixpkgs.nixlore.dev>
+References: <134118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134118/commits/0592635de81bfef45e73f52f2ba95dd1bb04e71f
 X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-While kernel patch is easy with NixOS, ZFS patch is not.
-This PR may benefit the contributors...
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134118
-base-commit: 52657498f71af8c0247e6d5f861a6c97534ccd87
+ pkgs/os-specific/linux/zfs/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix        | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 517e6036e780..b15ef366806d 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -14,6 +14,7 @@
+ # Kernel dependencies
+ , kernel ? null
+ , enablePython ? true
++, zfsPatches ? []
+ 
+ # for determining the latest compatible linuxPackages
+ , linuxPackages_5_13
+@@ -28,7 +29,7 @@ let
+ 
+   common = { version
+     , sha256
+-    , extraPatches ? []
++    , extraPatches ? zfsPatches
+     , rev ? "zfs-${version}"
+     , isUnstable ? false
+     , latestCompatibleLinuxPackages
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4e7251eff329..f5d044fd39bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21472,7 +21472,7 @@ with pkgs;
+ 
+     inherit (callPackages ../os-specific/linux/zfs {
+         configFile = "kernel";
+-        inherit kernel;
++        inherit kernel zfsPatches;
+       }) zfsStable zfsUnstable;
+     zfs = zfsStable;
+ 
+@@ -22261,6 +22261,7 @@ with pkgs;
+   }) zfsStable zfsUnstable;
+ 
+   zfs = zfsStable;
++  zfsPatches = [ ];
+ 
+   ### DATA
+ 
