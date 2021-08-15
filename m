@@ -1,15 +1,17 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] step-ca: 0.15.15 -> 0.16.0
-Date: Sat, 14 Aug 2021 20:30:29 +0000
-Message-ID: <131958.c898955663@nixpkgs.nixlore.dev>
-In-Reply-To: <131958@nixpkgs.nixlore.dev>
-References: <131958@nixpkgs.nixlore.dev>
+Subject: Re: Python application spends 5s on importing modules: it doesn't attempt to load pyc files
+Date: Sun, 15 Aug 2021 04:17:05 +0000
+Message-ID: <132023.c898992978@nixpkgs.nixlore.dev>
+In-Reply-To: <132023@nixpkgs.nixlore.dev>
+References: <132023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131958#issuecomment-898955663
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132023#issuecomment-898992978
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also did some manual testing in a nix-container. As I don't have commit permissions I would like somebody to merge this please.
+> This is awaiting the promotion of #120858 to master
+
+I just found this site, for tracking progress of PRs: https://nixpk.gs/pr-tracker.html?pr=120858
