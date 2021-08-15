@@ -1,79 +1,35 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "tekeri" <tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tagutil: init at 3.1
-Date: Sun, 15 Aug 2021 07:17:21 +0000
-Message-ID: <134117.patch.be20f5161153@nixpkgs.nixlore.dev>
-In-Reply-To: <134117@nixpkgs.nixlore.dev>
-References: <134117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs: add zfsPatches attribute
+Date: Sun, 15 Aug 2021 07:18:08 +0000
+Message-ID: <134118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134117/commits/be20f5161153dda219709c7335788a1df32c6533
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134118
+X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tagutil/default.nix | 40 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/audio/tagutil/default.nix
+###### Motivation for this change
+While kernel patch is easy with NixOS, ZFS patch is not.
+This PR may benefit the contributors...
 
-diff --git a/pkgs/applications/audio/tagutil/default.nix b/pkgs/applications/audio/tagutil/default.nix
-new file mode 100644
-index 000000000000..802cd00087a8
---- /dev/null
-+++ b/pkgs/applications/audio/tagutil/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, lib, fetchFromGitHub
-+, pkg-config, cmake, libyaml
-+, jansson, libvorbis, taglib
-+, zlib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "tagutil";
-+  version = "3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "kaworu";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-oY1aGl5CKVtpOfh8Wskio/huWYMiPuxWPqxlooTutcw=";
-+  };
-+
-+  sourceRoot = "source/src";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libvorbis
-+    libyaml
-+    jansson
-+    taglib
-+    zlib
-+  ];
-+
-+  meta = with lib; {
-+    description = "Scriptable music files tags tool and editor";
-+    homepage = "https://github.com/kaworu/tagutil";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ dan4ik605743 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6410e89a1bee..4e7926e01626 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9308,6 +9308,8 @@ in
- 
-   tboot = callPackage ../tools/security/tboot { };
- 
-+  tagutil = callPackage ../applications/audio/tagutil { };
-+
-   tcpdump = callPackage ../tools/networking/tcpdump { };
- 
-   tcpflow = callPackage ../tools/networking/tcpflow { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134118
+base-commit: 52657498f71af8c0247e6d5f861a6c97534ccd87
