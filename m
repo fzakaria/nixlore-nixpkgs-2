@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: 4.2.1 -> 4.2.2
-Date: Sun, 15 Aug 2021 00:27:13 +0000
-Message-ID: <134001.c898975755@nixpkgs.nixlore.dev>
-In-Reply-To: <134001@nixpkgs.nixlore.dev>
-References: <134001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fragments: init at 1.5
+Date: Sun, 15 Aug 2021 00:29:22 +0000
+Message-ID: <134007.rc689008720@nixpkgs.nixlore.dev>
+In-Reply-To: <134007.rc689007892@nixpkgs.nixlore.dev>
+References: <134007@nixpkgs.nixlore.dev> <134007.rc689007892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134001#issuecomment-898975755
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134007#discussion_r689008720
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #134083 for `release-21.05`.
+> diff --git a/pkgs/desktops/gnome/apps/fragments/default.nix b/pkgs/desktops/gnome/apps/fragments/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    vala
+> +    ninja
+> +    pkg-config
+> +    cmake
+
+Yes, it's required to satisfy the configure script
