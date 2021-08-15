@@ -1,34 +1,56 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gprolog: replace name with pname&version
-Date: Sun, 15 Aug 2021 09:30:05 +0000
-Message-ID: <134149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gprolog: replace name with pname&version
+Date: Sun, 15 Aug 2021 09:30:06 +0000
+Message-ID: <134149.patch.334e5a2bcdfc@nixpkgs.nixlore.dev>
+In-Reply-To: <134149@nixpkgs.nixlore.dev>
+References: <134149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134149/commits/334e5a2bcdfc585c2b7f5e647aec12e15dbf4663
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#103997
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134149
-base-commit: eeff62018b583294dde1924dbacb76da61b52a2d
+ pkgs/development/compilers/gprolog/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/gprolog/default.nix b/pkgs/development/compilers/gprolog/default.nix
+index b21f0196d4b4..16a7552dd4e3 100644
+--- a/pkgs/development/compilers/gprolog/default.nix
++++ b/pkgs/development/compilers/gprolog/default.nix
+@@ -1,12 +1,13 @@
+ { lib, stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gprolog-1.5.0";
++  pname = "gprolog";
++  version = "1.5.0";
+ 
+   src = fetchurl {
+     urls = [
+-      "mirror://gnu/gprolog/${name}.tar.gz"
+-      "http://www.gprolog.org/${name}.tar.gz"
++      "mirror://gnu/gprolog/gprolog-${version}.tar.gz"
++      "http://www.gprolog.org/gprolog-${version}.tar.gz"
+     ];
+     sha256 = "sha256-ZwZCtDwPqifr1olh77F+vnB2iPkbaAlWbd1gYTlRLAE=";
+   };
+@@ -22,13 +23,13 @@ stdenv.mkDerivation rec {
+     configureFlagsArray=(
+       "--with-install-dir=$out"
+       "--without-links-dir"
+-      "--with-examples-dir=$out/share/${name}/examples"
+-      "--with-doc-dir=$out/share/${name}/doc"
++      "--with-examples-dir=$out/share/gprolog-${version}/examples"
++      "--with-doc-dir=$out/share/gprolog-${version}/doc"
+     )
+   '';
+ 
+   postInstall = ''
+-    mv -v $out/[A-Z]* $out/gprolog.ico $out/share/${name}/
++    mv -v $out/[A-Z]* $out/gprolog.ico $out/share/gprolog-${version}/
+   '';
+ 
+   doCheck = true;
