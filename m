@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jbg" <jbg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urh: 2.9.1 -> 2.9.2
-Date: Sun, 15 Aug 2021 00:58:33 +0000
-Message-ID: <134090.patch.e3701354ff61@nixpkgs.nixlore.dev>
-In-Reply-To: <134090@nixpkgs.nixlore.dev>
-References: <134090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Fixed replacement of `as` on aarch64-darwin when cross-compiling
+Date: Sun, 15 Aug 2021 00:59:53 +0000
+Message-ID: <134091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134090/commits/e3701354ff61da42bb5b0cfe8c8ce85f38dfd8bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134091
+X-GitHub-Login: jbg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/urh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/radio/urh/default.nix b/pkgs/applications/radio/urh/default.nix
-index 00d3431b6e37..a5c687a8db20 100644
---- a/pkgs/applications/radio/urh/default.nix
-+++ b/pkgs/applications/radio/urh/default.nix
-@@ -5,13 +5,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "urh";
--  version = "2.9.1";
-+  version = "2.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "jopohl";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0s8zlq2bx6hp8c522rkxj9kbkf3a0qj6iyg7q9dcxmcl3q2sanq9";
-+    sha256 = "0ibcr2ypnyl2aq324sbmmr18ksxszg81yrhybawx46ba9vym6j99";
-   };
- 
-   nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+Cross-compiling for iOS currently fails on aarch64-darwin due to this `rm` failing; the bare file `as` does not exist because it's prefixed with the target.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134091
+base-commit: 3f532177e9aafcdd5834e29844700a188e091ba8
