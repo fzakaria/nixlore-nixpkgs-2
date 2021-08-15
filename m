@@ -1,38 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] libpg_query: 13-2.0.5 -> 13-2.0.7
-Date: Sun, 15 Aug 2021 07:34:52 +0000
-Message-ID: <134124.patch.6929f2b29b17@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] libqalculate: 3.19.0 -> 3.20.1
+Date: Sun, 15 Aug 2021 07:34:53 +0000
+Message-ID: <134124.patch.f08a880657cd@nixpkgs.nixlore.dev>
 In-Reply-To: <134124@nixpkgs.nixlore.dev>
 References: <134124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/6929f2b29b1756871ca00a23e67c4bfa6f8a054e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/f08a880657cdd8a036e8958244abfc18d470da05
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libpg_query/default.nix | 4 ++--
+ pkgs/development/libraries/libqalculate/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpg_query/default.nix b/pkgs/development/libraries/libpg_query/default.nix
-index 98f657e293d2..110a2167fd31 100644
---- a/pkgs/development/libraries/libpg_query/default.nix
-+++ b/pkgs/development/libraries/libpg_query/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
+index 9368469f26dd..75b3dab36cb6 100644
+--- a/pkgs/development/libraries/libqalculate/default.nix
++++ b/pkgs/development/libraries/libqalculate/default.nix
+@@ -3,13 +3,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libpg_query";
--  version = "13-2.0.5";
-+  version = "13-2.0.7";
+   pname = "libqalculate";
+-  version = "3.19.0";
++  version = "3.20.1";
  
    src = fetchFromGitHub {
-     owner = "pganalyze";
-     repo = "libpg_query";
-     rev = version;
--    sha256 = "1jr95hrqmxdqvn1546x04hdhp1aq7dv7881rspar14ksz7f7382r";
-+    sha256 = "sha256-xplp7Z17NlYbXIbBdN7EWDN4numdZUBIIVg5EowFMPA=";
+     owner = "qalculate";
+     repo = "libqalculate";
+     rev = "v${version}";
+-    sha256 = "1w44407wb552q21dz4m2nwwdi8b9hzjb2w1l3ffsikzqckc7wbyj";
++    sha256 = "sha256-8SYI8CoeTfZXX0CgLnfl0rHwUZbYM7OGYzFQ41jm5Qs=";
    };
  
-   nativeBuildInputs = [ which ];
+   outputs = [ "out" "dev" "doc" ];
