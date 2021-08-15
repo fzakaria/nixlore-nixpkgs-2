@@ -1,38 +1,37 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] libqalculate: 3.19.0 -> 3.20.1
-Date: Sun, 15 Aug 2021 07:34:53 +0000
-Message-ID: <134124.patch.f08a880657cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] yamllint: 1.26.1 -> 1.26.2
+Date: Sun, 15 Aug 2021 07:34:54 +0000
+Message-ID: <134124.patch.442fb19a1601@nixpkgs.nixlore.dev>
 In-Reply-To: <134124@nixpkgs.nixlore.dev>
 References: <134124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/f08a880657cdd8a036e8958244abfc18d470da05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/442fb19a1601c9fb483a67811002815ed682945a
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libqalculate/default.nix | 4 ++--
+ pkgs/development/python-modules/yamllint/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
-index 9368469f26dd..75b3dab36cb6 100644
---- a/pkgs/development/libraries/libqalculate/default.nix
-+++ b/pkgs/development/libraries/libqalculate/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
+index 832eb3f6b5b1..cd314b60a8ac 100644
+--- a/pkgs/development/python-modules/yamllint/default.nix
++++ b/pkgs/development/python-modules/yamllint/default.nix
+@@ -10,12 +10,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "libqalculate";
--  version = "3.19.0";
-+  version = "3.20.1";
+ buildPythonPackage rec {
+   pname = "yamllint";
+-  version = "1.26.1";
++  version = "1.26.2";
+   disabled = pythonOlder "3.5";
  
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "libqalculate";
-     rev = "v${version}";
--    sha256 = "1w44407wb552q21dz4m2nwwdi8b9hzjb2w1l3ffsikzqckc7wbyj";
-+    sha256 = "sha256-8SYI8CoeTfZXX0CgLnfl0rHwUZbYM7OGYzFQ41jm5Qs=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-h9lGKz7X6d+hnKoXf3p3zZiIs9xARER9auCrIzvNEyQ=";
++    sha256 = "sha256-CwipZ1Akj98h8egZPLd4dVTvde1Xsn9iHNazvwmvEaE=";
    };
  
-   outputs = [ "out" "dev" "doc" ];
+   propagatedBuildInputs = [
