@@ -1,35 +1,38 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oh-my-git: Add libudev
-Date: Sun, 15 Aug 2021 23:37:59 +0000
-Message-ID: <134275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oh-my-git: Add libudev
+Date: Sun, 15 Aug 2021 23:38:00 +0000
+Message-ID: <134275.patch.a13f8aa9be14@nixpkgs.nixlore.dev>
+In-Reply-To: <134275@nixpkgs.nixlore.dev>
+References: <134275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134275/commits/a13f8aa9be146c91c244e25580dd9b6ee369756f
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added libudev as a dependency, otherwise oh-my-git will not launch and will error out with the error:
-`oh-my-git: error while loading shared libraries: libudev.so.1: cannot open shared object file: No such file or directory`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134275
-base-commit: 6b574cd85176ecc96af1b93bf5d004c884863159
+ pkgs/games/oh-my-git/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/games/oh-my-git/default.nix b/pkgs/games/oh-my-git/default.nix
+index 542effa65965..4e17fdb6cf10 100644
+--- a/pkgs/games/oh-my-git/default.nix
++++ b/pkgs/games/oh-my-git/default.nix
+@@ -20,6 +20,7 @@
+ , libglvnd
+ , libpulseaudio
+ , zlib
++, libudev
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -54,6 +55,7 @@ stdenv.mkDerivation rec {
+     libglvnd
+     libpulseaudio
+     zlib
++    libudev
+   ];
+ 
+   desktopItems = [
