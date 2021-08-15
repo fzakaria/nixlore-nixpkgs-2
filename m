@@ -1,32 +1,30 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vassal: 3.5.3 -> 3.5.8
-Date: Sun, 15 Aug 2021 11:49:30 +0000
-Message-ID: <134061.c899038452@nixpkgs.nixlore.dev>
-In-Reply-To: <134061@nixpkgs.nixlore.dev>
-References: <134061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/grafana: systemd unit hardening
+Date: Sun, 15 Aug 2021 11:58:26 +0000
+Message-ID: <134174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134061#issuecomment-899038452
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134174
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134061` at 5c91293c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+This increases the isolation of Grafana service.
+I have been running with this configuration for 2 weeks to explore my Prometheus data and did not notice any regression.
 
-- vassal
+###### Things done
 
-  1 suggestion:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/games/vassal/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134174
+base-commit: c8f5c0a8beb4a1ac79deae607ee4ac1003c1059f
