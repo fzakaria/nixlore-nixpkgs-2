@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_development/{arduino/compilers/interpreters}:_r?= =?utf-8?q?eplace_name_with_pname=E2=80=A6?=
-Date: Sun, 15 Aug 2021 10:12:35 +0000
-Message-ID: <133679.c899027344@nixpkgs.nixlore.dev>
-In-Reply-To: <133679@nixpkgs.nixlore.dev>
-References: <133679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spdx-license-list-data: 3.13 -> 3.14
+Date: Sun, 15 Aug 2021 10:14:17 +0000
+Message-ID: <133676.merged.1629022457@nixpkgs.nixlore.dev>
+In-Reply-To: <133676@nixpkgs.nixlore.dev>
+References: <133676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133679#issuecomment-899027344
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133676
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any idea what is causing the massive rebuilds? otherwise i would rebase to `staging`.
+Merged into master as e409211f2df31c6713abd83ad39ed27e6d6a894f.
