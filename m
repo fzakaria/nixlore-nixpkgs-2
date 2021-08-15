@@ -1,37 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.txtorcon: 20.0.0 -> 21.0.0
-Date: Sun, 15 Aug 2021 23:32:11 +0000
-Message-ID: <134193.c899127334@nixpkgs.nixlore.dev>
-In-Reply-To: <134193@nixpkgs.nixlore.dev>
-References: <134193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oh-my-git: Add libudev
+Date: Sun, 15 Aug 2021 23:37:59 +0000
+Message-ID: <134275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134193#issuecomment-899127334
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134275
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134193` at 7ef85963 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Added libudev as a dependency, otherwise oh-my-git will not launch and will error out with the error:
+`oh-my-git: error while loading shared libraries: libudev.so.1: cannot open shared object file: No such file or directory`
 
-  6 packages built successfully:
+###### Things done
 
-- gnome-keysign
-- magic-wormhole (python39Packages.magic-wormhole)
-- python38Packages.magic-wormhole
-- python38Packages.txtorcon
-- python39Packages.txtorcon
-- tahoe-lafs
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 134193` at 7ef85963 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- gnome-keysign
-- magic-wormhole (python39Packages.magic-wormhole)
-- python38Packages.magic-wormhole
-- python38Packages.txtorcon
-- python39Packages.txtorcon
-- tahoe-lafs
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134275
+base-commit: 6b574cd85176ecc96af1b93bf5d004c884863159
