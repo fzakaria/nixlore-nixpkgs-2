@@ -1,41 +1,38 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.7.0 -> 0.8.0
-Date: Sun, 15 Aug 2021 08:30:14 +0000
-Message-ID: <134139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.7.0 -> 0.8.0
+Date: Sun, 15 Aug 2021 08:30:15 +0000
+Message-ID: <134139.patch.276d365af0be@nixpkgs.nixlore.dev>
+In-Reply-To: <134139@nixpkgs.nixlore.dev>
+References: <134139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134139/commits/276d365af0be1ca0cb252ed97f3dcf8f231ae594
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-upstream update.
-
-The repo has changed, but the unique identifier changed name.
-I changed the name to reflect the change.
-https://marketplace.visualstudio.com/items?itemName=JakeBecker.elixir-ls
-I want people to understand that there has been a repo update.
-Happy to take feedback on it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134139
-base-commit: 2af9fc4c2aa47a4ecc61e2ca0df5948b575749c5
+ pkgs/misc/vscode-extensions/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 7a825f4f6833..84e727907f3e 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -816,12 +816,12 @@ let
+         };
+       };
+ 
+-      jakebecker.elixir-ls = buildVscodeMarketplaceExtension {
++      elixir-lsp.vscode-elixir-ls = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "elixir-ls";
+           publisher = "JakeBecker";
+-          version = "0.7.0";
+-          sha256 = "sha256-kFrkElD7qC1SpOx1rpcHW1D2hybHCf7cqvIO7JfPuMc=";
++          version = "0.8.0";
++          sha256 = "sha256-VD1g4DJfA0vDJ0cyHFDEtCEqQo0nXfPC5vknEU91cPk=";
+         };
+         meta = with lib; {
+           license = licenses.mit;
