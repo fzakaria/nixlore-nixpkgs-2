@@ -1,77 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch: 2.14.2 -> 2.15.1
-Date: Sun, 15 Aug 2021 23:21:22 +0000
-Message-ID: <134066.c899125902@nixpkgs.nixlore.dev>
-In-Reply-To: <134066@nixpkgs.nixlore.dev>
-References: <134066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.54.1 -> 0.54.2
+Date: Sun, 15 Aug 2021 23:22:42 +0000
+Message-ID: <134129.c899126064@nixpkgs.nixlore.dev>
+In-Reply-To: <134129@nixpkgs.nixlore.dev>
+References: <134129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134066#issuecomment-899125902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134129#issuecomment-899126064
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134066` at acf041d7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134129` at 6d9e4ada run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  9 packages built successfully:
+  1 package built successfully:
 
-- libvmi
-- openvswitch
-- pipework
-- qemu_xen (qemu_xen_4_10)
-- qemu_xen-light (qemu_xen_4_10-light)
-- qubes-core-vchan-xen
-- xen (xenPackages.xen-vanilla ,xenPackages.xen_4_10-vanilla ,xen_4_10)
-- xen-light (xenPackages.xen-light ,xenPackages.xen_4_10-light ,xen_4_10-light)
-- xen-slim (xenPackages.xen-slim ,xenPackages.xen_4_10-slim ,xen_4_10-slim)
+- portfolio
 
-  3 suggestions:
+  1 suggestion:
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-which is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/os-specific/linux/openvswitch/default.nix:22:3:
+Near pkgs/applications/office/portfolio/default.nix:45:3:
 ```
    |
-22 |   buildInputs = [ util-linux openssl libcap_ng pythonEnv
+45 |   installPhase = ''
    |   ^
 ```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/usr/bin/env python' doesn't match anything in file 'vtep/ovs-vtep'
-Near pkgs/os-specific/linux/openvswitch/default.nix:49:0:
-```
-   |
-49 |     description = "A multilayer virtual switch";
-   | ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/os-specific/linux/openvswitch/default.nix:22:3:
-```
-   |
-22 |   buildInputs = [ util-linux openssl libcap_ng pythonEnv
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 134066` at acf041d7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages marked as broken and skipped:
-
-- libvmi
-- qemu_xen
-- qemu_xen-light
-- qemu_xen_4_10
-- qemu_xen_4_10-light
-- qubes-core-vchan-xen
-
-  2 packages built successfully:
-
-- openvswitch
-- pipework
