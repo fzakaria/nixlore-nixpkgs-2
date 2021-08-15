@@ -1,10 +1,12 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyroma: fix tests phase
-Date: Sun, 15 Aug 2021 18:36:13 +0000
-Message-ID: <134261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyroma: fix tests phase
+Date: Sun, 15 Aug 2021 18:36:14 +0000
+Message-ID: <134261.patch.9a58eb6fc6e9@nixpkgs.nixlore.dev>
+In-Reply-To: <134261@nixpkgs.nixlore.dev>
+References: <134261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134261/commits/9a58eb6fc6e91fc498e789a80226f6efff45c5d3
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +18,53 @@ Content-Transfer-Encoding: 8bit
   it I discover they use unittest module instead
   of pytest
 - Rewrite so it uses unittest
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134261
-base-commit: 929f19508c8c37682efbb43a4f71359ae25fa3ce
+ .../python-modules/pyroma/default.nix         | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyroma/default.nix b/pkgs/development/python-modules/pyroma/default.nix
+index 03eea0b8b5e9..9d2c220c472f 100644
+--- a/pkgs/development/python-modules/pyroma/default.nix
++++ b/pkgs/development/python-modules/pyroma/default.nix
+@@ -2,10 +2,10 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , docutils
++, python
+ , pygments
+ , setuptools
+ , requests
+-, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -26,16 +26,11 @@ buildPythonPackage rec {
+     requests
+   ];
+ 
+-  checkInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  pytestFlagsArray = [ "pyroma/tests.py" ];
+-
+-  disabledTests = [
+-    # PyPI tests require network access
+-    "PyPITest"
+-  ];
++  # https://github.com/regebro/pyroma/blob/3.2/Makefile#L23
++  # PyPITest requires network access
++  checkPhase = ''
++    ${python.interpreter} -m unittest -k 'not PyPITest' pyroma.tests
++  '';
+ 
+   pythonImportsCheck = [ "pyroma" ];
+ 
+@@ -43,6 +38,6 @@ buildPythonPackage rec {
+     description = "Test your project's packaging friendliness";
+     homepage = "https://github.com/regebro/pyroma";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ kamadorueda ];
+   };
+ }
