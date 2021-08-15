@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hotspot: add rust demangling support (merge with next hotspot release)
-Date: Sun, 15 Aug 2021 00:43:32 +0000
-Message-ID: <133655.rc689009844@nixpkgs.nixlore.dev>
-In-Reply-To: <133655.patch.9533cd493cd7@nixpkgs.nixlore.dev>
-References: <133655@nixpkgs.nixlore.dev> <133655.patch.9533cd493cd7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writefreely: 0.12.0 -> 0.13.1
+Date: Sun, 15 Aug 2021 00:48:27 +0000
+Message-ID: <133898.merged.1628988507@nixpkgs.nixlore.dev>
+In-Reply-To: <133898@nixpkgs.nixlore.dev>
+References: <133898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133655#discussion_r689009844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133898
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kddockwidgets/default.nix b/pkgs/development/libraries/kddockwidgets/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib
-> +, mkDerivation
-> +, fetchFromGitHub
-> +, cmake
-> +, qtbase
-> +, qtx11extras
-> +}: mkDerivation rec {
-
-```suggestion
-}:
-
-mkDerivation rec {
-```
+Merged into master as 3f532177e9aafcdd5834e29844700a188e091ba8.
