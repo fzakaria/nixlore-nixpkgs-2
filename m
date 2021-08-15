@@ -1,34 +1,35 @@
-From: "tekeri" <47343275+tekeri@users.noreply.github.com>
+From: "tekeri" <tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-bin: custom policy setup via config.firefox.policies
-Date: Sun, 15 Aug 2021 07:41:41 +0000
-Message-ID: <134125.patch.5dc38fe346f0@nixpkgs.nixlore.dev>
-In-Reply-To: <134125@nixpkgs.nixlore.dev>
-References: <134125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez: build missing bluetooth utilities
+Date: Sun, 15 Aug 2021 07:50:11 +0000
+Message-ID: <134126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134125/commits/5dc38fe346f0900c98b800ea4d2aaede0b140a0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134126
 X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox-bin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Some bluetooth developer tools namely hid2hci, rfcomm, sdptool, etc are not built by default.
+Some of them do not work out of the box (sdptool requires --compat) but the others seem just work.
 
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-index e699115ab29d..551453e9a2eb 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-@@ -72,9 +72,9 @@ let
- 
-   policies = {
-     DisableAppUpdate = true;
--  };
-+  } // config.firefox.policies or {};
- 
--  policiesJson = writeText "no-update-firefox-policy.json" (builtins.toJSON { inherit policies; });
-+  policiesJson = writeText "firefox-policies.json" (builtins.toJSON { inherit policies; });
- 
-   defaultSource = lib.findFirst (sourceMatches "en-US") {} sources;
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134126
+base-commit: 8fb8386338a1dfcf29205b269b0b39c49e01acab
