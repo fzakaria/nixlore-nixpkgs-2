@@ -1,39 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-box: 5.3.0 -> 5.4.0
-Date: Sun, 15 Aug 2021 08:15:35 +0000
-Message-ID: <134135.patch.b1618ce0c7e3@nixpkgs.nixlore.dev>
-In-Reply-To: <134135@nixpkgs.nixlore.dev>
-References: <134135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir_ls: 0.7.0 -> 0.8.0
+Date: Sun, 15 Aug 2021 08:15:48 +0000
+Message-ID: <134136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134135/commits/b1618ce0c7e3eb4cb72377e6c20b86f40b2643bb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134136
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-box/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/python-box/default.nix b/pkgs/development/python-modules/python-box/default.nix
-index cb176109fefb..54a06d09f8f6 100644
---- a/pkgs/development/python-modules/python-box/default.nix
-+++ b/pkgs/development/python-modules/python-box/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-box";
--  version = "5.3.0";
-+  version = "5.4.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "cdgriffith";
-     repo = "Box";
-     rev = version;
--    sha256 = "0fhmkjdcacpwyg7fajqfvnv3n9xd9rxjdpvi8z3j73a1gls36gf4";
-+    sha256 = "sha256-1eRuTpwANyLjnAK1guPOQmH2EW0ITvC7nvyFcEUErz8=";
-   };
- 
-   propagatedBuildInputs = [
+upstream update
+
+https://github.com/elixir-lsp/elixir-ls/blob/v0.8.0/CHANGELOG.md#v080-14-august-2021
+
+one more note for the interested. Elixir-ls still uses git dependencies in its lock, so the update to mixRelease is not straightforward. I personally would say that it's not worth doing stuff manually at the moment (even if there are like 10 dependencies)
+https://github.com/elixir-lsp/elixir-ls/blob/v0.8.0/mix.lock
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134136
+base-commit: 62e97c51a641c88498a5c24df4a00610156f2738
