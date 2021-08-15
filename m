@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt: 0.2.3 -> 0.2.5
-Date: Sun, 15 Aug 2021 12:06:24 +0000
-Message-ID: <134158.merged.1629029184@nixpkgs.nixlore.dev>
-In-Reply-To: <134158@nixpkgs.nixlore.dev>
-References: <134158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acl2: 8.3 -> 8.4, sbcl: backport ARM segfault fix
+Date: Sun, 15 Aug 2021 12:07:51 +0000
+Message-ID: <134081.rc689079632@nixpkgs.nixlore.dev>
+In-Reply-To: <134081.rc689008937@nixpkgs.nixlore.dev>
+References: <134081@nixpkgs.nixlore.dev> <134081.rc689008937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134081#discussion_r689079632
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 534a0e637f6a5d8dca03dd8992c6b27a1b33ad95.
+> diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
+> @@ -1,50 +1,46 @@
+> -{ lib, stdenv, callPackage, fetchFromGitHub, writeShellScriptBin, substituteAll
+> +{ lib, stdenv, callPackage, fetchFromGitHub, runCommandLocal, makeWrapper, substituteAll
+>  , sbcl, bash, which, perl, nettools
+> -, openssl, glucose, minisat, abc-verifier, z3, python2
+> +, openssl, glucose, minisat, abc-verifier, stp, z3, python
+> +, libipasir ? callPackage ./libipasirglucose4 { }
+
+Then please don't put it intothe inputs and move it into a let in.
