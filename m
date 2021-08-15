@@ -1,38 +1,51 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.desktop-notifier: 3.3.0 -> 3.3.1
-Date: Sun, 15 Aug 2021 13:13:17 +0000
-Message-ID: <134196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.desktop-notifier: 3.3.0 -> 3.3.1
+Date: Sun, 15 Aug 2021 13:13:18 +0000
+Message-ID: <134196.patch.0d79c10f2eb1@nixpkgs.nixlore.dev>
+In-Reply-To: <134196@nixpkgs.nixlore.dev>
+References: <134196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134196/commits/0d79c10f2eb16288fa042fbef171893411186723
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update.
-Switched to GitHub fetcher because Pypi doesn't supply required resources in their tarball.
-
-###### Things done
-
-Tested that `maestral-gui` still works.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Switched to GitHub fetcher because Pypi doesn't supply required
+resources in their tarball.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134196
-base-commit: 1f0f100c2da154f98416a0d17cb054577309fe2a
+ .../python-modules/desktop-notifier/default.nix      | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
+index 29ddb16f27f7..ee6e1db06aca 100644
+--- a/pkgs/development/python-modules/desktop-notifier/default.nix
++++ b/pkgs/development/python-modules/desktop-notifier/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , pythonOlder
+ , stdenv
+ , packaging
+@@ -10,12 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "desktop-notifier";
+-  version = "3.3.0";
++  version = "3.3.1";
+   disabled = pythonOlder "3.6";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-ROSZorkA2wAp2Ubh3B3KWIUxM/4r7cv/1aSJqeKnPqg=";
++  src = fetchFromGitHub {
++    owner = "SamSchott";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-GbsbwCKRTgLk0xK6MGKb1Tp6cd8q3h6OUdJ2f+VPyzk=";
+   };
+ 
+   propagatedBuildInputs = [
