@@ -1,33 +1,43 @@
 From: "Jasper" <39903+jbg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Fixed replacement of `as` on aarch64-darwin when cross-compiling
-Date: Sun, 15 Aug 2021 00:59:54 +0000
-Message-ID: <134091.patch.464716269f5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libnice: Use OpenSSL rather than GnuTLS, don't use UPnP
+Date: Sun, 15 Aug 2021 00:59:55 +0000
+Message-ID: <134091.patch.03c4ce7c3190@nixpkgs.nixlore.dev>
 In-Reply-To: <134091@nixpkgs.nixlore.dev>
 References: <134091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134091/commits/464716269f5a931d90603e2f8545310b341afb0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134091/commits/03c4ce7c31902e620435c2d6bb6016805441f402
 X-GitHub-Login: jbg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/binutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libnice/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
-index 5dc57f43e4ab..c5bc50cafd71 100644
---- a/pkgs/os-specific/darwin/binutils/default.nix
-+++ b/pkgs/os-specific/darwin/binutils/default.nix
-@@ -56,8 +56,8 @@ stdenv.mkDerivation {
-   # and using clang directly here is a better option than relying on cctools.
-   # On x86_64-darwin the Clang version is too old to support this mode.
-   + lib.optionalString stdenv.isAarch64 ''
--    rm $out/bin/as
--    makeWrapper "${clang-unwrapped}/bin/clang" "$out/bin/as" \
-+    rm $out/bin/${targetPrefix}as
-+    makeWrapper "${clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
-       --add-flags "-x assembler -integrated-as -c"
-   '';
+diff --git a/pkgs/development/libraries/libnice/default.nix b/pkgs/development/libraries/libnice/default.nix
+index 7c5043165f9d..2d83497753d1 100644
+--- a/pkgs/development/libraries/libnice/default.nix
++++ b/pkgs/development/libraries/libnice/default.nix
+@@ -10,9 +10,8 @@
+ , docbook_xsl
+ , docbook_xml_dtd_412
+ , glib
+-, gupnp-igd
+ , gst_all_1
+-, gnutls
++, openssl
+ }:
  
+ stdenv.mkDerivation rec {
+@@ -52,8 +51,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
+-    gnutls
+-    gupnp-igd
++    openssl
+   ];
+ 
+   propagatedBuildInputs = [
