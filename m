@@ -1,20 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-trace: 1.2.0 -> 1.3.2
-Date: Sun, 15 Aug 2021 23:43:55 +0000
-Message-ID: <134163.c899128830@nixpkgs.nixlore.dev>
-In-Reply-To: <134163@nixpkgs.nixlore.dev>
-References: <134163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-git: Add libudev
+Date: Sun, 15 Aug 2021 23:50:44 +0000
+Message-ID: <134275.c899129652@nixpkgs.nixlore.dev>
+In-Reply-To: <134275@nixpkgs.nixlore.dev>
+References: <134275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134163#issuecomment-899128830
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134275#issuecomment-899129652
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134163` at 2f34c57d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.google-cloud-trace
-- python39Packages.google-cloud-trace
+@ofborg eval
