@@ -1,47 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.locationsharinglib: 4.1.6 -> 4.1.8
-Date: Sun, 15 Aug 2021 19:24:08 +0000
-Message-ID: <134263.patch.54dfcbf48ced@nixpkgs.nixlore.dev>
-In-Reply-To: <134263@nixpkgs.nixlore.dev>
-References: <134263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acl2: 8.3 -> 8.4, sbcl: backport ARM segfault fix
+Date: Sun, 15 Aug 2021 19:25:36 +0000
+Message-ID: <134081.rc689132611@nixpkgs.nixlore.dev>
+In-Reply-To: <134081.rc689008937@nixpkgs.nixlore.dev>
+References: <134081@nixpkgs.nixlore.dev> <134081.rc689008937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134263/commits/54dfcbf48ced466da46babe99a2beed4984d1a54
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134081#discussion_r689132611
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/locationsharinglib/default.nix         | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
+> @@ -1,50 +1,46 @@
+> -{ lib, stdenv, callPackage, fetchFromGitHub, writeShellScriptBin, substituteAll
+> +{ lib, stdenv, callPackage, fetchFromGitHub, runCommandLocal, makeWrapper, substituteAll
+>  , sbcl, bash, which, perl, nettools
+> -, openssl, glucose, minisat, abc-verifier, z3, python2
+> +, openssl, glucose, minisat, abc-verifier, stp, z3, python
+> +, libipasir ? callPackage ./libipasirglucose4 { }
 
-diff --git a/pkgs/development/python-modules/locationsharinglib/default.nix b/pkgs/development/python-modules/locationsharinglib/default.nix
-index 4baf8600ac76..42cf477ca160 100644
---- a/pkgs/development/python-modules/locationsharinglib/default.nix
-+++ b/pkgs/development/python-modules/locationsharinglib/default.nix
-@@ -14,12 +14,12 @@
- 
- buildPythonPackage rec {
-   pname = "locationsharinglib";
--  version = "4.1.6";
--  disabled = pythonOlder "3.6";
-+  version = "4.1.8";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "092j8z01nwjqh5zr7aj8mxl1zjd3j2irhrs39dhn47bd6db2a6ij";
-+    sha256 = "sha256-69NzKSWpuU0Riwlj6cFC4h/shc/83e1mpq++zxDqftY=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -39,6 +39,8 @@ buildPythonPackage rec {
-     # Tests requirements want to pull in multiple modules which we don't need
-     substituteInPlace setup.py \
-       --replace "tests_require=test_requirements" "tests_require=[]"
-+     substituteInPlace requirements.txt \
-+       --replace "coloredlogs>=15.0.1" "coloredlogs"
-   '';
- 
-   checkPhase = ''
+I changed it so it's an attribute again. I also added a comment explaining how to override it. Now you can also override it at runtime using an environment variable, which is the upstream-sanctioned way of doing it anyway since the library is loaded with dlopen.
