@@ -1,38 +1,29 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "ggPeti" <ggPeti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sumneko-lua-language-server: 2.2.3 -> 2.3.6
-Date: Sun, 15 Aug 2021 14:35:19 +0000
-Message-ID: <134214.patch.340e3b85dedb@nixpkgs.nixlore.dev>
-In-Reply-To: <134214@nixpkgs.nixlore.dev>
-References: <134214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildEnv: better warning and error messages
+Date: Sun, 15 Aug 2021 14:37:08 +0000
+Message-ID: <134215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134214/commits/340e3b85dedb289b970e2e7d415a842e60b1d8fb
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134215
+X-GitHub-Login: ggPeti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/sumneko-lua-language-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Detailed error messages for buildEnv failures. Also, warn the user about dangling symlinks instead of dying with a confusing error message. Warning about dangling symlinks is more inline with nix's buildenv.cc as well.
+Obviates #82685.
+Elucidates LnL7/nix-darwin#320.
 
-diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-index a894f0b5bc36..9b0bba533f5f 100644
---- a/pkgs/development/tools/sumneko-lua-language-server/default.nix
-+++ b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sumneko-lua-language-server";
--  version = "2.2.3";
-+  version = "2.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "sumneko";
-     repo = "lua-language-server";
-     rev = version;
--    sha256 = "168n0f19glhdw955vrhz6h38ipydkbai5wv5qqaiaw2x7ajzh69y";
-+    sha256 = "sha256-iwmH4pbeKNkEYsaSd6I7ULSoEMwAtxOanF7vAutuW64=";
-     fetchSubmodules = true;
-   };
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134215
+base-commit: 8517ea002bfc324759e3833f389ab9c1635e8531
