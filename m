@@ -1,40 +1,38 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] fcft: 2.4.4 -> 2.4.5
-Date: Sun, 15 Aug 2021 07:34:48 +0000
-Message-ID: <134124.patch.27f4c28c74c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] libite: 2.2.0 -> 2.4.0
+Date: Sun, 15 Aug 2021 07:34:49 +0000
+Message-ID: <134124.patch.340350e5370d@nixpkgs.nixlore.dev>
 In-Reply-To: <134124@nixpkgs.nixlore.dev>
 References: <134124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/27f4c28c74c17586f00e2e3dfcd7b711a823521f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/340350e5370d54f169890dc5a33434b30d7144e4
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/dnkl/fcft/releases/tag/2.4.5
 ---
- pkgs/development/libraries/fcft/default.nix | 4 ++--
+ pkgs/development/libraries/libite/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
-index 2b284c82aee3..8f2d56fad285 100644
---- a/pkgs/development/libraries/fcft/default.nix
-+++ b/pkgs/development/libraries/fcft/default.nix
-@@ -11,14 +11,14 @@ in
+diff --git a/pkgs/development/libraries/libite/default.nix b/pkgs/development/libraries/libite/default.nix
+index c57876e9c4fd..4ffb7a5f7fbc 100644
+--- a/pkgs/development/libraries/libite/default.nix
++++ b/pkgs/development/libraries/libite/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "fcft";
--  version = "2.4.4";
-+  version = "2.4.5";
+   pname = "libite";
+-  version = "2.2.0";
++  version = "2.4.0";
  
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "dnkl";
-     repo = "fcft";
-     rev = version;
--    sha256 = "0ycc2xy9jhxcxwbfk9d4jdxgf2zsc664phbf859kshb822m3jf57";
-+    sha256 = "0z4bqap88pydkgcxrsvm3fmcyhi9x7z8knliarvdcvqlk7qnyzfh";
+   src = fetchFromGitHub {
+     owner = "troglobit";
+     repo = "libite";
+     rev = "v${version}";
+-    sha256 = "0kad501mrvn0s0sw9pz5spjq7ymk117hnff249z6026gswrxv1mh";
++    sha256 = "sha256-EV1YVOxd92z2hBZIqe6jzYV06YfNTAbZntZQdH05lBI=";
    };
  
-   depsBuildBuild = [ pkg-config ];
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
