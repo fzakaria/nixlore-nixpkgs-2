@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MuPDF thinks it wasn't built with a new-enough FreeGLUT, yet there doesn't appear to exist a new-enough FreeGLUT for it
-Date: Fri, 13 Aug 2021 22:56:24 +0000
-Message-ID: <104017.c898758985@nixpkgs.nixlore.dev>
-In-Reply-To: <104017@nixpkgs.nixlore.dev>
-References: <104017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojupyter: init at 0.3.2
+Date: Sun, 15 Aug 2021 00:58:10 +0000
+Message-ID: <103560.c898978204@nixpkgs.nixlore.dev>
+In-Reply-To: <103560@nixpkgs.nixlore.dev>
+References: <103560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104017#issuecomment-898758985
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103560#issuecomment-898978204
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Please clenaup the git history and squash all the package related commits.
