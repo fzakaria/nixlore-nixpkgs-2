@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odpic: 4.1.0 -> 4.2.1
-Date: Sun, 15 Aug 2021 21:13:59 +0000
-Message-ID: <134204.merged.1629062039@nixpkgs.nixlore.dev>
-In-Reply-To: <134204@nixpkgs.nixlore.dev>
-References: <134204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osm2pgsql: 1.5.0 -> 1.5.1
+Date: Sun, 15 Aug 2021 21:14:46 +0000
+Message-ID: <134256.r730220568@nixpkgs.nixlore.dev>
+In-Reply-To: <134256@nixpkgs.nixlore.dev>
+References: <134256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134204
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134256#pullrequestreview-730220568
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b4bd278eacf88f29644f738b47920177d653141.
+Approved.
+
+Builds & runs, macos 10.15 & nixos x86_64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
