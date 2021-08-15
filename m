@@ -1,24 +1,33 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] acl2: 8.3 -> 8.4, sbcl: backport ARM segfault fix
-Date: Sun, 15 Aug 2021 19:25:36 +0000
-Message-ID: <134081.rc689132611@nixpkgs.nixlore.dev>
-In-Reply-To: <134081.rc689008937@nixpkgs.nixlore.dev>
-References: <134081@nixpkgs.nixlore.dev> <134081.rc689008937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.mautrix: 0.10.2 -> 0.10.3
+Date: Sun, 15 Aug 2021 19:27:43 +0000
+Message-ID: <134114.c899098876@nixpkgs.nixlore.dev>
+In-Reply-To: <134114@nixpkgs.nixlore.dev>
+References: <134114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134081#discussion_r689132611
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134114#issuecomment-899098876
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
-> @@ -1,50 +1,46 @@
-> -{ lib, stdenv, callPackage, fetchFromGitHub, writeShellScriptBin, substituteAll
-> +{ lib, stdenv, callPackage, fetchFromGitHub, runCommandLocal, makeWrapper, substituteAll
->  , sbcl, bash, which, perl, nettools
-> -, openssl, glucose, minisat, abc-verifier, z3, python2
-> +, openssl, glucose, minisat, abc-verifier, stp, z3, python
-> +, libipasir ? callPackage ./libipasirglucose4 { }
+Result of `nixpkgs-review pr 134114` at 2f83defd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I changed it so it's an attribute again. I also added a comment explaining how to override it. Now you can also override it at runtime using an environment variable, which is the upstream-sanctioned way of doing it anyway since the library is loaded with dlopen.
+  4 packages built successfully:
+
+- mautrix-signal
+- mautrix-telegram
+- python38Packages.mautrix (python38Packages.mautrix-appservice)
+- python39Packages.mautrix (python39Packages.mautrix-appservice)
+
+--------
+
+Result of `nixpkgs-review pr 134114` at 2f83defd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- mautrix-signal
+- mautrix-telegram
+- python38Packages.mautrix (python38Packages.mautrix-appservice)
+- python39Packages.mautrix (python39Packages.mautrix-appservice)
