@@ -1,15 +1,32 @@
-From: "sa7mon" <sa7mon@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_009/100]_Merge_pull_request_#132668_from_Artturin/backpo?= =?utf-8?q?rt-132599-to-release-2=E2=80=A6?=
-Date: Sun, 15 Aug 2021 22:34:27 +0000
-Message-ID: <134273.patch.178da3786082@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] nomad_1_0: 1.0.6 -> 1.0.7
+Date: Sun, 15 Aug 2021 22:34:28 +0000
+Message-ID: <134273.patch.bf6fcdcaf9b1@nixpkgs.nixlore.dev>
 In-Reply-To: <134273@nixpkgs.nixlore.dev>
 References: <134273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134273/commits/178da37860823d35e801c7df2f73d7866d3d598a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134273/commits/bf6fcdcaf9b101159738cd872699f9f33eb45eb6
 X-GitHub-Login: sa7mon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 178da37860823d35e801c7df2f73d7866d3d598a is a merge and has no patch of its own.]
+(cherry picked from commit dfe732d3c1cd5b92ef634d9d5878554f300af74e)
+---
+ pkgs/applications/networking/cluster/nomad/1.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nomad/1.0.nix b/pkgs/applications/networking/cluster/nomad/1.0.nix
+index 9e7341e55bf1..0c9ced385fed 100644
+--- a/pkgs/applications/networking/cluster/nomad/1.0.nix
++++ b/pkgs/applications/networking/cluster/nomad/1.0.nix
+@@ -6,6 +6,6 @@
+ 
+ callPackage ./generic.nix {
+   inherit buildGoPackage nvidia_x11 nvidiaGpuSupport;
+-  version = "1.0.6";
+-  sha256 = "1nzaw4014bndxv042dkxdj492b21r5v5f06vav2kr1azk4m9sf07";
++  version = "1.0.7";
++  sha256 = "12izilr2x9qw8dxhjqcivakwzhf6jc86g0pmxf52fr9rwaqmpc95";
+ }
