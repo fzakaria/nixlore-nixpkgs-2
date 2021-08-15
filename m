@@ -1,17 +1,17 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cmake/setup-hook.sh: Don't skip build-RPATH
-Date: Sun, 15 Aug 2021 13:34:46 +0000
-Message-ID: <108496.c899051381@nixpkgs.nixlore.dev>
+Date: Sun, 15 Aug 2021 21:57:44 +0000
+Message-ID: <108496.c899115110@nixpkgs.nixlore.dev>
 In-Reply-To: <108496@nixpkgs.nixlore.dev>
 References: <108496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108496#issuecomment-899051381
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108496#issuecomment-899115110
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm willing to test on darwin if it will help get this merged.
+Sounds good, darwin stdenv still builds on 7affe0cd8ac5442a4448babfca1d51e6a7159b55. I'll try again on the merge commit 5c8f127438ae022affc4327f66d3680a60025d63 just to be sure. Let me know if there are any potentially problematic packages beyond stdenv we should check up on.
 
-Thanks! I don't have merge permissions, but I think we could get someone to sign this off if we can prove that Darwin stdenv still works.
+Update: darwin stdenv builds on 5c8f127438ae022affc4327f66d3680a60025d63
