@@ -1,30 +1,56 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/grafana: systemd unit hardening
-Date: Sun, 15 Aug 2021 11:58:26 +0000
-Message-ID: <134174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/grafana: systemd unit hardening
+Date: Sun, 15 Aug 2021 11:58:27 +0000
+Message-ID: <134174.patch.bbc51efb4642@nixpkgs.nixlore.dev>
+In-Reply-To: <134174@nixpkgs.nixlore.dev>
+References: <134174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134174/commits/bbc51efb464211fa141f142ae3b7a667b4f41ae2
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This increases the isolation of Grafana service.
-I have been running with this configuration for 2 weeks to explore my Prometheus data and did not notice any regression.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134174
-base-commit: c8f5c0a8beb4a1ac79deae607ee4ac1003c1059f
+ nixos/modules/services/monitoring/grafana.nix | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index fb67bbfb8420..d46e38e82af1 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -675,6 +675,33 @@ in {
+         User = "grafana";
+         RuntimeDirectory = "grafana";
+         RuntimeDirectoryMode = "0755";
++        # Hardening
++        CapabilityBoundingSet = [ "" ];
++        DeviceAllow = [ "" ];
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "full";
++        RemoveIPC = true;
++        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [ "@system-service" "~@privileged" "~@resources" ];
++        UMask = "0027";
+       };
+       preStart = ''
+         ln -fs ${cfg.package}/share/grafana/conf ${cfg.dataDir}
