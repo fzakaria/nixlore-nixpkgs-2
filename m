@@ -1,38 +1,40 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] intel-media-sdk: 21.2.3 -> 21.3.1
-Date: Sun, 15 Aug 2021 07:34:47 +0000
-Message-ID: <134124.patch.30281b4529a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] fcft: 2.4.4 -> 2.4.5
+Date: Sun, 15 Aug 2021 07:34:48 +0000
+Message-ID: <134124.patch.27f4c28c74c1@nixpkgs.nixlore.dev>
 In-Reply-To: <134124@nixpkgs.nixlore.dev>
 References: <134124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/30281b4529a6a2715cc08b2839361c7bd3d20c4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/27f4c28c74c17586f00e2e3dfcd7b711a823521f
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://codeberg.org/dnkl/fcft/releases/tag/2.4.5
 ---
- pkgs/development/libraries/intel-media-sdk/default.nix | 4 ++--
+ pkgs/development/libraries/fcft/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/intel-media-sdk/default.nix b/pkgs/development/libraries/intel-media-sdk/default.nix
-index 00c80277ea2b..c0bac7e5466d 100644
---- a/pkgs/development/libraries/intel-media-sdk/default.nix
-+++ b/pkgs/development/libraries/intel-media-sdk/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
+index 2b284c82aee3..8f2d56fad285 100644
+--- a/pkgs/development/libraries/fcft/default.nix
++++ b/pkgs/development/libraries/fcft/default.nix
+@@ -11,14 +11,14 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "intel-media-sdk";
--  version = "21.2.3";
-+  version = "21.3.1";
+   pname = "fcft";
+-  version = "2.4.4";
++  version = "2.4.5";
  
-   src = fetchFromGitHub {
-     owner = "Intel-Media-SDK";
-     repo = "MediaSDK";
-     rev = "intel-mediasdk-${version}";
--    sha256 = "sha256-Id2/d6rRKiei6UQ0pywdcbNLfIQR8gEseiDgqeaT3p8=";
-+    sha256 = "sha256-Ki+gTDL6gj+f3wjhVp4EIVvrPn6NRmCCkCj5g//kAW8=";
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "dnkl";
+     repo = "fcft";
+     rev = version;
+-    sha256 = "0ycc2xy9jhxcxwbfk9d4jdxgf2zsc664phbf859kshb822m3jf57";
++    sha256 = "0z4bqap88pydkgcxrsvm3fmcyhi9x7z8knliarvdcvqlk7qnyzfh";
    };
  
-   nativeBuildInputs = [ cmake pkg-config ];
+   depsBuildBuild = [ pkg-config ];
