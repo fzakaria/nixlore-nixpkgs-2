@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.parsedatetime: skip impure tests
-Date: Sun, 15 Aug 2021 14:06:44 +0000
-Message-ID: <128781.merged.1629036404@nixpkgs.nixlore.dev>
-In-Reply-To: <128781@nixpkgs.nixlore.dev>
-References: <128781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/filesystems: switch to exfatprogs if applicable kernel
+Date: Sun, 15 Aug 2021 14:30:18 +0000
+Message-ID: <128624.c899059416@nixpkgs.nixlore.dev>
+In-Reply-To: <128624@nixpkgs.nixlore.dev>
+References: <128624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128781
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128624#issuecomment-899059416
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63f36b531c7585e9ee18e2d8819596cb70b0483a.
+@SuperSandro2000 Rebased and fixed conflicts again. Also, there's a leftover merge marker in the docs, so I've added another patch to remove it.
