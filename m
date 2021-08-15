@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entr: 4.9 -> 5.0
-Date: Sun, 15 Aug 2021 20:05:22 +0000
-Message-ID: <134262.rc689136927@nixpkgs.nixlore.dev>
-In-Reply-To: <134262.patch.bc368ab7fd28@nixpkgs.nixlore.dev>
-References: <134262@nixpkgs.nixlore.dev> <134262.patch.bc368ab7fd28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catdoc: fix build on darwin
+Date: Sun, 15 Aug 2021 20:05:39 +0000
+Message-ID: <134141.c899103008@nixpkgs.nixlore.dev>
+In-Reply-To: <134141@nixpkgs.nixlore.dev>
+References: <134141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134262#discussion_r689136927
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134141#issuecomment-899103008
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/entr/default.nix b/pkgs/tools/misc/entr/default.nix
-> @@ -2,11 +2,11 @@
-> [...]
->  
->    src = fetchurl {
->      url = "https://eradman.com/entrproject/code/${pname}-${version}.tar.gz";
-> -    sha256 = "sha256-4lak0vvkb2EyRggzukR+ZdfzW6nQsmXnxBUDl8xEBaI=";
-> +    sha256 = "1fqyshn9i213h6hiy31xlm719f6vayskfna92kvbd2aykryvp1ra";
->    };
->  
->    patches = lib.optionals stdenv.isDarwin [
-
-This needs to be removed now as it's included in 5.0.
+I can't atm, but I'll try to remember to check this out and confirm whether it worked within ~3 days :)
