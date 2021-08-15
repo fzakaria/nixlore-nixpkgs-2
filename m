@@ -1,24 +1,35 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "jbg" <jbg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] acl2: 8.3 -> 8.4, sbcl: backport ARM segfault fix
-Date: Sun, 15 Aug 2021 01:36:43 +0000
-Message-ID: <134081.rc689013985@nixpkgs.nixlore.dev>
-In-Reply-To: <134081.rc689008937@nixpkgs.nixlore.dev>
-References: <134081@nixpkgs.nixlore.dev> <134081.rc689008937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cctools-binutils-darwin: Fixed replacement of `as` on aarch64-darwin when cross-compiling
+Date: Sun, 15 Aug 2021 01:48:25 +0000
+Message-ID: <134097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134081#discussion_r689013985
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134097
+X-GitHub-Login: jbg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
-> @@ -1,50 +1,46 @@
-> -{ lib, stdenv, callPackage, fetchFromGitHub, writeShellScriptBin, substituteAll
-> +{ lib, stdenv, callPackage, fetchFromGitHub, runCommandLocal, makeWrapper, substituteAll
->  , sbcl, bash, which, perl, nettools
-> -, openssl, glucose, minisat, abc-verifier, z3, python2
-> +, openssl, glucose, minisat, abc-verifier, stp, z3, python
-> +, libipasir ? callPackage ./libipasirglucose4 { }
+###### Motivation for this change
 
-I'm not sure if this is worth creating a global scoped package for - it's a one-time source code dump that doesn't have any kind of release process, repository, web page, or anything. Nothing in nixpkgs uses it except ACL2, and I guess nothing probably will in the future either... Even ACL2 might replace it with some other more up-to-date IPASIR implementation (I just chose this one because it's mentioned in the docs as an example, though it's 4 years old). Are you sure I should add this library to global scope?
+Cross-compiling for iOS currently fails on aarch64-darwin due to this rm failing; the bare file as does not exist because it's prefixed with the target.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134097
+base-commit: 1079e282c01369995b43c728ece6783b05e574b6
