@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orcania: 2.2.0 -> 2.2.1
-Date: Sun, 15 Aug 2021 17:15:22 +0000
-Message-ID: <134253.patch.1faacca88ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <134253@nixpkgs.nixlore.dev>
-References: <134253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rokuecp: 0.8.1 -> 0.8.2
+Date: Sun, 15 Aug 2021 17:15:28 +0000
+Message-ID: <134254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134253/commits/1faacca88ca36e9dbed17b0cbfa6a4ea363592a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134254
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/orcania/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.8.2
 
-diff --git a/pkgs/development/libraries/orcania/default.nix b/pkgs/development/libraries/orcania/default.nix
-index 157769c7772f..1058eaa1f631 100644
---- a/pkgs/development/libraries/orcania/default.nix
-+++ b/pkgs/development/libraries/orcania/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, cmake, check, subunit }:
- stdenv.mkDerivation rec {
-   pname = "orcania";
--  version = "2.2.0";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "babelouest";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-tArXiXmoWHd42IGBZKtc4QJIBy3USPlSeW+Dv5xl1EU=";
-+    sha256 = "sha256-6Libn+S5c7sCmKGq8KojiUhI18zO37rgiiVwQxP3p4o=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Change log: https://github.com/ctalkington/python-rokuecp/releases/tag/0.8.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134254
+base-commit: a57ca31b3bf9d79eeddd76a18fddf5e2af8c65b8
