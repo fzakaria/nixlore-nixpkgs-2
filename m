@@ -1,52 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize-sops: 2.5.7 -> 2.6.0
-Date: Sun, 15 Aug 2021 08:36:44 +0000
-Message-ID: <133987.c899016429@nixpkgs.nixlore.dev>
-In-Reply-To: <133987@nixpkgs.nixlore.dev>
-References: <133987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] nixos/sourcehut: updates, fixes, hardening
+Date: Sun, 15 Aug 2021 08:42:01 +0000
+Message-ID: <133984.rc689054290@nixpkgs.nixlore.dev>
+In-Reply-To: <133984.patch.42da4f78d8b6@nixpkgs.nixlore.dev>
+References: <133984@nixpkgs.nixlore.dev> <133984.patch.42da4f78d8b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133987#issuecomment-899016429
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#discussion_r689054290
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133987` at 7ed53bb8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+> @@ -94,105 +133,985 @@ in
+> [...]
+> +            "builds.sr.ht::worker".controlcmd = mkDefault "${image_dir}/images/control";
+> +            "builds.sr.ht::worker".timeout = mkDefault "3m";
+> +          })
+> +        ];
+> +
+> +        services.nginx.virtualHosts."logs.${domain}" = mkIf (cfg.nginx.enable && cfg.builds.enableWorker) {
+> +          listen = with builtins;
+> +            let address = split ":" cfg.settings."builds.sr.ht::worker".name; in
 
-  1 package built successfully:
+`cfg.settings."builds.sr.ht::worker".name` resolves to a list, not a string. (not sure why)
 
-- kustomize-sops
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-modules/generic/default.nix:243:5:
-```
-    |
-243 |     installPhase = args.installPhase or ''
-    |     ^
-```
---------
-
-Result of `nixpkgs-review pr 133987` at 7ed53bb8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- kustomize-sops
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-modules/generic/default.nix:243:5:
-```
-    |
-243 |     installPhase = args.installPhase or ''
-    |     ^
-```
+same for each attribute in "builds.sr.ht::worker"
