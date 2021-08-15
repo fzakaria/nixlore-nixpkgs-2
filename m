@@ -1,37 +1,35 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Sorixelle" <Sorixelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml: 1.2021.7 -> 1.2021.9
-Date: Sun, 15 Aug 2021 10:52:11 +0000
-Message-ID: <134160.patch.1e6a9e911941@nixpkgs.nixlore.dev>
-In-Reply-To: <134160@nixpkgs.nixlore.dev>
-References: <134160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: fix typo in listenAdresses
+Date: Sun, 15 Aug 2021 10:53:41 +0000
+Message-ID: <134161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134160/commits/1e6a9e9119414dc867985c9f127ede7a080438cf
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134161
+X-GitHub-Login: Sorixelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/plantuml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
-index 270a9ef8641d..304649a86bee 100644
---- a/pkgs/tools/misc/plantuml/default.nix
-+++ b/pkgs/tools/misc/plantuml/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre, graphviz }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2021.7";
-+  version = "1.2021.9";
-   pname = "plantuml";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/plantuml/${version}/plantuml.${version}.jar";
--    sha256 = "sha256-2hQIwUpkxLHGG+kx8AekSKJ1qO8inL8xnko0dlLC1Kg=";
-+    sha256 = "sha256-ezyQGrJwMl2Tqv14GSQzApdDqg1RV8OWdnp4K8a1A5k=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`listenAddresses` had a typo as `listenAddreses` in one place. Fixed it so that using the option works.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134161
+base-commit: e409211f2df31c6713abd83ad39ed27e6d6a894f
