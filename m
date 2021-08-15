@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: userActivationScripts do not run on login
-Date: Sun, 15 Aug 2021 09:04:35 +0000
-Message-ID: <113240.c899019559@nixpkgs.nixlore.dev>
-In-Reply-To: <113240@nixpkgs.nixlore.dev>
-References: <113240@nixpkgs.nixlore.dev>
+Subject: Re: vimrcConfig fails on darwin
+Date: Sun, 15 Aug 2021 09:04:36 +0000
+Message-ID: <113239.c899019563@nixpkgs.nixlore.dev>
+In-Reply-To: <113239@nixpkgs.nixlore.dev>
+References: <113239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113240#issuecomment-899019559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113239#issuecomment-899019563
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
