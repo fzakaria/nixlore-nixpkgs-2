@@ -1,32 +1,46 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfdashboard: 0.9.2 -> 0.9.3
-Date: Sun, 15 Aug 2021 06:25:30 +0000
-Message-ID: <133879.c899002961@nixpkgs.nixlore.dev>
-In-Reply-To: <133879@nixpkgs.nixlore.dev>
-References: <133879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yquake2: 7.43 -> 8.00
+Date: Sun, 15 Aug 2021 06:40:45 +0000
+Message-ID: <133941.c899004267@nixpkgs.nixlore.dev>
+In-Reply-To: <133941@nixpkgs.nixlore.dev>
+References: <133941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133879#issuecomment-899002961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133941#issuecomment-899004267
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133879` at f70908a3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 133941` at 117ea327 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  5 packages built successfully:
 
-- xfce.xfdashboard
+- yquake2
+- yquake2-all-games
+- yquake2-ctf
+- yquake2-ground-zero
+- yquake2-the-reckoning
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Package does not have a maintainer. Consider adding yourself?
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near lib/attrsets.nix:366:7:
+Near pkgs/games/quake2/yquake2/default.nix:48:5:
 ```
-    |
-366 |       value = f name (catAttrs name sets);
-    |       ^
+   |
+48 |     installPhase = ''
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/games/quake2/yquake2/default.nix:61:7:
+```
+   |
+61 |       license = licenses.gpl2;
+   |       ^
 ```
