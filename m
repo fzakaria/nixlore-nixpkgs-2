@@ -1,35 +1,49 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [21.05] glances: 3.1.7 -> 3.2.3
-Date: Sun, 15 Aug 2021 13:26:34 +0000
-Message-ID: <134200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] glances: 3.1.7 -> 3.2.0
+Date: Sun, 15 Aug 2021 13:26:35 +0000
+Message-ID: <134200.patch.09e9715cc0bf@nixpkgs.nixlore.dev>
+In-Reply-To: <134200@nixpkgs.nixlore.dev>
+References: <134200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134200/commits/09e9715cc0bf8be8a1ab7eee749db6779481ee55
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #133955. It would be sufficient to backport version 3.2.1 but it's likely a good idea to get the other two patch/bugfix releases as well which is why this PR currently includes all updates.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 035ba51146398b4ada9a89bd6246cd35e14b837e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134200
-base-commit: 8ac785da9843aa110caeed6c912875e46a415a11
+ pkgs/applications/system/glances/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/system/glances/default.nix b/pkgs/applications/system/glances/default.nix
+index c142ba12bc27..0fc85cea05c1 100644
+--- a/pkgs/applications/system/glances/default.nix
++++ b/pkgs/applications/system/glances/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonApplication rec {
+   pname = "glances";
+-  version = "3.1.7";
++  version = "3.2.0";
+   disabled = isPyPy;
+ 
+   src = fetchFromGitHub {
+     owner = "nicolargo";
+     repo = "glances";
+     rev = "v${version}";
+-    sha256 = "sha256-82ZD32dqRYGbGM/uyaJ5VqVZbhDZthiEcTihkV43JOU=";
++    sha256 = "126xpx8i85giy3hkhqh0qcln9i1qj5bfciaqh9486rkl54xm8zsr";
+   };
+ 
+   # Some tests fail in the sandbox (they e.g. require access to /sys/class/power_supply):
+@@ -48,7 +48,7 @@ buildPythonApplication rec {
+   meta = with lib; {
+     homepage = "https://nicolargo.github.io/glances/";
+     description = "Cross-platform curses-based monitoring tool";
+-    changelog = "https://github.com/nicolargo/glances/releases/tag/v${version}";
++    changelog = "https://github.com/nicolargo/glances/blob/v${version}/NEWS.rst";
+     license = licenses.lgpl3Only;
+     maintainers = with maintainers; [ jonringer primeos koral ];
+   };
