@@ -1,15 +1,35 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "massimo-zaniboni" <massimo-zaniboni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qview: opening webp images does not work (but should)
-Date: Sun, 15 Aug 2021 17:34:35 +0000
-Message-ID: <134210.c899085869@nixpkgs.nixlore.dev>
-In-Reply-To: <134210@nixpkgs.nixlore.dev>
-References: <134210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] docs: Improved the installation instructions of the Pleroma service
+Date: Sun, 15 Aug 2021 17:35:48 +0000
+Message-ID: <134257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134210#issuecomment-899085869
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134257
+X-GitHub-Login: massimo-zaniboni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this is something we’d need to add in the nix Qt build itself.
+###### Motivation for this change
+
+I installed the ``services.pleroma`` and so I acquired experience for improving the documentation.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134257
+base-commit: e41ba38114055832e5ba4a851e9c00149eef3e4a
