@@ -1,35 +1,38 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sumneko-lua-language-server: 2.2.3 -> 2.3.6
-Date: Sun, 15 Aug 2021 14:35:18 +0000
-Message-ID: <134214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sumneko-lua-language-server: 2.2.3 -> 2.3.6
+Date: Sun, 15 Aug 2021 14:35:19 +0000
+Message-ID: <134214.patch.340e3b85dedb@nixpkgs.nixlore.dev>
+In-Reply-To: <134214@nixpkgs.nixlore.dev>
+References: <134214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134214/commits/340e3b85dedb289b970e2e7d415a842e60b1d8fb
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134214
-base-commit: 1359293549af4f8ca536716d0432f3cdd0afe0c6
+ .../development/tools/sumneko-lua-language-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+index a894f0b5bc36..9b0bba533f5f 100644
+--- a/pkgs/development/tools/sumneko-lua-language-server/default.nix
++++ b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sumneko-lua-language-server";
+-  version = "2.2.3";
++  version = "2.3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "sumneko";
+     repo = "lua-language-server";
+     rev = version;
+-    sha256 = "168n0f19glhdw955vrhz6h38ipydkbai5wv5qqaiaw2x7ajzh69y";
++    sha256 = "sha256-iwmH4pbeKNkEYsaSd6I7ULSoEMwAtxOanF7vAutuW64=";
+     fetchSubmodules = true;
+   };
+ 
