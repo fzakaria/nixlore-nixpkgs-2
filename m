@@ -1,37 +1,65 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runCommandNoCC: fix ofborg status
-Date: Sun, 15 Aug 2021 16:03:07 +0000
-Message-ID: <134230.patch.57f3504e3571@nixpkgs.nixlore.dev>
-In-Reply-To: <134230@nixpkgs.nixlore.dev>
-References: <134230@nixpkgs.nixlore.dev>
+Subject: plenary-nvim doesn't build
+Date: Sun, 15 Aug 2021 16:03:41 +0000
+Message-ID: <134231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134230/commits/57f3504e3571bc2d28aabe5b44081eb6cc9c0533
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134231
+X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original pr was merged a bit too soon.
+### Describe the bug
+Plenary.nvim doesn't build, thus also breaking most of the neovim lua plugins which depends on it.
 
-Removing the deprecation warning shouldn't be necessary, but for
-now, we need to prioritize making ofborg green.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Go to the nixpkgs repository
+2. Run `nix build ".#vimPlugins.plenary-nvim"
+
+### Expected behavior
+plenary.nvim should build.
+
+### Additional context
+Error:
+```
+~/p/nixpkgs ❯❯❯ nix build ".#vimPlugins.plenary-nvim"                                                                                                                                                               
+error: builder for '/nix/store/axl3dqaqhwfc6gjqnh44rvwmpwj35j53-lua5.1-plenary.nvim-scm-1.drv' failed with exit code 1;
+       last 10 log lines:
+       > unpacking source archive /nix/store/jbwlgm4fnb5kalgfhccqx60688lp86my-plenary.nvim-adf9d62
+       > source root is plenary.nvim-adf9d62
+       > patching sources
+       > configuring
+       > building
+       > installing
+       >
+       > cp: cannot stat 'lua/plenary/popup.lua': No such file or directory
+       >
+       > Error: Build error: Failed installing lua/plenary/popup.lua in /nix/store/dqa8ip5nc0g7z2dxccqf0ksfx035w1yz-lua5.1-plenary.nvim-scm-1/plenary.nvim-scm-1-rocks/plenary.nvim/scm-1/lua/plenary/popup.lua: Failed copying lua/plenary/popup.lua to /nix/store/dqa8ip5nc0g7z2dxccqf0ksfx035w1yz-lua5.1-plenary.nvim-scm-1/plenary.nvim-scm-1-rocks/plenary.nvim/scm-1/lua/plenary/popup.lua
+       For full logs, run 'nix log /nix/store/axl3dqaqhwfc6gjqnh44rvwmpwj35j53-lua5.1-plenary.nvim-scm-1.drv'.
+```
+### Notify maintainers
+
+@teto
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.52, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- pkgs/top-level/aliases.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d529b474aff3..7387d7188384 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -728,8 +728,8 @@ mapAliases ({
-   rubyPackages_2_5 = throw "rubyPackages_2_5 was deprecated in 2021-02: use a newer version of rubyPackages instead";
-   rubygems = throw "rubygems was deprecated on 2016-03-02: rubygems is now bundled with ruby";
-   rubyMinimal = throw "rubyMinimal was removed due to being unused";
--  runCommandNoCC = lib.warn "runCommandNoCC is deprecated. Use the equivalent runCommand function instead." runCommand;
--  runCommandNoCCLocal = lib.warn "runCommandNoCCLocal is deprecated. Use the equivalent runCommandLocal function instead." runCommandLocal;
-+  runCommandNoCC = runCommand;
-+  runCommandNoCCLocal = runCommandLocal;
-   runwayml = throw "runwayml is now a webapp"; # added 2021-04-17
-   rxvt_unicode-with-plugins = rxvt-unicode; # added 2020-02-02
-   rxvt_unicode = rxvt-unicode-unwrapped; # added 2020-02-02
+GitHub: https://github.com/NixOS/nixpkgs/issues/134231
