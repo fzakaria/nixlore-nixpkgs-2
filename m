@@ -1,34 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.smart-meter-texas: 0.4.3 -> 0.4.4
-Date: Sun, 15 Aug 2021 17:01:55 +0000
-Message-ID: <134245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.smart-meter-texas: 0.4.3 -> 0.4.4
+Date: Sun, 15 Aug 2021 17:01:56 +0000
+Message-ID: <134245.patch.012a9df9a17e@nixpkgs.nixlore.dev>
+In-Reply-To: <134245@nixpkgs.nixlore.dev>
+References: <134245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134245/commits/012a9df9a17e056ebb9b861554814cb6c046a932
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.4.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134245
-base-commit: f20420e114af65f8225df69e41c6ff244ccb4843
+ pkgs/development/python-modules/smart-meter-texas/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/smart-meter-texas/default.nix b/pkgs/development/python-modules/smart-meter-texas/default.nix
+index abdcd7317bc5..f8bd6825673c 100644
+--- a/pkgs/development/python-modules/smart-meter-texas/default.nix
++++ b/pkgs/development/python-modules/smart-meter-texas/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "smart-meter-texas";
+-  version = "0.4.3";
++  version = "0.4.4";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "grahamwetzler";
+     repo = "smart-meter-texas";
+     rev = "v${version}";
+-    sha256 = "09n03wbyjh1b1gsiibf17fg86x7k1i1r1kpp94p7w1lcdbmn8v5c";
++    sha256 = "sha256-jewibcsqWnl0OQ2oEEOSOcyyDCIGZiG4EZQfuFUbxK4=";
+   };
+ 
+   postPatch = ''
