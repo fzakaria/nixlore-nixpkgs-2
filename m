@@ -1,19 +1,24 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneDNN: 2.2.1 -> 2.3.2
-Date: Sun, 15 Aug 2021 15:33:24 +0000
-Message-ID: <134217.c899067889@nixpkgs.nixlore.dev>
-In-Reply-To: <134217@nixpkgs.nixlore.dev>
-References: <134217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] runCommandNoCC -> runCommand deprecation
+Date: Sun, 15 Aug 2021 15:33:58 +0000
+Message-ID: <134225.rc689106521@nixpkgs.nixlore.dev>
+In-Reply-To: <134225.patch.9feb144c8cc4@nixpkgs.nixlore.dev>
+References: <134225@nixpkgs.nixlore.dev> <134225.patch.9feb144c8cc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134217#issuecomment-899067889
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134225#discussion_r689106521
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -24,16 +24,16 @@ rec {
+>    * `allowSubstitutes = false;`
+>    * to a derivation’s attributes.
+>    */
+> -  runCommand = runCommandNoCC;
+> -  runCommandLocal = runCommandNoCCLocal;
+> +  runCommandNoCC = lib.warn "runCommandNoCC is deprecated. Use the equivalent runCommand function instead." runCommand;
 
-  1 package built:
-
-- oneDNN
+Do we plan removal at some point in the future? Now would be the time to announce that we will drop in in ~2022.11?
