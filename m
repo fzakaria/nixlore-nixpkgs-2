@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.system.boot.kernel: stronger constraints for kernelParam type
-Date: Sun, 15 Aug 2021 13:26:23 +0000
-Message-ID: <133625.c899050371@nixpkgs.nixlore.dev>
-In-Reply-To: <133625@nixpkgs.nixlore.dev>
-References: <133625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woeusb: 5.1.0 -> 5.1.2
+Date: Sun, 15 Aug 2021 13:28:54 +0000
+Message-ID: <133893.r730187702@nixpkgs.nixlore.dev>
+In-Reply-To: <133893@nixpkgs.nixlore.dev>
+References: <133893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133625#issuecomment-899050371
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133893#pullrequestreview-730187702
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/575
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
