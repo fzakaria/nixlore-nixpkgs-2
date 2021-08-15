@@ -1,25 +1,35 @@
-From: "oppiliappan" <oppiliappan@users.noreply.github.com>
+From: "sebbel" <sebbel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add ocaml print intf
-Date: Sun, 15 Aug 2021 06:42:13 +0000
-Message-ID: <134110.c899004388@nixpkgs.nixlore.dev>
-In-Reply-To: <134110@nixpkgs.nixlore.dev>
-References: <134110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] matomo: 4.3.1 -> 4.4.1
+Date: Sun, 15 Aug 2021 06:45:46 +0000
+Message-ID: <134111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134110#issuecomment-899004388
-X-GitHub-Login: oppiliappan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134111
+X-GitHub-Login: sebbel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `nixpkgs-review pr 134110` fails with: 
+###### Motivation for this change
 
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/134110
+There's a nag screen for a new version in the UI, along with some security updates concerning email notifications for 2FA changes.
 
-1 package marked as broken and skipped:
-ocamlPackages.ocaml-print-intf
-```
+###### Things done
 
-But the shell it drops me into builds the package correctly with `nix-build . -A ocamlPackages.ocaml-print-intf`. Can someone help me understand what `nixpkgs-review` does exactly? Is it applicable to this PR?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134111
+base-commit: a57ca31b3bf9d79eeddd76a18fddf5e2af8c65b8
