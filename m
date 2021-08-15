@@ -1,33 +1,36 @@
-From: "Jasper" <39903+jbg@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fixed replacement of `as` on aarch64-darwin when cross-compiling
-Date: Sun, 15 Aug 2021 01:48:26 +0000
-Message-ID: <134097.patch.464716269f5a@nixpkgs.nixlore.dev>
-In-Reply-To: <134097@nixpkgs.nixlore.dev>
-References: <134097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emote: init at 2.0.0
+Date: Sun, 15 Aug 2021 02:00:42 +0000
+Message-ID: <134096.c898983345@nixpkgs.nixlore.dev>
+In-Reply-To: <134096@nixpkgs.nixlore.dev>
+References: <134096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134097/commits/464716269f5a931d90603e2f8545310b341afb0e
-X-GitHub-Login: jbg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134096#issuecomment-898983345
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/binutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+> nix-shell -p emote --run emote                                                                                                                 emote 
+Traceback (most recent call last):
+  File "/nix/store/j1swaj3mxlnlkx2cfnf9k00b83sv2k21-python3.9-pygobject-3.40.1/lib/python3.9/site-packages/gi/importer.py", line 137, in load_module
+    introspection_module = get_introspection_module(namespace)
+  File "/nix/store/j1swaj3mxlnlkx2cfnf9k00b83sv2k21-python3.9-pygobject-3.40.1/lib/python3.9/site-packages/gi/module.py", line 257, in get_introspection_module
+    module = IntrospectionModule(namespace, version)
+  File "/nix/store/j1swaj3mxlnlkx2cfnf9k00b83sv2k21-python3.9-pygobject-3.40.1/lib/python3.9/site-packages/gi/module.py", line 109, in __init__
+    repository.require(namespace, version)
+gi.RepositoryError: Typelib file for namespace 'Pango', version '1.0' not found
 
-diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
-index 5dc57f43e4ab..c5bc50cafd71 100644
---- a/pkgs/os-specific/darwin/binutils/default.nix
-+++ b/pkgs/os-specific/darwin/binutils/default.nix
-@@ -56,8 +56,8 @@ stdenv.mkDerivation {
-   # and using clang directly here is a better option than relying on cctools.
-   # On x86_64-darwin the Clang version is too old to support this mode.
-   + lib.optionalString stdenv.isAarch64 ''
--    rm $out/bin/as
--    makeWrapper "${clang-unwrapped}/bin/clang" "$out/bin/as" \
-+    rm $out/bin/${targetPrefix}as
-+    makeWrapper "${clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
-       --add-flags "-x assembler -integrated-as -c"
-   '';
- 
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/iq1p03iwrr51py64jgpm1268p2qqz7dm-emote-2.0.0/bin/.emote-wrapped", line 6, in <module>
+    from emote.__init__ import main
+  File "/nix/store/iq1p03iwrr51py64jgpm1268p2qqz7dm-emote-2.0.0/lib/python3.9/site-packages/emote/__init__.py", line 7, in <module>
+    from gi.repository import Gtk, Keybinder
+  File "/nix/store/j1swaj3mxlnlkx2cfnf9k00b83sv2k21-python3.9-pygobject-3.40.1/lib/python3.9/site-packages/gi/importer.py", line 139, in load_module
+    raise ImportError(e)
+ImportError: Typelib file for namespace 'Pango', version '1.0' not found
+```
