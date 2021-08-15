@@ -1,25 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: simplify and document wifi setup
-Date: Sun, 15 Aug 2021 08:17:35 +0000
-Message-ID: <134030.rc689050954@nixpkgs.nixlore.dev>
-In-Reply-To: <134030.rc688991078@nixpkgs.nixlore.dev>
-References: <134030@nixpkgs.nixlore.dev> <134030.rc688991078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fragments: init at 1.5
+Date: Sun, 15 Aug 2021 08:19:02 +0000
+Message-ID: <134007.rc689051165@nixpkgs.nixlore.dev>
+In-Reply-To: <134007.rc689007892@nixpkgs.nixlore.dev>
+References: <134007@nixpkgs.nixlore.dev> <134007.rc689007892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134030#discussion_r689050954
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134007#discussion_r689051165
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-> @@ -69,9 +69,42 @@
->     </para>
-> 
->     <para>
-> -    To manually configure the wifi on the minimal installer, run
-> -    <command>wpa_supplicant -B -i interface -c &lt;(wpa_passphrase 'SSID'
-> -    'key')</command>.
-> +    To configure the wifi on the minimal installer, first start wpa_supplicant
+> diff --git a/pkgs/desktops/gnome/apps/fragments/default.nix b/pkgs/desktops/gnome/apps/fragments/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    vala
+> +    ninja
+> +    pkg-config
+> +    cmake
 
-I opted for updating the paragraph above, which is about the graphical installed.
+The cmake requirement turned out to just be a warning, but all the other ones are hard dependencies
