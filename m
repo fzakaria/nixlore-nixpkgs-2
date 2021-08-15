@@ -1,19 +1,45 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.flowlogs_reader: 2.4.0 -> 3.1.0
-Date: Sun, 15 Aug 2021 22:04:43 +0000
-Message-ID: <134142.r730223781@nixpkgs.nixlore.dev>
-In-Reply-To: <134142@nixpkgs.nixlore.dev>
-References: <134142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makeOverridable: Preserve function arguments
+Date: Sun, 15 Aug 2021 22:06:06 +0000
+Message-ID: <134272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134142#pullrequestreview-730223781
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134272
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-`nixpkgs-review` happy, macos 10.15, nixos x86_64
+Before:
+```nix
+nix-repl> lib.functionArgs (lib.makeOverridable ({ foo ? null, bar }: { }))
+{ }
+```
+After:
+```nix
+nix-repl> lib.functionArgs (lib.makeOverridable ({ foo ? null, bar }: { }))
+{ bar = false; foo = true; }
+```
+The motivation in this case is that commit 711d674e1322a8ccdbf985322468da87a141bc9c (#130116) broke the [nixpkgs-mozilla overlay](https://github.com/mozilla/nixpkgs-mozilla/blob/ad227c55c34124cde17b30c9bb28be6cd3c70815/firefox-overlay.nix#L148), and there doesn’t seem to be a good way for the overlay to feature-detect this change when `lib.functionArgs` doesn’t work.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134272
+base-commit: 6cae9fd0c54c5e5ef17d0527ec6eca796591efc9
