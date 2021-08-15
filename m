@@ -1,27 +1,19 @@
 From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/73] nixos/sourcehut: updates, fixes, hardening
-Date: Sun, 15 Aug 2021 22:04:38 +0000
-Message-ID: <133984.rc689149555@nixpkgs.nixlore.dev>
-In-Reply-To: <133984.rc689005070@nixpkgs.nixlore.dev>
-References: <133984@nixpkgs.nixlore.dev> <133984.rc689005070@nixpkgs.nixlore.dev>
+Date: Sun, 15 Aug 2021 22:28:04 +0000
+Message-ID: <133984.c899118723@nixpkgs.nixlore.dev>
+In-Reply-To: <133984@nixpkgs.nixlore.dev>
+References: <133984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#discussion_r689149555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#issuecomment-899118723
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sourcehut/pages.nix b/pkgs/applications/version-management/sourcehut/pages.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "sha256-z9w8v5e6LY6VUEczltyD55KEUUH7Gw1vUO00KPmT+D8=";
-> +  };
-> +
-> +in
-> +buildGoModule {
-> +  inherit src version;
-> +  pname = "pagessrht";
+> Should the restrictions allow the pre-start services to write to `/var/lib/sourcehut/*srht/*.oauth`?
 
-Done. (with fixing the `rev = version`).
+@tomberek, AFAICS `metasrht-api` is the only service using those `*.oauth` files, owned by `metasrht`, so I don't see a problem here.
+Thinking about it, I don't see the need for such caching, avoiding a few `psql` runs in `preStart=` is not worth the added complexity IMHO. I've removed the code for these `*.oauth` files.
+I'm also making the `psql` command to use `connexion-string` so it will also work with a remote `postgresql`.
