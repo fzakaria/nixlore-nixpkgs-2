@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.system.boot.kernel: stronger constraints for kernelParam type
-Date: Sun, 15 Aug 2021 00:09:12 +0000
-Message-ID: <133625.c898974071@nixpkgs.nixlore.dev>
-In-Reply-To: <133625@nixpkgs.nixlore.dev>
-References: <133625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: 0.26.10 -> 0.27.3
+Date: Sun, 15 Aug 2021 00:15:56 +0000
+Message-ID: <134036.merged.1628986556@nixpkgs.nixlore.dev>
+In-Reply-To: <134036@nixpkgs.nixlore.dev>
+References: <134036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133625#issuecomment-898974071
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134036
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It actually contains some breaking changes (e.g some of the old configs won't build), so I will need to update release notes.
+Merged into master as 475baa6cf20a20513ed4919df0475e61a035cf94.
