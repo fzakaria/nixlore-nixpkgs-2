@@ -1,24 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] runCommandNoCC -> runCommand deprecation
-Date: Sun, 15 Aug 2021 15:33:58 +0000
-Message-ID: <134225.rc689106521@nixpkgs.nixlore.dev>
-In-Reply-To: <134225.patch.9feb144c8cc4@nixpkgs.nixlore.dev>
-References: <134225@nixpkgs.nixlore.dev> <134225.patch.9feb144c8cc4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 2.2.3 -> 2.3.6
+Date: Sun, 15 Aug 2021 15:34:57 +0000
+Message-ID: <134214.c899068058@nixpkgs.nixlore.dev>
+In-Reply-To: <134214@nixpkgs.nixlore.dev>
+References: <134214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134225#discussion_r689106521
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134214#issuecomment-899068058
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -24,16 +24,16 @@ rec {
->    * `allowSubstitutes = false;`
->    * to a derivation’s attributes.
->    */
-> -  runCommand = runCommandNoCC;
-> -  runCommandLocal = runCommandNoCCLocal;
-> +  runCommandNoCC = lib.warn "runCommandNoCC is deprecated. Use the equivalent runCommand function instead." runCommand;
+Result of `nixpkgs-review pr 134214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Do we plan removal at some point in the future? Now would be the time to announce that we will drop in in ~2022.11?
+  1 package built:
+
+- sumneko-lua-language-server
