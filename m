@@ -1,24 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] runCommandNoCC -> runCommand deprecation
-Date: Sun, 15 Aug 2021 15:41:43 +0000
-Message-ID: <134225.rc689107517@nixpkgs.nixlore.dev>
-In-Reply-To: <134225.rc689106521@nixpkgs.nixlore.dev>
-References: <134225@nixpkgs.nixlore.dev> <134225.rc689106521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtools: 4.0.34 -> 4.0.35
+Date: Sun, 15 Aug 2021 15:41:54 +0000
+Message-ID: <134211.merged.1629042114@nixpkgs.nixlore.dev>
+In-Reply-To: <134211@nixpkgs.nixlore.dev>
+References: <134211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134225#discussion_r689107517
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134211
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -24,16 +24,16 @@ rec {
->    * `allowSubstitutes = false;`
->    * to a derivation’s attributes.
->    */
-> -  runCommand = runCommandNoCC;
-> -  runCommandLocal = runCommandNoCCLocal;
-> +  runCommandNoCC = lib.warn "runCommandNoCC is deprecated. Use the equivalent runCommand function instead." runCommand;
-
-I'd say it announces itself. No need to use up more brain bandwidth than necessary.
+Merged into master as 3943f07d86425ea1ae076ee6604550c80700f15a.
