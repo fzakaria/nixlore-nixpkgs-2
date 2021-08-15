@@ -1,36 +1,27 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: 0.54.1 -> 0.54.2
-Date: Sun, 15 Aug 2021 08:07:50 +0000
-Message-ID: <134129.patch.6d9e4ada12c2@nixpkgs.nixlore.dev>
-In-Reply-To: <134129@nixpkgs.nixlore.dev>
-References: <134129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagutil: init at 3.1
+Date: Sun, 15 Aug 2021 08:11:41 +0000
+Message-ID: <134117.rc689050185@nixpkgs.nixlore.dev>
+In-Reply-To: <134117.rc689048744@nixpkgs.nixlore.dev>
+References: <134117@nixpkgs.nixlore.dev> <134117.rc689048744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134129/commits/6d9e4ada12c28757ba0f80b73cef55476925e8a5
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134117#discussion_r689050185
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/portfolio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/tagutil/default.nix b/pkgs/applications/audio/tagutil/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [
+> +    libvorbis
+> +    libyaml
+> +    jansson
+> +    taglib
+> +    zlib
 
-diff --git a/pkgs/applications/office/portfolio/default.nix b/pkgs/applications/office/portfolio/default.nix
-index db3c15454bb2..8533df467132 100644
---- a/pkgs/applications/office/portfolio/default.nix
-+++ b/pkgs/applications/office/portfolio/default.nix
-@@ -24,11 +24,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "PortfolioPerformance";
--  version = "0.54.1";
-+  version = "0.54.2";
- 
-   src = fetchurl {
-     url = "https://github.com/buchen/portfolio/releases/download/${version}/PortfolioPerformance-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "16sv938sdbs01byqwngrfqmzb81zfhvk72ar53l68cg8qjvzs5ml";
-+    sha256 = "sha256-fKUKVeR0q8oylpwF4d3jnkON4vbQ80Fc9WYWStb67ek=";
-   };
- 
-   nativeBuildInputs = [
+There is a problem with the code, in the future it is possible to solve.
