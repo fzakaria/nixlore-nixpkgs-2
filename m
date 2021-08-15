@@ -1,22 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m2install: deprecate phases
-Date: Sun, 15 Aug 2021 18:31:14 +0000
-Message-ID: <134166.c899092716@nixpkgs.nixlore.dev>
-In-Reply-To: <134166@nixpkgs.nixlore.dev>
-References: <134166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kernels 2021-08-15
+Date: Sun, 15 Aug 2021 18:35:26 +0000
+Message-ID: <134205.r730210833@nixpkgs.nixlore.dev>
+In-Reply-To: <134205@nixpkgs.nixlore.dev>
+References: <134205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134166#issuecomment-899092716
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134205#pullrequestreview-730210833
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Built and booted into 5.13.11
 
-- javaPackages.junit_4_12
-- javaPackages.mavenHello_1_0
-- javaPackages.mavenHello_1_1
-- sourcetrail
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
