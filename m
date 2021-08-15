@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuraft: 1.2.0 -> 1.3.0
-Date: Sun, 15 Aug 2021 13:08:50 +0000
-Message-ID: <134194.patch.437e47efdab0@nixpkgs.nixlore.dev>
-In-Reply-To: <134194@nixpkgs.nixlore.dev>
-References: <134194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neo-cowsay: 1.0.1 -> 1.0.3
+Date: Sun, 15 Aug 2021 13:09:23 +0000
+Message-ID: <134183.r730185950@nixpkgs.nixlore.dev>
+In-Reply-To: <134183@nixpkgs.nixlore.dev>
+References: <134183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134194/commits/437e47efdab0e652bcb8ea0ca5983fe4196106a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134183#pullrequestreview-730185950
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nuraft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/nuraft/default.nix b/pkgs/development/libraries/nuraft/default.nix
-index f9ae9d5ffe64..232fdfc512f0 100644
---- a/pkgs/development/libraries/nuraft/default.nix
-+++ b/pkgs/development/libraries/nuraft/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nuraft";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "eBay";
-     repo = "NuRaft";
-     rev = "v${version}";
--    sha256 = "sha256-1k+AWmpAiHcQVEB5kUaMtNWhOnTBnmJiNU8zL1J/PEk=";
-+    sha256 = "sha256-Fyy9B5CXyMcDSOdqaeJ4ejo1svM90ESXuNL0rzsTZpE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/134183#issuecomment-899048009)
+- [ ] all depending packages build
+- [x] tested on x86_64
+```bash
+...ew/pr-134183]$ ./results/neo-cowsay/bin/cowsay Hello NixOS
+ _____________
+< Hello NixOS >
+ -------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+
+```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
