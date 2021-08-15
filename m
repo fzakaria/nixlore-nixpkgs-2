@@ -1,56 +1,52 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/grafana: systemd unit hardening
-Date: Sun, 15 Aug 2021 11:58:27 +0000
-Message-ID: <134174.patch.bbc51efb4642@nixpkgs.nixlore.dev>
-In-Reply-To: <134174@nixpkgs.nixlore.dev>
-References: <134174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.flowlogs_reader: 2.4.0 -> 3.1.0
+Date: Sun, 15 Aug 2021 12:00:02 +0000
+Message-ID: <134142.c899039759@nixpkgs.nixlore.dev>
+In-Reply-To: <134142@nixpkgs.nixlore.dev>
+References: <134142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134174/commits/bbc51efb464211fa141f142ae3b7a667b4f41ae2
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134142#issuecomment-899039759
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/grafana.nix | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
+Result of `nixpkgs-review pr 134142` at 1d7efc13 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index fb67bbfb8420..d46e38e82af1 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -675,6 +675,33 @@ in {
-         User = "grafana";
-         RuntimeDirectory = "grafana";
-         RuntimeDirectoryMode = "0755";
-+        # Hardening
-+        CapabilityBoundingSet = [ "" ];
-+        DeviceAllow = [ "" ];
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "full";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [ "@system-service" "~@privileged" "~@resources" ];
-+        UMask = "0027";
-       };
-       preStart = ''
-         ln -fs ${cfg.package}/share/grafana/conf ${cfg.dataDir}
+  2 packages built successfully:
+
+- python38Packages.flowlogs_reader
+- python39Packages.flowlogs_reader
+
+  1 suggestion:
+
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/flowlogs_reader/default.nix:26:0:
+```
+   |
+26 |     description = "Python library to make retrieving Amazon VPC Flow Logs from CloudWatch Logs a bit easier";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 134142` at 1d7efc13 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.flowlogs_reader
+- python39Packages.flowlogs_reader
+
+  1 suggestion:
+
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/flowlogs_reader/default.nix:26:0:
+```
+   |
+26 |     description = "Python library to make retrieving Amazon VPC Flow Logs from CloudWatch Logs a bit easier";
+   | ^
+```
