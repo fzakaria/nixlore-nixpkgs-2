@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: 0.26.10 -> 0.27.3
-Date: Sun, 15 Aug 2021 00:15:56 +0000
-Message-ID: <134036.merged.1628986556@nixpkgs.nixlore.dev>
-In-Reply-To: <134036@nixpkgs.nixlore.dev>
-References: <134036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fragments: init at 1.5
+Date: Sun, 15 Aug 2021 00:18:39 +0000
+Message-ID: <134007.rc689007892@nixpkgs.nixlore.dev>
+In-Reply-To: <134007@nixpkgs.nixlore.dev>
+References: <134007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134036
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134007#discussion_r689007892
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 475baa6cf20a20513ed4919df0475e61a035cf94.
+> diff --git a/pkgs/desktops/gnome/apps/fragments/default.nix b/pkgs/desktops/gnome/apps/fragments/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    vala
+> +    ninja
+> +    pkg-config
+> +    cmake
+
+Are you sure we need all 4 build tools?
