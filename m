@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libgpgerror: fix cross-compilation
-Date: Sun, 15 Aug 2021 08:37:18 +0000
-Message-ID: <134109.rc689053655@nixpkgs.nixlore.dev>
-In-Reply-To: <134109.patch.909558eb27b4@nixpkgs.nixlore.dev>
-References: <134109@nixpkgs.nixlore.dev> <134109.patch.909558eb27b4@nixpkgs.nixlore.dev>
+Date: Sun, 15 Aug 2021 08:38:15 +0000
+Message-ID: <134109.rc689053772@nixpkgs.nixlore.dev>
+In-Reply-To: <134109.rc689053655@nixpkgs.nixlore.dev>
+References: <134109@nixpkgs.nixlore.dev> <134109.rc689053655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134109#discussion_r689053655
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134109#discussion_r689053772
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = lib.optionals (with stdenv; buildPlatform != hostPlatform) [
 
-would you make a follow up pr for staging to make it unconditionally?
+Yes that's the plan
