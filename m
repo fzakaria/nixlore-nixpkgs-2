@@ -1,69 +1,80 @@
 From: "P. R. d. O" <d.ol.rod@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] pass2csv: init at 0.3.1
-Date: Sun, 15 Aug 2021 07:35:55 +0000
-Message-ID: <134124.patch.26a8f6eaf46f@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python38Packages.pytwitchapi: init at 2.3.2
+Date: Sun, 15 Aug 2021 07:35:56 +0000
+Message-ID: <134124.patch.6f881778a479@nixpkgs.nixlore.dev>
 In-Reply-To: <134124@nixpkgs.nixlore.dev>
 References: <134124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/26a8f6eaf46f573c95ccb7ec4e3e4da99cdc351f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/6f881778a479388330e9b5bcfd18fe9cdee1a2b2
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pass2csv/default.nix | 30 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/security/pass2csv/default.nix
+ .../python-modules/pytwitchapi/default.nix    | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytwitchapi/default.nix
 
-diff --git a/pkgs/tools/security/pass2csv/default.nix b/pkgs/tools/security/pass2csv/default.nix
+diff --git a/pkgs/development/python-modules/pytwitchapi/default.nix b/pkgs/development/python-modules/pytwitchapi/default.nix
 new file mode 100644
-index 000000000000..50de7dc7e821
+index 000000000000..78cd978bc9ad
 --- /dev/null
-+++ b/pkgs/tools/security/pass2csv/default.nix
-@@ -0,0 +1,30 @@
-+{ buildPythonApplication
-+, fetchPypi
-+, lib
-+, python-gnupg
++++ b/pkgs/development/python-modules/pytwitchapi/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, aiohttp
++, python-dateutil
++, requests
++, websockets
 +}:
 +
-+buildPythonApplication rec {
-+  pname = "pass2csv";
-+  version = "0.3.1";
-+  format = "pyproject";
++buildPythonPackage rec {
++  pname = "pytwitchapi";
++  version = "2.3.0";
++  disabled = pythonOlder "3.7";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-qY094A5F7W2exGcsS9AJuO5RrBcAn0cCrJquOc6zGZM=";
++  src = fetchFromGitHub {
++    owner = "Teekeks";
++    repo = "pyTwitchAPI";
++    rev = "v${version}";
++    sha256 = "sha256-ax3FHyyyRfXSWKsoUi8ao5TL2alo0bQP+lWiDaPjf34=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    python-gnupg
++    aiohttp
++    python-dateutil
++    requests
++    websockets
 +  ];
 +
 +  # Project has no tests.
 +  doCheck = false;
 +
++  pythonImportsCheck = [ "twitchAPI" ];
++
 +  meta = with lib; {
-+    description = "Export pass(1), \"the standard unix password manager\", to CSV";
-+    homepage = "https://github.com/reinefjord/pass2csv";
++    description = "Python implementation of the Twitch Helix API, its Webhook and PubSub";
++    homepage = "https://github.com/Teekeks/pyTwitchAPI";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ wolfangaukang ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e011a096dff..33aadde8b6bd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25032,6 +25032,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e705d5093201..fe431dbe6208 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7305,6 +7305,8 @@ in {
  
-   musikcube = callPackage ../applications/audio/musikcube {};
+   pyturbojpeg = callPackage ../development/python-modules/pyturbojpeg { };
  
-+  pass2csv = python3Packages.callPackage ../tools/security/pass2csv {};
++  pytwitchapi = callPackage ../development/python-modules/pytwitchapi { };
 +
-   pass-secret-service = callPackage ../applications/misc/pass-secret-service { };
+   pytz = callPackage ../development/python-modules/pytz { };
  
-   pinboard = with python3Packages; toPythonApplication pinboard;
+   pytzdata = callPackage ../development/python-modules/pytzdata { };
