@@ -1,27 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] nixos/sourcehut: updates, fixes, hardening
-Date: Sun, 15 Aug 2021 22:29:08 +0000
-Message-ID: <133984.rc689152035@nixpkgs.nixlore.dev>
-In-Reply-To: <133984.rc689005161@nixpkgs.nixlore.dev>
-References: <133984@nixpkgs.nixlore.dev> <133984.rc689005161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.10.6 -> 8.11.2
+Date: Sun, 15 Aug 2021 22:36:04 +0000
+Message-ID: <134040.merged.1629066964@nixpkgs.nixlore.dev>
+In-Reply-To: <134040@nixpkgs.nixlore.dev>
+References: <134040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#discussion_r689152035
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134040
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sourcehut/update.sh b/pkgs/applications/version-management/sourcehut/update.sh
-> @@ -36,19 +38,33 @@ update_version() {
-> [...]
-> 
-> +  # Update vendorSha256 of Go modules
-> +  nixFile="${1%srht}".nix
-> +  nixFile="${nixFile/build/builds}"
-> +  retry=true
-> +  while "$retry"; do
-> +    retry=false;
-> +    exec < <(exec nix -L build -f "$root" sourcehut.python.pkgs."$1" 2>&1)
-
-@SuperSandro2000, could you elaborate please? What is failing? And does it have to be fixed?
+Merged into master as d1b51a9d4eb64cca22b590d3d1b0df7561033341.
