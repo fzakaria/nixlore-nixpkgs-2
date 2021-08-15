@@ -1,43 +1,27 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "ArdaXi" <ArdaXi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anki: 2.1.15 -> 2.1.40 (fixes #112849) [DRAFT for others to pick up]
-Date: Sun, 15 Aug 2021 15:35:40 +0000
-Message-ID: <112921.c899068150@nixpkgs.nixlore.dev>
+Date: Sun, 15 Aug 2021 17:28:44 +0000
+Message-ID: <112921.c899085162@nixpkgs.nixlore.dev>
 In-Reply-To: <112921@nixpkgs.nixlore.dev>
 References: <112921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112921#issuecomment-899068150
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112921#issuecomment-899085162
+X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuuyins unfortunately I am stuck at a point where Bazel complains about unspecified targets and I really have no idea how to debug the thing without taking a deeper dive into the query language or whatever else.
+@nessdoor Your progress looks similar to mine. I also tried the FHS approach, and I'm honestly kinda impressed you made it so far as to get Yarn working. I guess I've just not had the cognitive bandwidth to wrap my head around Bazel enough to use the Tweag rules.
 
-A quick rundown of my work so far:
-- attempted to build on NixOS outside of Nix evaluation, by direct invocation of Bazel
-- plugged-in Tweag-made rules for getting Nix-supplied binaries
-- replaced CC, Rust, Python, Node and Yarn toolchains with binaries provided through Nix
+I haven't worked on this since… June, so my memory's a bit fuzzy, but as I recall I only ended up copying the `fluent.proto` into the repository because it seemed the way it's handled would change in `2.1.45` so figuring out how that's done by hand didn't seem worth the effort.
 
-Now, at this point all issues related to dynamic linking and whatnot seem to be fixed, and the build progresses well for a while until:
+The main thing that should really be improved (other than my terrible uncommented Bash) is the line
+
 ```
-error: Error loading target specification: Could not find specification for target "". Use `--print target-list` for a list of built-in targets
-
-ERROR: /home/tlopez/.cache/bazel/_bazel_tlopez/29596eeeaeb1c96a789bf8decf5825e8/external/io_bazel_rules_rust/cargo/cargo_build_script_runner/BUILD:3:13: output 'external/io_bazel_rules_rust/cargo/cargo_build_script_runner/libcargo_build_s\
-cript_output_parser--359502323.rlib' was not created
-ERROR: /home/tlopez/.cache/bazel/_bazel_tlopez/29596eeeaeb1c96a789bf8decf5825e8/external/io_bazel_rules_rust/cargo/cargo_build_script_runner/BUILD:3:13: Compiling Rust rlib cargo_build_script_output_parser (1 files) failed: not all output\
-s were created or valid
+cp -rv ${anki-bin}/bin/aqt_data/web $pp/aqt/data/web
 ```
-and I swear, I have no clue what this means. I don't know if I got lost in something silly, or I have some methodological issue that prevents me from discovering the cause, or I have to blame the fact that I usually work on these things late at night, but I cannot get past this.
 
-I am sorry to say that the last time I worked on this was on August 1st, then other things got in the way and I couldn't dedicate much time to solve the issue. Maybe I should really get back to it.
+I remember spending a bunch of effort trying to figure out how those files are built, but I was also just trying to solve a problem, and this solved my problem. It's quite clearly unacceptable as a real solution, though.
 
-If you want to give it a try, I can send you the Bazel recipes that I came up with, so that you don't have to go through hell from the beginning. Mind you, I tried to build inside  a simple FHS environment as suggested by the NixOS wiki but to no avail. I don't know, maybe it's still  a viable approach, but I wanted to get a cleaner solution anyway.
-
-One thing to note and that made me go a little crazy: the folks at Ankitects, for who knows what reason, use custom Bazel rules and a lot of precompiled binaries pulled directly from their own repos. And they are _not always_ a mirror of upstream rules. For example, their Rust ruleset comes with the persistent worker functionality that is their own addition (although their default build rule explicitly disables it). They make extensive use of replacement patterns to substitute upstream rules with their custom Bazel rule repos without changing the name, so it's not super obvious where the custom rules are actually used in stead of the upstream ones.
-
-I hope someone well-versed in Bazel could help. I'll try to resume the efforts, sorry for the hiatus.
-
-@ArdaXi tomorrow I will give a look at your approach. Maybe purging Bazel out of the way is a viable and most sane solution.
-
-P.S. The error above is non-deterministic. If I launch the build multiple times, it errors out in different places.
+Oh, since I don't think I actually have a license on that repo yet, let me just state for the record that to the extent possible under law, I've licensed the `pkgs/anki` subdirectory CC0 and waived all copyright and related or neighboring rights to the `pkgs/anki` subdirectory. Just in case anyone's concerned, I'll fix that properly later.
