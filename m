@@ -1,47 +1,54 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Jiehong" <Jiehong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wezterm: 20210502-154244-3f7122cb -> 20210814-124438-54e29167
-Date: Sun, 15 Aug 2021 13:55:35 +0000
-Message-ID: <134209.patch.8079e99453e6@nixpkgs.nixlore.dev>
-In-Reply-To: <134209@nixpkgs.nixlore.dev>
-References: <134209@nixpkgs.nixlore.dev>
+Subject: qview: opening webp images does not work (but should)
+Date: Sun, 15 Aug 2021 13:56:26 +0000
+Message-ID: <134210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134209/commits/8079e99453e6e41bf54043e905e8cd2369b6c906
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134210
+X-GitHub-Login: Jiehong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/wezterm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+qview support a list of images format, including webp:
 
-diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-index 23dbeb3b63fa..7fdb33570722 100644
---- a/pkgs/applications/terminal-emulators/wezterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
-@@ -59,13 +59,13 @@ in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wezterm";
--  version = "20210502-154244-3f7122cb";
-+  version = "20210814-124438-54e29167";
- 
-   src = fetchFromGitHub {
-     owner = "wez";
-     repo = pname;
-     rev = version;
--    sha256 = "9HPhb7Vyy5DwBW1xeA6sEIBmmOXlky9lPShu6ZoixPw=";
-+    sha256 = "sha256-6HXTftgAs6JMzOMCY+laN74in8xfjE8yJc5xSl9PQCE=";
-     fetchSubmodules = true;
-   };
- 
-@@ -75,7 +75,7 @@ rustPlatform.buildRustPackage rec {
-     echo ${version} > .tag
-   '';
- 
--  cargoSha256 = "sha256-cbZg2wc3G2ffMQBB6gd0vBbow5GRbXaj8Xh5ga1cMxU=";
-+  cargoSha256 = "sha256-yjTrWoqIKoRV4oZQ0mfTGrIGmm89AaKJd16WL1Ozhnw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+https://interversehq.com/qview/formats/
+
+However, if you try opening a webp image in nixos, you get "unsupported image format".
+
+This format is listed as "optional", so it might just be a matter of activating it somehow.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install qview with nex
+2. run "qview image.webp"
+3. see error message
+
+### Expected behavior
+Image should be opened.
+
+### Screenshots
+Not needed
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@acowley 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.12.19, NixOS, 21.05.2428.2d6ab6c6b92 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.2478.a445f582988"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/134210
