@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: use testVersion utility
-Date: Sun, 15 Aug 2021 00:38:49 +0000
-Message-ID: <133905.rc689009445@nixpkgs.nixlore.dev>
-In-Reply-To: <133905.patch.1a604de2e7d7@nixpkgs.nixlore.dev>
-References: <133905@nixpkgs.nixlore.dev> <133905.patch.1a604de2e7d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhomematic: 0.1.73 -> 0.1.74
+Date: Sun, 15 Aug 2021 00:40:09 +0000
+Message-ID: <133838.merged.1628988009@nixpkgs.nixlore.dev>
+In-Reply-To: <133838@nixpkgs.nixlore.dev>
+References: <133838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133905#discussion_r689009445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133838
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/buf/default.nix b/pkgs/development/tools/buf/default.nix
-> @@ -54,13 +56,8 @@ buildGoModule rec {
-> [...]
-> -  installCheckPhase = ''
-> -    runHook preInstallCheck
-> -    $out/bin/buf --help
-> -    $out/bin/buf --version 2>&1 | grep "${version}"
-> -    runHook postInstallCheck
-> -  '';
-> +  passthru.tests.version =
-> +    testVersion { package = buf; };
-
-```suggestion
-  passthru.tests.version = testVersion { package = buf; };
-```
+Merged into master as df3b2e6415c751a7d387861fa7d49d032d52b731.
