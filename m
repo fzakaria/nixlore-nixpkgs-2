@@ -1,56 +1,38 @@
-From: "figsoda" <figsoda@pm.me>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] vimPlugins: fix update script indentation
-Date: Sun, 15 Aug 2021 07:35:14 +0000
-Message-ID: <134124.patch.a29885846200@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] toybox: 0.8.4 -> 0.8.5
+Date: Sun, 15 Aug 2021 07:35:15 +0000
+Message-ID: <134124.patch.99d5f055ba7b@nixpkgs.nixlore.dev>
 In-Reply-To: <134124@nixpkgs.nixlore.dev>
 References: <134124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/a2988584620087d96b33ed7a92a4ec1c19b3a3af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/99d5f055ba7ba135f4a28ebf70a010a61ab8d932
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/update.py | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ pkgs/tools/misc/toybox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-index fdb33df9729d..6f15f5dd271d 100755
---- a/pkgs/misc/vim-plugins/update.py
-+++ b/pkgs/misc/vim-plugins/update.py
-@@ -65,20 +65,20 @@ class VimEditor(pluginupdate.Editor):
+diff --git a/pkgs/tools/misc/toybox/default.nix b/pkgs/tools/misc/toybox/default.nix
+index 25db7e668678..9e3b1ecc6b5a 100644
+--- a/pkgs/tools/misc/toybox/default.nix
++++ b/pkgs/tools/misc/toybox/default.nix
+@@ -8,13 +8,13 @@
  
-                 f.write(textwrap.indent(textwrap.dedent(
-                     f"""
--                      {plugin.normalized_name} = buildVimPluginFrom2Nix {{
--                        pname = "{plugin.normalized_name}";
--                        version = "{plugin.version}";
--                        src = fetchFromGitHub {{
--                          owner = "{owner}";
--                          repo = "{repo}";
--                          rev = "{plugin.commit}";
--                          sha256 = "{plugin.sha256}";{submodule_attr}
--                        }};
--                        meta.homepage = "https://github.com/{owner}/{repo}/";
--                      }};
--                    """
-+  {plugin.normalized_name} = buildVimPluginFrom2Nix {{
-+    pname = "{plugin.normalized_name}";
-+    version = "{plugin.version}";
-+    src = fetchFromGitHub {{
-+      owner = "{owner}";
-+      repo = "{repo}";
-+      rev = "{plugin.commit}";
-+      sha256 = "{plugin.sha256}";{submodule_attr}
-+    }};
-+    meta.homepage = "https://github.com/{owner}/{repo}/";
-+  }};
-+"""
-                 ), '  '))
--            f.write("\n}")
-+            f.write("\n}\n")
-         print(f"updated {outfile}")
+ stdenv.mkDerivation rec {
+   pname = "toybox";
+-  version = "0.8.4";
++  version = "0.8.5";
  
+   src = fetchFromGitHub {
+     owner = "landley";
+     repo = pname;
+     rev = version;
+-    sha256 = "0cgbmv6qk1haj709hjx5q4sl7wgh91i459gzs1203adwc7rvk6jv";
++    sha256 = "sha256-32LQiPsBjBh5LpRZuaYT+Dr/oETNTQERGqrpwWPhMTo=";
+   };
  
+   depsBuildBuild = [ buildPackages.stdenv.cc ]; # needed for cross
