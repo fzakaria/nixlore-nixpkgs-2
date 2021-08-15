@@ -1,21 +1,21 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Cryptpad version 4.7.0 is out, but nixpkgs' is at 3.20.1
-Date: Sun, 15 Aug 2021 09:03:09 +0000
-Message-ID: <128154.c899019398@nixpkgs.nixlore.dev>
+Date: Sun, 15 Aug 2021 22:05:47 +0000
+Message-ID: <128154.c899116031@nixpkgs.nixlore.dev>
 In-Reply-To: <128154@nixpkgs.nixlore.dev>
 References: <128154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128154#issuecomment-899019398
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128154#issuecomment-899116031
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reviewed release notes:
+I updated my `nginx` configuration, and got cryptpad to work!
+Thanks @DavHau @happysalada for the PR and the follow-up support.
 
-https://github.com/xwiki-labs/cryptpad/blob/main/CHANGELOG.md#update-notes-2 talks about missing trailing slashes:
-> As this release includes a new app you'll want to compare your current NGINX config against our example (cryptpad/docs/example.nginx.conf) and update yours to match the updated sections which rewrites URLs to include trailing slashes. 
+On a side note, having to manually go through the changelog and edit the default configuration puts the burden on the users; Feels like this should be handled by the package maintainer...
+Couldn't (shouldn't) we provide a toggle option `services.cryptpad.withNginxConfig` (or alike) that reflects the configuration (more or less, see note below) given upstream?
 
-https://github.com/xwiki-labs/cryptpad/blob/main/CHANGELOG.md#nginx-configuration-update talks about some firefox specific configuration:
-> After some testing on our part we've included an update to the example NGINX config file available in cryptpad/docs/example.nginx.conf which will enable a relatively new browser API which is required for XLSX export from our sheet editor. The relevant lines can be found beneath the comment # Enable SharedArrayBuffer in Firefox (for .xlsx export).
+*Note*: the configuration they give cannot be used straightforwardly in `services.nginx.virtualhosts.<name>.extraConfig` because it fails `gixy` validation (see xwiki-labs/cryptpad#604 upstream); So one needs to duplicate several `add_header` under each location setting `add_header`.
