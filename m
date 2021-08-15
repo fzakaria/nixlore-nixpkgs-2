@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lethe: 0.5.1 -> 0.6.0
-Date: Sun, 15 Aug 2021 07:58:38 +0000
-Message-ID: <134127.patch.e6ba34f6e634@nixpkgs.nixlore.dev>
-In-Reply-To: <134127@nixpkgs.nixlore.dev>
-References: <134127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagutil: init at 3.1
+Date: Sun, 15 Aug 2021 08:00:03 +0000
+Message-ID: <134117.rc689048744@nixpkgs.nixlore.dev>
+In-Reply-To: <134117.patch.be20f5161153@nixpkgs.nixlore.dev>
+References: <134117@nixpkgs.nixlore.dev> <134117.patch.be20f5161153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134127/commits/e6ba34f6e634085a8c7a94eb768e3f74c42e2dd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134117#discussion_r689048744
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/lethe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/audio/tagutil/default.nix b/pkgs/applications/audio/tagutil/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [
+> +    libvorbis
+> +    libyaml
+> +    jansson
+> +    taglib
+> +    zlib
 
-diff --git a/pkgs/tools/security/lethe/default.nix b/pkgs/tools/security/lethe/default.nix
-index 6ae45278810f..4f9e65b49b8b 100644
---- a/pkgs/tools/security/lethe/default.nix
-+++ b/pkgs/tools/security/lethe/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lethe";
--  version = "0.5.1";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "kostassoid";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "173ms4fd09iclm4v5zkmvc60l6iyyb5lzxc6dxd6q21zy0pvs35g";
-+    sha256 = "sha256-WYDO44S2cBPe14vv/4i51tgtnoR+6FN2GyAbjJ7AYy8=";
-   };
- 
--  cargoSha256 = "11l7wxadinidf0bsxv14j1kv8gdhq1d6ffnb76n54igxid8gza14";
-+  cargoSha256 = "sha256-5fWclZgt5EuWrsYRheTX9otNiGbJ41Q/fTYdKMWRMHc=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
+Would adding [`flac`](https://search.nixos.org/packages?channel=unstable&show=flac&from=0&size=50&sort=relevance&query=flac) enable support for this format?
