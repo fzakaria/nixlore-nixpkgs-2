@@ -1,41 +1,31 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] jetbrains: Check for 64 bit specific fsnotifier
-Date: Sun, 15 Aug 2021 22:35:56 +0000
-Message-ID: <134273.patch.8163847c7878@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] stdenv/check-meta: add maxSilent Hydra supports it https://github.com/NixOS/hydra/blob/master/src/hydra-eval-jobs/hydra-eval-jobs.cc#L172
+Date: Sun, 15 Aug 2021 22:35:57 +0000
+Message-ID: <134273.patch.afcc2a1bedd2@nixpkgs.nixlore.dev>
 In-Reply-To: <134273@nixpkgs.nixlore.dev>
 References: <134273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134273/commits/8163847c7878719bfbe36a265979d5ef19d7229c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134273/commits/afcc2a1bedd249d425b3a9a6ad916e8d5870f465
 X-GitHub-Login: sa7mon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In April, 2021, Jetbrains announced the end of support for 32-bit OS
-IntelliJ-based IDEs[1]:
-
-> The final major version that will be guaranteed to run on a 32-bit OS will be
-> v2021.1 for all IntelliJ-based IDEs, including AppCode, Clion, DataGrip, GoLand,
-> IntelliJ IDEA, PhpStorm, PyCharm, Rider, RubyMine, and WebStorm.
-
-[1]: https://blog.jetbrains.com/idea/2021/04/end-of-support-for-32-bit-operating-systems-in-intellij-based-ides/
-
-(cherry picked from commit 147d36b4748f58d06bb813bd98f7287de82f92e2)
+(cherry picked from commit 40944bbab7f0bb3f76b8c789c2a0cbe7dafcb7cc)
 ---
- pkgs/applications/editors/jetbrains/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/stdenv/generic/check-meta.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/editors/jetbrains/common.nix b/pkgs/applications/editors/jetbrains/common.nix
-index 635a8dbf46f7..0b5810d928cf 100644
---- a/pkgs/applications/editors/jetbrains/common.nix
-+++ b/pkgs/applications/editors/jetbrains/common.nix
-@@ -50,7 +50,7 @@ with stdenv; lib.makeOverridable mkDerivation rec {
-       }
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index ac62ad30829a..ba3c8eef20e6 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -231,6 +231,7 @@ let
+     timeout = int;
  
-       interpreter=$(echo ${stdenv.glibc.out}/lib/ld-linux*.so.2)
--      if [ "${stdenv.hostPlatform.system}" == "x86_64-linux" ]; then
-+      if [[ "${stdenv.hostPlatform.system}" == "x86_64-linux" && -e bin/fsnotifier64 ]]; then
-         target_size=$(get_file_size bin/fsnotifier64)
-         patchelf --set-interpreter "$interpreter" bin/fsnotifier64
-         munge_size_hack bin/fsnotifier64 $target_size
+     # Weirder stuff that doesn't appear in the documentation?
++    maxSilent = int;
+     knownVulnerabilities = listOf str;
+     name = str;
+     version = str;
