@@ -1,56 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ofono: allow users to change configuration via /etc
-Date: Sun, 15 Aug 2021 19:32:40 +0000
-Message-ID: <134123.c899099435@nixpkgs.nixlore.dev>
-In-Reply-To: <134123@nixpkgs.nixlore.dev>
-References: <134123@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_xdotool:_3.20160805.1_=E2=86=92_3.20210804.2?=
+Date: Sun, 15 Aug 2021 19:33:24 +0000
+Message-ID: <134264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134123#issuecomment-899099435
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134264
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134123` at 7b6ab10e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+[Changelog](https://github.com/jordansissel/xdotool/releases)
 
-  2 packages failed to build:
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- modem-manager-gui <https://gist.github.com/cf6e6b4fe4ff5dee6862d3828f68a176>
-- ofono <https://gist.github.com/12f5cb4709f5e20d47bd6183a0a8e9d8>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 134123` at 7b6ab10e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- modem-manager-gui <https://gist.github.com/7fe130e3d216ed871411d082eb035958>
-- ofono <https://gist.github.com/677a1492935bc8a26abb90b44a804d08>
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/networking/ofono/default.nix:26:5:
-```
-   |
-26 |     ./0001-Search-connectors-in-OFONO_PLUGIN_PATH.patch
-   |     ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/ofono/default.nix:65:5:
-```
-   |
-65 |     license = licenses.gpl2;
-   |     ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134264
+base-commit: eeef9a1793702603467a0c38c073f2a28e50eae5
