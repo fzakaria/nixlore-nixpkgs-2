@@ -1,42 +1,29 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treefmt: 0.2.3 -> 0.2.5
-Date: Sun, 15 Aug 2021 10:27:09 +0000
-Message-ID: <134158.patch.7deb22c069c2@nixpkgs.nixlore.dev>
-In-Reply-To: <134158@nixpkgs.nixlore.dev>
-References: <134158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khal: 0.10.3 -> 0.10.4
+Date: Sun, 15 Aug 2021 10:37:23 +0000
+Message-ID: <134082.r730173285@nixpkgs.nixlore.dev>
+In-Reply-To: <134082@nixpkgs.nixlore.dev>
+References: <134082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134158/commits/7deb22c069c237e31ee446583170e576285d0c7b
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134082#pullrequestreview-730173285
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/treefmt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/treefmt/default.nix b/pkgs/development/tools/treefmt/default.nix
-index 590fae640820..16da8e485b17 100644
---- a/pkgs/development/tools/treefmt/default.nix
-+++ b/pkgs/development/tools/treefmt/default.nix
-@@ -1,16 +1,16 @@
- { lib, rustPlatform, fetchFromGitHub }:
- rustPlatform.buildRustPackage rec {
-   pname = "treefmt";
--  version = "0.2.3";
-+  version = "0.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "numtide";
-     repo = "treefmt";
-     rev = "v${version}";
--    sha256 = "1j505bjdgd6lsq197frlyw26fl1621aw6z339bdp7zc3sa54z0d6";
-+    sha256 = "0h9xl887620d0b4y17nhkayr0raj8b7m6zsgx8gw4v9vdjkjbbpa";
-   };
- 
--  cargoSha256 = "0aky94rq1gs506yhpinj759lpvlnw3q2k97gvq34svgq0n38drvk";
-+  cargoSha256 = "04zmc2vaxsm4f1baissv3a6hnji3raixg891m3m8l13vin1a884q";
- 
-   meta = {
-     description = "one CLI to format the code tree";
+Change looks good to me. https://github.com/pimutils/khal/compare/v0.10.3...v0.10.4
+
+> * DROPPED support for Python 3.5
+> * CHANGE ikhal: tab (and shift tab) jump from the events back to the calendar
+> * NEW Add symbol for events with at least one alarm
+> * FIX URL can now be set/updated from ikhal
+> * FIX Imported events without an end or duration will now last one day if  `DTSTART` is a date (as per RFC) or one hour if it is a datetime.
+
+Builds and works on my machine.
+
+![屏幕截图 2021-08-15 18 36 40](https://user-images.githubusercontent.com/20080233/129475643-2dd1d1e8-8236-422a-85e4-8e298a96e154.png)
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
