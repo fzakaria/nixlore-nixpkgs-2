@@ -1,31 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] nixos/sourcehut: updates, fixes, hardening
-Date: Sun, 15 Aug 2021 07:11:28 +0000
-Message-ID: <133984.rc689042950@nixpkgs.nixlore.dev>
-In-Reply-To: <133984.patch.42da4f78d8b6@nixpkgs.nixlore.dev>
-References: <133984@nixpkgs.nixlore.dev> <133984.patch.42da4f78d8b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-runner: 2.279.0 -> 2.280.1
+Date: Sun, 15 Aug 2021 07:14:55 +0000
+Message-ID: <133698.c899007678@nixpkgs.nixlore.dev>
+In-Reply-To: <133698@nixpkgs.nixlore.dev>
+References: <133698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#discussion_r689042950
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133698#issuecomment-899007678
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-> @@ -94,105 +133,985 @@ in
-> [...]
-> +        };
-> +        groups."sshsrht" = {};
-> +      };
-> +    })
-> +  ]);
-> +
-> +  imports = [
-> +    (import ./service.nix "builds" {
+Result of `nixpkgs-review pr 133698` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    (import ./service.nix "builds" {
-      srvsrht = "buildsrht";
-```
-I believe this is needed.
+  1 package built:
+
+- github-runner
