@@ -1,12 +1,12 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maddy: 0.4.4 -> 0.5.0
-Date: Sun, 15 Aug 2021 22:58:41 +0000
-Message-ID: <134034.r730227556@nixpkgs.nixlore.dev>
-In-Reply-To: <134034@nixpkgs.nixlore.dev>
-References: <134034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimap2: 2.17 -> 2.22
+Date: Sun, 15 Aug 2021 23:00:01 +0000
+Message-ID: <134045.r730227663@nixpkgs.nixlore.dev>
+In-Reply-To: <134045@nixpkgs.nixlore.dev>
+References: <134045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134034#pullrequestreview-730227556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134045#pullrequestreview-730227663
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
