@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.dash-html-components: 1.1.3 -> 1.1.4
-Date: Sun, 15 Aug 2021 05:34:28 +0000
-Message-ID: <134108.patch.d9284653a75b@nixpkgs.nixlore.dev>
-In-Reply-To: <134108@nixpkgs.nixlore.dev>
-References: <134108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgpgerror: fix cross-compilation
+Date: Sun, 15 Aug 2021 05:39:40 +0000
+Message-ID: <134109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134108/commits/d9284653a75b39caaa0f69be9a683206c8619f30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134109
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dash-html-components/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes e.g. pkgsCross.aarch64-multiplatform.libgpgerror
 
-diff --git a/pkgs/development/python-modules/dash-html-components/default.nix b/pkgs/development/python-modules/dash-html-components/default.nix
-index 28faf244817b..1b4e5d6a47d6 100644
---- a/pkgs/development/python-modules/dash-html-components/default.nix
-+++ b/pkgs/development/python-modules/dash-html-components/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "dash_html_components";
--  version = "1.1.3";
-+  version = "1.1.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "88adb77a674d5d7d0835d71c469f6e7b4aa692f9673808a474d244b71863c58a";
-+    sha256 = "dc4f423e13716d179d51a42b3c7e2a2ed02e05185c742f88214b58d59e24bbd4";
-   };
- 
-   # No tests in archive
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134109
+base-commit: 000973d1a1fbfed6828a56d9893fb4eeed135e33
