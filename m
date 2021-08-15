@@ -1,34 +1,46 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Improve/fix "nix-prefetch-git --fetch-lfs"
-Date: Sun, 15 Aug 2021 07:28:51 +0000
-Message-ID: <134122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nix-prefetch-git: provide fallback for $TMPDIR
+Date: Sun, 15 Aug 2021 07:28:52 +0000
+Message-ID: <134122.patch.77fdcb1ef36f@nixpkgs.nixlore.dev>
+In-Reply-To: <134122@nixpkgs.nixlore.dev>
+References: <134122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134122/commits/77fdcb1ef36f98109057069f3697fcd9261d7439
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`nix-prefetch-git --fetch-lfs ...` currently fails (due to unset $TMPDIR, missing git-lfs from $PATH). This fixes it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+$TMPDIR is not set by default in NixOS (nor Ubuntu), so without this
+change nix-prefetch-git fails when using git-lfs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134122
-base-commit: e9188918da98fce154303b1c2d14233c66ae984e
+ pkgs/build-support/fetchgit/nix-prefetch-git | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index 8110d670e41c..5a1506ddad33 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -300,7 +300,9 @@ clone_user_rev() {
+     local rev="${3:-HEAD}"
+ 
+     if [ -n "$fetchLFS" ]; then
+-        HOME=$TMPDIR
++        tmpHomePath="$(mktemp -d -p nix-prefetch-git-tmp-home-XXXXXXXXXX)"
++        exit_handlers+=(remove_tmpHomePath)
++        HOME="$tmpHomePath"
+         git lfs install
+     fi
+ 
+@@ -408,6 +410,10 @@ remove_tmpPath() {
+     rm -rf "$tmpPath"
+ }
+ 
++remove_tmpHomePath() {
++    rm -rf "$tmpHomePath"
++}
++
+ if test -n "$QUIET"; then
+     quiet_mode
+ fi
