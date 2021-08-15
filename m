@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.fastecdsa: 2.1.5 -> 2.2.1
-Date: Sun, 15 Aug 2021 07:25:53 +0000
-Message-ID: <134121.patch.24aaa059bc01@nixpkgs.nixlore.dev>
-In-Reply-To: <134121@nixpkgs.nixlore.dev>
-References: <134121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Improve/fix "nix-prefetch-git --fetch-lfs"
+Date: Sun, 15 Aug 2021 07:28:51 +0000
+Message-ID: <134122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134121/commits/24aaa059bc017a523b8955e8f950421092e42a57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134122
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastecdsa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+`nix-prefetch-git --fetch-lfs ...` currently fails (due to unset $TMPDIR, missing git-lfs from $PATH). This fixes it.
 
-diff --git a/pkgs/development/python-modules/fastecdsa/default.nix b/pkgs/development/python-modules/fastecdsa/default.nix
-index 04d9da87c5c1..8d104a889a01 100644
---- a/pkgs/development/python-modules/fastecdsa/default.nix
-+++ b/pkgs/development/python-modules/fastecdsa/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "fastecdsa";
--  version = "2.1.5";
-+  version = "2.2.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d0772f7fe243e8a82d33e95c542ea6cc0ef7f3cfcced7440d6defa71a35addfa";
-+    sha256 = "48d59fcd18d0892a6b76463d4c98caa217975414f6d853af7cfcbbb0284cb52d";
-   };
- 
-   buildInputs = [ gmp ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134122
+base-commit: e9188918da98fce154303b1c2d14233c66ae984e
