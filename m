@@ -1,35 +1,45 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marwaita-manjaro: 2.0 -> 10.3
-Date: Sun, 15 Aug 2021 12:50:53 +0000
-Message-ID: <134188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marwaita-manjaro: 2.0 -> 10.3
+Date: Sun, 15 Aug 2021 12:50:54 +0000
+Message-ID: <134188.patch.0be2c36a4aff@nixpkgs.nixlore.dev>
+In-Reply-To: <134188@nixpkgs.nixlore.dev>
+References: <134188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134188/commits/0be2c36a4aff742ad8b8baf6bd0ffbb47216ce48
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [10.3](https://github.com/darkomarko42/Marwaita-manjaro/releases/tag/10.3)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134188
-base-commit: 07cc386c1f5a267c4a16890356cb3e49aaf43321
+ pkgs/data/themes/marwaita-manjaro/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/marwaita-manjaro/default.nix b/pkgs/data/themes/marwaita-manjaro/default.nix
+index d467526582c5..5cbf4c192085 100644
+--- a/pkgs/data/themes/marwaita-manjaro/default.nix
++++ b/pkgs/data/themes/marwaita-manjaro/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , gdk-pixbuf
+ , gtk-engine-murrine
+@@ -8,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "marwaita-manjaro";
+-  version = "2.0";
++  version = "10.3";
+ 
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+     rev = version;
+-    sha256 = "1si0gaa1njyf4194i6rbx4qjp31sw238svvb2x8r8cfhm8mkhm8d";
++    sha256 = "0qihxipk7ya6n3p9kg20bk6plnb85pg3ahwd02qq4bqfiw6mx3gw";
+   };
+ 
+   buildInputs = [
