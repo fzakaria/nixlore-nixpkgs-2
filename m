@@ -1,15 +1,22 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: fix build of pam-sys package
-Date: Sun, 15 Aug 2021 08:35:22 +0000
-Message-ID: <134119.merged.1629016522@nixpkgs.nixlore.dev>
-In-Reply-To: <134119@nixpkgs.nixlore.dev>
-References: <134119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpgerror: fix cross-compilation
+Date: Sun, 15 Aug 2021 08:37:18 +0000
+Message-ID: <134109.rc689053655@nixpkgs.nixlore.dev>
+In-Reply-To: <134109.patch.909558eb27b4@nixpkgs.nixlore.dev>
+References: <134109@nixpkgs.nixlore.dev> <134109.patch.909558eb27b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134109#discussion_r689053655
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec9f44e541ef1109cba7c2ffd746dd048408b804.
+> diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+> @@ -24,6 +25,15 @@ in stdenv.mkDerivation (rec {
+>      sha256 = "sha256-/AfnD2xhX4xPWQqON6m43S4soelAj45gRZxnRSuSXiM=";
+>    };
+>  
+> +  patches = lib.optionals (with stdenv; buildPlatform != hostPlatform) [
+
+would you make a follow up pr for staging to make it unconditionally?
