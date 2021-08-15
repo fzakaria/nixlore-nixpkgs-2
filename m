@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbftp: init at 1173
-Date: Sun, 15 Aug 2021 06:01:51 +0000
-Message-ID: <134063.rc689035782@nixpkgs.nixlore.dev>
-In-Reply-To: <134063.rc689005226@nixpkgs.nixlore.dev>
-References: <134063@nixpkgs.nixlore.dev> <134063.rc689005226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpgerror: fix cross-compilation
+Date: Sun, 15 Aug 2021 06:04:26 +0000
+Message-ID: <134109.c899001069@nixpkgs.nixlore.dev>
+In-Reply-To: <134109@nixpkgs.nixlore.dev>
+References: <134109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134063#discussion_r689035782
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134109#issuecomment-899001069
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/cbftp/default.nix b/pkgs/tools/networking/cbftp/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "cbftp";
-> +  version = "1173";
-> +
-> +  src = fetchurl {
-> +    url = "https://cbftp.eu/${pname}-r${version}.tar.gz";
-
-Why?
+cc @samueldr as this affects a number of builds in the mobile-nixos jobset
