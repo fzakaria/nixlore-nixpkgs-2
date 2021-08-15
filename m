@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: simplify and document wifi setup
-Date: Sun, 15 Aug 2021 10:10:05 +0000
-Message-ID: <134030.c899027051@nixpkgs.nixlore.dev>
-In-Reply-To: <134030@nixpkgs.nixlore.dev>
-References: <134030@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_development/{arduino/compilers/interpreters}:_r?= =?utf-8?q?eplace_name_with_pname=E2=80=A6?=
+Date: Sun, 15 Aug 2021 10:12:35 +0000
+Message-ID: <133679.c899027344@nixpkgs.nixlore.dev>
+In-Reply-To: <133679@nixpkgs.nixlore.dev>
+References: <133679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134030#issuecomment-899027051
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133679#issuecomment-899027344
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed commits.
+any idea what is causing the massive rebuilds? otherwise i would rebase to `staging`.
