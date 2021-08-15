@@ -1,42 +1,40 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] lifecycled: 3.1.0 -> 3.2.0
-Date: Sun, 15 Aug 2021 07:35:06 +0000
-Message-ID: <134124.patch.e06477311ae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] lightburn: 0.9.23 -> 1.0.00
+Date: Sun, 15 Aug 2021 07:35:07 +0000
+Message-ID: <134124.patch.bde1ee1865d4@nixpkgs.nixlore.dev>
 In-Reply-To: <134124@nixpkgs.nixlore.dev>
 References: <134124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/e06477311ae039345c791cc326a8a1812afec369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/bde1ee1865d4660a7279fe2391f0215bc771e735
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/lifecycled/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/lightburn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/lifecycled/default.nix b/pkgs/tools/misc/lifecycled/default.nix
-index 1c30b760a9c8..6a9fe05ca731 100644
---- a/pkgs/tools/misc/lifecycled/default.nix
-+++ b/pkgs/tools/misc/lifecycled/default.nix
-@@ -4,16 +4,16 @@
- }:
- buildGoModule rec {
-   pname = "lifecycled";
--  version = "3.1.0";
-+  version = "3.2.0";
+diff --git a/pkgs/applications/graphics/lightburn/default.nix b/pkgs/applications/graphics/lightburn/default.nix
+index 7ff0b77e6fd3..5775ba2a5278 100644
+--- a/pkgs/applications/graphics/lightburn/default.nix
++++ b/pkgs/applications/graphics/lightburn/default.nix
+@@ -6,7 +6,7 @@
  
-   src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "lifecycled";
-     rev = "v${version}";
--    sha256 = "F9eovZpwbigP0AMdjAIxULPLDC3zO6GxQmPdt5Xvpkk=";
-+    sha256 = "sha256-+Ts2ERoEZcBdxMXQlxPVtQe3pst5NXWKU3rmS5CgR7A=";
+ stdenv.mkDerivation rec {
+   pname = "lightburn";
+-  version = "0.9.23";
++  version = "1.0.00";
+ 
+   nativeBuildInputs = [
+     p7zip
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/LightBurnSoftware/deployment/releases/download/${version}/LightBurn-Linux64-v${version}.7z";
+-    sha256 = "sha256-OiW9UBophyEF3J0FOSMkbwDJ6d8SEDNrr+H0B4Ndo/Y=";
++    sha256 = "sha256-jNqLykVQjer2lps1gnw4fd2FH+ZQrzqQILAsl4Z5Hqk=";
    };
  
--  vendorSha256 = "q5wYKSLHRzL+UGn29kr8+mUupOPR1zohTscbzjMRCS0=";
-+  vendorSha256 = "sha256-q5wYKSLHRzL+UGn29kr8+mUupOPR1zohTscbzjMRCS0=";
- 
-   postInstall = ''
-     mkdir -p $out/lib/systemd/system
+   buildInputs = [
