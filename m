@@ -1,37 +1,69 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bpb: init at unstable-2018-07-27
-Date: Sun, 15 Aug 2021 09:20:08 +0000
-Message-ID: <134148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bpb: init at unstable-2018-07-27
+Date: Sun, 15 Aug 2021 09:20:09 +0000
+Message-ID: <134148.patch.d5f4a1716e8d@nixpkgs.nixlore.dev>
+In-Reply-To: <134148@nixpkgs.nixlore.dev>
+References: <134148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134148/commits/d5f4a1716e8d088912308ace57007ff31adf2c93
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Signing my git commits without GPG](https://without.boats/blog/signing-commits-without-gpg/)
-
-[How to set up](https://github.com/withoutboats/bpb#how-to-set-up)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - [x] Signed this commmit with the tool.
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://without.boats/blog/signing-commits-without-gpg/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134148
-base-commit: f21e16592e7028e55c651525a8e31ee26175271c
+ pkgs/tools/security/bpb/default.nix | 29 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/security/bpb/default.nix
+
+diff --git a/pkgs/tools/security/bpb/default.nix b/pkgs/tools/security/bpb/default.nix
+new file mode 100644
+index 000000000000..121c5674c08c
+--- /dev/null
++++ b/pkgs/tools/security/bpb/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv
++, lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "bpb";
++  version = "unstable-2018-07-27";
++
++  src = fetchFromGitHub {
++    owner = "withoutboats";
++    repo = "bpb";
++    rev = "b1ef5ca1d2dea0e2ec0b1616f087f110ea17adfa";
++    sha256 = "sVfM8tlAsF4uKLxl3g/nSYgOx+znHIdPalSIiCd18o4=";
++  };
++
++  cargoSha256 = "7cARRJWRxF1kMySX6KcB6nrVf8k1p/nr3OyAwNLmztc=";
++
++  # a nightly compiler is required unless we use this cheat code.
++  RUSTC_BOOTSTRAP = 1;
++
++  meta = with lib; {
++    description = "Tool to automatically sign git commits, replacing gpg for that purpose";
++    homepage = "https://github.com/withoutboats/bpb";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jtojnar ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 85a4be3fbeb8..9f2d0c99f9e0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2067,6 +2067,8 @@ with pkgs;
+   bozohttpd = callPackage ../servers/http/bozohttpd { };
+   bozohttpd-minimal = callPackage ../servers/http/bozohttpd { minimal = true; };
+ 
++  bpb = callPackage ../tools/security/bpb { };
++
+   bpytop = callPackage ../tools/system/bpytop { };
+ 
+   brasero-original = lowPrio (callPackage ../tools/cd-dvd/brasero { });
