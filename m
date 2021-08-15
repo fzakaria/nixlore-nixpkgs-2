@@ -1,42 +1,39 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] microplane: 0.0.32 -> 0.0.33
-Date: Sun, 15 Aug 2021 07:35:11 +0000
-Message-ID: <134124.patch.2b799b5a106d@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] mob: 1.4.0 -> 1.8.0
+Date: Sun, 15 Aug 2021 07:35:12 +0000
+Message-ID: <134124.patch.e514ea4db536@nixpkgs.nixlore.dev>
 In-Reply-To: <134124@nixpkgs.nixlore.dev>
 References: <134124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/2b799b5a106d09cf461b737b6ee454cba05a61ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134124/commits/e514ea4db5362de5b7c9243c4d6230a6fb28768b
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/microplane/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/mob/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/microplane/default.nix b/pkgs/tools/misc/microplane/default.nix
-index 89b0bc4d8b8d..9dbdd9e2e7e9 100644
---- a/pkgs/tools/misc/microplane/default.nix
-+++ b/pkgs/tools/misc/microplane/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
+index 50e95e311729..507a1aeb90b5 100644
+--- a/pkgs/applications/misc/mob/default.nix
++++ b/pkgs/applications/misc/mob/default.nix
+@@ -2,14 +2,14 @@
  
- buildGoModule rec {
-   pname = "microplane";
--  version = "0.0.32";
-+  version = "0.0.33";
+ buildGoPackage rec {
+   pname = "mob";
+-  version = "1.4.0";
++  version = "1.8.0";
+   goPackagePath = "github.com/remotemobprogramming/mob";
  
    src = fetchFromGitHub {
-     owner = "Clever";
-     repo = "microplane";
      rev = "v${version}";
--    sha256 = "sha256-QYii/UmYus5hloTUsbVKsw50bSfI4bArUgGzFSK8Cas=";
-+    sha256 = "sha256-Z0/on7u8QemACuHUDfffZm1Bmmo38vAxlSqzsgUQRmg=";
+     owner = "remotemobprogramming";
+     repo = pname;
+-    sha256 = "sha256-JiTRTH8ai27H1xySyKTWiu/MG0C61Tz+hVI6tkSRp+k=";
++    sha256 = "sha256-GA+MmZU1KEg3HIU225Llr5W4dHGFGiMr/j0N/CslBC4=";
    };
  
--  vendorSha256 = "sha256-1XtpoGqQ//2ccJdl8E7jnSBQhYoA4/YVBbHeI+OfaR0=";
-+  vendorSha256 = "sha256-PqSjSFTVrIsQ065blIxZ9H/ARku6BEcnjboH+0K0G14=";
- 
-   buildFlagsArray = ''
-     -ldflags=-s -w -X main.version=${version}
+   meta = with lib; {
