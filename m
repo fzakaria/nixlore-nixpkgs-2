@@ -1,62 +1,77 @@
-From: "Cameron Gutman" <aicommander@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonlight-embedded: 2.4.11 -> 2.5.1
-Date: Sun, 15 Aug 2021 18:11:47 +0000
-Message-ID: <134259.patch.bc0699b2e2f7@nixpkgs.nixlore.dev>
-In-Reply-To: <134259@nixpkgs.nixlore.dev>
-References: <134259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: better warning and error messages
+Date: Sun, 15 Aug 2021 18:11:48 +0000
+Message-ID: <134215.c899090612@nixpkgs.nixlore.dev>
+In-Reply-To: <134215@nixpkgs.nixlore.dev>
+References: <134215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134259/commits/bc0699b2e2f7fa011f87407646e13cdc3f797e92
-X-GitHub-Login: cgutman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134215#issuecomment-899090612
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/moonlight-embedded/default.nix            | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+>  not the scope of this PR
 
-diff --git a/pkgs/applications/misc/moonlight-embedded/default.nix b/pkgs/applications/misc/moonlight-embedded/default.nix
-index ef8023614802..854714f6636b 100644
---- a/pkgs/applications/misc/moonlight-embedded/default.nix
-+++ b/pkgs/applications/misc/moonlight-embedded/default.nix
-@@ -1,18 +1,18 @@
- { lib, stdenv, fetchFromGitHub, cmake, perl
- , alsa-lib, libevdev, libopus, udev, SDL2
- , ffmpeg, pkg-config, xorg, libvdpau, libpulseaudio, libcec
--, curl, expat, avahi, enet, libuuid, libva
-+, curl, expat, avahi, libuuid, libva
- }:
+I wrote a test for you, and it's failing:
+```diff
+diff --git a/pkgs/build-support/buildenv/test.nix b/pkgs/build-support/buildenv/test.nix
+new file mode 100644
+index 00000000000..ea445fe7278
+--- /dev/null
++++ b/pkgs/build-support/buildenv/test.nix
+@@ -0,0 +1,18 @@
++{ buildEnv, runCommand }: let
++  danglingSymlink = runCommand "danglingSymlink" {} ''
++    mkdir $out
++    ln -s /does/not/exist $out/bin
++  '';
++  collidingDir = runCommand "collidingDir" {} ''
++    mkdir -p $out/bin
++    echo foo > $out/bin/foo
++  '';
++  result = buildEnv {
++    name = "regression-for-issue-82685";
++    paths = [ danglingSymlink collidingDir ];
++  };
++in
++  runCommand "check" {} ''
++    [ "$(cat ${result}/bin/foo)" = foo ]
++  ''
++
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index ebf732839ce..5189ff8e1fb 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -55,4 +55,6 @@ with pkgs;
+   trivial-overriding = callPackage ../build-support/trivial-builders/test-overriding.nix {};
  
- stdenv.mkDerivation rec {
-   pname = "moonlight-embedded";
--  version = "2.4.11";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
--    owner = "irtimmer";
-+    owner = "moonlight-stream";
-     repo = "moonlight-embedded";
-     rev = "v${version}";
--    sha256 = "19wm4gizj8q6j4jwqfcn3bkhms97d8afwxmqjmjnqqxzpd2gxc16";
-+    sha256 = "0wn6yjpqyjv52278xsx1ivnqrwca4fnk09a01fwzk4adpry1q9ck";
-     fetchSubmodules = true;
-   };
- 
-@@ -22,13 +22,13 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     alsa-lib libevdev libopus udev SDL2
-     ffmpeg pkg-config xorg.libxcb libvdpau libpulseaudio libcec
--    xorg.libpthreadstubs curl expat avahi enet libuuid libva
-+    xorg.libpthreadstubs curl expat avahi libuuid libva
-   ];
- 
-   meta = with lib; {
-     description = "Open source implementation of NVIDIA's GameStream";
--    homepage = "https://github.com/irtimmer/moonlight-embedded";
--    license = licenses.gpl3;
-+    homepage = "https://github.com/moonlight-stream/moonlight-embedded";
-+    license = licenses.gpl3Plus;
-     maintainers = [ maintainers.globin ];
-     platforms = platforms.linux;
-   };
+   writers = callPackage ../build-support/writers/test.nix {};
++
++  buildEnv = callPackage ../build-support/buildenv/test.nix {};
+ }
+```
+Ouput:
+```
+$  nix-build . -A tests.buildEnv 
+these derivations will be built:
+  /nix/store/0nx0c906m3rbnmz751n30v470s6kxxss-builder.pl.drv
+  /nix/store/2wvhvqsyc2vws0nibyb7yb6iaign7w8m-danglingSymlink.drv
+  /nix/store/fb9mivym0fbr83ysncfylm8y3mbwadp9-collidingDir.drv
+  /nix/store/43m12l9fz6mvdpfwg7gn3xc62r8ndffp-regression-for-issue-82685.drv
+  /nix/store/ylkdjx2yi7hrd85lzmngj4nzrbb84i61-check.drv
+building '/nix/store/0nx0c906m3rbnmz751n30v470s6kxxss-builder.pl.drv'...
+building '/nix/store/fb9mivym0fbr83ysncfylm8y3mbwadp9-collidingDir.drv'...
+building '/nix/store/2wvhvqsyc2vws0nibyb7yb6iaign7w8m-danglingSymlink.drv'...
+building '/nix/store/43m12l9fz6mvdpfwg7gn3xc62r8ndffp-regression-for-issue-82685.drv'...
+Use of uninitialized value in string eq at /nix/store/4j9jcksbmi1gxyxz98w7gziwvgj3fjdl-builder.pl line 133.
+Use of uninitialized value $stat1 in numeric ne (!=) at /nix/store/4j9jcksbmi1gxyxz98w7gziwvgj3fjdl-builder.pl line 94.
+Use of uninitialized value $stat1 in bitwise and (&) at /nix/store/4j9jcksbmi1gxyxz98w7gziwvgj3fjdl-builder.pl line 95.
+different permissions in `/nix/store/v1ynhg68mnq7ki775ayzcjr4ww9fv461-danglingSymlink/bin' and `/nix/store/785a8sscyv7i42mhrp6yidkin86nvg12-collidingDir/bin': 0000 <-> 0555 at /nix/store/4j9jcksbmi1gxyxz98w7gziwvgj3fjdl-builder.pl line 95.
+collision between `/nix/store/785a8sscyv7i42mhrp6yidkin86nvg12-collidingDir/bin' and `/nix/store/v1ynhg68mnq7ki775ayzcjr4ww9fv461-danglingSymlink/bin'
+builder for '/nix/store/43m12l9fz6mvdpfwg7gn3xc62r8ndffp-regression-for-issue-82685.drv' failed with exit code 2
+cannot build derivation '/nix/store/ylkdjx2yi7hrd85lzmngj4nzrbb84i61-check.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/ylkdjx2yi7hrd85lzmngj4nzrbb84i61-check.drv' failed
+```
+It really looks like https://github.com/NixOS/nixpkgs/issues/82685 so I suspect something is off.
