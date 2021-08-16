@@ -1,31 +1,25 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "mschuwalow" <mschuwalow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omake: deprecate phases
-Date: Mon, 16 Aug 2021 20:27:05 +0000
-Message-ID: <134358.patch.a8a8ce470009@nixpkgs.nixlore.dev>
-In-Reply-To: <134358@nixpkgs.nixlore.dev>
-References: <134358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: update version + bugfixes
+Date: Mon, 16 Aug 2021 20:28:24 +0000
+Message-ID: <134289.rc689837086@nixpkgs.nixlore.dev>
+In-Reply-To: <134289.patch.cb41c9c23e15@nixpkgs.nixlore.dev>
+References: <134289@nixpkgs.nixlore.dev> <134289.patch.cb41c9c23e15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134358/commits/a8a8ce470009b7df38dbd869b9796c6ce6ab4d35
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134289#discussion_r689837086
+X-GitHub-Login: mschuwalow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
+> @@ -3,18 +3,18 @@
+>  , desktop-file-utils, gsettings-desktop-schemas, libnotify, libhandy
+>  , python3Packages, gettext
+>  , appstream-glib, gdk-pixbuf, glib, gobject-introspection, gspell, gtk3
+> -, steam-run-native
+> +, steam-run-native, xdg-utils, pciutils
 
-diff --git a/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix b/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
-index 5a4b55cc7fec..090794b33116 100644
---- a/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
-+++ b/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ ocaml ncurses ];
- 
--  phases = "unpackPhase patchPhase buildPhase";
-+  dontInstall = true;
-   buildPhase = ''
-     make bootstrap
-     make PREFIX=$out all
+```suggestion
+, steam-run, xdg-utils, pciutils, cabextract, wineWowPackages
+```
