@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
-Date: Mon, 16 Aug 2021 11:38:59 +0000
-Message-ID: <133621.rc689460640@nixpkgs.nixlore.dev>
+Date: Mon, 16 Aug 2021 11:44:03 +0000
+Message-ID: <133621.rc689463812@nixpkgs.nixlore.dev>
 In-Reply-To: <133621.rc689458476@nixpkgs.nixlore.dev>
 References: <133621@nixpkgs.nixlore.dev> <133621.rc689458476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689460640
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689463812
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  graphql-parser = self.callPackage ../misc/haskell/hasura/graphql-parser.nix {};
 > +  graphql-engine = self.callPackage ../misc/haskell/hasura/graphql-engine.nix {};
 
-In any case we should use it since it is propagated from `pg-client` — conflicting packages tend to cause problems.
+yep, testing it now, will push afterwards
