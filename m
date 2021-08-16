@@ -1,15 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/57] Backport 21.05 emacs pkgs updates
-Date: Mon, 16 Aug 2021 07:11:06 +0000
-Message-ID: <133695.closed.1629097866@nixpkgs.nixlore.dev>
-In-Reply-To: <133695@nixpkgs.nixlore.dev>
-References: <133695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-servicebus: 7.3.1 -> 7.3.2
+Date: Mon, 16 Aug 2021 07:22:38 +0000
+Message-ID: <133778.r730397641@nixpkgs.nixlore.dev>
+In-Reply-To: <133778@nixpkgs.nixlore.dev>
+References: <133778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133695
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133778#pullrequestreview-730397641
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
