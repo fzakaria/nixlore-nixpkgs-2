@@ -1,17 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] Misc static improvements (mainly ocaml and a regression linked to b0b5ef7286dca098f40f5075175105c3c0dfbe05)
-Date: Mon, 16 Aug 2021 18:49:36 +0000
-Message-ID: <133008.c899738827@nixpkgs.nixlore.dev>
-In-Reply-To: <133008@nixpkgs.nixlore.dev>
-References: <133008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] matrix-synapse: 1.39.0 -> 1.40.0
+Date: Mon, 16 Aug 2021 19:10:44 +0000
+Message-ID: <132559.merged.1629141044@nixpkgs.nixlore.dev>
+In-Reply-To: <132559@nixpkgs.nixlore.dev>
+References: <132559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008#issuecomment-899738827
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132559
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
-
-the ci failure is a flaky test in aws-c-common: https://github.com/NixOS/nixpkgs/pull/133857#issuecomment-899056224
+Merged into master as 8fb8386338a1dfcf29205b269b0b39c49e01acab.
