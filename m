@@ -1,58 +1,55 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] ndpi: add patch for CVE-2021-36082
-Date: Mon, 16 Aug 2021 06:07:04 +0000
-Message-ID: <134260.c899248049@nixpkgs.nixlore.dev>
-In-Reply-To: <134260@nixpkgs.nixlore.dev>
-References: <134260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve/fix "nix-prefetch-git --fetch-lfs"
+Date: Mon, 16 Aug 2021 06:18:40 +0000
+Message-ID: <134122.c899253593@nixpkgs.nixlore.dev>
+In-Reply-To: <134122@nixpkgs.nixlore.dev>
+References: <134122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134260#issuecomment-899248049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134122#issuecomment-899253593
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134260` at 7b11c267 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134122` at 7692232a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  14 packages built successfully:
 
-- ndpi
+- bundix
+- cabal2nix
+- crate2nix
+- dep2nix
+- go2nix
+- haskellPackages.cabal2nix-unstable
+- haskellPackages.nvfetcher
+- haskellPackages.update-nix-fetchgit
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update-source
+- nvfetcher
+- update-nix-fetchgit
+- vgo2nix
 
-  3 suggestions:
+  2 suggestions:
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/libraries/ndpi/default.nix:18:5:
+Package is missing a license.
+
+Near pkgs/tools/package-management/nix-prefetch-scripts/default.nix:22:5:
 ```
    |
-18 |     ./3.4-CVE-2021-36082.patch
+22 |     meta = with lib; {
    |     ^
 ```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/development/libraries/ndpi/default.nix:35:5:
+Near pkgs/tools/package-management/nix-prefetch-scripts/default.nix:13:5:
 ```
    |
-35 |     license = with licenses; lgpl3;
+13 |     installPhase = ''
    |     ^
 ```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/libraries/ndpi/default.nix:24:3:
-```
-   |
-24 |   buildInputs = [
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 134260` at 7b11c267 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- ndpi
