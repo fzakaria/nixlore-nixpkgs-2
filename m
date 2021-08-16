@@ -1,51 +1,59 @@
-From: "Arcade Wise" <l3gacy.b3ta@disroot.org>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] gay: refactor for code review
-Date: Mon, 16 Aug 2021 23:41:48 +0000
-Message-ID: <134375.patch.701aa3c8f7da@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] tlaps: deprecate phases
+Date: Mon, 16 Aug 2021 23:41:49 +0000
+Message-ID: <134375.patch.941acb245642@nixpkgs.nixlore.dev>
 In-Reply-To: <134375@nixpkgs.nixlore.dev>
 References: <134375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375/commits/701aa3c8f7da13064e4e7f7223a3a5c9264abac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375/commits/941acb245642b86f1e27f31c9f53112fa5bb0667
 X-GitHub-Login: l3gacyb3ta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/gay/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../science/logic/tlaplus/tlaps.nix            | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/misc/gay/default.nix b/pkgs/tools/misc/gay/default.nix
-index c6816ce78d1f..c39a2d44f6bd 100644
---- a/pkgs/tools/misc/gay/default.nix
-+++ b/pkgs/tools/misc/gay/default.nix
-@@ -13,12 +13,12 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/science/logic/tlaplus/tlaps.nix b/pkgs/applications/science/logic/tlaplus/tlaps.nix
+index 89bdd979fea0..90a4aeb4f8ab 100644
+--- a/pkgs/applications/science/logic/tlaplus/tlaps.nix
++++ b/pkgs/applications/science/logic/tlaplus/tlaps.nix
+@@ -1,6 +1,12 @@
+ { fetchurl
+-, lib, stdenv
+-, ocaml, isabelle, cvc3, perl, wget, which
++, lib
++, stdenv
++, ocaml
++, isabelle
++, cvc3
++, perl
++, wget
++, which
+ }:
  
-   meta = with lib; {
-     homepage = "https://github.com/ms-jpq/gay";
--    description = "Colour your text / terminal to be more gay.";
-+    description = "Colour your text / terminal to be more gay";
-     longDescription = ''
-       Colour your text / terminal to be more gay.
-       Gayer version of lolcat.
+ stdenv.mkDerivation rec {
+@@ -13,8 +19,6 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ ocaml isabelle cvc3 perl wget which ];
+ 
+-  phases = [ "unpackPhase" "installPhase" ];
+-
+   installPhase = ''
+     mkdir -pv "$out"
+     export HOME="$out"
+@@ -45,9 +49,9 @@ stdenv.mkDerivation rec {
+       and scalable to large system specifications. It provides a
+       consistent abstraction over the various “backend” verifiers.
      '';
--    license = licenses.publicDomain;
-+    license = licenses.mit;
-     maintainers = with maintainers; [ l3gacyb3ta ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89d7a82d7f7c..a0cfba2d8ffd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1547,7 +1547,7 @@ with pkgs;
-   fxlinuxprintutil = callPackage ../tools/misc/fxlinuxprintutil { };
- 
-   gay = callPackage ../tools/misc/gay {
--    inherit (python38Packages) buildPythonPackage fetchPypi;
-+    inherit (python3Packages) buildPythonPackage fetchPypi;
+-    homepage    = "https://tla.msr-inria.inria.fr/tlaps/content/Home.html";
+-    license     = lib.licenses.bsd2;
+-    platforms   = lib.platforms.unix;
++    homepage = "https://tla.msr-inria.inria.fr/tlaps/content/Home.html";
++    license = lib.licenses.bsd2;
++    platforms = lib.platforms.unix;
+     maintainers = [ ];
    };
  
-   genann = callPackage ../development/libraries/genann { };
