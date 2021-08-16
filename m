@@ -1,36 +1,36 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] emacsPackages.org-mac-link: deprecate phases and use pname&version
-Date: Mon, 16 Aug 2021 19:45:41 +0000
-Message-ID: <134350.patch.4d6b398950c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] emacsPackages.rect-mark: deprecate phases and use pname&version
+Date: Mon, 16 Aug 2021 19:45:42 +0000
+Message-ID: <134350.patch.fa8244e90efc@nixpkgs.nixlore.dev>
 In-Reply-To: <134350@nixpkgs.nixlore.dev>
 References: <134350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134350/commits/4d6b398950c9f5a0839bcde99055d22aadc0149d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134350/commits/fa8244e90efc8240216ce4610795214c39fc60d4
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs/elisp-packages/org-mac-link/default.nix    | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../editors/emacs/elisp-packages/rect-mark/default.nix     | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-mac-link/default.nix b/pkgs/applications/editors/emacs/elisp-packages/org-mac-link/default.nix
-index 600e44eb8abe..a1328d8e8f42 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/org-mac-link/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/org-mac-link/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/rect-mark/default.nix b/pkgs/applications/editors/emacs/elisp-packages/rect-mark/default.nix
+index 1275c51b99e3..2214b1448d30 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/rect-mark/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/rect-mark/default.nix
 @@ -1,14 +1,15 @@
  { lib, stdenv, fetchurl, emacs }:
  
  stdenv.mkDerivation {
--  name = "org-mac-link-1.2";
-+  pname = "org-mac-link";
-+  version = "1.2";
+-  name = "rect-mark-1.4";
++  pname = "rect-mark";
++  version = "1.4";
  
    src = fetchurl {
-     url = "https://raw.githubusercontent.com/stuartsierra/org-mode/master/contrib/lisp/org-mac-link.el";
-     sha256 = "1gkzlfbhg289r1hbqd25szan1wizgk6s99h9xxjip5bjv0jywcx5";
+     url = "http://emacswiki.org/emacs/download/rect-mark.el";
+     sha256 = "0pyyg53z9irh5jdfvh2qp4pm8qrml9r7lh42wfmdw6c7f56qryh8";
    };
  
 -  phases = [ "buildPhase" "installPhase"];
@@ -38,3 +38,14 @@ index 600e44eb8abe..a1328d8e8f42 100644
  
    buildInputs = [ emacs ];
  
+@@ -18,8 +19,10 @@ stdenv.mkDerivation {
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
+     install -d $out/share/emacs/site-lisp
+     install rect-mark.el* $out/share/emacs/site-lisp
++    runHook postInstall
+   '';
+ 
+   meta = {
