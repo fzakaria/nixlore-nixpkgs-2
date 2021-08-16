@@ -1,27 +1,34 @@
-From: "tekeri" <tekeri@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: build missing bluetooth utilities
-Date: Mon, 16 Aug 2021 17:58:39 +0000
-Message-ID: <134126.rc689744838@nixpkgs.nixlore.dev>
-In-Reply-To: <134126.rc689057888@nixpkgs.nixlore.dev>
-References: <134126@nixpkgs.nixlore.dev> <134126.rc689057888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipfs-cluster: 0.14.0 -> 0.14.1
+Date: Mon, 16 Aug 2021 17:58:46 +0000
+Message-ID: <134342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134126#discussion_r689744838
-X-GitHub-Login: tekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134342
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-> @@ -73,10 +73,16 @@ in stdenv.mkDerivation rec {
-> [...]
-> -    "--enable-midi"
->      "--enable-nfc"
->      "--enable-sap"
->      "--enable-sixaxis"
-> +    "--enable-midi"
-> +    "--enable-btpclient"
-> +    "--enable-experimental"
-> +    "--enable-deprecated"
+###### Motivation for this change
+https://github.com/ipfs/ipfs-cluster/releases/tag/v0.14.1
 
-These flags do not change Bluez main daemon functionality but just also build extra tools available for users. Some of these tools had included by default in the past Raspbian but deprecated because of no maintainer. My motivation is to open unix pipe over the air using serial port profile and it seems currently there is no easy alternative tool (except `--enable-deprecated`).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134342
+base-commit: 6e01aa7ca639260aa4c8e652656f132fd5bfeb19
