@@ -1,27 +1,15 @@
-From: "sledgehammervampire" <sledgehammervampire@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hotspot: add rust demangling support (merge with next hotspot release)
-Date: Mon, 16 Aug 2021 10:58:57 +0000
-Message-ID: <133655.rc689436847@nixpkgs.nixlore.dev>
-In-Reply-To: <133655.rc689394160@nixpkgs.nixlore.dev>
-References: <133655@nixpkgs.nixlore.dev> <133655.rc689394160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ExtUtilsMakeMaker: 7.56 -> 7.62
+Date: Mon, 16 Aug 2021 10:59:21 +0000
+Message-ID: <133767.c899418387@nixpkgs.nixlore.dev>
+In-Reply-To: <133767@nixpkgs.nixlore.dev>
+References: <133767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133655#discussion_r689436847
-X-GitHub-Login: sledgehammervampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133767#issuecomment-899418387
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/hotspot/default.nix b/pkgs/development/tools/analysis/hotspot/default.nix
-> @@ -1,36 +1,42 @@
-> [...]
-> +, kddockwidgets
-> +, rustc-demangle
->  }:
->  
->  mkDerivation rec {
->    pname = "hotspot";
-> -  version = "1.3.0";
-> +  version = "unstable-2021-08-13";
-
-Never mind, their README still mentions stable versions, so I'll keep it at 1.3.0.
+@GrahamcOfBorg build pkgsCross.armv7l-hf-multiplatform.perlPackages.ExtUtilsMakeMaker
