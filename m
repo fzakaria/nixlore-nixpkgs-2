@@ -1,28 +1,36 @@
-From: "ggPeti" <ggPeti@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: better warning and error messages
-Date: Mon, 16 Aug 2021 15:00:10 +0000
-Message-ID: <134215.c899580988@nixpkgs.nixlore.dev>
-In-Reply-To: <134215@nixpkgs.nixlore.dev>
-References: <134215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nginxModules: add auth-a2aclr
+Date: Mon, 16 Aug 2021 15:03:55 +0000
+Message-ID: <134332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134215#issuecomment-899580988
-X-GitHub-Login: ggPeti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134332
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New warning format:
-```
-warning: creating dangling symlink `/nix/store/ii8ny2vhsixkvliicklgfjkg6carbbya-dangling-first/bin' -> `/nix/store/38znrrrhivmnrl8s2hcx45xw6ynchmf2-danglingSymlink/bin' -> `/does/not/exist'
-error: collision between `/nix/store/kqcpq6s6bqi82vkg08sgdhfjs9pyzwjz-collidingDir/bin' and dangling symlink `/nix/store/38znrrrhivmnrl8s2hcx45xw6ynchmf2-danglingSymlink/bin'
-```
-I have trouble with including tests for these changes, because what needs to be tested is how the build fails, which in turn triggers an evaluation failure. Could try running nix in the sandbox, but meh. So for now scratch the tests. I've tested the following scenarios manually:
-* buildEnv with dangling symlink first and colliding directory second
-* buildEnv with colliding directory first and dangling symlink second
-* buildEnv with some pathsToLink set to dangling symlink
-* buildEnv with some pathsToLink set to non-directory files
-* buildEnv without pathsToLink, top level not a directory
+###### Motivation for this change
+Add ARPA2 resource ACL and HTTP SASL modules for NGINX as part of Summer of Nix.
 
-and all of them correctly fail with understandable error messages.
-Ready to merge from my side, but open to further discussion if needed.
+I will revert the formatting if needed.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134332
+base-commit: f6645fdf90d443c38fbc98125a4665f5e798e807
