@@ -1,22 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nzbget: add declarative configuration
-Date: Mon, 16 Aug 2021 17:31:38 +0000
-Message-ID: <134252.rc689727577@nixpkgs.nixlore.dev>
-In-Reply-To: <134252.rc689648905@nixpkgs.nixlore.dev>
-References: <134252@nixpkgs.nixlore.dev> <134252.rc689648905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: update version + bugfixes
+Date: Mon, 16 Aug 2021 17:34:02 +0000
+Message-ID: <134289.rc689729070@nixpkgs.nixlore.dev>
+In-Reply-To: <134289.rc689671906@nixpkgs.nixlore.dev>
+References: <134289@nixpkgs.nixlore.dev> <134289.rc689671906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134252#discussion_r689727577
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134289#discussion_r689729070
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nzbget.nix b/nixos/modules/services/misc/nzbget.nix
-> @@ -39,6 +44,13 @@ in
->      services.nzbget = {
->        enable = mkEnableOption "NZBGet";
->  
-> +      package = mkOption {
+> diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
+> @@ -52,7 +52,12 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>      gst-python
+>      liblarch
+> -  ] ++ [ steam-run-native ];
+> +    patool
+> +  ] ++ [
+> +    steam-run-native
+> +    xdg-utils
+> +    pciutils
 
-This is what the new `settings` option in #132722 effectively achieves.
+Yeah there might be additional packages missing. Before I picked up nothing worked at all. Just tested a small subset of functionality.
+May I ask you to request a change. Since currently I've no real possibility to build that package based on staging.
