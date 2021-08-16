@@ -1,35 +1,36 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pounce: 2.3 -> 2.4
-Date: Mon, 16 Aug 2021 03:24:47 +0000
-Message-ID: <134286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pounce: 2.3 -> 2.4
+Date: Mon, 16 Aug 2021 03:24:48 +0000
+Message-ID: <134286.patch.48a47c969a69@nixpkgs.nixlore.dev>
+In-Reply-To: <134286@nixpkgs.nixlore.dev>
+References: <134286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134286/commits/48a47c969a69e69ebc19f68c0d1dcbde1feca9cb
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Noticed it was outdated
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134286
-base-commit: 58abd7336749c486cfb1844ea74b79fb74007991
+ pkgs/servers/pounce/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/pounce/default.nix b/pkgs/servers/pounce/default.nix
+index 3ff6b112a978..8e1b0864c9bc 100644
+--- a/pkgs/servers/pounce/default.nix
++++ b/pkgs/servers/pounce/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pounce";
+-  version = "2.3";
++  version = "2.4";
+ 
+   src = fetchzip {
+     url = "https://git.causal.agency/pounce/snapshot/pounce-${version}.tar.gz";
+-    sha256 = "0pk3kwr6k6dz2vdx1kyv7mhj756j4bwsmdlmjzhh8ghczjqp2s2x";
++    sha256 = "sha256-bEObiqgkSarYILwZE70OjRyEUy3QZg+FLocWljFRGNc=";
+   };
+ 
+   buildInputs = [ libressl ];
