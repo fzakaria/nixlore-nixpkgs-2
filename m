@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.perl: Use `dontAddStaticConfigureFlags` instead of overriding
-Date: Mon, 16 Aug 2021 21:51:52 +0000
-Message-ID: <133851.merged.1629150712@nixpkgs.nixlore.dev>
-In-Reply-To: <133851@nixpkgs.nixlore.dev>
-References: <133851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitty: fix build on aarch64-darwin
+Date: Mon, 16 Aug 2021 21:54:24 +0000
+Message-ID: <133579.c899842925@nixpkgs.nixlore.dev>
+In-Reply-To: <133579@nixpkgs.nixlore.dev>
+References: <133579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133851
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133579#issuecomment-899842925
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b02a72476fe4f2f2b7c6c9285b772e4a827209f4.
+See https://github.com/NixOS/nixpkgs/pull/115226#issuecomment-791960343, it's absolutely possible to rebase. You just need to be on the list to be allowed to do it.
