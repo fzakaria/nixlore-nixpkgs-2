@@ -1,24 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "massimo-zaniboni" <massimo-zaniboni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.flowlogs_reader: 2.4.0 -> 3.1.0
-Date: Mon, 16 Aug 2021 15:26:07 +0000
-Message-ID: <134142.r730848390@nixpkgs.nixlore.dev>
-In-Reply-To: <134142@nixpkgs.nixlore.dev>
-References: <134142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] docs: Improved the installation instructions of the Pleroma service
+Date: Mon, 16 Aug 2021 15:29:35 +0000
+Message-ID: <134257.c899603623@nixpkgs.nixlore.dev>
+In-Reply-To: <134257@nixpkgs.nixlore.dev>
+References: <134257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134142#pullrequestreview-730848390
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134257#issuecomment-899603623
+X-GitHub-Login: massimo-zaniboni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Thank you for this change! Documentation is critical and we need to improve it?
+> Could you not include the master merge commit ?
 
-LGTM
-
-Result of nixpkgs-review pr 134142 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.flowlogs_reader
-- python39Packages.flowlogs_reader
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I have no idea of how to avoid this now. Probably when someone merge, he can merge a squash version of my commits.
