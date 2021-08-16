@@ -1,76 +1,81 @@
 From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] python3Packages.osc-lib: init at 2.4.1
-Date: Mon, 16 Aug 2021 02:19:49 +0000
-Message-ID: <134282.patch.058092fe13cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] python3Packages.python-novaclient: init at 17.5.0
+Date: Mon, 16 Aug 2021 02:19:50 +0000
+Message-ID: <134282.patch.d49dbc18b61c@nixpkgs.nixlore.dev>
 In-Reply-To: <134282@nixpkgs.nixlore.dev>
 References: <134282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134282/commits/058092fe13cbacd28bf7e15e15739ccdfa16ae5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134282/commits/d49dbc18b61c923ae78c6dcd7d905225230f0a6d
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/osc-lib/default.nix        | 37 +++++++++++++++++++
+ .../python-novaclient/default.nix             | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/osc-lib/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-novaclient/default.nix
 
-diff --git a/pkgs/development/python-modules/osc-lib/default.nix b/pkgs/development/python-modules/osc-lib/default.nix
+diff --git a/pkgs/development/python-modules/python-novaclient/default.nix b/pkgs/development/python-modules/python-novaclient/default.nix
 new file mode 100644
-index 000000000000..37fbc7b60718
+index 000000000000..ab378b78fb1b
 --- /dev/null
-+++ b/pkgs/development/python-modules/osc-lib/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/python-novaclient/default.nix
+@@ -0,0 +1,42 @@
 +{ lib, buildPythonPackage, fetchPypi
-+, pbr, cliff, keystoneauth1, openstacksdk, oslo-i18n, oslo-utils, simplejson, stevedore
-+, stestr, requests-mock }:
++, pbr, keystoneauth1, iso8601, oslo-i18n, oslo-serialization, oslo-utils, prettytable, stevedore
++, stestr, testscenarios, requests-mock, ddt, openssl }:
 +
 +buildPythonPackage rec {
-+  pname = "osc-lib";
-+  version = "2.4.1";
++  pname = "python-novaclient";
++  version = "17.5.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1ianpk32vwdllpbk4zhfifqb5b064cbmia2hm02lcrh2m76z0zi5";
++    sha256 = "0zzfkd6gjr5knzf43fnpzgdjkbabw0a5z5ppq9b6wcxifjdgx83s";
 +  };
++
++  postPatch = ''
++    # Skip 2 broken tests
++    substituteInPlace novaclient/tests/unit/test_shell.py --replace "test_osprofiler" "__test_osprofiler"
++  '';
 +
 +  propagatedBuildInputs = [
 +    pbr
-+    cliff
 +    keystoneauth1
-+    openstacksdk
++    iso8601
 +    oslo-i18n
++    oslo-serialization
 +    oslo-utils
-+    simplejson
++    prettytable
 +    stevedore
 +  ];
 +
-+  checkInputs = [ stestr requests-mock ];
++  checkInputs = [ stestr testscenarios requests-mock ddt openssl ];
 +  checkPhase = ''
 +    stestr run
 +  '';
-+  pythonImportsCheck = [ "osc_lib" ];
++  pythonImportsCheck = [ "novaclient" ];
 +
 +  meta = with lib; {
-+    description = "OpenStackClient Library";
-+    homepage = "https://docs.openstack.org/osc-lib/latest/";
++    description = "Client library for OpenStack Compute API";
++    homepage = "https://docs.openstack.org/python-novaclient/latest/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ angustrau ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a7e1c87650a1..1fff6c171d7f 100644
+index 1fff6c171d7f..b3add8b9af83 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5094,6 +5094,8 @@ in {
+@@ -7184,6 +7184,8 @@ in {
  
-   osc = callPackage ../development/python-modules/osc { };
+   python-nomad = callPackage ../development/python-modules/python-nomad { };
  
-+  osc-lib = callPackage ../development/python-modules/osc-lib { };
++  python-novaclient = callPackage ../development/python-modules/python-novaclient { };
 +
-   oscrypto = callPackage ../development/python-modules/oscrypto { };
+   python-oauth2 = callPackage ../development/python-modules/python-oauth2 { };
  
-   oset = callPackage ../development/python-modules/oset { };
+   pythonocc-core = toPythonModule (callPackage ../development/python-modules/pythonocc-core {
