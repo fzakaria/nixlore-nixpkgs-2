@@ -1,15 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sumneko-lua-language-server: 1.20.2 -> 2.2.3
-Date: Sun, 15 Aug 2021 14:31:34 +0000
-Message-ID: <130326.merged.1629037894@nixpkgs.nixlore.dev>
-In-Reply-To: <130326@nixpkgs.nixlore.dev>
-References: <130326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Pantheon 6.0.2
+Date: Mon, 16 Aug 2021 00:53:23 +0000
+Message-ID: <130380.c899142273@nixpkgs.nixlore.dev>
+In-Reply-To: <130380@nixpkgs.nixlore.dev>
+References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130326
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-899142273
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1359293549af4f8ca536716d0432f3cdd0afe0c6.
+Sorry but I probably have to remake all translation fix patches for switchboard plugs and wingpanel indicators due to request changes in https://github.com/elementary/switchboard-plug-datetime/pull/100, I will update this branch when one of those PRs is approved.
+
+Update: Done.
