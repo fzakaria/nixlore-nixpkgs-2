@@ -1,28 +1,34 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bottles: update version + bugfixes
-Date: Mon, 16 Aug 2021 17:34:02 +0000
-Message-ID: <134289.rc689729070@nixpkgs.nixlore.dev>
-In-Reply-To: <134289.rc689671906@nixpkgs.nixlore.dev>
-References: <134289@nixpkgs.nixlore.dev> <134289.rc689671906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: fix release notes about linux_latest version
+Date: Mon, 16 Aug 2021 17:36:43 +0000
+Message-ID: <134340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134289#discussion_r689729070
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134340
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
-> @@ -52,7 +52,12 @@ python3Packages.buildPythonApplication rec {
-> [...]
->      gst-python
->      liblarch
-> -  ] ++ [ steam-run-native ];
-> +    patool
-> +  ] ++ [
-> +    steam-run-native
-> +    xdg-utils
-> +    pciutils
+###### Motivation for this change
+It's version 5.13, not 5.12.
 
-Yeah there might be additional packages missing. Before I picked up nothing worked at all. Just tested a small subset of functionality.
-May I ask you to request a change. Since currently I've no real possibility to build that package based on staging.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134340
+base-commit: 6e01aa7ca639260aa4c8e652656f132fd5bfeb19
