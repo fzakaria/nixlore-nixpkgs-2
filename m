@@ -1,35 +1,66 @@
-From: "j-hui" <j-hui@users.noreply.github.com>
+From: "j-hui" <j-hui@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] saleae-logic-2: init at 2.3.33
-Date: Mon, 16 Aug 2021 02:54:03 +0000
-Message-ID: <134284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] saleae-logic-2: init at 2.3.33
+Date: Mon, 16 Aug 2021 02:54:04 +0000
+Message-ID: <134284.patch.3a9a6863a7d4@nixpkgs.nixlore.dev>
+In-Reply-To: <134284@nixpkgs.nixlore.dev>
+References: <134284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134284/commits/3a9a6863a7d4e213ca36ce0c2b494564d05a9e3b
 X-GitHub-Login: j-hui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Saleae has released version 2 of their logic analyzer software, Logic 2, though the original version Logic 1 still appears to be available.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134284
-base-commit: a4dffe73b9c081a5735eb2a7a71c6ee3b29b7147
+ .../tools/misc/saleae-logic-2/default.nix     | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/saleae-logic-2/default.nix
+
+diff --git a/pkgs/development/tools/misc/saleae-logic-2/default.nix b/pkgs/development/tools/misc/saleae-logic-2/default.nix
+new file mode 100644
+index 000000000000..9fcd87f3476d
+--- /dev/null
++++ b/pkgs/development/tools/misc/saleae-logic-2/default.nix
+@@ -0,0 +1,27 @@
++{ lib, fetchurl, appimageTools }:
++let
++  name = "saleae-logic-2";
++  version = "2.3.33";
++  src = fetchurl {
++    url = "https://downloads.saleae.com/logic2/Logic-${version}-master.AppImage";
++    sha256 = "09vypl03gj58byk963flskzkhl4qrd9qw1kh0sywbqnzbzvj5cgm";
++  };
++in
++appimageTools.wrapType2 {
++  inherit name src;
++
++  extraInstallCommands =
++    let appimageContents = appimageTools.extractType2 { inherit name src; }; in
++    ''
++      mkdir -p $out/etc/udev/rules.d
++      cp ${appimageContents}/resources/linux/99-SaleaeLogic.rules $out/etc/udev/rules.d/
++    '';
++
++  meta = with lib; {
++    homepage = "https://www.saleae.com/";
++    description = "Software for Saleae logic analyzers";
++    license = licenses.unfree;
++    platforms = [ "x86_64-linux" ];
++    maintainers = [ maintainers.j-hui ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c22f05c298e..0af91c0dbbb2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14353,6 +14353,8 @@ with pkgs;
+ 
+   saleae-logic = callPackage ../development/tools/misc/saleae-logic { };
+ 
++  saleae-logic-2 = callPackage ../development/tools/misc/saleae-logic-2 { };
++
+   sauce-connect = callPackage ../development/tools/sauce-connect { };
+ 
+   sd-local = callPackage ../development/tools/sd-local { };
