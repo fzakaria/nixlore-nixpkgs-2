@@ -1,19 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: reduce pam files rebuilds on updates
-Date: Mon, 16 Aug 2021 20:08:05 +0000
-Message-ID: <133014.r731090072@nixpkgs.nixlore.dev>
-In-Reply-To: <133014@nixpkgs.nixlore.dev>
-References: <133014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: 0.5.0 -> 0.6.0
+Date: Mon, 16 Aug 2021 20:50:25 +0000
+Message-ID: <132750.c899809304@nixpkgs.nixlore.dev>
+In-Reply-To: <132750@nixpkgs.nixlore.dev>
+References: <132750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133014#pullrequestreview-731090072
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132750#issuecomment-899809304
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > invitation was expired
+> 
+> @NixOS/security Could someone send another invite please?
 
-LGTM
-
-Reviewed-by: andir <andir@users.noreply.github.com>
+Ping @domenkozar @grahamc
