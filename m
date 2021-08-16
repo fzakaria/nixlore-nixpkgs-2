@@ -1,31 +1,51 @@
 From: "Arcade Wise" <l3gacy.b3ta@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] gay: refactor for formating
-Date: Mon, 16 Aug 2021 23:41:56 +0000
-Message-ID: <134375.patch.0d4ed3d9efd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] gay: refactor for code review
+Date: Mon, 16 Aug 2021 23:41:57 +0000
+Message-ID: <134375.patch.9134dd8cb81b@nixpkgs.nixlore.dev>
 In-Reply-To: <134375@nixpkgs.nixlore.dev>
 References: <134375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375/commits/0d4ed3d9efd009ff4a11a333f32c0103d9a32011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375/commits/9134dd8cb81b7f1ff5e85e09d3f122c96a6a6fdb
 X-GitHub-Login: l3gacyb3ta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/gay/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/gay/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/misc/gay/default.nix b/pkgs/tools/misc/gay/default.nix
-index b5d7f85c2638..c6816ce78d1f 100644
+index c6816ce78d1f..c39a2d44f6bd 100644
 --- a/pkgs/tools/misc/gay/default.nix
 +++ b/pkgs/tools/misc/gay/default.nix
-@@ -3,7 +3,7 @@
- buildPythonPackage rec {
-   pname = "gay";
-   version = "1.2.8";
--  
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "07ay0xjjjrm7qxz4c10s5mn2029rqq4m5ai26ypi5dh91al0g0pz";
+@@ -13,12 +13,12 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/ms-jpq/gay";
+-    description = "Colour your text / terminal to be more gay.";
++    description = "Colour your text / terminal to be more gay";
+     longDescription = ''
+       Colour your text / terminal to be more gay.
+       Gayer version of lolcat.
+     '';
+-    license = licenses.publicDomain;
++    license = licenses.mit;
+     maintainers = with maintainers; [ l3gacyb3ta ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89d7a82d7f7c..a0cfba2d8ffd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1547,7 +1547,7 @@ with pkgs;
+   fxlinuxprintutil = callPackage ../tools/misc/fxlinuxprintutil { };
+ 
+   gay = callPackage ../tools/misc/gay {
+-    inherit (python38Packages) buildPythonPackage fetchPypi;
++    inherit (python3Packages) buildPythonPackage fetchPypi;
+   };
+ 
+   genann = callPackage ../development/libraries/genann { };
