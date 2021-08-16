@@ -1,34 +1,31 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildbot: deprecate phases
-Date: Mon, 16 Aug 2021 21:51:21 +0000
-Message-ID: <134366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildbot: deprecate phases
+Date: Mon, 16 Aug 2021 21:51:22 +0000
+Message-ID: <134366.patch.f8d1c8d48b06@nixpkgs.nixlore.dev>
+In-Reply-To: <134366@nixpkgs.nixlore.dev>
+References: <134366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134366/commits/f8d1c8d48b066de1e816b2c30a7ce73e201d70a5
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134366
-base-commit: 4063d283c1aa91503c52f1bb69e75b13660a70f1
+ pkgs/development/python-modules/buildbot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
+index a2471e45cfa4..2a193cecca17 100644
+--- a/pkgs/development/python-modules/buildbot/default.nix
++++ b/pkgs/development/python-modules/buildbot/default.nix
+@@ -9,7 +9,7 @@
+ let
+   withPlugins = plugins: buildPythonPackage {
+     name = "${package.name}-with-plugins";
+-    phases = [ "installPhase" "fixupPhase" ];
++    dontUnpack = true;
+     nativeBuildInputs = [ makeWrapper ];
+     propagatedBuildInputs = plugins ++ package.propagatedBuildInputs;
+ 
