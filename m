@@ -1,24 +1,15 @@
-From: "putchar" <putchar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arpa2cm: 0.5 -> 0.9.0
-Date: Mon, 16 Aug 2021 11:02:03 +0000
-Message-ID: <134288.c899420093@nixpkgs.nixlore.dev>
-In-Reply-To: <134288@nixpkgs.nixlore.dev>
-References: <134288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: override total-connect-client
+Date: Mon, 16 Aug 2021 11:02:27 +0000
+Message-ID: <134301.merged.1629111747@nixpkgs.nixlore.dev>
+In-Reply-To: <134301@nixpkgs.nixlore.dev>
+References: <134301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134288#issuecomment-899420093
-X-GitHub-Login: putchar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134301
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134288` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- tlspool
-
-  2 packages built:
-
-- arpa2cm
-- quickder
+Merged into master as 13e8d98ae8f6770e86b17e252467de7e3f74d51a.
