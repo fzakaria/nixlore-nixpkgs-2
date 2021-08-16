@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lir-nvim: init at 2021-08-15
-Date: Mon, 16 Aug 2021 14:17:51 +0000
-Message-ID: <134323.merged.1629123471@nixpkgs.nixlore.dev>
-In-Reply-To: <134323@nixpkgs.nixlore.dev>
-References: <134323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Grace is a WYSIWYG 2D plotting tool for the X Window System and M*tif.
+Date: Mon, 16 Aug 2021 14:18:35 +0000
+Message-ID: <134067.rc689579098@nixpkgs.nixlore.dev>
+In-Reply-To: <134067.patch.91a60cfdbf77@nixpkgs.nixlore.dev>
+References: <134067@nixpkgs.nixlore.dev> <134067.patch.91a60cfdbf77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134067#discussion_r689579098
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2453cc441357b0e1006aa825391cdc045a42eecc.
+> diff --git a/pkgs/tools/graphics/grace/default.nix b/pkgs/tools/graphics/grace/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    libXt
+> +  ];
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  NIX_CFLAGS_COMPILE = [ "-Wno-format-security" ]
+> +    ++ lib.optionals stdenv.cc.isClang
+> +    [ "-Wno-implicit-function-declaration" "-O1" ];
+
+```suggestion
+    ++ lib.optionals stdenv.cc.isClang [ "-Wno-implicit-function-declaration" "-O1" ];
+```
