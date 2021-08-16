@@ -1,24 +1,17 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "datMaffin" <datMaffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [21.05] (KDE Plasma) Network connections page just doesn't open
-Date: Mon, 16 Aug 2021 16:51:25 +0000
-Message-ID: <125545.c899661583@nixpkgs.nixlore.dev>
-In-Reply-To: <125545@nixpkgs.nixlore.dev>
-References: <125545@nixpkgs.nixlore.dev>
+Subject: Re: Virtual console font when hidpi is set to true gets reset to small default
+Date: Mon, 16 Aug 2021 18:29:33 +0000
+Message-ID: <125109.c899726893@nixpkgs.nixlore.dev>
+In-Reply-To: <125109@nixpkgs.nixlore.dev>
+References: <125109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125545#issuecomment-899661583
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125109#issuecomment-899726893
+X-GitHub-Login: datMaffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm glad I'm not the only one. I have this issue with network connections KCM as well. And just like @autrimpo, `neochat` segfaults for me as well.
+I no longer have this issue / this issue seems resolved.
 
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.57, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
- - channels(root): `"nixos-21.11pre309388.2435ea48c3b"`
- - channels(bill): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+If I now remove `boot.initrd.kernelModules = [ "amdgpu" ];`, the font size in the linux console (tty) no longer seems to reset itself to the smaller default.
