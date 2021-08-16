@@ -1,15 +1,20 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: fix breakage introduced by upgrade to 1.22
-Date: Mon, 16 Aug 2021 13:58:19 +0000
-Message-ID: <133793.c899533307@nixpkgs.nixlore.dev>
-In-Reply-To: <133793@nixpkgs.nixlore.dev>
-References: <133793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wireguard maintenance (Summer of Nix issue 63)
+Date: Mon, 16 Aug 2021 14:20:14 +0000
+Message-ID: <133763.rc689580391@nixpkgs.nixlore.dev>
+In-Reply-To: <133763.rc688571492@nixpkgs.nixlore.dev>
+References: <133763@nixpkgs.nixlore.dev> <133763.rc688571492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133793#issuecomment-899533307
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133763#discussion_r689580391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
+> @@ -2,17 +2,15 @@
+>  
+>  buildGoPackage rec {
+
+Please keep in mind that vgo2nix is unmaintained and does not work for every package.
