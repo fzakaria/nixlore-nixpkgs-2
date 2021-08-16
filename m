@@ -1,27 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
-Date: Mon, 16 Aug 2021 11:44:03 +0000
-Message-ID: <133621.rc689463812@nixpkgs.nixlore.dev>
-In-Reply-To: <133621.rc689458476@nixpkgs.nixlore.dev>
-References: <133621@nixpkgs.nixlore.dev> <133621.rc689458476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/test-driver: minor fixes for `nixos-build-vms(8)`
+Date: Mon, 16 Aug 2021 12:07:01 +0000
+Message-ID: <133675.merged.1629115621@nixpkgs.nixlore.dev>
+In-Reply-To: <133675@nixpkgs.nixlore.dev>
+References: <133675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689463812
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133675
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
-> @@ -26,14 +26,14 @@ self: super: {
-> [...]
-> +  # hasura graphql-engine is not released to hackage.
-> +  # https://github.com/hasura/graphql-engine/issues/7391
-> +  ci-info = self.callPackage ../misc/haskell/hasura/ci-info.nix {};
-> +  pg-client = self.callPackage ../misc/haskell/hasura/pg-client.nix {
-> +    resource-pool = self.callPackage ../misc/haskell/hasura/pool.nix {};
-> +  };
-> +  graphql-parser = self.callPackage ../misc/haskell/hasura/graphql-parser.nix {};
-> +  graphql-engine = self.callPackage ../misc/haskell/hasura/graphql-engine.nix {};
-
-yep, testing it now, will push afterwards
+Merged into master as 0362d572b2d77dac3deac8672f064250f1ba6253.
