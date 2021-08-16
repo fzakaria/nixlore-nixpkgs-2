@@ -1,76 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.google*: follow up to #133298
-Date: Mon, 16 Aug 2021 13:22:55 +0000
-Message-ID: <134309.c899506929@nixpkgs.nixlore.dev>
-In-Reply-To: <134309@nixpkgs.nixlore.dev>
-References: <134309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.lir-nvim: init at 2021-08-15
+Date: Mon, 16 Aug 2021 13:24:43 +0000
+Message-ID: <134323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134309#issuecomment-899506929
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134323
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 134309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+lir.nvim is a simple file explorer for neovim
 
-  8 packages failed to build and already failed to build on hydra master:
+https://github.com/tamago324/lir.nvim
 
-- python38Packages.pathy: log was empty
-- python38Packages.spacy: log was empty
-- python38Packages.spacy-transformers: log was empty
-- python38Packages.textacy: log was empty
-- python39Packages.pathy: log was empty
-- python39Packages.spacy: log was empty
-- python39Packages.spacy-transformers: log was empty
-- python39Packages.textacy: log was empty
+###### Things done
 
-45 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- dvc-with-remotes
-- home-assistant
-- python38Packages.gensim
-- python38Packages.google-cloud-appengine-logging
-- python38Packages.google-cloud-asset
-- python38Packages.google-cloud-automl
-- python38Packages.google-cloud-bigquery
-- python38Packages.google-cloud-bigquery-logging
-- python38Packages.google-cloud-bigtable
-- python38Packages.google-cloud-container
-- python38Packages.google-cloud-datacatalog
-- python38Packages.google-cloud-iam-logging
-- python38Packages.google-cloud-iot
-- python38Packages.google-cloud-kms
-- python38Packages.google-cloud-pubsub
-- python38Packages.google-cloud-resource-manager
-- python38Packages.google-cloud-secret-manager
-- python38Packages.google-cloud-securitycenter
-- python38Packages.google-cloud-spanner
-- python38Packages.google-cloud-storage
-- python38Packages.google-cloud-tasks
-- python38Packages.grpc-google-iam-v1
-- python38Packages.smart-open
-- python39Packages.gensim
-- python39Packages.google-cloud-appengine-logging
-- python39Packages.google-cloud-asset
-- python39Packages.google-cloud-automl
-- python39Packages.google-cloud-bigquery
-- python39Packages.google-cloud-bigquery-logging
-- python39Packages.google-cloud-bigtable
-- python39Packages.google-cloud-container
-- python39Packages.google-cloud-datacatalog
-- python39Packages.google-cloud-iam-logging
-- python39Packages.google-cloud-iot
-- python39Packages.google-cloud-kms
-- python39Packages.google-cloud-pubsub
-- python39Packages.google-cloud-resource-manager
-- python39Packages.google-cloud-secret-manager
-- python39Packages.google-cloud-securitycenter
-- python39Packages.google-cloud-spanner
-- python39Packages.google-cloud-storage
-- python39Packages.google-cloud-tasks
-- python39Packages.grpc-google-iam-v1
-- python39Packages.smart-open
-- snakemake
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134323
+base-commit: f6c27c56478447594bb73822282f7ed6b5f495bf
