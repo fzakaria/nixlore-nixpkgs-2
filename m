@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiotractive: 0.5.1 -> 0.5.2
-Date: Mon, 16 Aug 2021 18:15:38 +0000
-Message-ID: <134338.c899717940@nixpkgs.nixlore.dev>
-In-Reply-To: <134338@nixpkgs.nixlore.dev>
-References: <134338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] haskellPackages: ghc 8.10.4 -> 8.10.6
+Date: Mon, 16 Aug 2021 18:22:13 +0000
+Message-ID: <134317.c899722289@nixpkgs.nixlore.dev>
+In-Reply-To: <134317@nixpkgs.nixlore.dev>
+References: <134317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134338#issuecomment-899717940
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134317#issuecomment-899722289
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134338` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Will support aarch64-darwin?
 
-  2 packages built:
+For cross-compilation yes (from `x86_64-darwin`, at least in theory), natively *no*. We don't have a `ghc8106Binary` derivation at the moment, so we can't bootstrap GHC 8.10.6 on aarch64-darwin natively.
 
-- python38Packages.aiotractive
-- python39Packages.aiotractive
+None of the Haskell maintainers has any aarch64-darwin hardware for testing purposes, so if you want it, please contribute it (or, I guess, mail us an M1 macbook).
