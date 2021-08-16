@@ -1,39 +1,187 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "sophrosyne97" <joshuaortiz@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] etesync: remove
-Date: Mon, 16 Aug 2021 18:54:11 +0000
-Message-ID: <134343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] etesync: remove
+Date: Mon, 16 Aug 2021 18:54:12 +0000
+Message-ID: <134343.patch.2f6766046209@nixpkgs.nixlore.dev>
+In-Reply-To: <134343@nixpkgs.nixlore.dev>
+References: <134343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134343/commits/2f676604620941c7c623c5027ec62b8d957ebe5f
 X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The python API etesync is actually an old deprecated version of the newer etebase-py (https://github.com/etesync/etebase-py), and is only used in the entire etesync repository as a dependency for etesync-dav.
-For reference you can see here the tag transition and renaming here https://github.com/etesync/etebase-py/tags?after=v0.2.2 and here https://github.com/etesync/etebase-py/commit/dd44d9bc857c02b759076ca37e89a3b3dad8227f
-
-I suggest the package should be removed since there is no reason anyone would use that specific version of the API when the newest version is already available in nixpkgs. It's also confusing having two packages with different names point to the same repository and have one be out-of-date; I naively thought the older version of the API had just been a name typo that had been left out-of-date in lieu of the newer renamed version, and was just a duplicate. But since it's an actual dependency and does have the correct name of the original package I think having it directly added to etesync-dav will stop future confusion and mistakes.
-
-@Valodim let me know what you think or if anything should be changed
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134343
-base-commit: 95323bd83fff05cb03013b8adf0996dcb23a5524
+ .../applications/misc/etesync-dav/default.nix |  6 +-
+ .../applications/misc/etesync-dav/etesync.nix | 55 +++++++++++++++++++
+ .../python-modules/etesync/default.nix        | 55 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 5 files changed, 61 insertions(+), 58 deletions(-)
+ create mode 100644 pkgs/applications/misc/etesync-dav/etesync.nix
+ delete mode 100644 pkgs/development/python-modules/etesync/default.nix
+
+diff --git a/pkgs/applications/misc/etesync-dav/default.nix b/pkgs/applications/misc/etesync-dav/default.nix
+index 3acb493c1c04..451167f5d39b 100644
+--- a/pkgs/applications/misc/etesync-dav/default.nix
++++ b/pkgs/applications/misc/etesync-dav/default.nix
+@@ -1,6 +1,10 @@
+ { lib, stdenv, python3Packages, radicale3 }:
+ 
+-python3Packages.buildPythonApplication rec {
++with python3Packages;
++
++let
++  etesync = callPackage ./etesync.nix { };
++in python3Packages.buildPythonApplication rec {
+   pname = "etesync-dav";
+   version = "0.30.8";
+ 
+diff --git a/pkgs/applications/misc/etesync-dav/etesync.nix b/pkgs/applications/misc/etesync-dav/etesync.nix
+new file mode 100644
+index 000000000000..ee81ead97c3a
+--- /dev/null
++++ b/pkgs/applications/misc/etesync-dav/etesync.nix
+@@ -0,0 +1,55 @@
++{ lib, buildPythonPackage, fetchPypi, isPy27,
++  appdirs, asn1crypto, cffi, cryptography, furl, idna, orderedmultidict,
++  packaging, peewee, py, pyasn1, pycparser, pyparsing, pyscrypt,
++  python-dateutil, pytz, requests, six, vobject,
++  pytest
++}:
++
++buildPythonPackage rec {
++  pname = "etesync";
++  version = "0.12.1";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "f20f7e9922ee789c4b71379676ebfe656b675913fe524f2ee722e1b9ef4e5197";
++  };
++
++  propagatedBuildInputs = [
++    appdirs
++    asn1crypto
++    cffi
++    cryptography
++    furl
++    idna
++    orderedmultidict
++    packaging
++    peewee
++    py
++    pyasn1
++    pycparser
++    pyparsing
++    pyscrypt
++    python-dateutil
++    pytz
++    requests
++    six
++    vobject
++  ];
++
++  checkInputs = [
++    pytest
++  ];
++
++  checkPhase = ''
++    pytest tests/test_collections.py
++    pytest tests/test_crypto.py
++  '';
++
++  meta = with lib; {
++    homepage = "https://www.etesync.com/";
++    description = "A python API to interact with an EteSync server.";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ valodim ];
++  };
++}
+diff --git a/pkgs/development/python-modules/etesync/default.nix b/pkgs/development/python-modules/etesync/default.nix
+deleted file mode 100644
+index ee81ead97c3a..000000000000
+--- a/pkgs/development/python-modules/etesync/default.nix
++++ /dev/null
+@@ -1,55 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27,
+-  appdirs, asn1crypto, cffi, cryptography, furl, idna, orderedmultidict,
+-  packaging, peewee, py, pyasn1, pycparser, pyparsing, pyscrypt,
+-  python-dateutil, pytz, requests, six, vobject,
+-  pytest
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "etesync";
+-  version = "0.12.1";
+-  disabled = isPy27;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "f20f7e9922ee789c4b71379676ebfe656b675913fe524f2ee722e1b9ef4e5197";
+-  };
+-
+-  propagatedBuildInputs = [
+-    appdirs
+-    asn1crypto
+-    cffi
+-    cryptography
+-    furl
+-    idna
+-    orderedmultidict
+-    packaging
+-    peewee
+-    py
+-    pyasn1
+-    pycparser
+-    pyparsing
+-    pyscrypt
+-    python-dateutil
+-    pytz
+-    requests
+-    six
+-    vobject
+-  ];
+-
+-  checkInputs = [
+-    pytest
+-  ];
+-
+-  checkPhase = ''
+-    pytest tests/test_collections.py
+-    pytest tests/test_crypto.py
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://www.etesync.com/";
+-    description = "A python API to interact with an EteSync server.";
+-    license = licenses.lgpl3;
+-    maintainers = with maintainers; [ valodim ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5a16b3c9e552..431bcdc5e997 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -212,6 +212,7 @@ mapAliases ({
+   esniper = throw "esniper has been removed because upstream no longer maintains it (and it no longer works)"; # added 2021-04-12
+   evolution_data_server = evolution-data-server; # added 2018-02-25
+   etcdctl = etcd; # added 2018-04-25
++  etesync = throw "etesync is now known as etebase, and only exists as a legacy dependency for etesync-dav"; # added 2021-08-16
+   exfat-utils = exfat;                  # 2015-09-11
+   facette = throw "facette has been removed."; # added 2020-01-06
+   fast-neural-doodle = throw "fast-neural-doodle has been removed, as the upstream project has been abandoned"; # added 2020-03-28
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e705d5093201..0a768078cb97 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2372,8 +2372,6 @@ in {
+ 
+   etebase-server = callPackage ../servers/etebase { };
+ 
+-  etesync = callPackage ../development/python-modules/etesync { };
+-
+   eth-hash = callPackage ../development/python-modules/eth-hash { };
+ 
+   eth-typing = callPackage ../development/python-modules/eth-typing { };
