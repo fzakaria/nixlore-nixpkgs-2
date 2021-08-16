@@ -1,27 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
-Date: Mon, 16 Aug 2021 15:15:13 +0000
-Message-ID: <133621.rc689627275@nixpkgs.nixlore.dev>
-In-Reply-To: <133621.rc689452422@nixpkgs.nixlore.dev>
-References: <133621@nixpkgs.nixlore.dev> <133621.rc689452422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joystickwake: 0.2.4 -> 0.2.5
+Date: Mon, 16 Aug 2021 15:17:18 +0000
+Message-ID: <133939.merged.1629127038@nixpkgs.nixlore.dev>
+In-Reply-To: <133939@nixpkgs.nixlore.dev>
+References: <133939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689627275
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133939
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1293,23 +1293,19 @@ self: super: {
-> [...]
->    }) (drv: {
-> -     # version in cabal file is invalid
-> -     version = "1.3.1-beta1";
-> -     # hasura needs VERSION env exported during build
-> -     preBuild = "export VERSION=1.3.1-beta1";
-> -  }));
-> +    patches = [ ./patches/graphql-engine-mapkeys.patch ];
-> +    isLibrary = false;
-
-So I will probably just drop mapKeys again. since its copied in anyway
+Merged into master as 5b6423734e7db416d3dfb2d8fcfe641acea515d4.
