@@ -1,19 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: override total-connect-client
-Date: Mon, 16 Aug 2021 09:40:34 +0000
-Message-ID: <134301.c899371622@nixpkgs.nixlore.dev>
-In-Reply-To: <134301@nixpkgs.nixlore.dev>
-References: <134301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gdm: remove udev-settle dependency
+Date: Mon, 16 Aug 2021 09:44:43 +0000
+Message-ID: <134302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134301#issuecomment-899371622
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134302
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134301` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+See https://github.com/NixOS/nixpkgs/issues/73095
 
-- home-assistant
+It looks like it can finally be removed: the `Failed to open gpu '/dev/dri/card0'` error is gone and the `nixosTests.gnome` test is passing (checked 4 times in a row).
+
+###### Things done
+
+- [x] Tested via `nixosTests.gnome`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134302
+base-commit: e55554491df6e7b789d7f3d6a3b354df3575e1c6
