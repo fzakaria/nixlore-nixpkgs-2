@@ -1,79 +1,39 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnunet: use public $TMPDIR
-Date: Mon, 16 Aug 2021 12:58:20 +0000
-Message-ID: <134070.c899488455@nixpkgs.nixlore.dev>
-In-Reply-To: <134070@nixpkgs.nixlore.dev>
-References: <134070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "signal-desktop: Add a Python wrapper to re-encrypt DBs"
+Date: Mon, 16 Aug 2021 13:03:56 +0000
+Message-ID: <134320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134070#issuecomment-899488455
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134320
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to suggest a few more changes:
-1. There's a `GNUNET_USER_RUNTIME_DIR` variable to change the socket directory specifically
-2. Linking the configuration to /etc/gnunet.conf makes sure all cli tools read the right directory
-3. Use `StateDirectory=gnunet` instead of `createHome`
-4. Use `/var/lib/gnunet/data`, as suggested in the gnunet [documentation](https://docs.gnunet.org/handbook/gnunet.html#Peer-configuration-for-distributors-_0028e_002eg_002e-Operating-Systems_0029) (this probably needs to be mentioned in the release notes)
+This reverts commit 45bd7b39a444c904986324b5f7c46ba867612575.
 
-Here's a patch:
-```patch
-diff --git a/nixos/modules/services/networking/gnunet.nix b/nixos/modules/services/networking/gnunet.nix
-index b154537e524..ea68ffece72 100644
---- a/nixos/modules/services/networking/gnunet.nix
-+++ b/nixos/modules/services/networking/gnunet.nix
-@@ -6,12 +6,15 @@ let
- 
-   cfg = config.services.gnunet;
- 
--  homeDir = "/var/lib/gnunet";
-+  stateDir = "/var/lib/gnunet";
- 
--  configFile = with cfg; pkgs.writeText "gnunetd.conf"
-+  configFile = with cfg;
-     ''
-       [PATHS]
--      SERVICEHOME = ${homeDir}
-+      GNUNET_HOME = ${stateDir}
-+      GNUNET_RUNTIME_DIR = /run/gnunet
-+      GNUNET_USER_RUNTIME_DIR = /run/gnunet
-+      GNUNET_DATA_HOME = ${stateDir}/data
- 
-       [ats]
-       WAN_QUOTA_IN = ${toString load.maxNetDownBandwidth} b
-@@ -137,8 +140,6 @@ in
-     users.users.gnunet = {
-       group = "gnunet";
-       description = "GNUnet User";
--      home = homeDir;
--      createHome = true;
-       uid = config.ids.uids.gnunet;
-     };
- 
-@@ -148,17 +149,19 @@ in
-     # so install them globally.
-     environment.systemPackages = [ cfg.package ];
- 
-+    environment.etc."gnunet.conf".text = configFile;
-+
-     systemd.services.gnunet = {
-       description = "GNUnet";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       path = [ cfg.package pkgs.miniupnpc ];
--      environment.TMPDIR = "/run/gnunet";
--      serviceConfig.ExecStart = "${cfg.package}/lib/gnunet/libexec/gnunet-service-arm -c ${configFile}";
-+      serviceConfig.ExecStart = "${cfg.package}/lib/gnunet/libexec/gnunet-service-arm -c /etc/gnunet.conf";
-       serviceConfig.User = "gnunet";
-       serviceConfig.UMask = "0007";
--      serviceConfig.WorkingDirectory = homeDir;
-+      serviceConfig.WorkingDirectory = stateDir;
-       serviceConfig.RuntimeDirectory = "gnunet";
-+      serviceConfig.StateDirectory = "gnunet";
-     };
- 
-   };
+It's been three months now since the introduction of this hack so we can
+finally drop it. All active users should have a re-encrypted DB by now
+since Signal-Desktop builds expire after three months.
 
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134320
+base-commit: 266adb3397a003164c156045e58a691b7db08972
