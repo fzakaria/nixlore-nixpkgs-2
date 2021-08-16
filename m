@@ -1,31 +1,36 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbot: deprecate phases
-Date: Mon, 16 Aug 2021 21:51:22 +0000
-Message-ID: <134366.patch.f8d1c8d48b06@nixpkgs.nixlore.dev>
-In-Reply-To: <134366@nixpkgs.nixlore.dev>
-References: <134366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pre-commit: 2.13.0 -> 2.14.0
+Date: Mon, 16 Aug 2021 22:00:28 +0000
+Message-ID: <134367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134366/commits/f8d1c8d48b066de1e816b2c30a7ce73e201d70a5
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134367
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/buildbot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update to latest upstream release 2.14.0
 
-diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
-index a2471e45cfa4..2a193cecca17 100644
---- a/pkgs/development/python-modules/buildbot/default.nix
-+++ b/pkgs/development/python-modules/buildbot/default.nix
-@@ -9,7 +9,7 @@
- let
-   withPlugins = plugins: buildPythonPackage {
-     name = "${package.name}-with-plugins";
--    phases = [ "installPhase" "fixupPhase" ];
-+    dontUnpack = true;
-     nativeBuildInputs = [ makeWrapper ];
-     propagatedBuildInputs = plugins ++ package.propagatedBuildInputs;
- 
+Change log: https://github.com/pre-commit/pre-commit/releases/tag/v2.14.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134367
+base-commit: 57b6c8c5b280ac06e1005ba92592b5a213d96695
