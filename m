@@ -1,15 +1,32 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joystickwake: 0.2.4 -> 0.2.5
-Date: Mon, 16 Aug 2021 15:17:18 +0000
-Message-ID: <133939.merged.1629127038@nixpkgs.nixlore.dev>
-In-Reply-To: <133939@nixpkgs.nixlore.dev>
-References: <133939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
+Date: Mon, 16 Aug 2021 15:35:45 +0000
+Message-ID: <133621.rc689644250@nixpkgs.nixlore.dev>
+In-Reply-To: <133621.rc689452422@nixpkgs.nixlore.dev>
+References: <133621@nixpkgs.nixlore.dev> <133621.rc689452422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133939
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689644250
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b6423734e7db416d3dfb2d8fcfe641acea515d4.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1293,23 +1293,19 @@ self: super: {
+> [...]
+>    }) (drv: {
+> -     # version in cabal file is invalid
+> -     version = "1.3.1-beta1";
+> -     # hasura needs VERSION env exported during build
+> -     preBuild = "export VERSION=1.3.1-beta1";
+> -  }));
+> +    patches = [ ./patches/graphql-engine-mapkeys.patch ];
+> +    isLibrary = false;
+
+Okay, this should work though:
+
+```diff
+- import           Data.HashMap.Strict as M
++ import           Data.HashMap.Strict as M hiding (mapKeys)
+```
