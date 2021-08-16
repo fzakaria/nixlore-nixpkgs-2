@@ -1,51 +1,15 @@
-From: "Arcade Wise" <l3gacy.b3ta@disroot.org>
+From: "l3gacyb3ta" <l3gacyb3ta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] gay: refactor for code review
-Date: Mon, 16 Aug 2021 23:41:57 +0000
-Message-ID: <134375.patch.9134dd8cb81b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] Merge branch 'master' of https://github.com/l3gacyb3ta/nixpkgs
+Date: Mon, 16 Aug 2021 23:41:58 +0000
+Message-ID: <134375.patch.aaa2fee2dfa1@nixpkgs.nixlore.dev>
 In-Reply-To: <134375@nixpkgs.nixlore.dev>
 References: <134375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375/commits/9134dd8cb81b7f1ff5e85e09d3f122c96a6a6fdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375/commits/aaa2fee2dfa1ad4bdbfdec980e80b5c3648603eb
 X-GitHub-Login: l3gacyb3ta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/gay/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/gay/default.nix b/pkgs/tools/misc/gay/default.nix
-index c6816ce78d1f..c39a2d44f6bd 100644
---- a/pkgs/tools/misc/gay/default.nix
-+++ b/pkgs/tools/misc/gay/default.nix
-@@ -13,12 +13,12 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     homepage = "https://github.com/ms-jpq/gay";
--    description = "Colour your text / terminal to be more gay.";
-+    description = "Colour your text / terminal to be more gay";
-     longDescription = ''
-       Colour your text / terminal to be more gay.
-       Gayer version of lolcat.
-     '';
--    license = licenses.publicDomain;
-+    license = licenses.mit;
-     maintainers = with maintainers; [ l3gacyb3ta ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89d7a82d7f7c..a0cfba2d8ffd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1547,7 +1547,7 @@ with pkgs;
-   fxlinuxprintutil = callPackage ../tools/misc/fxlinuxprintutil { };
- 
-   gay = callPackage ../tools/misc/gay {
--    inherit (python38Packages) buildPythonPackage fetchPypi;
-+    inherit (python3Packages) buildPythonPackage fetchPypi;
-   };
- 
-   genann = callPackage ../development/libraries/genann { };
+[nixlore: commit aaa2fee2dfa1ad4bdbfdec980e80b5c3648603eb is a merge and has no patch of its own.]
