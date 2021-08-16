@@ -1,62 +1,38 @@
-From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] bottles: added `cabextract` and `wineWowPacakge.minimal`
-Date: Mon, 16 Aug 2021 06:28:10 +0000
-Message-ID: <134289.patch.cb41c9c23e15@nixpkgs.nixlore.dev>
-In-Reply-To: <134289@nixpkgs.nixlore.dev>
-References: <134289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyezviz: 0.1.8.9 -> 0.1.9.1
+Date: Mon, 16 Aug 2021 06:39:49 +0000
+Message-ID: <134290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134289/commits/cb41c9c23e156274436ee336c6e69b93e0d73045
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134290
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cabextract is needed to install wants using the dependencies menu.
-The wine packages are needed when switching dxvk or vkd3d in a bottle.
+###### Motivation for this change
+Update to latest upstream release 0.1.9.1
 
-Based on review by mschuwalow
+Change log:
+- https://github.com/BaQs/pyEzviz/releases/tag/0.1.9.1
+- https://github.com/BaQs/pyEzviz/releases/tag/0.1.9.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/bottles/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
-index 8f7bfc4520fb..52f4e8def20e 100644
---- a/pkgs/applications/misc/bottles/default.nix
-+++ b/pkgs/applications/misc/bottles/default.nix
-@@ -3,7 +3,7 @@
- , desktop-file-utils, gsettings-desktop-schemas, libnotify, libhandy
- , python3Packages, gettext
- , appstream-glib, gdk-pixbuf, glib, gobject-introspection, gspell, gtk3
--, steam-run-native, xdg-utils, pciutils
-+, steam-run, xdg-utils, pciutils, cabextract, wineWowPackages
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -54,9 +54,11 @@ python3Packages.buildPythonApplication rec {
-     liblarch
-     patool
-   ] ++ [
--    steam-run-native
-+    steam-run
-     xdg-utils
-     pciutils
-+    cabextract
-+    wineWowPackages.minimal
-   ];
- 
-   format = "other";
-@@ -67,10 +69,10 @@ python3Packages.buildPythonApplication rec {
-     substituteInPlace build-aux/meson/postinstall.py \
-       --replace "'update-desktop-database'" "'${desktop-file-utils}/bin/update-desktop-database'"
-     substituteInPlace src/runner.py \
--      --replace " {runner}" " ${steam-run-native}/bin/steam-run {runner}" \
--      --replace " {dxvk_setup}" " ${steam-run-native}/bin/steam-run {dxvk_setup}"
-+      --replace " {runner}" " ${steam-run}/bin/steam-run {runner}" \
-+      --replace " {dxvk_setup}" " ${steam-run}/bin/steam-run {dxvk_setup}"
-       substituteInPlace src/runner_utilities.py \
--        --replace " {runner}" " ${steam-run-native}/bin/steam-run {runner}" \
-+        --replace " {runner}" " ${steam-run}/bin/steam-run {runner}" \
-   '';
- 
-   preFixup = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/134290
+base-commit: 739f0b22b74a35f65e5b862108db4d4380feecc8
