@@ -1,34 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: 2021.8.6 -> 2021.8.7
-Date: Mon, 16 Aug 2021 11:03:30 +0000
-Message-ID: <134310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pymyq: 3.1.0 -> 3.1.2
+Date: Mon, 16 Aug 2021 11:03:31 +0000
+Message-ID: <134310.patch.611182d3cf8d@nixpkgs.nixlore.dev>
+In-Reply-To: <134310@nixpkgs.nixlore.dev>
+References: <134310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134310/commits/611182d3cf8db1fd01c808a84c11b5624488d2d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/home-assistant/core/releases/tag/2021.8.7
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134310
-base-commit: 13e8d98ae8f6770e86b17e252467de7e3f74d51a
+ pkgs/development/python-modules/pymyq/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymyq/default.nix b/pkgs/development/python-modules/pymyq/default.nix
+index 9fffbab03848..917eac02c5f9 100644
+--- a/pkgs/development/python-modules/pymyq/default.nix
++++ b/pkgs/development/python-modules/pymyq/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymyq";
+-  version = "3.1.0";
++  version = "3.1.2";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "arraylabs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0nrsivgd3andlq9c0p72x06mz1s4ihhibbphccrm5v1fmbzj09zp";
++    sha256 = "sha256-DvwnbZa1/Y08rrxdXgffkjaGAVdRkPmYCD+Xkv0h7OE=";
+   };
+ 
+   propagatedBuildInputs = [
