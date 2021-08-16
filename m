@@ -1,19 +1,15 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] haskellPackages: ghc 8.10.4 -> 8.10.6
-Date: Mon, 16 Aug 2021 19:52:00 +0000
-Message-ID: <134317.c899775895@nixpkgs.nixlore.dev>
-In-Reply-To: <134317@nixpkgs.nixlore.dev>
-References: <134317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] vimPlugins.nvim-cmp: init at 2021-08-16; vimPlugins.cmp-*: init
+Date: Mon, 16 Aug 2021 19:55:14 +0000
+Message-ID: <134348.merged.1629143714@nixpkgs.nixlore.dev>
+In-Reply-To: <134348@nixpkgs.nixlore.dev>
+References: <134348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134317#issuecomment-899775895
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134348
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> None of the Haskell maintainers has any aarch64-darwin hardware for testing purposes
-
-@sternenseemann What do you need, for testing?
-
-Edit: I see, it’s not _just_ testing but actually creating the derivation.
+Merged into master as 83898f445df2e07d8b45bcc06750fe03223da186.
