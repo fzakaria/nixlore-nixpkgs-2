@@ -1,39 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.simplisafe-python: 11.0.3 -> 11.0.4
-Date: Mon, 16 Aug 2021 22:03:35 +0000
-Message-ID: <134368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.simplisafe-python: 11.0.3 -> 11.0.4
+Date: Mon, 16 Aug 2021 22:03:36 +0000
+Message-ID: <134368.patch.84f5f4f84cfc@nixpkgs.nixlore.dev>
+In-Reply-To: <134368@nixpkgs.nixlore.dev>
+References: <134368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134368/commits/84f5f4f84cfc186e205a87a58593309b3535f024
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 11.0.4
-
-Change log: https://github.com/bachya/simplisafe-python/releases/tag/11.0.4
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/54701
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134368
-base-commit: 57b6c8c5b280ac06e1005ba92592b5a213d96695
+ pkgs/development/python-modules/simplisafe-python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/simplisafe-python/default.nix b/pkgs/development/python-modules/simplisafe-python/default.nix
+index f362c0686feb..d80840750743 100644
+--- a/pkgs/development/python-modules/simplisafe-python/default.nix
++++ b/pkgs/development/python-modules/simplisafe-python/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "simplisafe-python";
+-  version = "11.0.3";
++  version = "11.0.4";
+   format = "pyproject";
+   disabled = pythonOlder "3.7";
+ 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "bachya";
+     repo = pname;
+     rev = version;
+-    sha256 = "17zld62q4qw2z2q7i5kkpnyc3immgc4xs009hp53jq4qc38w0jm5";
++    sha256 = "0ad0f3xghp77kg0vdns5m1lj796ysk9jrgl5k5h80imnnh9mz9b8";
+   };
+ 
+   nativeBuildInputs = [ poetry-core ];
