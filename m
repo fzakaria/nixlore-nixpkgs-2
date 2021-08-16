@@ -1,18 +1,22 @@
-From: "massimo-zaniboni" <massimo-zaniboni@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docs: Improved the installation instructions of the Pleroma service
-Date: Mon, 16 Aug 2021 15:29:35 +0000
-Message-ID: <134257.c899603623@nixpkgs.nixlore.dev>
-In-Reply-To: <134257@nixpkgs.nixlore.dev>
-References: <134257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nzbget: add declarative configuration
+Date: Mon, 16 Aug 2021 15:41:25 +0000
+Message-ID: <134252.rc689648905@nixpkgs.nixlore.dev>
+In-Reply-To: <134252.patch.0ffa838a2e98@nixpkgs.nixlore.dev>
+References: <134252@nixpkgs.nixlore.dev> <134252.patch.0ffa838a2e98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134257#issuecomment-899603623
-X-GitHub-Login: massimo-zaniboni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134252#discussion_r689648905
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for this change! Documentation is critical and we need to improve it?
-> Could you not include the master merge commit ?
+> diff --git a/nixos/modules/services/misc/nzbget.nix b/nixos/modules/services/misc/nzbget.nix
+> @@ -39,6 +44,13 @@ in
+>      services.nzbget = {
+>        enable = mkEnableOption "NZBGet";
+>  
+> +      package = mkOption {
 
-I have no idea of how to avoid this now. Probably when someone merge, he can merge a squash version of my commits.
+There is only one option for this package, so why add this option?
