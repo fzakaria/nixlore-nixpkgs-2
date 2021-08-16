@@ -1,28 +1,15 @@
-From: "mschuwalow" <mschuwalow@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bottles: update version + bugfixes
-Date: Mon, 16 Aug 2021 20:39:26 +0000
-Message-ID: <134289.rc689844011@nixpkgs.nixlore.dev>
-In-Reply-To: <134289.patch.cb41c9c23e15@nixpkgs.nixlore.dev>
-References: <134289@nixpkgs.nixlore.dev> <134289.patch.cb41c9c23e15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisp-modules: use lib.makeSearchPath in shell.nix
+Date: Mon, 16 Aug 2021 20:39:43 +0000
+Message-ID: <134357.c899803678@nixpkgs.nixlore.dev>
+In-Reply-To: <134357@nixpkgs.nixlore.dev>
+References: <134357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134289#discussion_r689844011
-X-GitHub-Login: mschuwalow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134357#issuecomment-899803678
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
-> @@ -64,6 +69,8 @@ python3Packages.buildPythonApplication rec {
->      substituteInPlace src/runner.py \
->        --replace " {runner}" " ${steam-run-native}/bin/steam-run {runner}" \
->        --replace " {dxvk_setup}" " ${steam-run-native}/bin/steam-run {dxvk_setup}"
-> +      substituteInPlace src/runner_utilities.py \
-> +        --replace " {runner}" " ${steam-run-native}/bin/steam-run {runner}" \
-
-```suggestion
-      --replace " {runner}" " ${steam-run}/bin/steam-run {runner}" \
-      --replace " {dxvk_setup}" " ${steam-run}/bin/steam-run {dxvk_setup}"
-      substituteInPlace src/runner_utilities.py \
-        --replace " {runner}" " ${steam-run}/bin/steam-run {runner}" \
-```
+And of course this is not checkable by ofBorg but whatever.
