@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hotspot: add rust demangling support (merge with next hotspot release)
-Date: Mon, 16 Aug 2021 13:40:59 +0000
-Message-ID: <133655.rc689547594@nixpkgs.nixlore.dev>
-In-Reply-To: <133655.rc689393568@nixpkgs.nixlore.dev>
-References: <133655@nixpkgs.nixlore.dev> <133655.rc689393568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wireguard maintenance (Summer of Nix issue 63)
+Date: Mon, 16 Aug 2021 13:41:01 +0000
+Message-ID: <133763.rc689547612@nixpkgs.nixlore.dev>
+In-Reply-To: <133763.rc688571492@nixpkgs.nixlore.dev>
+References: <133763@nixpkgs.nixlore.dev> <133763.rc688571492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133655#discussion_r689547594
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133763#discussion_r689547612
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rustc-demangle/default.nix b/pkgs/development/libraries/rustc-demangle/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "sha256-elxclyuLmr3N66s+pR4/6OU98k1oXI2wKVJtzWPY8FI=";
-> +  };
-> +
-> +  cargoPatches = [
-> +    # a patch file to add/update Cargo.lock in the source code
-> +    ./add-Cargo.lock.patch
+> diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
+> @@ -2,17 +2,15 @@
+>  
+>  buildGoPackage rec {
 
-That is the standard procedure when a lock file is missing. This wouldn't have needed documentation.
+Yes I dislike this FOD-approach as well, but since the code generator starts causing issues, let's be pragmatic here and use `buildGoModule`. Also, what's the PR's title supposed to tell?
