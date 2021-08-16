@@ -1,53 +1,15 @@
-From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <kpg@posteo.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lisp-modules: use lib.makeSearchPath in shell.nix
-Date: Mon, 16 Aug 2021 20:16:27 +0000
-Message-ID: <134357.patch.024414f501fd@nixpkgs.nixlore.dev>
-In-Reply-To: <134357@nixpkgs.nixlore.dev>
-References: <134357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-manjaro: 2.0 -> 10.3
+Date: Mon, 16 Aug 2021 20:16:51 +0000
+Message-ID: <134188.merged.1629145011@nixpkgs.nixlore.dev>
+In-Reply-To: <134188@nixpkgs.nixlore.dev>
+References: <134188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134357/commits/024414f501fdbed1489050fd11092889a4305da2
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134188
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lisp-modules/shell.nix | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/lisp-modules/shell.nix b/pkgs/development/lisp-modules/shell.nix
-index bd6eea65f6f3..9fc0c0b2aa0a 100644
---- a/pkgs/development/lisp-modules/shell.nix
-+++ b/pkgs/development/lisp-modules/shell.nix
-@@ -10,7 +10,28 @@ self = rec {
-     freetds
-     lispPackages.quicklisp-to-nix lispPackages.quicklisp-to-nix-system-info
-   ];
--  CPATH = "${libfixposix}/include";
--  LD_LIBRARY_PATH = "${openssl.out}/lib:${fuse}/lib:${libuv}/lib:${libev}/lib:${libmysqlclient}/lib:${libmysqlclient}/lib/mysql:${postgresql.lib}/lib:${sqlite.out}/lib:${libfixposix}/lib:${freetds}/lib:${openssl_lib_marked}/lib:${glib.out}/lib:${gdk-pixbuf}/lib:${cairo}/lib:${pango.out}/lib:${gtk3}/lib:${webkitgtk}/lib:${gobject-introspection}/lib";
-+  CPATH = lib.makeSearchPath "include"
-+    [ libfixposix
-+    ];
-+  LD_LIBRARY_PATH = lib.makeLibraryPath
-+    [ cairo
-+      freetds
-+      fuse
-+      gdk-pixbuf
-+      glib
-+      gobject-introspection
-+      gtk3
-+      libev
-+      libfixposix
-+      libmysqlclient
-+      libuv
-+      openssl
-+      openssl_lib_marked
-+      pango
-+      postgresql
-+      sqlite
-+      webkitgtk
-+    ]
-+    + ":${libmysqlclient}/lib/mysql";
- };
- in stdenv.mkDerivation self
+Merged into master as c66ece86784e1d2f339b0f85fb312487ffa39a8a.
