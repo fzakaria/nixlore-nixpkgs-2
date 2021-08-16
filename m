@@ -1,17 +1,40 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.7.34 -> 1.8.1
-Date: Mon, 16 Aug 2021 20:52:12 +0000
-Message-ID: <134335.r731123842@nixpkgs.nixlore.dev>
-In-Reply-To: <134335@nixpkgs.nixlore.dev>
-References: <134335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.mkCoqDerivation: fix useDune2
+Date: Mon, 16 Aug 2021 21:00:15 +0000
+Message-ID: <134362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134335#pullrequestreview-731123842
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134362
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+- Reuse build phase from the `buildDunePackage` function.
+- Only install the package that was just built (useful for monorepo support).
+- Introduces `opam-name` to override the default package name to build with Dune.
+
+Tested with `multinomials` (only Coq package built with Dune in nixpkgs) and the hydra-battles monorepo (see #134413).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @CohenCyril @vbgl @siraben
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134362
+base-commit: 3bb2af26e857a2b3a5adedb5744ec701b51a14d7
