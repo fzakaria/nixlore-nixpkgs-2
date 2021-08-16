@@ -1,15 +1,15 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kitty: fix build on aarch64-darwin
-Date: Mon, 16 Aug 2021 21:54:24 +0000
-Message-ID: <133579.c899842925@nixpkgs.nixlore.dev>
+Date: Mon, 16 Aug 2021 22:00:50 +0000
+Message-ID: <133579.c899845688@nixpkgs.nixlore.dev>
 In-Reply-To: <133579@nixpkgs.nixlore.dev>
 References: <133579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133579#issuecomment-899842925
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133579#issuecomment-899845688
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/115226#issuecomment-791960343, it's absolutely possible to rebase. You just need to be on the list to be allowed to do it.
+This is very definitely not ofBorg. (And I am not sure if this action got deactivated or just takes forever — I tried and got no reaction…)
