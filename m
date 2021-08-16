@@ -1,50 +1,51 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.26.0 -> 0.31.0
-Date: Mon, 16 Aug 2021 09:18:14 +0000
-Message-ID: <134240.c899358234@nixpkgs.nixlore.dev>
-In-Reply-To: <134240@nixpkgs.nixlore.dev>
-References: <134240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypi-mirror: init at 4.0.6
+Date: Mon, 16 Aug 2021 09:18:46 +0000
+Message-ID: <134276.c899358603@nixpkgs.nixlore.dev>
+In-Reply-To: <134276@nixpkgs.nixlore.dev>
+References: <134276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134240#issuecomment-899358234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134276#issuecomment-899358603
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134240` at 4e2ec502 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134276` at 975dce04 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- opentelemetry-collector
+- python38Packages.python-pypi-mirror
+- python39Packages.python-pypi-mirror
 
   1 suggestion:
 
-- warning: unused-argument
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-Unused argument: `stdenv`.
-Near pkgs/tools/misc/opentelemetry-collector/default.nix:3:3:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/python-pypi-mirror/default.nix:21:0:
 ```
-  |
-3 | , stdenv
-  |   ^
+   |
+21 |     description = "A script to create a partial PyPI mirror";
+   | ^
 ```
 --------
 
-Result of `nixpkgs-review pr 134240` at 4e2ec502 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134276` at 6553ddde run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- opentelemetry-collector
+- pypi-mirror
 
   1 suggestion:
 
-- warning: unused-argument
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-Unused argument: `stdenv`.
-Near pkgs/tools/misc/opentelemetry-collector/default.nix:3:3:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/tools/pypi-mirror/default.nix:19:0:
 ```
-  |
-3 | , stdenv
-  |   ^
+   |
+19 |     description = "A script to create a partial PyPI mirror";
+   | ^
 ```
