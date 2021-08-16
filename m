@@ -1,21 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pre-commit: 2.13.0 -> 2.14.0
-Date: Mon, 16 Aug 2021 22:04:38 +0000
-Message-ID: <134367.c899847742@nixpkgs.nixlore.dev>
-In-Reply-To: <134367@nixpkgs.nixlore.dev>
-References: <134367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.7.34 -> 1.8.1
+Date: Mon, 16 Aug 2021 22:07:59 +0000
+Message-ID: <134335.r731172992@nixpkgs.nixlore.dev>
+In-Reply-To: <134335@nixpkgs.nixlore.dev>
+References: <134335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134367#issuecomment-899847742
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134335#pullrequestreview-731172992
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134367` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Seems OK to me.
 
-- pre-commit (python39Packages.pre-commit)
-- python38Packages.pre-commit
-- wlc
+Any reasons why we shouldn't backport this btw?
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
