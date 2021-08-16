@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 367 -> 368
-Date: Mon, 16 Aug 2021 18:57:48 +0000
-Message-ID: <133989.merged.1629140268@nixpkgs.nixlore.dev>
-In-Reply-To: <133989@nixpkgs.nixlore.dev>
-References: <133989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
+Date: Mon, 16 Aug 2021 19:04:11 +0000
+Message-ID: <133621.rc689786956@nixpkgs.nixlore.dev>
+In-Reply-To: <133621.rc689452422@nixpkgs.nixlore.dev>
+References: <133621@nixpkgs.nixlore.dev> <133621.rc689452422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133989
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689786956
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 863466b6554f297654741a791462032307a461f0.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1293,23 +1293,19 @@ self: super: {
+> [...]
+>    }) (drv: {
+> -     # version in cabal file is invalid
+> -     version = "1.3.1-beta1";
+> -     # hasura needs VERSION env exported during build
+> -     preBuild = "export VERSION=1.3.1-beta1";
+> -  }));
+> +    patches = [ ./patches/graphql-engine-mapkeys.patch ];
+> +    isLibrary = false;
+
+Sounds sensible, no clue what upstream is doing…
