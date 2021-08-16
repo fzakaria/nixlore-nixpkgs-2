@@ -1,39 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymeteireann: 0.3 -> 2021.8.0
-Date: Mon, 16 Aug 2021 19:23:32 +0000
-Message-ID: <134345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymeteireann: 0.3 -> 2021.8.0
+Date: Mon, 16 Aug 2021 19:23:33 +0000
+Message-ID: <134345.patch.6275972e4ff1@nixpkgs.nixlore.dev>
+In-Reply-To: <134345@nixpkgs.nixlore.dev>
+References: <134345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134345/commits/6275972e4ff184ead9dae76a94cb9ac37b8c89e5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2021.8.0
-
-Change log: https://github.com/DylanGore/PyMetEireann/releases/tag/2021.8.0
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/54693
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134345
-base-commit: 56cb61762b887727badea72922715ac39a11a3c8
+ pkgs/development/python-modules/pymeteireann/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymeteireann/default.nix b/pkgs/development/python-modules/pymeteireann/default.nix
+index 304c22b07855..711392b4a30f 100644
+--- a/pkgs/development/python-modules/pymeteireann/default.nix
++++ b/pkgs/development/python-modules/pymeteireann/default.nix
+@@ -9,13 +9,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymeteireann";
+-  version = "0.3";
++  version = "2021.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "DylanGore";
+     repo = "PyMetEireann";
+     rev = version;
+-    sha256 = "sha256-Y0qB5RZykuBk/PNtxikxjsv672NhS6yJWJeSdAe/MoU=";
++    sha256 = "1xcfb3f2a2q99i8anpdzq8s743jgkk2a3rpar48b2dhs7l15rbsd";
+   };
+ 
+   propagatedBuildInputs = [
