@@ -1,36 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pre-commit: 2.13.0 -> 2.14.0
-Date: Mon, 16 Aug 2021 22:00:28 +0000
-Message-ID: <134367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pre-commit: 2.13.0 -> 2.14.0
+Date: Mon, 16 Aug 2021 22:00:29 +0000
+Message-ID: <134367.patch.9c3de9dd5865@nixpkgs.nixlore.dev>
+In-Reply-To: <134367@nixpkgs.nixlore.dev>
+References: <134367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134367/commits/9c3de9dd586506a7694fc9f19d459ad381239e34
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.14.0
-
-Change log: https://github.com/pre-commit/pre-commit/releases/tag/v2.14.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134367
-base-commit: 57b6c8c5b280ac06e1005ba92592b5a213d96695
+ pkgs/development/python-modules/pre-commit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pre-commit/default.nix b/pkgs/development/python-modules/pre-commit/default.nix
+index 0cb853abf2de..9f752626e5e9 100644
+--- a/pkgs/development/python-modules/pre-commit/default.nix
++++ b/pkgs/development/python-modules/pre-commit/default.nix
+@@ -17,13 +17,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pre-commit";
+-  version = "2.13.0";
++  version = "2.14.0";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "pre_commit";
+-    sha256 = "sha256-dklyxgaT3GaLqOhuspZU7DFEUBMQ9xmHQqdnvsOFo3g=";
++    sha256 = "sha256-I4butM9mM3EsfMnt6DaE1TyMr8prWfecc4CYtRxtIGw=";
+   };
+ 
+   patches = [
