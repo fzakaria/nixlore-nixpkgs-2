@@ -1,95 +1,71 @@
 From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] stestr: init at 3.2.0
-Date: Mon, 16 Aug 2021 02:19:36 +0000
-Message-ID: <134282.patch.7afac427b3b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] python3Packages.debtcollector: init at 2.2.0
+Date: Mon, 16 Aug 2021 02:19:37 +0000
+Message-ID: <134282.patch.a67e89675611@nixpkgs.nixlore.dev>
 In-Reply-To: <134282@nixpkgs.nixlore.dev>
 References: <134282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134282/commits/7afac427b3b00066fa78ba469ff765e3634e68c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134282/commits/a67e8967561117ba997cf338989e449657bf8a3e
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/stestr/default.nix         | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/stestr/default.nix
+ .../python-modules/debtcollector/default.nix  | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/debtcollector/default.nix
 
-diff --git a/pkgs/development/python-modules/stestr/default.nix b/pkgs/development/python-modules/stestr/default.nix
+diff --git a/pkgs/development/python-modules/debtcollector/default.nix b/pkgs/development/python-modules/debtcollector/default.nix
 new file mode 100644
-index 000000000000..77ff1c1c2cda
+index 000000000000..ec0b4e47423c
 --- /dev/null
-+++ b/pkgs/development/python-modules/stestr/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/debtcollector/default.nix
+@@ -0,0 +1,32 @@
 +{ lib, buildPythonPackage, fetchPypi
-+, future, pbr, cliff, subunit, fixtures, testtools, pyyaml, voluptuous
-+, pytestCheckHook, ddt }:
++, pbr, six, wrapt
++, stestr }:
 +
 +buildPythonPackage rec {
-+  pname = "stestr";
-+  version = "3.2.0";
++  pname = "debtcollector";
++  version = "2.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1i1b2z44ja8sbkqhaxyxc2xni6m9hky4x0254s0xdzfkyfyjqjgv";
++    sha256 = "0ab8ic9bk644i8134z044kpcf6pvawqf4rq4xgv1p11msbs82ybq";
 +  };
 +
 +  propagatedBuildInputs = [
-+    future
 +    pbr
-+    cliff
-+    subunit
-+    fixtures
-+    testtools
-+    pyyaml
-+    voluptuous
++    six
++    wrapt
 +  ];
 +
-+  checkInputs = [ pytestCheckHook ddt ];
-+  preCheck = ''
-+    export PATH=$out/bin:$PATH
-+    export HOME=$TMPDIR
++  checkInputs = [ stestr ];
++  checkPhase = ''
++    stestr run
 +  '';
-+  disabledTests = [
-+    # Broken test
-+    "test_empty_with_pretty_out"
-+  ];
-+  pythonImportsCheck = [ "stestr" ];
++  pythonImportsCheck = [ "debtcollector" ];
 +
 +  meta = with lib; {
-+    description = "A parallel Python test runner built around subunit";
-+    homepage = "https://stestr.readthedocs.io/en/latest/";
++    description = "A collection of deprecation patterns and strategies that help you collect your technical debt in a non-destructive manner";
++    homepage = "https://docs.openstack.org/debtcollector/latest/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ angustrau ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c22f05c298e..3e2b5c246f7f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27321,6 +27321,8 @@ with pkgs;
- 
-   stella = callPackage ../misc/emulators/stella { };
- 
-+  stestr = with python3Packages; toPythonApplication stestr;
-+
-   linuxstopmotion = libsForQt5.callPackage ../applications/video/linuxstopmotion { };
- 
-   sweethome3d = recurseIntoAttrs (
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3c39b78bdf1c..c85aedb4485e 100644
+index c85aedb4485e..dc2c5fab2bf2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8435,6 +8435,8 @@ in {
+@@ -1876,6 +1876,8 @@ in {
  
-   stem = callPackage ../development/python-modules/stem { };
+   debts = callPackage ../development/python-modules/debts { };
  
-+  stestr = callPackage ../development/python-modules/stestr { };
++  debtcollector = callPackage ../development/python-modules/debtcollector { };
 +
-   stevedore = callPackage ../development/python-modules/stevedore { };
+   debugpy = callPackage ../development/python-modules/debugpy { };
  
-   stm32loader = callPackage ../development/python-modules/stm32loader { };
+   decorator = callPackage ../development/python-modules/decorator { };
