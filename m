@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "j-hui" <j-hui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.26.0 -> 0.31.0
-Date: Mon, 16 Aug 2021 13:37:20 +0000
-Message-ID: <134240.merged.1629121040@nixpkgs.nixlore.dev>
-In-Reply-To: <134240@nixpkgs.nixlore.dev>
-References: <134240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] saleae-logic-2: init at 2.3.33
+Date: Mon, 16 Aug 2021 13:37:24 +0000
+Message-ID: <134284.rc689544781@nixpkgs.nixlore.dev>
+In-Reply-To: <134284.rc689535769@nixpkgs.nixlore.dev>
+References: <134284@nixpkgs.nixlore.dev> <134284.rc689535769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134240
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134284#discussion_r689544781
+X-GitHub-Login: j-hui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f389070f1bbc1e44ad27543f2e4e4aaf2afdaa3e.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4755,6 +4755,12 @@
+>      githubId = 40566146;
+>      name = "Jonas Braun";
+>    };
+> +  j-hui = {
+
+Thanks for the review! Should I force push the new commits?
