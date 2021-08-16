@@ -1,27 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fragments: init at 1.5
-Date: Mon, 16 Aug 2021 08:00:58 +0000
-Message-ID: <134007.rc689318104@nixpkgs.nixlore.dev>
-In-Reply-To: <134007.rc689069867@nixpkgs.nixlore.dev>
-References: <134007@nixpkgs.nixlore.dev> <134007.rc689069867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
+Date: Mon, 16 Aug 2021 08:06:31 +0000
+Message-ID: <133621.c899309919@nixpkgs.nixlore.dev>
+In-Reply-To: <133621@nixpkgs.nixlore.dev>
+References: <133621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134007#discussion_r689318104
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#issuecomment-899309919
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/apps/fragments/dependency-resolution.patch b/pkgs/desktops/gnome/apps/fragments/dependency-resolution.patch
-> @@ -0,0 +1,25 @@
-> [...]
-> ++++ b/meson.build
-> +@@ -32,10 +32,11 @@ transmission_dep = declare_dependency(
-> + 				meson.get_compiler('c').find_library('dht'),
-> + 				meson.get_compiler('c').find_library('natpmp'),
-> + 				meson.get_compiler('c').find_library('event'),
-> +-				meson.get_compiler('c').find_library('libcurl'),
-> +-				meson.get_compiler('c').find_library('libcrypto'),
-> ++				meson.get_compiler('c').find_library('libcurl', dirs: '@curl@/lib'),
-
-What did you try? The patch now says `find_library('libcurl')` instead of `find_library('curl')`. Similarly, it should be `find_library('z')`.
+Alright, did everything, so should be ready from my side.
+After merging this I will open up a draft PR where I will post the errors of updating to 2.0.6 and what happens without the mapKeys patch.
