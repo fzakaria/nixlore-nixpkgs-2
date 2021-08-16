@@ -1,17 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.google*: follow up to #133298
-Date: Mon, 16 Aug 2021 13:17:23 +0000
-Message-ID: <134309.c899502716@nixpkgs.nixlore.dev>
-In-Reply-To: <134309@nixpkgs.nixlore.dev>
-References: <134309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] premid: init at 2.3.2
+Date: Mon, 16 Aug 2021 13:17:24 +0000
+Message-ID: <134316.rc689528940@nixpkgs.nixlore.dev>
+In-Reply-To: <134316.patch.b03feaf837b6@nixpkgs.nixlore.dev>
+References: <134316@nixpkgs.nixlore.dev> <134316.patch.b03feaf837b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134309#issuecomment-899502716
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134316#discussion_r689528940
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> # Google fallout
+> diff --git a/pkgs/applications/misc/premid/default.nix b/pkgs/applications/misc/premid/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    libXdamage
+> +    libX11
+> +    libXScrnSaver
+> +    libXtst
+> +    libxcb
+> +    libxshmfence
+> +    mesa
+> +    nss
 
-What happened?
+Those are buildInputs including alsa-lib.
