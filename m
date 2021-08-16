@@ -1,78 +1,80 @@
 From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] python3Packages.keystoneauth1: init at 4.3.1
-Date: Mon, 16 Aug 2021 02:19:47 +0000
-Message-ID: <134282.patch.50fdfad362c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] python3Packages.openstacksdk: init at 0.58.0
+Date: Mon, 16 Aug 2021 02:19:48 +0000
+Message-ID: <134282.patch.044f8295c2bb@nixpkgs.nixlore.dev>
 In-Reply-To: <134282@nixpkgs.nixlore.dev>
 References: <134282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134282/commits/50fdfad362c566ed73925ad0abd23f72ff7762a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134282/commits/044f8295c2bb33460732fd7a39e5628fab81eb50
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/keystoneauth1/default.nix  | 39 +++++++++++++++++++
+ .../python-modules/openstacksdk/default.nix   | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/keystoneauth1/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openstacksdk/default.nix
 
-diff --git a/pkgs/development/python-modules/keystoneauth1/default.nix b/pkgs/development/python-modules/keystoneauth1/default.nix
+diff --git a/pkgs/development/python-modules/openstacksdk/default.nix b/pkgs/development/python-modules/openstacksdk/default.nix
 new file mode 100644
-index 000000000000..c67799ec6a60
+index 000000000000..8538d3e014ac
 --- /dev/null
-+++ b/pkgs/development/python-modules/keystoneauth1/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/openstacksdk/default.nix
+@@ -0,0 +1,41 @@
 +{ lib, buildPythonPackage, fetchPypi
-+, pbr, iso8601, requests, six, stevedore, os-service-types, requests-kerberos
-+, stestr, requests-mock, oslo-config, oslo-utils, lxml, hacking, betamax, oauthlib }:
++, pbr, pyyaml, appdirs, requestsexceptions, jsonpatch, os-service-types, keystoneauth1, munch, decorator, jmespath, iso8601, netifaces, dogpile_cache, cryptography, importlib-metadata }:
 +
 +buildPythonPackage rec {
-+  pname = "keystoneauth1";
-+  version = "4.3.1";
++  pname = "openstacksdk";
++  version = "0.58.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0r4ach6adh7z1kq9k378aii9mgn1kmg6iicvclqlyhnilqq58q4k";
++    sha256 = "0y520jd7nanjqp92ljs2w7x2j5ppxviwhb6j2d1131pn50bqsdnq";
 +  };
 +
 +  propagatedBuildInputs = [
 +    pbr
-+    iso8601
-+    requests
-+    six
-+    stevedore
++    pyyaml
++    appdirs
++    requestsexceptions
++    jsonpatch
 +    os-service-types
-+    requests-kerberos
-+    lxml
-+    oauthlib
-+    betamax
++    keystoneauth1
++    munch
++    decorator
++    jmespath
++    iso8601
++    netifaces
++    dogpile_cache
++    cryptography
++    importlib-metadata
 +  ];
 +
-+  checkInputs = [ stestr requests-mock oslo-config oslo-utils hacking ];
-+  checkPhase = ''
-+    stestr run
-+  '';
-+  pythonImportsCheck = [ "keystoneauth1" ];
++  # Of ~3800 tests, ~10 are flaky. Maybe at some point this will be fixed and we can enable checks
++  doCheck = false;
++  pythonImportsCheck = [ "openstack" ];
 +
 +  meta = with lib; {
-+    description = "Authentication Library for OpenStack Identity";
-+    homepage = "https://docs.openstack.org/keystoneauth/latest/";
++    description = "An SDK for building applications to work with OpenStack";
++    homepage = "https://docs.openstack.org/openstacksdk/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ angustrau ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b0a9e1f3f526..b9ce6a859a36 100644
+index b9ce6a859a36..a7e1c87650a1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3926,6 +3926,8 @@ in {
+@@ -5051,6 +5051,8 @@ in {
  
-   keystone-engine = callPackage ../development/python-modules/keystone-engine { };
+   opensimplex = callPackage ../development/python-modules/opensimplex { };
  
-+  keystoneauth1 = callPackage ../development/python-modules/keystoneauth1 { };
++  openstacksdk = callPackage ../development/python-modules/openstacksdk { };
 +
-   keyutils = callPackage ../development/python-modules/keyutils {
-     inherit (pkgs) keyutils;
-   };
+   opentimestamps = callPackage ../development/python-modules/opentimestamps { };
+ 
+   opentracing = callPackage ../development/python-modules/opentracing { };
