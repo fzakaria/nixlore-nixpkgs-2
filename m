@@ -1,15 +1,17 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "photonsphere-org" <photonsphere-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Audiocity: init at alpha
-Date: Thu, 12 Aug 2021 17:30:17 +0000
-Message-ID: <129484.closed.1628789417@nixpkgs.nixlore.dev>
-In-Reply-To: <129484@nixpkgs.nixlore.dev>
-References: <129484@nixpkgs.nixlore.dev>
+Subject: Re: anbox local-/bin/sh: git: not found
+Date: Mon, 16 Aug 2021 07:26:50 +0000
+Message-ID: <129118.c899286643@nixpkgs.nixlore.dev>
+In-Reply-To: <129118@nixpkgs.nixlore.dev>
+References: <129118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129484
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129118#issuecomment-899286643
+X-GitHub-Login: photonsphere-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Did you try with #125600?
+
+Sorry, apparently I missed your reply. Have only tried with nixos-21.05 stable.
