@@ -1,32 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
-Date: Mon, 16 Aug 2021 15:35:45 +0000
-Message-ID: <133621.rc689644250@nixpkgs.nixlore.dev>
-In-Reply-To: <133621.rc689452422@nixpkgs.nixlore.dev>
-References: <133621@nixpkgs.nixlore.dev> <133621.rc689452422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-fastly-exporter: init at v6.1.0
+Date: Mon, 16 Aug 2021 15:58:43 +0000
+Message-ID: <133726.rc689662681@nixpkgs.nixlore.dev>
+In-Reply-To: <133726.patch.2f669293bfb9@nixpkgs.nixlore.dev>
+References: <133726@nixpkgs.nixlore.dev> <133726.patch.2f669293bfb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689644250
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133726#discussion_r689662681
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1293,23 +1293,19 @@ self: super: {
-> [...]
->    }) (drv: {
-> -     # version in cabal file is invalid
-> -     version = "1.3.1-beta1";
-> -     # hasura needs VERSION env exported during build
-> -     preBuild = "export VERSION=1.3.1-beta1";
-> -  }));
-> +    patches = [ ./patches/graphql-engine-mapkeys.patch ];
-> +    isLibrary = false;
+> diff --git a/pkgs/servers/monitoring/prometheus/fastly-exporter.nix b/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule rec {
+> +  pname = "fastly-exporter";
+> +  version = "v6.1.0";
 
-Okay, this should work though:
-
-```diff
-- import           Data.HashMap.Strict as M
-+ import           Data.HashMap.Strict as M hiding (mapKeys)
+```suggestion
+  version = "6.1.0";
 ```
