@@ -1,34 +1,31 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omake: deprecate phases
-Date: Mon, 16 Aug 2021 20:27:04 +0000
-Message-ID: <134358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omake: deprecate phases
+Date: Mon, 16 Aug 2021 20:27:05 +0000
+Message-ID: <134358.patch.a8a8ce470009@nixpkgs.nixlore.dev>
+In-Reply-To: <134358@nixpkgs.nixlore.dev>
+References: <134358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134358/commits/a8a8ce470009b7df38dbd869b9796c6ce6ab4d35
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134358
-base-commit: abdd50773503660b1b08df6a5620a1caaf7195ea
+ pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix b/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
+index 5a4b55cc7fec..090794b33116 100644
+--- a/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
++++ b/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ ocaml ncurses ];
+ 
+-  phases = "unpackPhase patchPhase buildPhase";
++  dontInstall = true;
+   buildPhase = ''
+     make bootstrap
+     make PREFIX=$out all
