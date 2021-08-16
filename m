@@ -1,43 +1,112 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/32] haskellPackages: ghc 8.10.4 -> 8.10.6
-Date: Mon, 16 Aug 2021 12:53:49 +0000
-Message-ID: <134317@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/32] darwin.xattr: init at 61.60.1
+Date: Mon, 16 Aug 2021 12:53:50 +0000
+Message-ID: <134317.patch.283d62239753@nixpkgs.nixlore.dev>
+In-Reply-To: <134317@nixpkgs.nixlore.dev>
+References: <134317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134317/commits/283d622397539f196416657da9dc804a4ca89846
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are doing a set rebuild with ghc 8.10.6. I have not done a hackage bump so that we can easily see breakage.
-
 ---
+ pkgs/os-specific/darwin/xattr/default.nix | 73 +++++++++++++++++++++++
+ pkgs/top-level/darwin-packages.nix        |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/xattr/default.nix
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
-
-I will aim to merge this PR **by 2021-08-22**. If I can merge it earlier, there might be successor PRs in that time window. As part of our rotation @expipiplus1 will continue these merges from 2021-08-23 to 2021-09-06.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in
-[`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
----
-
-This is the follow-up to #133422.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/134317
-base-commit: 002cf7d42de8b421a3f664f7625afe6ec279be75
+diff --git a/pkgs/os-specific/darwin/xattr/default.nix b/pkgs/os-specific/darwin/xattr/default.nix
+new file mode 100644
+index 000000000000..1aa8b49e88aa
+--- /dev/null
++++ b/pkgs/os-specific/darwin/xattr/default.nix
+@@ -0,0 +1,73 @@
++{ lib
++, stdenv
++, fetchzip
++, buildPythonPackage
++, python
++, ed
++, unifdef
++}:
++
++buildPythonPackage rec {
++  pname = "xattr";
++  version = "61.60.1";
++
++  src = fetchzip rec {
++    url = "https://opensource.apple.com/tarballs/python_modules/python_modules-${version}.tar.gz";
++    sha256 = "19kydl7w4vpdi7zmfd5z9vjkq24jfk2cv4j0pppw69j06czhdwwi";
++  };
++
++  sourceRoot = "${src.name}/Modules/xattr-0.6.4";
++  format = "other";
++
++  nativeBuildInputs = [
++    ed
++    unifdef
++  ];
++
++  makeFlags = [
++    "OBJROOT=$(PWD)"
++    "DSTROOT=${placeholder "out"}"
++    "OSL=${placeholder "doc"}/share/xattr/OpenSourceLicenses"
++    "OSV=${placeholder "doc"}/share/xattr/OpenSourceVersions"
++  ];
++
++  # need to use `out` instead of `bin` since buildPythonPackage ignores the latter
++  outputs = [ "out" "doc" "python" ];
++
++  # We need to patch a reference to gnutar in an included Makefile
++  postUnpack = ''
++    chmod u+w $sourceRoot/..
++  '';
++
++  postPatch = ''
++    substituteInPlace ../Makefile.inc --replace gnutar tar
++    substituteInPlace Makefile --replace "/usr" ""
++  '';
++
++  preInstall = ''
++    # prevent setup.py from trying to download setuptools
++    sed -i xattr-*/setup.py -e '/ez_setup/d'
++
++    # create our custom target dirs we patch in
++    mkdir -p "$doc/share/xattr/"OpenSource{Licenses,Versions}
++    mkdir -p "$python/lib/${python.libPrefix}"
++  '';
++
++  # move python package to its own output to reduce clutter
++  postInstall = ''
++    mv "$out/lib/python" "$python/${python.sitePackages}"
++    rmdir "$out/lib"
++  '';
++
++  makeWrapperArgs = [
++    "--prefix" "PYTHONPATH" ":" "${placeholder "python"}/${python.sitePackages}"
++  ];
++
++  meta = with lib; {
++    description = "Display and manipulate extended attributes";
++    license = [ licenses.psfl licenses.mit ]; # see $doc/share/xattr/OpenSourceLicenses
++    maintainers = [ maintainers.sternenseemann ];
++    homepage = "https://opensource.apple.com/source/python_modules/";
++    platforms = lib.platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index a7f29d672611..2e031e27307a 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -156,6 +156,8 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+ 
+   usr-include = callPackage ../os-specific/darwin/usr-include { };
+ 
++  xattr = pkgs.python3Packages.callPackage ../os-specific/darwin/xattr { };
++
+   inherit (pkgs.callPackages ../os-specific/darwin/xcode { })
+     xcode_8_1 xcode_8_2
+     xcode_9_1 xcode_9_2 xcode_9_4 xcode_9_4_1
