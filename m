@@ -1,18 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: add global and per-dataset permissions options
-Date: Sun, 15 Aug 2021 23:35:32 +0000
-Message-ID: <133716.r730230769@nixpkgs.nixlore.dev>
-In-Reply-To: <133716@nixpkgs.nixlore.dev>
-References: <133716@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 105: ffmpeg-4.4: 1 advisory [5.5]
+Date: Mon, 16 Aug 2021 01:27:19 +0000
+Message-ID: <133952.c899153003@nixpkgs.nixlore.dev>
+In-Reply-To: <133952@nixpkgs.nixlore.dev>
+References: <133952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133716#pullrequestreview-730230769
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133952#issuecomment-899153003
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@misuzu, neither am I good at english, I've made just a few suggestions.
-Thanks for this work.
+https://github.com/NixOS/nixpkgs/pull/134274
