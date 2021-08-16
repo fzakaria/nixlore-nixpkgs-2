@@ -1,23 +1,27 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iTerm2: 3.4.0 -> 3.4.8
-Date: Mon, 16 Aug 2021 13:16:10 +0000
-Message-ID: <134283.rc689528015@nixpkgs.nixlore.dev>
-In-Reply-To: <134283.patch.d0399846920a@nixpkgs.nixlore.dev>
-References: <134283@nixpkgs.nixlore.dev> <134283.patch.d0399846920a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] premid: init at 2.3.2
+Date: Mon, 16 Aug 2021 13:17:10 +0000
+Message-ID: <134316.rc689528800@nixpkgs.nixlore.dev>
+In-Reply-To: <134316.patch.b03feaf837b6@nixpkgs.nixlore.dev>
+References: <134316@nixpkgs.nixlore.dev> <134316.patch.b03feaf837b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134283#discussion_r689528015
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134316#discussion_r689528800
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/iterm2/default.nix b/pkgs/applications/terminal-emulators/iterm2/default.nix
-> @@ -42,7 +48,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://www.iterm2.com/";
->      license = licenses.gpl2;
->      maintainers = with maintainers; [ tricktron ];
-> -    platforms = platforms.darwin;
-> +    platforms = [ "x86_64-darwin" ];
+> diff --git a/pkgs/applications/misc/premid/default.nix b/pkgs/applications/misc/premid/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +, libX11, libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext
+> +, libXfixes, libXi, libXrandr, libXrender, libXtst, libxcb, libxshmfence
+> +, mesa, nspr, nss, pango, systemd, libappindicator-gtk3, libdbusmenu
+> +}:
+> +
+> +let
+> +  name = "PreMiD";
+> +in stdenv.mkDerivation rec {
 
-Does this change prevent `iterm2` running on Apple silicon?
+Why do we need this variable?
