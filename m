@@ -1,17 +1,33 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 105: atomicparsley-20210124.204813.840499f: 2 advisories [9.8]
-Date: Mon, 16 Aug 2021 15:07:44 +0000
-Message-ID: <133947.c899587195@nixpkgs.nixlore.dev>
-In-Reply-To: <133947@nixpkgs.nixlore.dev>
-References: <133947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
+Date: Mon, 16 Aug 2021 15:10:12 +0000
+Message-ID: <133621.rc689623152@nixpkgs.nixlore.dev>
+In-Reply-To: <133621.rc689452422@nixpkgs.nixlore.dev>
+References: <133621@nixpkgs.nixlore.dev> <133621.rc689452422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133947#issuecomment-899587195
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689623152
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of this was fixed in `20210715.151551.e7ad03a` (via [d72ccf0](https://github.com/wez/atomicparsley/commit/d72ccf06c98259d7261e0f3ac4fd8717778782c1)) but there's another [bounds error fix](https://github.com/wez/atomicparsley/commit/d91c24cf27f9b17a6ede12aadf6bb15809a515df) that hasn't been released yet.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1293,23 +1293,19 @@ self: super: {
+> [...]
+>    }) (drv: {
+> -     # version in cabal file is invalid
+> -     version = "1.3.1-beta1";
+> -     # hasura needs VERSION env exported during build
+> -     preBuild = "export VERSION=1.3.1-beta1";
+> -  }));
+> +    patches = [ ./patches/graphql-engine-mapkeys.patch ];
+> +    isLibrary = false;
 
-I think we should add a patch to the derivation for `20210715.151551.e7ad03a` and then backport it to 21.05.  Does that sound reasonable?
+Then let's make it
+
+```diff
+- import           Data.HashMap.Strict as M
++ import qualified Data.HashMap.Strict as M
++ import           Data.HashMap.Strict (HashMap ())
+```
