@@ -1,20 +1,33 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mksquashfs uses $HOME
-Date: Mon, 16 Aug 2021 14:04:16 +0000
-Message-ID: <134327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy: 3.1.1 -> 3.2.0
+Date: Mon, 16 Aug 2021 14:05:35 +0000
+Message-ID: <134328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134327
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134328
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A [change](https://github.com/plougher/squashfs-tools/commit/2fb4a46aa36ec80ee90195cdc5f3b7f2bb7efe6e) to mksquashfs uses $HOME for a recovery file, causing failure in a Nix sandbox. Derivations should update to use `--no-recovery`.
+###### Motivation for this change
 
-- [ ] pkgs/build-support/snap/make-snap.nix
-- [ ] nixos/lib/make-squashfs.nix
-- [ ] others?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/134327
+GitHub: https://github.com/NixOS/nixpkgs/pull/134328
+base-commit: 13aa00156246eec1043c795a9cd3f09dac6928fa
