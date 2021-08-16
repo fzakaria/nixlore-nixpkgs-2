@@ -1,15 +1,24 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "faldor20" <faldor20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.pullImage: fix for skopeo 1.4.x
-Date: Mon, 16 Aug 2021 01:29:10 +0000
-Message-ID: <134071.c899154084@nixpkgs.nixlore.dev>
-In-Reply-To: <134071@nixpkgs.nixlore.dev>
-References: <134071@nixpkgs.nixlore.dev>
+Subject: Remnote
+Date: Mon, 16 Aug 2021 01:31:21 +0000
+Message-ID: <134279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134071#issuecomment-899154084
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134279
+X-GitHub-Login: faldor20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks so much for the quick fix to this!
+**Project description**
+Remnote is a linked note taking, outliner similar to roam research or logseq. It has a strong focus on spaced repetition and making flash cards.
+It is based on electron.
+**Metadata**
+
+* homepage URL:https://www.remnote.io
+* source URL:N/A
+* license: Proprietary 
+* platforms: unix, linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/134279
