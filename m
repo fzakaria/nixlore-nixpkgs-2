@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.twisted: 20.3.0 -> 21.7.0
-Date: Mon, 16 Aug 2021 13:20:02 +0000
-Message-ID: <132900.c899504657@nixpkgs.nixlore.dev>
-In-Reply-To: <132900@nixpkgs.nixlore.dev>
-References: <132900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tubes: init at 0.2.0
+Date: Mon, 16 Aug 2021 13:50:28 +0000
+Message-ID: <132944.c899527384@nixpkgs.nixlore.dev>
+In-Reply-To: <132944@nixpkgs.nixlore.dev>
+References: <132944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132900#issuecomment-899504657
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132944#issuecomment-899527384
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add yourself as a maintainer by adding an alphabetically sorted entry to `maintainers/maintainer-list.nix` and commit this change into a separate commit with the message ``maintainers: add NAME`` into this PR.
-
-Also your thrift commit does not follow the contributing guide.
+I folded this into https://github.com/NixOS/nixpkgs/pull/132900 since that is the motivation, updating multiple packages in one PR is apparently allowed, and it seems like it will be easier to keep all of the pieces in one place.  Thank you for suggesting this @risicle .
