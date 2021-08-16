@@ -1,37 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.slither-analyzer: 0.8.0 -> 0.8.1
-Date: Mon, 16 Aug 2021 22:17:56 +0000
-Message-ID: <134371.patch.6c496185e341@nixpkgs.nixlore.dev>
-In-Reply-To: <134371@nixpkgs.nixlore.dev>
-References: <134371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cmark: fix pkg-config file (and tests on darwin)
+Date: Mon, 16 Aug 2021 22:32:20 +0000
+Message-ID: <134372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134371/commits/6c496185e341da785af6983fdddc6c1dd7d576a3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134372
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slither-analyzer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-index a4f907a1aaed..a49c2a8b743b 100644
---- a/pkgs/development/python-modules/slither-analyzer/default.nix
-+++ b/pkgs/development/python-modules/slither-analyzer/default.nix
-@@ -14,12 +14,12 @@
- 
- buildPythonPackage rec {
-   pname = "slither-analyzer";
--  version = "0.8.0";
-+  version = "0.8.1";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0b8a2e2145daefd9443ffa43639608203532e78a858af99c4c52c2b128ca681f";
-+    sha256 = "sha256-5JgF53ip72bne8AlGf126FIIvXi+u7rovJmMSCcZjEQ=";
-   };
- 
-   nativeBuildInputs = [
+Wrong include/lib paths when cmark is searched with `pkg-config --cflags cmark`.
+
+###### Things done
+
+- Apply upstream patch commonmark/cmark#391 to fix `libcmark.pc`. Should be incorporated in next release.
+
+- Also make the tests run on Darwin, but that `preCheck` should not be needed once #22060 is fixed (someday?).
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134372
+base-commit: 57b6c8c5b280ac06e1005ba92592b5a213d96695
