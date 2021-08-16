@@ -1,29 +1,30 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "efim" <efim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hotspot: add rust demangling support (merge with next hotspot release)
-Date: Mon, 16 Aug 2021 13:45:05 +0000
-Message-ID: <133655.rc689550929@nixpkgs.nixlore.dev>
-In-Reply-To: <133655.rc689393568@nixpkgs.nixlore.dev>
-References: <133655@nixpkgs.nixlore.dev> <133655.rc689393568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wireguard maintenance (Summer of Nix issue 63)
+Date: Mon, 16 Aug 2021 13:45:14 +0000
+Message-ID: <133763.rc689551050@nixpkgs.nixlore.dev>
+In-Reply-To: <133763.rc688571492@nixpkgs.nixlore.dev>
+References: <133763@nixpkgs.nixlore.dev> <133763.rc688571492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133655#discussion_r689550929
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133763#discussion_r689551050
+X-GitHub-Login: efim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rustc-demangle/default.nix b/pkgs/development/libraries/rustc-demangle/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "sha256-elxclyuLmr3N66s+pR4/6OU98k1oXI2wKVJtzWPY8FI=";
-> +  };
-> +
-> +  cargoPatches = [
-> +    # a patch file to add/update Cargo.lock in the source code
-> +    ./add-Cargo.lock.patch
+> diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
+> @@ -2,17 +2,15 @@
+>  
+>  buildGoPackage rec {
 
-Even if it is common, writing down (or linking to) how it's done is still very beneficial for contributors.
+I meant to say that package was previously done with `buildGoPackage` and for that previous version `buildGoModule` also works.
 
-For example, as existing maintainer of `hotspot`, I wouldn't necessarily know how to update this new Rust dependency, so it might block me from doing future updates. A short explanation of how to do it immediately resolves that.
+But for newer version, I was only able make `buildGoPackage` to build correctly (after adding additional dependencies from `/tun/netstack/` subdirectory, that has it's own "go.mod" and failed the build with "imports not found"
+
+And `buildGoModule` for newer version doesn't seem to work, as I tried to integrate it after the initial comment
+
+tldr:
+keeping  `buildGoPackage` seems to work
+attempting to change to `buildGoModule` leads build problems that I don't understand yet
+
+(and I'll modify title to make it informative)
