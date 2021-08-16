@@ -1,35 +1,83 @@
-From: "l3gacyb3ta" <l3gacyb3ta@users.noreply.github.com>
+From: "Arcade Wise" <l3gacy.b3ta@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] gay: init at 1.2.8
-Date: Mon, 16 Aug 2021 23:41:45 +0000
-Message-ID: <134375@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] Create the gay package!
+Date: Mon, 16 Aug 2021 23:41:46 +0000
+Message-ID: <134375.patch.cfa411e491e7@nixpkgs.nixlore.dev>
+In-Reply-To: <134375@nixpkgs.nixlore.dev>
+References: <134375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375/commits/cfa411e491e7b7d0676d9b5c4c739eb573674f81
 X-GitHub-Login: l3gacyb3ta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I love this package, and it wasn't in nixpkgs, so noone else could install it :(
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134375
-base-commit: 57b6c8c5b280ac06e1005ba92592b5a213d96695
+ maintainers/maintainer-list.nix |  6 ++++++
+ pkgs/tools/misc/gay/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  4 ++++
+ 3 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/misc/gay/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9bf862302d6b..0a95064a8c75 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5917,6 +5917,12 @@
+     githubId = 72546287;
+     name = "L3af";
+   };
++  l3gacyb3ta = {
++    email = "arcade@omg.lol";
++    github = "l3gacyb3ta";
++    githubId = 58434499;
++    name = "Arcade Wise";
++  };
+   lach = {
+     email = "iam@lach.pw";
+     github = "CertainLach";
+diff --git a/pkgs/tools/misc/gay/default.nix b/pkgs/tools/misc/gay/default.nix
+new file mode 100644
+index 000000000000..b5d7f85c2638
+--- /dev/null
++++ b/pkgs/tools/misc/gay/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "gay";
++  version = "1.2.8";
++  
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "07ay0xjjjrm7qxz4c10s5mn2029rqq4m5ai26ypi5dh91al0g0pz";
++  };
++
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://github.com/ms-jpq/gay";
++    description = "Colour your text / terminal to be more gay.";
++    longDescription = ''
++      Colour your text / terminal to be more gay.
++      Gayer version of lolcat.
++    '';
++    license = licenses.publicDomain;
++    maintainers = with maintainers; [ l3gacyb3ta ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d6d2b4248ee..89d7a82d7f7c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1546,6 +1546,10 @@ with pkgs;
+ 
+   fxlinuxprintutil = callPackage ../tools/misc/fxlinuxprintutil { };
+ 
++  gay = callPackage ../tools/misc/gay {
++    inherit (python38Packages) buildPythonPackage fetchPypi;
++  };
++
+   genann = callPackage ../development/libraries/genann { };
+ 
+   genpass = callPackage ../tools/security/genpass {
