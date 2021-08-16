@@ -1,20 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wireguard maintenance (Summer of Nix issue 63)
-Date: Mon, 16 Aug 2021 14:20:14 +0000
-Message-ID: <133763.rc689580391@nixpkgs.nixlore.dev>
-In-Reply-To: <133763.rc688571492@nixpkgs.nixlore.dev>
-References: <133763@nixpkgs.nixlore.dev> <133763.rc688571492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Create embedded directory in pkgs/development/ and move embedded-dev-related software there
+Date: Mon, 16 Aug 2021 14:33:44 +0000
+Message-ID: <133653.merged.1629124424@nixpkgs.nixlore.dev>
+In-Reply-To: <133653@nixpkgs.nixlore.dev>
+References: <133653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133763#discussion_r689580391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133653
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
-> @@ -2,17 +2,15 @@
->  
->  buildGoPackage rec {
-
-Please keep in mind that vgo2nix is unmaintained and does not work for every package.
+Merged into master as 4c77edc6d1591064fa5e1ef8025dcfc455e792b7.
