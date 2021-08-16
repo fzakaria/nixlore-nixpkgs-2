@@ -1,27 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
-Date: Mon, 16 Aug 2021 17:27:44 +0000
-Message-ID: <133621.rc689724951@nixpkgs.nixlore.dev>
-In-Reply-To: <133621.rc689452422@nixpkgs.nixlore.dev>
-References: <133621@nixpkgs.nixlore.dev> <133621.rc689452422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/httpd: add virtualHosts.<name>.listenAddresses option
+Date: Mon, 16 Aug 2021 17:36:24 +0000
+Message-ID: <134008.rc689730577@nixpkgs.nixlore.dev>
+In-Reply-To: <134008.rc688988336@nixpkgs.nixlore.dev>
+References: <134008@nixpkgs.nixlore.dev> <134008.rc688988336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689724951
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134008#discussion_r689730577
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1293,23 +1293,19 @@ self: super: {
+> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+> @@ -36,10 +36,13 @@ let
 > [...]
->    }) (drv: {
-> -     # version in cabal file is invalid
-> -     version = "1.3.1-beta1";
-> -     # hasura needs VERSION env exported during build
-> -     preBuild = "export VERSION=1.3.1-beta1";
-> -  }));
-> +    patches = [ ./patches/graphql-engine-mapkeys.patch ];
-> +    isLibrary = false;
+>      if hostOpts.listen != [] then hostOpts.listen
+> -    else (
+> -      optional (hostOpts.onlySSL || hostOpts.addSSL || hostOpts.forceSSL) { ip = "*"; port = 443; ssl = true; } ++
+> -      optional (!hostOpts.onlySSL) { ip = "*"; port = 80; ssl = false; }
+> +    else flatten (
+> +      optional (hostOpts.onlySSL || hostOpts.addSSL || hostOpts.forceSSL) (map (addr: { ip = addr; port = 443; ssl = true; }) addrs) ++
+> +      optional (!hostOpts.onlySSL) (map (addr: { ip = addr; port = 80; ssl = false; }) addrs)
+>      );
 
-seems to be a haddock error, I will disable haddock for now
+I tested this out and without `flatten` a list of lists was produced... :thinking:
