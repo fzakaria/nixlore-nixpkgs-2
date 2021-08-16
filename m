@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "lugray" <lugray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] haskellPackages: update stackage and hackage
-Date: Mon, 16 Aug 2021 12:49:49 +0000
-Message-ID: <133422.merged.1629118189@nixpkgs.nixlore.dev>
-In-Reply-To: <133422@nixpkgs.nixlore.dev>
-References: <133422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl-1.0.2u: Add patch for darwin64-arm64
+Date: Mon, 16 Aug 2021 13:00:45 +0000
+Message-ID: <133415.c899490007@nixpkgs.nixlore.dev>
+In-Reply-To: <133415@nixpkgs.nixlore.dev>
+References: <133415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133422
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133415#issuecomment-899490007
+X-GitHub-Login: lugray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 266adb3397a003164c156045e58a691b7db08972.
+@domenkozar you merged a darwin fix in this file recently - is this something you could look at?
