@@ -1,27 +1,15 @@
-From: "tekeri" <tekeri@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: build missing bluetooth utilities
-Date: Mon, 16 Aug 2021 18:45:39 +0000
-Message-ID: <134126.rc689775283@nixpkgs.nixlore.dev>
-In-Reply-To: <134126.rc689057888@nixpkgs.nixlore.dev>
-References: <134126@nixpkgs.nixlore.dev> <134126.rc689057888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages: drop latest_hardened, introduce versioned attributes
+Date: Mon, 16 Aug 2021 18:48:32 +0000
+Message-ID: <134307.c899738215@nixpkgs.nixlore.dev>
+In-Reply-To: <134307@nixpkgs.nixlore.dev>
+References: <134307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134126#discussion_r689775283
-X-GitHub-Login: tekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134307#issuecomment-899738215
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-> @@ -73,10 +73,16 @@ in stdenv.mkDerivation rec {
-> [...]
-> -    "--enable-midi"
->      "--enable-nfc"
->      "--enable-sap"
->      "--enable-sixaxis"
-> +    "--enable-midi"
-> +    "--enable-btpclient"
-> +    "--enable-experimental"
-> +    "--enable-deprecated"
-
-also removed `--enable-admin` for making sure since it provides a plugin to the daemon.
+Rebased to resolve the merge conflict.
