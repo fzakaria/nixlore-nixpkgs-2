@@ -1,27 +1,24 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soupault: init at 3.1.0
-Date: Mon, 16 Aug 2021 15:25:56 +0000
-Message-ID: <134306.rc689636200@nixpkgs.nixlore.dev>
-In-Reply-To: <134306.rc689530424@nixpkgs.nixlore.dev>
-References: <134306@nixpkgs.nixlore.dev> <134306.rc689530424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.flowlogs_reader: 2.4.0 -> 3.1.0
+Date: Mon, 16 Aug 2021 15:26:07 +0000
+Message-ID: <134142.r730848390@nixpkgs.nixlore.dev>
+In-Reply-To: <134142@nixpkgs.nixlore.dev>
+References: <134142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134306#discussion_r689636200
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134142#pullrequestreview-730848390
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  useDune2 = true;
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/dmbaturin/soupault.git";
-> +    rev = "${version}";
-> +    sha256 = "sha256-SVNC2DbdciunSKTCmmX0SqaEXMe1DkVX4VJTqriI8Y4=";
-> +  };
+Approved.
 
-okay... i'll amend
+LGTM
+
+Result of nixpkgs-review pr 134142 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.flowlogs_reader
+- python39Packages.flowlogs_reader
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
