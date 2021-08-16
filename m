@@ -1,37 +1,47 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/smartdns: rewrite and simplify the systemd service
-Date: Mon, 16 Aug 2021 10:13:56 +0000
-Message-ID: <134305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/smartdns: rewrite and simplify the systemd service
+Date: Mon, 16 Aug 2021 10:13:57 +0000
+Message-ID: <134305.patch.be7cb53e1c32@nixpkgs.nixlore.dev>
+In-Reply-To: <134305@nixpkgs.nixlore.dev>
+References: <134305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134305/commits/be7cb53e1c321beefd129f5152c1148657b0344c
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The old, bundled systemd service requires /etc/smartdns/smartdns.conf and /etc/default/smartdns to be written and runs in fork mode when running in foreground is already supported. This new systemd service file solves all these issues.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-closes #134303
-cc @LEXUGE
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134305
-base-commit: a336bdd20987b683b8d4cbf90ea9adb6bced8caf
+ .../modules/services/networking/smartdns.nix  | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/networking/smartdns.nix b/nixos/modules/services/networking/smartdns.nix
+index f84c727f0343..fe34538dc9c9 100644
+--- a/nixos/modules/services/networking/smartdns.nix
++++ b/nixos/modules/services/networking/smartdns.nix
+@@ -52,11 +52,18 @@ in {
+   config = lib.mkIf cfg.enable {
+     services.smartdns.settings.bind = mkDefault ":${toString cfg.bindPort}";
+ 
+-    systemd.packages = [ pkgs.smartdns ];
+-    systemd.services.smartdns.wantedBy = [ "multi-user.target" ];
+-    systemd.services.smartdns.restartTriggers = [ confFile ];
+-    environment.etc."smartdns/smartdns.conf".source = confFile;
+-    environment.etc."default/smartdns".source =
+-      "${pkgs.smartdns}/etc/default/smartdns";
++    systemd.services.smartdns = {
++      wants = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      unitConfig = {
++        StartLimitBurst = 0;
++        StartLimitIntervalSec = 60;
++      };
++      serviceConfig = {
++        ExecStart = "${pkgs.smartdns}/bin/smartdns -f -c ${confFile}";
++        Restart = "always";
++        TimeoutStopSec = 5;
++      };
++    };
+   };
+ }
