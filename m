@@ -1,68 +1,30 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_lsd2dsl:_0.5.2_=E2=86=92_0.5.4?=
-Date: Mon, 16 Aug 2021 21:24:09 +0000
-Message-ID: <134364.patch.41e124f03360@nixpkgs.nixlore.dev>
-In-Reply-To: <134364@nixpkgs.nixlore.dev>
-References: <134364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-cluster: 0.14.0 -> 0.14.1
+Date: Mon, 16 Aug 2021 21:32:02 +0000
+Message-ID: <134342.c899832144@nixpkgs.nixlore.dev>
+In-Reply-To: <134342@nixpkgs.nixlore.dev>
+References: <134342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134364/commits/41e124f033605f242da9d8e684839095d85891a2
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134342#issuecomment-899832144
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/lsd2dsl/default.nix | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 134342` at 40a68ca8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/lsd2dsl/default.nix b/pkgs/applications/misc/lsd2dsl/default.nix
-index b30d652584f5..8c884305277a 100644
---- a/pkgs/applications/misc/lsd2dsl/default.nix
-+++ b/pkgs/applications/misc/lsd2dsl/default.nix
-@@ -1,23 +1,33 @@
--{ stdenv, mkDerivation, lib, fetchFromGitHub, cmake
-+{ lib, stdenv, mkDerivation, fetchFromGitHub
-+, makeDesktopItem, copyDesktopItems, cmake
- , boost, libvorbis, libsndfile, minizip, gtest, qtwebkit }:
- 
- mkDerivation rec {
-   pname = "lsd2dsl";
--  version = "0.5.2";
-+  version = "0.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "nongeneric";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0s0la6zkg584is93p4nj1ha3pbnvadq84zgsv8nym3r35n7k8czi";
-+    sha256 = "sha256-PLgfsVVrNBTxI4J0ukEOFRoBkbmB55/sLNn5KyiHeAc=";
-   };
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.isLinux copyDesktopItems;
- 
-   buildInputs = [ boost libvorbis libsndfile minizip gtest qtwebkit ];
- 
-   NIX_CFLAGS_COMPILE = "-Wno-error=unused-result -Wno-error=missing-braces";
- 
-+  desktopItems = lib.singleton (makeDesktopItem {
-+    name = "lsd2dsl";
-+    exec = "lsd2dsl-qtgui";
-+    desktopName = "lsd2dsl";
-+    genericName = "lsd2dsl";
-+    comment = meta.description;
-+    categories = "Dictionary;FileTools;Qt;";
-+  });
-+
-   installPhase = ''
-     install -Dm755 console/lsd2dsl gui/lsd2dsl-qtgui -t $out/bin
-   '' + lib.optionalString stdenv.isDarwin ''
-@@ -33,6 +43,6 @@ mkDerivation rec {
-     '';
-     license = licenses.mit;
-     maintainers = with maintainers; [ sikmir ];
--    platforms = with platforms; linux ++ darwin;
-+    platforms = platforms.unix;
-   };
- }
+  1 package failed to build:
+
+- ipfs-cluster <https://gist.github.com/4120129668b85b2bc51dc6f70c64b651>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 134342` at 40a68ca8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- ipfs-cluster
