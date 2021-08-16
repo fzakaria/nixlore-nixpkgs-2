@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Grace is a WYSIWYG 2D plotting tool for the X Window System and M*tif.
-Date: Mon, 16 Aug 2021 14:18:35 +0000
-Message-ID: <134067.rc689579098@nixpkgs.nixlore.dev>
+Date: Mon, 16 Aug 2021 14:18:52 +0000
+Message-ID: <134067.rc689579340@nixpkgs.nixlore.dev>
 In-Reply-To: <134067.patch.91a60cfdbf77@nixpkgs.nixlore.dev>
 References: <134067@nixpkgs.nixlore.dev> <134067.patch.91a60cfdbf77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134067#discussion_r689579098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134067#discussion_r689579340
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/graphics/grace/default.nix b/pkgs/tools/graphics/grace/default.nix
 > @@ -0,0 +1,69 @@
 > [...]
-> +    libXt
+> +  configureFlags = [
+> +    "--disable-debug"
+> +    "--with-bundled-t1lib=yes"
 > +  ];
 > +
-> +  enableParallelBuilding = true;
-> +
-> +  NIX_CFLAGS_COMPILE = [ "-Wno-format-security" ]
-> +    ++ lib.optionals stdenv.cc.isClang
-> +    [ "-Wno-implicit-function-declaration" "-O1" ];
+> +  preConfigure = ''
+> +    configureFlags="$configureFlags --enable-grace-home=$out"
+> +  '';
 
 ```suggestion
-    ++ lib.optionals stdenv.cc.isClang [ "-Wno-implicit-function-declaration" "-O1" ];
+  configureFlags = [ "--enable-grace-home=$out" ];
 ```
