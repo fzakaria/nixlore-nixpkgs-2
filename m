@@ -1,27 +1,29 @@
-From: "massimo-zaniboni" <massimo-zaniboni@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docs: Improved the installation instructions of the Pleroma service
-Date: Mon, 16 Aug 2021 18:04:38 +0000
-Message-ID: <134257.rc689748865@nixpkgs.nixlore.dev>
-In-Reply-To: <134257.rc689652618@nixpkgs.nixlore.dev>
-References: <134257@nixpkgs.nixlore.dev> <134257.rc689652618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: build missing bluetooth utilities
+Date: Mon, 16 Aug 2021 18:05:25 +0000
+Message-ID: <134126.rc689749316@nixpkgs.nixlore.dev>
+In-Reply-To: <134126.rc689057888@nixpkgs.nixlore.dev>
+References: <134126@nixpkgs.nixlore.dev> <134126.rc689057888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134257#discussion_r689748865
-X-GitHub-Login: massimo-zaniboni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134126#discussion_r689749316
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pleroma.xml b/nixos/modules/services/networking/pleroma.xml
-> @@ -4,129 +4,174 @@
+> diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+> @@ -73,10 +73,16 @@ in stdenv.mkDerivation rec {
 > [...]
-> +  </para>
-> + </section>
-> + <section xml:id="module-services-pleroma-nginx">
-> +  <title>Configuring Nginx</title>
-> +  <para>In this configuration, Pleroma is listening only on the local port 4000. Nginx can be configured as a Reverse Proxy, for forwarding requests from public ports to the Pleroma service. This is an example of configuration, using
-> +<link xlink:href="https://letsencrypt.org/">Let's Encrypt</link> for the TLS certificates
-> +<programlisting>
-> +security.acme = {
+> -    "--enable-midi"
+>      "--enable-nfc"
+>      "--enable-sap"
+>      "--enable-sixaxis"
+> +    "--enable-midi"
+> +    "--enable-btpclient"
+> +    "--enable-experimental"
+> +    "--enable-deprecated"
 
-I have no time to code and test the ``services.pleroma.nginx.enable = true;`` but inspired from your link and from the configuration I'm using in production, I improved the Nginx configuration. In particular ``etags`` is very important for caching images and similar content, and it is probably mandatory on a Pleroma server.
+>My motivation is to open unix pipe over the air using serial port profile and it seems currently there is no easy alternative tool (except --enable-deprecated).
+
+Well that's... frustrating. (Is there an upstream issue?). What about `--enable-experimental`? Does it really belong here?
