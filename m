@@ -1,33 +1,38 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_sfm:_0.2_=E2=86=92_0.3.1?=
-Date: Mon, 16 Aug 2021 19:29:18 +0000
-Message-ID: <134346@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_sfm:_0.2_=E2=86=92_0.3.1?=
+Date: Mon, 16 Aug 2021 19:29:19 +0000
+Message-ID: <134346.patch.75a35986bf07@nixpkgs.nixlore.dev>
+In-Reply-To: <134346@nixpkgs.nixlore.dev>
+References: <134346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134346/commits/75a35986bf0765852789d8869ecb26f2ad3ff70c
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://github.com/afify/sfm/compare/v0.2...v0.3.1)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134346
-base-commit: 56cb61762b887727badea72922715ac39a11a3c8
+ pkgs/applications/misc/sfm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/sfm/default.nix b/pkgs/applications/misc/sfm/default.nix
+index 1d9dc3811aae..355c5915db27 100644
+--- a/pkgs/applications/misc/sfm/default.nix
++++ b/pkgs/applications/misc/sfm/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sfm";
+-  version = "0.2";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "afify";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-DwXKrSqcebNI5N9REXyMV16W2kr72IH9+sKSVehc5zw=";
++    hash = "sha256-NmafUezwKK9bYPAWDNhegyjqkb4GY/i1WEtQ9puIaig=";
+   };
+ 
+   configFile = lib.optionalString (conf!=null) (writeText "config.def.h" conf);
