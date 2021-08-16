@@ -1,19 +1,35 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: better warning and error messages
-Date: Mon, 16 Aug 2021 10:35:01 +0000
-Message-ID: <134215.c899405530@nixpkgs.nixlore.dev>
-In-Reply-To: <134215@nixpkgs.nixlore.dev>
-References: <134215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages: drop latest_hardened, introduce versioned attributes
+Date: Mon, 16 Aug 2021 10:36:57 +0000
+Message-ID: <134307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134215#issuecomment-899405530
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134307
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. but I find it hard to imagine that there should be builds that rely on the existence of broken symlinks.
+###### Motivation for this change
 
-@Infinisil wrote this though https://github.com/NixOS/nix/pull/4790, which is for the builtin builder used by nix-env.
+See https://github.com/NixOS/nixpkgs/pull/133587 for context. Further details are in the commit messages.
 
-A symlink can become valid on a system when it has an absolute path. I am not aware of an instance of this.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134307
+base-commit: c6dc09c9e927f25357a0bf59f28a3e6cbb65e4a4
