@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: better warning and error messages
-Date: Mon, 16 Aug 2021 13:09:54 +0000
-Message-ID: <134215.c899496921@nixpkgs.nixlore.dev>
-In-Reply-To: <134215@nixpkgs.nixlore.dev>
-References: <134215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: remove udev-settle dependency
+Date: Mon, 16 Aug 2021 13:10:39 +0000
+Message-ID: <134302.c899497490@nixpkgs.nixlore.dev>
+In-Reply-To: <134302@nixpkgs.nixlore.dev>
+References: <134302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134215#issuecomment-899496921
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134302#issuecomment-899497490
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR looks good to me.
+@GrahamcOfBorg test gnome
