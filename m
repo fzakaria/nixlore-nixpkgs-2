@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypi-mirror: init at 4.0.6
-Date: Mon, 16 Aug 2021 07:18:14 +0000
-Message-ID: <134276.r730394425@nixpkgs.nixlore.dev>
-In-Reply-To: <134276@nixpkgs.nixlore.dev>
-References: <134276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] docs: Improved the installation instructions of the Pleroma service
+Date: Mon, 16 Aug 2021 07:20:14 +0000
+Message-ID: <134257.rc689292815@nixpkgs.nixlore.dev>
+In-Reply-To: <134257.patch.fc26a8135e71@nixpkgs.nixlore.dev>
+References: <134257@nixpkgs.nixlore.dev> <134257.patch.fc26a8135e71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134276#pullrequestreview-730394425
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134257#discussion_r689292815
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks more like a CLI tool than a module. How about adding it to `all-packages.nix` (e. g., `pypi-mirror = with python3.pkgs; toPythonApplication python-pypi-mirror;`)?
+> diff --git a/nixos/modules/services/networking/pleroma.xml b/nixos/modules/services/networking/pleroma.xml
+> @@ -4,129 +4,194 @@
+> [...]
+> +    config :pleroma, :media_proxy,
+> +      enabled: false,
+> +      redirect_on_failure: true
+> +
+> +    config :pleroma, Pleroma.Repo,
+> +      adapter: Ecto.Adapters.Postgres,
+> +      username: "pleroma",
+> +      password: "SECRET",
+
+Same. This should live in the path pointed by `secretConfigFile`, not in the store.
+
+You can have a loot at the config of the NixOS test to see an example https://github.com/NixOS/nixpkgs/blob/3ab8ce12c2db31268f579c11727d9c63cfee2eee/nixos/tests/pleroma.nix#L123
