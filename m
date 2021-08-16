@@ -1,24 +1,34 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: fix musl build
-Date: Mon, 16 Aug 2021 09:53:48 +0000
-Message-ID: <134293.rc689396311@nixpkgs.nixlore.dev>
-In-Reply-To: <134293.rc689305817@nixpkgs.nixlore.dev>
-References: <134293@nixpkgs.nixlore.dev> <134293.rc689305817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texmaker: 5.0.4 -> 5.1.0
+Date: Mon, 16 Aug 2021 09:55:20 +0000
+Message-ID: <134304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134293#discussion_r689396311
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134304
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
-> @@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ which ]
->      ++ lib.optionals stdenv.isDarwin [ fixDarwinDylibNames ];
->  
-> +  NIX_CFLAGS_COMPILE = lib.optional stdenv.hostPlatform.isMusl "-fPIC";
+###### Motivation for this change
+New version. Tested. GUI runs.
 
-Right, I remember now that we've hacked in building a dynamic library into lowdown some time ago (in 0ceadf99f221cf461efa9edb34424ff6ad375119, this was requested by nix upstream), thus it is not surprising that lowdown's configure system doesn't handle this case  correctly.
+###### Things done
 
-The best solution, I think, would be to amend `shared.patch` so that it adds `-fPIC` to `CFLAGS` in the `Makefile`, since that patch is already included conditionally at the right time.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134304
+base-commit: a336bdd20987b683b8d4cbf90ea9adb6bced8caf
