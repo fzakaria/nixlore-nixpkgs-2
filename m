@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages: drop latest_hardened, introduce versioned attributes
-Date: Mon, 16 Aug 2021 19:09:22 +0000
-Message-ID: <134307.merged.1629140962@nixpkgs.nixlore.dev>
-In-Reply-To: <134307@nixpkgs.nixlore.dev>
-References: <134307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catgirl: 1.9 -> 1.9a
+Date: Mon, 16 Aug 2021 19:11:13 +0000
+Message-ID: <134285.r731042861@nixpkgs.nixlore.dev>
+In-Reply-To: <134285@nixpkgs.nixlore.dev>
+References: <134285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134307
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134285#pullrequestreview-731042861
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6546f6a63a31d5a370d5b3005d074ecfb2fee013.
+Approved.
+
+Other than that LGTM, seems to work.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
