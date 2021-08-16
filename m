@@ -1,52 +1,44 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python39Packages.google-cloud-resource-manager: Add missing depedencies, fix imports
-Date: Mon, 16 Aug 2021 11:00:27 +0000
-Message-ID: <134309.patch.74de2167c404@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python39Packages.google-cloud-storage: Disable tests which require network
+Date: Mon, 16 Aug 2021 11:00:28 +0000
+Message-ID: <134309.patch.9c35ef5a23d5@nixpkgs.nixlore.dev>
 In-Reply-To: <134309@nixpkgs.nixlore.dev>
 References: <134309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134309/commits/74de2167c4044950908aa147c182544eb7148006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134309/commits/9c35ef5a23d54591dcf8d6634aba51fa6ddc4ce6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-resource-manager/default.nix            | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/google-cloud-storage/default.nix  | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-resource-manager/default.nix b/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-index 74c692d89060..8e7953384eaa 100644
---- a/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-@@ -4,6 +4,8 @@
- , pytestCheckHook
- , google-cloud-core
- , google-api-core
-+, grpc-google-iam-v1
-+, proto-plus
- , mock
- }:
+diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
+index c718849ba140..31d426907f98 100644
+--- a/pkgs/development/python-modules/google-cloud-storage/default.nix
++++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
+@@ -42,12 +42,18 @@ buildPythonPackage rec {
+     "post"
+     "test_build_api_url"
+     "test_ctor_mtls"
++    "test_hmac_key_crud"
++    "test_list_buckets"
+     "test_open"
++    "test_anonymous_client_access_to_public_bucket"
+   ];
  
-@@ -16,7 +18,7 @@ buildPythonPackage rec {
-     sha256 = "sha256-5njC5yO7NTU81i9vmJoe1RBYPS1fU/3K5tgH7twyT+I=";
-   };
+-  pytestFlagsArray = [
+-    "--ignore=tests/unit/test_bucket.py"
+-    "--ignore=tests/system/test_system.py"
++  disabledTestPaths = [
++    "tests/unit/test_bucket.py"
++    "tests/system/test_blob.py"
++    "tests/system/test_bucket.py"
++    "tests/system/test_fileio.py"
++    "tests/system/test_kms_integration.py"
+   ];
  
--  propagatedBuildInputs = [ google-api-core google-cloud-core ];
-+  propagatedBuildInputs = [ google-api-core google-cloud-core grpc-google-iam-v1 proto-plus ];
- 
-   checkInputs = [ mock pytestCheckHook ];
- 
-@@ -25,7 +27,10 @@ buildPythonPackage rec {
-     rm -r google
-   '';
- 
--  pythonImportsCheck = [ "google.cloud.resource_manager" ];
-+  pythonImportsCheck = [
-+    "google.cloud.resourcemanager"
-+    "google.cloud.resourcemanager_v3"
-+  ];
- 
-   meta = with lib; {
-     description = "Google Cloud Resource Manager API client library";
+   # prevent google directory from shadowing google imports
