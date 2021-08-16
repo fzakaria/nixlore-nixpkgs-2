@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 2021.8.6 -> 2021.8.7
-Date: Mon, 16 Aug 2021 11:46:05 +0000
-Message-ID: <134310.merged.1629114365@nixpkgs.nixlore.dev>
-In-Reply-To: <134310@nixpkgs.nixlore.dev>
-References: <134310@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_mypy:_0.812_=E2=86=92_0.910?=
+Date: Mon, 16 Aug 2021 11:47:07 +0000
+Message-ID: <134312.c899445656@nixpkgs.nixlore.dev>
+In-Reply-To: <134312@nixpkgs.nixlore.dev>
+References: <134312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134312#issuecomment-899445656
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01066edddd79d114313019e973125636a2bd79e0.
+Related: https://github.com/NixOS/nixpkgs/pull/130173
