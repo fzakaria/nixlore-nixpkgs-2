@@ -1,17 +1,27 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypi-mirror: init at 4.0.6
-Date: Mon, 16 Aug 2021 16:03:46 +0000
-Message-ID: <134276.c899628179@nixpkgs.nixlore.dev>
-In-Reply-To: <134276@nixpkgs.nixlore.dev>
-References: <134276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nzbget: add declarative configuration
+Date: Mon, 16 Aug 2021 16:06:13 +0000
+Message-ID: <134252.rc689668160@nixpkgs.nixlore.dev>
+In-Reply-To: <134252.rc689649299@nixpkgs.nixlore.dev>
+References: <134252@nixpkgs.nixlore.dev> <134252.rc689649299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134276#issuecomment-899628179
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134252#discussion_r689668160
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This looks more like a CLI tool than a module. How about adding it to `all-packages.nix` (e. g., `pypi-mirror = with python3.pkgs; toPythonApplication python-pypi-mirror;`)?
+> diff --git a/nixos/modules/services/misc/nzbget.nix b/nixos/modules/services/misc/nzbget.nix
+> @@ -64,10 +96,27 @@ in
+> [...]
+>        ];
+> -      preStart = ''
+> +      preStart = if cfg.declarativeConfig == null then ''
+>          if [ ! -f ${configFile} ]; then
+>            ${pkgs.coreutils}/bin/install -m 0700 ${pkg}/share/nzbget/nzbget.conf ${configFile}
+>          fi
+> +      '' else ''
+> +        set -u
 
-done
+I understand. I tried simply concatenating the config files first, but this did somehow not work, for example for `Server1.Name` the first occurence seems to matter unexpectedly and for other options the last. To remove duplicate options this should behave like NZBGet's config parser (see <https://github.com/nzbget/nzbget/blob/develop/daemon/main/Options.cpp#L1414>).
