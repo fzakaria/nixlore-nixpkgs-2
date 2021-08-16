@@ -1,21 +1,15 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openexr_3: init at 3.0.5
-Date: Mon, 16 Aug 2021 12:22:38 +0000
-Message-ID: <130150.c899467500@nixpkgs.nixlore.dev>
-In-Reply-To: <130150@nixpkgs.nixlore.dev>
-References: <130150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird: 78.13.0 -> 91.0 and use firefox expression
+Date: Mon, 16 Aug 2021 19:50:47 +0000
+Message-ID: <130116.c899775205@nixpkgs.nixlore.dev>
+In-Reply-To: <130116@nixpkgs.nixlore.dev>
+References: <130116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130150#issuecomment-899467500
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#issuecomment-899775205
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will break freeimage: https://src.fedoraproject.org/rpms/freeimage/commits/rawhide
-
-When I tried building freeimage on the branch, it tried building GCC and a whole lot of other things on my machine, so I cancelled the build.
-
-I'll try rebasing the patch on an older nixpkgs to potentially fix freeimage, but if you look at the breakage, it's things like headers moving around. This will likely break a lot of packages.
-
-We could potentially make an `openexr3-compat` derivation, that e.g. includes headers from both `openexr3` and `imath`.
+FYI Thunderbird 91.0 was added to 21.05 in this PR with the "another possibility" strategy: https://github.com/NixOS/nixpkgs/pull/134291
