@@ -1,51 +1,20 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypi-mirror: init at 4.0.6
-Date: Mon, 16 Aug 2021 09:18:46 +0000
-Message-ID: <134276.c899358603@nixpkgs.nixlore.dev>
-In-Reply-To: <134276@nixpkgs.nixlore.dev>
-References: <134276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] gitui: 0.15.0 -> 0.16.0
+Date: Mon, 16 Aug 2021 09:19:16 +0000
+Message-ID: <134299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134276#issuecomment-899358603
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134299
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134276` at 975dce04 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.05`, triggered by a label in #124942.
 
-  2 packages built successfully:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python38Packages.python-pypi-mirror
-- python39Packages.python-pypi-mirror
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/python-pypi-mirror/default.nix:21:0:
-```
-   |
-21 |     description = "A script to create a partial PyPI mirror";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 134276` at 6553ddde run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- pypi-mirror
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/tools/pypi-mirror/default.nix:19:0:
-```
-   |
-19 |     description = "A script to create a partial PyPI mirror";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134299
+base-commit: 5d89a1188eca6ca56c14baaf328c4e49bf8db749
