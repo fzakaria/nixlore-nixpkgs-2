@@ -1,55 +1,70 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve/fix "nix-prefetch-git --fetch-lfs"
-Date: Mon, 16 Aug 2021 06:18:40 +0000
-Message-ID: <134122.c899253593@nixpkgs.nixlore.dev>
-In-Reply-To: <134122@nixpkgs.nixlore.dev>
-References: <134122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.locationsharinglib: 4.1.6 -> 4.1.8
+Date: Mon, 16 Aug 2021 06:19:31 +0000
+Message-ID: <134263.c899253966@nixpkgs.nixlore.dev>
+In-Reply-To: <134263@nixpkgs.nixlore.dev>
+References: <134263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134122#issuecomment-899253593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134263#issuecomment-899253966
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134122` at 7692232a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134263` at 54dfcbf4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  14 packages built successfully:
+  2 packages built successfully:
 
-- bundix
-- cabal2nix
-- crate2nix
-- dep2nix
-- go2nix
-- haskellPackages.cabal2nix-unstable
-- haskellPackages.nvfetcher
-- haskellPackages.update-nix-fetchgit
-- nix-prefetch-git
-- nix-prefetch-scripts
-- nix-update-source
-- nvfetcher
-- update-nix-fetchgit
-- vgo2nix
+- python38Packages.locationsharinglib
+- python39Packages.locationsharinglib
 
   2 suggestions:
 
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-Package is missing a license.
-
-Near pkgs/tools/package-management/nix-prefetch-scripts/default.nix:22:5:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.272s’
+Near pkgs/development/python-modules/locationsharinglib/default.nix:56:0:
 ```
    |
-22 |     meta = with lib; {
-   |     ^
+56 |     description = "Python package to retrieve coordinates from a Google account";
+   | ^
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/package-management/nix-prefetch-scripts/default.nix:13:5:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.267s’
+Near pkgs/development/python-modules/locationsharinglib/default.nix:56:0:
 ```
    |
-13 |     installPhase = ''
-   |     ^
+56 |     description = "Python package to retrieve coordinates from a Google account";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 134263` at 54dfcbf4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.locationsharinglib
+- python39Packages.locationsharinglib
+
+  2 suggestions:
+
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.322s’
+Near pkgs/development/python-modules/locationsharinglib/default.nix:56:0:
+```
+   |
+56 |     description = "Python package to retrieve coordinates from a Google account";
+   | ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.314s’
+Near pkgs/development/python-modules/locationsharinglib/default.nix:56:0:
+```
+   |
+56 |     description = "Python package to retrieve coordinates from a Google account";
+   | ^
 ```
