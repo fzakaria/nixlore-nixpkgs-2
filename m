@@ -1,27 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "astrocbxy" <astrocbxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
-Date: Mon, 16 Aug 2021 19:04:11 +0000
-Message-ID: <133621.rc689786956@nixpkgs.nixlore.dev>
-In-Reply-To: <133621.rc689452422@nixpkgs.nixlore.dev>
-References: <133621@nixpkgs.nixlore.dev> <133621.rc689452422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnfc: 1.7.1 -> 1.8.0
+Date: Mon, 16 Aug 2021 19:05:34 +0000
+Message-ID: <133805.rc689787739@nixpkgs.nixlore.dev>
+In-Reply-To: <133805.rc688829119@nixpkgs.nixlore.dev>
+References: <133805@nixpkgs.nixlore.dev> <133805.rc688829119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689786956
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133805#discussion_r689787739
+X-GitHub-Login: astrocbxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1293,23 +1293,19 @@ self: super: {
-> [...]
->    }) (drv: {
-> -     # version in cabal file is invalid
-> -     version = "1.3.1-beta1";
-> -     # hasura needs VERSION env exported during build
-> -     preBuild = "export VERSION=1.3.1-beta1";
-> -  }));
-> +    patches = [ ./patches/graphql-engine-mapkeys.patch ];
-> +    isLibrary = false;
+> diff --git a/pkgs/development/libraries/libnfc/default.nix b/pkgs/development/libraries/libnfc/default.nix
+> @@ -2,11 +2,11 @@
+>  
+>  stdenv.mkDerivation {
 
-Sounds sensible, no clue what upstream is doing…
+i solved it with let, in. Which is hopefully also okay.
