@@ -1,32 +1,28 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "mschuwalow" <mschuwalow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn2nix: deprecate phases
-Date: Mon, 16 Aug 2021 20:38:05 +0000
-Message-ID: <134359.patch.43b5d5ae706e@nixpkgs.nixlore.dev>
-In-Reply-To: <134359@nixpkgs.nixlore.dev>
-References: <134359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: update version + bugfixes
+Date: Mon, 16 Aug 2021 20:39:26 +0000
+Message-ID: <134289.rc689844011@nixpkgs.nixlore.dev>
+In-Reply-To: <134289.patch.cb41c9c23e15@nixpkgs.nixlore.dev>
+References: <134289@nixpkgs.nixlore.dev> <134289.patch.cb41c9c23e15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134359/commits/43b5d5ae706eef13201d60614f409cf907768f73
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134289#discussion_r689844011
+X-GitHub-Login: mschuwalow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
+> @@ -64,6 +69,8 @@ python3Packages.buildPythonApplication rec {
+>      substituteInPlace src/runner.py \
+>        --replace " {runner}" " ${steam-run-native}/bin/steam-run {runner}" \
+>        --replace " {dxvk_setup}" " ${steam-run-native}/bin/steam-run {dxvk_setup}"
+> +      substituteInPlace src/runner_utilities.py \
+> +        --replace " {runner}" " ${steam-run-native}/bin/steam-run {runner}" \
 
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-index 24ef1e85751e..0822e1ee6398 100644
---- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-+++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-@@ -105,7 +105,8 @@ in rec {
- 
-     in stdenv.mkDerivation {
-       inherit preBuild postBuild name;
--      phases = ["configurePhase" "buildPhase"];
-+      dontUnpack = true;
-+      dontInstall = true;
-       buildInputs = [ yarn nodejs git ] ++ extraBuildInputs;
- 
-       configurePhase = ''
+```suggestion
+      --replace " {runner}" " ${steam-run}/bin/steam-run {runner}" \
+      --replace " {dxvk_setup}" " ${steam-run}/bin/steam-run {dxvk_setup}"
+      substituteInPlace src/runner_utilities.py \
+        --replace " {runner}" " ${steam-run}/bin/steam-run {runner}" \
+```
