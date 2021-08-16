@@ -1,65 +1,45 @@
 From: "nicoo" <nicoo@debian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] types-toml: Init at 0.1.5
-Date: Mon, 16 Aug 2021 11:44:51 +0000
-Message-ID: <134312.patch.021ae69219b7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_mypy:_0.812_=E2=86=92_0.910?=
+Date: Mon, 16 Aug 2021 11:44:52 +0000
+Message-ID: <134312.patch.cb513bf91201@nixpkgs.nixlore.dev>
 In-Reply-To: <134312@nixpkgs.nixlore.dev>
 References: <134312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134312/commits/021ae69219b72261599f0e05b48004634e29878c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134312/commits/cb513bf91201375eefdae83c1add16dbc1203a25
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/types-toml/default.nix     | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-toml/default.nix
+ pkgs/development/python-modules/mypy/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-toml/default.nix b/pkgs/development/python-modules/types-toml/default.nix
-new file mode 100644
-index 000000000000..d90ab2766476
---- /dev/null
-+++ b/pkgs/development/python-modules/types-toml/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "types-toml";
-+  version = "0.1.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0nfwymw2pmc88w524ypamc62nwqfky75cqqc6vj08m145kwisppw";
-+  };
-+
-+  # Modules doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "toml-stubs" ];
-+
-+  meta = with lib; {
-+    description = "Typing stubs for toml";
-+    homepage = "https://github.com/python/typeshed";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ nicoo ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3c39b78bdf1c..240a132a4388 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8966,6 +8966,8 @@ in {
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index dbbcb30ffcec..6439532fcd34 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -1,18 +1,19 @@
+ { lib, stdenv, fetchPypi, buildPythonPackage, typed-ast, psutil, isPy3k
+ , mypy-extensions
+ , typing-extensions
++, toml, types-toml
+ }:
+ buildPythonPackage rec {
+   pname = "mypy";
+-  version = "0.812";
++  version = "0.910";
+   disabled = !isPy3k;
  
-   types-requests = callPackage ../development/python-modules/types-requests { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "069i9qnfanp7dn8df1vspnqb0flvsszzn22v00vj08nzlnd061yd";
++    sha256 = "0l31s5pr3j4xkqg44ac2q6s30srp7f3mlxzi32i33jvk4hq9hh3h";
+   };
  
-+  types-toml = callPackage ../development/python-modules/types-toml { };
-+
-   typesentry = callPackage ../development/python-modules/typesentry { };
+-  propagatedBuildInputs = [ typed-ast psutil mypy-extensions typing-extensions ];
++  propagatedBuildInputs = [ typed-ast psutil mypy-extensions typing-extensions toml types-toml ];
  
-   typesystem = callPackage ../development/python-modules/typesystem { };
+   # Tests not included in pip package.
+   doCheck = false;
