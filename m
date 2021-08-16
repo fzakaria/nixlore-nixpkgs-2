@@ -1,35 +1,88 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] collectd: clean up building with custom plugins
-Date: Mon, 16 Aug 2021 20:02:05 +0000
-Message-ID: <134352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] collectd: add dependencies for plugins notify_email, openldap, openipmi, xencpu
+Date: Mon, 16 Aug 2021 20:02:06 +0000
+Message-ID: <134352.patch.b102c5f715ff@nixpkgs.nixlore.dev>
+In-Reply-To: <134352@nixpkgs.nixlore.dev>
+References: <134352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134352/commits/b102c5f715ff3e92552a3a26ef4840546b49a88e
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Just refreshing and cleaning up the customizability of collectd that I introduced in #71406.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134352
-base-commit: 88226ea038e538e09c272a7c56ba73c3f5eed57f
+ pkgs/tools/system/collectd/plugins.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/collectd/plugins.nix b/pkgs/tools/system/collectd/plugins.nix
+index dd578cd6393b..edda0e8fadfb 100644
+--- a/pkgs/tools/system/collectd/plugins.nix
++++ b/pkgs/tools/system/collectd/plugins.nix
+@@ -6,6 +6,7 @@
+ , jdk
+ , libatasmart
+ , libdbi
++, libesmtp
+ , libgcrypt
+ , libmemcached, cyrus_sasl
+ , libmodbus
+@@ -19,12 +20,14 @@
+ , libvirt
+ , libxml2
+ , libapparmor, libcap_ng, numactl
+-, lvm2
+ , lua
++, lvm2
+ , lm_sensors
+ , mongoc
+ , mosquitto
+ , net-snmp
++, openldap
++, openipmi
+ , perl
+ , postgresql
+ , protobufc
+@@ -35,6 +38,7 @@
+ , rrdtool
+ , udev
+ , varnish
++, xen
+ , yajl
+ # Defaults to `null` for all supported plugins,
+ # list of plugin names for a custom build
+@@ -122,7 +126,9 @@ let
+     intel_rdt = {};
+     interface = {};
+     ipc = {};
+-    ipmi = {};
++    ipmi = {
++      buildInputs = [ openipmi ];
++    };
+     iptables = {
+       buildInputs = [
+         libpcap
+@@ -200,6 +206,12 @@ let
+     openldap = {};
+     openvpn = {};
+     oracle = {};
++    notify_email = {
++      buildInputs = [ libesmtp ];
++    };
++    openldap = {
++      buildInputs = [ openldap ];
++    };
+     ovs_events = {
+       buildInputs = [ yajl ];
+     };
+@@ -318,6 +330,9 @@ let
+     zfs_arc = {};
+     zone = {};
+     zookeeper = {};
++    xencpu = {
++      buildInputs = [ xen ];
++    };
+   };
+ 
+   configureFlags =
