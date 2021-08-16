@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
-Date: Mon, 16 Aug 2021 11:25:06 +0000
-Message-ID: <133621.rc689452422@nixpkgs.nixlore.dev>
-In-Reply-To: <133621.patch.d07be4c5cb9c@nixpkgs.nixlore.dev>
-References: <133621@nixpkgs.nixlore.dev> <133621.patch.d07be4c5cb9c@nixpkgs.nixlore.dev>
+Date: Mon, 16 Aug 2021 11:34:20 +0000
+Message-ID: <133621.rc689457915@nixpkgs.nixlore.dev>
+In-Reply-To: <133621.rc689452422@nixpkgs.nixlore.dev>
+References: <133621@nixpkgs.nixlore.dev> <133621.rc689452422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689452422
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689457915
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    patches = [ ./patches/graphql-engine-mapkeys.patch ];
 > +    isLibrary = false;
 
-Maybe add a note here why this is needed? I was a bit confused looking at the code, but given that graphlql-engine is a server this shouldn't matter much.
+why the `isLibrary = false` ? actually I don't know, it just fails if I have it enabled
