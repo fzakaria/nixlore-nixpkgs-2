@@ -1,25 +1,15 @@
-From: "tekeri" <tekeri@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: custom policy setup via config.firefox.policies
-Date: Mon, 16 Aug 2021 17:25:26 +0000
-Message-ID: <134125.rc689723469@nixpkgs.nixlore.dev>
-In-Reply-To: <134125.rc689055002@nixpkgs.nixlore.dev>
-References: <134125@nixpkgs.nixlore.dev> <134125.rc689055002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] haskellPackages: ghc 8.10.4 -> 8.10.6
+Date: Mon, 16 Aug 2021 17:29:10 +0000
+Message-ID: <134317.c899686940@nixpkgs.nixlore.dev>
+In-Reply-To: <134317@nixpkgs.nixlore.dev>
+References: <134317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134125#discussion_r689723469
-X-GitHub-Login: tekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134317#issuecomment-899686940
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-> @@ -72,7 +72,7 @@ let
->  
->    policies = {
->      DisableAppUpdate = true;
-> -  };
-> +  } // config.firefox.policies or {};
->  
->    policiesJson = writeText "no-update-firefox-policy.json" (builtins.toJSON { inherit policies; });
-
-indeed
+Will support aarch64-darwin?
