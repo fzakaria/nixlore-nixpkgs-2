@@ -1,34 +1,40 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] replace-secret: deprecate phases
-Date: Mon, 16 Aug 2021 20:16:25 +0000
-Message-ID: <134356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] replace-secret: deprecate phases
+Date: Mon, 16 Aug 2021 20:16:26 +0000
+Message-ID: <134356.patch.454c6dee5e6d@nixpkgs.nixlore.dev>
+In-Reply-To: <134356@nixpkgs.nixlore.dev>
+References: <134356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134356/commits/454c6dee5e6d7a48208e073d18e990c9c48896f1
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134356
-base-commit: 8264d66afc2619b83dc422881b7cf51904457d98
+ pkgs/build-support/replace-secret/replace-secret.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/replace-secret/replace-secret.nix b/pkgs/build-support/replace-secret/replace-secret.nix
+index e04d1aed5f70..4881ba25f5d2 100644
+--- a/pkgs/build-support/replace-secret/replace-secret.nix
++++ b/pkgs/build-support/replace-secret/replace-secret.nix
+@@ -3,13 +3,14 @@
+ stdenv.mkDerivation {
+   name = "replace-secret";
+   buildInputs = [ python3 ];
+-  phases = [ "installPhase" "checkPhase" ];
++  dontUnpack = true;
+   installPhase = ''
++    runHook preInstall
+     install -D ${./replace-secret.py} $out/bin/replace-secret
+     patchShebangs $out
++    runHook postInstall
+   '';
+-  doCheck = true;
+-  checkPhase = ''
++  installCheckPhase = ''
+     install -m 0600 ${./test/input_file} long_test
+     $out/bin/replace-secret "replace this" ${./test/passwd} long_test
+     $out/bin/replace-secret "and this" ${./test/rsa} long_test
