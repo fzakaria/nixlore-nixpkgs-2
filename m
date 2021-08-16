@@ -1,80 +1,76 @@
 From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] python3Packages.openstacksdk: init at 0.58.0
-Date: Mon, 16 Aug 2021 02:19:48 +0000
-Message-ID: <134282.patch.044f8295c2bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] python3Packages.osc-lib: init at 2.4.1
+Date: Mon, 16 Aug 2021 02:19:49 +0000
+Message-ID: <134282.patch.058092fe13cb@nixpkgs.nixlore.dev>
 In-Reply-To: <134282@nixpkgs.nixlore.dev>
 References: <134282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134282/commits/044f8295c2bb33460732fd7a39e5628fab81eb50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134282/commits/058092fe13cbacd28bf7e15e15739ccdfa16ae5a
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/openstacksdk/default.nix   | 41 +++++++++++++++++++
+ .../python-modules/osc-lib/default.nix        | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/openstacksdk/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/osc-lib/default.nix
 
-diff --git a/pkgs/development/python-modules/openstacksdk/default.nix b/pkgs/development/python-modules/openstacksdk/default.nix
+diff --git a/pkgs/development/python-modules/osc-lib/default.nix b/pkgs/development/python-modules/osc-lib/default.nix
 new file mode 100644
-index 000000000000..8538d3e014ac
+index 000000000000..37fbc7b60718
 --- /dev/null
-+++ b/pkgs/development/python-modules/openstacksdk/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/osc-lib/default.nix
+@@ -0,0 +1,37 @@
 +{ lib, buildPythonPackage, fetchPypi
-+, pbr, pyyaml, appdirs, requestsexceptions, jsonpatch, os-service-types, keystoneauth1, munch, decorator, jmespath, iso8601, netifaces, dogpile_cache, cryptography, importlib-metadata }:
++, pbr, cliff, keystoneauth1, openstacksdk, oslo-i18n, oslo-utils, simplejson, stevedore
++, stestr, requests-mock }:
 +
 +buildPythonPackage rec {
-+  pname = "openstacksdk";
-+  version = "0.58.0";
++  pname = "osc-lib";
++  version = "2.4.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0y520jd7nanjqp92ljs2w7x2j5ppxviwhb6j2d1131pn50bqsdnq";
++    sha256 = "1ianpk32vwdllpbk4zhfifqb5b064cbmia2hm02lcrh2m76z0zi5";
 +  };
 +
 +  propagatedBuildInputs = [
 +    pbr
-+    pyyaml
-+    appdirs
-+    requestsexceptions
-+    jsonpatch
-+    os-service-types
++    cliff
 +    keystoneauth1
-+    munch
-+    decorator
-+    jmespath
-+    iso8601
-+    netifaces
-+    dogpile_cache
-+    cryptography
-+    importlib-metadata
++    openstacksdk
++    oslo-i18n
++    oslo-utils
++    simplejson
++    stevedore
 +  ];
 +
-+  # Of ~3800 tests, ~10 are flaky. Maybe at some point this will be fixed and we can enable checks
-+  doCheck = false;
-+  pythonImportsCheck = [ "openstack" ];
++  checkInputs = [ stestr requests-mock ];
++  checkPhase = ''
++    stestr run
++  '';
++  pythonImportsCheck = [ "osc_lib" ];
 +
 +  meta = with lib; {
-+    description = "An SDK for building applications to work with OpenStack";
-+    homepage = "https://docs.openstack.org/openstacksdk/";
++    description = "OpenStackClient Library";
++    homepage = "https://docs.openstack.org/osc-lib/latest/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ angustrau ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9ce6a859a36..a7e1c87650a1 100644
+index a7e1c87650a1..1fff6c171d7f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5051,6 +5051,8 @@ in {
+@@ -5094,6 +5094,8 @@ in {
  
-   opensimplex = callPackage ../development/python-modules/opensimplex { };
+   osc = callPackage ../development/python-modules/osc { };
  
-+  openstacksdk = callPackage ../development/python-modules/openstacksdk { };
++  osc-lib = callPackage ../development/python-modules/osc-lib { };
 +
-   opentimestamps = callPackage ../development/python-modules/opentimestamps { };
+   oscrypto = callPackage ../development/python-modules/oscrypto { };
  
-   opentracing = callPackage ../development/python-modules/opentracing { };
+   oset = callPackage ../development/python-modules/oset { };
