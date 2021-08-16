@@ -1,92 +1,36 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mpg123: Refactor
-Date: Mon, 16 Aug 2021 19:39:00 +0000
-Message-ID: <134349.patch.8f4c7af8aa7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mpg123: 1.26.5 -> 1.28.2
+Date: Mon, 16 Aug 2021 19:39:01 +0000
+Message-ID: <134349.patch.beb286364694@nixpkgs.nixlore.dev>
 In-Reply-To: <134349@nixpkgs.nixlore.dev>
 References: <134349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134349/commits/8f4c7af8aa7b47dabeb3cccd30bf1ff51f1127b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134349/commits/beb28636469416bd5dffaf3e42ac84c6a8261307
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Adds support for more audio APIs
-* Explicitly requires APIs for sane order of preference
-* Enables parallel building
 ---
- pkgs/applications/audio/mpg123/default.nix | 35 +++++++++++++++++-----
- pkgs/top-level/all-packages.nix            |  1 +
- 2 files changed, 28 insertions(+), 8 deletions(-)
+ pkgs/applications/audio/mpg123/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-index 09a588857e33..1023c9ab2b46 100644
+index 1023c9ab2b46..6f55a82e13b8 100644
 --- a/pkgs/applications/audio/mpg123/default.nix
 +++ b/pkgs/applications/audio/mpg123/default.nix
-@@ -1,10 +1,18 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchurl
- , makeWrapper
-+, pkg-config
-+, perl
-+, withAlsa ? stdenv.hostPlatform.isLinux
- , alsa-lib
-+, withPulse ? stdenv.hostPlatform.isLinux
-+, libpulseaudio
-+, withCoreAudio ? stdenv.hostPlatform.isDarwin
- , AudioUnit
- , AudioToolbox
--, perl
-+, withJack ? stdenv.hostPlatform.isUnix
-+, jack
- , withConplay ? !stdenv.hostPlatform.isWindows
- }:
+@@ -18,11 +18,11 @@
  
-@@ -19,15 +27,26 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "mpg123";
+-  version = "1.26.5";
++  version = "1.28.2";
  
-   outputs = [ "out" ] ++ lib.optionals withConplay [ "conplay" ];
- 
--  nativeBuildInputs = lib.optionals withConplay [ makeWrapper ];
-+  nativeBuildInputs = lib.optionals withConplay [ makeWrapper ]
-+    ++ lib.optionals (withPulse || withJack) [ pkg-config ];
- 
-   buildInputs = lib.optionals withConplay [ perl ]
--    ++ lib.optionals (stdenv.hostPlatform.isLinux) [ alsa-lib ]
--    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ AudioUnit AudioToolbox ];
-+    ++ lib.optionals withAlsa [ alsa-lib ]
-+    ++ lib.optionals withPulse [ libpulseaudio ]
-+    ++ lib.optionals withCoreAudio [ AudioUnit AudioToolbox ]
-+    ++ lib.optionals withJack [ jack ];
-+
-+  configureFlags = [
-+    "--with-audio=${lib.strings.concatStringsSep "," (
-+      lib.optional withJack "jack"
-+      ++ lib.optional withPulse "pulse"
-+      ++ lib.optional withAlsa "alsa"
-+      ++ lib.optional withCoreAudio "coreaudio"
-+      ++ [ "dummy" ]
-+    )}"
-+  ] ++ lib.optional (stdenv.hostPlatform ? mpg123) "--with-cpu=${stdenv.hostPlatform.mpg123.cpu}";
- 
--  configureFlags = lib.optional
--    (stdenv.hostPlatform ? mpg123)
--    "--with-cpu=${stdenv.hostPlatform.mpg123.cpu}";
-+  enableParallelBuilding = true;
- 
-   postInstall = lib.optionalString withConplay ''
-     mkdir -p $conplay/bin
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 30bdd91c4387..4b5af8d26f62 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26075,6 +26075,7 @@ with pkgs;
- 
-   mpg123 = callPackage ../applications/audio/mpg123 {
-     inherit (darwin.apple_sdk.frameworks) AudioUnit AudioToolbox;
-+    jack = libjack2;
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-UCqX4Nk1vn432YczgCHY8wG641wohPKoPVnEtSRm7wY=";
++    sha256 = "006v44nz4nkpgvxz1k2vbbrfpa2m47hyydscs0wf3iysiyvd9vvy";
    };
  
-   mpg321 = callPackage ../applications/audio/mpg321 { };
+   outputs = [ "out" ] ++ lib.optionals withConplay [ "conplay" ];
