@@ -1,24 +1,68 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.doc8: 0.8.1 -> 0.9.0
-Date: Mon, 16 Aug 2021 15:24:02 +0000
-Message-ID: <134120.r730846134@nixpkgs.nixlore.dev>
-In-Reply-To: <134120@nixpkgs.nixlore.dev>
-References: <134120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update package set
+Date: Mon, 16 Aug 2021 15:24:19 +0000
+Message-ID: <134325.c899599866@nixpkgs.nixlore.dev>
+In-Reply-To: <134325@nixpkgs.nixlore.dev>
+References: <134325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134120#pullrequestreview-730846134
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134325#issuecomment-899599866
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 134325` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package blacklisted:
 
-Result of nixpkgs-review pr 134120 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- tests.nixos-functions.nixos-test
 
-- python38Packages.doc8
-- python39Packages.doc8
+  2 packages failed to build:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- nixos-install-tools
+- timedoctor
+
+  41 packages built:
+
+- balanceofsatoshis
+- castnow
+- create-cycle-app
+- deltachat-desktop
+- emojione
+- epgstation
+- fast-cli
+- flood
+- gtop
+- hyperspace-cli
+- image_optim
+- iosevka
+- joplin
+- lumo
+- mirakurun
+- mx-puppet-discord
+- n8n
+- netlify-cli
+- parity-ui
+- pm2
+- postcss-cli
+- pyright
+- redoc-cli
+- slack
+- teams
+- teleprompter
+- thelounge
+- vimPlugins.coc-diagnostic
+- vimPlugins.coc-go
+- vimPlugins.coc-metals
+- vimPlugins.coc-prettier
+- vimPlugins.coc-pyright
+- vimPlugins.coc-rust-analyzer
+- vimPlugins.coc-snippets
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-vetur
+- vscode-extensions.matklad.rust-analyzer
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.vadimcn.vscode-lldb
+- wasm-text-gen
+- zx
