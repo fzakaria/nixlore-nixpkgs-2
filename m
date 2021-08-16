@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: openvswitch-2.5.9: 1 advisory [7.5]
-Date: Sat, 14 Aug 2021 18:10:56 +0000
-Message-ID: <116908.closed.1628964656@nixpkgs.nixlore.dev>
-In-Reply-To: <116908@nixpkgs.nixlore.dev>
-References: <116908@nixpkgs.nixlore.dev>
+Subject: Re: Add Support for MoneroOcean's XMRig fork
+Date: Mon, 16 Aug 2021 14:17:03 +0000
+Message-ID: <116741.closed.1629123423@nixpkgs.nixlore.dev>
+In-Reply-To: <116741@nixpkgs.nixlore.dev>
+References: <116741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116908
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116741
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
