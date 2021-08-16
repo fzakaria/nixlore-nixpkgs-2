@@ -1,22 +1,21 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/davical: init
-Date: Sun, 15 Aug 2021 18:56:14 +0000
-Message-ID: <121406.rc689129258@nixpkgs.nixlore.dev>
-In-Reply-To: <121406.patch.47c0dee3f90c@nixpkgs.nixlore.dev>
-References: <121406@nixpkgs.nixlore.dev> <121406.patch.47c0dee3f90c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
+Date: Mon, 16 Aug 2021 04:07:49 +0000
+Message-ID: <121518.c899198153@nixpkgs.nixlore.dev>
+In-Reply-To: <121518@nixpkgs.nixlore.dev>
+References: <121518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121406#discussion_r689129258
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-899198153
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/davical/default.nix b/pkgs/servers/web-apps/davical/default.nix
-> @@ -0,0 +1,43 @@
-> +{ stdenv, lib, gettext, fetchFromGitLab }:
-> +
-> +let
-> +  awl = import ./awl.nix { inherit stdenv lib gettext fetchFromGitLab; };
+**Reminder: Please review!**
 
-It is better to expose awl in all-packages.nix so that the end user can override it in an overlay.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
