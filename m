@@ -1,35 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pybids: mark broken
-Date: Mon, 16 Aug 2021 15:17:39 +0000
-Message-ID: <134333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pybids: mark broken
+Date: Mon, 16 Aug 2021 15:17:40 +0000
+Message-ID: <134333.patch.b68618fc5612@nixpkgs.nixlore.dev>
+In-Reply-To: <134333@nixpkgs.nixlore.dev>
+References: <134333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134333/commits/b68618fc5612c12b8f8a8c39ed51edf825b9e2b6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream doesn't support our version of sqlalchemy
 see https://github.com/bids-standard/pybids/issues/680
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134333
-base-commit: 5b6423734e7db416d3dfb2d8fcfe641acea515d4
+ pkgs/development/python-modules/pybids/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
+index 3ed34b4e73d7..97187abd7591 100644
+--- a/pkgs/development/python-modules/pybids/default.nix
++++ b/pkgs/development/python-modules/pybids/default.nix
+@@ -42,5 +42,8 @@ buildPythonPackage rec {
+     homepage = "https://github.com/bids-standard/pybids";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jonringer ];
++    # Doesn't support sqlalchemy >=1.4
++    # See https://github.com/bids-standard/pybids/issues/680
++    broken = true;
+   };
+ }
