@@ -1,15 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: fix qt5 selection, cleanup
-Date: Mon, 16 Aug 2021 07:45:14 +0000
-Message-ID: <132860.c899296759@nixpkgs.nixlore.dev>
-In-Reply-To: <132860@nixpkgs.nixlore.dev>
-References: <132860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] matrix-synapse: 1.39.0 -> 1.40.0
+Date: Mon, 16 Aug 2021 09:24:45 +0000
+Message-ID: <132559.c899362381@nixpkgs.nixlore.dev>
+In-Reply-To: <132559@nixpkgs.nixlore.dev>
+References: <132559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132860#issuecomment-899296759
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132559#issuecomment-899362381
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to this https://github.com/NixOS/nixpkgs/issues/131963#issuecomment-899132129, this PR fixes telegram startup when `QT_QPA_PLATFORMTHEME=gtk` is used. If that's the case, should it be back-ported to 21.05?
+The (hacky) solution I came up with was to add this: `sed -i -e '1i#!/usr/bin/env python3' synapse/app/homeserver.py` to `postPatch`. Feel free to take it, if you don't have any better/cleaner solution.
