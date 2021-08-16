@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "sa7mon" <sa7mon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-git: Add libudev
-Date: Mon, 16 Aug 2021 02:11:40 +0000
-Message-ID: <134275.c899166332@nixpkgs.nixlore.dev>
-In-Reply-To: <134275@nixpkgs.nixlore.dev>
-References: <134275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Fix typo
+Date: Mon, 16 Aug 2021 02:11:50 +0000
+Message-ID: <134273.closed.1629079910@nixpkgs.nixlore.dev>
+In-Reply-To: <134273@nixpkgs.nixlore.dev>
+References: <134273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134275#issuecomment-899166332
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134273
+X-GitHub-Login: sa7mon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/134281
+Closed without merging.
