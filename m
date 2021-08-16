@@ -1,56 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NetForceExplorer" <NetForceExplorer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-analyzer: 2021-08-09 -> 2021-08-16
-Date: Mon, 16 Aug 2021 16:49:29 +0000
-Message-ID: <134300.c899660349@nixpkgs.nixlore.dev>
-In-Reply-To: <134300@nixpkgs.nixlore.dev>
-References: <134300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Grace is a WYSIWYG 2D plotting tool for the X Window System and M*tif.
+Date: Mon, 16 Aug 2021 16:53:47 +0000
+Message-ID: <134067.rc689702405@nixpkgs.nixlore.dev>
+In-Reply-To: <134067.rc689579340@nixpkgs.nixlore.dev>
+References: <134067@nixpkgs.nixlore.dev> <134067.rc689579340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134300#issuecomment-899660349
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134067#discussion_r689702405
+X-GitHub-Login: NetForceExplorer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134300` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/graphics/grace/default.nix b/pkgs/tools/graphics/grace/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  configureFlags = [
+> +    "--disable-debug"
+> +    "--with-bundled-t1lib=yes"
+> +  ];
+> +
+> +  preConfigure = ''
+> +    configureFlags="$configureFlags --enable-grace-home=$out"
+> +  '';
 
-  2 packages marked as broken and skipped:
+Hi,
 
-- fast-cli
-- mirakurun
-
-  33 packages built:
-
-- balanceofsatoshis
-- castnow
-- create-cycle-app
-- deltachat-desktop
-- epgstation
-- flood
-- gtop
-- hyperspace-cli
-- iosevka
-- joplin
-- lumo
-- mx-puppet-discord
-- netlify-cli
-- pm2
-- postcss-cli
-- pyright
-- redoc-cli
-- rust-analyzer
-- rust-analyzer-unwrapped
-- thelounge
-- vimPlugins.coc-diagnostic
-- vimPlugins.coc-go
-- vimPlugins.coc-metals
-- vimPlugins.coc-prettier
-- vimPlugins.coc-pyright
-- vimPlugins.coc-rust-analyzer
-- vimPlugins.coc-snippets
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-vetur
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.vadimcn.vscode-lldb
-- wasm-text-gen
-- zx
+I used this preconfigure hook as a solution for a specific problem. The variable $out is not evaluated if it's in the configureFlags (of course I use double-quotes). If I add $out in preConfigure it works and is evaluated. Does the usage of preConfigure impose problems?
