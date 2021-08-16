@@ -1,71 +1,74 @@
 From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] python3Packages.debtcollector: init at 2.2.0
-Date: Mon, 16 Aug 2021 02:19:37 +0000
-Message-ID: <134282.patch.a67e89675611@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] python3Packages.hacking: init at 4.1.0
+Date: Mon, 16 Aug 2021 02:19:38 +0000
+Message-ID: <134282.patch.aa6dd6f70baa@nixpkgs.nixlore.dev>
 In-Reply-To: <134282@nixpkgs.nixlore.dev>
 References: <134282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134282/commits/a67e8967561117ba997cf338989e449657bf8a3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134282/commits/aa6dd6f70baa51a5eb7b8e44e65599024359dd8f
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/debtcollector/default.nix  | 32 +++++++++++++++++++
+ .../python-modules/hacking/default.nix        | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/debtcollector/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hacking/default.nix
 
-diff --git a/pkgs/development/python-modules/debtcollector/default.nix b/pkgs/development/python-modules/debtcollector/default.nix
+diff --git a/pkgs/development/python-modules/hacking/default.nix b/pkgs/development/python-modules/hacking/default.nix
 new file mode 100644
-index 000000000000..ec0b4e47423c
+index 000000000000..3155b4d013bf
 --- /dev/null
-+++ b/pkgs/development/python-modules/debtcollector/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/hacking/default.nix
+@@ -0,0 +1,35 @@
 +{ lib, buildPythonPackage, fetchPypi
-+, pbr, six, wrapt
-+, stestr }:
++, pbr, flake8
++, stestr, eventlet, ddt, testtools, testscenarios }:
 +
 +buildPythonPackage rec {
-+  pname = "debtcollector";
-+  version = "2.2.0";
++  pname = "hacking";
++  version = "4.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0ab8ic9bk644i8134z044kpcf6pvawqf4rq4xgv1p11msbs82ybq";
++    sha256 = "0fg19rlcky3n1y1ri61xyjp7534yzf8r102z9dw3zqg93f4kj20m";
 +  };
++
++  postPatch = ''
++    substituteInPlace requirements.txt --replace "flake8<3.9.0,>=3.8.0" "flake8"
++  '';
 +
 +  propagatedBuildInputs = [
 +    pbr
-+    six
-+    wrapt
++    flake8
 +  ];
 +
-+  checkInputs = [ stestr ];
++  checkInputs = [ stestr eventlet ddt testtools testscenarios ];
 +  checkPhase = ''
 +    stestr run
 +  '';
-+  pythonImportsCheck = [ "debtcollector" ];
++  pythonImportsCheck = [ "hacking" ];
 +
 +  meta = with lib; {
-+    description = "A collection of deprecation patterns and strategies that help you collect your technical debt in a non-destructive manner";
-+    homepage = "https://docs.openstack.org/debtcollector/latest/";
++    description = "OpenStack Hacking Guideline Enforcement";
++    homepage = "https://docs.openstack.org/hacking/latest/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ angustrau ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c85aedb4485e..dc2c5fab2bf2 100644
+index dc2c5fab2bf2..e4312513e6cd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1876,6 +1876,8 @@ in {
+@@ -3247,6 +3247,8 @@ in {
  
-   debts = callPackage ../development/python-modules/debts { };
+   hachoir = callPackage ../development/python-modules/hachoir { };
  
-+  debtcollector = callPackage ../development/python-modules/debtcollector { };
++  hacking = callPackage ../development/python-modules/hacking { };
 +
-   debugpy = callPackage ../development/python-modules/debugpy { };
+   hdate = callPackage ../development/python-modules/hdate { };
  
-   decorator = callPackage ../development/python-modules/decorator { };
+   ha-ffmpeg = callPackage ../development/python-modules/ha-ffmpeg { };
