@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: add virtualHosts.<name>.listenAddresses option
-Date: Mon, 16 Aug 2021 17:41:47 +0000
-Message-ID: <134008.c899695082@nixpkgs.nixlore.dev>
-In-Reply-To: <134008@nixpkgs.nixlore.dev>
-References: <134008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphene-hardened-malloc: 2 -> 8, overhaul tests
+Date: Mon, 16 Aug 2021 18:04:18 +0000
+Message-ID: <133556.merged.1629137058@nixpkgs.nixlore.dev>
+In-Reply-To: <133556@nixpkgs.nixlore.dev>
+References: <133556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134008#issuecomment-899695082
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133556
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth I'm always excited to have you leave a review on my PRs. I'll take some time to apply your changes and report back. Thanks!
+Merged into master as 23485f23ff8536592b5178a5d244f84da770bc87.
