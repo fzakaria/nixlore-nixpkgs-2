@@ -1,78 +1,31 @@
 From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] luaPackages.ltermbox: removed
-Date: Mon, 16 Aug 2021 16:59:43 +0000
-Message-ID: <134336.patch.404e5b1040f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] luaPackages.luadoc: remove since last update in 2013
+Date: Mon, 16 Aug 2021 16:59:44 +0000
+Message-ID: <134336.patch.24ac87c440a1@nixpkgs.nixlore.dev>
 In-Reply-To: <134336@nixpkgs.nixlore.dev>
 References: <134336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134336/commits/404e5b1040f4998bf95558468fd050836aa91b4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134336/commits/24ac87c440a1b9f6f2ca8b653d1242d3ee1497b7
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-official repo here https://github.com/LuaDist-testing/ltermbox but nothing is using it and it is outdated/unmaintained (2018)
-and poses issue updating
+no update in 7 years, link towards source doesn't work anymore https://luarocks.org/modules/luarocks/luadoc/3.0.1-1
 ---
- maintainers/scripts/luarocks-packages.csv      |  1 -
- .../lua-modules/generated-packages.nix         | 18 ------------------
- pkgs/development/lua-modules/overrides.nix     |  4 ----
- 3 files changed, 23 deletions(-)
+ maintainers/scripts/luarocks-packages.csv | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 8a590e1185c5..611168110733 100644
+index 611168110733..665902270b40 100644
 --- a/maintainers/scripts/luarocks-packages.csv
 +++ b/maintainers/scripts/luarocks-packages.csv
-@@ -29,7 +29,6 @@ lpty,,,,,,
- lrexlib-gnu,,,,,,
- lrexlib-pcre,,,,,,vyp
- lrexlib-posix,,,,,,
--ltermbox,,,,,,
- lua-cjson,,,,,,
- lua-cmsgpack,,,,,,
- lua-iconv,,,,,,
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index a29f037d8da2..79dee5fdf245 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -609,24 +609,6 @@ lrexlib-posix = buildLuarocksPackage {
-   };
- };
- 
--ltermbox = buildLuarocksPackage {
--  pname = "ltermbox";
--  version = "0.2-1";
--
--  src = fetchurl {
--    url    = "https://luarocks.org/ltermbox-0.2-1.src.rock";
--    sha256 = "08jqlmmskbi1ml1i34dlmg6hxcs60nlm32dahpxhcrgjnfihmyn8";
--  };
--  disabled = (luaOlder "5.1");
--  propagatedBuildInputs = [ lua ];
--
--  meta = {
--    homepage = "http://code.google.com/p/termbox";
--    description = "A termbox library package";
--    license.fullName = "New BSD License";
--  };
--};
--
- lua-cjson = buildLuarocksPackage {
-   pname = "lua-cjson";
-   version = "2.1.0.6-1";
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index ffdcce309c74..00a02dcb2b14 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -146,10 +146,6 @@ with super;
-     ];
-   });
- 
--  ltermbox = super.ltermbox.override( {
--    disabled = !isLua51 || isLuaJIT;
--  });
--
-   lua-iconv = super.lua-iconv.override({
-     buildInputs = [
-       pkgs.libiconv
+@@ -50,7 +50,6 @@ luadbi,,,,,,
+ luadbi-mysql,,,,,,
+ luadbi-postgresql,,,,,,
+ luadbi-sqlite3,,,,,,
+-luadoc,,,,,,
+ luaepnf,,,,,,
+ luaevent,,,,,,
+ luaexpat,,,,1.3.0-1,,arobyn flosse
