@@ -1,24 +1,19 @@
-From: "shaunsingh" <shaunsingh@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sway-borders
-Date: Mon, 16 Aug 2021 15:53:03 +0000
-Message-ID: <134334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yasm: replace name with pname&version
+Date: Mon, 16 Aug 2021 15:54:05 +0000
+Message-ID: <134212.r730877568@nixpkgs.nixlore.dev>
+In-Reply-To: <134212@nixpkgs.nixlore.dev>
+References: <134212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134334
-X-GitHub-Login: shaunsingh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134212#pullrequestreview-730877568
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-sway-borders is a fork of Sway, an i3-compatible Wayland compositor. It introduces some new features like more customizable borders, but is otherwise kept up to date with sway. It serves as a drop-in replacement to sway, since sway isn't looking to offer borers or rounded corners. 
+Approved.
 
-**Metadata**
+LGTM
 
-* homepage URL: https://github.com/fluix-dev/sway-borders
-* source URL: https://github.com/fluix-dev/sway-borders
-* license: mit 
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/134334
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
