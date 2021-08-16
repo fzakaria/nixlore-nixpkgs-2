@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] premid: init at 2.3.2
-Date: Mon, 16 Aug 2021 13:17:55 +0000
-Message-ID: <134316.rc689529346@nixpkgs.nixlore.dev>
-In-Reply-To: <134316.patch.b03feaf837b6@nixpkgs.nixlore.dev>
-References: <134316@nixpkgs.nixlore.dev> <134316.patch.b03feaf837b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soupault: init at 3.1.0
+Date: Mon, 16 Aug 2021 13:19:23 +0000
+Message-ID: <134306.rc689530424@nixpkgs.nixlore.dev>
+In-Reply-To: <134306.patch.0c6dd2ceb466@nixpkgs.nixlore.dev>
+References: <134306@nixpkgs.nixlore.dev> <134306.patch.0c6dd2ceb466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134316#discussion_r689529346
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134306#discussion_r689530424
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/premid/default.nix b/pkgs/applications/misc/premid/default.nix
-> @@ -0,0 +1,86 @@
+> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +        "''${gappsWrapperArgs[@]}" \
-> +        --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
-> +        --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/${pname}
 > +
-> +    ln -s $out/opt/${name}/${pname} $out/bin/
-> +    ln -s $out/opt/${name}/assets/appIcon.png $out/share/pixmaps/${pname}.png
+> +  useDune2 = true;
 > +
-> +    ln -s "${desktopItem}/share/applications" $out/share/
+> +  src = fetchgit {
+> +    url = "https://github.com/dmbaturin/soupault.git";
+> +    rev = "${version}";
+> +    sha256 = "sha256-SVNC2DbdciunSKTCmmX0SqaEXMe1DkVX4VJTqriI8Y4=";
+> +  };
 
-Please use copyDeskopItems.
+```suggestion
+  src = fetchFromGitHub {
+    owner = "dmbaturin";
+	 repo = pname;
+    rev = version;
+    sha256 = "sha256-SVNC2DbdciunSKTCmmX0SqaEXMe1DkVX4VJTqriI8Y4=";
+  };
+```
