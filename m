@@ -1,27 +1,19 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fragments: init at 1.5
-Date: Mon, 16 Aug 2021 08:13:04 +0000
-Message-ID: <134007.rc689326410@nixpkgs.nixlore.dev>
-In-Reply-To: <134007.rc689069867@nixpkgs.nixlore.dev>
-References: <134007@nixpkgs.nixlore.dev> <134007.rc689069867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joystickwake: 0.2.4 -> 0.2.5
+Date: Mon, 16 Aug 2021 08:18:21 +0000
+Message-ID: <133939.r730444308@nixpkgs.nixlore.dev>
+In-Reply-To: <133939@nixpkgs.nixlore.dev>
+References: <133939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134007#discussion_r689326410
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133939#pullrequestreview-730444308
+X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/apps/fragments/dependency-resolution.patch b/pkgs/desktops/gnome/apps/fragments/dependency-resolution.patch
-> @@ -0,0 +1,25 @@
-> [...]
-> ++++ b/meson.build
-> +@@ -32,10 +32,11 @@ transmission_dep = declare_dependency(
-> + 				meson.get_compiler('c').find_library('dht'),
-> + 				meson.get_compiler('c').find_library('natpmp'),
-> + 				meson.get_compiler('c').find_library('event'),
-> +-				meson.get_compiler('c').find_library('libcurl'),
-> +-				meson.get_compiler('c').find_library('libcrypto'),
-> ++				meson.get_compiler('c').find_library('libcurl', dirs: '@curl@/lib'),
+Approved.
 
-Ah that cleared it up, thanks!
+Update is ok
+
+Reviewed-by: bertof <bertof@users.noreply.github.com>
