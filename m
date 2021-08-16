@@ -1,40 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiotractive: 0.5.1 -> 0.5.2
-Date: Mon, 16 Aug 2021 17:20:17 +0000
-Message-ID: <134338.patch.ac7a14a9f037@nixpkgs.nixlore.dev>
-In-Reply-To: <134338@nixpkgs.nixlore.dev>
-References: <134338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_xanmod: 5.13.10 -> 5.13.11
+Date: Mon, 16 Aug 2021 17:21:50 +0000
+Message-ID: <134339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134338/commits/ac7a14a9f037ef8c0a289cb81cd2edb4b74a3802
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134339
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiotractive/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/aiotractive/default.nix b/pkgs/development/python-modules/aiotractive/default.nix
-index 78d9ef43501e..859fd0dc5c1a 100644
---- a/pkgs/development/python-modules/aiotractive/default.nix
-+++ b/pkgs/development/python-modules/aiotractive/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiotractive";
--  version = "0.5.1";
-+  version = "0.5.2";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "zhulik";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "09zbca84dn1sprwqpfanmxxnmaknbzjz98xa87agpgy8xb3wpw7j";
-+    rev = "v.${version}";
-+    sha256 = "04qdjyxq35063jpn218vw94a4r19fknk1q2kkxr8gnaabkpkjrnf";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134339
+base-commit: 6e01aa7ca639260aa4c8e652656f132fd5bfeb19
