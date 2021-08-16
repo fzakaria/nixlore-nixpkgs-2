@@ -1,15 +1,20 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt hooks run without bash context
-Date: Sat, 14 Aug 2021 20:00:56 +0000
-Message-ID: <98448.c898952875@nixpkgs.nixlore.dev>
-In-Reply-To: <98448@nixpkgs.nixlore.dev>
-References: <98448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvswitch: remove LTS variant
+Date: Mon, 16 Aug 2021 09:52:58 +0000
+Message-ID: <98200.r730528456@nixpkgs.nixlore.dev>
+In-Reply-To: <98200@nixpkgs.nixlore.dev>
+References: <98200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98448#issuecomment-898952875
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98200#pullrequestreview-730528456
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I've slightly changed how I do this: https://github.com/cole-h/nixos-config/blob/61d17a3355288872e4b765ddce1700654a9accc8/hosts/scadrial/modules/libvirt/default.nix#L5-L16
+Changes requested.
+
+Can you add an alias to `pkgs/top-level/aliases.nix` that says something like
+```
+openvswitch-lts = throw "openvswitch-tls has been removed from nixpkgs, as it was unmaintained."; # added 2021-08-15
+```
