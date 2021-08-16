@@ -1,15 +1,27 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.27.111 -> 1.28.105
-Date: Mon, 16 Aug 2021 11:03:53 +0000
-Message-ID: <133872.closed.1629111833@nixpkgs.nixlore.dev>
-In-Reply-To: <133872@nixpkgs.nixlore.dev>
-References: <133872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
+Date: Mon, 16 Aug 2021 11:25:06 +0000
+Message-ID: <133621.rc689452422@nixpkgs.nixlore.dev>
+In-Reply-To: <133621.patch.d07be4c5cb9c@nixpkgs.nixlore.dev>
+References: <133621@nixpkgs.nixlore.dev> <133621.patch.d07be4c5cb9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133872
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r689452422
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1293,23 +1293,19 @@ self: super: {
+> [...]
+>    }) (drv: {
+> -     # version in cabal file is invalid
+> -     version = "1.3.1-beta1";
+> -     # hasura needs VERSION env exported during build
+> -     preBuild = "export VERSION=1.3.1-beta1";
+> -  }));
+> +    patches = [ ./patches/graphql-engine-mapkeys.patch ];
+> +    isLibrary = false;
+
+Maybe add a note here why this is needed? I was a bit confused looking at the code, but given that graphlql-engine is a server this shouldn't matter much.
