@@ -1,17 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Mon, 16 Aug 2021 00:53:23 +0000
-Message-ID: <130380.c899142273@nixpkgs.nixlore.dev>
-In-Reply-To: <130380@nixpkgs.nixlore.dev>
-References: <130380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openexr_3: init at 3.0.5
+Date: Mon, 16 Aug 2021 12:22:38 +0000
+Message-ID: <130150.c899467500@nixpkgs.nixlore.dev>
+In-Reply-To: <130150@nixpkgs.nixlore.dev>
+References: <130150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-899142273
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130150#issuecomment-899467500
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry but I probably have to remake all translation fix patches for switchboard plugs and wingpanel indicators due to request changes in https://github.com/elementary/switchboard-plug-datetime/pull/100, I will update this branch when one of those PRs is approved.
+This will break freeimage: https://src.fedoraproject.org/rpms/freeimage/commits/rawhide
 
-Update: Done.
+When I tried building freeimage on the branch, it tried building GCC and a whole lot of other things on my machine, so I cancelled the build.
+
+I'll try rebasing the patch on an older nixpkgs to potentially fix freeimage, but if you look at the breakage, it's things like headers moving around. This will likely break a lot of packages.
+
+We could potentially make an `openexr3-compat` derivation, that e.g. includes headers from both `openexr3` and `imath`.
