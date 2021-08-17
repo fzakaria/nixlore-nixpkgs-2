@@ -1,37 +1,37 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.hcloud: 1.13.0 -> 1.16.0
-Date: Tue, 17 Aug 2021 08:30:09 +0000
-Message-ID: <134410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.hcloud: 1.13.0 -> 1.16.0
+Date: Tue, 17 Aug 2021 08:30:10 +0000
+Message-ID: <134410.patch.01bac7d8ae24@nixpkgs.nixlore.dev>
+In-Reply-To: <134410@nixpkgs.nixlore.dev>
+References: <134410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134410/commits/01bac7d8ae24bcec35fe6d05bd2e0835ff89ebe6
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release: [1.16.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.16.0).
-
-Intermediate versions [1.14.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.14.0), [1.14.1](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.14.1) and [1.15.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.15.0).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134410
-base-commit: 3bb2af26e857a2b3a5adedb5744ec701b51a14d7
+ pkgs/development/python-modules/hcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hcloud/default.nix b/pkgs/development/python-modules/hcloud/default.nix
+index 8f359d39e2d8..650950407e90 100644
+--- a/pkgs/development/python-modules/hcloud/default.nix
++++ b/pkgs/development/python-modules/hcloud/default.nix
+@@ -13,12 +13,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "hcloud";
+-  version = "1.13.0";
++  version = "1.16.0";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0f84nwr3ddzivlnswwmhvm3lgq9fy3n7nryy93xqpk5nxcd1ybpn";
++    sha256 = "1k20ivs27g2fv4cwr1j9nxc47xd47rlpd08ay8vy9krvv5blbff8";
+   };
+ 
+   propagatedBuildInputs = [ future requests python-dateutil ];
