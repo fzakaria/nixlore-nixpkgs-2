@@ -1,38 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluej: fix gsettings schemas
-Date: Tue, 17 Aug 2021 20:25:39 +0000
-Message-ID: <134523.c900606430@nixpkgs.nixlore.dev>
-In-Reply-To: <134523@nixpkgs.nixlore.dev>
-References: <134523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fioctl: 0.18 -> 0.19.1
+Date: Tue, 17 Aug 2021 20:26:51 +0000
+Message-ID: <134395.c900607097@nixpkgs.nixlore.dev>
+In-Reply-To: <134395@nixpkgs.nixlore.dev>
+References: <134395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134523#issuecomment-900606430
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134395#issuecomment-900607097
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise there's double wrapping  
-```diff
-diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
-index dcc6256bc1b..443dd3f1fb1 100644
---- a/pkgs/applications/editors/bluej/default.nix
-+++ b/pkgs/applications/editors/bluej/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
-     wrapGAppsHook
-   ];
- 
-+  dontWrapGApps = true;
-+
-   unpackPhase = ''
-     ar xf $src
-     tar xf data.tar.xz
-@@ -27,6 +29,7 @@ stdenv.mkDerivation rec {
-     cp -r usr/* $out
- 
-     makeWrapper ${jdk}/bin/java $out/bin/bluej \
-+      ''${gappsWrapperArgs[@]} \
-       --add-flags "-Djavafx.embed.singleThread=true -Dawt.useSystemAAFontSettings=on -Xmx512M -cp \"$out/share/bluej/bluej.jar\" bluej.Boot"
-   '';
- 
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-134395-to-release-21.05 origin/release-21.05
+cd .worktree/backport-134395-to-release-21.05
+git checkout -b backport-134395-to-release-21.05
+ancref=$(git merge-base 70dc433f2eb84cc7ed848a30feaa5aab5890d23c 3b610032ea8a90009126d5dfc81ef299895d18b5)
+git cherry-pick -x $ancref..3b610032ea8a90009126d5dfc81ef299895d18b5
 ```
