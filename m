@@ -1,47 +1,15 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic: fix musleabi* adapter
-Date: Tue, 17 Aug 2021 01:53:55 +0000
-Message-ID: <134381.patch.565db308762c@nixpkgs.nixlore.dev>
-In-Reply-To: <134381@nixpkgs.nixlore.dev>
-References: <134381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] drawpile,drawpile-server-headless: 2.1.17 -> 2.1.19
+Date: Tue, 17 Aug 2021 01:54:13 +0000
+Message-ID: <134380.merged.1629165253@nixpkgs.nixlore.dev>
+In-Reply-To: <134380@nixpkgs.nixlore.dev>
+References: <134380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134381/commits/565db308762cc1f5fc6df155e0981327b229acec
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134380
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes pkgsCross.muslpi.nix (depends on
-pkgsCross.muslpi.busybox-sandbox-shell, which depends on
-pkgsCross.muslpi.pkgsStatic.stdenv)
-
-Currently, the ABI adapter in pkgsStatic does not
-recognize musleabi/musleabihf and falls back to "musl".
-
-```
-> nix eval -f . pkgsCross.muslpi.stdenv.hostPlatform.config
-"armv6l-unknown-linux-musleabihf"
-> nix eval -f . pkgsCross.muslpi.pkgsStatic.stdenv.hostPlatform.config
-"armv6l-unknown-linux-musl"
-```
-
-This results in an invalid config passed to GCC configuration, which
-fails with `Configuration armv6l-unknown-linux-musl not supported`.
----
- pkgs/top-level/stage.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index b2e717fda67c..dc43bbec9d33 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -239,6 +239,8 @@ let
-             gnu = lib.systems.parse.abis.musl;
-             gnueabi = lib.systems.parse.abis.musleabi;
-             gnueabihf = lib.systems.parse.abis.musleabihf;
-+            musleabi = lib.systems.parse.abis.musleabi;
-+            musleabihf = lib.systems.parse.abis.musleabihf;
-           }.${stdenv.hostPlatform.parsed.abi.name}
-             or lib.systems.parse.abis.musl;
-         };
+Merged into release-21.05 as 8ac4e2037aa07e1af100de50336ec78712dc226c.
