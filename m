@@ -1,33 +1,42 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "Romanos Skiadas" <rom.skiad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopls: 0.7.0 -> 0.7.1
-Date: Tue, 17 Aug 2021 18:14:18 +0000
-Message-ID: <134506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopls: 0.7.0 -> 0.7.1
+Date: Tue, 17 Aug 2021 18:14:19 +0000
+Message-ID: <134506.patch.9e5c8fba08cf@nixpkgs.nixlore.dev>
+In-Reply-To: <134506@nixpkgs.nixlore.dev>
+References: <134506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134506/commits/9e5c8fba08cf6b3fd3954ced62062288bd953c66
 X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134506
-base-commit: d8be0ee34f56d8b01c776bc756603558d963b166
+ pkgs/development/tools/gopls/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/gopls/default.nix b/pkgs/development/tools/gopls/default.nix
+index ba549d5aaa5b..388c34a0c078 100644
+--- a/pkgs/development/tools/gopls/default.nix
++++ b/pkgs/development/tools/gopls/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "gopls";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   src = fetchgit {
+     rev = "gopls/v${version}";
+     url = "https://go.googlesource.com/tools";
+-    sha256 = "0vylrsmpszij23yngk7mfysp8rjbf29nyskbrwwysf63r9xbrwbi";
++    sha256 = "0cq8mangcc1fz1ii7v4smxbpzynhwy6gvl80n5hvhjpgkp0k4fsm";
+   };
+ 
+   modRoot = "gopls";
+-  vendorSha256 = "1mnc84nvl7zhl4pzf90cd0gvid9g1jph6hcxk6lrlnfk2j2m75mj";
++  vendorSha256 = "1mzn1nn3l080lch0yhh4g2sq02g95v14nha8k3d373vwvwg45igs";
+ 
+   doCheck = false;
+ 
