@@ -1,67 +1,37 @@
-From: =?utf-8?q?Fabian_George_Dr=C3=B6ge?= <fabian.g.droege@gmail.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fprettify: init at 0.3.7
-Date: Tue, 17 Aug 2021 10:55:28 +0000
-Message-ID: <134423.patch.1d820c65db28@nixpkgs.nixlore.dev>
-In-Reply-To: <134423@nixpkgs.nixlore.dev>
-References: <134423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] ocamlPackages.tezos-*: 8.3 -> 10.2
+Date: Tue, 17 Aug 2021 11:02:23 +0000
+Message-ID: <134424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134423/commits/1d820c65db2848fcec6d581a46e98cdbf988ee1a
-X-GitHub-Login: FabianGD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134424
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fprettify/default.nix | 28 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/tools/fprettify/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/fprettify/default.nix b/pkgs/development/tools/fprettify/default.nix
-new file mode 100644
-index 000000000000..a5eed6bdc28c
---- /dev/null
-+++ b/pkgs/development/tools/fprettify/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, python3Packages, fetchFromGitHub }:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "fprettify";
-+  version = "0.3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "pseewald";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "17v52rylmsy3m3j5fcb972flazykz2rvczqfh8mxvikvd6454zyj";
-+  };
-+
-+  preConfigure = ''
-+    patchShebangs fprettify.py
-+  '';
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    configargparse
-+  ];
-+
-+  meta = with lib; {
-+    description = "An auto-formatter for modern Fortran code that imposes strict whitespace formatting, written in Python.";
-+    homepage = "https://pypi.org/project/fprettify/";
-+    license = with licenses; [ gpl3Only ];
-+    maintainers = with maintainers; [ fabiangd ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8f71bf066f21..4a7f1c660590 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13747,6 +13747,8 @@ with pkgs;
-   foreman = callPackage ../tools/system/foreman { };
-   goreman = callPackage ../tools/system/goreman { };
- 
-+  fprettify = callPackage ../development/tools/fprettify { };
-+
-   framac = callPackage ../development/tools/analysis/frama-c { };
- 
-   frame = callPackage ../development/libraries/frame { };
+This updates all the tezos-packages to the latest release in preparation of the updated LIGO version that is currently being reviewed.
+
+This PR includes some new needed packages to build tezos.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134424
+base-commit: fdd348249b84f88ebb528b2015b248419c358848
