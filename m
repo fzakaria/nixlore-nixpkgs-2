@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: arithmetic fixes
-Date: Tue, 17 Aug 2021 17:28:24 +0000
-Message-ID: <130597.rc690578679@nixpkgs.nixlore.dev>
-In-Reply-To: <130597.rc689746166@nixpkgs.nixlore.dev>
-References: <130597@nixpkgs.nixlore.dev> <130597.rc689746166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: enable MOUSE_PS2_VMMOUSE
+Date: Tue, 17 Aug 2021 22:09:15 +0000
+Message-ID: <130851.c900664263@nixpkgs.nixlore.dev>
+In-Reply-To: <130851@nixpkgs.nixlore.dev>
+References: <130851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130597#discussion_r690578679
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130851#issuecomment-900664263
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -395,7 +395,7 @@ findInputs() {
->      local -i relHostOffset
-
-I noticed this declaration because you did update the variable's use.
+This made it into staging and 21.05 but I just switched my machine to nixos-unstable and it doesn't appear to be there. Did I target the wrong branch?
