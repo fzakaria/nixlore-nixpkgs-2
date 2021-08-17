@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Tue, 17 Aug 2021 10:55:59 +0000
-Message-ID: <130380.c900195443@nixpkgs.nixlore.dev>
+Date: Tue, 17 Aug 2021 11:03:58 +0000
+Message-ID: <130380.c900200342@nixpkgs.nixlore.dev>
 In-Reply-To: <130380@nixpkgs.nixlore.dev>
 References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-900195443
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-900200342
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak For https://github.com/elementary/camera/issues/181#issuecomment-900187640, `gst_all_1.gst-plugins-good` is already in [buildInputs of `elementary-camera`](https://github.com/NixOS/nixpkgs/blob/4de7e85cfa0453ca0fa9dc68ee40a161f36e3ba1/pkgs/desktops/pantheon/apps/elementary-camera/default.nix) and ~~I cannot reproduce this.~~ My bad, I blacklist some kernel modules by mistake and the camera stops working because of that, finally able to reproduce this now :-(
+it seem to be disabled in our package by default
+
+https://github.com/NixOS/nixpkgs/blob/e12016758d9ae72d5626c86e7d56c6ba2f744ef4/pkgs/development/libraries/gstreamer/good/default.nix#L32
