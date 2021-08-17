@@ -1,26 +1,21 @@
-From: "nikolaiam" <nikolaiam@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: zoom screen sharing on Gnome wayland
-Date: Tue, 17 Aug 2021 06:24:27 +0000
-Message-ID: <107233.c900027834@nixpkgs.nixlore.dev>
+Date: Tue, 17 Aug 2021 07:42:42 +0000
+Message-ID: <107233.c900070530@nixpkgs.nixlore.dev>
 In-Reply-To: <107233@nixpkgs.nixlore.dev>
 References: <107233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-900027834
-X-GitHub-Login: nikolaiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-900070530
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant, ran into this issue yesterday! Thanks everyone for the workarounds.
+If the error message is gone I don't think modifying the os-release file can have any better effect.
 
-> @maralorn showed me that the following allows Zoom sharing on Gnome+Wayland to work:
-> 
-> ```nix
->     zoom = pkgs.zoom-us.overrideAttrs (old: {
->       postFixup = old.postFixup + ''
->         wrapProgram $out/bin/zoom-us --unset XDG_SESSION_TYPE
->       '';});
-> ```
+Two tips: 
 
-This doesn't seem to enable even the single-application-window sharing for me, just removes the error message. Any pointers on how to feed a fake os-release file for zoom?
+1. Single window sharing works only with xwayland windows. (you can find them by starting xeyes, when the eyes move the window under the cursor is an xwayland window.) 
+
+2. Zoom has two apparently equivalent executables. I needed to add a second identical wrapper for the binary called "zoom" to consistently have it working.
