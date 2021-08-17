@@ -1,35 +1,37 @@
-From: "tristanpemble" <tristanpemble@users.noreply.github.com>
+From: "Tristan Pemble" <tpemble@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php.extensions.swoole: fix compilation on darwin
-Date: Tue, 17 Aug 2021 21:57:54 +0000
-Message-ID: <134549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix Swoole PHP extension on Darwin by marking Valgrind as an optional dependency
+Date: Tue, 17 Aug 2021 21:57:55 +0000
+Message-ID: <134549.patch.4d84ca88ce54@nixpkgs.nixlore.dev>
+In-Reply-To: <134549@nixpkgs.nixlore.dev>
+References: <134549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134549/commits/4d84ca88ce54544b2e1d1b6f32a7a142f14fabe9
 X-GitHub-Login: tristanpemble
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Similar to #115487; Valgrind is marked broken on Darwin. This allows for installation of the Swoole extension on Darwin systems.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134549
-base-commit: 925953db858fa23317efd7397adf8a616599efaf
+ pkgs/development/php-packages/swoole/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/swoole/default.nix b/pkgs/development/php-packages/swoole/default.nix
+index c9ec1b3938f0..a6687922bc17 100644
+--- a/pkgs/development/php-packages/swoole/default.nix
++++ b/pkgs/development/php-packages/swoole/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPecl, php, valgrind, pcre2 }:
++{ lib, stdenv, buildPecl, php, valgrind, pcre2 }:
+ 
+ buildPecl {
+   pname = "swoole";
+@@ -6,7 +6,7 @@ buildPecl {
+   version = "4.6.7";
+   sha256 = "107wp403z8skkqrcm240vyyy6wqx5a4v2bqhlshlknyi14r2v165";
+ 
+-  buildInputs = [ valgrind pcre2 ];
++  buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.isDarwin) [ valgrind ];
+   internalDeps = lib.optionals (lib.versionOlder php.version "7.4") [ php.extensions.hash ];
+ 
+   doCheck = true;
