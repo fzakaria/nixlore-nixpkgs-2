@@ -1,33 +1,48 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] disfetch: cleanup
-Date: Tue, 17 Aug 2021 20:40:22 +0000
-Message-ID: <134536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] disfetch: cleanup
+Date: Tue, 17 Aug 2021 20:40:23 +0000
+Message-ID: <134536.patch.cdb47007d53d@nixpkgs.nixlore.dev>
+In-Reply-To: <134536@nixpkgs.nixlore.dev>
+References: <134536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134536/commits/cdb47007d53d20e96701f4b73eef997d80ec211e
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134536
-base-commit: d636273a4c1023b34b818422ae0e2d3b2fae39f1
+ pkgs/tools/misc/disfetch/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/disfetch/default.nix b/pkgs/tools/misc/disfetch/default.nix
+index 238bd9c4b0bc..7a8035fa7cf4 100644
+--- a/pkgs/tools/misc/disfetch/default.nix
++++ b/pkgs/tools/misc/disfetch/default.nix
+@@ -1,6 +1,4 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub }:
++{ stdenv, lib, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "disfetch";
+@@ -16,7 +14,9 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
+ 
+   installPhase = ''
++    runHook preInstall
+     install -Dm755 -t $out/bin disfetch
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+@@ -24,6 +24,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/q60/disfetch";
+     license = licenses.mit;
+     platforms = platforms.all;
+-    maintainers = [ maintainers.vel ];
++    maintainers = with maintainers; [ vel ];
+   };
+ }
