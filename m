@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monotone-1.1-unstable-2021-05-01 genkey fatal error
-Date: Tue, 17 Aug 2021 19:15:57 +0000
-Message-ID: <134469.c900564659@nixpkgs.nixlore.dev>
-In-Reply-To: <134469@nixpkgs.nixlore.dev>
-References: <134469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.binwalk: 2.3.1 -> 2.3.2
+Date: Tue, 17 Aug 2021 19:22:12 +0000
+Message-ID: <134500.c900568349@nixpkgs.nixlore.dev>
+In-Reply-To: <134500@nixpkgs.nixlore.dev>
+References: <134500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134469#issuecomment-900564659
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134500#issuecomment-900568349
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, looks like channel update lag is a few hours, so might be there not too long from now…
+Result of `nixpkgs-review pr 134500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- binwalk (python39Packages.binwalk)
+- diffoscope
+- python38Packages.binwalk
+- python38Packages.binwalk-full
+- python39Packages.binwalk-full
