@@ -1,57 +1,33 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "mstrangfeld" <mstrangfeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monotone: fix key encryption
-Date: Tue, 17 Aug 2021 17:23:10 +0000
-Message-ID: <134493.patch.5dd7c7a079e0@nixpkgs.nixlore.dev>
-In-Reply-To: <134493@nixpkgs.nixlore.dev>
-References: <134493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helmfile: fix wrong sha256 of sources
+Date: Tue, 17 Aug 2021 17:25:31 +0000
+Message-ID: <134494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134493/commits/5dd7c7a079e0b0c9799c5275714de5699fb0ffc3
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134494
+X-GitHub-Login: mstrangfeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/monotone/default.nix       |  5 ++++-
- .../monotone/monotone-1.1-adapt-to-botan2.patch   | 15 +++++++++++++++
- 2 files changed, 19 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/version-management/monotone/monotone-1.1-adapt-to-botan2.patch
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/monotone/default.nix b/pkgs/applications/version-management/monotone/default.nix
-index 48af459260df..6ea66b296d74 100644
---- a/pkgs/applications/version-management/monotone/default.nix
-+++ b/pkgs/applications/version-management/monotone/default.nix
-@@ -30,7 +30,10 @@ stdenv.mkDerivation rec {
-     hash = "sha256:1hfy8vaap3184cd7h3qhz0da7c992idkc6q2nz9frhma45c5vgmd";
-   };
- 
--  patches = [ ./monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch ];
-+  patches = [
-+    ./monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch
-+    ./monotone-1.1-adapt-to-botan2.patch
-+  ];
- 
-   postPatch = ''
-     sed -e 's@/usr/bin/less@${less}/bin/less@' -i src/unix/terminal.cc
-diff --git a/pkgs/applications/version-management/monotone/monotone-1.1-adapt-to-botan2.patch b/pkgs/applications/version-management/monotone/monotone-1.1-adapt-to-botan2.patch
-new file mode 100644
-index 000000000000..1df6a4717d5a
---- /dev/null
-+++ b/pkgs/applications/version-management/monotone/monotone-1.1-adapt-to-botan2.patch
-@@ -0,0 +1,15 @@
-+Botan2 has switched the parameter order in encryption descriptions
-+
-+--- monotone-upstream/src/botan_glue.hh 2021-08-17 19:06:32.736753732 +0200
-++++ monotone-patched/src/botan_glue.hh  2021-08-17 19:07:44.437750535 +0200
-+@@ -45,7 +45,9 @@
-+ // In Botan revision d8021f3e (back when it still used monotone) the name
-+ // of SHA-1 changed to SHA-160.
-+ const static char * PBE_PKCS5_KEY_FORMAT =
-+-#if BOTAN_VERSION_CODE >= BOTAN_VERSION_CODE_FOR(1,11,0)
-++#if BOTAN_VERSION_CODE >= BOTAN_VERSION_CODE_FOR(2,0,0)
-++  "PBE-PKCS5v20(TripleDES/CBC,SHA-160)";
-++#elif BOTAN_VERSION_CODE >= BOTAN_VERSION_CODE_FOR(1,11,0)
-+   "PBE-PKCS5v20(SHA-160,TripleDES/CBC)";
-+ #else
-+   "PBE-PKCS5v20(SHA-1,TripleDES/CBC)";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134494
+base-commit: 945d0225b17a7f0919509be240fcce8427ebba13
