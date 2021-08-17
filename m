@@ -1,17 +1,19 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enchant: Add nuspell support
-Date: Tue, 17 Aug 2021 00:28:08 +0000
-Message-ID: <133205.c899904771@nixpkgs.nixlore.dev>
-In-Reply-To: <133205@nixpkgs.nixlore.dev>
-References: <133205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freetype: format
+Date: Tue, 17 Aug 2021 00:34:10 +0000
+Message-ID: <133165.c899907078@nixpkgs.nixlore.dev>
+In-Reply-To: <133165@nixpkgs.nixlore.dev>
+References: <133165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133205#issuecomment-899904771
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133165#issuecomment-899907078
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tried building this and comparing it with [4f338f0](https://github.com/NixOS/nixpkgs/commit/4f338f0eee21d5ea6317220f3337cbc8634dec71) and looks like the dependencies in the libtool file are now pruned by something:
+I was supposed to do a tree-wide nixfmt before branching off 21.05, but forgot when it came to do it.
 
-I know nothing about libtool; what does this imply?
+we can postpone doing formatting PRs for ~3 months, and just deal with the pain once for the 21.11 branch off
+
+cc @SuperSandro2000 @domenkozar @vcunat
