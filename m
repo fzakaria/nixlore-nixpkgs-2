@@ -1,24 +1,50 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monotone-1.1-unstable-2021-05-01 genkey fatal error
-Date: Tue, 17 Aug 2021 21:19:42 +0000
-Message-ID: <134469.c900638121@nixpkgs.nixlore.dev>
-In-Reply-To: <134469@nixpkgs.nixlore.dev>
-References: <134469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minijail: 16 -> 17
+Date: Tue, 17 Aug 2021 21:21:08 +0000
+Message-ID: <134498.c900639043@nixpkgs.nixlore.dev>
+In-Reply-To: <134498@nixpkgs.nixlore.dev>
+References: <134498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134469#issuecomment-900638121
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134498#issuecomment-900639043
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I can't understand if the package is updated already.
->I looked at your changelog and don't see the version change. Is it like it should be? How can I know that package is updated?
+Result of `nixpkgs-review pr 134498` at d327f21b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://status.nixos.org/ should show as latest commit included in the channel a commit fresher than the merge. It's not yet there.
+  1 package failed to build:
 
-(the version should not change, though)
+- crosvm <https://gist.github.com/e11996b53a445e0ae9509e593cedad9e>
 
-Alternatively, you could say that https://hydra.nixos.org/build/150117840  has to happen…
+  2 packages built successfully:
 
-(then you can nix-store -r its output path — it will be substituted from the binary cache, and just run mtn invoked with the full path…)
+- minijail
+- minijail-tools
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 134498` at d327f21b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- crosvm
+- minijail
+- minijail-tools
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/system/minijail/default.nix:40:3:
+```
+   |
+40 |   installPhase = ''
+   |   ^
+```
