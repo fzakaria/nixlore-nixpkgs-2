@@ -1,24 +1,137 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reproc: 14.2.2 -> 14.2.3
-Date: Tue, 17 Aug 2021 22:53:31 +0000
-Message-ID: <134521.c900683611@nixpkgs.nixlore.dev>
-In-Reply-To: <134521@nixpkgs.nixlore.dev>
-References: <134521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbredir: 0.10.0 -> 0.11.0
+Date: Tue, 17 Aug 2021 22:53:47 +0000
+Message-ID: <134510.c900683719@nixpkgs.nixlore.dev>
+In-Reply-To: <134510@nixpkgs.nixlore.dev>
+References: <134510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134521#issuecomment-900683611
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134510#issuecomment-900683719
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Build Status for nixpkgs.micromamba.x86_64-linux on unstable
-✖ (Failed) micromamba-0.14.1 from 2021-08-15 - https://hydra.nixos.org/build/150076233
+Result of `nixpkgs-review pr 134510` at 8faa3378 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Last Builds:
-✔ micromamba-0.14.1 from 2021-07-31 - https://hydra.nixos.org/build/149338225
-✔ micromamba-0.14.1 from 2021-07-29 - https://hydra.nixos.org/build/149026362
-✔ micromamba-0.14.1 from 2021-07-20 - https://hydra.nixos.org/build/148104608
-✔ micromamba-0.14.1 from 2021-07-09 - https://hydra.nixos.org/build/147465588
+  6 packages marked as broken and skipped:
+
+- libvmi
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- qubes-core-vchan-xen
+
+  2 packages skipped due to time constraints:
+
+- qemu_full
+- virt-manager-qt
+
+  24 packages built successfully:
+
+- alpine-make-vm-image
+- aqemu
+- cloud-init
+- cloud-utils
+- cot (python39Packages.cot)
+- gnome.gnome-boxes
+- libguestfs
+- lima
+- multibootusb
+- out-of-tree
+- python38Packages.cot
+- python38Packages.guestfs
+- python39Packages.guestfs
+- qemu
+- qemu-utils
+- qemu_kvm
+- qtemu
+- remmina
+- solo5
+- spice-gtk
+- usbredir
+- vagrant
+- virt-manager
+- virt-viewer
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `cmake`.
+Near pkgs/development/libraries/usbredir/default.nix:3:3:
+```
+  |
+3 | , cmake
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 134510` at 8faa3378 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+
+  23 packages skipped due to time constraints:
+
+- aqemu
+- cloud-init
+- diffoscope
+- gnome.gnome-boxes
+- libguestfs
+- libvmi
+- linuxPackages-libre.virtualbox
+- linuxPackages_latest-libre.virtualbox
+- multibootusb
+- out-of-tree
+- ...
+
+  32 packages built successfully:
+
+- alpine-make-vm-image
+- cloud-utils
+- cot (python39Packages.cot)
+- lima
+- linuxPackages.virtualbox (linuxPackages_5_10.virtualbox)
+- linuxPackages_4_14.virtualbox
+- linuxPackages_4_14_hardened.virtualbox
+- linuxPackages_4_19.virtualbox
+- linuxPackages_4_19_hardened.virtualbox
+- linuxPackages_4_4.virtualbox
+- linuxPackages_4_9.virtualbox
+- linuxPackages_hardened.virtualbox (linuxPackages_5_10_hardened.virtualbox)
+- linuxPackages_5_13.virtualbox (linuxPackages_latest.virtualbox)
+- linuxPackages_5_4.virtualbox
+- linuxPackages_5_4_hardened.virtualbox
+- linuxPackages_lqx.virtualbox
+- linuxPackages_testing_bcachefs.virtualbox
+- linuxPackages_xanmod.virtualbox
+- linuxPackages_zen.virtualbox
+- open-watcom-bin
+- python38Packages.cot
+- qemu
+- qemu-utils
+- qubes-core-vchan-xen
+- remmina
+- solo5
+- spice-gtk
+- usbredir
+- virt-manager
+- virt-viewer
+- virtualboxHardened
+- xen (xenPackages.xen-vanilla ,xenPackages.xen_4_10-vanilla ,xen_4_10)
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `cmake`.
+Near pkgs/development/libraries/usbredir/default.nix:3:3:
+```
+  |
+3 | , cmake
+  |   ^
 ```
