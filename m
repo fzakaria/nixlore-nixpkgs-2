@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nzbget: add settings option
-Date: Tue, 17 Aug 2021 13:22:14 +0000
-Message-ID: <132722.c900294176@nixpkgs.nixlore.dev>
-In-Reply-To: <132722@nixpkgs.nixlore.dev>
-References: <132722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] Misc static improvements (mainly ocaml and a regression linked to b0b5ef7286dca098f40f5075175105c3c0dfbe05)
+Date: Tue, 17 Aug 2021 15:42:49 +0000
+Message-ID: <133008.c900410097@nixpkgs.nixlore.dev>
+In-Reply-To: <133008@nixpkgs.nixlore.dev>
+References: <133008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132722#issuecomment-900294176
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008#issuecomment-900410097
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test nzbget
-
-@schnusch thanks for the ping on this. I have finally come back to this PR and "finished" it, including NixOS tests to ensure the new `settings` option is operating as expected :+1: Give it another test and I believe it should work for you now.
+Up as https://github.com/NixOS/nixpkgs/pull/134463
