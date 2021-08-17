@@ -1,37 +1,62 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hck: init at 0.5.4
-Date: Tue, 17 Aug 2021 19:30:39 +0000
-Message-ID: <134522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hck: init at 0.5.4
+Date: Tue, 17 Aug 2021 19:30:40 +0000
+Message-ID: <134522.patch.49daefd70201@nixpkgs.nixlore.dev>
+In-Reply-To: <134522@nixpkgs.nixlore.dev>
+References: <134522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134522/commits/49daefd702017091e2cfcf4ee105ed7aa017d6e8
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`hck` is a close to drop in replacement for cut that can use a regex delimiter instead of a fixed string
-
-https://github.com/sstadick/hck
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134522
-base-commit: 4f36420d0784ea07ed86083002be5e8da7a1fb95
+ pkgs/tools/text/hck/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/text/hck/default.nix
+
+diff --git a/pkgs/tools/text/hck/default.nix b/pkgs/tools/text/hck/default.nix
+new file mode 100644
+index 000000000000..f10c01ca2fd6
+--- /dev/null
++++ b/pkgs/tools/text/hck/default.nix
+@@ -0,0 +1,23 @@
++{ fetchFromGitHub, lib, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "hck";
++  version = "0.5.4";
++
++  src = fetchFromGitHub {
++    owner = "sstadick";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1zdzi98qywlwk5bp47963vya2p2ahrbjkc9h63lmb05wlas9s78y";
++  };
++
++  cargoSha256 = "0lvd5xpgh2vq2lszzb0fs6ha2vb419a5w0hlkq3287vq3ya3p4qg";
++
++  meta = with lib; {
++    description = "A close to drop in replacement for cut that can use a regex delimiter instead of a fixed string";
++    homepage = "https://github.com/sstadick/hck";
++    changelog = "https://github.com/sstadick/hck/blob/v${version}/CHANGELOG.md";
++    license = with licenses; [ mit /* or */ unlicense ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 295755039c6b..82916a692b36 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31463,6 +31463,8 @@ with pkgs;
+ 
+   hatari = callPackage ../misc/emulators/hatari { };
+ 
++  hck = callPackage ../tools/text/hck { };
++
+   helm = callPackage ../applications/audio/helm { };
+ 
+   helmfile = callPackage ../applications/networking/cluster/helmfile { };
