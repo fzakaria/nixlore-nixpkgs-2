@@ -1,29 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiotractive: 0.5.1 -> 0.5.2
-Date: Tue, 17 Aug 2021 02:48:11 +0000
-Message-ID: <134338.c899951695@nixpkgs.nixlore.dev>
-In-Reply-To: <134338@nixpkgs.nixlore.dev>
-References: <134338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam-modules: deprecate phases
+Date: Tue, 17 Aug 2021 02:57:04 +0000
+Message-ID: <134355.rc689997273@nixpkgs.nixlore.dev>
+In-Reply-To: <134355.patch.00f496e98755@nixpkgs.nixlore.dev>
+References: <134355@nixpkgs.nixlore.dev> <134355.patch.00f496e98755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134338#issuecomment-899951695
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134355#discussion_r689997273
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134338` at ac7a14a9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/beam-modules/fetch-hex.nix b/pkgs/development/beam-modules/fetch-hex.nix
+> @@ -1,21 +1,22 @@
+> [...]
+> +  inherit version;
+>  
+>    src = fetchurl {
+>      url = "https://repo.hex.pm/tarballs/${pkg}-${version}.tar";
+>      inherit sha256;
+>    };
+>  
+> -  phases = [ "unpackPhase" "installPhase" ];
 
-  2 packages built successfully:
-
-- python38Packages.aiotractive
-- python39Packages.aiotractive
-
---------
-
-Result of `nixpkgs-review pr 134338` at ac7a14a9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.aiotractive
-- python39Packages.aiotractive
+I just noticed that this is missing dontBuild here
