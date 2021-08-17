@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: try to fix plv8 build
-Date: Tue, 17 Aug 2021 07:24:16 +0000
-Message-ID: <134195.c900060063@nixpkgs.nixlore.dev>
-In-Reply-To: <134195@nixpkgs.nixlore.dev>
-References: <134195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cni-plugins: 0.9.1 -> 1.0.0
+Date: Tue, 17 Aug 2021 07:29:42 +0000
+Message-ID: <134369.r731424810@nixpkgs.nixlore.dev>
+In-Reply-To: <134369@nixpkgs.nixlore.dev>
+References: <134369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134195#issuecomment-900060063
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134369#pullrequestreview-731424810
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I _think_ I've seen these errors also when building some other packages.
+Approved.
+
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
