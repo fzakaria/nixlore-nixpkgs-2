@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woeusb: 5.1.0 -> 5.1.2
-Date: Tue, 17 Aug 2021 19:46:56 +0000
-Message-ID: <133893.merged.1629229616@nixpkgs.nixlore.dev>
-In-Reply-To: <133893@nixpkgs.nixlore.dev>
-References: <133893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x11docker: 6.6.2 -> 6.9.0
+Date: Tue, 17 Aug 2021 19:49:55 +0000
+Message-ID: <133908.merged.1629229795@nixpkgs.nixlore.dev>
+In-Reply-To: <133908@nixpkgs.nixlore.dev>
+References: <133908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133908
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8be92416208e7de7caa08b821d5c43585a44553.
+Merged into master as a072f2f02e7a1ddeae8150943ecfa45d08967eaf.
