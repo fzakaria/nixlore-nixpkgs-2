@@ -1,41 +1,37 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 92.0.4515.131 -> 92.0.4515.159
-Date: Tue, 17 Aug 2021 08:27:06 +0000
-Message-ID: <134409.patch.1c476a2b6dda@nixpkgs.nixlore.dev>
-In-Reply-To: <134409@nixpkgs.nixlore.dev>
-References: <134409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.hcloud: 1.13.0 -> 1.16.0
+Date: Tue, 17 Aug 2021 08:30:09 +0000
+Message-ID: <134410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134409/commits/1c476a2b6dda4bef88270f0285cac5363712c980
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134410
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/08/stable-channel-update-for-desktop.html
+###### Motivation for this change
 
-This update includes 9 security fixes.
+New release: [1.16.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.16.0).
 
-CVEs:
-CVE-2021-30598 CVE-2021-30599 CVE-2021-30600 CVE-2021-30601
-CVE-2021-30602 CVE-2021-30603 CVE-2021-30604
+Intermediate versions [1.14.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.14.0), [1.14.1](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.14.1) and [1.15.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.15.0).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index e6912cc212d4..641742b96789 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "92.0.4515.131",
--    "sha256": "0fnfyh61w6dmavvfbf2x1zzrby0xpx4jd4ifjsgyc39rsl789b5n",
--    "sha256bin64": "04ykc7vgq47m595j0g0gl28n5rkki6aic7ck8xr08r5cia46gk3g",
-+    "version": "92.0.4515.159",
-+    "sha256": "04gxgimg5ygzx6nvfws5y9dppdfjg1fhyl8zbykmksbh1myk6zfr",
-+    "sha256bin64": "0lxnqsvqr1kw6swvkhhz475j0xvaa58ha8r1gq8zxmk48mp41985",
-     "deps": {
-       "gn": {
-         "version": "2021-05-07",
+GitHub: https://github.com/NixOS/nixpkgs/pull/134410
+base-commit: 3bb2af26e857a2b3a5adedb5744ec701b51a14d7
