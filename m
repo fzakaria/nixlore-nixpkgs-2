@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] linux >= 5.4.94: No USB devices after suspend
-Date: Sun, 15 Aug 2021 09:04:38 +0000
-Message-ID: <112060.c899019570@nixpkgs.nixlore.dev>
-In-Reply-To: <112060@nixpkgs.nixlore.dev>
-References: <112060@nixpkgs.nixlore.dev>
+Subject: Re: libcrypt.so.1: support newer hash types via libxcrypt
+Date: Tue, 17 Aug 2021 14:31:39 +0000
+Message-ID: <112371.c900350694@nixpkgs.nixlore.dev>
+In-Reply-To: <112371@nixpkgs.nixlore.dev>
+References: <112371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112060#issuecomment-899019570
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112371#issuecomment-900350694
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> ppp expects and checks libcrypt in glibc
+
+ppp does not depend on libcrypt from glibc anymore since 2.4.8 (https://github.com/ppp-project/ppp/commit/3c7b86229f7bd2600d74db14b1fe5b3896be3875), so that should not be a blocker anymore.
