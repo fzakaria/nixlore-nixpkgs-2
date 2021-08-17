@@ -1,28 +1,72 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] linuxPackages.ply: 1.0.beta1-9e810b1 -> 2.1.1
-Date: Tue, 17 Aug 2021 04:35:08 +0000
-Message-ID: <134266.rc690026606@nixpkgs.nixlore.dev>
-In-Reply-To: <134266.patch.637bb5d08591@nixpkgs.nixlore.dev>
-References: <134266@nixpkgs.nixlore.dev> <134266.patch.637bb5d08591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pre-commit: 2.13.0 -> 2.14.0
+Date: Tue, 17 Aug 2021 05:06:46 +0000
+Message-ID: <134367.c899996707@nixpkgs.nixlore.dev>
+In-Reply-To: <134367@nixpkgs.nixlore.dev>
+References: <134367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134266#discussion_r690026606
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134367#issuecomment-899996707
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ply/default.nix b/pkgs/os-specific/linux/ply/default.nix
-> @@ -12,8 +12,8 @@ in stdenv.mkDerivation {
->    src = fetchFromGitHub {
->      owner = "iovisor";
->      repo = "ply";
-> -    rev = "9e810b157ba079c32c430a7d4c6034826982056e";
-> -    sha256 = "15cp6iczawaqlhsa0af6i37zn5iq53kh6ya8s2hzd018yd7mhg50";
-> +    rev = "899afb0c35ba2191dd7aa21f13bc7fde2655c475";
+Result of `nixpkgs-review pr 134367` at 9c3de9dd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think we can now switch to tags:
+  3 packages built successfully:
 
-```suggestion
-    rev = version;
+- pre-commit (python39Packages.pre-commit)
+- python38Packages.pre-commit
+- wlc
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/pre-commit/default.nix:31:5:
+```
+   |
+31 |     ./languages-use-the-hardcoded-path-to-python-binaries.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/pre-commit/default.nix:30:5:
+```
+   |
+30 |     ./hook-tmpl-use-the-hardcoded-path-to-pre-commit.patch
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 134367` at 9c3de9dd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- pre-commit (python39Packages.pre-commit)
+- python38Packages.pre-commit
+- wlc
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/pre-commit/default.nix:31:5:
+```
+   |
+31 |     ./languages-use-the-hardcoded-path-to-python-binaries.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/pre-commit/default.nix:30:5:
+```
+   |
+30 |     ./hook-tmpl-use-the-hardcoded-path-to-pre-commit.patch
+   |     ^
 ```
