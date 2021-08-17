@@ -1,24 +1,27 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
-Date: Tue, 17 Aug 2021 16:37:07 +0000
-Message-ID: <134463.rc690539905@nixpkgs.nixlore.dev>
-In-Reply-To: <134463.rc690523623@nixpkgs.nixlore.dev>
-References: <134463@nixpkgs.nixlore.dev> <134463.rc690523623@nixpkgs.nixlore.dev>
+Date: Tue, 17 Aug 2021 16:38:07 +0000
+Message-ID: <134463.rc690540659@nixpkgs.nixlore.dev>
+In-Reply-To: <134463.rc690539646@nixpkgs.nixlore.dev>
+References: <134463@nixpkgs.nixlore.dev> <134463.rc690539646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#discussion_r690539905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#discussion_r690540659
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -7,7 +9,7 @@ let
->      # to build it. This is a bit confusing for cross compilation.
->      inherit (stdenv) hostPlatform;
->    };
-> -in rec {
-> +in
->    # `mkDerivation` wraps the builtin `derivation` function to
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -2,7 +2,31 @@
+> [...]
+> +  defaultMkDerivationFromStdenv = import ./generic/make-derivation.nix { inherit lib config; };
+> +
+> +  # Low level function to help with overriding `mkDerivationFromStdenv`. One
+> +  # gives it the old stdenv arguments and a "continuation" funciont, and
+> +  # underneath the final stdenv argument it yields to the continuation to do
+> +  # whatever it wants with old `mkDerivation` (old `mkDerivationFromStdenv`
+> +  # applied to the *new, final* stdenv) provided for convience.
+> +  withOldMkDerivation = stdenvSuperArgs: k: stdenvSelf: let
 
-I was thinking of fixing that in a separate commit to help with git blame, but I should make it part of this PR yes.
+It's not the stdenv itself, but the arguments passed to `generic/default.nix`.
