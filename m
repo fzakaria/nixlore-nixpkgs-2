@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hasura-cli is out of date (1.3.1 -> 2.0.3)
-Date: Tue, 17 Aug 2021 15:08:54 +0000
-Message-ID: <132435.c900382456@nixpkgs.nixlore.dev>
-In-Reply-To: <132435@nixpkgs.nixlore.dev>
-References: <132435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] binutils-unwrapped: expose if built with ld.gold
+Date: Tue, 17 Aug 2021 17:28:49 +0000
+Message-ID: <132538.r732041343@nixpkgs.nixlore.dev>
+In-Reply-To: <132538@nixpkgs.nixlore.dev>
+References: <132538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132435#issuecomment-900382456
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132538#pullrequestreview-732041343
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/134404
+I would do `gold ? execFormatIsELF` and `assert gold -> execFormatIsELF`, as explicitly asking for gold when it won't build should be an error.
