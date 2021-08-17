@@ -1,18 +1,27 @@
-From: "omgbebebe" <omgbebebe@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoflare: 1.6.7.1 -> 1.6.9
-Date: Tue, 17 Aug 2021 16:40:08 +0000
-Message-ID: <134442.r731994958@nixpkgs.nixlore.dev>
-In-Reply-To: <134442@nixpkgs.nixlore.dev>
-References: <134442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
+Date: Tue, 17 Aug 2021 16:41:12 +0000
+Message-ID: <134463.rc690542935@nixpkgs.nixlore.dev>
+In-Reply-To: <134463.rc690539646@nixpkgs.nixlore.dev>
+References: <134463@nixpkgs.nixlore.dev> <134463.rc690539646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134442#pullrequestreview-731994958
-X-GitHub-Login: omgbebebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#discussion_r690542935
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -2,7 +2,31 @@
+> [...]
+> +  defaultMkDerivationFromStdenv = import ./generic/make-derivation.nix { inherit lib config; };
+> +
+> +  # Low level function to help with overriding `mkDerivationFromStdenv`. One
+> +  # gives it the old stdenv arguments and a "continuation" funciont, and
+> +  # underneath the final stdenv argument it yields to the continuation to do
+> +  # whatever it wants with old `mkDerivation` (old `mkDerivationFromStdenv`
+> +  # applied to the *new, final* stdenv) provided for convience.
+> +  withOldMkDerivation = stdenvSuperArgs: k: stdenvSelf: let
 
-looks like there is a performance issue was introduced in the version 1.6.9 https://github.com/PhotoFlare/photoflare/issues/463
-Let's stick on old version till the issue will be fixed.
+Ah yes!
