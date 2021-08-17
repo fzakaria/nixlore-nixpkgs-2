@@ -1,17 +1,18 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia-mono: 0.040 -> 0.041
-Date: Tue, 17 Aug 2021 09:12:53 +0000
-Message-ID: <132673.r731522684@nixpkgs.nixlore.dev>
-In-Reply-To: <132673@nixpkgs.nixlore.dev>
-References: <132673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wordpress: caddy support
+Date: Tue, 17 Aug 2021 09:44:39 +0000
+Message-ID: <132663.c900151032@nixpkgs.nixlore.dev>
+In-Reply-To: <132663@nixpkgs.nixlore.dev>
+References: <132663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132673#pullrequestreview-731522684
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132663#issuecomment-900151032
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: suhr <suhr@users.noreply.github.com>
+One small thing, I'm trying to add the ability for caddy to merge multiple configs.
+The idea being that if you enable caddy, it wouldn't override your config and you could just merge everything.
+You might be interested by the PR https://github.com/NixOS/nixpkgs/pull/134384
+It might affect slightly your PR.
