@@ -1,38 +1,68 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtstyleplugin-kvantum-qt4: 0.16.0 -> 0.20.1
-Date: Tue, 17 Aug 2021 16:44:39 +0000
-Message-ID: <134486.patch.af88a80e1c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <134486@nixpkgs.nixlore.dev>
-References: <134486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbutils: 013 -> 014
+Date: Tue, 17 Aug 2021 16:45:30 +0000
+Message-ID: <134482.c900458668@nixpkgs.nixlore.dev>
+In-Reply-To: <134482@nixpkgs.nixlore.dev>
+References: <134482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134486/commits/af88a80e1c5ad1ee655815925c6a92c26db5deaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134482#issuecomment-900458668
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/qtstyleplugin-kvantum-qt4/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog:
 
-diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum-qt4/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum-qt4/default.nix
-index 7290b3830d07..c7a8a400a981 100644
---- a/pkgs/development/libraries/qtstyleplugin-kvantum-qt4/default.nix
-+++ b/pkgs/development/libraries/qtstyleplugin-kvantum-qt4/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qtstyleplugin-kvantum-qt4";
--  version = "0.16.0";
-+  version = "0.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "tsujan";
-     repo = "Kvantum";
-     rev = "V${version}";
--    sha256 = "05ihjslnv7rrp4giwvvyaiig0dpfmw3jijfaadzax8jhbyscmxsq";
-+    sha256 = "sha256-sY2slI9ZVuEurBIEaJMxUiKiUNXx+h7UEwEZKKr7R2Y=";
-   };
- 
-   nativeBuildInputs = [ qmake4Hook ];
+Adrian Kalazi (1):
+      Add Tx+Rx lanes to tree mode
+
+Aurelien Jarno (1):
+      lsusb(8): mention the udev's hardware database
+
+Benson Leung (1):
+      lsusb: Fix typo in string output for iAdditionalInfoURL
+
+Bui Quang Minh (1):
+      lsusb-t: Add lower bound checks in read_sysfs_file_string
+
+Grant Grundler (2):
+      lsusb: remove unused RETRIES constant
+      lsusb: don't complain on EAGAIN
+
+Greg Kroah-Hartman (10):
+      sysfs: add copyright notice taken from name.*
+      LICENSES: add symlink to handle "or-later" issue for GPL-2.0
+      LICENSES: put spdx headers on the license files
+      rename "GPL-2.0+" to "GPL-2.0-or-later"
+      LICENSE: rename GPL-3.0.txt -> GPL-3.0-only.txt
+      usbhid-dump.8.in: add copyright information
+      .gitignore: add copyright and SPDX info
+      usbhid-dump: add copyright and SPDX info
+      SPDX header cleanups from GPL-2.0 -> GPL-2.0-only
+      usbutils.spdx: update with output of latest reuse tool
+
+Jonathan Neuschäfer (2):
+      lsusb: Fix spelling of bEndpointAddress in UVC
+      lsusb: Decode endpoint addresses in UVC
+
+Lukas Zaoral (3):
+      lsusb.c: fix leak in dump_printer_device
+      usb-devices: do not use `local` in a POSIX shell script
+      desc-defs.c: fix possible out-of-bound read
+
+Matthias Braun (1):
+      Fix typos in lsusb.8.in
+
+Ruslan Kabatsayev (5):
+      Fix locating endpoint when it's a directory rather than a symlink
+      Fix formatting of interface descriptors to match /sys/kernel/debug/usb/devices
+      Fix formatting of endpoint direction to match /sys/kernel/debug/usb/devices
+      Fix formatting of endpoint type to match /sys/kernel/debug/usb/devices
+      Fix formatting of max endpoint packet size to match /sys/kernel/debug/usb/devices
+
+Thomas Hebb (1):
+      lsusb: Fix buffer size copy/paste error
+
+Tormod Volden (1):
+      Makefile.am: Remove unused DATADIR
