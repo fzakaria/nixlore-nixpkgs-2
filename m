@@ -1,38 +1,27 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostree: 2021.1 -> 2021.3
-Date: Tue, 17 Aug 2021 22:58:22 +0000
-Message-ID: <134258.c900685586@nixpkgs.nixlore.dev>
-In-Reply-To: <134258@nixpkgs.nixlore.dev>
-References: <134258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspecfun: 0.5.3 -> 0.5.5
+Date: Tue, 17 Aug 2021 22:59:24 +0000
+Message-ID: <134238.c900685953@nixpkgs.nixlore.dev>
+In-Reply-To: <134238@nixpkgs.nixlore.dev>
+References: <134238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134258#issuecomment-900685586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134238#issuecomment-900685953
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134258` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134238` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  5 packages marked as broken and skipped:
 
-- libsForQt512.discover
-- libsForQt514.discover
+- julia
+- julia-lts
+- julia-stable
+- julia_10
+- julia_15
 
-  15 packages built:
+  1 package built:
 
-- flatpak
-- flatpak-builder
-- gnome-builder
-- gnome.gnome-software
-- haskellPackages.gi-ostree
-- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
-- malcontent-ui
-- minishift
-- ostree
-- pantheon.appcenter
-- pantheon.sideload
-- rpm-ostree
-- vala-language-server
-- xdg-desktop-portal
-- xdg-desktop-portal-gtk
+- openspecfun
