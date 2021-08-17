@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mathcomp: change default version for Coq 8.10+
-Date: Tue, 17 Aug 2021 15:56:28 +0000
-Message-ID: <134456.merged.1629215788@nixpkgs.nixlore.dev>
-In-Reply-To: <134456@nixpkgs.nixlore.dev>
-References: <134456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcb2gcode: 2.3.1 -> 2.4.0
+Date: Tue, 17 Aug 2021 15:57:08 +0000
+Message-ID: <134430.merged.1629215828@nixpkgs.nixlore.dev>
+In-Reply-To: <134430@nixpkgs.nixlore.dev>
+References: <134430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134456
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134430
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb560265412dd60e7af03278d83488780b153d4f.
+Merged into master as fa5356cfd06f1fbcf53db3473b6491bee6711701.
