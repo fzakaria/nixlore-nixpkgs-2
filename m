@@ -1,34 +1,93 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "Reed" <mrnitsuj1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluej: fix gsettings schemas
-Date: Tue, 17 Aug 2021 19:33:53 +0000
-Message-ID: <134523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluej: fix gsettings schemas
+Date: Tue, 17 Aug 2021 19:33:54 +0000
+Message-ID: <134523.patch.cc222b4fea66@nixpkgs.nixlore.dev>
+In-Reply-To: <134523@nixpkgs.nixlore.dev>
+References: <134523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134523/commits/cc222b4fea6606005578c7aede3288a98516db1d
 X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Need this program to work for a university class and it would crash whenever I clicked "open project"
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134523
-base-commit: 6ddcd831fa871ecbf311cc5d57501892253ad190
+ pkgs/applications/editors/bluej/default.nix | 43 +++++++++++++++++----
+ 1 file changed, 35 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
+index b8a651b2d44f..bfc413c24ad4 100644
+--- a/pkgs/applications/editors/bluej/default.nix
++++ b/pkgs/applications/editors/bluej/default.nix
+@@ -1,8 +1,9 @@
+-{ lib, stdenv, fetchurl, makeWrapper, jdk }:
++{ lib, stdenv, fetchurl, jdk, glib, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "bluej";
+   version = "5.0.3";
++
+   src = fetchurl {
+     # We use the deb here. First instinct might be to go for the "generic" JAR
+     # download, but that is actually a graphical installer that is much harder
+@@ -11,18 +12,44 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-OarqmptxZc7xEEYeoCVqHXkAvfzfSYx5nUp/iWPyoqw=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ wrapGAppsHook ];
++  buildInputs = [ glib ];
+ 
+-  unpackPhase = ''
+-    ar xf $src
+-    tar xf data.tar.xz
++  sourceRoot = ".";
++  preUnpack = ''
++    unpackCmdHooks+=(_tryDebData)
++    _tryDebData() {
++      if ! [[ "$1" =~ \.deb$ ]]; then return 1; fi
++      ar xf "$1"
++      if ! [[ -e data.tar.xz ]]; then return 1; fi
++      unpackFile data.tar.xz
++    }
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out
+-    cp -r usr/* $out
++    runHook preInstall
++
++    if [ -n "$prefix" ]; then
++        mkdir -p "$prefix"
++    fi
++
++    mkdir -p "$out"
++
++    if shopt -q dotglob; then dotglobOpt=$?; else dotglobOpt=$?; fi
++    shopt -s dotglob
++    for file in usr/*; do
++      cp -R "$file" "$out"
++    done
++    if (( !dotglobOpt )); then shopt -u dotglob; fi
++
++    runHook postInstall
++  '';
++
++  dontWrapGApps = true;
+ 
++  preFixup = ''
+     makeWrapper ${jdk}/bin/java $out/bin/bluej \
++      "''${gappsWrapperArgs[@]}" \
+       --add-flags "-Djavafx.embed.singleThread=true -Dawt.useSystemAAFontSettings=on -Xmx512M -cp \"$out/share/bluej/bluej.jar\" bluej.Boot"
+   '';
+ 
+@@ -30,7 +57,7 @@ stdenv.mkDerivation rec {
+     description = "A simple integrated development environment for Java";
+     homepage = "https://www.bluej.org/";
+     license = licenses.gpl2ClasspathPlus;
+-    maintainers = [ maintainers.chvp ];
++    maintainers = with maintainers; [ chvp ];
+     platforms = platforms.unix;
+   };
+ }
