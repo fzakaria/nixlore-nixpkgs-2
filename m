@@ -1,62 +1,74 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ocamlPackages.hashcons: init at 1.4
-Date: Tue, 17 Aug 2021 11:02:25 +0000
-Message-ID: <134424.patch.a95983c174bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ocamlPackages.lwt-exit: init at 1.0
+Date: Tue, 17 Aug 2021 11:02:26 +0000
+Message-ID: <134424.patch.5f3b53c41da3@nixpkgs.nixlore.dev>
 In-Reply-To: <134424@nixpkgs.nixlore.dev>
 References: <134424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134424/commits/a95983c174bfb01c1453a32e3e0240ceef02f9be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134424/commits/5f3b53c41da32c23ac49146299c8216ce1ee408a
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Vincent Laporte <vbgl@users.noreply.github.com>
 ---
- .../ocaml-modules/hashcons/default.nix        | 23 +++++++++++++++++++
+ .../ocaml-modules/lwt-exit/default.nix        | 34 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/hashcons/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/lwt-exit/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/hashcons/default.nix b/pkgs/development/ocaml-modules/hashcons/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwt-exit/default.nix b/pkgs/development/ocaml-modules/lwt-exit/default.nix
 new file mode 100644
-index 000000000000..2bfaced11551
+index 000000000000..34aadc8761fb
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/hashcons/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, fetchFromGitHub, buildDunePackage }:
++++ b/pkgs/development/ocaml-modules/lwt-exit/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, fetchFromGitLab
++, buildDunePackage
++, lwt
++, ptime
++}:
 +
 +buildDunePackage rec {
-+  pname = "hashcons";
-+  version = "1.4";
-+
-+  src = fetchFromGitHub {
-+    owner  = "backtracking";
-+    repo   = "ocaml-${pname}";
-+    rev    = "d733325eeb55878bed285120c2c088daf78f0e2b";
-+    sha256 = "0h4pvwj34pndaw3pajkhl710ywwinhc9pqimgllfmkl37wz2d8zq";
++  pname = "lwt-exit";
++  version = "1.0";
++  src = fetchFromGitLab {
++    owner = "nomadic-labs";
++    repo = pname;
++    rev = "${version}";
++    sha256 = "1k763bmj1asj9ijar39rh3h1d59rckmsf21h2y8966lgglsf42bd";
 +  };
 +
 +  useDune2 = true;
 +
++  minimalOCamlVersion = "4.08";
++
++  propagatedBuildInputs = [
++    lwt
++    ptime
++  ];
++
 +  doCheck = true;
 +
 +  meta = {
-+    description = "OCaml hash-consing library";
-+    license = lib.licenses.lgpl21;
++    description = "An opinionated clean-exit and signal-handling library for Lwt programs";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.ulrikstrid ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 91c764cddfd1..f9f2886539fe 100644
+index f9f2886539fe..44de4ed9aeaf 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -428,6 +428,8 @@ let
-     hacl-star = callPackage ../development/ocaml-modules/hacl-star { };
-     hacl-star-raw = callPackage ../development/ocaml-modules/hacl-star/raw.nix { };
+@@ -649,6 +649,8 @@ let
  
-+    hashcons = callPackage ../development/ocaml-modules/hashcons { };
+     lwt-dllist = callPackage ../development/ocaml-modules/lwt-dllist { };
+ 
++    lwt-exit = callPackage ../development/ocaml-modules/lwt-exit { };
 +
-     herelib = callPackage ../development/ocaml-modules/herelib { };
+     lwt-watcher = callPackage ../development/ocaml-modules/lwt-watcher { };
  
-     hidapi = callPackage ../development/ocaml-modules/hidapi { };
+     lwt_log = callPackage ../development/ocaml-modules/lwt_log { };
