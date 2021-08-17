@@ -1,20 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 4.0.2312.38-1 -> 4.1.2369.18-1
-Date: Tue, 17 Aug 2021 12:51:52 +0000
-Message-ID: <134425.c900270793@nixpkgs.nixlore.dev>
-In-Reply-To: <134425@nixpkgs.nixlore.dev>
-References: <134425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osslsigncode: drop libgsf from buildInputs
+Date: Tue, 17 Aug 2021 13:01:33 +0000
+Message-ID: <134434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134425#issuecomment-900270793
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134434
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not work for me, locally, and also on a virtual machine.
 
-``` console
-$ result/bin/vivaldi
-[46155:46155:0817/094641.875243:FATAL:double_fork_and_exec.cc(131)] execv /nix/store/8d6xzagf7nan5blg8a4iacf20li50yyi-vivaldi-4.1.2369.18-1/opt/vivaldi/crashpad_handler: No such file or directory (2)
-```
+###### Motivation for this change
+
+- not needed anymore, see https://github.com/mtrojnar/osslsigncode/releases/tag/2.2
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134434
+base-commit: 7f972a2f9505b8514a3e945837227333d491d947
