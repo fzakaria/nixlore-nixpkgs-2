@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] CorsixTH
-Date: Thu, 12 Aug 2021 17:06:54 +0000
-Message-ID: <124286.rc687930825@nixpkgs.nixlore.dev>
-In-Reply-To: <124286.patch.2b421c0921d9@nixpkgs.nixlore.dev>
-References: <124286@nixpkgs.nixlore.dev> <124286.patch.2b421c0921d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GIS: random bumps
+Date: Tue, 17 Aug 2021 21:32:36 +0000
+Message-ID: <124299.rc690738432@nixpkgs.nixlore.dev>
+In-Reply-To: <124299.patch.1ec7d100efd2@nixpkgs.nixlore.dev>
+References: <124299@nixpkgs.nixlore.dev> <124299.patch.1ec7d100efd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124286#discussion_r687930825
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#discussion_r690738432
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/corsix-th/anim-view.nix b/pkgs/games/corsix-th/anim-view.nix
-> @@ -0,0 +1,37 @@
-> +{ baseName ? "corsix-th", version ? "trunk", stdenv, lib, githubSource, cmake, wxGTK30 }:
+> diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
+> @@ -11,19 +20,34 @@ stdenv.mkDerivation rec {
+> [...]
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace "MAJOR 7 MINOR 2 PATCH 0" "MAJOR 7 MINOR 2 PATCH 1"
+> +  '';
 > +
-> +stdenv.mkDerivation rec {
-> +  inherit version;
-> +
-> +  pname = "${baseName}-animview";
+>    outputs = [ "out" "dev"];
+>  
+> -  nativeBuildInputs = [ pkg-config autoreconfHook ];
+> +  nativeBuildInputs = [ cmake pkg-config ];
 
-```suggestion
-  pname = "${baseName}-animview";
-  inherit version;
-```
+@dotlambda pkg-config file (proj.pc) not installed when using CMake (fixed in 8.0.0, https://github.com/OSGeo/PROJ/pull/2547). That's problem, since proj is used by many projects (and out of nixpkgs) and many of them use pkg-config, not cmake.
