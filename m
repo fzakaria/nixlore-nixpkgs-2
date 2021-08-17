@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-analyzer: 2021-08-09 -> 2021-08-16
-Date: Tue, 17 Aug 2021 01:05:30 +0000
-Message-ID: <134300.merged.1629162330@nixpkgs.nixlore.dev>
-In-Reply-To: <134300@nixpkgs.nixlore.dev>
-References: <134300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidel: 0.9.6 -> 0.9.8, refactor
+Date: Tue, 17 Aug 2021 01:07:02 +0000
+Message-ID: <134267.rc689959280@nixpkgs.nixlore.dev>
+In-Reply-To: <134267.rc689426103@nixpkgs.nixlore.dev>
+References: <134267@nixpkgs.nixlore.dev> <134267.rc689426103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134300
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134267#discussion_r689959280
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebdc6e2aa9445b9cec42ef8b19e25d1cc07ec476.
+> diff --git a/pkgs/tools/text/xidel/default.nix b/pkgs/tools/text/xidel/default.nix
+> @@ -1,48 +1,91 @@
+> [...]
+>  
+>    meta = with lib; {
+> -    description = "Command line tool to download and extract data from html/xml pages";
+> -    homepage = "http://videlibri.sourceforge.net/xidel.html";
+> -    # source contains no license info (AFAICS), but sourceforge says GPLv2
+> -    license = licenses.gpl2;
+> -    # more platforms will be supported when we switch to source build
+> +    description = "Command line tool to download and extract data from HTML/XML pages as well as JSON APIs.";
+
+Done.
