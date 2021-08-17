@@ -1,23 +1,19 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/sd_image: fix armv7l build
-Date: Tue, 17 Aug 2021 09:38:46 +0000
-Message-ID: <134403.rc690204517@nixpkgs.nixlore.dev>
-In-Reply-To: <134403.rc690090345@nixpkgs.nixlore.dev>
-References: <134403@nixpkgs.nixlore.dev> <134403.rc690090345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.6.0 -> 0.6.1
+Date: Tue, 17 Aug 2021 09:39:47 +0000
+Message-ID: <134401.c900148166@nixpkgs.nixlore.dev>
+In-Reply-To: <134401@nixpkgs.nixlore.dev>
+References: <134401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134403#discussion_r690204517
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134401#issuecomment-900148166
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-> @@ -139,6 +139,8 @@ stdenv.mkDerivation rec {
->      ++ optional (!enablePam) "--without-pam"
->      ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
->      "--bundled-libraries=!asn1_compile,!compile_et"
-> +  ] ++ optional stdenv.isAarch32 [
-> +    "--jobs 1"
+Result of `nixpkgs-review pr 134401` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Done
+  1 package built:
+
+- headscale
