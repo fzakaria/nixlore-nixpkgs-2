@@ -1,35 +1,67 @@
 From: =?utf-8?q?Fabian_George_Dr=C3=B6ge?= <fabian.g.droege@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainer: add fabiangd
-Date: Tue, 17 Aug 2021 10:55:27 +0000
-Message-ID: <134423.patch.fc21dffa67a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fprettify: init at 0.3.7
+Date: Tue, 17 Aug 2021 10:55:28 +0000
+Message-ID: <134423.patch.1d820c65db28@nixpkgs.nixlore.dev>
 In-Reply-To: <134423@nixpkgs.nixlore.dev>
 References: <134423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134423/commits/fc21dffa67a54db3cc7aa547828c570be4eba87d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134423/commits/1d820c65db2848fcec6d581a46e98cdbf988ee1a
 X-GitHub-Login: FabianGD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/tools/fprettify/default.nix | 28 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/fprettify/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2e1efa65be99..77780db1b2d0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3477,6 +3477,12 @@
-       fingerprint = "2F6C 930F D3C4 7E38 6AFA  4EB4 E23C D2DD 36A4 397F";
-     }];
-   };
-+  fabiangd = {
-+    email = "fabian.g.droege@gmail.com";
-+    name = "Fabian G. Dröge";
-+    github = "FabianGD";
-+    githubId = 40316600;
+diff --git a/pkgs/development/tools/fprettify/default.nix b/pkgs/development/tools/fprettify/default.nix
+new file mode 100644
+index 000000000000..a5eed6bdc28c
+--- /dev/null
++++ b/pkgs/development/tools/fprettify/default.nix
+@@ -0,0 +1,28 @@
++{ lib, python3Packages, fetchFromGitHub }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "fprettify";
++  version = "0.3.7";
++
++  src = fetchFromGitHub {
++    owner = "pseewald";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "17v52rylmsy3m3j5fcb972flazykz2rvczqfh8mxvikvd6454zyj";
 +  };
-   fabianhauser = {
-     email = "fabian.nixos@fh2.ch";
-     github = "fabianhauser";
++
++  preConfigure = ''
++    patchShebangs fprettify.py
++  '';
++
++  propagatedBuildInputs = with python3Packages; [
++    configargparse
++  ];
++
++  meta = with lib; {
++    description = "An auto-formatter for modern Fortran code that imposes strict whitespace formatting, written in Python.";
++    homepage = "https://pypi.org/project/fprettify/";
++    license = with licenses; [ gpl3Only ];
++    maintainers = with maintainers; [ fabiangd ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f71bf066f21..4a7f1c660590 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13747,6 +13747,8 @@ with pkgs;
+   foreman = callPackage ../tools/system/foreman { };
+   goreman = callPackage ../tools/system/goreman { };
+ 
++  fprettify = callPackage ../development/tools/fprettify { };
++
+   framac = callPackage ../development/tools/analysis/frama-c { };
+ 
+   frame = callPackage ../development/libraries/frame { };
