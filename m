@@ -1,21 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "feijoas" <feijoas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
-Date: Mon, 16 Aug 2021 04:07:49 +0000
-Message-ID: <121518.c899198153@nixpkgs.nixlore.dev>
-In-Reply-To: <121518@nixpkgs.nixlore.dev>
-References: <121518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Rpiplay
+Date: Tue, 17 Aug 2021 09:00:19 +0000
+Message-ID: <121117.rc690175550@nixpkgs.nixlore.dev>
+In-Reply-To: <121117.rc623530692@nixpkgs.nixlore.dev>
+References: <121117@nixpkgs.nixlore.dev> <121117.rc623530692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-899198153
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121117#discussion_r690175550
+X-GitHub-Login: feijoas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/servers/rpiplay/default.nix b/pkgs/servers/rpiplay/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  };
+> +
+> +  patches = [
+> +    # allow rpiplay to be used with firewall enabled.
+> +    # sets static ports 7000 7100 (tcp) and 6000 6001 7011 (udp)
+> +    (fetchpatch {
+> +      name = "use-static-ports.patch";
+> +      url = "https://patch-diff.githubusercontent.com/raw/FD-/RPiPlay/pull/196.patch";
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+done
