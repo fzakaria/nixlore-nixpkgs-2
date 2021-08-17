@@ -1,19 +1,30 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: bump & set new maintainer
-Date: Tue, 17 Aug 2021 14:09:08 +0000
-Message-ID: <134443.c900331586@nixpkgs.nixlore.dev>
-In-Reply-To: <134443@nixpkgs.nixlore.dev>
-References: <134443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fprettify: init at 0.3.7
+Date: Tue, 17 Aug 2021 14:23:16 +0000
+Message-ID: <134423.rc690422242@nixpkgs.nixlore.dev>
+In-Reply-To: <134423.patch.1d820c65db28@nixpkgs.nixlore.dev>
+References: <134423@nixpkgs.nixlore.dev> <134423.patch.1d820c65db28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134443#issuecomment-900331586
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134423#discussion_r690422242
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134443` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/fprettify/default.nix b/pkgs/development/tools/fprettify/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    patchShebangs fprettify.py
+> +  '';
+> +
+> +  propagatedBuildInputs = with python3Packages; [
+> +    configargparse
+> +  ];
+> +
+> +  doCheck = true;
 
-  1 package built:
+```suggestion
+```
 
-- rabbitmq-server
+this is the default
