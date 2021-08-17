@@ -1,52 +1,41 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrcodegen: 1.6.0 -> 1.7.0
-Date: Tue, 17 Aug 2021 18:44:32 +0000
-Message-ID: <134483.c900544105@nixpkgs.nixlore.dev>
-In-Reply-To: <134483@nixpkgs.nixlore.dev>
-References: <134483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] netcdf: 4.7.4 -> 4.8.0
+Date: Tue, 17 Aug 2021 18:45:34 +0000
+Message-ID: <134512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134483#issuecomment-900544105
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134512
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134483` at 4a342e3f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+Hopefully fixes aarch65: #115788 (see https://github.com/NixOS/nixpkgs/issues/115788#issuecomment-900506112)
 
-- qrcodegen
+Changelog: https://github.com/Unidata/netcdf-c/releases/tag/v4.8.0
 
-  1 suggestion:
+###### TODO
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+* [x] ~Based on PR #134436, merge that first.~ I merged this one instead.
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+###### Things done
 
-Near pkgs/development/libraries/qrcodegen/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 134483` at 4a342e3f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- qrcodegen
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/libraries/qrcodegen/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134512
+base-commit: c99da90beb8e75e10cabe59df719d4e84c26e1da
