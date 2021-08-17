@@ -1,61 +1,28 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] traefik-certs-dumper: init at 2.7.4
-Date: Tue, 17 Aug 2021 11:38:48 +0000
-Message-ID: <134428.patch.a11d140a4fe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/tools/misc/traefik-certs-dumper/default.nix
+Date: Tue, 17 Aug 2021 11:38:49 +0000
+Message-ID: <134428.patch.27638abf0a4a@nixpkgs.nixlore.dev>
 In-Reply-To: <134428@nixpkgs.nixlore.dev>
 References: <134428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134428/commits/a11d140a4fe701cdf6c758229b1a89cd032bba1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134428/commits/27638abf0a4a894a6d8bd0c2574f88c400803b70
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/traefik-certs-dumper/default.nix     | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/tools/misc/traefik-certs-dumper/default.nix
+ pkgs/tools/misc/traefik-certs-dumper/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/misc/traefik-certs-dumper/default.nix b/pkgs/tools/misc/traefik-certs-dumper/default.nix
-new file mode 100644
-index 000000000000..9eb460ad865c
---- /dev/null
+index 9eb460ad865c..fc0062185b23 100644
+--- a/pkgs/tools/misc/traefik-certs-dumper/default.nix
 +++ b/pkgs/tools/misc/traefik-certs-dumper/default.nix
-@@ -0,0 +1,22 @@
-+{ fetchFromGitHub, buildGoModule, lib }:
-+buildGoModule rec {
-+  pname = "traefik-certs-dumper";
-+  version = "2.7.4";
+@@ -1,4 +1,5 @@
+ { fetchFromGitHub, buildGoModule, lib }:
 +
-+  src = fetchFromGitHub {
-+    owner = "ldez";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-exkBDrNGvpOz/VD6yfE1PKL4hzs/oZ+RxMwm/ytuV/0=";
-+  };
-+
-+  vendorSha256 = "sha256-NmYfdX5BKHZvFzlkh/kkK0voOzNj1EPn53Mz/B7eLd0=";
-+  excludedPackages = "integrationtest";
-+
-+  meta = with lib; {
-+    description = "dump ACME data from traefik to certificates";
-+    homepage = "https://github.com/ldez/traefik-certs-dumper";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ nickcao ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0b3823351c4a..756434c6258c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2178,6 +2178,8 @@ with pkgs;
- 
-   traefik = callPackage ../servers/traefik { };
- 
-+  traefik-certs-dumper = callPackage ../tools/misc/traefik-certs-dumper { };
-+
-   calamares = libsForQt514.callPackage ../tools/misc/calamares {
-     python = python3;
-     boost = pkgs.boost.override { python = python3; };
+ buildGoModule rec {
+   pname = "traefik-certs-dumper";
+   version = "2.7.4";
