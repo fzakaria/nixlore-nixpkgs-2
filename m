@@ -1,23 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] gay: init at 1.2.8
-Date: Tue, 17 Aug 2021 02:45:05 +0000
-Message-ID: <134375.rc689993433@nixpkgs.nixlore.dev>
-In-Reply-To: <134375.patch.2fb830b80147@nixpkgs.nixlore.dev>
-References: <134375@nixpkgs.nixlore.dev> <134375.patch.2fb830b80147@nixpkgs.nixlore.dev>
+Date: Tue, 17 Aug 2021 02:48:29 +0000
+Message-ID: <134375.c899951766@nixpkgs.nixlore.dev>
+In-Reply-To: <134375@nixpkgs.nixlore.dev>
+References: <134375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375#discussion_r689993433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375#issuecomment-899951766
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1546,6 +1546,10 @@ with pkgs;
->  
->    fxlinuxprintutil = callPackage ../tools/misc/fxlinuxprintutil { };
->  
-> +  gay = callPackage ../tools/misc/gay {
-> +    inherit (python38Packages) buildPythonPackage fetchPypi;
-
-Will `python3Packages` be okay?
+Will be great to add your maintainer information in a separate commit `maintainers: add l3gacyb3ta`, and follow https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md when writing commit messages. You can use [`git rebase`](https://docs.github.com/en/get-started/using-git/about-git-rebase) to do this.
