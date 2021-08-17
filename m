@@ -1,30 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.frozendict: 1.2 -> 2.0.6
-Date: Tue, 17 Aug 2021 18:07:21 +0000
-Message-ID: <134132.r732076330@nixpkgs.nixlore.dev>
-In-Reply-To: <134132@nixpkgs.nixlore.dev>
-References: <134132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.django-jinja: 2.8.0 -> 2.9.0
+Date: Tue, 17 Aug 2021 18:08:33 +0000
+Message-ID: <134116.r732077442@nixpkgs.nixlore.dev>
+In-Reply-To: <134116@nixpkgs.nixlore.dev>
+References: <134116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134132#pullrequestreview-732076330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134116#pullrequestreview-732077442
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-causes quite a few regressions:
+LGTM
 
-```
-https://github.com/NixOS/nixpkgs/pull/134132
+Result of nixpkgs-review pr 134116 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-1 package marked as broken and skipped:
-markdown-anki-decks
+- python38Packages.django-jinja
+- python39Packages.django-jinja
 
-8 packages failed to build:
-matrix-synapse matrix-synapse-plugins.matrix-synapse-mjolnir-antispam matrixcli octoprint python38Packages.canonicaljson python38Packages.signedjson python39Packages.canonicaljson python39Packages.signedjson
-
-4 packages built:
-python38Packages.frozendict python38Packages.genanki python39Packages.frozendict python39Packages.genanki
-```
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
