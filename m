@@ -1,38 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.dash: 1.20.0 -> 1.21.0
-Date: Tue, 17 Aug 2021 18:45:45 +0000
-Message-ID: <134513.patch.0f6a931cb750@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.dash_html_components: 1.1.3 -> 1.1.4
+Date: Tue, 17 Aug 2021 18:45:46 +0000
+Message-ID: <134513.patch.069d6c8a0422@nixpkgs.nixlore.dev>
 In-Reply-To: <134513@nixpkgs.nixlore.dev>
 References: <134513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134513/commits/0f6a931cb75043467bbd1e58de05d649e36ea3d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134513/commits/069d6c8a0422d0e2ca223b809ae9e3035bd3de68
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dash/default.nix | 4 ++--
+ .../python-modules/dash-html-components/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index c9b259b0732b..70c9f7d7d459 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/python-modules/dash-html-components/default.nix b/pkgs/development/python-modules/dash-html-components/default.nix
+index 28faf244817b..1b4e5d6a47d6 100644
+--- a/pkgs/development/python-modules/dash-html-components/default.nix
++++ b/pkgs/development/python-modules/dash-html-components/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "dash";
--  version = "1.20.0";
-+  version = "1.21.0";
+   pname = "dash_html_components";
+-  version = "1.1.3";
++  version = "1.1.4";
  
-   src = fetchFromGitHub {
-     owner = "plotly";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1205xwi0w33g3c8gcba50fjj38dzgn7nhfk5w186kd6dwmvz02yg";
-+    sha256 = "13zrdl9jqmisfyr8harvmhqj6f8yak82qw8459h08plsdsar2v2z";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "88adb77a674d5d7d0835d71c469f6e7b4aa692f9673808a474d244b71863c58a";
++    sha256 = "dc4f423e13716d179d51a42b3c7e2a2ed02e05185c742f88214b58d59e24bbd4";
    };
  
-   propagatedBuildInputs = [
+   # No tests in archive
