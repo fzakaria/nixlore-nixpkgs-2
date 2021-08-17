@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] Misc static improvements (mainly ocaml and a regression linked to b0b5ef7286dca098f40f5075175105c3c0dfbe05)
-Date: Tue, 17 Aug 2021 15:42:49 +0000
-Message-ID: <133008.c900410097@nixpkgs.nixlore.dev>
-In-Reply-To: <133008@nixpkgs.nixlore.dev>
-References: <133008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/boot-media: soft-force entire fs layout
+Date: Tue, 17 Aug 2021 20:36:37 +0000
+Message-ID: <132583.c900612795@nixpkgs.nixlore.dev>
+In-Reply-To: <132583@nixpkgs.nixlore.dev>
+References: <132583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008#issuecomment-900410097
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132583#issuecomment-900612795
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Up as https://github.com/NixOS/nixpkgs/pull/134463
+So I guess this is ready? probably not gonna get any more reviews. So I'm just gonna merge it for now
