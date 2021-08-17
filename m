@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hcloud: 1.13.0 -> 1.16.0
-Date: Tue, 17 Aug 2021 18:43:05 +0000
-Message-ID: <134410.c900543130@nixpkgs.nixlore.dev>
-In-Reply-To: <134410@nixpkgs.nixlore.dev>
-References: <134410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] monotone: fix key encryption
+Date: Tue, 17 Aug 2021 18:44:24 +0000
+Message-ID: <134504.merged.1629225864@nixpkgs.nixlore.dev>
+In-Reply-To: <134504@nixpkgs.nixlore.dev>
+References: <134504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134410#issuecomment-900543130
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134504
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134410` at 01bac7d8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.hcloud
-- python39Packages.hcloud
-
---------
-
-Result of `nixpkgs-review pr 134410` at 01bac7d8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.hcloud
-- python39Packages.hcloud
+Merged into release-21.05 as 97c5d0cbe76901da0135b05cdbdfc5b068a7942c.
