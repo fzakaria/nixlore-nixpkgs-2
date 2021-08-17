@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urh: 2.9.1 -> 2.9.2
-Date: Tue, 17 Aug 2021 19:00:22 +0000
-Message-ID: <134518.patch.39522c52cced@nixpkgs.nixlore.dev>
-In-Reply-To: <134518@nixpkgs.nixlore.dev>
-References: <134518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.9.1 -> 3.9.3
+Date: Tue, 17 Aug 2021 19:09:42 +0000
+Message-ID: <134489.c900560776@nixpkgs.nixlore.dev>
+In-Reply-To: <134489@nixpkgs.nixlore.dev>
+References: <134489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134518/commits/39522c52cced95891f41fba08659f2061546820a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134489#issuecomment-900560776
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/urh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/applications/radio/urh/default.nix b/pkgs/applications/radio/urh/default.nix
-index 00d3431b6e37..a5c687a8db20 100644
---- a/pkgs/applications/radio/urh/default.nix
-+++ b/pkgs/applications/radio/urh/default.nix
-@@ -5,13 +5,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "urh";
--  version = "2.9.1";
-+  version = "2.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "jopohl";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0s8zlq2bx6hp8c522rkxj9kbkf3a0qj6iyg7q9dcxmcl3q2sanq9";
-+    sha256 = "0ibcr2ypnyl2aq324sbmmr18ksxszg81yrhybawx46ba9vym6j99";
-   };
- 
-   nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+https://discourse.nixos.org/t/rabbitmq-needs-a-new-maintainer/14545/6
