@@ -1,27 +1,33 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
-Date: Tue, 17 Aug 2021 16:05:44 +0000
-Message-ID: <134463.rc690515638@nixpkgs.nixlore.dev>
-In-Reply-To: <134463.patch.f110a182a660@nixpkgs.nixlore.dev>
-References: <134463@nixpkgs.nixlore.dev> <134463.patch.f110a182a660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdr: init at 0.2.5
+Date: Tue, 17 Aug 2021 16:06:08 +0000
+Message-ID: <134473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#discussion_r690515638
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134473
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-> @@ -2,7 +2,31 @@
-> [...]
-> +  # N.B. Keep in sync with default arg for stdenv/generic.
-> +  defaultMkDerivationFromStdenv = import ./generic/make-derivation.nix { inherit lib config; };
-> +
-> +  # Low level function to help with overriding `mkDerivationFromStdenv`. One
-> +  # gives it the old stdenv arguments and a "continuation" funciont, and
-> +  # underneath the final stdenv argument it yields to the continuation to do
-> +  # whatever it wants with old `mkDerivation` (old `mkDerivationFromStdenv`
-> +  # applied to the *new, final* stdenv) provided for convience.
+###### Motivation for this change
 
-Small typo: `convience` --> `convenience`
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134473
+base-commit: 55c5eddb7d9ceb7fa273e37b8eb6691316ce0294
