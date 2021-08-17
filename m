@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "l3gacyb3ta" <l3gacyb3ta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pioneer: 20210203 -> 20210723
-Date: Tue, 17 Aug 2021 14:04:41 +0000
-Message-ID: <134447.patch.acc9fd541590@nixpkgs.nixlore.dev>
-In-Reply-To: <134447@nixpkgs.nixlore.dev>
-References: <134447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gay: init at 1.2.8
+Date: Tue, 17 Aug 2021 14:06:15 +0000
+Message-ID: <134375.c900328964@nixpkgs.nixlore.dev>
+In-Reply-To: <134375@nixpkgs.nixlore.dev>
+References: <134375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134447/commits/acc9fd541590bfa06e3df5e731a31325ee7085a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134375#issuecomment-900328964
+X-GitHub-Login: l3gacyb3ta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/pioneer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/pioneer/default.nix b/pkgs/games/pioneer/default.nix
-index 51eda72bdefc..8e6d458dbb2c 100644
---- a/pkgs/games/pioneer/default.nix
-+++ b/pkgs/games/pioneer/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pioneer";
--  version = "20210203";
-+  version = "20210723";
- 
-   src = fetchFromGitHub{
-     owner = "pioneerspacesim";
-     repo = "pioneer";
-     rev = version;
--    sha256 = "sha256-51HXbX15uB1Xf9Re7Qi41BnJ9OW+GeXQhylJ+HwP0f8=";
-+    sha256 = "sha256-w+ECVv96MoS69815+X0PqguDiGDhHoTnAnnYtLpMScI=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+ok.... that might be it?
