@@ -1,38 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qrcodegen: 1.6.0 -> 1.7.0
-Date: Tue, 17 Aug 2021 16:36:51 +0000
-Message-ID: <134483.patch.4a342e3f5713@nixpkgs.nixlore.dev>
-In-Reply-To: <134483@nixpkgs.nixlore.dev>
-References: <134483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
+Date: Tue, 17 Aug 2021 16:37:07 +0000
+Message-ID: <134463.rc690539905@nixpkgs.nixlore.dev>
+In-Reply-To: <134463.rc690523623@nixpkgs.nixlore.dev>
+References: <134463@nixpkgs.nixlore.dev> <134463.rc690523623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134483/commits/4a342e3f5713d0b4b1dd2f4e113bcfe40077242f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#discussion_r690539905
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qrcodegen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -7,7 +9,7 @@ let
+>      # to build it. This is a bit confusing for cross compilation.
+>      inherit (stdenv) hostPlatform;
+>    };
+> -in rec {
+> +in
+>    # `mkDerivation` wraps the builtin `derivation` function to
 
-diff --git a/pkgs/development/libraries/qrcodegen/default.nix b/pkgs/development/libraries/qrcodegen/default.nix
-index 80ce9e1d0f85..0ad42c1fc4d7 100644
---- a/pkgs/development/libraries/qrcodegen/default.nix
-+++ b/pkgs/development/libraries/qrcodegen/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub }:
- stdenv.mkDerivation rec {
-   pname = "qrcodegen";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "nayuki";
-     repo = "QR-Code-generator";
-     rev = "v${version}";
--    sha256 = "0iq9sv9na0vg996aqrxrjn9rrbiyy7sc9vslw945p3ky22pw3lql";
-+    sha256 = "sha256-WH6O3YE/+NNznzl52TXZYL+6O25GmKSnaFqDDhRl4As=";
-   };
- 
-   preBuild = "cd c";
+I was thinking of fixing that in a separate commit to help with git blame, but I should make it part of this PR yes.
