@@ -1,41 +1,56 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] netcdf: 4.7.4 -> 4.8.0
-Date: Tue, 17 Aug 2021 18:45:34 +0000
-Message-ID: <134512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cloudcompare: Allow building with `pdal` 2.3.0
+Date: Tue, 17 Aug 2021 18:45:35 +0000
+Message-ID: <134512.patch.4f81a22f4543@nixpkgs.nixlore.dev>
+In-Reply-To: <134512@nixpkgs.nixlore.dev>
+References: <134512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134512/commits/4f81a22f45437d7827497763821d89392e6a0c72
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Hopefully fixes aarch65: #115788 (see https://github.com/NixOS/nixpkgs/issues/115788#issuecomment-900506112)
-
-Changelog: https://github.com/Unidata/netcdf-c/releases/tag/v4.8.0
-
-###### TODO
-
-* [x] ~Based on PR #134436, merge that first.~ I merged this one instead.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/CloudCompare/CloudCompare/pull/1478
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134512
-base-commit: c99da90beb8e75e10cabe59df719d4e84c26e1da
+ pkgs/applications/graphics/cloudcompare/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/cloudcompare/default.nix b/pkgs/applications/graphics/cloudcompare/default.nix
+index 26fabc364ba3..9fbe390f5d83 100644
+--- a/pkgs/applications/graphics/cloudcompare/default.nix
++++ b/pkgs/applications/graphics/cloudcompare/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , mkDerivation
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , dxflib
+ , eigen
+@@ -18,7 +19,7 @@
+ 
+ mkDerivation rec {
+   pname = "cloudcompare";
+-  version = "2.11.2";
++  version = "2.11.2"; # Remove below patch with the next version bump.
+ 
+   src = fetchFromGitHub {
+     owner = "CloudCompare";
+@@ -33,6 +34,15 @@ mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    # TODO: Remove with next CloudCompare release (see https://github.com/CloudCompare/CloudCompare/pull/1478)
++    (fetchpatch {
++      name = "CloudCompare-fix-for-PDAL-2.3.0.patch";
++      url = "https://github.com/CloudCompare/CloudCompare/commit/f3038dcdeb0491c4a653c2ee6fb017326eb676a3.patch";
++      sha256 = "0ca5ry987mcgsdawz5yd4xhbsdb5k44qws30srxymzx2djvamwli";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     eigen # header-only
