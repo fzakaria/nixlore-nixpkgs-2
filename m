@@ -1,35 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimix-gtk-themes: 2021-08-09 -> 2021-08-17
-Date: Tue, 17 Aug 2021 13:05:49 +0000
-Message-ID: <134435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimix-gtk-themes: 2021-08-09 -> 2021-08-17
+Date: Tue, 17 Aug 2021 13:05:50 +0000
+Message-ID: <134435.patch.24688bd46803@nixpkgs.nixlore.dev>
+In-Reply-To: <134435@nixpkgs.nixlore.dev>
+References: <134435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134435/commits/24688bd4680393f0b591ead68d984858369ba15e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2021-08-17](https://github.com/vinceliuice/vimix-gtk-themes/releases/tag/2021-08-17)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134435
-base-commit: 7f972a2f9505b8514a3e945837227333d491d947
+ pkgs/data/themes/vimix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/vimix/default.nix b/pkgs/data/themes/vimix/default.nix
+index 5f08f2c445db..d92ff42f48c9 100644
+--- a/pkgs/data/themes/vimix/default.nix
++++ b/pkgs/data/themes/vimix/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vimix-gtk-themes";
+-  version = "2021-08-09";
++  version = "2021-08-17";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    sha256 = "0j6sq7z4zqc9q4hqcq4y9vh4qpgl0v1i353l6rcd6bh1r594rwjm";
++    sha256 = "1pn737w99j4ij8qkgw0rrzhbcqzni73z5wnkfqgqqbhj38rafbpv";
+   };
+ 
+   nativeBuildInputs = [
