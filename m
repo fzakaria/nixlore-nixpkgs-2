@@ -1,32 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ngerstle" <ngerstle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.4.11 -> 0.4.12
-Date: Tue, 17 Aug 2021 19:52:57 +0000
-Message-ID: <134241.c900586330@nixpkgs.nixlore.dev>
-In-Reply-To: <134241@nixpkgs.nixlore.dev>
-References: <134241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: enable enableUnifiedCgroupHierarchy
+Date: Tue, 17 Aug 2021 20:11:50 +0000
+Message-ID: <134365.rc690688113@nixpkgs.nixlore.dev>
+In-Reply-To: <134365.patch.f6b95b25c822@nixpkgs.nixlore.dev>
+References: <134365@nixpkgs.nixlore.dev> <134365.patch.f6b95b25c822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134241#issuecomment-900586330
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134365#discussion_r690688113
+X-GitHub-Login: ngerstle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134241` at f16d4540 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -92,11 +92,7 @@ in
+> [...]
+>        enable = mkDefault true;
+>      };
+> -
+> -    # TODO: disable this once k3s supports cgroupsv2, either by docker
+> -    # supporting it, or their bundled containerd
+> -    systemd.enableUnifiedCgroupHierarchy = false;
+> -
+> +
 
-  1 package built successfully:
+```suggestion
 
-- sentry-native
-
-  1 suggestion:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/libraries/sentry-native/default.nix:15:3:
-```
-   |
-15 |   buildInputs = [ curl breakpad pkg-config ];
-   |   ^
 ```
