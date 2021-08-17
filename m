@@ -1,15 +1,17 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] collectd: clean up building with custom plugins
-Date: Tue, 17 Aug 2021 16:50:19 +0000
-Message-ID: <134352.c900461907@nixpkgs.nixlore.dev>
-In-Reply-To: <134352@nixpkgs.nixlore.dev>
-References: <134352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.7.34 -> 1.8.1
+Date: Tue, 17 Aug 2021 17:03:05 +0000
+Message-ID: <134335.r732017179@nixpkgs.nixlore.dev>
+In-Reply-To: <134335@nixpkgs.nixlore.dev>
+References: <134335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134352#issuecomment-900461907
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134335#pullrequestreview-732017179
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thanks for the review.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
