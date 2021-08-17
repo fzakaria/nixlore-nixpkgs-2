@@ -1,24 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Tue, 17 Aug 2021 09:26:41 +0000
-Message-ID: <130380.c900139747@nixpkgs.nixlore.dev>
+Date: Tue, 17 Aug 2021 10:55:59 +0000
+Message-ID: <130380.c900195443@nixpkgs.nixlore.dev>
 In-Reply-To: <130380@nixpkgs.nixlore.dev>
 References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-900139747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-900195443
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the locking issue on a live environment using gnome-boxes, locking should work after installation.
-
-For translations, I guess language and region is not correctly set by the installer. By setting Deutsch and Deutschland manually in `switchboard-plug-locale` and re-login the issue can be resolved.
-
-Screenshots
-https://user-images.githubusercontent.com/20080233/129699034-6587ac83-35b1-4ce1-bc79-3af2d1a10e73.png
-
-https://user-images.githubusercontent.com/20080233/129700147-9af745a7-fe1f-4347-91e4-a81f51c8c88d.png
-
-Update: Just found this https://github.com/elementary/installer/issues/533
+@davidak For https://github.com/elementary/camera/issues/181#issuecomment-900187640, `gst_all_1.gst-plugins-good` is already in [buildInputs of `elementary-camera`](https://github.com/NixOS/nixpkgs/blob/4de7e85cfa0453ca0fa9dc68ee40a161f36e3ba1/pkgs/desktops/pantheon/apps/elementary-camera/default.nix) and ~~I cannot reproduce this.~~ My bad, I blacklist some kernel modules by mistake and the camera stops working because of that, finally able to reproduce this now :-(
