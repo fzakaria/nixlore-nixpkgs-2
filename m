@@ -1,27 +1,17 @@
 From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] docs: Improved the installation instructions of the Pleroma service
-Date: Tue, 17 Aug 2021 07:55:14 +0000
-Message-ID: <134257.rc690126645@nixpkgs.nixlore.dev>
-In-Reply-To: <134257.rc689652618@nixpkgs.nixlore.dev>
-References: <134257@nixpkgs.nixlore.dev> <134257.rc689652618@nixpkgs.nixlore.dev>
+Date: Tue, 17 Aug 2021 07:56:03 +0000
+Message-ID: <134257.c900078361@nixpkgs.nixlore.dev>
+In-Reply-To: <134257@nixpkgs.nixlore.dev>
+References: <134257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134257#discussion_r690126645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134257#issuecomment-900078361
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pleroma.xml b/nixos/modules/services/networking/pleroma.xml
-> @@ -4,129 +4,174 @@
-> [...]
-> +  </para>
-> + </section>
-> + <section xml:id="module-services-pleroma-nginx">
-> +  <title>Configuring Nginx</title>
-> +  <para>In this configuration, Pleroma is listening only on the local port 4000. Nginx can be configured as a Reverse Proxy, for forwarding requests from public ports to the Pleroma service. This is an example of configuration, using
-> +<link xlink:href="https://letsencrypt.org/">Let's Encrypt</link> for the TLS certificates
-> +<programlisting>
-> +security.acme = {
+I'm busy ATM. I'll have a further look later in the week.
 
-I personally dislike this kind of automagic module webserver configuration. From my experience, it tends to backfire quite quickly.
+Edit: please don't merge, I want to double check the nginx configuration with the one I'm currently using in production just to make sure we're not missing any flags. I had to change it quite a bit during the last few months.
