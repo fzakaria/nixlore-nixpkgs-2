@@ -1,50 +1,36 @@
-From: "Romanos Skiadas" <rom.skiad@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mopidy-spotify: add myself as maintainer
-Date: Tue, 17 Aug 2021 17:49:12 +0000
-Message-ID: <134499.patch.f33039ed8a84@nixpkgs.nixlore.dev>
-In-Reply-To: <134499@nixpkgs.nixlore.dev>
-References: <134499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.binwalk: 2.3.1 -> 2.3.2
+Date: Tue, 17 Aug 2021 17:50:11 +0000
+Message-ID: <134500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134499/commits/f33039ed8a84f529b3ef96724d3e585a58d49ef8
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134500
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a simple enough package, I do use it and it's unmaintained,
-I might as well volunteer for it.
----
- maintainers/maintainer-list.nix            | 6 ++++++
- pkgs/applications/audio/mopidy/spotify.nix | 4 ++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2.3.2
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9bf862302d6b..aa26bd0dc97e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12316,4 +12316,10 @@
-     github = "zupo";
-     githubId = 311580;
-   };
-+  rski = {
-+    name = "rski";
-+    email = "rom.skiad+nix@gmail.com";
-+    github = "rski";
-+    githubId = 2960312;
-+  };
- }
-diff --git a/pkgs/applications/audio/mopidy/spotify.nix b/pkgs/applications/audio/mopidy/spotify.nix
-index 188993ed16e8..ed68769f6650 100644
---- a/pkgs/applications/audio/mopidy/spotify.nix
-+++ b/pkgs/applications/audio/mopidy/spotify.nix
-@@ -19,7 +19,7 @@ pythonPackages.buildPythonApplication rec {
-     homepage = "https://www.mopidy.com/";
-     description = "Mopidy extension for playing music from Spotify";
-     license = licenses.asl20;
--    maintainers = [];
--    hydraPlatforms = [];
-+    maintainers = with maintainers; [ rski ];
-+    hydraPlatforms = [ ];
-   };
- }
+Change log: https://github.com/ReFirmLabs/binwalk/releases/tag/v2.3.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134500
+base-commit: 3274076c6db3dd3fb9d521840a4ead2639c272f7
