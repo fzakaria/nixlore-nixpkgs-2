@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentencepiece: 0.1.95 -> 0.1.96
-Date: Tue, 17 Aug 2021 23:07:14 +0000
-Message-ID: <134560.patch.2354e7fd9936@nixpkgs.nixlore.dev>
-In-Reply-To: <134560@nixpkgs.nixlore.dev>
-References: <134560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-local: 1.0.31 -> 1.0.32
+Date: Tue, 17 Aug 2021 23:07:43 +0000
+Message-ID: <134557.merged.1629241663@nixpkgs.nixlore.dev>
+In-Reply-To: <134557@nixpkgs.nixlore.dev>
+References: <134557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134560/commits/2354e7fd993635c38313d269be3c079223bf00ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134557
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sentencepiece/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/sentencepiece/default.nix b/pkgs/development/libraries/sentencepiece/default.nix
-index 8ab0f8ef69a6..52747b1033b8 100644
---- a/pkgs/development/libraries/sentencepiece/default.nix
-+++ b/pkgs/development/libraries/sentencepiece/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sentencepiece";
--  version = "0.1.95";
-+  version = "0.1.96";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0mv7vgsvd7hjssidxy7fjfmwqy68vjcia8pajji11q2fkfp3cg67";
-+    sha256 = "sha256-jo8XlQJsnWpeeezDjNNhh6T473XMqe8fsApUr82Y3BU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Merged into master as 799daea58a3376c95f4c1501b12733fd2d3556d8.
