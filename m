@@ -1,21 +1,15 @@
-From: "Ovsyanka" <Ovsyanka@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: monotone-1.1-unstable-2021-05-01 genkey fatal error
-Date: Tue, 17 Aug 2021 19:10:44 +0000
-Message-ID: <134469.c900561435@nixpkgs.nixlore.dev>
+Date: Tue, 17 Aug 2021 19:15:57 +0000
+Message-ID: <134469.c900564659@nixpkgs.nixlore.dev>
 In-Reply-To: <134469@nixpkgs.nixlore.dev>
 References: <134469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134469#issuecomment-900561435
-X-GitHub-Login: Ovsyanka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134469#issuecomment-900564659
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> feel free to try the linked PR before it lands
-
-Sorry, I am not skilled enough yet to install from repository.
-
-> I myself do not use passphrased keys
-
-Yeah, I didn't even think that I can create the key without passphrase =) With empty passphrase key generation works indeed.
+Hm, looks like channel update lag is a few hours, so might be there not too long from now…
