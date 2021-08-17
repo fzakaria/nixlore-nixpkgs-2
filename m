@@ -1,15 +1,15 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: fix failing patch downloads.
-Date: Tue, 17 Aug 2021 21:09:43 +0000
-Message-ID: <134354.c900632233@nixpkgs.nixlore.dev>
-In-Reply-To: <134354@nixpkgs.nixlore.dev>
-References: <134354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: patch CVE-2021-33815 and CVE-2021-38114
+Date: Tue, 17 Aug 2021 21:12:20 +0000
+Message-ID: <134274.c900633740@nixpkgs.nixlore.dev>
+In-Reply-To: <134274@nixpkgs.nixlore.dev>
+References: <134274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134354#issuecomment-900632233
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134274#issuecomment-900633740
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, added 2nd URL to both and rebased on master again
+@ofborg build ffmpeg-full
