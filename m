@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.hvac: 0.10.14 -> 0.11.0
-Date: Tue, 17 Aug 2021 17:52:45 +0000
-Message-ID: <134182.r732063034@nixpkgs.nixlore.dev>
-In-Reply-To: <134182@nixpkgs.nixlore.dev>
-References: <134182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfdump: 1.6.22 -> 1.6.23
+Date: Tue, 17 Aug 2021 17:54:01 +0000
+Message-ID: <134185.r732064179@nixpkgs.nixlore.dev>
+In-Reply-To: <134185@nixpkgs.nixlore.dev>
+References: <134185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134182#pullrequestreview-732063034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134185#pullrequestreview-732064179
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 134182 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 134185 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- python38Packages.hvac
-- python39Packages.hvac
+- nfdump
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
