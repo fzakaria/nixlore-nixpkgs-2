@@ -1,15 +1,15 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluej: fix gsettings schemas
-Date: Tue, 17 Aug 2021 23:44:16 +0000
-Message-ID: <134523.c900702991@nixpkgs.nixlore.dev>
-In-Reply-To: <134523@nixpkgs.nixlore.dev>
-References: <134523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard-tools: 2.25.1 -> 2.25.7
+Date: Tue, 17 Aug 2021 23:47:32 +0000
+Message-ID: <134444.merged.1629244052@nixpkgs.nixlore.dev>
+In-Reply-To: <134444@nixpkgs.nixlore.dev>
+References: <134444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134523#issuecomment-900702991
-X-GitHub-Login: reedrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134444
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the double wrapping
+Merged into master as ad59a67ec027ae2249061bdad2f5c68b0a5e0609.
