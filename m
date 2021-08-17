@@ -1,36 +1,19 @@
-From: "shinzui" <shinzui@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wal2json
-Date: Tue, 17 Aug 2021 14:46:39 +0000
-Message-ID: <134452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.graphql-engine: 2.0.5 -> 2.0.7
+Date: Tue, 17 Aug 2021 14:52:30 +0000
+Message-ID: <134404.c900368390@nixpkgs.nixlore.dev>
+In-Reply-To: <134404@nixpkgs.nixlore.dev>
+References: <134404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134452
-X-GitHub-Login: shinzui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134404#issuecomment-900368390
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+The current state is basically exactly how I was imagining it would look.
 
-`wal2json` is a PostgreSQL extension. The extension is a JSON output plugin for changeset extraction.
+All the overrides in `graphql-server` are unfortunate, but there isn't really anything we can do about it since we're not following Stackage Nightly.
 
-**Metadata**
-
-* homepage URL:
-
-https://github.com/eulerto/wal2json
-
-* source URL:
-
-https://github.com/eulerto/wal2json
-
-* license: 
-
-[BSD](https://github.com/eulerto/wal2json/blob/master/LICENSE)
-
-* platforms: 
-
-unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/134452
+I imagine this can probably be marked "Ready for review"?
