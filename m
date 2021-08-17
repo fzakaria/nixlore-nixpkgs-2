@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rlwrap: 0.45 -> 0.45.2
-Date: Tue, 17 Aug 2021 20:35:18 +0000
-Message-ID: <134533.patch.5cf380c34024@nixpkgs.nixlore.dev>
-In-Reply-To: <134533@nixpkgs.nixlore.dev>
-References: <134533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] listadmin: init at 2.73
+Date: Tue, 17 Aug 2021 20:37:23 +0000
+Message-ID: <134534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134533/commits/5cf380c34024590dda7bfb46b284b5bacd0d9d85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134534
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rlwrap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+backport of #133596 to release-21.05, which fixed #133239.
 
-diff --git a/pkgs/tools/misc/rlwrap/default.nix b/pkgs/tools/misc/rlwrap/default.nix
-index a78d6f143a12..7766237753f9 100644
---- a/pkgs/tools/misc/rlwrap/default.nix
-+++ b/pkgs/tools/misc/rlwrap/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rlwrap";
--  version = "0.45";
-+  version = "0.45.2";
- 
-   src = fetchFromGitHub {
-     owner = "hanslub42";
-     repo = "rlwrap";
-     rev = "v${version}";
--    sha256 = "1ppkjdnxrxh99g4xaiaglm5bmp24006rfahci0cn1g7zwilkjy8s";
-+    sha256 = "sha256-ubhAOyswdDG0mFKpnSDDq5f7umyCHsW/m721IHdjNMc=";
-   };
- 
-   postPatch = ''
+(cherry picked from commit 53fc34dcf0dcd60783d4df74f5cd35a685185d2f)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134534
+base-commit: 97c5d0cbe76901da0135b05cdbdfc5b068a7942c
