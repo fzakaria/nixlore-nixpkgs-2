@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyvicare: 2.6 -> 2.7
-Date: Tue, 17 Aug 2021 09:56:40 +0000
-Message-ID: <134373.merged.1629194200@nixpkgs.nixlore.dev>
-In-Reply-To: <134373@nixpkgs.nixlore.dev>
-References: <134373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disfetch: 2.10 -> 2.12
+Date: Tue, 17 Aug 2021 10:01:57 +0000
+Message-ID: <134389.c900161945@nixpkgs.nixlore.dev>
+In-Reply-To: <134389@nixpkgs.nixlore.dev>
+References: <134389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134389#issuecomment-900161945
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aca585edcf73bb082fd71739bb5f7456abdafc52.
+Result of `nixpkgs-review pr 134389` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- disfetch
