@@ -1,37 +1,41 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.alectryon: patch to fix permission issues
-Date: Tue, 17 Aug 2021 20:11:56 +0000
-Message-ID: <134529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.alectryon: patch to fix permission issues
+Date: Tue, 17 Aug 2021 20:11:57 +0000
+Message-ID: <134529.patch.884a5ea977ff@nixpkgs.nixlore.dev>
+In-Reply-To: <134529@nixpkgs.nixlore.dev>
+References: <134529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134529/commits/884a5ea977ff240634b2c4d0dedcb95d9f78a049
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Thanks to @cpitclaudel for writing this patch! This avoids the issue I was describing at https://github.com/NixOS/nixpkgs/pull/134454.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @siraben
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134529
-base-commit: 3cc7e2f037acfa6eb86ed04e5b3c923695597779
+ pkgs/development/python-modules/alectryon/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/alectryon/default.nix b/pkgs/development/python-modules/alectryon/default.nix
+index 30ae647b0510..a413273b039a 100644
+--- a/pkgs/development/python-modules/alectryon/default.nix
++++ b/pkgs/development/python-modules/alectryon/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, buildPythonPackage, fetchPypi, pygments, dominate, beautifulsoup4, docutils, sphinx }:
++{ lib, buildPythonPackage, fetchPypi, fetchpatch
++, pygments, dominate, beautifulsoup4, docutils, sphinx }:
+ 
+ buildPythonPackage rec {
+   pname = "alectryon";
+@@ -10,6 +11,11 @@ buildPythonPackage rec {
+     sha256 = "sha256:0mca25jv917myb4n91ccpl5fz058aiqsn8cniflwfw5pp6lqnfg7";
+   };
+ 
++  patches = [ (fetchpatch {
++    url = "github.com/cpitclaudel/alectryon/commit/c779def3fa268e703d4e0ff8ae0b2981e194b269.patch";
++    sha256 = "sha256:0xsz56ibq8xj7gg530pfm1jmxbxw4r6v8xvzj5k1wdry83srqi65";
++  } ) ];
++
+   propagatedBuildInputs = [
+     pygments
+     dominate
