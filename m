@@ -1,37 +1,43 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zstd: Fix static build
-Date: Tue, 17 Aug 2021 00:54:18 +0000
-Message-ID: <134377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zstd: Fix static build
+Date: Tue, 17 Aug 2021 00:54:19 +0000
+Message-ID: <134377.patch.47fd767531f6@nixpkgs.nixlore.dev>
+In-Reply-To: <134377@nixpkgs.nixlore.dev>
+References: <134377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134377/commits/47fd767531f60d5e8703597da62fd95df82924be
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`pkgsStatic.zstd` currently fails to build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @jonringer who fixed upstream
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134377
-base-commit: b02a72476fe4f2f2b7c6c9285b772e4a827209f4
+ pkgs/tools/compression/zstd/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index f87a144f7cc9..1f9b4a505ac4 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, cmake, bash, gnugrep
+ , fixDarwinDylibNames
+ , file
++, fetchpatch
+ , legacySupport ? false
+ , static ? stdenv.hostPlatform.isStatic
+ # these need to be ran on the host, thus disable when cross-compiling
+@@ -27,6 +28,12 @@ stdenv.mkDerivation rec {
+     # This patches makes sure we do not attempt to use the MD5 implementation
+     # of the host platform when running the tests
+     ./playtests-darwin.patch
++
++    # Fixes linking for static builds
++    (fetchpatch {
++      url = "https://github.com/facebook/zstd/pull/2724/commits/e1f85dbca3a0ed5ef06c8396912a0914db8dea6a.patch";
++      sha256 = "sha256-PuYAqnJWAE+L9bsroOnnBGJhERW8LHrGSLtIEkKU9vg=";
++    })
+   ];
+ 
+   postPatch = lib.optionalString (!static) ''
