@@ -1,12 +1,12 @@
 From: "lambdadog" <lambdadog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] plover.dev-with-plugins: init
-Date: Tue, 17 Aug 2021 16:37:15 +0000
-Message-ID: <119702.rc690540009@nixpkgs.nixlore.dev>
+Date: Tue, 17 Aug 2021 16:38:40 +0000
+Message-ID: <119702.rc690541052@nixpkgs.nixlore.dev>
 In-Reply-To: <119702.rc687039275@nixpkgs.nixlore.dev>
 References: <119702@nixpkgs.nixlore.dev> <119702.rc687039275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119702#discussion_r690540009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119702#discussion_r690541052
 X-GitHub-Login: lambdadog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,14 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  dev-with-plugins = dev.overrideAttrs (old: {
 
-This can be done with `makeWrapper` using the `--run` flag and a `'`-quoted argument to it using `$HOME`, you can see how my emacs config using Nix does similar [here](https://github.com/lambdadog/emacs-config/blob/bb49dd356a6c2e9c37ab0c0b1b1144f2497acb95/emacsWithConfig/default.nix#L24)
+Of course, you would also need the site packages that nixpkgs' `buildPythonPackage` creates, but I'm sure it's possible to do with a bit of work.
 
-I imagine something like (assuming the variable needed is `SITE_PACKAGES` and both the plugin manager and plover would read from it correctly)
-
-```bash
-makeWrapper "PATH/TO/PLOVER/EXECUTABLE" "$out/bin/plover"
-  --run 'mkdir -p "$HOME/PATH/TO/YOUR/SITEPACKAGES"'
-  --run 'export SITE_PACKAGES="$HOME/PATH/TO/YOUR/SITEPACKAGES"'
-```
-
-would work.
+At worst you could probably do some patching of plover and the plugin manager here or there to enable it.
