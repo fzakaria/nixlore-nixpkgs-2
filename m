@@ -1,35 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] react-native-debugger: 0.11.7 -> 0.12.1
-Date: Tue, 17 Aug 2021 18:12:34 +0000
-Message-ID: <134505.patch.e702ca2de5fa@nixpkgs.nixlore.dev>
-In-Reply-To: <134505@nixpkgs.nixlore.dev>
-References: <134505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopls: 0.7.0 -> 0.7.1
+Date: Tue, 17 Aug 2021 18:14:18 +0000
+Message-ID: <134506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134505/commits/e702ca2de5faae6c06d992035967f8f6fea8964b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134506
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/react-native-debugger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/react-native-debugger/default.nix b/pkgs/development/tools/react-native-debugger/default.nix
-index 1db72dc1c8ff..ea842c820899 100644
---- a/pkgs/development/tools/react-native-debugger/default.nix
-+++ b/pkgs/development/tools/react-native-debugger/default.nix
-@@ -38,10 +38,10 @@ let
-   ];
- in stdenv.mkDerivation rec {
-   pname = "react-native-debugger";
--  version = "0.11.7";
-+  version = "0.12.1";
-   src = fetchurl {
-     url = "https://github.com/jhen0409/react-native-debugger/releases/download/v${version}/rn-debugger-linux-x64.zip";
--    sha256 = "sha256-UXKObJKk9UUgWtm8U+nXWvIJUr4NLm2f//pGTHJISYA=";
-+    sha256 = "sha256-DzDZmZn45gpZb/fkSssb0PtR7EVyBk44IjC57beg0RM=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134506
+base-commit: d8be0ee34f56d8b01c776bc756603558d963b166
