@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Tue, 17 Aug 2021 11:12:08 +0000
-Message-ID: <130380.c900205835@nixpkgs.nixlore.dev>
-In-Reply-To: <130380@nixpkgs.nixlore.dev>
-References: <130380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird: 78.13.0 -> 91.0 and use firefox expression
+Date: Tue, 17 Aug 2021 14:00:41 +0000
+Message-ID: <130116.c900324258@nixpkgs.nixlore.dev>
+In-Reply-To: <130116@nixpkgs.nixlore.dev>
+References: <130116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-900205835
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130116#issuecomment-900324258
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That fixes the issue, yes!
+Add-ons can't be installed: https://github.com/NixOS/nixpkgs/issues/134433
