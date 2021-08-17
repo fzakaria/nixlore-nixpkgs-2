@@ -1,32 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight-embedded: 2.4.11 -> 2.5.1
-Date: Tue, 17 Aug 2021 22:34:21 +0000
-Message-ID: <134259.c900675698@nixpkgs.nixlore.dev>
-In-Reply-To: <134259@nixpkgs.nixlore.dev>
-References: <134259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: patch CVE-2021-33815 and CVE-2021-38114
+Date: Tue, 17 Aug 2021 22:55:38 +0000
+Message-ID: <134274.c900684471@nixpkgs.nixlore.dev>
+In-Reply-To: <134274@nixpkgs.nixlore.dev>
+References: <134274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134259#issuecomment-900675698
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134274#issuecomment-900684471
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134259` at bc0699b2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- moonlight-embedded
-
-  1 suggestion:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/misc/moonlight-embedded/default.nix:22:3:
-```
-   |
-22 |   buildInputs = [
-   |   ^
-```
+`ffmpeg` and `ffmpeg-full` build happily for me now, macos 10.15 & nixos x86_64. (cherry picked back to master)
