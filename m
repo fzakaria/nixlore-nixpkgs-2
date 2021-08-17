@@ -1,37 +1,54 @@
-From: "cwyc" <cwyc@users.noreply.github.com>
+From: "cwyc" <16950437+cwyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-backgrounds: stable image paths
-Date: Tue, 17 Aug 2021 18:28:11 +0000
-Message-ID: <134509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-backgrounds: stable image paths
+Date: Tue, 17 Aug 2021 18:28:12 +0000
+Message-ID: <134509.patch.35279a22be2a@nixpkgs.nixlore.dev>
+In-Reply-To: <134509@nixpkgs.nixlore.dev>
+References: <134509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134509/commits/35279a22be2a7b77aac802b54d6542733c7ebfce
 X-GitHub-Login: cwyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The background database located in $out/share/gnome-background-properties/gnome-backgrounds.xml points to image paths in the /nix/store.
-When a background is selected in gnome-control-center, its path at that moment is stored in a dconf setting.
-It isn't updated when this package's hash changes, so once the old path is garbage-collected, gnome can no longer find the file.
-So, we need to make it point to the stable directory /run/current-system/sw/share/backgrounds/gnome.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This patch makes the backgrounds database point to stable paths in /run/current-system/sw that don't decay whenever this package's hash changes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134509
-base-commit: 3717222ada914b2d23eb74f78ca668bb9482ffbc
+ pkgs/desktops/gnome/core/gnome-backgrounds/default.nix   | 7 +++++++
+ .../gnome/core/gnome-backgrounds/stable-dir.patch        | 9 +++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/desktops/gnome/core/gnome-backgrounds/stable-dir.patch
+
+diff --git a/pkgs/desktops/gnome/core/gnome-backgrounds/default.nix b/pkgs/desktops/gnome/core/gnome-backgrounds/default.nix
+index 370cd14e4677..f7a39d92cfb4 100644
+--- a/pkgs/desktops/gnome/core/gnome-backgrounds/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-backgrounds/default.nix
+@@ -13,6 +13,13 @@ stdenv.mkDerivation rec {
+     updateScript = gnome.updateScript { packageName = "gnome-backgrounds"; attrPath = "gnome.gnome-backgrounds"; };
+   };
+ 
++  patches = [
++    # Makes the database point to stable paths in /run/current-system/sw/share, which don't decay whenever this package's hash changes.
++    # This assumes a nixos + gnome system, where this package is installed in environment.systemPackages,
++    # and /share outputs are included in environment.pathsToLink.
++    ./stable-dir.patch
++  ];
++
+   nativeBuildInputs = [ meson ninja pkg-config gettext ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/desktops/gnome/core/gnome-backgrounds/stable-dir.patch b/pkgs/desktops/gnome/core/gnome-backgrounds/stable-dir.patch
+new file mode 100644
+index 000000000000..cbc55e8a5c01
+--- /dev/null
++++ b/pkgs/desktops/gnome/core/gnome-backgrounds/stable-dir.patch
+@@ -0,0 +1,9 @@
++diff --git a/backgrounds/meson.build b/backgrounds/meson.build
++index 2175a16..cf521df 100644
++--- a/backgrounds/meson.build
+++++ b/backgrounds/meson.build
++@@ -1,5 +1,5 @@
++ dataconf = configuration_data()
++-dataconf.set('BACKGROUNDDIR', backgrounddir)
+++dataconf.set('BACKGROUNDDIR', '/run/current-system/sw/share/backgrounds/gnome')
++ dataconf.set('datadir', datadir)
