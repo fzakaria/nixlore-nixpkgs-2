@@ -1,56 +1,38 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cloudcompare: Allow building with `pdal` 2.3.0
-Date: Tue, 17 Aug 2021 18:45:35 +0000
-Message-ID: <134512.patch.4f81a22f4543@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pdal: 2.2.0 -> 2.3.0
+Date: Tue, 17 Aug 2021 18:45:36 +0000
+Message-ID: <134512.patch.3d639aec2648@nixpkgs.nixlore.dev>
 In-Reply-To: <134512@nixpkgs.nixlore.dev>
 References: <134512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134512/commits/4f81a22f45437d7827497763821d89392e6a0c72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134512/commits/3d639aec264891e618fcec304b8a8a2d8ce75991
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/CloudCompare/CloudCompare/pull/1478
 ---
- pkgs/applications/graphics/cloudcompare/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/pdal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/cloudcompare/default.nix b/pkgs/applications/graphics/cloudcompare/default.nix
-index 26fabc364ba3..9fbe390f5d83 100644
---- a/pkgs/applications/graphics/cloudcompare/default.nix
-+++ b/pkgs/applications/graphics/cloudcompare/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , mkDerivation
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , dxflib
- , eigen
-@@ -18,7 +19,7 @@
+diff --git a/pkgs/development/libraries/pdal/default.nix b/pkgs/development/libraries/pdal/default.nix
+index 42e05d5d7ff4..2d971444416c 100644
+--- a/pkgs/development/libraries/pdal/default.nix
++++ b/pkgs/development/libraries/pdal/default.nix
+@@ -20,13 +20,13 @@
  
- mkDerivation rec {
-   pname = "cloudcompare";
--  version = "2.11.2";
-+  version = "2.11.2"; # Remove below patch with the next version bump.
+ stdenv.mkDerivation rec {
+   pname = "pdal";
+-  version = "2.2.0";
++  version = "2.3.0";
  
    src = fetchFromGitHub {
-     owner = "CloudCompare";
-@@ -33,6 +34,15 @@ mkDerivation rec {
-     fetchSubmodules = true;
+     owner = "PDAL";
+     repo = "PDAL";
+     rev = version;
+-    sha256 = "1i7nbfvv60jjlf3iq7a7xci4dycmg2wrd35dqvjwl6hpfynpb6wz";
++    sha256 = "sha256-DKIraCyp8fcgnVp5dFrtQ4Wq96cQGC9SiAPLS6htUZc=";
    };
  
-+  patches = [
-+    # TODO: Remove with next CloudCompare release (see https://github.com/CloudCompare/CloudCompare/pull/1478)
-+    (fetchpatch {
-+      name = "CloudCompare-fix-for-PDAL-2.3.0.patch";
-+      url = "https://github.com/CloudCompare/CloudCompare/commit/f3038dcdeb0491c4a653c2ee6fb017326eb676a3.patch";
-+      sha256 = "0ca5ry987mcgsdawz5yd4xhbsdb5k44qws30srxymzx2djvamwli";
-+    })
-+  ];
-+
    nativeBuildInputs = [
-     cmake
-     eigen # header-only
