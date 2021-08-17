@@ -1,34 +1,62 @@
-From: "inkpot-monkey" <inkpot-monkey@users.noreply.github.com>
+From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Allow overriding firefox addon src
-Date: Tue, 17 Aug 2021 11:16:24 +0000
-Message-ID: <134427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Allow overriding firefox addon src
+Date: Tue, 17 Aug 2021 11:16:25 +0000
+Message-ID: <134427.patch.9c80547cbe0c@nixpkgs.nixlore.dev>
+In-Reply-To: <134427@nixpkgs.nixlore.dev>
+References: <134427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134427/commits/9c80547cbe0cb307edbab5fdf8e29bec6da9ffa5
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This extends the fetchfirefoxaddon function so that it is possible to pass in the src for the extension into the function. This enables importing of extensions from flakes or other nix derivation builds. 
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134427
-base-commit: be66efdf863be972f08263e863c0bb1156ae1b42
+ pkgs/build-support/fetchfirefoxaddon/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/fetchfirefoxaddon/default.nix b/pkgs/build-support/fetchfirefoxaddon/default.nix
+index 127f32dd61b6..0ddc82e2d546 100644
+--- a/pkgs/build-support/fetchfirefoxaddon/default.nix
++++ b/pkgs/build-support/fetchfirefoxaddon/default.nix
+@@ -2,19 +2,22 @@
+ 
+ {
+   name
+-, url
++, url ? null
+ , md5 ? ""
+ , sha1 ? ""
+ , sha256 ? ""
+ , sha512 ? ""
+ , fixedExtid ? null
+ , hash ? ""
++, src ? ""
+ }:
+ 
+-stdenv.mkDerivation rec {
+-
+-  inherit name;
++let
+   extid = if fixedExtid == null then "nixos@${name}" else fixedExtid;
++in
++stdenv.mkDerivation {
++  inherit name extid;
++
+   passthru = {
+     inherit extid;
+   };
+@@ -33,9 +36,11 @@ stdenv.mkDerivation rec {
+     zip -r -q -FS "$out/$UUID.xpi" *
+     rm -r "$out/$UUID"
+   '';
+-  src = fetchurl {
++
++  src = if url == null then src else fetchurl {
+     url = url;
+     inherit md5 sha1 sha256 sha512 hash;
+   };
++
+   nativeBuildInputs = [ coreutils unzip zip jq  ];
+ }
