@@ -1,35 +1,41 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "Romanos Skiadas" <rom.skiad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mopidy-spotify: Fix warning, add myself as maintainer
-Date: Tue, 17 Aug 2021 17:49:10 +0000
-Message-ID: <134499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mopidy-spotify: Fix warning about not using fetchFromGitHub
+Date: Tue, 17 Aug 2021 17:49:11 +0000
+Message-ID: <134499.patch.b3d550d39277@nixpkgs.nixlore.dev>
+In-Reply-To: <134499@nixpkgs.nixlore.dev>
+References: <134499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134499/commits/b3d550d392778c2eec03c4c8f574732892394ea0
 X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Noticed a warning about not using fetchFromGitHub for a github repo while the derivation was building
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134499
-base-commit: 3274076c6db3dd3fb9d521840a4ead2639c272f7
+ pkgs/applications/audio/mopidy/spotify.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/mopidy/spotify.nix b/pkgs/applications/audio/mopidy/spotify.nix
+index 93f62e23f3a9..188993ed16e8 100644
+--- a/pkgs/applications/audio/mopidy/spotify.nix
++++ b/pkgs/applications/audio/mopidy/spotify.nix
+@@ -1,12 +1,14 @@
+-{ lib, fetchurl, pythonPackages, mopidy }:
++{ lib, fetchFromGitHub, pythonPackages, mopidy }:
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "mopidy-spotify";
+   version = "4.1.1";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/mopidy/mopidy-spotify/archive/v${version}.tar.gz";
+-    sha256 = "0054gqvnx3brpfxr06dcby0z0dirwv9ydi6gj5iz0cxn0fbi6gv2";
++  src = fetchFromGitHub {
++    owner = "mopidy";
++    repo = "mopidy-spotify";
++    rev = "v${version}";
++    sha256 = "1qsac2yy26cdlsmxd523v8ayacs0s6jj9x79sngwap781i63zqrm";
+   };
+ 
+   propagatedBuildInputs = [ mopidy pythonPackages.pyspotify ];
