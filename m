@@ -1,39 +1,32 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.mathcomp: change default version for Coq 8.10+
-Date: Tue, 17 Aug 2021 15:01:55 +0000
-Message-ID: <134456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.mathcomp: change default version for Coq 8.10+
+Date: Tue, 17 Aug 2021 15:01:56 +0000
+Message-ID: <134456.patch.839354e312e6@nixpkgs.nixlore.dev>
+In-Reply-To: <134456@nixpkgs.nixlore.dev>
+References: <134456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134456/commits/839354e312e604e0001d80d114df917788f711a4
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fix the build of mathcomp-analysis with Coq 8.12 (by selecting a version which is compatible with HB 1.1.0).
-
-###### Things done
-
-Already tested at https://github.com/coq-community/coq-nix-toolbox/pull/58
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @CohenCyril @vbgl @siraben
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134456
-base-commit: 6bb9ad36c526261a05587c261c5fe9ebbc010ef6
+ pkgs/development/coq-modules/mathcomp/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
+index 4637edebdb77..ddbad5eea874 100644
+--- a/pkgs/development/coq-modules/mathcomp/default.nix
++++ b/pkgs/development/coq-modules/mathcomp/default.nix
+@@ -19,7 +19,7 @@ let
+   owner = "math-comp";
+   withDoc = single && (args.withDoc or false);
+   defaultVersion = with versions; switch coq.coq-version [
+-      { case = isGe  "8.13";        out = "1.12.0"; } # lower version of coq to 8.10 when all mathcomp packages are ported
++      { case = isGe  "8.10";        out = "1.12.0"; }
+       { case = range "8.7"  "8.12"; out = "1.11.0"; }
+       { case = range "8.7" "8.11";  out = "1.10.0"; }
+       { case = range "8.7" "8.11";  out = "1.9.0";  }
