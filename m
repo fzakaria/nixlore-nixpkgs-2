@@ -1,15 +1,17 @@
-From: "dlesl" <dlesl@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-ls: add updateScript
-Date: Tue, 17 Aug 2021 15:24:34 +0000
-Message-ID: <134269.c900395107@nixpkgs.nixlore.dev>
-In-Reply-To: <134269@nixpkgs.nixlore.dev>
-References: <134269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opendht: 2.1.6 -> 2.2.0
+Date: Tue, 17 Aug 2021 15:55:04 +0000
+Message-ID: <134229.r731948173@nixpkgs.nixlore.dev>
+In-Reply-To: <134229@nixpkgs.nixlore.dev>
+References: <134229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134269#issuecomment-900395107
-X-GitHub-Login: dlesl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134229#pullrequestreview-731948173
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, maybe your nixpkgs are too old? Can you try with `export NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz`?
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
