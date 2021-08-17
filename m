@@ -1,24 +1,29 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Build hydra-battles packages with Dune.
-Date: Tue, 17 Aug 2021 13:19:38 +0000
-Message-ID: <134413.c900292167@nixpkgs.nixlore.dev>
-In-Reply-To: <134413@nixpkgs.nixlore.dev>
-References: <134413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fprettify: init at 0.3.7
+Date: Tue, 17 Aug 2021 13:20:06 +0000
+Message-ID: <134423.rc690362953@nixpkgs.nixlore.dev>
+In-Reply-To: <134423.patch.1d820c65db28@nixpkgs.nixlore.dev>
+References: <134423@nixpkgs.nixlore.dev> <134423.patch.1d820c65db28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134413#issuecomment-900292167
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134423#discussion_r690362953
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134413` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/fprettify/default.nix b/pkgs/development/tools/fprettify/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +    propagatedBuildInputs = with python3Packages; [
+> +        configargparse
+> +    ];
+> +
+> +    # The checks use subprocess.py, which fails with a FileNotFoundError
+> +    # on Linux. On macOS, it works just fine.
+> +    doCheck = false;
 
-  6 packages built:
-
-- coqPackages.addition-chains
-- coqPackages.coqeal
-- coqPackages.gaia
-- coqPackages.goedel
-- coqPackages.hydra-battles
-- coqPackages.multinomials
+```suggestion
+    doCheck = stdenvNoCC.isDarwin;
+```
