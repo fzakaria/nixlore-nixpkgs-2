@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugrep: 3.3 -> 3.3.7
-Date: Tue, 17 Aug 2021 23:48:47 +0000
-Message-ID: <134528.merged.1629244127@nixpkgs.nixlore.dev>
-In-Reply-To: <134528@nixpkgs.nixlore.dev>
-References: <134528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uclibc: 1.0.37 -> 1.0.38
+Date: Tue, 17 Aug 2021 23:49:06 +0000
+Message-ID: <134485.merged.1629244146@nixpkgs.nixlore.dev>
+In-Reply-To: <134485@nixpkgs.nixlore.dev>
+References: <134485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134485
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7df0bdcffc4a47bc00fdd285edd78f1a3d828995.
+Merged into master as 0944088287d870c329cedebc9e798027aa731564.
