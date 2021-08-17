@@ -1,33 +1,37 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] minijail: 16 -> 17
-Date: Tue, 17 Aug 2021 17:39:48 +0000
-Message-ID: <134498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] minijail: 16 -> 17
+Date: Tue, 17 Aug 2021 17:39:49 +0000
+Message-ID: <134498.patch.4cc8b0c6f6ae@nixpkgs.nixlore.dev>
+In-Reply-To: <134498@nixpkgs.nixlore.dev>
+References: <134498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134498/commits/4cc8b0c6f6aeb9619da2c63dc888f4c967c512e0
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134498
-base-commit: f1a4392196153042e918daae55498afd978772bd
+ pkgs/tools/system/minijail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/minijail/default.nix b/pkgs/tools/system/minijail/default.nix
+index fac934f7bb25..22fce3bff0fb 100644
+--- a/pkgs/tools/system/minijail/default.nix
++++ b/pkgs/tools/system/minijail/default.nix
+@@ -11,12 +11,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "minijail";
+-  version = "16";
++  version = "17";
+ 
+   src = fetchFromGitiles {
+     url = "https://android.googlesource.com/platform/external/minijail";
+     rev = "linux-v${version}";
+-    sha256 = "0pxazds3w12c30msq6bxs4a9cbds0dkj6n3ca0i1wqvgz864yrgs";
++    sha256 = "1j65h50wa39m6qvgnh1pf59fv9jdsdbc6a6c1na7y0rgljxhmdzv";
+   };
+ 
+   nativeBuildInputs =
