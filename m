@@ -1,47 +1,71 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sentry-cli: 1.66.0 -> 1.68.0
-Date: Tue, 17 Aug 2021 23:13:09 +0000
-Message-ID: <134561.patch.d5b697b1a47a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sentry-cli: fix build on Darwin
+Date: Tue, 17 Aug 2021 23:13:10 +0000
+Message-ID: <134561.patch.7a9526d433c3@nixpkgs.nixlore.dev>
 In-Reply-To: <134561@nixpkgs.nixlore.dev>
 References: <134561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134561/commits/d5b697b1a47a46caa9b815d5bbe86f1febf147d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134561/commits/7a9526d433c35e515b7692904f51a3e733842374
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/sentry-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/sentry-cli/default.nix | 11 ++++-------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 5 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/tools/sentry-cli/default.nix b/pkgs/development/tools/sentry-cli/default.nix
-index 884c0edfb735..25a9d60bd8cb 100644
+index 25a9d60bd8cb..32f362a834b8 100644
 --- a/pkgs/development/tools/sentry-cli/default.nix
 +++ b/pkgs/development/tools/sentry-cli/default.nix
-@@ -12,13 +12,13 @@
+@@ -2,13 +2,10 @@
+ , fetchFromGitHub
+ , lib
+ , openssl
+-, file
+-, rpm
+ , pkg-config
+ , stdenv
+-, curl
+ , Security
+-, runCommand
++, SystemConfiguration
  }:
  rustPlatform.buildRustPackage rec {
    pname = "sentry-cli";
--  version = "1.66.0";
-+  version = "1.68.0";
+@@ -25,7 +22,7 @@ rustPlatform.buildRustPackage rec {
+   # Needed to get openssl-sys to use pkgconfig.
+   OPENSSL_NO_VENDOR = 1;
  
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-cli";
-     rev = version;
--    sha256 = "sha256-ivQBn5GGb64Jq0gpywAg20309QQMpasg/Bu5sHKj02Y=";
-+    sha256 = "sha256-JhKRfeAaSs4KwfcI88UbqIXNw0aZytPkIxkwrg1d2xM=";
-   };
-   doCheck = false;
- 
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl file rpm ] ++ lib.optionals stdenv.isDarwin [ Security curl ];
+-  buildInputs = [ openssl file rpm ] ++ lib.optionals stdenv.isDarwin [ Security curl ];
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
    nativeBuildInputs = [ pkg-config ];
  
--  cargoSha256 = "sha256-xS88KZWYkg3v8TJZUVVgQhR++CrZGD0DQnLPktSUJQk=";
-+  cargoSha256 = "sha256-iV3D4ka8Sg1FMRne3A6npmZm3hFP9Qi/NdmT62BtO+8=";
- 
+   cargoSha256 = "sha256-iV3D4ka8Sg1FMRne3A6npmZm3hFP9Qi/NdmT62BtO+8=";
+@@ -33,8 +30,8 @@ rustPlatform.buildRustPackage rec {
    meta = with lib; {
      homepage = "https://docs.sentry.io/cli/";
+     license = licenses.bsd3;
+-    description = "A command line utility to work with Sentry.";
++    description = "A command line utility to work with Sentry";
++    changelog = "https://github.com/getsentry/sentry-cli/raw/${version}/CHANGELOG.md";
+     maintainers = with maintainers; [ rizary ];
+-    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c22f05c298e..c63049c8b352 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9883,7 +9883,7 @@ with pkgs;
+   };
+ 
+   sentry-cli = callPackage ../development/tools/sentry-cli {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+   };
+ 
+   sentry-native = callPackage ../development/libraries/sentry-native { };
