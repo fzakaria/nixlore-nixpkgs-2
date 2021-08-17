@@ -1,17 +1,26 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "putchar" <putchar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: fix failing patch downloads.
-Date: Tue, 17 Aug 2021 21:54:37 +0000
-Message-ID: <134354.c900656780@nixpkgs.nixlore.dev>
-In-Reply-To: <134354@nixpkgs.nixlore.dev>
-References: <134354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scons: use python2 for all scons versions <4
+Date: Tue, 17 Aug 2021 21:58:00 +0000
+Message-ID: <134322.c900658441@nixpkgs.nixlore.dev>
+In-Reply-To: <134322@nixpkgs.nixlore.dev>
+References: <134322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134354#issuecomment-900656780
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134322#issuecomment-900658441
+X-GitHub-Login: putchar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can swap em. I guess It depends on whether we belive the other server will come back any time soon :)
+Result of `nixpkgs-review pr 134322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(update incoming)
+  8 packages built:
+
+- btanks
+- conky
+- globulation2
+- gtklick
+- klick
+- nova-filters
+- toluapp
+- wargus
