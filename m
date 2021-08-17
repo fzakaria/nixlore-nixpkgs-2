@@ -1,42 +1,49 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] richgo: 0.3.6 -> 0.3.9
-Date: Tue, 17 Aug 2021 19:47:00 +0000
-Message-ID: <134527.patch.cbb53a5f66ed@nixpkgs.nixlore.dev>
-In-Reply-To: <134527@nixpkgs.nixlore.dev>
-References: <134527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] praat: 6.1.50 -> 6.1.51
+Date: Tue, 17 Aug 2021 19:48:28 +0000
+Message-ID: <134453.c900583576@nixpkgs.nixlore.dev>
+In-Reply-To: <134453@nixpkgs.nixlore.dev>
+References: <134453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134527/commits/cbb53a5f66eda1a4e7f6c43c8c670b845fc2ab65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134453#issuecomment-900583576
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/richgo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 134453` at 0bb661ff run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/richgo/default.nix b/pkgs/development/tools/richgo/default.nix
-index f36c84c1ee09..4e11b5a64d84 100644
---- a/pkgs/development/tools/richgo/default.nix
-+++ b/pkgs/development/tools/richgo/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "richgo";
--  version = "0.3.6";
-+  version = "0.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "kyoh86";
-     repo = "richgo";
-     rev = "v${version}";
--    sha256 = "sha256-ehhrJlB0XzLHkspvP6vL8MtrjE12baBFkbqWMD41/Sg=";
-+    sha256 = "sha256-yVt0iFH9tYCeIWJC16ve988xBXgt96357YiHfsxai7g=";
-   };
- 
--  vendorSha256 = "sha256-986Abeeb1MHB/0yN1oud6t8wHD5B5MisRHKZcwOq4tU=";
-+  vendorSha256 = "sha256-IJjJ4X3mv2PUmwzt5/hgv1N6R0w+EXGSrCS4q+INJrA=";
- 
-   doCheck = false;
- 
+  1 package built successfully:
+
+- praat
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/applications/audio/praat/default.nix:14:3:
+```
+   |
+14 |   configurePhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/audio/praat/default.nix:18:3:
+```
+   |
+18 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 134453` at 0bb661ff run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- praat
