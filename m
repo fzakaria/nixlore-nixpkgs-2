@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: fix release notes about linux_latest version
-Date: Tue, 17 Aug 2021 08:14:17 +0000
-Message-ID: <134340.c900090371@nixpkgs.nixlore.dev>
-In-Reply-To: <134340@nixpkgs.nixlore.dev>
-References: <134340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catgirl: 1.9 -> 1.9a
+Date: Tue, 17 Aug 2021 09:04:52 +0000
+Message-ID: <134285.merged.1629191092@nixpkgs.nixlore.dev>
+In-Reply-To: <134285@nixpkgs.nixlore.dev>
+References: <134285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134340#issuecomment-900090371
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134285
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect that generally the support always arrives at *some* point, but it would be too late so it's not worth delaying `linux_latest` because of that.
+Merged into master as aa4e76dfb90966409e6e7bb84db124857c8ed3b3.
