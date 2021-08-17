@@ -1,17 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docs: Improved the installation instructions of the Pleroma service
-Date: Tue, 17 Aug 2021 07:56:03 +0000
-Message-ID: <134257.c900078361@nixpkgs.nixlore.dev>
-In-Reply-To: <134257@nixpkgs.nixlore.dev>
-References: <134257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: fix release notes about linux_latest version
+Date: Tue, 17 Aug 2021 08:01:46 +0000
+Message-ID: <134340.c900082001@nixpkgs.nixlore.dev>
+In-Reply-To: <134340@nixpkgs.nixlore.dev>
+References: <134340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134257#issuecomment-900078361
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134340#issuecomment-900082001
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm busy ATM. I'll have a further look later in the week.
-
-Edit: please don't merge, I want to double check the nginx configuration with the one I'm currently using in production just to make sure we're not missing any flags. I had to change it quite a bit during the last few months.
+does the issue still exist for 5.12 as well? maybe that should be documented as well
