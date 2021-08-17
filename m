@@ -1,28 +1,19 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
-Date: Tue, 17 Aug 2021 06:57:38 +0000
-Message-ID: <133621.rc690087817@nixpkgs.nixlore.dev>
-In-Reply-To: <133621.rc689452422@nixpkgs.nixlore.dev>
-References: <133621@nixpkgs.nixlore.dev> <133621.rc689452422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplayer: 2.4.0 -> 2.4.2
+Date: Tue, 17 Aug 2021 07:40:23 +0000
+Message-ID: <133886.c900069149@nixpkgs.nixlore.dev>
+In-Reply-To: <133886@nixpkgs.nixlore.dev>
+References: <133886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r690087817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133886#issuecomment-900069149
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1293,23 +1293,19 @@ self: super: {
-> [...]
->    }) (drv: {
-> -     # version in cabal file is invalid
-> -     version = "1.3.1-beta1";
-> -     # hasura needs VERSION env exported during build
-> -     preBuild = "export VERSION=1.3.1-beta1";
-> -  }));
-> +    patches = [ ./patches/graphql-engine-mapkeys.patch ];
-> +    isLibrary = false;
+Result of `nixpkgs-review pr 133886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-seems like upstream catched up with haddock :D
-https://github.com/hasura/graphql-engine/commit/c1bdc993346c3690ed6fe708cf76959e508b24c6
+  1 package built:
+
+- xplayer
