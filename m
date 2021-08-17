@@ -1,36 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vsftpd: 3.0.3 -> 3.0.5
-Date: Tue, 17 Aug 2021 21:02:59 +0000
-Message-ID: <134543.patch.3e4fd842e638@nixpkgs.nixlore.dev>
-In-Reply-To: <134543@nixpkgs.nixlore.dev>
-References: <134543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluej: fix gsettings schemas
+Date: Tue, 17 Aug 2021 21:04:29 +0000
+Message-ID: <134523.c900629145@nixpkgs.nixlore.dev>
+In-Reply-To: <134523@nixpkgs.nixlore.dev>
+References: <134523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134543/commits/3e4fd842e638b147cfef4659aaed39a27e8bde5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134523#issuecomment-900629145
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/ftp/vsftpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/ftp/vsftpd/default.nix b/pkgs/servers/ftp/vsftpd/default.nix
-index d78c7ca18d19..3aad0460b3fe 100644
---- a/pkgs/servers/ftp/vsftpd/default.nix
-+++ b/pkgs/servers/ftp/vsftpd/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vsftpd";
--  version = "3.0.3";
-+  version = "3.0.5";
- 
-   src = fetchurl {
-     url = "https://security.appspot.com/downloads/vsftpd-${version}.tar.gz";
--    sha256 = "1xsyjn68k3fgm2incpb3lz2nikffl9by2safp994i272wvv2nkcx";
-+    sha256 = "sha256-JrYCrkVLC6bZnvRKCba54N+n9nIoEGc23x8njHC8kdM=";
-   };
- 
-   buildInputs = [ libcap openssl pam ];
+There's no 
+```
+export XDG_DATA_DIRS='/nix/store/3pysck28p0qc18glf42a4h5iyxb7rncf-gtk+3-3.24.30/share/gsettings-schemas/gtk+3-3.24.30'${XDG_DATA_DIRS:+':'}$XDG_DATA_DIRS
+export XDG_DATA_DIRS='/nix/store/iphyhrfl1i027bzb4jvypvsv5rsbz67h-bluej-5.0.1/share'${XDG_DATA_DIRS:+':'}$XDG_DATA_DIRS
+```
+in the wrapper with the patch i sent
