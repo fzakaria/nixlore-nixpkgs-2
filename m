@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] operator-sdk: 1.10.0 -> 1.11.0
-Date: Tue, 17 Aug 2021 17:35:50 +0000
-Message-ID: <134248.r732047649@nixpkgs.nixlore.dev>
-In-Reply-To: <134248@nixpkgs.nixlore.dev>
-References: <134248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvtop: 1.1.0 -> 1.2.2
+Date: Tue, 17 Aug 2021 17:38:02 +0000
+Message-ID: <134197.r732049559@nixpkgs.nixlore.dev>
+In-Reply-To: <134197@nixpkgs.nixlore.dev>
+References: <134197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134248#pullrequestreview-732047649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134197#pullrequestreview-732049559
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 134248 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 134197 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- operator-sdk
+- nvtop
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
