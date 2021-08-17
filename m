@@ -1,33 +1,53 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "Michael Raitza" <spacefrogg-git@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: 4.0.2312.38-1 -> 4.1.2369.18-1
-Date: Tue, 17 Aug 2021 11:02:58 +0000
-Message-ID: <134425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: 4.0.2312.38-1 -> 4.1.2369.18-1
+Date: Tue, 17 Aug 2021 11:02:59 +0000
+Message-ID: <134425.patch.d4c84fed3f14@nixpkgs.nixlore.dev>
+In-Reply-To: <134425@nixpkgs.nixlore.dev>
+References: <134425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134425/commits/d4c84fed3f14e475e3dca0442a0baa8390945c6b
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134425
-base-commit: 26e1c41f93659fc9f12537e4c26112e09fcc9c48
+ .../networking/browsers/vivaldi/default.nix        | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index ad58a048c3e9..d13687386641 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -18,11 +18,11 @@ let
+   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
+ in stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "4.0.2312.38-1";
++  version = "4.1.2369.18-1";
+ 
+   src = fetchurl {
+     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}_amd64.deb";
+-    sha256 = "1sdg22snphjsrmxi3fvy41dnjsxpajbhni9bpidk8msa9xgxvzpx";
++    sha256 = "062zh7a4mr52h9m09dnqrdc48ajnkq887kcbcvzcd20wsnvivi48";
+   };
+ 
+   unpackPhase = ''
+@@ -49,10 +49,12 @@ in stdenv.mkDerivation rec {
+   buildPhase = ''
+     runHook preBuild
+     echo "Patching Vivaldi binaries"
+-    patchelf \
+-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --set-rpath "${libPath}" \
+-      opt/${vivaldiName}/vivaldi-bin
++    for f in crashpad_handler vivaldi-bin vivaldi-sandbox ; do
++      patchelf \
++        --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++        --set-rpath "${libPath}" \
++        opt/${vivaldiName}/$f
++    done
+   '' + lib.optionalString proprietaryCodecs ''
+     ln -s ${vivaldi-ffmpeg-codecs}/lib/libffmpeg.so opt/${vivaldiName}/libffmpeg.so.''${version%\.*\.*}
+   '' + ''
