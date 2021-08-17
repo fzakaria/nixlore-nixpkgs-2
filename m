@@ -1,13 +1,13 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "Xe" <Xe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go_1_17: init at 1.17.1
-Date: Mon, 16 Aug 2021 22:39:17 +0000
-Message-ID: <127519.rc689905786@nixpkgs.nixlore.dev>
+Date: Tue, 17 Aug 2021 00:57:44 +0000
+Message-ID: <127519.rc689956488@nixpkgs.nixlore.dev>
 In-Reply-To: <127519.rc656348346@nixpkgs.nixlore.dev>
 References: <127519@nixpkgs.nixlore.dev> <127519.rc656348346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127519#discussion_r689905786
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127519#discussion_r689956488
+X-GitHub-Login: Xe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  patches = [
 
-I'm mostly assuming you have at least some of that context already - because a lot of what's important here is the why and not the what.
-
-(Especially for things like ignoring vendor checks)
+no vendor checks is apparently from here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/go/go_no_vendor_checks.patch
