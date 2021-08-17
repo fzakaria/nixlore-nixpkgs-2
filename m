@@ -1,23 +1,21 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacman: 5.2.2 -> 6.0.0
-Date: Tue, 17 Aug 2021 12:09:54 +0000
-Message-ID: <128939.c900241755@nixpkgs.nixlore.dev>
-In-Reply-To: <128939@nixpkgs.nixlore.dev>
-References: <128939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py17track: init at 3.2.1
+Date: Tue, 17 Aug 2021 16:36:42 +0000
+Message-ID: <128564.c900452400@nixpkgs.nixlore.dev>
+In-Reply-To: <128564@nixpkgs.nixlore.dev>
+References: <128564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128939#issuecomment-900241755
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128564#issuecomment-900452400
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried it out, doesn't work:
+Result of `nixpkgs-review pr 128564` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-error: failed to initialize alpm library:
-(root: /, dbpath: /nix/store/8klyg28y8hss4cknb0wdpyhy523hsz3k-pacman-6.0.0/var/lib/pacman/)
-could not create database
-```
+  3 packages built:
 
-seems like it wants to write something into the Nix store because some path is broken.
+- home-assistant
+- python38Packages.py17track
+- python39Packages.py17track
