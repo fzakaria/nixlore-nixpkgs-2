@@ -1,44 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolt: 0.27.3 -> 0.27.4
-Date: Tue, 17 Aug 2021 03:39:04 +0000
-Message-ID: <134391.patch.cfcd03d557a4@nixpkgs.nixlore.dev>
-In-Reply-To: <134391@nixpkgs.nixlore.dev>
-References: <134391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gb-backup: 2021-04-07 -> 2021-08-16
+Date: Tue, 17 Aug 2021 03:41:16 +0000
+Message-ID: <134392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134391/commits/cfcd03d557a49161d9b4c7c714a769ce84bbb3ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134392
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/dolt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+some bug fixes and improvements
 
-diff --git a/pkgs/servers/sql/dolt/default.nix b/pkgs/servers/sql/dolt/default.nix
-index b6f4e115824b..2d9bf7283253 100644
---- a/pkgs/servers/sql/dolt/default.nix
-+++ b/pkgs/servers/sql/dolt/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "dolt";
--  version = "0.27.3";
-+  version = "0.27.4";
- 
-   src = fetchFromGitHub {
-     owner = "liquidata-inc";
-     repo = "dolt";
-     rev = "v${version}";
--    sha256 = "sha256-zqLGvbvl21KNBbESbp9gA8iA1Y6MXwqz3HBZlOYYdIo=";
-+    sha256 = "sha256-q3zs402E3mqvxAuf/ll/ao9/c9NOWR7uYJMbieFXS1U=";
-   };
- 
-   modRoot = "./go";
-   subPackages = [ "cmd/dolt" "cmd/git-dolt" "cmd/git-dolt-smudge" ];
--  vendorSha256 = "sha256-JVDYSPLemJRD1Gb6rZJdI/0Z5f1a+0TkP1b0IZe/Ns0=";
-+  vendorSha256 = "sha256-zF7pofbYrVzEiW6zttyePuEWueqKRKclc0WrYwb1bCU=";
- 
-   doCheck = false;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134392
+base-commit: 38d21595b8fb0a744aa31c5794013bf42cf98fa9
