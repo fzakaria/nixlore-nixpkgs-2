@@ -1,15 +1,28 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] nixos/sourcehut: updates, fixes, hardening
-Date: Tue, 17 Aug 2021 01:46:32 +0000
-Message-ID: <133984.c899930578@nixpkgs.nixlore.dev>
-In-Reply-To: <133984@nixpkgs.nixlore.dev>
-References: <133984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hasura graphql-engine: 1.0.0 -> 2.0.5
+Date: Tue, 17 Aug 2021 06:57:38 +0000
+Message-ID: <133621.rc690087817@nixpkgs.nixlore.dev>
+In-Reply-To: <133621.rc689452422@nixpkgs.nixlore.dev>
+References: <133621@nixpkgs.nixlore.dev> <133621.rc689452422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#issuecomment-899930578
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133621#discussion_r690087817
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed some more work to fix and harden the integration of `git.sr.ht` into `nginx`.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1293,23 +1293,19 @@ self: super: {
+> [...]
+>    }) (drv: {
+> -     # version in cabal file is invalid
+> -     version = "1.3.1-beta1";
+> -     # hasura needs VERSION env exported during build
+> -     preBuild = "export VERSION=1.3.1-beta1";
+> -  }));
+> +    patches = [ ./patches/graphql-engine-mapkeys.patch ];
+> +    isLibrary = false;
+
+seems like upstream catched up with haddock :D
+https://github.com/hasura/graphql-engine/commit/c1bdc993346c3690ed6fe708cf76959e508b24c6
