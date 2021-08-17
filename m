@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xurls: 2.2.0 -> 2.3.0
-Date: Tue, 17 Aug 2021 18:54:26 +0000
-Message-ID: <133974.merged.1629226466@nixpkgs.nixlore.dev>
-In-Reply-To: <133974@nixpkgs.nixlore.dev>
-References: <133974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update python3Packages.dash* packages
+Date: Tue, 17 Aug 2021 18:56:28 +0000
+Message-ID: <133866.c900552115@nixpkgs.nixlore.dev>
+In-Reply-To: <133866@nixpkgs.nixlore.dev>
+References: <133866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133974
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133866#issuecomment-900552115
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31aead4a13a186a15b4f18867f121d13cb5c9414.
+Going to merge this, so we can close the other updates.
+
+for pythonImportsCheck, we should probably import a child module of dash
