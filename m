@@ -1,43 +1,29 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ethtool: 5.4 -> 5.13
-Date: Wed, 18 Aug 2021 22:49:32 +0000
-Message-ID: <134733.patch.8f506f4de0eb@nixpkgs.nixlore.dev>
-In-Reply-To: <134733@nixpkgs.nixlore.dev>
-References: <134733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jc: 1.16.0 -> 1.16.1
+Date: Wed, 18 Aug 2021 22:50:22 +0000
+Message-ID: <134676.c901479226@nixpkgs.nixlore.dev>
+In-Reply-To: <134676@nixpkgs.nixlore.dev>
+References: <134676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134733/commits/8f506f4de0ebb2d7a097851ba5b448491e00c2a3
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134676#issuecomment-901479226
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ethtool/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 134676` at 5cca732a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/ethtool/default.nix b/pkgs/tools/misc/ethtool/default.nix
-index 4b6d7cc9332e..9457507458d8 100644
---- a/pkgs/tools/misc/ethtool/default.nix
-+++ b/pkgs/tools/misc/ethtool/default.nix
-@@ -1,14 +1,17 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, pkg-config, libmnl }:
- 
- stdenv.mkDerivation rec {
-   pname = "ethtool";
--  version = "5.4";
-+  version = "5.13";
- 
-   src = fetchurl {
-     url = "mirror://kernel/software/network/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0srbqp4a3x9ryrbm5q854375y04ni8j0bmsrl89nmsyn4x4ixy12";
-+    sha256 = "1wwcwiav0fbl75axmx8wms4xfdp1ji5c7j49k4yl8bngqra74fp6";
-   };
- 
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ libmnl ];
-+
-   meta = with lib; {
-     description = "Utility for controlling network drivers and hardware";
-     homepage = "https://www.kernel.org/pub/software/network/ethtool/";
+  2 packages built successfully:
+
+- jc (python39Packages.jc)
+- python38Packages.jc
+
+--------
+
+Result of `nixpkgs-review pr 134676` at 5cca732a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- jc (python39Packages.jc)
+- python38Packages.jc
