@@ -1,53 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.versioneer: add pythonImportsCheck
-Date: Wed, 18 Aug 2021 18:54:44 +0000
-Message-ID: <134689.patch.2f9cbba25140@nixpkgs.nixlore.dev>
-In-Reply-To: <134689@nixpkgs.nixlore.dev>
-References: <134689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sqlalchemy: 1.4.22 -> 1.4.23
+Date: Wed, 18 Aug 2021 18:55:09 +0000
+Message-ID: <134690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134689/commits/2f9cbba25140bc666f000e15fbf54890f56553c8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134690
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/versioneer/default.nix            | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_23
 
-diff --git a/pkgs/development/python-modules/versioneer/default.nix b/pkgs/development/python-modules/versioneer/default.nix
-index 6bcb9a6cc009..5336420c79af 100644
---- a/pkgs/development/python-modules/versioneer/default.nix
-+++ b/pkgs/development/python-modules/versioneer/default.nix
-@@ -1,10 +1,13 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27 }:
--
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+}:
- 
- buildPythonPackage rec {
-   pname = "versioneer";
-   version = "0.20";
--  disabled = isPy27;
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -15,11 +18,12 @@ buildPythonPackage rec {
-   # pip.
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "versioneer" ];
-+
-   meta = with lib; {
-     description = "Version-string management for VCS-controlled trees";
-     homepage = "https://github.com/warner/python-versioneer";
-     license = licenses.publicDomain;
-     maintainers = with maintainers; [ jluttine ];
-   };
--
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134690
+base-commit: cadf0193ddcc2ac6a3675c7751623aef287a6795
