@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
-Date: Wed, 18 Aug 2021 23:01:55 +0000
-Message-ID: <134463.merged.1629327715@nixpkgs.nixlore.dev>
-In-Reply-To: <134463@nixpkgs.nixlore.dev>
-References: <134463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: fix OpenCL linkage for 4.x
+Date: Wed, 18 Aug 2021 23:04:12 +0000
+Message-ID: <134546.c901484815@nixpkgs.nixlore.dev>
+In-Reply-To: <134546@nixpkgs.nixlore.dev>
+References: <134546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134546#issuecomment-901484815
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 221ca6f2ff483d6318094c785e92b45a8b3402a6.
+@tpwrules confirmed.
