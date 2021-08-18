@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_luaformatter:_combine_with_duplicate_package_lu?= =?utf-8?q?a-format,_remove_submo=E2=80=A6?=
-Date: Wed, 18 Aug 2021 22:07:27 +0000
-Message-ID: <134716.merged.1629324447@nixpkgs.nixlore.dev>
-In-Reply-To: <134716@nixpkgs.nixlore.dev>
-References: <134716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pycm: 3.1 -> 3.2
+Date: Wed, 18 Aug 2021 22:12:31 +0000
+Message-ID: <134727.r733395908@nixpkgs.nixlore.dev>
+In-Reply-To: <134727@nixpkgs.nixlore.dev>
+References: <134727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134716
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134727#pullrequestreview-733395908
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90fcdb586a1877c750612ab992e2eb6a0696594b.
+Approved.
+
+Looks fine to me and `nixpkgs-review` succeeds.
+
+I can make a separate PR to clean up the `checkPhase`.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
