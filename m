@@ -1,15 +1,15 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] gpgme: move flaky patch URLs to local files.
-Date: Wed, 18 Aug 2021 21:11:03 +0000
-Message-ID: <134713.c901433154@nixpkgs.nixlore.dev>
-In-Reply-To: <134713@nixpkgs.nixlore.dev>
-References: <134713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamer-base: support cross-compilation
+Date: Wed, 18 Aug 2021 21:12:24 +0000
+Message-ID: <134705.merged.1629321144@nixpkgs.nixlore.dev>
+In-Reply-To: <134705@nixpkgs.nixlore.dev>
+References: <134705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134713#issuecomment-901433154
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134705
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--> https://github.com/NixOS/nixpkgs/pull/134714
+Merged into staging as a4221f1bfa85e14c9c6649da8fee45bd63d566d2.
