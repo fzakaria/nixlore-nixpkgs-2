@@ -1,87 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.jellyfish: 0.8.2 -> 0.8.8
-Date: Wed, 18 Aug 2021 20:01:59 +0000
-Message-ID: <134670.c901392618@nixpkgs.nixlore.dev>
-In-Reply-To: <134670@nixpkgs.nixlore.dev>
-References: <134670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glew: support cross-compilation
+Date: Wed, 18 Aug 2021 20:04:26 +0000
+Message-ID: <134702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134670#issuecomment-901392618
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134702
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134670` at 880cd4ba run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages marked as broken and skipped:
+Support cross-compilation for glew, a dependency of fltk, super-tux-kart :penguin: , sfml.
 
-- python38Packages.textacy
-- python39Packages.textacy
+###### Things done
 
-  8 packages built successfully:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- beets
-- beetsExternalPlugins.alternatives
-- beetsExternalPlugins.copyartifacts
-- beetsExternalPlugins.extrafiles
-- python38Packages.jellyfish
-- python38Packages.us
-- python39Packages.jellyfish
-- python39Packages.us
-
-  2 suggestions:
-
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/development/python-modules/jellyfish/default.nix:22:3:
-```
-   |
-22 |   meta = {
-   |   ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/jellyfish/default.nix:24:0:
-```
-   |
-24 |     description = "Approximate and phonetic matching of strings";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 134670` at 880cd4ba run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python38Packages.textacy <https://gist.github.com/e52f23fcef3c61ae36e35d1002bea01a>
-- python39Packages.textacy <https://gist.github.com/15fd37d6d96a4e3ee7fca1151557584d>
-
-  8 packages built successfully:
-
-- beets
-- beetsExternalPlugins.alternatives
-- beetsExternalPlugins.copyartifacts
-- beetsExternalPlugins.extrafiles
-- python38Packages.jellyfish
-- python38Packages.us
-- python39Packages.jellyfish
-- python39Packages.us
-
-  1 suggestion:
-
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/development/python-modules/jellyfish/default.nix:22:3:
-```
-   |
-22 |   meta = {
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134702
+base-commit: cadf0193ddcc2ac6a3675c7751623aef287a6795
