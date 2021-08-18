@@ -1,33 +1,63 @@
-From: "dbarrosop" <dbarrosop@users.noreply.github.com>
+From: "David Barroso" <dbarrosop@dravetech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pulumi: added support for aarch64-darwin and added script to help fetch latest plugins version
-Date: Wed, 18 Aug 2021 08:46:23 +0000
-Message-ID: <134624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pulumi-bin: added support for darwin-aarch64
+Date: Wed, 18 Aug 2021 08:46:24 +0000
+Message-ID: <134624.patch.bc8c265f2b22@nixpkgs.nixlore.dev>
+In-Reply-To: <134624@nixpkgs.nixlore.dev>
+References: <134624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134624/commits/bc8c265f2b22e93be5a3f8cb3effe9b885e08564
 X-GitHub-Login: dbarrosop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134624
-base-commit: 491f953ce55f99fd0c4f63254e2d35a0b19f77c6
+ pkgs/tools/admin/pulumi/update.sh | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/admin/pulumi/update.sh b/pkgs/tools/admin/pulumi/update.sh
+index b65ea5e34968..48fc88228685 100755
+--- a/pkgs/tools/admin/pulumi/update.sh
++++ b/pkgs/tools/admin/pulumi/update.sh
+@@ -33,7 +33,7 @@ plugins=(
+ )
+ 
+ function genMainSrc() {
+-    local url="https://get.pulumi.com/releases/sdk/pulumi-v${VERSION}-$1-x64.tar.gz"
++    local url="https://get.pulumi.com/releases/sdk/pulumi-v${VERSION}-$1.tar.gz"
+     local sha256
+     sha256=$(nix-prefetch-url "$url")
+     echo "      {"
+@@ -48,7 +48,7 @@ function genSrcs() {
+         local version=${plugVers#*=}
+         # url as defined here
+         # https://github.com/pulumi/pulumi/blob/06d4dde8898b2a0de2c3c7ff8e45f97495b89d82/pkg/workspace/plugins.go#L197
+-        local url="https://api.pulumi.com/releases/plugins/pulumi-resource-${plug}-v${version}-$1-amd64.tar.gz"
++        local url="https://api.pulumi.com/releases/plugins/pulumi-resource-${plug}-${version}-$1.tar.gz"
+         local sha256
+         sha256=$(nix-prefetch-url "$url")
+         echo "      {"
+@@ -67,13 +67,18 @@ function genSrcs() {
+   pulumiPkgs = {
+     x86_64-linux = [
+ EOF
+-  genMainSrc "linux"
+-  genSrcs "linux"
++  genMainSrc "linux-x64"
++  genSrcs "linux-amd64"
+   echo "    ];"
+   echo "    x86_64-darwin = ["
+ 
+-  genMainSrc "darwin"
+-  genSrcs "darwin"
++  genMainSrc "darwin-x64"
++  genSrcs "darwin-amd64"
++  echo "    ];"
++  echo "    aarch64-darwin = ["
++
++  genMainSrc "darwin-arm64"
++  genSrcs "darwin-arm64"
+   echo "    ];"
+   echo "  };"
+   echo "}"
