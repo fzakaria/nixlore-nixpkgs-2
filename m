@@ -1,18 +1,15 @@
-From: "putchar" <putchar@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginxModules: add auth-a2aclr
-Date: Wed, 18 Aug 2021 22:19:39 +0000
-Message-ID: <134332.c901467083@nixpkgs.nixlore.dev>
-In-Reply-To: <134332@nixpkgs.nixlore.dev>
-References: <134332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: fix failing patch downloads.
+Date: Wed, 18 Aug 2021 22:23:13 +0000
+Message-ID: <134354.c901468578@nixpkgs.nixlore.dev>
+In-Reply-To: <134354@nixpkgs.nixlore.dev>
+References: <134354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134332#issuecomment-901467083
-X-GitHub-Login: putchar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134354#issuecomment-901468578
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-$ nix-env --option system x86_64-linux -f /home/putchar/.cache/nixpkgs-review/pr-134332-1/nixpkgs -qaP --xml --out-path --show-trace --meta
-Nothing to be built.
+Ok, since this is now a reproducible 404 for me, I put up another one that just uses local patches https://github.com/NixOS/nixpkgs/pull/134714
