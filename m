@@ -1,26 +1,27 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-irc: add update script
-Date: Wed, 18 Aug 2021 20:32:51 +0000
-Message-ID: <134538.rc691582865@nixpkgs.nixlore.dev>
-In-Reply-To: <134538.rc691356058@nixpkgs.nixlore.dev>
-References: <134538@nixpkgs.nixlore.dev> <134538.rc691356058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CHICKEN docs and updates
+Date: Wed, 18 Aug 2021 20:48:54 +0000
+Message-ID: <134514.rc691592501@nixpkgs.nixlore.dev>
+In-Reply-To: <134514.patch.5bbb538e7261@nixpkgs.nixlore.dev>
+References: <134514@nixpkgs.nixlore.dev> <134514.patch.5bbb538e7261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134538#discussion_r691582865
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134514#discussion_r691592501
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh b/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
-> @@ -0,0 +1,28 @@
-> +#!/usr/bin/env nix-shell
-> +#! nix-shell -i bash -p nodePackages.node2nix nodejs-12_x curl jq nix-update
+> diff --git a/doc/languages-frameworks/chicken.section.md b/doc/languages-frameworks/chicken.section.md
+> @@ -0,0 +1,42 @@
+> [...]
 > +
-> +set -euo pipefail
-> +# cd to the folder containing this script
-> +cd $(dirname $0)
+> +## Using Eggs
 > +
-> +CURRENT_VERSION=$(jq -r '.[0]."matrix-appservice-irc" | split("#") | .[1]' package.json)
+> +Eggs described in nixpkgs are available inside the
+> +`chickenPackages.chickenEggs` attrset. Including an egg as a build input is
+> +done in the typical Nix fashion. For example, to include support for [SRFI
+> +189](https://srfi.schemers.org/srfi-189/srfi-189.html) in a derivation, one
+> +might write:
 
-Ah, yes. The script wants to be executed in the folder itself, so using `import ../../..` or something should do.
+Is there anything special how this works? E. g. are there any chicken-specific environment variables and setup hooks involved?
