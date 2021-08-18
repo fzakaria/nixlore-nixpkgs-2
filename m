@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.itemadapter: 0.2.0 -> 0.3.0
-Date: Wed, 18 Aug 2021 06:28:26 +0000
-Message-ID: <134608.patch.69aa949b56fa@nixpkgs.nixlore.dev>
-In-Reply-To: <134608@nixpkgs.nixlore.dev>
-References: <134608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spdlog: 1.8.5 -> 1.9.2
+Date: Wed, 18 Aug 2021 06:31:32 +0000
+Message-ID: <134609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134608/commits/69aa949b56fa46a072f0be730e84ec7dddfd6bdc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134609
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/itemadapter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/itemadapter/default.nix b/pkgs/development/python-modules/itemadapter/default.nix
-index e1efb9aa673f..9d2d29fd8d54 100644
---- a/pkgs/development/python-modules/itemadapter/default.nix
-+++ b/pkgs/development/python-modules/itemadapter/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "itemadapter";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "cb7aaa577fefe2aa6f229ccf4d058e05f44e0178a98c8fb70ee4d95acfabb423";
-+    sha256 = "ab2651ba20f5f6d0e15f041deba4c13ffc59270def2bd01518d13e94c4cd27d1";
-   };
- 
-   doCheck = false; # infinite recursion with Scrapy
+###### Things done
+The new version is [incompatible with fmt-7](https://github.com/gabime/spdlog/issues/2050), so I override `fmt` for packages that use both. I built the reverse dependencies except the kodi and python stuff manually, but didn't verify correct functionality. Given the purpose of this library it is unlikely that it introduces runtime breakage.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134609
+base-commit: 6567c223ef472c0fcedc45c5ffddc724f5989310
