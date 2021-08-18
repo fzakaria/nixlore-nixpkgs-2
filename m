@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.requests-cache: 0.7.3 -> 0.7.4
-Date: Wed, 18 Aug 2021 23:15:34 +0000
-Message-ID: <134736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.requests-cache: 0.7.3 -> 0.7.4
+Date: Wed, 18 Aug 2021 23:15:35 +0000
+Message-ID: <134736.patch.0499ef0777c3@nixpkgs.nixlore.dev>
+In-Reply-To: <134736@nixpkgs.nixlore.dev>
+References: <134736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134736/commits/0499ef0777c3c6693514e5016c30114a9f166415
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.7.4
-
-Change log: https://github.com/reclosedev/requests-cache/blob/master/HISTORY.md#074-2021-08-16
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134736
-base-commit: db6ad94aad7a3394ccee9461205735ac9c37adde
+ pkgs/development/python-modules/requests-cache/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/requests-cache/default.nix b/pkgs/development/python-modules/requests-cache/default.nix
+index 01b9d0fd099d..787e9a6e279c 100644
+--- a/pkgs/development/python-modules/requests-cache/default.nix
++++ b/pkgs/development/python-modules/requests-cache/default.nix
+@@ -18,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "requests-cache";
+-  version = "0.7.3";
++  version = "0.7.4";
+   disabled = pythonOlder "3.6";
+   format = "pyproject";
+ 
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "reclosedev";
+     repo = "requests-cache";
+     rev = "v${version}";
+-    sha256 = "sha256-QGh/ThI5bKE65luVHDSsr6RQq5RReugdZrVvR1R0pUU=";
++    sha256 = "sha256-FndKFdmEsp3TF2W4b7nhARi9ZOutlE43vvzYxiwbL08=";
+   };
+ 
+   nativeBuildInputs = [
