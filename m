@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfronius: 0.5.3 -> 0.6.0
-Date: Wed, 18 Aug 2021 09:44:37 +0000
-Message-ID: <134626.c900974322@nixpkgs.nixlore.dev>
-In-Reply-To: <134626@nixpkgs.nixlore.dev>
-References: <134626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htop: optionally enable sensors and systemd support on Linux
+Date: Wed, 18 Aug 2021 09:46:47 +0000
+Message-ID: <134583.c900975740@nixpkgs.nixlore.dev>
+In-Reply-To: <134583@nixpkgs.nixlore.dev>
+References: <134583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134626#issuecomment-900974322
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134583#issuecomment-900975740
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134626` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I can confirm that the systemd meter now works with this PR.
 
-  2 packages built:
-
-- python38Packages.pyfronius
-- python39Packages.pyfronius
+Thanks for pointing out this feature. Really useful.
