@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.django-auth-ldap: 2.4.0 -> 3.0.0
-Date: Wed, 18 Aug 2021 13:08:24 +0000
-Message-ID: <134654.patch.78c8ad1f885c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python39Packages.django-auth-ldap: add import check
+Date: Wed, 18 Aug 2021 13:08:25 +0000
+Message-ID: <134654.patch.594b2e7cd7e9@nixpkgs.nixlore.dev>
 In-Reply-To: <134654@nixpkgs.nixlore.dev>
 References: <134654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134654/commits/78c8ad1f885c3c7ba0d74ef5554c03021673ca48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134654/commits/594b2e7cd7e9245358172cc1aa8095d83b14b9cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-auth-ldap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/django-auth-ldap/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/django-auth-ldap/default.nix b/pkgs/development/python-modules/django-auth-ldap/default.nix
-index ed6ee01e34e0..f83bef6e931a 100644
+index f83bef6e931a..ab329cd37aba 100644
 --- a/pkgs/development/python-modules/django-auth-ldap/default.nix
 +++ b/pkgs/development/python-modules/django-auth-ldap/default.nix
-@@ -7,11 +7,11 @@
+@@ -20,6 +20,8 @@ buildPythonPackage rec {
+   # django.core.exceptions.ImproperlyConfigured: Requested setting INSTALLED_APPS, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings
+   doCheck = false;
  
- buildPythonPackage rec {
-   pname = "django-auth-ldap";
--  version = "2.4.0";
-+  version = "3.0.0";
-   disabled = isPy27;
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "60fcbfc3141c99c3c49d3ccd7311a3992a231c319d94b6d2c143968f63676676";
-+    sha256 = "1f2d5c562d9ba9a5e9a64099ae9798e1a63840a11afe4d1c4a9c74121f066eaa";
-   };
- 
-   propagatedBuildInputs = [ ldap django ];
++  pythonImportsCheck = [ "django_auth_ldap" ];
++
+   meta = with lib; {
+     description = "Django authentication backend that authenticates against an LDAP service";
+     homepage = "https://github.com/django-auth-ldap/django-auth-ldap";
