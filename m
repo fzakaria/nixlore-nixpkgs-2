@@ -1,39 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smenu: 0.9.17 -> 0.9.18
-Date: Wed, 18 Aug 2021 00:43:17 +0000
-Message-ID: <134580.patch.decfdc78c258@nixpkgs.nixlore.dev>
-In-Reply-To: <134580@nixpkgs.nixlore.dev>
-References: <134580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ansible_2_9: 2.9.24 -> 2.9.25; ansible_2_10: 2.10.12 -> 2.10.13; ansible_2_11: 2.11.3 -> 2.11.4; ansible_2_11.collections: 4.2.0 -> 4.4.0
+Date: Wed, 18 Aug 2021 00:45:51 +0000
+Message-ID: <134581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134580/commits/decfdc78c258e6336778c1636ed838e8f903748a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134581
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/smenu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/ansible/ansible/blob/stable-2.11/changelogs/CHANGELOG-v2.11.rst#v2-11-4
+https://github.com/ansible/ansible/blob/stable-2.10/changelogs/CHANGELOG-v2.10.rst#v2-10-13
+https://github.com/ansible/ansible/blob/stable-2.9/changelogs/CHANGELOG-v2.9.rst#v2-9-25
 
-diff --git a/pkgs/tools/misc/smenu/default.nix b/pkgs/tools/misc/smenu/default.nix
-index 1d1ed78b2faf..5ba4164346f6 100644
---- a/pkgs/tools/misc/smenu/default.nix
-+++ b/pkgs/tools/misc/smenu/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, ncurses }:
- 
- stdenv.mkDerivation rec {
--  version = "0.9.17";
-+  version = "0.9.18";
-   pname = "smenu";
- 
-   src = fetchFromGitHub {
-     owner = "p-gen";
-     repo = "smenu";
-     rev = "v${version}";
--    sha256 = "1p8y1fgrfb7jxmv5ycvvnqaz7ghdi50paisgzk71169fqwp1crfa";
-+    sha256 = "sha256-8ALY3dsUEJxGsDnYTOxNAmJbwmmZIV8GuHjNg0vPFUQ=";
-   };
- 
-   buildInputs = [ ncurses ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134581
+base-commit: a03369bd31682983b3669c88ef975289e9f34411
