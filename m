@@ -1,28 +1,28 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequeler: 0.8.0 -> 0.8.2
-Date: Wed, 18 Aug 2021 00:54:18 +0000
-Message-ID: <134562.r732344357@nixpkgs.nixlore.dev>
-In-Reply-To: <134562@nixpkgs.nixlore.dev>
-References: <134562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] firefox: 91.0 -> 91.0.1; firefox-esr-91: 91.0esr -> 91.0.1esr; firefox-esr-78: 78.12.0esr -> 78.13.0esr
+Date: Wed, 18 Aug 2021 00:56:31 +0000
+Message-ID: <134584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134562#pullrequestreview-732344357
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134584
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+https://www.mozilla.org/en-US/firefox/91.0.1/releasenotes/
+https://www.mozilla.org/security/advisories/mfsa2021-37/
 
-Changes looks good to me. https://github.com/Alecaddd/sequeler/compare/v0.8.0...v0.8.2
+https://www.mozilla.org/en-US/firefox/78.13.0/releasenotes/
+https://www.mozilla.org/security/advisories/mfsa2021-34/
 
-> - Updated elementary runtime
-> - Updated screenshots
-> - https://github.com/Alecaddd/sequeler/pull/356
-> - Some translation updates
+Untested
 
-Builds and works.
+###### Things done
 
-![](https://user-images.githubusercontent.com/20080233/129819241-02e14ae7-ee1a-4c00-8e1d-9c4b9b85356b.png)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134584
+base-commit: a03369bd31682983b3669c88ef975289e9f34411
