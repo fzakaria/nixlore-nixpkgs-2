@@ -1,25 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: fix failing patch downloads.
-Date: Wed, 18 Aug 2021 05:27:47 +0000
-Message-ID: <134354.c900822531@nixpkgs.nixlore.dev>
-In-Reply-To: <134354@nixpkgs.nixlore.dev>
-References: <134354@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lsd2dsl:_0.5.2_=E2=86=92_0.5.4?=
+Date: Wed, 18 Aug 2021 06:11:53 +0000
+Message-ID: <134364.c900845588@nixpkgs.nixlore.dev>
+In-Reply-To: <134364@nixpkgs.nixlore.dev>
+References: <134364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134354#issuecomment-900822531
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134364#issuecomment-900845588
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+Result of `nixpkgs-review pr 134364` at c1f7d027 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-134354-to-release-21.05 origin/release-21.05
-cd .worktree/backport-134354-to-release-21.05
-git checkout -b backport-134354-to-release-21.05
-ancref=$(git merge-base 040a90e19bd27d5817a3bb4aeb31b9ad7ce40b0b c7cf494518899cd4c2cc4ebab7f9d9c563f47fa2)
-git cherry-pick -x $ancref..c7cf494518899cd4c2cc4ebab7f9d9c563f47fa2
+  1 package built successfully:
+
+- lsd2dsl
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/lsd2dsl/default.nix:30:3:
+```
+   |
+30 |   installPhase = ''
+   |   ^
 ```
