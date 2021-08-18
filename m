@@ -1,33 +1,39 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duplicati: 2.0.6.1 -> 2.0.6.3
-Date: Wed, 18 Aug 2021 19:12:47 +0000
-Message-ID: <134694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duplicati: 2.0.6.1 -> 2.0.6.3
+Date: Wed, 18 Aug 2021 19:12:48 +0000
+Message-ID: <134694.patch.aa2dfca483d6@nixpkgs.nixlore.dev>
+In-Reply-To: <134694@nixpkgs.nixlore.dev>
+References: <134694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134694/commits/aa2dfca483d6d19496149aee60f6f8716fa3deec
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134694
-base-commit: c808ab8b3de66d3381c5e72d42c3367342afdbda
+ pkgs/tools/backup/duplicati/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/backup/duplicati/default.nix b/pkgs/tools/backup/duplicati/default.nix
+index 48ce604cd717..edea1e4b8634 100644
+--- a/pkgs/tools/backup/duplicati/default.nix
++++ b/pkgs/tools/backup/duplicati/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "duplicati";
+-  version = "2.0.6.1";
++  version = "2.0.6.3";
+   channel = "beta";
+-  build_date = "2021-05-03";
++  build_date = "2021-06-17";
+ 
+   src = fetchzip {
+     url = "https://github.com/duplicati/duplicati/releases/download/v${version}-${version}_${channel}_${build_date}/duplicati-${version}_${channel}_${build_date}.zip";
+-    sha256 = "09537hswpicsx47vfdm78j3h7vvjd7nqjd2461jrln57nl7v7dac";
++    sha256 = "sha256-usMwlmer6rLgP46wGVkaAIocUW4MjuEpVWdX7rRcghg=";
+     stripRoot = false;
+   };
+ 
