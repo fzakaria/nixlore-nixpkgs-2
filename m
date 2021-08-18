@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] firefox-esr-91: 91.0esr -> 91.0.1esr
-Date: Wed, 18 Aug 2021 00:56:33 +0000
-Message-ID: <134584.patch.2ad22bbb52dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] firefox-esr-78: 78.12.0esr -> 78.13.0esr
+Date: Wed, 18 Aug 2021 00:56:34 +0000
+Message-ID: <134584.patch.ab44b4dea728@nixpkgs.nixlore.dev>
 In-Reply-To: <134584@nixpkgs.nixlore.dev>
 References: <134584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134584/commits/2ad22bbb52ddadb275e4889ed0f960a24ed47aab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134584/commits/ab44b4dea728b10916311a590e0cca2351d08c51
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index a6aac414ca0f..47f84f212d14 100644
+index 47f84f212d14..4bbb98d7a834 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -32,10 +32,10 @@ rec {
+@@ -57,10 +57,10 @@ rec {
  
-   firefox-esr-91 = common rec {
+   firefox-esr-78 = common rec {
      pname = "firefox-esr";
--    version = "91.0esr";
-+    version = "91.0.1esr";
+-    version = "78.12.0esr";
++    version = "78.13.0esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "e518e1536094a1da44eb45b3b0f3adc1b5532f17da2dbcc994715419ec4fcec40574fdf633349a8e5de6382942f5706757a35f1b96b11de4754855b9cf7946ae";
-+      sha512 = "79703b3ec615d10957350719b2c034df10fd47d140c3557cd7de665ef4430973b97c1906d5408ddaf8855c1424e87eb9b1b568322ad8fbdb956fca219a865d66";
+-      sha512 = "646eb803e0d0e541773e3111708c7eaa85e784e4bae6e4a77dcecdc617ee29e2e349c9ef16ae7e663311734dd7491aebd904359124dda62672dbc18bfb608f0a";
++      sha512 = "78a5dc8713ab879ebfc3b8fd7a8219844d06f0d897342fdf9a11471633d98e148ff85cf10e561899df4910b94a33b57709b64788df4621a8c0b83eb9a7102cef";
      };
  
      meta = {
