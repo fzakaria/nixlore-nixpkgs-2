@@ -1,17 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_luaformatter:_combine_with_duplicate_package_lu?= =?utf-8?q?a-format,_remove_submo=E2=80=A6?=
-Date: Wed, 18 Aug 2021 21:51:57 +0000
-Message-ID: <134716.r733383900@nixpkgs.nixlore.dev>
+Date: Wed, 18 Aug 2021 21:53:28 +0000
+Message-ID: <134716.c901454483@nixpkgs.nixlore.dev>
 In-Reply-To: <134716@nixpkgs.nixlore.dev>
 References: <134716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134716#pullrequestreview-733383900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134716#issuecomment-901454483
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+its nice to use the libraries from nixpkgs since upstream doesn't seem to update submodules too often
