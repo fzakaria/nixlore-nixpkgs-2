@@ -1,36 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ujson: 4.0.2 -> 4.1.0
-Date: Wed, 18 Aug 2021 11:53:02 +0000
-Message-ID: <134641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ujson: 4.0.2 -> 4.1.0
+Date: Wed, 18 Aug 2021 11:53:03 +0000
+Message-ID: <134641.patch.74889a638e33@nixpkgs.nixlore.dev>
+In-Reply-To: <134641@nixpkgs.nixlore.dev>
+References: <134641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134641/commits/74889a638e3394d2d98dc1e6f89e2a7888f133e4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 4.1.0
-
-Change log: https://github.com/ultrajson/ultrajson/releases/tag/4.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134641
-base-commit: 4063d283c1aa91503c52f1bb69e75b13660a70f1
+ pkgs/development/python-modules/ujson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ujson/default.nix b/pkgs/development/python-modules/ujson/default.nix
+index ab1f3e2b7cab..bf884aa98f68 100644
+--- a/pkgs/development/python-modules/ujson/default.nix
++++ b/pkgs/development/python-modules/ujson/default.nix
+@@ -8,12 +8,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "ujson";
+-  version = "4.0.2";
++  version = "4.1.0";
+   disabled = isPyPy || (!isPy3k);
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c615a9e9e378a7383b756b7e7a73c38b22aeb8967a8bfbffd4741f7ffd043c4d";
++    sha256 = "sha256-IrY+xECfDS8sTJ1aozGZfgJHC3oVoyM/PMMvL5uS1Yw=";
+   };
+ 
+   nativeBuildInputs = [ setuptools-scm ];
