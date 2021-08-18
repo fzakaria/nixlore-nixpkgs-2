@@ -1,30 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Stdenv setup test
-Date: Wed, 18 Aug 2021 12:43:42 +0000
-Message-ID: <132490.rc691199877@nixpkgs.nixlore.dev>
-In-Reply-To: <132490.rc691148447@nixpkgs.nixlore.dev>
-References: <132490@nixpkgs.nixlore.dev> <132490.rc691148447@nixpkgs.nixlore.dev>
+Date: Wed, 18 Aug 2021 12:58:39 +0000
+Message-ID: <132490.rc691212060@nixpkgs.nixlore.dev>
+In-Reply-To: <132490.rc691148031@nixpkgs.nixlore.dev>
+References: <132490@nixpkgs.nixlore.dev> <132490.rc691148031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132490#discussion_r691199877
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132490#discussion_r691212060
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
 > @@ -120,15 +120,15 @@ exitHandler() {
-> [...]
+>      exitCode="$?"
 >      set +e
-> 
+>  
 > -    if [ -n "${showBuildStats:-}" ]; then
 > -        times > "$NIX_BUILD_TOP/.times"
 > -        local -a times=($(cat "$NIX_BUILD_TOP/.times"))
 > +    if [[ -n "${showBuildStats:-}" ]]; then
-> +        local -a buildTimesArray
-> +        IFS=" " read -r -a buildTimesArray < "$NIX_BUILD_TOP/.times"
 
-I did make a mistake here.
-I was originally thinking about combining those steps to not create the file anymore. (I wanted to put the the times command directly as an input). Now that i think about it though, it might not be good to get rid of that file.
-My original thought was that since it's echoed, perhaps it's not needed to keep a record.
-I'll add it back just in case it is used actually.
+I doubt there is a coherent style guidance on that… this change was just a part of a kind of unrelated (except for adjacency) commit.
+
+(I myself probably lean towards «POSIX except where extension make things much simpler», but I do not change `stdenv` much)
