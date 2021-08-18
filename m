@@ -1,17 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ngerstle" <ngerstle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/smartdns: rewrite and simplify the systemd service
-Date: Wed, 18 Aug 2021 16:24:55 +0000
-Message-ID: <134305.c901253014@nixpkgs.nixlore.dev>
-In-Reply-To: <134305@nixpkgs.nixlore.dev>
-References: <134305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: enable enableUnifiedCgroupHierarchy
+Date: Wed, 18 Aug 2021 17:53:46 +0000
+Message-ID: <134365.rc691480606@nixpkgs.nixlore.dev>
+In-Reply-To: <134365.rc689911507@nixpkgs.nixlore.dev>
+References: <134365@nixpkgs.nixlore.dev> <134365.rc689911507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134305#issuecomment-901253014
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134365#discussion_r691480606
+X-GitHub-Login: ngerstle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My guess is they are trying to be compatible with older init systems
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -93,12 +93,6 @@ in
+>        enable = mkDefault true;
+>      };
+>  
+> -    # TODO: disable this once k3s supports cgroupsv2, either by docker
+> -    # supporting it, or their bundled containerd
+> -    systemd.enableUnifiedCgroupHierarchy = false;
+> -
+> -    environment.systemPackages = [ config.services.k3s.package ];
 
-The `systemd` unit stands on its own, of course, so you might consider asking the question upstream. It seems like a good change that other distros that use `systemd` could benefit from.
+fixed?
