@@ -1,44 +1,41 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "Florian Beeres" <yuuki@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix Jetbrains on NixOS: Add e2fsprogs
-Date: Wed, 18 Aug 2021 07:58:30 +0000
-Message-ID: <134616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add e2fsprogs to jetbrains
+Date: Wed, 18 Aug 2021 07:58:31 +0000
+Message-ID: <134616.patch.70f3763e1464@nixpkgs.nixlore.dev>
+In-Reply-To: <134616@nixpkgs.nixlore.dev>
+References: <134616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134616/commits/70f3763e146432eca9cf7d792e7d2d12684e1c5f
 X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without this dependency JetBrains editors, on NixOS, will throw errors about a missing object file:
-```
+Without this dependency JetBrains editors, on NixOS, will throw errors
+about a missing object file:
 java.lang.UnsatisfiedLinkError: libe2p.so
-```
-see this issue: https://github.com/NixOS/nixpkgs/issues/119618
-
-Tested with:
-```
-$ NIXPKGS_ALLOW_UNFREE=1 nix-build -A jetbrains.goland .
-$ ./result/bin/goland
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134616
-base-commit: ea7d44eb7f71d6669d0ce59f0aa7173835a574f7
+ pkgs/applications/editors/jetbrains/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/common.nix b/pkgs/applications/editors/jetbrains/common.nix
+index 985c36ee052a..3992fc5c2ec4 100644
+--- a/pkgs/applications/editors/jetbrains/common.nix
++++ b/pkgs/applications/editors/jetbrains/common.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, makeDesktopItem, makeWrapper, patchelf, writeText
+-, coreutils, gnugrep, which, git, unzip, libsecret, libnotify
++, coreutils, gnugrep, which, git, unzip, libsecret, libnotify, e2fsprogs
+ , vmopts ? null
+ }:
+ 
+@@ -78,7 +78,7 @@ with stdenv; lib.makeOverridable mkDerivation rec {
+       --prefix PATH : "$out/libexec/${name}:${lib.optionalString (stdenv.isDarwin) "${jdk}/jdk/Contents/Home/bin:"}${lib.makeBinPath [ jdk coreutils gnugrep which git ]}" \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath ([
+         # Some internals want libstdc++.so.6
+-        stdenv.cc.cc.lib libsecret
++        stdenv.cc.cc.lib libsecret e2fsprogs
+         libnotify
+       ] ++ extraLdPath)}" \
+       --set JDK_HOME "$jdk" \
