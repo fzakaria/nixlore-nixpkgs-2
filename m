@@ -1,35 +1,74 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Vladimir Serov" <me@cab404.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pymol: 2.3.0 -> 2.5.0
-Date: Wed, 18 Aug 2021 21:32:49 +0000
-Message-ID: <134720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pymol: 2.3.0 -> 2.5.0
+Date: Wed, 18 Aug 2021 21:32:50 +0000
+Message-ID: <134720.patch.8992ae0cff94@nixpkgs.nixlore.dev>
+In-Reply-To: <134720@nixpkgs.nixlore.dev>
+References: <134720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134720/commits/8992ae0cff94de1c44215b37dbe2e063217df684
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Pymole version update.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134720
-base-commit: 7efc720f15e797c35918dae1369f0120bbcce09e
+ .../science/chemistry/pymol/default.nix       | 28 +++++++++++++------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/science/chemistry/pymol/default.nix b/pkgs/applications/science/chemistry/pymol/default.nix
+index 2df8b0e6d473..39bbae77a66e 100644
+--- a/pkgs/applications/science/chemistry/pymol/default.nix
++++ b/pkgs/applications/science/chemistry/pymol/default.nix
+@@ -1,8 +1,18 @@
+-{ lib, fetchurl, fetchFromGitHub, makeDesktopItem
+-, python3, python3Packages
+-, glew, glm, freeglut, libpng, libxml2, tk, freetype, msgpack }:
+-
+-
++{ lib
++, fetchFromGitHub
++, makeDesktopItem
++, python3
++, python3Packages
++, netcdf
++, glew
++, glm
++, freeglut
++, libpng
++, libxml2
++, tk
++, freetype
++, msgpack
++}:
+ let
+   pname = "pymol";
+   description = "A Python-enhanced molecular graphics tool";
+@@ -20,15 +30,15 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   inherit pname;
+-  version = "2.3.0";
++  version = "2.5.0";
+   src = fetchFromGitHub {
+     owner = "schrodinger";
+     repo = "pymol-open-source";
+     rev = "v${version}";
+-    sha256 = "175cqi6gfmvv49i3ws19254m7ljs53fy6y82fm1ywshq2h2c93jh";
++    sha256 = "sha256-JdsgcVF1w1xFPZxVcyS+GcWg4a1Bd4SvxFOuSdlz9SM=";
+   };
+ 
+-  buildInputs = [ python3Packages.numpy glew glm freeglut libpng libxml2 tk freetype msgpack ];
++  buildInputs = [ python3Packages.numpy glew glm freeglut libpng libxml2 tk freetype msgpack netcdf ];
+   NIX_CFLAGS_COMPILE = "-I ${libxml2.dev}/include/libxml2";
+   hardeningDisable = [ "format" ];
+ 
+@@ -49,7 +59,7 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   meta = with lib; {
+-    description = description;
++    inherit description;
+     homepage = "https://www.pymol.org/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ samlich ];
