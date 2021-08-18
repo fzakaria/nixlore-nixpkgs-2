@@ -1,56 +1,38 @@
-From: "Las Safin" <me@las.rs>
+From: "djanatyn" <djanatyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdrview: unstable-2020-12-22 -> unstable-2021-05-30
-Date: Wed, 18 Aug 2021 14:49:14 +0000
-Message-ID: <134663.patch.f87242983d1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdrview: unstable-2020-12-22 -> unstable-2021-05-30
+Date: Wed, 18 Aug 2021 15:06:53 +0000
+Message-ID: <134663.r732999662@nixpkgs.nixlore.dev>
 In-Reply-To: <134663@nixpkgs.nixlore.dev>
 References: <134663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134663/commits/f87242983d1baf0950e46ccc797740b3e1144bba
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134663#pullrequestreview-732999662
+X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/rdrview/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/rdrview/default.nix b/pkgs/tools/networking/rdrview/default.nix
-index 8f5103957053..24ba1d35e9af 100644
---- a/pkgs/tools/networking/rdrview/default.nix
-+++ b/pkgs/tools/networking/rdrview/default.nix
-@@ -1,22 +1,28 @@
--{ lib, stdenv, fetchFromGitHub, libxml2, curl, libseccomp }:
-+{ lib, stdenv, fetchFromGitHub, libxml2, curl, libseccomp, installShellFiles }:
- 
- stdenv.mkDerivation {
--  name = "rdrview";
--  version = "unstable-2020-12-22";
-+  pname = "rdrview";
-+  version = "unstable-2021-05-30";
- 
-   src = fetchFromGitHub {
-     owner = "eafer";
-     repo = "rdrview";
--    rev = "7be01fb36a6ab3311a9ad1c8c2c75bf5c1345d93";
--    sha256 = "00hnvrrrkyp5429rzcvabq2z00lp1l8wsqxw4h7qsdms707mjnxs";
-+    rev = "444ce3d6efd8989cd6ecfdc0560071b20e622636";
-+    sha256 = "02VC8r8PdcAfMYB0/NtbPnhsWatpLQc4mW4TmSE1+zk=";
-   };
- 
-   buildInputs = [ libxml2 curl libseccomp ];
-+  nativeBuildInputs = [ installShellFiles ];
- 
-   installPhase = ''
-+    runHook preInstall
-     install -Dm755 rdrview -t $out/bin
-+    installManPage rdrview.1
-+    runHook postInstall
-   '';
- 
-+  enableParallelBuilding = true;
-+
-   meta = with lib; {
-     description = "Command line tool to extract main content from a webpage";
-     homepage = "https://github.com/eafer/rdrview";
+Thanks for this change! Looks good to me:
+```
+❯ nix shell github:L-as/nixpkgs/647d177240ec1b464312763dfb202ccdc8249b1c#rdrview
+❯ man rdrview | head
+rdrview(1)                  General Commands Manual                 rdrview(1)
+
+NAME
+       rdrview - extract readable content from a webpage
+
+SYNOPSIS
+       rdrview  [-v] [-u base-url] [-E encoding] [-A user-agent] [-T template]
+       [-c|-H|-M|-B browser] [path|url]
+
+DESCRIPTION
+
+❯ which rdrview
+/nix/store/89rlrsflirg6p69p577bwv2jl7dg090r-rdrview/bin/rdrview
+❯ rdrview --version
+rdrview version 0.1
+```
+
+Reviewed-by: djanatyn <djanatyn@users.noreply.github.com>
