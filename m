@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicetify-cli: 2.2.6 -> 2.5.0
-Date: Wed, 18 Aug 2021 01:30:02 +0000
-Message-ID: <134589.patch.7a0bfcc9ecfa@nixpkgs.nixlore.dev>
-In-Reply-To: <134589@nixpkgs.nixlore.dev>
-References: <134589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shutter: 0.97 -> 0.98
+Date: Wed, 18 Aug 2021 01:35:48 +0000
+Message-ID: <134564.r732358858@nixpkgs.nixlore.dev>
+In-Reply-To: <134564@nixpkgs.nixlore.dev>
+References: <134564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134589/commits/7a0bfcc9ecfac3cca28c5b207a782d4f14bb792b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134564#pullrequestreview-732358858
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/spicetify-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/spicetify-cli/default.nix b/pkgs/applications/misc/spicetify-cli/default.nix
-index e20b95922f9a..c2c9655bb6e5 100644
---- a/pkgs/applications/misc/spicetify-cli/default.nix
-+++ b/pkgs/applications/misc/spicetify-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "spicetify-cli";
--  version = "2.2.6";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "khanhas";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-9g6rkSDjE7x/YprPX0dkzqgpjgED5qBpUUQoVv6fGkk=";
-+    sha256 = "sha256-Np9fNTRHM1OTgRqzRTob5j7HEmuj+OHebb0i1aFwYAM=";
-   };
- 
-   vendorSha256 = "sha256-g0RYIVIq4oMXdRZDBDnVYg7ombN5WEo/6O9hChQvOYs=";
+Change looks good to me, very small diff: https://github.com/shutter-project/shutter/compare/v0.97...v0.98.
+
+Only bugfixes and no breaking change.
+
+> Fixes:
+> - show main window when launching Shutter and an instance is already running
+> - in selection mode allow to move the selection
+> - in selection mode allow to trigger the screenshot with doubleclick
+> - fix the Print button
+> - when uploading a screenshot via FTP, copying the URL to clipboard is now functional
+> - fix the "Torn paper" and "Watermark" plugins
+
+Builds and works (tested screenshot taking and image editing).
+
+![](https://user-images.githubusercontent.com/20080233/129822139-d5da45b5-bdd3-4e5a-ac4e-38ea4aeae10f.png)
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
