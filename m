@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cwyc" <cwyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracker-miners: 3.1.1 -> 3.2.0.alpha.1
-Date: Wed, 18 Aug 2021 03:28:33 +0000
-Message-ID: <134540.c900784889@nixpkgs.nixlore.dev>
-In-Reply-To: <134540@nixpkgs.nixlore.dev>
-References: <134540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-backgrounds: stable image paths
+Date: Wed, 18 Aug 2021 03:45:59 +0000
+Message-ID: <134509.c900789895@nixpkgs.nixlore.dev>
+In-Reply-To: <134509@nixpkgs.nixlore.dev>
+References: <134509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134540#issuecomment-900784889
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134509#issuecomment-900789895
+X-GitHub-Login: cwyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to switch from `none` update script version policy to `tagged`. Probably same for tracker.
+How about this?
+```nix
+    # Makes the database point to stable paths in /run/current-system/sw/share, which don't decay whenever this package's hash changes.
+    # This assumes a nixos + gnome system, where this package is installed globally, and /share outputs are linked.
+```
+Also, would a option to enable/disable this patch be necessary? It's only relevant for nixos/gnome systems, but I don't imagine it matters for any other platform.
