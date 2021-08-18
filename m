@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wwilson" <wwilson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcrypt.so.1: support newer hash types via libxcrypt
-Date: Tue, 17 Aug 2021 14:31:39 +0000
-Message-ID: <112371.c900350694@nixpkgs.nixlore.dev>
-In-Reply-To: <112371@nixpkgs.nixlore.dev>
-References: <112371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] source combinators: extend, trace, cutAt, focusAt and more
+Date: Wed, 18 Aug 2021 02:25:39 +0000
+Message-ID: <112083.c900763201@nixpkgs.nixlore.dev>
+In-Reply-To: <112083@nixpkgs.nixlore.dev>
+References: <112083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112371#issuecomment-900350694
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083#issuecomment-900763201
+X-GitHub-Login: wwilson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ppp expects and checks libcrypt in glibc
+I saw that https://github.com/NixOS/nixpkgs/pull/124875 got merged! That’s great!!
 
-ppp does not depend on libcrypt from glibc anymore since 2.4.8 (https://github.com/ppp-project/ppp/commit/3c7b86229f7bd2600d74db14b1fe5b3896be3875), so that should not be a blocker anymore.
+What are the steps to getting this one reviewed and merged as well?
