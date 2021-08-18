@@ -1,66 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracker-miners: 3.1.1 -> 3.2.0.alpha.1
-Date: Wed, 18 Aug 2021 11:35:11 +0000
-Message-ID: <134540.c901040179@nixpkgs.nixlore.dev>
-In-Reply-To: <134540@nixpkgs.nixlore.dev>
-References: <134540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: add config option for multiple configurations
+Date: Wed, 18 Aug 2021 11:54:19 +0000
+Message-ID: <134384.c901050580@nixpkgs.nixlore.dev>
+In-Reply-To: <134384@nixpkgs.nixlore.dev>
+References: <134384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134540#issuecomment-901040179
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134384#issuecomment-901050580
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134540` at daa0462a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> The naming of virtualHosts, proxyPass, and locations is intended to make things consistent with the other reverse proxies, correct ? I'm just wondering for somebody knowing caddy how much of a learning curve it will represent ? (I feel a bit that it inherits some of the cruft of other reverse proxies. But again consistency might be better to help other people try it)
 
-  1 package failed to build:
+Spot on. A bit of a double-edged sword. I don't know enough about `caddy`, `caddy` users, or potential `caddy` users to tell if this would be a good thing or not. As mentioned, I modeled the `httpd` service around `nginx` - not because the `nginx` options fit `httpd` well, but because it gave a relatively consistent interface that had a good paradigm. `caddy` users like yourself and @davidak would be able to make a judgement call on whether this sort of abstraction is good or bad.
 
-- gnome.gnome-documents <https://gist.github.com/264562cabd27f729f89e2f0b7b00d1bf>
+> One question that I have regarding this, is that there are some global snippets that need to be defined. Is there the same concept for httpd and nginx ? In my case those snippets are in the caddy.configFile. Perhaps those should just be part of the general caddy.configFile definition ?
 
-  14 packages built successfully:
+Depending on what specifically you mean we might be able to infer the need for something based on options and automatically add it, or have an `extraConfig`.
 
-- dropbox-cli
-- gnome-photos (gnome.gnome-photos)
-- gnome.file-roller
-- gnome.gnome-books
-- gnome.gnome-boxes
-- gnome.gnome-control-center (gnome.gnome_control_center)
-- gnome.gnome-terminal (gnome.gnome_terminal)
-- gnome.gnome-user-share
-- gnome.nautilus
-- gnome.nautilus-python
-- tracker-miners (gnome.tracker-miners)
-- kgx
-- pantheon.extra-elementary-contracts
-- phosh
+> One other question is that inside a matcher there is an order for the rules to be matched. Here the extraConfig would need to put first, however in other cases it might need to appear last. I'm not sure about that should work in practice.
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+There is a fun, and highly underused, pattern in NixOS modules to use the `extraConfig` option to generate a configuration file. If you follow this pattern you could say something like `extraConfig = lib.mkBefore "# stuff to go at/near the top of the config file";` and/or `extraConfig = lib.mkAfter "# stuff to go at/near the bottom of the config file";`. See the [services.openssh](https://github.com/NixOS/nixpkgs/blob/release-21.05/nixos/modules/services/networking/ssh/sshd.nix#L496) module for an example of how this can work.
 
---------
+---
 
-Result of `nixpkgs-review pr 134540` at daa0462a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- gnome.gnome-documents <https://gist.github.com/c713374a779beb6f7bf82d03add6dd0c>
-
-  13 packages built successfully:
-
-- gnome-photos (gnome.gnome-photos)
-- gnome.file-roller
-- gnome.gnome-books
-- gnome.gnome-boxes
-- gnome.gnome-control-center (gnome.gnome_control_center)
-- gnome.gnome-terminal (gnome.gnome_terminal)
-- gnome.gnome-user-share
-- gnome.nautilus
-- gnome.nautilus-python
-- tracker-miners (gnome.tracker-miners)
-- kgx
-- pantheon.extra-elementary-contracts
-- phosh
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+I'm not invested in `caddy` so don't have any major opinions. I do like the idea of having **all** the web servers roughly conform to a similar options api, but I don't have the time/ability to do it all myself... and if I'm not a user, these are probably decisions I shouldn't be making... :wink: So I'll let those who have a more vested interest in I run with it. As mentioned, if needed, I'm here to help.
