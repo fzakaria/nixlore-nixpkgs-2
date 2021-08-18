@@ -1,34 +1,37 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zathura-pdf-mupdf: 0.3.6 -> 0.3.7
-Date: Wed, 18 Aug 2021 17:40:11 +0000
-Message-ID: <134684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zathura-pdf-mupdf: 0.3.6 -> 0.3.7
+Date: Wed, 18 Aug 2021 17:40:12 +0000
+Message-ID: <134684.patch.896be09342e3@nixpkgs.nixlore.dev>
+In-Reply-To: <134684@nixpkgs.nixlore.dev>
+References: <134684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134684/commits/896be09342e39444fdcbac110008ef1f2985302b
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-  - [x] NixOS
-  - [ ] macOS
-  - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134684
-base-commit: 34142f1d9a6de519a00a1a828a3ad7bceda55a89
+ pkgs/applications/misc/zathura/pdf-mupdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+index 05f6c2b6a65e..0da75d323f25 100644
+--- a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
++++ b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+@@ -12,12 +12,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.3.6";
++  version = "0.3.7";
+   pname = "zathura-pdf-mupdf";
+ 
+   src = fetchurl {
+     url = "https://pwmt.org/projects/${pname}/download/${pname}-${version}.tar.xz";
+-    sha256 = "1r3v37k9fl2rxipvacgxr36llywvy7n20a25h3ajlyk70697sa66";
++    sha256 = "07d2ds9yqfrl20z3yfgc55vwg10mwmcg2yvpr4j66jjd5mlal01g";
+   };
+ 
+   nativeBuildInputs = [ meson ninja pkg-config ];
