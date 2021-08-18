@@ -1,44 +1,73 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ld.gold doesn't understand .note.gnu.property section in crt1.o
-Date: Wed, 18 Aug 2021 19:52:33 +0000
-Message-ID: <134700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.holoviews: 1.14.4 -> 1.14.5
+Date: Wed, 18 Aug 2021 19:55:05 +0000
+Message-ID: <134665.c901388361@nixpkgs.nixlore.dev>
+In-Reply-To: <134665@nixpkgs.nixlore.dev>
+References: <134665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134700
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134665#issuecomment-901388361
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 134665` at c9be54ba run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Presumably since https://github.com/NixOS/nixpkgs/commit/acdcb8566ae560752a8a1ce3aacc617a3da6cdd5, `glibc`'s `crt1.o` makes use of the new `.note.gnu.property` section which our binutils 2.35 `ld.gold` doesn't understand, leading to warnings such as this one:
+  2 packages marked as broken and skipped:
+
+- python38Packages.datashader
+- python39Packages.datashader
+
+  8 packages built successfully:
+
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.intake
+- python38Packages.nbsmoke
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.intake
+- python39Packages.nbsmoke
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/holoviews/default.nix:44:0:
 ```
-/nix/store/hy3lz2vfv9qq2v5jz9nzlx6mmiaq79rj-binutils-2.35.1/bin/ld.gold: warning: /nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47/lib/crt1.o: unknown program property type 0xc0008002 in .note.gnu.property section
+   |
+44 |     description = "Python data analysis and visualization seamless and simple";
+   | ^
 ```
-More context can be found here:
+--------
 
-* [Upstream bug report](https://sourceware.org/bugzilla/show_bug.cgi?id=22914)
-* [Upstream fix](https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=6c04fd9b2fb4396c0189cb414ce598161ac8673e)
-* [System V ABI draft for Linux](https://raw.githubusercontent.com/wiki/hjl-tools/linux-abi/linux-abi-draft.pdf) which describes the `.note.gnu.property` section
+Result of `nixpkgs-review pr 134665` at c9be54ba run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Since binutils 2.36, `ld.gold` supports the new note section. However we have been hesitant to update binutils so far (since it usually introduces a lot of breakage, e. g. see <https://github.com/NixOS/nixpkgs/pull/129900>).
+  10 packages built successfully:
 
-Open question: Is this a serious problem? Should we apply the patch from 2.36? Should we disable `ld.gold` in the meantime where we use it?
+- python38Packages.datashader
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.intake
+- python38Packages.nbsmoke
+- python39Packages.datashader
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.intake
+- python39Packages.nbsmoke
 
-### Steps To Reproduce
+  1 suggestion:
 
-Build any haskell package on a platform that supports `ld.gold` (with `--check` if necessary).
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-### Notify maintainers
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: binutils, haskellPackages
-# a list of nixos modules affected by the problem
-module:
+Near pkgs/development/python-modules/holoviews/default.nix:44:0:
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/134700
+   |
+44 |     description = "Python data analysis and visualization seamless and simple";
+   | ^
+```
