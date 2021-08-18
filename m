@@ -1,47 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] star: 2.7.8a -> 2.7.9a
-Date: Wed, 18 Aug 2021 01:52:48 +0000
-Message-ID: <134593.patch.5becb56f71fb@nixpkgs.nixlore.dev>
-In-Reply-To: <134593@nixpkgs.nixlore.dev>
-References: <134593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [staging] aliases: fix eval
+Date: Wed, 18 Aug 2021 01:54:16 +0000
+Message-ID: <134594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134593/commits/5becb56f71fb25384fa5742b828126fad7632860
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134594
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/star/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Due to master->staging semantic merge conflict
 
-diff --git a/pkgs/applications/science/biology/star/default.nix b/pkgs/applications/science/biology/star/default.nix
-index 9ad53502cd76..4328bbd975a8 100644
---- a/pkgs/applications/science/biology/star/default.nix
-+++ b/pkgs/applications/science/biology/star/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "star";
--  version = "2.7.8a";
-+  version = "2.7.9a";
- 
-   src = fetchFromGitHub {
-     repo = "STAR";
-     owner = "alexdobin";
-     rev = version;
--    sha256 = "sha256-2qqdCan67bcoUGgr5ro2LGGHDAyS/egTrT8pWX1chX0=";
-+    sha256 = "sha256-p1yaIbSGu8K5AkqJj0BAzuoWsXr25eCNoQmLXYQeg4E=";
-   };
- 
-   sourceRoot = "source/source";
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-     description = "Spliced Transcripts Alignment to a Reference";
-     homepage = "https://github.com/alexdobin/STAR";
-     license = licenses.gpl3Plus;
--    platforms = platforms.linux;
-+    platforms = [ "x86_64-linux" ];
-     maintainers = [ maintainers.arcadio ];
-   };
- }
+Linux 5.12 was removed in master in e55554491df6e7b789d7f3d6a3b354df3575e1c6
+but not from the staging aliases in c62f911507977ac67fd5e8547af2d1071c5e0891
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134594
+base-commit: 23415110231f0214f6ab638e819d4c135601398f
