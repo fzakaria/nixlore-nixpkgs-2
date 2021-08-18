@@ -1,15 +1,16 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-backgrounds: stable image paths
-Date: Wed, 18 Aug 2021 14:31:13 +0000
-Message-ID: <134509.r732944463@nixpkgs.nixlore.dev>
-In-Reply-To: <134509@nixpkgs.nixlore.dev>
-References: <134509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
+Date: Wed, 18 Aug 2021 14:34:12 +0000
+Message-ID: <134463.c901167443@nixpkgs.nixlore.dev>
+In-Reply-To: <134463@nixpkgs.nixlore.dev>
+References: <134463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134509#pullrequestreview-732944463
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#issuecomment-901167443
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe a silly question, but can we simply set `datadir` to that path as part of the options, instead of patching?
+@symphorien When trying to locate the "regression", I checked out 20.03, and `pkgsStatic.musl` failed to build with similar errors...
+So, unless I messed up my experiment, I would say the "regression" is not coming from this PR.
