@@ -1,15 +1,17 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CuboCore.packages: added
-Date: Wed, 18 Aug 2021 12:27:15 +0000
-Message-ID: <133118.c901070983@nixpkgs.nixlore.dev>
-In-Reply-To: <133118@nixpkgs.nixlore.dev>
-References: <133118@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox can't launch any VMs
+Date: Wed, 18 Aug 2021 14:26:18 +0000
+Message-ID: <133341.c901160954@nixpkgs.nixlore.dev>
+In-Reply-To: <133341@nixpkgs.nixlore.dev>
+References: <133341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133118#issuecomment-901070983
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133341#issuecomment-901160954
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 pls check my pr
+> I believe this is the same issue as #123851. The only workaround I've found so far is disabling audio completely for the VM.
+
+Yes, duplicate of #123851. Only solution that works for me is disabling audio.
