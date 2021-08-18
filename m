@@ -1,26 +1,25 @@
-From: "ngerstle" <ngerstle@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: enable enableUnifiedCgroupHierarchy
-Date: Wed, 18 Aug 2021 17:53:46 +0000
-Message-ID: <134365.rc691480606@nixpkgs.nixlore.dev>
-In-Reply-To: <134365.rc689911507@nixpkgs.nixlore.dev>
-References: <134365@nixpkgs.nixlore.dev> <134365.rc689911507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: fix failing patch downloads.
+Date: Wed, 18 Aug 2021 17:57:26 +0000
+Message-ID: <134354.c901315454@nixpkgs.nixlore.dev>
+In-Reply-To: <134354@nixpkgs.nixlore.dev>
+References: <134354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134365#discussion_r691480606
-X-GitHub-Login: ngerstle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134354#issuecomment-901315454
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-> @@ -93,12 +93,6 @@ in
->        enable = mkDefault true;
->      };
->  
-> -    # TODO: disable this once k3s supports cgroupsv2, either by docker
-> -    # supporting it, or their bundled containerd
-> -    systemd.enableUnifiedCgroupHierarchy = false;
-> -
-> -    environment.systemPackages = [ config.services.k3s.package ];
+@vcunat :
 
-fixed?
+Huh, super weird. I just got that:
+
+```
+hash mismatch in fixed-output derivation '/nix/store/kxgk9q4wkakv3f601y5g4qrglizmzb94-c4cf527ea227edb468a84bf9b8ce996807bd6992.patch':
+  wanted: sha256:0y0b0lb2nq5p9kx13b59b2jaz157mvflliw1qdvg1v1hynvgb8m4
+  got:    sha256:1qkr7d46aqj0xmbi97i0pk9k6n0nbilzrg2gvicdn4i3dv15dj7z
+```
+
+I wonder if that new URL isn't super stable?
