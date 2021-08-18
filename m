@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] linux_5_12: remove
-Date: Wed, 18 Aug 2021 07:28:36 +0000
-Message-ID: <134298.merged.1629271716@nixpkgs.nixlore.dev>
-In-Reply-To: <134298@nixpkgs.nixlore.dev>
-References: <134298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.websocket-client: 1.2.0 -> 1.2.1
+Date: Wed, 18 Aug 2021 07:30:07 +0000
+Message-ID: <134216.r732524457@nixpkgs.nixlore.dev>
+In-Reply-To: <134216@nixpkgs.nixlore.dev>
+References: <134216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134298
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134216#pullrequestreview-732524457
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 7bbca9877caed472c6b5866ea09302cfcdce3dbf.
+Approved.
+
+`python-socks` is now an [optional](https://github.com/websocket-client/websocket-client/blob/master/ChangeLog) dependency.
+
+To have proper support we should keep it as an input in `propagatedBuildInputs`.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
