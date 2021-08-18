@@ -1,15 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.fontparts: 0.9.10 -> 0.9.11
-Date: Wed, 18 Aug 2021 11:33:45 +0000
-Message-ID: <134635.merged.1629286425@nixpkgs.nixlore.dev>
-In-Reply-To: <134635@nixpkgs.nixlore.dev>
-References: <134635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox: 91.0 -> 91.0.1; firefox-esr-91: 91.0esr -> 91.0.1esr; firefox-esr-78: 78.12.0esr -> 78.13.0esr
+Date: Wed, 18 Aug 2021 11:42:10 +0000
+Message-ID: <134584.c901044001@nixpkgs.nixlore.dev>
+In-Reply-To: <134584@nixpkgs.nixlore.dev>
+References: <134584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134635
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134584#issuecomment-901044001
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4063d283c1aa91503c52f1bb69e75b13660a70f1.
+Built 91.0.1, 91.0.1esr, 78.13.0esr on x86_64 and 91.0.1 on aarch64.
+NixOS Firefox tests seem stuck on audio again. :shrug:
