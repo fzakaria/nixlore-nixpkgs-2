@@ -1,39 +1,15 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] palemoon: 29.4.0 -> 29.4.0.1
-Date: Wed, 18 Aug 2021 01:39:37 +0000
-Message-ID: <134591.patch.1875fba4c4fe@nixpkgs.nixlore.dev>
-In-Reply-To: <134591@nixpkgs.nixlore.dev>
-References: <134591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaceship-prompt: 3.12.25 -> 3.14.0
+Date: Wed, 18 Aug 2021 01:40:11 +0000
+Message-ID: <134587.merged.1629250811@nixpkgs.nixlore.dev>
+In-Reply-To: <134587@nixpkgs.nixlore.dev>
+References: <134587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134591/commits/1875fba4c4fefdc0f283c53d42c817a969133679
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134587
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index bd33624cb340..70adae5d09a5 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -52,14 +52,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "29.4.0";
-+  version = "29.4.0.1";
- 
-   src = fetchFromGitHub {
-     githubBase = "repo.palemoon.org";
-     owner = "MoonchildProductions";
-     repo = "Pale-Moon";
-     rev = "${version}_Release";
--    sha256 = "0hm96n73d446hx4mfsav24mlm6l7fa0dx7br2s1kqcabswh8rk5g";
-+    sha256 = "1qzsryhlxvh9xx9j7s4dmxv575z13wdx8iigj8r0pdmg5kx6rpkb";
-     fetchSubmodules = true;
-   };
- 
+Merged into master as b342c7230308d46b59f3d282746ac242d85065ef.
