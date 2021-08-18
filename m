@@ -1,22 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] candle: write user settings to ~/.config/candle, not ${candle}/bin
-Date: Wed, 18 Aug 2021 14:58:44 +0000
-Message-ID: <134605.rc691322388@nixpkgs.nixlore.dev>
-In-Reply-To: <134605.rc691146574@nixpkgs.nixlore.dev>
-References: <134605@nixpkgs.nixlore.dev> <134605.rc691146574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: init at 4.9.0
+Date: Wed, 18 Aug 2021 15:03:15 +0000
+Message-ID: <134627.rc691326606@nixpkgs.nixlore.dev>
+In-Reply-To: <134627.patch.a16be86326e2@nixpkgs.nixlore.dev>
+References: <134627@nixpkgs.nixlore.dev> <134627.patch.a16be86326e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134605#discussion_r691322388
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134627#discussion_r691326606
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/candle/candle-settings.diff b/pkgs/applications/misc/candle/candle-settings.diff
-> @@ -0,0 +1,7 @@
-> +--- a/frmmain.cpp	1969-12-31 19:00:01.000000000 -0500
-> ++++ b/frmmain.cpp	2021-08-16 22:17:17.502429125 -0400
-> +@@ -88,1 +88,3 @@
-> +-    m_settingsFileName = qApp->applicationDirPath() + "/settings.ini";
+> diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    owner = "facebook";
+> +    repo = pname;
+> +    rev = version;
+> +    fetchSubmodules = true;
+> +    sha256 = "sha256:0zr4fyw88jrg1z2cpy3gijmwjyr5qwdp5np1if6cy74rq6bdhfkw";
+> +  };
+> +
+> +  nativeBuildInputs = [python3 which git cmake pkgconfig flex bison perl];
 
-That all sounds great :+1:
+Maybe change `pkgconfig` to `pkg-config`? See https://github.com/NixOS/nixpkgs/pull/109887.
