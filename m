@@ -1,35 +1,31 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: inherit mkImageMediaOverride
-Date: Wed, 18 Aug 2021 12:21:50 +0000
-Message-ID: <134645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: inherit mkImageMediaOverride
+Date: Wed, 18 Aug 2021 12:21:51 +0000
+Message-ID: <134645.patch.229ff549e611@nixpkgs.nixlore.dev>
+In-Reply-To: <134645@nixpkgs.nixlore.dev>
+References: <134645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134645/commits/229ff549e611d33d6b8ef2c6a2ce8879e9e75545
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixup for: https://github.com/NixOS/nixpkgs/pull/132583
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134645
-base-commit: 4063d283c1aa91503c52f1bb69e75b13660a70f1
+ lib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index 8e29ef5c4201..56859d85ff4b 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -115,7 +115,7 @@ let
+       mergeModules' mergeOptionDecls evalOptionValue mergeDefinitions
+       pushDownProperties dischargeProperties filterOverrides
+       sortProperties fixupOptionType mkIf mkAssert mkMerge mkOverride
+-      mkOptionDefault mkDefault mkForce mkVMOverride
++      mkOptionDefault mkDefault mkImageMediaOverride mkForce mkVMOverride
+       mkFixStrictness mkOrder mkBefore mkAfter mkAliasDefinitions
+       mkAliasAndWrapDefinitions fixMergeModules mkRemovedOptionModule
+       mkRenamedOptionModule mkMergedOptionModule mkChangedOptionModule
