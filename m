@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
-Date: Wed, 18 Aug 2021 15:52:45 +0000
-Message-ID: <134463.c901229116@nixpkgs.nixlore.dev>
-In-Reply-To: <134463@nixpkgs.nixlore.dev>
-References: <134463@nixpkgs.nixlore.dev>
+Subject: Re: monotone-1.1-unstable-2021-05-01 genkey fatal error
+Date: Wed, 18 Aug 2021 15:54:30 +0000
+Message-ID: <134469.c901230407@nixpkgs.nixlore.dev>
+In-Reply-To: <134469@nixpkgs.nixlore.dev>
+References: <134469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#issuecomment-901229116
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134469#issuecomment-901230407
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the parent commit of this pr, pkgsStatic.hello build, but not on this commit. The failure involves musl but maybe it's a red herring, since as you pointed out pkgsStatic.musl has not been building for a long time.
+>Okay, I got the new version from unstable repo and it works. I suppose it is backported to the 21.05 too, but I didn't check. Closing the issue, thank you =)
+
+Yes, backported but not tested much but should not depend on the branch difference.
