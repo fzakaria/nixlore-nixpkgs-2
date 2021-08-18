@@ -1,15 +1,32 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add OCaml packages
-Date: Wed, 18 Aug 2021 14:17:34 +0000
-Message-ID: <134657.c901153965@nixpkgs.nixlore.dev>
-In-Reply-To: <134657@nixpkgs.nixlore.dev>
-References: <134657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.dpkt: 1.9.6 -> 1.9.7.1
+Date: Wed, 18 Aug 2021 14:34:02 +0000
+Message-ID: <134656.r732948535@nixpkgs.nixlore.dev>
+In-Reply-To: <134656@nixpkgs.nixlore.dev>
+References: <134656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134657#issuecomment-901153965
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134656#pullrequestreview-732948535
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream repo uses `jbuild`, an old version of `dune`. Since the change was a trivial `dune upgrade`, I figured it's best to just patch it and use `buildDunePackage` instead of figuring out how to build with `jbuild` (probably with dune 1).
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 134656 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  10 packages built:
+
+- john
+- python38Packages.angr
+- python38Packages.angrop
+- python38Packages.dpkt
+- python38Packages.pypcap
+- python39Packages.angr
+- python39Packages.angrop
+- python39Packages.dpkt
+- python39Packages.pypcap
+- visidata
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
