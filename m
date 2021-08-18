@@ -1,52 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "gmfawcett" <gmfawcett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sparse: 0.5.0 -> 0.6.3 and fixes
-Date: Wed, 18 Aug 2021 14:53:27 +0000
-Message-ID: <134638.r732973243@nixpkgs.nixlore.dev>
-In-Reply-To: <134638@nixpkgs.nixlore.dev>
-References: <134638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] candle: write user settings to ~/.config/candle, not ${candle}/bin
+Date: Wed, 18 Aug 2021 14:57:21 +0000
+Message-ID: <134605.rc691321087@nixpkgs.nixlore.dev>
+In-Reply-To: <134605.rc691146574@nixpkgs.nixlore.dev>
+References: <134605@nixpkgs.nixlore.dev> <134605.rc691146574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134638#pullrequestreview-732973243
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134605#discussion_r691321087
+X-GitHub-Login: gmfawcett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what I came up with:
+> diff --git a/pkgs/applications/misc/candle/candle-settings.diff b/pkgs/applications/misc/candle/candle-settings.diff
+> @@ -0,0 +1,7 @@
+> +--- a/frmmain.cpp	1969-12-31 19:00:01.000000000 -0500
+> ++++ b/frmmain.cpp	2021-08-16 22:17:17.502429125 -0400
+> +@@ -88,1 +88,3 @@
+> +-    m_settingsFileName = qApp->applicationDirPath() + "/settings.ini";
 
-```
--{ callPackage, fetchurl, lib, stdenv, gcc-unwrapped, glibc, gtk3, pkg-config, libxml2, llvm, perl, sqlite }:
-+{ callPackage, fetchurl, lib, stdenv, gtk3, pkg-config, libxml2, llvm, perl, sqlite }:
+Thanks very much for the feedback.  No worries about your C++, mine is just as sloppy. Note that these are QStrings (Qt), not std::strings -- but I can work in the XDG_CONFIG_HOME variant, I forgot about that one. :)
 
--stdenv.mkDerivation rec {
-+let
-+  GCC_BASE = "${stdenv.cc.cc}/lib/gcc/${stdenv.hostPlatform.uname.processor}-unknown-linux-gnu/${stdenv.cc.cc.version}";
-+in stdenv.mkDerivation rec {
-   pname = "sparse";
-   version = "0.6.3";
+I suggest that we leave the debug statement. The application is already debug-noisy, and this particular piece of information (where is my config being stored) could be useful to the user, esp. given that this is a downstream patch. But I don't feel strongly about it, I will remove it if that's still your preference.
 
-@@ -9,20 +11,20 @@ stdenv.mkDerivation rec {
-     sha256 = "16d8c4dhipjzjf8z4z7pix1pdpqydz0v4r7i345f5s09hjnxpxnl";
-   };
-
--  GCC_BASE = "${gcc-unwrapped}/lib/gcc/${stdenv.hostPlatform.uname.processor}-unknown-linux-gnu/${gcc-unwrapped.version}";
-   preConfigure = ''
--    sed -i 's|"/usr/include"|"${glibc.dev}/include"|' pre-process.c
-+    sed -i 's|"/usr/include"|"${stdenv.cc.libc.dev}/include"|' pre-process.c
-     sed -i 's|qx(\$ccom -print-file-name=)|"${GCC_BASE}"|' cgcc
-     makeFlags+=" PREFIX=$out"
-   '';
-
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ gtk3.dev libxml2 llvm perl sqlite.dev ];
-+  buildInputs = [ gtk3 libxml2 llvm perl sqlite ];
-   doCheck = true;
-   buildFlags = "GCC_BASE:=${GCC_BASE}";
-
-   passthru.tests = {
-     simple-execution = callPackage ./tests.nix { };
-+    inherit GCC_BASE;
-   };
-
-   meta = {
-   ```
+I will be offline for the next few days but will follow up next week on the actions you suggested. Thanks again for your review. :)
