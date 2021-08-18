@@ -1,12 +1,12 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
-Date: Wed, 18 Aug 2021 12:35:52 +0000
-Message-ID: <134463.rc691194009@nixpkgs.nixlore.dev>
+Date: Wed, 18 Aug 2021 12:39:37 +0000
+Message-ID: <134463.rc691196710@nixpkgs.nixlore.dev>
 In-Reply-To: <134463.rc690631189@nixpkgs.nixlore.dev>
 References: <134463@nixpkgs.nixlore.dev> <134463.rc690631189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#discussion_r691194009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#discussion_r691196710
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      } // lib.optionalAttrs (!(args.dontAddStaticConfigureFlags or false)) {
 >          configureFlags = (args.configureFlags or []) ++ [
 
-yes this regression has been there since the introduction of dontAddStaticConfigureFlags
+I'm fixing a number of them in #133008
