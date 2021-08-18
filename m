@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: 2021.720.0 -> 2021.815.0
-Date: Wed, 18 Aug 2021 16:53:29 +0000
-Message-ID: <134422.merged.1629305609@nixpkgs.nixlore.dev>
-In-Reply-To: <134422@nixpkgs.nixlore.dev>
-References: <134422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
+Date: Wed, 18 Aug 2021 17:29:34 +0000
+Message-ID: <134463.c901297031@nixpkgs.nixlore.dev>
+In-Reply-To: <134463@nixpkgs.nixlore.dev>
+References: <134463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134422
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#issuecomment-901297031
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d66e050644035a3a5f1a71ff1218f5782346d37b.
+OK fixed the issue. The derivation to check is `pkgsStatic.muslCross` (which is separate for stupid reasons; hope to finally get rid of that with #132343). Comparing it with `nix-diff` we see that since `stdenvNoCC` and `crossLibcStdenv` now pick up the overrides from `stdenv`, which means that Musl no longer was building the dynamic linker, which meant that the on-the-fly compilation of `iconv` was failing.
+
+No, I am not sure why we want the dynamic build of Musl, but I didn't want to make a big behavioral change like that, so I just added `dontAddStaticConfigureFlags = true` instead.
