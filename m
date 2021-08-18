@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bimmer-connected: 0.7.18 -> 0.7.19
-Date: Wed, 18 Aug 2021 22:19:44 +0000
-Message-ID: <134630.merged.1629325184@nixpkgs.nixlore.dev>
-In-Reply-To: <134630@nixpkgs.nixlore.dev>
-References: <134630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-asset: 3.3.0 -> 3.4.0
+Date: Wed, 18 Aug 2021 22:21:54 +0000
+Message-ID: <134640.merged.1629325314@nixpkgs.nixlore.dev>
+In-Reply-To: <134640@nixpkgs.nixlore.dev>
+References: <134640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134630
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134640
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8b81e3142aaf84074656b3c75a5e4df36069231.
+Merged into master as a5295e17c888346e6439829dbd73ecdf18045b58.
