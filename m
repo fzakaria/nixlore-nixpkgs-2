@@ -1,39 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dbirks" <dbirks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jc: 1.16.0 -> 1.16.1
-Date: Wed, 18 Aug 2021 16:39:03 +0000
-Message-ID: <134676.patch.5cca732abf16@nixpkgs.nixlore.dev>
-In-Reply-To: <134676@nixpkgs.nixlore.dev>
-References: <134676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: 8.4.0 -> 8.10.0
+Date: Wed, 18 Aug 2021 16:41:54 +0000
+Message-ID: <134666.r733124694@nixpkgs.nixlore.dev>
+In-Reply-To: <134666@nixpkgs.nixlore.dev>
+References: <134666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134676/commits/5cca732abf167c95c434e4733793d276b5bdc399
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134666#pullrequestreview-733124694
+X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
-index b09137d361b7..bf671fcb1bac 100644
---- a/pkgs/development/python-modules/jc/default.nix
-+++ b/pkgs/development/python-modules/jc/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "jc";
--  version = "1.16.0";
-+  version = "1.16.1";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "kellyjonbrazil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-6kh9FzMW5davxN8jNFFUh+PGSNAW7w8aeoJP25mGY10=";
-+    sha256 = "sha256-R/RKMxSilv8JJW5om+l99vvrZYHjEEK1OCdsYWuxA74=";
-   };
- 
-   propagatedBuildInputs = [ ruamel_yaml xmltodict pygments ];
+Did a click around, and it looks good to me!
+
+Result of `nixpkgs-review pr 134666` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- postman
+
+Reviewed-by: dbirks <dbirks@users.noreply.github.com>
