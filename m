@@ -1,21 +1,38 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "nikolaiam" <nikolaiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: zoom screen sharing on Gnome wayland
-Date: Tue, 17 Aug 2021 07:42:42 +0000
-Message-ID: <107233.c900070530@nixpkgs.nixlore.dev>
+Date: Wed, 18 Aug 2021 11:55:19 +0000
+Message-ID: <107233.c901051124@nixpkgs.nixlore.dev>
 In-Reply-To: <107233@nixpkgs.nixlore.dev>
 References: <107233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-900070530
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-901051124
+X-GitHub-Login: nikolaiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the error message is gone I don't think modifying the os-release file can have any better effect.
-
-Two tips: 
-
-1. Single window sharing works only with xwayland windows. (you can find them by starting xeyes, when the eyes move the window under the cursor is an xwayland window.) 
-
-2. Zoom has two apparently equivalent executables. I needed to add a second identical wrapper for the binary called "zoom" to consistently have it working.
+Thank you! Now I seem to able to share a window with 
+```nix
+  nixpkgs.overlays = [
+    (self: super:
+    {
+   zoomUsFixed = pkgs.zoom-us.overrideAttrs (old: {
+      postFixup = old.postFixup + ''
+        wrapProgram $out/bin/zoom-us --unset XDG_SESSION_TYPE
+      '';});
+   zoom = pkgs.zoom-us.overrideAttrs (old: {
+      postFixup = old.postFixup + ''
+        wrapProgram $out/bin/zoom --unset XDG_SESSION_TYPE
+      '';});
+      }
+      )
+  ];
+```
+and 
+```nix
+  environment.systemPackages = with pkgs; [
+    zoom
+  ];
+```
+in my configuration.nix, but the option for sharing the desktop simultaneously disappeared. But at least I now have both options :) Thank you!
