@@ -1,59 +1,37 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linux-kernels: fix missing linux-hardened kernels
-Date: Wed, 18 Aug 2021 01:54:18 +0000
-Message-ID: <134594.patch.3af43aa8792e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] all-packages: fix eval
+Date: Wed, 18 Aug 2021 01:54:19 +0000
+Message-ID: <134594.patch.8097f2e12126@nixpkgs.nixlore.dev>
 In-Reply-To: <134594@nixpkgs.nixlore.dev>
 References: <134594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134594/commits/3af43aa8792e654f77f3e63749a6d0f5b948fb70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134594/commits/8097f2e121262f03a8188feeef0e96d68d977f97
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-due to merge conflict
+due to aliased hardened kernels
 ---
- pkgs/top-level/linux-kernels.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 85929255b186..2bae5140b14e 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -189,6 +189,13 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4161e8ee25c3..36aa12b7eb69 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21141,10 +21141,10 @@ with pkgs;
+   linux_4_14_hardened = linuxPackages_4_14_hardened.kernel;
+   linuxPackages_4_19_hardened = linuxKernel.packages.linux_4_19_hardened;
+   linux_4_19_hardened = linuxPackages_4_19_hardened.kernel;
+-  linuxPackages_5_4_hardened = linuxKernel.linux_5_4_hardened.linux_latest_hardened;
+-  linux_5_4_hardened = linuxPackages_5_4_hardened.kernel;
++  linuxPackages_5_4_hardened = linuxKernel.packages.linux_5_4_hardened;
++  linux_5_4_hardened = linuxKernel.kernels.linux_5_4_hardened;
+   linuxPackages_5_10_hardened = linuxKernel.packages.linux_5_10_hardened;
+-  linux_5_10_hardened = linuxPackages_5_10_hardened.kernel;
++  linux_5_10_hardened = linuxKernel.kernels.linux_5_10_hardened;
  
-     linux_latest_libre = deblobKernel packageAliases.linux_latest.kernel;
- 
-+    linux_hardened = hardenedKernelFor packageAliases.linux_default.kernel { };
-+
-+    linux_4_14_hardened = hardenedKernelFor kernels.linux_4_14 { };
-+    linux_4_19_hardened = hardenedKernelFor kernels.linux_4_19 { };
-+    linux_5_4_hardened = hardenedKernelFor kernels.linux_5_4 { };
-+    linux_5_10_hardened = hardenedKernelFor kernels.linux_5_10 { };
-+
-   });
-   /*  Linux kernel modules are inherently tied to a specific kernel.  So
-     rather than provide specific instances of those packages for a
-@@ -417,9 +424,9 @@ let
-   });
- 
-   # Hardened Linux
--  hardenedPackagesFor = kernel': overrides:
-+  hardenedKernelFor = kernel': overrides:
-     let kernel = kernel'.override overrides;
--    in packagesFor (kernel.override {
-+    in kernel.override {
-       structuredExtraConfig = import ../os-specific/linux/kernel/hardened/config.nix {
-         inherit lib;
-         inherit (kernel) version;
-@@ -429,7 +436,8 @@ let
-       ];
-       modDirVersionArg = kernel.modDirVersion + (kernelPatches.hardened.${kernel.meta.branch}).extra;
-       isHardened = true;
--  });
-+  };
-+  hardenedPackagesFor = kernel: overrides: packagesFor (hardenedKernelFor kernel overrides);
- 
-   vanillaPackages = {
-     # recurse to build modules for the kernels
+   # Hardkernel (Odroid) kernels.
+   linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
