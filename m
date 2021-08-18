@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.icecream: 2.1.0 -> 2.1.1
-Date: Wed, 18 Aug 2021 12:16:55 +0000
-Message-ID: <134644.patch.7eb98cf2ff10@nixpkgs.nixlore.dev>
-In-Reply-To: <134644@nixpkgs.nixlore.dev>
-References: <134644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: inherit mkImageMediaOverride
+Date: Wed, 18 Aug 2021 12:21:50 +0000
+Message-ID: <134645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134644/commits/7eb98cf2ff10bc9b71bde3c567176e5734e7105f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134645
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/icecream/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fixup for: https://github.com/NixOS/nixpkgs/pull/132583
 
-diff --git a/pkgs/development/python-modules/icecream/default.nix b/pkgs/development/python-modules/icecream/default.nix
-index b75d0d5d4325..28fed3bcb788 100644
---- a/pkgs/development/python-modules/icecream/default.nix
-+++ b/pkgs/development/python-modules/icecream/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "icecream";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c2e7b74c1c12caa2cfde050f2e636493ee77a9fb4a494b5593418ab359924a24";
-+    sha256 = "47e00e3f4e8477996e7dc420b6fa8ba53f8ced17de65320fedb5b15997b76589";
-   };
- 
-   propagatedBuildInputs = [ asttokens colorama executing pygments ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134645
+base-commit: 4063d283c1aa91503c52f1bb69e75b13660a70f1
