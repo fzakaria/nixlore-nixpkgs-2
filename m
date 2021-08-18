@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] haskellPackages: ghc 8.10.4 -> 8.10.6
-Date: Wed, 18 Aug 2021 08:45:27 +0000
-Message-ID: <134317.c900935101@nixpkgs.nixlore.dev>
-In-Reply-To: <134317@nixpkgs.nixlore.dev>
-References: <134317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.websocket-client: 1.2.0 -> 1.2.1
+Date: Wed, 18 Aug 2021 09:16:33 +0000
+Message-ID: <134216.c900955920@nixpkgs.nixlore.dev>
+In-Reply-To: <134216@nixpkgs.nixlore.dev>
+References: <134216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134317#issuecomment-900935101
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134216#issuecomment-900955920
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No has been happening for a bit, not sure when exactly it started (I guess we would need to do a bisect). I've been meaning to open an issue asking around how harmless this is, but have been too lazy so far.
+Result of `nixpkgs-review pr 134216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- home-assistant
