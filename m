@@ -1,17 +1,27 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bluej: fix gsettings schemas
-Date: Wed, 18 Aug 2021 07:37:41 +0000
-Message-ID: <134523.r732531311@nixpkgs.nixlore.dev>
-In-Reply-To: <134523@nixpkgs.nixlore.dev>
-References: <134523@nixpkgs.nixlore.dev>
+Date: Wed, 18 Aug 2021 07:51:13 +0000
+Message-ID: <134523.rc690991818@nixpkgs.nixlore.dev>
+In-Reply-To: <134523.patch.cc222b4fea66@nixpkgs.nixlore.dev>
+References: <134523@nixpkgs.nixlore.dev> <134523.patch.cc222b4fea66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134523#pullrequestreview-732531311
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134523#discussion_r690991818
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
+> @@ -11,26 +12,52 @@ stdenv.mkDerivation rec {
+> [...]
+> +    mkdir -p "$out"
+> +
+> +    if shopt -q dotglob; then dotglobOpt=$?; else dotglobOpt=$?; fi
+> +    shopt -s dotglob
+> +    for file in usr/*; do
+> +      cp -R "$file" "$out"
+> +    done
+> +    if (( !dotglobOpt )); then shopt -u dotglob; fi
 
-Reviewed-by: bb010g <bb010g@users.noreply.github.com>
+What's your reasoning for making this more complex? I don't see why doing things this way would be better.
