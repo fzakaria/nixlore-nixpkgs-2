@@ -1,73 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.holoviews: 1.14.4 -> 1.14.5
-Date: Wed, 18 Aug 2021 19:55:05 +0000
-Message-ID: <134665.c901388361@nixpkgs.nixlore.dev>
-In-Reply-To: <134665@nixpkgs.nixlore.dev>
-References: <134665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbs2b: support cross-compilation
+Date: Wed, 18 Aug 2021 19:58:13 +0000
+Message-ID: <134701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134665#issuecomment-901388361
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134701
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134665` at c9be54ba run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
 
-- python38Packages.datashader
-- python39Packages.datashader
+###### Motivation for this change
 
-  8 packages built successfully:
+Support cross-compilation for libbs2b, a dependency of gstreamer-bad.
 
-- python38Packages.holoviews
-- python38Packages.hvplot
-- python38Packages.intake
-- python38Packages.nbsmoke
-- python39Packages.holoviews
-- python39Packages.hvplot
-- python39Packages.intake
-- python39Packages.nbsmoke
+prevent undefined reference to rpl_malloc when cross-compiling
 
-  1 suggestion:
+###### Things done
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/holoviews/default.nix:44:0:
-```
-   |
-44 |     description = "Python data analysis and visualization seamless and simple";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 134665` at c9be54ba run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built successfully:
-
-- python38Packages.datashader
-- python38Packages.holoviews
-- python38Packages.hvplot
-- python38Packages.intake
-- python38Packages.nbsmoke
-- python39Packages.datashader
-- python39Packages.holoviews
-- python39Packages.hvplot
-- python39Packages.intake
-- python39Packages.nbsmoke
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/holoviews/default.nix:44:0:
-```
-   |
-44 |     description = "Python data analysis and visualization seamless and simple";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134701
+base-commit: cadf0193ddcc2ac6a3675c7751623aef287a6795
