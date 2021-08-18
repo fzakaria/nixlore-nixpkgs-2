@@ -1,17 +1,31 @@
-From: "dukc" <dukc@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMD random video crash
-Date: Tue, 17 Aug 2021 16:33:00 +0000
-Message-ID: <126771.c900449363@nixpkgs.nixlore.dev>
-In-Reply-To: <126771@nixpkgs.nixlore.dev>
-References: <126771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sgx-sdk: init at 2.14
+Date: Wed, 18 Aug 2021 14:25:28 +0000
+Message-ID: <126990.c901160309@nixpkgs.nixlore.dev>
+In-Reply-To: <126990@nixpkgs.nixlore.dev>
+References: <126990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126771#issuecomment-900449363
-X-GitHub-Login: dukc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126990#issuecomment-901160309
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the help here. I had this same issue, with the difference that it only happened rarely and no garbage fill - just a freeze. I updated and hopefully no more freezes.
+@sbellem I have the build working, here is how it looks like https://github.com/arcz/nixpkgs/blob/sgx-sdk-wip/pkgs/os-specific/linux/sgx-sdk/default.nix. Can you confirm it's working for you?
 
-I was surprised to learn that these proprietary binary blobs are needed to talk to the device, instead of needing just the open-source amdgpu driver. I had thought that if there is any firmware under the driver at all, it would be hardcoded to the device and not updateable by the computer.
+```
+$ nix-build -A sgx-sdk
+$ ll result/sgxsdk/                                                                                                                                                 
+total 40K                                                                                                                                                                                               
+dr-xr-xr-x  3 artur artur 4.0K Dec 31  1969 bin                                                                                                                                                         
+-r--r--r--  1 artur artur 2.8K Dec 31  1969 buildenv.mk
+-r--r--r--  1 artur artur  339 Dec 31  1969 environment
+dr-xr-xr-x  6 artur artur 4.0K Dec 31  1969 include
+dr-xr-xr-x  5 artur artur 4.0K Dec 31  1969 lib64
+dr-xr-xr-x  2 artur artur 4.0K Dec 31  1969 licenses
+dr-xr-xr-x  2 artur artur 4.0K Dec 31  1969 pkgconfig
+dr-xr-xr-x 11 artur artur 4.0K Dec 31  1969 SampleCode
+dr-xr-xr-x  2 artur artur 4.0K Dec 31  1969 sdk_libs
+-r-xr-xr-x  1 artur artur 1.8K Dec 31  1969 uninstall.sh
+```
