@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 7.1.3 -> 7.1.4
-Date: Wed, 18 Aug 2021 22:18:28 +0000
-Message-ID: <134451.merged.1629325108@nixpkgs.nixlore.dev>
-In-Reply-To: <134451@nixpkgs.nixlore.dev>
-References: <134451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
+Date: Wed, 18 Aug 2021 23:01:55 +0000
+Message-ID: <134463.merged.1629327715@nixpkgs.nixlore.dev>
+In-Reply-To: <134463@nixpkgs.nixlore.dev>
+References: <134463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134451
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62c30ef9530ef1b6da1e08c17f4153ad3e6d84bf.
+Merged into master as 221ca6f2ff483d6318094c785e92b45a8b3402a6.
