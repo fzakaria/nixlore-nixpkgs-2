@@ -1,19 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.9438 -> 9.0.9506
-Date: Wed, 18 Aug 2021 23:05:11 +0000
-Message-ID: <134730.r733421473@nixpkgs.nixlore.dev>
-In-Reply-To: <134730@nixpkgs.nixlore.dev>
-References: <134730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyglet: 1.4.2 -> 1.5.19
+Date: Wed, 18 Aug 2021 23:07:35 +0000
+Message-ID: <134735.c901486479@nixpkgs.nixlore.dev>
+In-Reply-To: <134735@nixpkgs.nixlore.dev>
+References: <134735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134730#pullrequestreview-733421473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134735#issuecomment-901486479
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Assume you've tried `xvfb`
