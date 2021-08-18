@@ -1,37 +1,67 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] otpauth: init at 0.3.4
-Date: Wed, 18 Aug 2021 21:22:57 +0000
-Message-ID: <134717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] otpauth: init at 0.3.4
+Date: Wed, 18 Aug 2021 21:22:58 +0000
+Message-ID: <134717.patch.1c654ee011c7@nixpkgs.nixlore.dev>
+In-Reply-To: <134717@nixpkgs.nixlore.dev>
+References: <134717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134717/commits/1c654ee011c7fc6118b77e745ff9dd95adec5f62
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Rafael Fernández López <ereslibre@ereslibre.es>
-
-###### Motivation for this change
-
-Add the [`otpauth`](https://github.com/dim13/otpauth) program that is able to decode Google Authenticator migration data to regular `otpauth` links for importing.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134717
-base-commit: 84de5d7ae2926e7cc8cd753833a8d48868b9160c
+ pkgs/tools/security/otpauth/default.nix | 27 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/security/otpauth/default.nix
+
+diff --git a/pkgs/tools/security/otpauth/default.nix b/pkgs/tools/security/otpauth/default.nix
+new file mode 100644
+index 000000000000..66e6dab56816
+--- /dev/null
++++ b/pkgs/tools/security/otpauth/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++}:
++
++buildGoModule rec {
++  pname = "otpauth";
++  version = "0.3.4";
++
++  src = fetchFromGitHub {
++    owner = "dim13";
++    repo = "otpauth";
++    rev = "v${version}";
++    sha256 = "199kh544kx4cbsczc9anmciczi738gdc5g518ybb05h49vlb51dp";
++  };
++
++  runVend = true;
++  vendorSha256 = "1762cchqydgsf94y05dwxcrajvjr64ayi5xk1svn1xissyc7vgpv";
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Google Authenticator migration decoder";
++    homepage = "https://github.com/dim13/otpauth";
++    license = licenses.isc;
++    maintainers = with maintainers; [ ereslibre ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 02eecacd68ce..4c8e8c152346 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7974,6 +7974,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) IOKit;
+   };
+ 
++  otpauth = callPackage ../tools/security/otpauth { };
++
+   pcsclite = callPackage ../tools/security/pcsclite {
+     inherit (darwin.apple_sdk.frameworks) IOKit;
+   };
