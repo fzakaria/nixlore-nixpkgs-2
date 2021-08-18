@@ -1,16 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 0.50.0 -> 0.51.1
-Date: Wed, 18 Aug 2021 10:00:18 +0000
-Message-ID: <134465.c900984309@nixpkgs.nixlore.dev>
-In-Reply-To: <134465@nixpkgs.nixlore.dev>
-References: <134465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracy: 0.7.7 -> 0.7.8
+Date: Wed, 18 Aug 2021 10:44:40 +0000
+Message-ID: <134532.r732709334@nixpkgs.nixlore.dev>
+In-Reply-To: <134532@nixpkgs.nixlore.dev>
+References: <134532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134465#issuecomment-900984309
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134532#pullrequestreview-732709334
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-@ofborg build buf
+Approved.
+
+Reviewed-by: nagisa <nagisa@users.noreply.github.com>
