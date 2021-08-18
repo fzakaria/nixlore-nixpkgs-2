@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
-Date: Wed, 18 Aug 2021 17:29:34 +0000
-Message-ID: <134463.c901297031@nixpkgs.nixlore.dev>
-In-Reply-To: <134463@nixpkgs.nixlore.dev>
-References: <134463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CHICKEN docs and updates
+Date: Wed, 18 Aug 2021 18:07:57 +0000
+Message-ID: <134514.rc691490758@nixpkgs.nixlore.dev>
+In-Reply-To: <134514.patch.5bbb538e7261@nixpkgs.nixlore.dev>
+References: <134514@nixpkgs.nixlore.dev> <134514.patch.5bbb538e7261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#issuecomment-901297031
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134514#discussion_r691490758
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK fixed the issue. The derivation to check is `pkgsStatic.muslCross` (which is separate for stupid reasons; hope to finally get rid of that with #132343). Comparing it with `nix-diff` we see that since `stdenvNoCC` and `crossLibcStdenv` now pick up the overrides from `stdenv`, which means that Musl no longer was building the dynamic linker, which meant that the on-the-fly compilation of `iconv` was failing.
+> diff --git a/doc/languages-frameworks/chicken.section.md b/doc/languages-frameworks/chicken.section.md
+> @@ -0,0 +1,42 @@
+> +# CHICKEN {#sec-chicken}
 
-No, I am not sure why we want the dynamic build of Musl, but I didn't want to make a big behavioral change like that, so I just added `dontAddStaticConfigureFlags = true` instead.
+I'd say let's make this a scheme section and chicken a subsection of it, then we can add guile later and it's a bit more discoverable (and it's easy to see for users which scheme implementations we have etc.).
