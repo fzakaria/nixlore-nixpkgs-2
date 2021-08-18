@@ -1,46 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_zen: add update script
-Date: Wed, 18 Aug 2021 20:25:43 +0000
-Message-ID: <134708.patch.e4db1c884712@nixpkgs.nixlore.dev>
-In-Reply-To: <134708@nixpkgs.nixlore.dev>
-References: <134708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nplusone: fix build
+Date: Wed, 18 Aug 2021 20:35:29 +0000
+Message-ID: <134709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134708/commits/e4db1c88471229f71aa529ff388e490e087f2cfe
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134709
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/update-zen.sh | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
- create mode 100755 pkgs/os-specific/linux/kernel/update-zen.sh
+###### Motivation for this change
+Fix build
 
-diff --git a/pkgs/os-specific/linux/kernel/update-zen.sh b/pkgs/os-specific/linux/kernel/update-zen.sh
-new file mode 100755
-index 000000000000..1532d7be02b3
---- /dev/null
-+++ b/pkgs/os-specific/linux/kernel/update-zen.sh
-@@ -0,0 +1,21 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -I nixpkgs=../../../.. -i bash -p nix-prefetch git gnused gnugrep nix curl
-+set -euo pipefail -x
-+
-+nixpkgs="$(git rev-parse --show-toplevel)"
-+old=$(nix-instantiate --eval -A linuxPackages_zen.kernel.modDirVersion "$nixpkgs")
-+old="${old%\"}"
-+old="${old#\"}"
-+new=$(curl https://github.com/zen-kernel/zen-kernel/releases.atom | grep -m1 -o -E '[0-9.]+-zen[0-9]+')
-+if [[ "$new" == "$old" ]]; then
-+    echo "already up-to-date"
-+    exit 0
-+fi
-+
-+path="$nixpkgs/pkgs/os-specific/linux/kernel/linux-zen.nix"
-+
-+sed -i -e "s!modDirVersion = \".*\"!modDirVersion = \"${new}\"!" "$path"
-+checksum=$(nix-prefetch "(import ${nixpkgs} {}).linuxPackages_zen.kernel")
-+sed -i -e "s!sha256 = \".*\"!sha256 = \"${checksum}\"!" "$path"
-+
-+git commit -m "linux_zen: ${old} -> ${new}" $path
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134709
+base-commit: 7c38b03f742a657bf38e9579adeb608fc7cc5f1a
