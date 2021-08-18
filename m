@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.falcon: 2.0.0 -> 3.0.1
-Date: Wed, 18 Aug 2021 09:35:02 +0000
-Message-ID: <134628.patch.f7d77f85fd2c@nixpkgs.nixlore.dev>
-In-Reply-To: <134628@nixpkgs.nixlore.dev>
-References: <134628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-gammu: 3.2.2 -> 3.2.3
+Date: Wed, 18 Aug 2021 09:37:36 +0000
+Message-ID: <134629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134628/commits/f7d77f85fd2c114ebfb56a75f41b662b0c9cda77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134629
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/falcon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 3.2.3
 
-diff --git a/pkgs/development/python-modules/falcon/default.nix b/pkgs/development/python-modules/falcon/default.nix
-index eb6cbfa242e1..89a09a9fd3e2 100644
---- a/pkgs/development/python-modules/falcon/default.nix
-+++ b/pkgs/development/python-modules/falcon/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "falcon";
--  version = "2.0.0";
-+  version = "3.0.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "eea593cf466b9c126ce667f6d30503624ef24459f118c75594a69353b6c3d5fc";
-+    sha256 = "c41d84db325881a870e8b7129d5ecfd972fa4323cf77b7119a1d2a21966ee681";
-   };
- 
-   checkInputs = [coverage ddt nose pyyaml requests testtools];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134629
+base-commit: a91979ad09d72a8d4d1446213f9ce72dc489c291
