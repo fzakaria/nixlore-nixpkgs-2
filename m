@@ -1,20 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] collectd: clean up building with custom plugins
-Date: Wed, 18 Aug 2021 14:16:58 +0000
-Message-ID: <134352.c901153509@nixpkgs.nixlore.dev>
-In-Reply-To: <134352@nixpkgs.nixlore.dev>
-References: <134352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/smartdns: rewrite and simplify the systemd service
+Date: Wed, 18 Aug 2021 16:24:55 +0000
+Message-ID: <134305.c901253014@nixpkgs.nixlore.dev>
+In-Reply-To: <134305@nixpkgs.nixlore.dev>
+References: <134305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134352#issuecomment-901153509
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134305#issuecomment-901253014
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134352` at 3f722742 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> My guess is they are trying to be compatible with older init systems
 
-  2 packages built successfully:
-
-- collectd
-- collectd-data
+The `systemd` unit stands on its own, of course, so you might consider asking the question upstream. It seems like a good change that other distros that use `systemd` could benefit from.
