@@ -1,99 +1,82 @@
 From: "Mihai Fufezan" <fufexan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ocamlPackages.noise: init at 0.2.0
-Date: Wed, 18 Aug 2021 13:44:37 +0000
-Message-ID: <134657.patch.09c67b7232a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ocamlPackages.rfc7748: init at 1.0
+Date: Wed, 18 Aug 2021 13:44:38 +0000
+Message-ID: <134657.patch.2cf8eca5e0b6@nixpkgs.nixlore.dev>
 In-Reply-To: <134657@nixpkgs.nixlore.dev>
 References: <134657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134657/commits/09c67b7232a8bfce94c6dcd429b686f9e84f22e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134657/commits/2cf8eca5e0b6dc2d4a2320f8cc02d2e0b88c4e51
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/noise/default.nix           | 60 +++++++++++++++++++
+ .../ocaml-modules/rfc7748/default.nix         | 43 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/noise/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/rfc7748/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/noise/default.nix b/pkgs/development/ocaml-modules/noise/default.nix
+diff --git a/pkgs/development/ocaml-modules/rfc7748/default.nix b/pkgs/development/ocaml-modules/rfc7748/default.nix
 new file mode 100644
-index 000000000000..59ca274c88dc
+index 000000000000..40356ec9aa5f
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/noise/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/ocaml-modules/rfc7748/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildDunePackage
-+, fetchurl
++, fetchFromGitHub
++, ocaml
 +
-+, callipyge
-+, chacha
-+, digestif
-+, hex
-+, lwt
-+, lwt_ppx
-+, nocrypto
 +, ounit
-+, ppxlib
-+, ppx_let
-+, ppx_deriving
-+, ppx_deriving_yojson
++, zarith
 +}:
 +
 +buildDunePackage rec {
-+  pname = "noise";
-+  version = "0.2.0";
++  pname = "rfc7748";
++  version = "1.0";
 +
-+  src = fetchurl {
-+    url = "https://github.com/emillon/ocaml-noise/releases/download/v${version}/${pname}-v${version}.tbz";
-+    sha256 = "sha256-fe3pT7fsuF2hCvXpInsRg6OvARs/eAh1Un454s1osDs=";
++  src = fetchFromGitHub {
++    owner = "burgerdev";
++    repo = "ocaml-rfc7748";
++    rev = "v${version}";
++    sha256 = "sha256-mgZooyfxrKBVQFn01B8PULmFUW9Zq5HJfgHCSJSkJo4=";
 +  };
 +
 +  useDune2 = true;
 +
-+  minimumOCamlVersion = "4.04";
++  minimumOCamlVersion = "4.05";
 +
-+  nativeBuildInputs = [
-+    ppxlib
-+    ppx_deriving
-+    ppx_let
-+  ];
++  propagatedBuildInputs = [ zarith ];
 +
-+  propagatedBuildInputs = [
-+    callipyge
-+    chacha
-+    digestif
-+    hex
-+    nocrypto
-+  ];
-+
-+  doCheck = true;
-+  checkInputs = [
-+    lwt
-+    lwt_ppx
-+    ounit
-+    ppx_deriving_yojson
-+  ];
++  # the tests fail for 4.05
++  doCheck = lib.versionAtLeast ocaml.version "4.06";
++  checkInputs = [ ounit ];
 +
 +  meta = {
-+    homepage = "https://github.com/emillon/ocaml-noise";
-+    description = "OCaml implementation of the Noise Protocol Framework";
++    homepage = "https://github.com/burgerdev/ocaml-rfc7748";
++    description = "Elliptic Curve Diffie-Hellman on Edwards Curves (X25519, X448)";
++    longDescription = ''
++      This library implements the ECDH functions 'X25519' and 'X448' as specified
++      in RFC 7748, 'Elliptic curves for security'. In the spirit of the original
++      publications, the public API is kept as simple as possible to make it easy
++      to use and hard to misuse.
++    '';
 +    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ fufexan ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 8fde92aa307c..d160ab6168d9 100644
+index d160ab6168d9..f65efce41556 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -808,6 +808,8 @@ let
+@@ -1178,6 +1178,8 @@ let
  
-     nocrypto =  callPackage ../development/ocaml-modules/nocrypto { };
+     reason-native = lib.recurseIntoAttrs (callPackage ../development/ocaml-modules/reason-native { });
  
-+    noise = callPackage ../development/ocaml-modules/noise { };
++    rfc7748 = callPackage ../development/ocaml-modules/rfc7748 { };
 +
-     nonstd =  callPackage ../development/ocaml-modules/nonstd { };
+     ezresto = callPackage ../development/ocaml-modules/resto/ezresto.nix { };
+     ezresto-directory = callPackage ../development/ocaml-modules/resto/ezresto-directory.nix { };
  
-     notty = callPackage ../development/ocaml-modules/notty { };
