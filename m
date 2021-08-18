@@ -1,34 +1,47 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firmwareLinuxNonfree: 2021-07-16 -> 2021-08-18
-Date: Wed, 18 Aug 2021 12:30:26 +0000
-Message-ID: <134648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firmwareLinuxNonfree: 2021-07-16 -> 2021-08-18
+Date: Wed, 18 Aug 2021 12:30:27 +0000
+Message-ID: <134648.patch.3239c7bc8dab@nixpkgs.nixlore.dev>
+In-Reply-To: <134648@nixpkgs.nixlore.dev>
+References: <134648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134648/commits/3239c7bc8dababb8583b2d1f0eb801d82ff1064e
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-firmware updates
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134648
-base-commit: 4063d283c1aa91503c52f1bb69e75b13660a70f1
+ .../linux/firmware/firmware-linux-nonfree/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+index 4293f53e47d1..1ae8ed3ec773 100644
+--- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
++++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "firmware-linux-nonfree";
+-  version = "2021-07-16";
++  version = "2021-08-18";
+ 
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
+-    rev = "refs/tags/" + lib.replaceStrings ["-"] [""] version;
+-    sha256 = "185pnaqf2qmhbcdvvldmbar09zgaxhh3h8x9bxn6079bcdpaskn6";
++    rev = "refs/tags/" + lib.replaceStrings [ "-" ] [ "" ] version;
++    sha256 = "sha256-RLPTbH2quBqCF3fi70GtOE0i3lEdaL5xo67xk8gbYMo=";
+   };
+ 
+   installFlags = [ "DESTDIR=$(out)" ];
+@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   outputHashMode = "recursive";
+   outputHashAlgo = "sha256";
+-  outputHash = "0g470hj2ylpviijfpjqzsndn2k8kkscj27wqwk51xlk8cr3mrahb";
++  outputHash = "sha256-0ZNgRGImh6sqln7bNP0a0lbSPEp7GwVoIuuOxW2Y9OM=";
+ 
+   meta = with lib; {
+     description = "Binary firmware collection packaged by kernel.org";
