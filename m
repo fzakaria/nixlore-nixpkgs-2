@@ -1,19 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonobuoy: 0.50.0 -> 0.53.2
-Date: Wed, 18 Aug 2021 22:18:16 +0000
-Message-ID: <134729.c901466455@nixpkgs.nixlore.dev>
-In-Reply-To: <134729@nixpkgs.nixlore.dev>
-References: <134729@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mpvScripts.mpv-playlistmanager_unstable-2021-03?= =?utf-8?q?-09_=E2=86=92_unstable-2021-08-17?=
+Date: Wed, 18 Aug 2021 22:20:59 +0000
+Message-ID: <134722.merged.1629325259@nixpkgs.nixlore.dev>
+In-Reply-To: <134722@nixpkgs.nixlore.dev>
+References: <134722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134729#issuecomment-901466455
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134722
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134729` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- sonobuoy
+Merged into master as 60d3422336e22ef7016ecbed4a9a9b3610768d3e.
