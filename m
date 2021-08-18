@@ -1,36 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pytest-qt: 3.3.0 -> 4.0.2
-Date: Wed, 18 Aug 2021 19:08:26 +0000
-Message-ID: <134693.patch.beddf21f5d3c@nixpkgs.nixlore.dev>
-In-Reply-To: <134693@nixpkgs.nixlore.dev>
-References: <134693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openapi-core: add missing mock dependency
+Date: Wed, 18 Aug 2021 19:11:50 +0000
+Message-ID: <134691.c901362620@nixpkgs.nixlore.dev>
+In-Reply-To: <134691@nixpkgs.nixlore.dev>
+References: <134691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134693/commits/beddf21f5d3cad13888739919d32d3175d4099e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134691#issuecomment-901362620
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 134691` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pytest-qt/default.nix b/pkgs/development/python-modules/pytest-qt/default.nix
-index 4add58efbca3..23942b522358 100644
---- a/pkgs/development/python-modules/pytest-qt/default.nix
-+++ b/pkgs/development/python-modules/pytest-qt/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-qt";
--  version = "3.3.0";
-+  version = "4.0.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "714b0bf86c5313413f2d300ac613515db3a1aef595051ab8ba2ffe619dbe8925";
-+    sha256 = "dfc5240dec7eb43b76bcb5f9a87eecae6ef83592af49f3af5f1d5d093acaa93e";
-   };
- 
-   nativeBuildInputs = [
+  8 packages built:
+
+- python38Packages.jupyterlab
+- python38Packages.jupyterlab_server
+- python38Packages.jupytext
+- python38Packages.openapi-core
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.openapi-core
