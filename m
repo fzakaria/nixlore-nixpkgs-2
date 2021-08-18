@@ -1,39 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 1.20.4 -> 2021.8.0
-Date: Wed, 18 Aug 2021 12:27:00 +0000
-Message-ID: <134647.patch.e46317b5f2bc@nixpkgs.nixlore.dev>
-In-Reply-To: <134647@nixpkgs.nixlore.dev>
-References: <134647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firmwareLinuxNonfree: 2021-07-16 -> 2021-08-18
+Date: Wed, 18 Aug 2021 12:30:26 +0000
+Message-ID: <134648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134647/commits/e46317b5f2bc2c9233903f6ec91b780ee53422e6
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134648
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esphome/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+firmware updates
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index feeb7ad7583b..112841c0260b 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -16,13 +16,13 @@ let
- in
- with python.pkgs; buildPythonApplication rec {
-   pname = "esphome";
--  version = "1.20.4";
-+  version = "2021.8.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-Z2/7J8F9o+ZY+7Q9bpAT79yHqUFyJu9usu4XI4PhpCI=";
-+    rev = version;
-+    sha256 = "sha256-yVqma5WRQTt5Vq7poqHexASc59xthYaNcz/kkefC7qI=";
-   };
- 
-   patches = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134648
+base-commit: 4063d283c1aa91503c52f1bb69e75b13660a70f1
