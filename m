@@ -1,12 +1,12 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] palemoon: 29.3.0 -> 29.4.0
-Date: Wed, 18 Aug 2021 01:39:36 +0000
-Message-ID: <134591.patch.aa08cc4290ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] palemoon: 29.4.0 -> 29.4.0.1
+Date: Wed, 18 Aug 2021 01:39:37 +0000
+Message-ID: <134591.patch.1875fba4c4fe@nixpkgs.nixlore.dev>
 In-Reply-To: <134591@nixpkgs.nixlore.dev>
 References: <134591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134591/commits/aa08cc4290ceb23e21a3d40168e719c9e9dd99e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134591/commits/1875fba4c4fefdc0f283c53d42c817a969133679
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index 2cd3ee11d277..bd33624cb340 100644
+index bd33624cb340..70adae5d09a5 100644
 --- a/pkgs/applications/networking/browsers/palemoon/default.nix
 +++ b/pkgs/applications/networking/browsers/palemoon/default.nix
 @@ -52,14 +52,14 @@ let
  in
  stdenv.mkDerivation rec {
    pname = "palemoon";
--  version = "29.3.0";
-+  version = "29.4.0";
+-  version = "29.4.0";
++  version = "29.4.0.1";
  
    src = fetchFromGitHub {
      githubBase = "repo.palemoon.org";
      owner = "MoonchildProductions";
      repo = "Pale-Moon";
      rev = "${version}_Release";
--    sha256 = "1q0w1ffmdfk22df4p2ks4n55zmz44ir8fbcdn5a5h4ihy73nf6xp";
-+    sha256 = "0hm96n73d446hx4mfsav24mlm6l7fa0dx7br2s1kqcabswh8rk5g";
+-    sha256 = "0hm96n73d446hx4mfsav24mlm6l7fa0dx7br2s1kqcabswh8rk5g";
++    sha256 = "1qzsryhlxvh9xx9j7s4dmxv575z13wdx8iigj8r0pdmg5kx6rpkb";
      fetchSubmodules = true;
    };
  
