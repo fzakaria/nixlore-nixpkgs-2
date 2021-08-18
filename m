@@ -1,35 +1,43 @@
-From: "lelongg" <lelongg@users.noreply.github.com>
+From: =?utf-8?q?G=C3=A9rald_Lelong?= <lelong.gerald@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt5.qtserialbus: 5.15
-Date: Wed, 18 Aug 2021 20:48:24 +0000
-Message-ID: <134711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt5.qtserialbus: 5.14, 5.15
+Date: Wed, 18 Aug 2021 20:48:25 +0000
+Message-ID: <134711.patch.10375f0a7d98@nixpkgs.nixlore.dev>
+In-Reply-To: <134711@nixpkgs.nixlore.dev>
+References: <134711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134711/commits/10375f0a7d98a84821cf5f4659f2b52215f42bc3
 X-GitHub-Login: lelongg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-qtserialbus module is enabled for qt5.12 but not for 5.15 yet
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134711
-base-commit: 7c38b03f742a657bf38e9579adeb608fc7cc5f1a
+ pkgs/development/libraries/qt-5/5.14/default.nix | 1 +
+ pkgs/development/libraries/qt-5/5.15/default.nix | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
+index 45cf6209ea08..0096e8111676 100644
+--- a/pkgs/development/libraries/qt-5/5.14/default.nix
++++ b/pkgs/development/libraries/qt-5/5.14/default.nix
+@@ -170,6 +170,7 @@ let
+       qtquickcontrols2 = callPackage ../modules/qtquickcontrols2.nix {};
+       qtscript = callPackage ../modules/qtscript.nix {};
+       qtsensors = callPackage ../modules/qtsensors.nix {};
++      qtserialbus = callPackage ../modules/qtserialbus.nix {};
+       qtserialport = callPackage ../modules/qtserialport.nix {};
+       qtspeech = callPackage ../modules/qtspeech.nix {};
+       qtsvg = callPackage ../modules/qtsvg.nix {};
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index f969254b5952..44329f4461cf 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -194,6 +194,7 @@ let
+       qtquickcontrols2 = callPackage ../modules/qtquickcontrols2.nix {};
+       qtscript = callPackage ../modules/qtscript.nix {};
+       qtsensors = callPackage ../modules/qtsensors.nix {};
++      qtserialbus = callPackage ../modules/qtserialbus.nix {};
+       qtserialport = callPackage ../modules/qtserialport.nix {};
+       qtspeech = callPackage ../modules/qtspeech.nix {};
+       qtsvg = callPackage ../modules/qtsvg.nix {};
