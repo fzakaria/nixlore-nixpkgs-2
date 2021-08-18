@@ -1,23 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Stdenv setup test
-Date: Wed, 18 Aug 2021 15:52:31 +0000
-Message-ID: <132490.rc691385915@nixpkgs.nixlore.dev>
-In-Reply-To: <132490.rc691145436@nixpkgs.nixlore.dev>
-References: <132490@nixpkgs.nixlore.dev> <132490.rc691145436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourseAllPlugins: init discourse-ldap-auth
+Date: Wed, 18 Aug 2021 17:15:01 +0000
+Message-ID: <132475.c901287125@nixpkgs.nixlore.dev>
+In-Reply-To: <132475@nixpkgs.nixlore.dev>
+References: <132475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132490#discussion_r691385915
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132475#issuecomment-901287125
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/move-docs.sh b/pkgs/build-support/setup-hooks/move-docs.sh
-> @@ -6,7 +6,7 @@ preFixupHooks+=(_moveToShare)
->  
->  _moveToShare() {
->      forceShare=${forceShare:=man doc info}
-> -    if [ -z "$forceShare" -o -z "$out" ]; then return; fi
-> +    if [[ -z "$forceShare" || -z "$out" ]]; then return; fi
-
-You're right here, I've tested everything I could think of, and there is no way (that I could think of) that forceShare could be empty. Let me simplify that condition (I'll do it in the original PR).
+@talyz Thank you! I rebased and it does indeed work without the patch. I also was able to run `nix-build -A discourseAllPlugins.tests` and they passed.
