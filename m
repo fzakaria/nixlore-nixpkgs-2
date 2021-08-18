@@ -1,29 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-appservice-irc: add update script
-Date: Wed, 18 Aug 2021 15:32:50 +0000
-Message-ID: <134538.rc691359629@nixpkgs.nixlore.dev>
-In-Reply-To: <134538.patch.df7232c70587@nixpkgs.nixlore.dev>
-References: <134538@nixpkgs.nixlore.dev> <134538.patch.df7232c70587@nixpkgs.nixlore.dev>
+Date: Wed, 18 Aug 2021 15:33:24 +0000
+Message-ID: <134538.c901214521@nixpkgs.nixlore.dev>
+In-Reply-To: <134538@nixpkgs.nixlore.dev>
+References: <134538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134538#discussion_r691359629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134538#issuecomment-901214521
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh b/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +echo "matrix-appservice-irc: $CURRENT_VERSION -> $TARGET_VERSION"
-> +
-> +cat << EOF > package.json
-> +[
-> +    {"matrix-appservice-irc": "git+https://github.com/matrix-org/matrix-appservice-irc.git#$TARGET_VERSION" }
-> +]
-> +EOF
-
-```suggestion
-sed -i "s/#$CURRENT_VERSION/#$TARGET_VERSION/" package.json
-```
+Some idea/alternatives probably worth considering.
