@@ -1,35 +1,33 @@
-From: "Diego Rodriguez" <diego@noteable.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform_1_0: 1.0.4 -> 1.0.5 #
-Date: Wed, 18 Aug 2021 20:23:26 +0000
-Message-ID: <134707.patch.5a2fd6694891@nixpkgs.nixlore.dev>
-In-Reply-To: <134707@nixpkgs.nixlore.dev>
-References: <134707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages_zen: 5.13.9-zen1 -> 5.13.10-zen1
+Date: Wed, 18 Aug 2021 20:25:41 +0000
+Message-ID: <134708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134707/commits/5a2fd66948917c155a565a6d58bafbf055b1e990
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134708
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terraform/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 9bc10753a852..e230313f0507 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -195,9 +195,9 @@ rec {
-   };
- 
-   terraform_1_0 = mkTerraform {
--    version = "1.0.4";
--    sha256 = "09g0ln247scv8mj40gxhkij0li62v0rjm2bsgmvl953aj7g3dlh1";
--    vendorSha256 = "07pzqvf9lwgc1fadmyam5hn7arlvzrjsplls445738jpn61854gg";
-+    version = "1.0.5";
-+    sha256 = "0nhxrlnwg76iiqs9hj6ls54176df78ys3356nxmd9ip8jx9ix47v";
-+    vendorSha256 = "08fvp6w8xsv42jjgpr73kyah20g3979rf84ysrq5whvfmrbpzm2f";
-     patches = [ ./provider-path-0_15.patch ];
-     passthru = { inherit plugins; };
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134708
+base-commit: 7c38b03f742a657bf38e9579adeb608fc7cc5f1a
