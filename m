@@ -1,83 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.platformdirs: init at 2.2.0
-Date: Wed, 18 Aug 2021 16:10:44 +0000
-Message-ID: <134667.patch.db20bd963b77@nixpkgs.nixlore.dev>
-In-Reply-To: <134667@nixpkgs.nixlore.dev>
-References: <134667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taplo-cli: add meta.mainProgram
+Date: Wed, 18 Aug 2021 16:18:58 +0000
+Message-ID: <134668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134667/commits/db20bd963b77a53cc22b52fe0b01071ffe747f33
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134668
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/platformdirs/default.nix   | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/platformdirs/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
-new file mode 100644
-index 000000000000..90eb35f993a3
---- /dev/null
-+++ b/pkgs/development/python-modules/platformdirs/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, appdirs
-+, buildPythonPackage
-+, fetchFromGitHub
-+, platformdirs
-+, pytest-mock
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools-scm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "platformdirs";
-+  version = "2.2.0";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = version;
-+    sha256 = "15f08czqfmxy1y947rlrsjs20jgsy2vc1wqhv4b08b3ijxj0jpqh";
-+  };
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  checkInputs = [
-+    appdirs
-+    pytest-mock
-+    pytestCheckHook
-+  ];
-+
-+ pythonImportsCheck = [ "platformdirs" ];
-+
-+  meta = with lib; {
-+    description = "Python module for determining appropriate platform-specific directories";
-+    homepage = "https://platformdirs.readthedocs.io/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f6fe67374fac..c0f333f9fa85 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5480,6 +5480,8 @@ in {
- 
-   plaster-pastedeploy = callPackage ../development/python-modules/plaster-pastedeploy { };
- 
-+  platformdirs = callPackage ../development/python-modules/platformdirs { };
-+
-   playsound = callPackage ../development/python-modules/playsound { };
- 
-   plexapi = callPackage ../development/python-modules/plexapi { };
+fixes `nix run nixpkgs#taplo-cli`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134668
+base-commit: aa045621af26840816c7760f0e0f3d41e91dfaa8
