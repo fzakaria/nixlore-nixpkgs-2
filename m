@@ -1,17 +1,27 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] R: 4.0.4 -> 4.1.0
-Date: Wed, 18 Aug 2021 04:21:24 +0000
-Message-ID: <127798.c900801025@nixpkgs.nixlore.dev>
-In-Reply-To: <127798@nixpkgs.nixlore.dev>
-References: <127798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dmd D compiler update
+Date: Wed, 18 Aug 2021 06:13:14 +0000
+Message-ID: <127932.rc690930325@nixpkgs.nixlore.dev>
+In-Reply-To: <127932.rc681925798@nixpkgs.nixlore.dev>
+References: <127932@nixpkgs.nixlore.dev> <127932.rc681925798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127798#issuecomment-900801025
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127932#discussion_r690930325
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to see this merged, thanks particularly to @collares for bringing in the patches.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4066,7 +4066,19 @@ in
+> [...]
+> +  dmd_2_95 = callPackage ../development/compilers/dmd
+> +  { version = "2.095.1";
+> +    inherit (darwin.apple_sdk.frameworks) Foundation;
+> +  };
+> +  dmd_2_96 = callPackage ../development/compilers/dmd
+> +  { version = "2.096.1";
+> +    inherit (darwin.apple_sdk.frameworks) Foundation;
+> +  };
 
-Bumping the R version got a lot of attention, do people have time and motivation to address some PRs and issues around the r-modules in NixOS?
+I'm not saying that it can't be done. Only pointing at some long-term practical issues.
