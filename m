@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.defcon: 0.8.1 -> 0.9.0
-Date: Wed, 18 Aug 2021 22:48:03 +0000
-Message-ID: <134653.c901478338@nixpkgs.nixlore.dev>
-In-Reply-To: <134653@nixpkgs.nixlore.dev>
-References: <134653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-httpx: 0.12.0 -> 0.12.1
+Date: Wed, 18 Aug 2021 22:55:44 +0000
+Message-ID: <134631.c901481468@nixpkgs.nixlore.dev>
+In-Reply-To: <134631@nixpkgs.nixlore.dev>
+References: <134631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134653#issuecomment-901478338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134631#issuecomment-901481468
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` is happy for me, macos 10.15 & nixos x86_64 (skipped the emoji-compiling-packages)
+`nixpkgs-review` happy, nixos x86_64 (skipping `homeassistant`)
