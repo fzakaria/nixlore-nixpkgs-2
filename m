@@ -1,17 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Kernels 2021-08-18
-Date: Wed, 18 Aug 2021 21:21:51 +0000
-Message-ID: <134692.c901438839@nixpkgs.nixlore.dev>
-In-Reply-To: <134692@nixpkgs.nixlore.dev>
-References: <134692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glew: support cross-compilation
+Date: Wed, 18 Aug 2021 21:22:20 +0000
+Message-ID: <134702.merged.1629321740@nixpkgs.nixlore.dev>
+In-Reply-To: <134702@nixpkgs.nixlore.dev>
+References: <134702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134692#issuecomment-901438839
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134702
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But the problem is that nearly every Linux kernel update includes security fixes and most of those do not have a CVE assigned, so hardened is almost always vulnerable. This is why I have been pushing for hardened 5.13 not to be merged without being separate from normal Linux, so we have at least one kernel that is not constantly vulnerable.
-
-https://security.googleblog.com/2021/08/linux-kernel-security-done-right.html
+Merged into staging as 257bf741251711b80597ad64146b7140de505546.
