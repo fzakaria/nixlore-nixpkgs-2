@@ -1,36 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.zeep: 4.0.0 -> 4.1.0
-Date: Wed, 18 Aug 2021 16:10:42 +0000
-Message-ID: <134667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.zeep: 4.0.0 -> 4.1.0
+Date: Wed, 18 Aug 2021 16:10:43 +0000
+Message-ID: <134667.patch.12558b99db6a@nixpkgs.nixlore.dev>
+In-Reply-To: <134667@nixpkgs.nixlore.dev>
+References: <134667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134667/commits/12558b99db6ae5ded91b9a00bb469ee3149df372
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 4.1.0
-
-Change log: https://github.com/mvantellingen/python-zeep/releases/tag/4.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134667
-base-commit: 12db91216ff1a77e3cbf54dbfeb06281b257d3dd
+ pkgs/development/python-modules/zeep/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zeep/default.nix b/pkgs/development/python-modules/zeep/default.nix
+index 16fb27774631..f88e8bc47420 100644
+--- a/pkgs/development/python-modules/zeep/default.nix
++++ b/pkgs/development/python-modules/zeep/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , aiohttp
+ , aioresponses
+-, appdirs
+ , attrs
+ , buildPythonPackage
+ , cached-property
+@@ -12,6 +11,7 @@
+ , isodate
+ , lxml
+ , mock
++, platformdirs
+ , pretend
+ , pytest-asyncio
+ , pytest-httpx
+@@ -27,28 +27,28 @@
+ 
+ buildPythonPackage rec {
+   pname = "zeep";
+-  version = "4.0.0";
++  version = "4.1.0";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "mvantellingen";
+     repo = "python-zeep";
+     rev = version;
+-    sha256 = "1rwmwk47fxs8dxwv5dr6gbnbiyilznifb47fhbxgzj231w0y82cm";
++    sha256 = "sha256-fJLr2LJpbNQTl183R56G7sJILfm04R39qpJxLogQLoo=";
+   };
+ 
+   propagatedBuildInputs = [
+-    appdirs
+     attrs
+     cached-property
+     defusedxml
+     httpx
+     isodate
+     lxml
++    platformdirs
+     pytz
+     requests
+-    requests-toolbelt
+     requests-file
++    requests-toolbelt
+     xmlsec
+   ];
+ 
+@@ -62,7 +62,6 @@ buildPythonPackage rec {
+     pytest-httpx
+     pytestCheckHook
+     requests-mock
+-    xmlsec
+   ];
+ 
+   preCheck = ''
