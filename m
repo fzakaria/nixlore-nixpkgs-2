@@ -1,15 +1,72 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-backgrounds: stable image paths
-Date: Wed, 18 Aug 2021 03:26:00 +0000
-Message-ID: <134509.c900784167@nixpkgs.nixlore.dev>
-In-Reply-To: <134509@nixpkgs.nixlore.dev>
-References: <134509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.alectryon: patch to fix permission issues
+Date: Wed, 18 Aug 2021 03:27:26 +0000
+Message-ID: <134529.c900784585@nixpkgs.nixlore.dev>
+In-Reply-To: <134529@nixpkgs.nixlore.dev>
+References: <134529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134509#issuecomment-900784167
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134529#issuecomment-900784585
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We also need to make sure that gnome-backgrounds is installed to `environment.systemPackages` (probably should add a comment that the settings depend on it being installed globally next to the line in the NixOS module) and that the directory containing backgrounds is listed in `environment.pathsToLink` (in accordance with https://github.com/NixOS/nixpkgs/issues/47173).
+Result of `nixpkgs-review pr 134529` at 6f31f848 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.alectryon
+- python39Packages.alectryon
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/alectryon/default.nix:13:15:
+```
+   |
+13 |   patches = [ ./c779def3fa268e703d4e0ff8ae0b2981e194b269.patch ];
+   |               ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/alectryon/default.nix:27:0:
+```
+   |
+27 |     description = "A collection of tools for writing technical documents that mix Coq code and prose";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 134529` at 6f31f848 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.alectryon
+- python39Packages.alectryon
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/alectryon/default.nix:13:15:
+```
+   |
+13 |   patches = [ ./c779def3fa268e703d4e0ff8ae0b2981e194b269.patch ];
+   |               ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/alectryon/default.nix:27:0:
+```
+   |
+27 |     description = "A collection of tools for writing technical documents that mix Coq code and prose";
+   | ^
+```
