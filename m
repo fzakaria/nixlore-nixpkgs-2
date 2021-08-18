@@ -1,36 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ansible_2_9: 2.9.24 -> 2.9.25; ansible_2_10: 2.10.12 -> 2.10.13; ansible_2_11: 2.11.3 -> 2.11.4; ansible_2_11.collections: 4.2.0 -> 4.4.0
-Date: Wed, 18 Aug 2021 00:45:51 +0000
-Message-ID: <134581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.ansible-base: 2.10.12 -> 2.10.13
+Date: Wed, 18 Aug 2021 00:45:52 +0000
+Message-ID: <134581.patch.a02ec1002d07@nixpkgs.nixlore.dev>
+In-Reply-To: <134581@nixpkgs.nixlore.dev>
+References: <134581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134581/commits/a02ec1002d077cda0ffb3b063d9ff8e9046c9738
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/ansible/ansible/blob/stable-2.11/changelogs/CHANGELOG-v2.11.rst#v2-11-4
-https://github.com/ansible/ansible/blob/stable-2.10/changelogs/CHANGELOG-v2.10.rst#v2-10-13
-https://github.com/ansible/ansible/blob/stable-2.9/changelogs/CHANGELOG-v2.9.rst#v2-9-25
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134581
-base-commit: a03369bd31682983b3669c88ef975289e9f34411
+ pkgs/development/python-modules/ansible/base.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ansible/base.nix b/pkgs/development/python-modules/ansible/base.nix
+index 0c88c378516e..68063f0d7787 100644
+--- a/pkgs/development/python-modules/ansible/base.nix
++++ b/pkgs/development/python-modules/ansible/base.nix
+@@ -28,11 +28,11 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "ansible-base";
+-  version = "2.10.12";
++  version = "2.10.13";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-qWVW4tI5+Sg+FWVNQMGqhmgqTntD9Qtf8CK8jkK2mHg=";
++    sha256 = "sha256-0sKbGUblrgh4SgdiuMSMMvg15GSNb5l6bCqBt4/0860=";
+   };
+ 
+   # ansible_connection is already wrapped, so don't pass it through
