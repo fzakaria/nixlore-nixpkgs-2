@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Preisschild" <Preisschild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: 91.0 -> 91.0.1
-Date: Wed, 18 Aug 2021 16:52:54 +0000
-Message-ID: <134637.closed.1629305574@nixpkgs.nixlore.dev>
-In-Reply-To: <134637@nixpkgs.nixlore.dev>
-References: <134637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stern: 1.19.0 -> 1.20.0
+Date: Wed, 18 Aug 2021 17:11:52 +0000
+Message-ID: <134595.c901284986@nixpkgs.nixlore.dev>
+In-Reply-To: <134595@nixpkgs.nixlore.dev>
+References: <134595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134637
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134595#issuecomment-901284986
+X-GitHub-Login: Preisschild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+lgtm
