@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osquery: init at 4.9.0
-Date: Wed, 18 Aug 2021 21:33:05 +0000
-Message-ID: <134627.rc691619533@nixpkgs.nixlore.dev>
-In-Reply-To: <134627.patch.a16be86326e2@nixpkgs.nixlore.dev>
-References: <134627@nixpkgs.nixlore.dev> <134627.patch.a16be86326e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.django_redis: 4.12.1 -> 5.0.0
+Date: Wed, 18 Aug 2021 21:38:13 +0000
+Message-ID: <134619.c901447134@nixpkgs.nixlore.dev>
+In-Reply-To: <134619@nixpkgs.nixlore.dev>
+References: <134619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134627#discussion_r691619533
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134619#issuecomment-901447134
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  pname = "osquery";
-> +  version = "4.9.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "facebook";
-> +    repo = pname;
-> +    rev = version;
-> +    fetchSubmodules = true;
-
-Half of those packages are critical and receive somewhat often security fixes and should be used from nixpkgs.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64, but no tests & no `pythonImportsCheck` so :shrug:
