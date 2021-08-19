@@ -1,64 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Use luajit-openresty with Neovim on aarch64-darwin
-Date: Thu, 19 Aug 2021 15:54:39 +0000
-Message-ID: <134791.c902030169@nixpkgs.nixlore.dev>
-In-Reply-To: <134791@nixpkgs.nixlore.dev>
-References: <134791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libreoffice: xdg-open-brief.patch not needed for 7.2
+Date: Thu, 19 Aug 2021 15:57:08 +0000
+Message-ID: <134776.rc692264001@nixpkgs.nixlore.dev>
+In-Reply-To: <134776.rc692009393@nixpkgs.nixlore.dev>
+References: <134776@nixpkgs.nixlore.dev> <134776.rc692009393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134791#issuecomment-902030169
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134776#discussion_r692264001
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134791` at 4d3c205e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+> @@ -92,9 +90,6 @@ in (mkDrv rec {
+>      libs = list:
+>        lib.concatMapStringsSep " " (e: "-L${lib.getLib e}/lib") list;
+>    in ''
+> -    substituteInPlace shell/source/unix/exec/shellexec.cxx \
+> -      --replace /usr/bin/xdg-open ${if kdeIntegration then "kde-open5" else "xdg-open"}
 
-  1 package built successfully:
-
-- luajit_openresty
-
-  1 suggestion:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/interpreters/luajit/default.nix:44:10:
-```
-   |
-44 |   inherit name version;
-   |          ^
-```
-Near pkgs/development/interpreters/luajit/default.nix:44:10:
-```
-   |
-44 |   inherit name version;
-   |          ^
-```
---------
-
-Result of `nixpkgs-review pr 134791` at fb5156c0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- luajit_openresty
-
-  1 suggestion:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/interpreters/luajit/default.nix:44:10:
-```
-   |
-44 |   inherit name version;
-   |          ^
-```
-Near pkgs/development/interpreters/luajit/default.nix:44:10:
-```
-   |
-44 |   inherit name version;
-   |          ^
-```
+Fully dropping this will change behaviour of KDE-integration builds; conditionally replacing `xdg-open` with `kde-open5` should keep it.
