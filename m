@@ -1,34 +1,63 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yarn2nix: replace simple mkDerivation with runCommandLocal
-Date: Thu, 19 Aug 2021 20:50:44 +0000
-Message-ID: <134880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yarn2nix: replace simple mkDerivation with runCommandLocal
+Date: Thu, 19 Aug 2021 20:50:45 +0000
+Message-ID: <134880.patch.317617e52869@nixpkgs.nixlore.dev>
+In-Reply-To: <134880@nixpkgs.nixlore.dev>
+References: <134880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134880/commits/317617e52869cacd847565a032c982ba5da6f24a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134880
-base-commit: 093cf40f3f040f9d6e6f6cc04906f34908bc7777
+ .../yarn2nix-moretea/yarn2nix/default.nix     | 27 ++++++++-----------
+ 1 file changed, 11 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+index 0822e1ee6398..cba0227fd1fa 100644
+--- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
++++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+@@ -4,7 +4,7 @@
+ }:
+ 
+ let
+-  inherit (pkgs) stdenv lib fetchurl linkFarm callPackage git rsync makeWrapper;
++  inherit (pkgs) stdenv lib fetchurl linkFarm callPackage git rsync makeWrapper runCommandLocal;
+ 
+   compose = f: g: x: f (g x);
+   id = x: x;
+@@ -414,21 +414,16 @@ in rec {
+     '';
+   };
+ 
+-  fixup_yarn_lock = stdenv.mkDerivation {
+-    name = "fixup_yarn_lock";
++  fixup_yarn_lock = runCommandLocal "fixup_yarn_lock"
++    {
++      buildInputs = [ nodejs ];
++    } ''
++    mkdir -p $out/lib
++    mkdir -p $out/bin
+ 
+-    buildInputs = [ nodejs ];
++    cp ${./lib/urlToName.js} $out/lib/urlToName.js
++    cp ${./internal/fixup_yarn_lock.js} $out/bin/fixup_yarn_lock
+ 
+-    phases = [ "installPhase" ];
+-
+-    installPhase = ''
+-      mkdir -p $out/lib
+-      mkdir -p $out/bin
+-
+-      cp ${./lib/urlToName.js} $out/lib/urlToName.js
+-      cp ${./internal/fixup_yarn_lock.js} $out/bin/fixup_yarn_lock
+-
+-      patchShebangs $out
+-    '';
+-  };
++    patchShebangs $out
++  '';
+ }
