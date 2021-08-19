@@ -1,33 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Grace is a WYSIWYG 2D plotting tool for the X Window System and M*tif.
-Date: Thu, 19 Aug 2021 17:05:05 +0000
-Message-ID: <134067.rc692325968@nixpkgs.nixlore.dev>
-In-Reply-To: <134067.patch.91a60cfdbf77@nixpkgs.nixlore.dev>
-References: <134067@nixpkgs.nixlore.dev> <134067.patch.91a60cfdbf77@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnunet: use public $TMPDIR
+Date: Thu, 19 Aug 2021 17:28:50 +0000
+Message-ID: <134070.rc692342339@nixpkgs.nixlore.dev>
+In-Reply-To: <134070.patch.59d7d726f11b@nixpkgs.nixlore.dev>
+References: <134070@nixpkgs.nixlore.dev> <134070.patch.59d7d726f11b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134067#discussion_r692325968
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134070#discussion_r692342339
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/grace/default.nix b/pkgs/tools/graphics/grace/default.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/nixos/modules/services/networking/gnunet.nix b/nixos/modules/services/networking/gnunet.nix
+> @@ -148,17 +149,19 @@ in
 > [...]
-> +    ++ lib.optionals stdenv.cc.isClang [ "-Wno-implicit-function-declaration" "-O1" ];
+>  
+> +    environment.etc."gnunet.conf".text = configFile;
 > +
-> +  preConfigure = ''configureFlags="$configureFlags --enable-grace-home=$out"'';
-> +
-> +  configureFlags = [
-> +    "--disable-debug"
-> +    "--with-bundled-t1lib=yes"
-> +  ];
+>      systemd.services.gnunet = {
+>        description = "GNUnet";
+>        after = [ "network.target" ];
+>        wantedBy = [ "multi-user.target" ];
+>        path = [ cfg.package pkgs.miniupnpc ];
 
 ```suggestion
-  configureFlags = [
-    "--disable-debug"
-    "--enable-grace-home=${placeholder "out"}"
-    "--with-bundled-t1lib=yes"
-  ];
+      wantedBy = [ "multi-user.target" ];
+      restartTriggers = [ configFile ];
+      path = [ cfg.package pkgs.miniupnpc ];
 ```
+
+The code in this PR is inadvertently tricky. Changes to your configuration will not impact any running services anymore. Just pop in a `restartTriggers` and you're good to go!
