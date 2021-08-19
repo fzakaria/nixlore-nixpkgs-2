@@ -1,33 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] virtualenv, virtualenv-clone: add top-level attributes
-Date: Thu, 19 Aug 2021 20:48:42 +0000
-Message-ID: <134878.patch.252669adcc51@nixpkgs.nixlore.dev>
-In-Reply-To: <134878@nixpkgs.nixlore.dev>
-References: <134878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] earthly: remove maintainer
+Date: Thu, 19 Aug 2021 20:49:41 +0000
+Message-ID: <134879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134878/commits/252669adcc51651b716c714de25bc162683bf24d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134879
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b72f062a14e8..dbb50ebd6cfb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20609,6 +20609,10 @@ with pkgs;
- 
-   virtlyst = libsForQt5.callPackage ../servers/web-apps/virtlyst { };
- 
-+  virtualenv = with python3Packages; toPythonApplication virtualenv;
-+
-+  virtualenv-clone = with python3Packages; toPythonApplication virtualenv-clone;
-+
-   virtuoso6 = callPackage ../servers/sql/virtuoso/6.x.nix {
-     openssl = openssl_1_0_2;
-   };
+Maintainer seems to be gone from GitHub. Close #131308.
+
+###### Things done
+
+Leave maintainers empty.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134879
+base-commit: aacc11ab04334883d61527831035e574b959eeb3
