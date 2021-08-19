@@ -1,54 +1,34 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python39Packages.stripe: update meta, add imports check, remove unused checkInputs
-Date: Thu, 19 Aug 2021 15:11:32 +0000
-Message-ID: <134814.patch.6282d21790f1@nixpkgs.nixlore.dev>
-In-Reply-To: <134814@nixpkgs.nixlore.dev>
-References: <134814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ftxui: init at unstable-2021-08-13
+Date: Thu, 19 Aug 2021 15:17:48 +0000
+Message-ID: <134815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134814/commits/6282d21790f1ad6d584019042b5d643545f2db99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134815
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stripe/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
+https://github.com/ArthurSonzogni/FTXUI
 
-diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
-index 144be6c554ee..e02da9a07ca5 100644
---- a/pkgs/development/python-modules/stripe/default.nix
-+++ b/pkgs/development/python-modules/stripe/default.nix
-@@ -1,13 +1,9 @@
--{ lib, buildPythonPackage, fetchPypi, requests, pytest, pytest-cov, pytest-mock, pytest-xdist }:
-+{ lib, buildPythonPackage, fetchPypi, requests }:
- 
- buildPythonPackage rec {
-   pname = "stripe";
-   version = "2.60.0";
- 
--  # Tests require network connectivity and there's no easy way to disable
--  # them. ~ C.
--  doCheck = false;
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "8966b7793014380f60c6f121ba333d6f333a55818edaf79c8d70464ce0a7a808";
-@@ -15,11 +11,15 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ requests ];
- 
--  checkInputs = [ pytest pytest-cov pytest-mock pytest-xdist ];
-+  # Tests require network connectivity and there's no easy way to disable them
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "stripe" ];
- 
-   meta = with lib; {
-     description = "Stripe Python bindings";
-     homepage = "https://github.com/stripe/stripe-python";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134815
+base-commit: 14b0f20fa1f56438b74100513c9b1f7c072cf789
