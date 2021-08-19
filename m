@@ -1,29 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycm: clean up checkPhase
-Date: Thu, 19 Aug 2021 11:20:38 +0000
-Message-ID: <134749.c901831722@nixpkgs.nixlore.dev>
-In-Reply-To: <134749@nixpkgs.nixlore.dev>
-References: <134749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libreoffice: xdg-open-brief.patch not needed for 7.2
+Date: Thu, 19 Aug 2021 11:27:37 +0000
+Message-ID: <134776.rc692023839@nixpkgs.nixlore.dev>
+In-Reply-To: <134776.rc692010172@nixpkgs.nixlore.dev>
+References: <134776@nixpkgs.nixlore.dev> <134776.rc692010172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134749#issuecomment-901831722
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134776#discussion_r692023839
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134749` at 18c1b519 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+> @@ -63,8 +63,6 @@ in (mkDrv rec {
+>      "-fno-visibility-inlines-hidden" # https://bugs.documentfoundation.org/show_bug.cgi?id=78174#c10
+>    ];
+>  
+> -  patches = [ ./xdg-open-brief.patch ];
 
-  2 packages built successfully:
+Ah, last Hydra build is still 7.1
 
-- python38Packages.pycm
-- python39Packages.pycm
-
---------
-
-Result of `nixpkgs-review pr 134749` at 18c1b519 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pycm
-- python39Packages.pycm
+But then should this be applied to fresh before updating?
