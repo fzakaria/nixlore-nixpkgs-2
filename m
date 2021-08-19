@@ -1,37 +1,72 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.stevedore: 3.3.0 -> 3.4.0
-Date: Thu, 19 Aug 2021 15:47:42 +0000
-Message-ID: <134822.patch.97c65680ada7@nixpkgs.nixlore.dev>
-In-Reply-To: <134822@nixpkgs.nixlore.dev>
-References: <134822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pynamodb: 5.0.3 -> 5.1.0
+Date: Thu, 19 Aug 2021 15:47:59 +0000
+Message-ID: <134811.c902025411@nixpkgs.nixlore.dev>
+In-Reply-To: <134811@nixpkgs.nixlore.dev>
+References: <134811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134822/commits/97c65680ada754d1d179e833edf1699ffa55a1b0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134811#issuecomment-902025411
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stevedore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 134811` at 76a41d0e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
-index cf1a50c49bef..b8a42db27fd7 100644
---- a/pkgs/development/python-modules/stevedore/default.nix
-+++ b/pkgs/development/python-modules/stevedore/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "stevedore";
--  version = "3.3.0";
-+  version = "3.4.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3a5bbd0652bf552748871eaa73a4a8dc2899786bc497a2aa1fcb4dcdb0debeee";
-+    sha256 = "18aaxj4nrki0bjgzmqxqy20m7763q1xmwishy6biicapgzdqxdar";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built successfully:
+
+- python38Packages.pynamodb
+- python39Packages.pynamodb
+
+  2 suggestions:
+
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/pynamodb/default.nix:25:0:
+```
+   |
+25 |     description = "A Pythonic interface for Amazon’s DynamoDB that supports Python 2 and 3.";
+   | ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/pynamodb/default.nix:24:3:
+```
+   |
+24 |   meta = with lib; {
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 134811` at 76a41d0e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pynamodb
+- python39Packages.pynamodb
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/pynamodb/default.nix:24:3:
+```
+   |
+24 |   meta = with lib; {
+   |   ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/pynamodb/default.nix:25:0:
+```
+   |
+25 |     description = "A Pythonic interface for Amazon’s DynamoDB that supports Python 2 and 3.";
+   | ^
+```
