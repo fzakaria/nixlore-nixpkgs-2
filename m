@@ -1,12 +1,12 @@
 From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] imapsync: 1.727 -> 2.140
-Date: Thu, 19 Aug 2021 00:56:15 +0000
-Message-ID: <128462.rc691700345@nixpkgs.nixlore.dev>
-In-Reply-To: <128462.patch.ce75072b80cf@nixpkgs.nixlore.dev>
-References: <128462@nixpkgs.nixlore.dev> <128462.patch.ce75072b80cf@nixpkgs.nixlore.dev>
+Date: Thu, 19 Aug 2021 00:57:49 +0000
+Message-ID: <128462.rc691700827@nixpkgs.nixlore.dev>
+In-Reply-To: <128462.rc691700345@nixpkgs.nixlore.dev>
+References: <128462@nixpkgs.nixlore.dev> <128462.rc691700345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128462#discussion_r691700345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128462#discussion_r691700827
 X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    patchPhase = ''
 
-```suggestion
-  patchPhase = ''
-    sed -i -e s@/usr@$out@ Makefile
-    sed -i '/PAR::Packer/d' INSTALL.d/prerequisites_imapsync
-    sed -i '/App::cpanminus/d' INSTALL.d/prerequisites_imapsync
-    sed -i '/^test_cpanm$/d' INSTALL.d/prerequisites_imapsync
-  '';
-```
+`PAR::Packer` and `App::cpanminus` are not hard dependencies, `imapsync` works fine without them.
