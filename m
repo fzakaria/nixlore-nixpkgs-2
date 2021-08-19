@@ -1,39 +1,33 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "Victor Nawothnig" <dminuoso+git@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dovecot: Allow any or no protocol
-Date: Thu, 19 Aug 2021 10:13:12 +0000
-Message-ID: <134782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dovecot: Allow any or no protocol
+Date: Thu, 19 Aug 2021 10:13:13 +0000
+Message-ID: <134782.patch.10933c5ccfaf@nixpkgs.nixlore.dev>
+In-Reply-To: <134782@nixpkgs.nixlore.dev>
+References: <134782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134782/commits/10933c5ccfafa8f38bfbe9e3b9b5c856f9b90cbe
 X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien @ajs124 
-
-###### Motivation for this change
-
-If one wants to use Dovecot to provide SASL to an authenticating mail relay, then the user is forced to keep at least IMAP or POP3 protocols enabled, even if that relay does not provide mailbox services.
-
-###### Things done
-
-Removed the assertion that at least IMAP or POP3 be enabled.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134782
-base-commit: 3fbb3d909196317505607d3929077a3d061cee0b
+ nixos/modules/services/mail/dovecot.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+index 1ccfb357750b..bac437c752dc 100644
+--- a/nixos/modules/services/mail/dovecot.nix
++++ b/nixos/modules/services/mail/dovecot.nix
+@@ -467,10 +467,6 @@ in
+     ];
+ 
+     assertions = [
+-      {
+-        assertion = intersectLists cfg.protocols [ "pop3" "imap" ] != [];
+-        message = "dovecot needs at least one of the IMAP or POP3 listeners enabled";
+-      }
+       {
+         assertion = (cfg.sslServerCert == null) == (cfg.sslServerKey == null)
+         && (cfg.sslCACert != null -> !(cfg.sslServerCert == null || cfg.sslServerKey == null));
