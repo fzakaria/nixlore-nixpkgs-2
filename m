@@ -1,67 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cloudsplaining: init at 0.4.5
-Date: Thu, 19 Aug 2021 22:18:32 +0000
-Message-ID: <134893.patch.e0e208254175@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.policy-sentry: init at 0.11.16
+Date: Thu, 19 Aug 2021 22:18:33 +0000
+Message-ID: <134893.patch.c56768da9eeb@nixpkgs.nixlore.dev>
 In-Reply-To: <134893@nixpkgs.nixlore.dev>
 References: <134893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134893/commits/e0e20825417564addcc2ce87b92acad3844a9cc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134893/commits/c56768da9eebcb91ea1fab5529a6be5434506161
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cloudsplaining/default.nix | 55 +++++++++++++++++++
+ .../python-modules/policy-sentry/default.nix  | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/cloudsplaining/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/policy-sentry/default.nix
 
-diff --git a/pkgs/development/python-modules/cloudsplaining/default.nix b/pkgs/development/python-modules/cloudsplaining/default.nix
+diff --git a/pkgs/development/python-modules/policy-sentry/default.nix b/pkgs/development/python-modules/policy-sentry/default.nix
 new file mode 100644
-index 000000000000..d99f66943d96
+index 000000000000..8240e86af2b3
 --- /dev/null
-+++ b/pkgs/development/python-modules/cloudsplaining/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/policy-sentry/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
-+, boto3
-+, botocore
++, beautifulsoup4
 +, buildPythonPackage
-+, cached-property
 +, click
-+, click-option-group
 +, fetchFromGitHub
-+, jinja2
-+, markdown
-+, policy-sentry
 +, pytestCheckHook
 +, pythonOlder
 +, pyyaml
++, requests
 +, schema
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cloudsplaining";
-+  version = "0.4.5";
++  pname = "policy-sentry";
++  version = "0.11.16";
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "salesforce";
-+    repo = pname;
++    repo = "policy_sentry";
 +    rev = version;
-+    sha256 = "0s446jji3c9x1gw0lsb03giir91cnv6dgh4nzxg9mc1rm9wy7gzw";
++    sha256 = "0m3sr1mhnmm22xgd3h9dgkrq20pdghwx505xld4pahj686z4bva2";
 +  };
 +
 +  propagatedBuildInputs = [
-+    boto3
-+    botocore
-+    cached-property
++    beautifulsoup4
 +    click
-+    click-option-group
-+    jinja2
-+    markdown
-+    policy-sentry
++    requests
 +    pyyaml
 +    schema
 +  ];
@@ -70,25 +60,25 @@ index 000000000000..d99f66943d96
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "cloudsplaining" ];
++  pythonImportsCheck = [ "policy_sentry" ];
 +
 +  meta = with lib; {
-+    description = "Python module for AWS IAM security assessment";
-+    homepage = "https://github.com/salesforce/cloudsplaining";
++    description = "Python module for generating IAM least privilege policies";
++    homepage = "https://github.com/salesforce/policy_sentry";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 37ce4b573208..d1650b13e071 100644
+index d1650b13e071..448ab21e250f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1539,6 +1539,8 @@ in {
+@@ -5540,6 +5540,8 @@ in {
  
-   cloudsmith-api = callPackage ../development/python-modules/cloudsmith-api { };
+   polib = callPackage ../development/python-modules/polib { };
  
-+  cloudsplaining = callPackage ../development/python-modules/cloudsplaining { };
++  policy-sentry = callPackage ../development/python-modules/policy-sentry { };
 +
-   clustershell = callPackage ../development/python-modules/clustershell { };
+   policyuniverse = callPackage ../development/python-modules/policyuniverse { };
  
-   clvm = callPackage ../development/python-modules/clvm { };
+   polyline = callPackage ../development/python-modules/polyline { };
