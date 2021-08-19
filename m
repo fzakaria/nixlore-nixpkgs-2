@@ -1,17 +1,24 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matplotlib: 3.4.2 -> 3.4.3
-Date: Thu, 19 Aug 2021 05:54:02 +0000
-Message-ID: <134761.c901631013@nixpkgs.nixlore.dev>
-In-Reply-To: <134761@nixpkgs.nixlore.dev>
-References: <134761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: 2.33-47 -> 2.33-49
+Date: Thu, 19 Aug 2021 05:57:46 +0000
+Message-ID: <134765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134761#issuecomment-901631013
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134765
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should target staging
+###### Motivation for this change
+https://sourceware.org/bugzilla/show_bug.cgi?id=28213
 
-Why staging and not master? My understanding (from https://github.com/NixOS/rfcs/blob/master/rfcs/0026-staging-workflow.md#detailed-design) was that master should be targeted for small changes, and staging should be targeted for changes that result in mass rebuilds.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134765
+base-commit: 9528fbb4835e838db4e5b3c6f4e2b26084c6b591
