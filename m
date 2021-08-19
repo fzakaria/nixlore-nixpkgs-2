@@ -1,15 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] Misc static improvements (mainly ocaml and a regression linked to b0b5ef7286dca098f40f5075175105c3c0dfbe05)
-Date: Thu, 19 Aug 2021 17:23:17 +0000
-Message-ID: <133008.c902102024@nixpkgs.nixlore.dev>
+Date: Thu, 19 Aug 2021 17:34:19 +0000
+Message-ID: <133008.c902108979@nixpkgs.nixlore.dev>
 In-Reply-To: <133008@nixpkgs.nixlore.dev>
 References: <133008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008#issuecomment-902102024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008#issuecomment-902108979
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great!
+Is this tested enough to merge?
