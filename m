@@ -1,40 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spdk: 21.04 -> 21.07
-Date: Thu, 19 Aug 2021 04:01:30 +0000
-Message-ID: <134588.c901590875@nixpkgs.nixlore.dev>
-In-Reply-To: <134588@nixpkgs.nixlore.dev>
-References: <134588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sparse: 0.5.0 -> 0.6.3 and fixes
+Date: Thu, 19 Aug 2021 04:18:56 +0000
+Message-ID: <134638.c901597122@nixpkgs.nixlore.dev>
+In-Reply-To: <134638@nixpkgs.nixlore.dev>
+References: <134638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134588#issuecomment-901590875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134638#issuecomment-901597122
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134588` at ba1dce6a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134638` at ae7645de run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- spdk
+- sparse
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: unused-argument
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-Unused argument: `fetchurl`.
-Near pkgs/development/libraries/spdk/default.nix:2:3:
+llvm is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/tools/analysis/sparse/default.nix:21:3:
 ```
-  |
-2 | , fetchurl
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/development/libraries/spdk/default.nix:4:3:
-```
-  |
-4 | , fetchpatch
-  |   ^
+   |
+21 |   buildInputs = [ gtk3 libxml2 llvm perl sqlite ];
+   |   ^
 ```
