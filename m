@@ -1,27 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: optionally enable sensors and systemd support on Linux
-Date: Thu, 19 Aug 2021 19:40:38 +0000
-Message-ID: <134583.rc692430224@nixpkgs.nixlore.dev>
-In-Reply-To: <134583.rc692371141@nixpkgs.nixlore.dev>
-References: <134583@nixpkgs.nixlore.dev> <134583.rc692371141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfs-tools-ng: 1.1.2 -> 1.1.3
+Date: Thu, 19 Aug 2021 19:46:17 +0000
+Message-ID: <134610.merged.1629402377@nixpkgs.nixlore.dev>
+In-Reply-To: <134610@nixpkgs.nixlore.dev>
+References: <134610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134583#discussion_r692430224
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134610
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
-> @@ -1,7 +1,14 @@
-> [...]
-> +, ncurses
-> +, IOKit
-> +, sensorsSupport ? stdenv.isLinux, lm_sensors
-> +, systemdSupport ? stdenv.isLinux, systemd
->  }:
->  
-> +with lib;
-> +
-
-correct, but off-topic in this pr
+Merged into master as 3861de42892e9a8dcf2145ad896e7548d479755a.
