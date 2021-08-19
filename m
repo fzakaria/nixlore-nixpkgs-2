@@ -1,27 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add OCaml packages
-Date: Thu, 19 Aug 2021 14:29:38 +0000
-Message-ID: <134657.rc692165782@nixpkgs.nixlore.dev>
-In-Reply-To: <134657.r734057785@nixpkgs.nixlore.dev>
-References: <134657@nixpkgs.nixlore.dev> <134657.r734057785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chalice: enable tests
+Date: Thu, 19 Aug 2021 14:31:46 +0000
+Message-ID: <134768.c901965935@nixpkgs.nixlore.dev>
+In-Reply-To: <134768@nixpkgs.nixlore.dev>
+References: <134768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134657#discussion_r692165782
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134768#issuecomment-901965935
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/tweetnacl/default.nix b/pkgs/development/ocaml-modules/tweetnacl/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +, hex
-> +, ocplib-endian
-> +, zarith
-> +}:
-> +
-> +buildDunePackage {
-> +  pname = "tweetnacl";
-> +  version = "unstable-2018-04-24";
+Result of `nixpkgs-review pr 134768` at 08c12556 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is adding a library which has been unmaintained for 3 years and has never been published to OPAM really necessary? 😐
+  2 packages built successfully:
+
+- python38Packages.chalice
+- python39Packages.chalice
+
+--------
+
+Result of `nixpkgs-review pr 134768` at 08c12556 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.chalice
+- python39Packages.chalice
