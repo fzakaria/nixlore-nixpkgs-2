@@ -1,27 +1,21 @@
-From: "feijoas" <feijoas@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Rpiplay
-Date: Tue, 17 Aug 2021 09:00:33 +0000
-Message-ID: <121117.rc690175750@nixpkgs.nixlore.dev>
-In-Reply-To: <121117.rc623530770@nixpkgs.nixlore.dev>
-References: <121117@nixpkgs.nixlore.dev> <121117.rc623530770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
+Date: Thu, 19 Aug 2021 10:00:49 +0000
+Message-ID: <121518.c901780917@nixpkgs.nixlore.dev>
+In-Reply-To: <121518@nixpkgs.nixlore.dev>
+References: <121518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121117#discussion_r690175750
-X-GitHub-Login: feijoas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-901780917
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/rpiplay/default.nix b/pkgs/servers/rpiplay/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    gst_all_1.gst-plugins-base
-> +    gst_all_1.gst-plugins-good
-> +    gst_all_1.gst-plugins-bad
-> +    gst_all_1.gst-plugins-ugly
-> +  ];
-> +
-> +  meta = with lib; {
-> +    inherit (src.meta) homepage;
+**Reminder: Please review!**
 
-done
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
