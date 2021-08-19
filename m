@@ -1,12 +1,12 @@
 From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update earthly maintainer and licenses list
-Date: Thu, 19 Aug 2021 22:17:05 +0000
-Message-ID: <134882.rc692523006@nixpkgs.nixlore.dev>
+Date: Thu, 19 Aug 2021 22:17:33 +0000
+Message-ID: <134882.rc692523191@nixpkgs.nixlore.dev>
 In-Reply-To: <134882.rc692502403@nixpkgs.nixlore.dev>
 References: <134882@nixpkgs.nixlore.dev> <134882.rc692502403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134882#discussion_r692523006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134882#discussion_r692523191
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = with maintainers; [ mdsp ];
 > +    license = with licenses; [ bsl11 mpl20 ];
 
-https://github.com/earthly/earthly says at the end of the README "Earthly is licensed under the Business Source License 1.1. See licenses/BSL for more information."
+https://github.com/earthly/earthly/blob/main/LICENSE does also only mention BSL
