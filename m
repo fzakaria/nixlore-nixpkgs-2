@@ -1,38 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dsmr-parser: 0.29 -> 0.30
-Date: Thu, 19 Aug 2021 07:59:10 +0000
-Message-ID: <134770.patch.3afbd979398a@nixpkgs.nixlore.dev>
-In-Reply-To: <134770@nixpkgs.nixlore.dev>
-References: <134770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_13: 13.1.9 -> 13.2.0
+Date: Thu, 19 Aug 2021 08:02:07 +0000
+Message-ID: <134752.merged.1629360127@nixpkgs.nixlore.dev>
+In-Reply-To: <134752@nixpkgs.nixlore.dev>
+References: <134752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134770/commits/3afbd979398a0d0622d402bd5b20a6d2603a1577
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134752
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dsmr-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dsmr-parser/default.nix b/pkgs/development/python-modules/dsmr-parser/default.nix
-index 155927368eee..1f59c956560e 100644
---- a/pkgs/development/python-modules/dsmr-parser/default.nix
-+++ b/pkgs/development/python-modules/dsmr-parser/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "dsmr-parser";
--  version = "0.29";
-+  version = "0.30";
- 
-   src = fetchFromGitHub {
-     owner = "ndokter";
-     repo = "dsmr_parser";
-     rev = "v${version}";
--    sha256 = "11d6cwmabzc8p6jkqwj72nrj7p6cxbvr0x3jdrxyx6zki8chyw4p";
-+    sha256 = "sha256-3RXku0L/XQFarECxY1LSs2TwSOlJAOiS6yEepHCGL5U=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 12db91216ff1a77e3cbf54dbfeb06281b257d3dd.
