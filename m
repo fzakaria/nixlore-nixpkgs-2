@@ -1,36 +1,86 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linkedin-matrix: init at 0.5.1
-Date: Thu, 19 Aug 2021 15:18:43 +0000
-Message-ID: <134816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linkedin-messaging: init at v0.5.0
+Date: Thu, 19 Aug 2021 15:18:44 +0000
+Message-ID: <134816.patch.0bf9f386055b@nixpkgs.nixlore.dev>
+In-Reply-To: <134816@nixpkgs.nixlore.dev>
+References: <134816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134816/commits/0bf9f386055b72504d660edb6366482475087753
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://gitlab.com/beeper/linkedin/-/releases/v0.5.1
-https://github.com/sumnerevans/linkedin-messaging-api/releases/tag/v0.5.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134816
-base-commit: 7a9682ad1283e41353ef35e93faeb26b4e43104a
+ .../linkedin-messaging/default.nix            | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/linkedin-messaging/default.nix
+
+diff --git a/pkgs/development/python-modules/linkedin-messaging/default.nix b/pkgs/development/python-modules/linkedin-messaging/default.nix
+new file mode 100644
+index 000000000000..f17dfe43106a
+--- /dev/null
++++ b/pkgs/development/python-modules/linkedin-messaging/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, poetry
++, aiohttp
++, beautifulsoup4
++, dataclasses-json
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "linkedin-messaging";
++  version = "0.5.0";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "sumnerevans";
++    repo = "linkedin-messaging-api";
++    rev = "v${version}";
++    sha256 = "sha256-Jjhaua9zUDX+dMaaFNKVf2cojRIfiVjHZvNlmJHw8rc=";
++  };
++
++  nativeBuildInputs = [
++    poetry
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    beautifulsoup4
++    dataclasses-json
++  ];
++
++  postPatch = ''
++    sed -i "/--cov/d" pyproject.toml
++  '';
++
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "linkedin_messaging" ];
++
++  meta = with lib; {
++    description = "An unofficial API for interacting with LinkedIn Messaging.";
++    homepage = "https://github.com/sumnerevans/linkedin-messaging-api";
++    license = licenses.asl20;
++    maintainers = [ maintainers.sumnerevans ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 686dd8c0f363..44e44a5c22c8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4295,6 +4295,8 @@ in {
+ 
+   line_profiler = callPackage ../development/python-modules/line_profiler { };
+ 
++  linkedin-messaging = callPackage ../development/python-modules/linkedin-messaging { };
++
+   linkify-it-py = callPackage ../development/python-modules/linkify-it-py { };
+ 
+   linode-api = callPackage ../development/python-modules/linode-api { };
