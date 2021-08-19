@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python38Packages.pytest-mpl: 0.12 -> 0.13" - mistaken merge
-Date: Thu, 19 Aug 2021 23:16:54 +0000
-Message-ID: <134901.merged.1629415014@nixpkgs.nixlore.dev>
-In-Reply-To: <134901@nixpkgs.nixlore.dev>
-References: <134901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry2nix: 1.17.1 -> 1.19.0
+Date: Thu, 19 Aug 2021 23:22:23 +0000
+Message-ID: <134898.merged.1629415343@nixpkgs.nixlore.dev>
+In-Reply-To: <134898@nixpkgs.nixlore.dev>
+References: <134898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134901
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134898
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a741e3c4c3608059c4794639571e0f0cdb3f8f7.
+Merged into master as 70a8e10541a50943b839ac372ad4bf0f887bb459.
