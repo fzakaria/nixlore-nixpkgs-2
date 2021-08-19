@@ -1,36 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.Wand: 0.6.6 -> 0.6.7
-Date: Thu, 19 Aug 2021 03:02:00 +0000
-Message-ID: <134756.patch.593e31039960@nixpkgs.nixlore.dev>
-In-Reply-To: <134756@nixpkgs.nixlore.dev>
-References: <134756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 91.0 -> 91.0.1 [High security fix]
+Date: Thu, 19 Aug 2021 03:04:44 +0000
+Message-ID: <134744.c901572790@nixpkgs.nixlore.dev>
+In-Reply-To: <134744@nixpkgs.nixlore.dev>
+References: <134744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134756/commits/593e310399603038c433f2ed4388540e683c0eff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134744#issuecomment-901572790
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Wand/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/Wand/default.nix b/pkgs/development/python-modules/Wand/default.nix
-index 4faedcada3b3..7b8ab874ebee 100644
---- a/pkgs/development/python-modules/Wand/default.nix
-+++ b/pkgs/development/python-modules/Wand/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "Wand";
--  version = "0.6.6";
-+  version = "0.6.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "540a2da5fb3ada1f0abf6968e0fa01ca7de6cd517f3be5c52d03a4fc8d54d75e";
-+    sha256 = "ebc01bccc25dba68414ab55b482341f9ad2b197d7f49d5e724f339bbf63fb6db";
-   };
- 
-   postPatch = ''
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-134744-to-release-21.05 origin/release-21.05
+cd .worktree/backport-134744-to-release-21.05
+git checkout -b backport-134744-to-release-21.05
+ancref=$(git merge-base 5dd41287233d2d670645966dce7e1413af291e61 58b1998aa9d8e3705a2925bf2a53c355fffcda08)
+git cherry-pick -x $ancref..58b1998aa9d8e3705a2925bf2a53c355fffcda08
+```
