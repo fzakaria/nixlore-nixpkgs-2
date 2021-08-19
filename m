@@ -1,31 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.hijri-converter: add pythonImportsCheck
-Date: Thu, 19 Aug 2021 22:06:56 +0000
-Message-ID: <134891.patch.80a4a805d49b@nixpkgs.nixlore.dev>
-In-Reply-To: <134891@nixpkgs.nixlore.dev>
-References: <134891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.trimesh: 3.9.20 -> 3.9.28
+Date: Thu, 19 Aug 2021 22:13:25 +0000
+Message-ID: <134817.r734510865@nixpkgs.nixlore.dev>
+In-Reply-To: <134817@nixpkgs.nixlore.dev>
+References: <134817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134891/commits/80a4a805d49b94c1c2d51a8ec7b3ebceb3ccb115
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134817#pullrequestreview-734510865
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hijri-converter/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/hijri-converter/default.nix b/pkgs/development/python-modules/hijri-converter/default.nix
-index ad94eb12c1e8..28ac48b774d3 100644
---- a/pkgs/development/python-modules/hijri-converter/default.nix
-+++ b/pkgs/development/python-modules/hijri-converter/default.nix
-@@ -15,6 +15,8 @@ buildPythonPackage rec {
- 
-   checkInputs = [ pytestCheckHook ];
- 
-+  pythonImportsCheck = [ "hijri_converter" ];
-+
-   meta = with lib; {
-     description = "Accurate Hijri-Gregorian date converter based on the Umm al-Qura calendar";
-     homepage = "https://github.com/dralshehri/hijri-converter";
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
