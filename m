@@ -1,49 +1,33 @@
-From: "amesgen" <amesgen@amesgen.de>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] closurecompiler: 20200719 -> 20210808
-Date: Thu, 19 Aug 2021 10:29:44 +0000
-Message-ID: <134783.patch.c2bc610de008@nixpkgs.nixlore.dev>
-In-Reply-To: <134783@nixpkgs.nixlore.dev>
-References: <134783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iperf2: 2.0.13 -> 2.1.4
+Date: Thu, 19 Aug 2021 10:40:45 +0000
+Message-ID: <134784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134783/commits/c2bc610de00817761a6c7cc85270a9a9f217b847
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134784
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/closure/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
-index b5ac2e187d8c..eb8c898e09ed 100644
---- a/pkgs/development/compilers/closure/default.nix
-+++ b/pkgs/development/compilers/closure/default.nix
-@@ -2,21 +2,21 @@
- 
- stdenv.mkDerivation rec {
-   pname = "closure-compiler";
--  version = "20200719";
-+  version = "20210808";
- 
-   src = fetchurl {
--    url = "https://dl.google.com/closure-compiler/compiler-${version}.tar.gz";
--    sha256 = "18095i98mk5kc1vpaf6gvmvhiyl2x4zrcwd7ix5l98jydldiz7wx";
-+    url = "https://repo1.maven.org/maven2/com/google/javascript/closure-compiler/v${version}/closure-compiler-v${version}.jar";
-+    sha256 = "1cvibvm8l4mp64ml6lpsh3w62bgbr42pi3i7ga8ss0prhr0dsk3y";
-   };
- 
--  sourceRoot = ".";
-+  dontUnpack = true;
- 
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ jre ];
- 
-   installPhase = ''
-     mkdir -p $out/share/java $out/bin
--    cp closure-compiler-v${version}.jar $out/share/java
-+    cp ${src} $out/share/java/closure-compiler-v${version}.jar
-     makeWrapper ${jre}/bin/java $out/bin/closure-compiler \
-       --add-flags "-jar $out/share/java/closure-compiler-v${version}.jar"
-   '';
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134784
+base-commit: f5f977290484d2e94b3566c0d476d1dd10defea8
