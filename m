@@ -1,19 +1,34 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "saffaffi" <saffaffi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Use luajit-openresty with Neovim on aarch64-darwin
-Date: Thu, 19 Aug 2021 13:57:33 +0000
-Message-ID: <134791.r734022126@nixpkgs.nixlore.dev>
-In-Reply-To: <134791@nixpkgs.nixlore.dev>
-References: <134791@nixpkgs.nixlore.dev>
+Subject: sqlx-cli: 0.5.5 -> 0.5.6
+Date: Thu, 19 Aug 2021 13:59:24 +0000
+Message-ID: <134803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134791#pullrequestreview-734022126
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134803
+X-GitHub-Login: saffaffi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Checklist
 
-LGTM if it works, I will try to find some time to test on m1 later
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: sqlx-cli
+
+current version: 0.5.5
+desired version: 0.5.6
+
+###### Notify maintainers
+
+maintainers: @greizgh
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/134803
