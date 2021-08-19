@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cloudsplaining: init at 0.4.5, python3Packages.policy-sentry: init at 0.11.16
-Date: Thu, 19 Aug 2021 22:34:15 +0000
-Message-ID: <134893.c902295893@nixpkgs.nixlore.dev>
-In-Reply-To: <134893@nixpkgs.nixlore.dev>
-References: <134893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jax: init at 0.2.19, jaxlib: init at 0.1.71
+Date: Thu, 19 Aug 2021 22:34:49 +0000
+Message-ID: <134894.c902296110@nixpkgs.nixlore.dev>
+In-Reply-To: <134894@nixpkgs.nixlore.dev>
+References: <134894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134893#issuecomment-902295893
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134894#issuecomment-902296110
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  4 packages built:
-
-- python38Packages.cloudsplaining
-- python38Packages.policy-sentry
-- python39Packages.cloudsplaining
-- python39Packages.policy-sentry
+https://discourse.nixos.org/t/help-packaging-jax/14613/1
