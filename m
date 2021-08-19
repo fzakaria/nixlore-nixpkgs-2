@@ -1,21 +1,15 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: Improve platform checkboxes
-Date: Thu, 19 Aug 2021 13:02:34 +0000
-Message-ID: <133995.rc692088802@nixpkgs.nixlore.dev>
-In-Reply-To: <133995.rc691601098@nixpkgs.nixlore.dev>
-References: <133995@nixpkgs.nixlore.dev> <133995.rc691601098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [21.05] discourse: 2.7.5 -> 2.7.7, plugins and fixes
+Date: Thu, 19 Aug 2021 13:27:08 +0000
+Message-ID: <133624.merged.1629379628@nixpkgs.nixlore.dev>
+In-Reply-To: <133624@nixpkgs.nixlore.dev>
+References: <133624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133995#discussion_r692088802
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133624
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -15,11 +15,12 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
-> 
-> -- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
->  - Built on platform(s)
-
-Assuming this is resolved since it already says that.
+Merged into release-21.05 as a1007637cea374bd1bafd754cfd5388894c49129.
