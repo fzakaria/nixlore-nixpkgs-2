@@ -1,23 +1,15 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks: compress-man-pages.sh: Do not attempt to compress .xz files
-Date: Thu, 19 Aug 2021 21:11:27 +0000
-Message-ID: <134881.rc692490115@nixpkgs.nixlore.dev>
-In-Reply-To: <134881.rc692487509@nixpkgs.nixlore.dev>
-References: <134881@nixpkgs.nixlore.dev> <134881.rc692487509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: remove maintainer
+Date: Thu, 19 Aug 2021 21:14:00 +0000
+Message-ID: <134879.c902251151@nixpkgs.nixlore.dev>
+In-Reply-To: <134879@nixpkgs.nixlore.dev>
+References: <134879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134881#discussion_r692490115
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134879#issuecomment-902251151
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/compress-man-pages.sh b/pkgs/build-support/setup-hooks/compress-man-pages.sh
-> @@ -9,7 +9,7 @@ compressManPages() {
->      echo "gzipping man pages under $dir/share/man/"
->  
->      # Compress all uncompressed manpages.  Don't follow symlinks, etc.
-> -    find "$dir"/share/man/ -type f -a '!' -regex '.*\.\(bz2\|gz\)$' -print0 \
-> +    find "$dir"/share/man/ -type f -a '!' -regex '.*\.\(bz2\|gz\|xz\)$' -print0 \
-
-yes, d'oh.
+Closing this, maintainer is on GitHub with a different user account.
