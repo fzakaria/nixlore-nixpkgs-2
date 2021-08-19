@@ -1,12 +1,12 @@
 From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPlugins.telescope-project-nvim: init at 2021-08-03
-Date: Thu, 19 Aug 2021 04:18:57 +0000
-Message-ID: <134760.patch.08a5803d08bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.kommentary: init at 2021-08-17
+Date: Thu, 19 Aug 2021 04:18:58 +0000
+Message-ID: <134760.patch.75df9a286f50@nixpkgs.nixlore.dev>
 In-Reply-To: <134760@nixpkgs.nixlore.dev>
 References: <134760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134760/commits/08a5803d08bb8880996d69ffaf859a4c83b07fa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134760/commits/75df9a286f50591a0e7cec79a4b3eabd6856ccbf
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index be5a660f3c87..c0881dbd975c 100644
+index c0881dbd975c..0ae421d9310e 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5235,6 +5235,18 @@ final: prev:
-     meta.homepage = "https://github.com/nvim-telescope/telescope-fzy-native.nvim/";
+@@ -2410,6 +2410,18 @@ final: prev:
+     meta.homepage = "https://github.com/JuliaEditorSupport/julia-vim/";
    };
  
-+  telescope-project-nvim = buildVimPluginFrom2Nix {
-+    pname = "telescope-project-nvim";
-+    version = "2021-08-03";
++  kommentary = buildVimPluginFrom2Nix {
++    pname = "kommentary";
++    version = "2021-08-17";
 +    src = fetchFromGitHub {
-+      owner = "nvim-telescope";
-+      repo = "telescope-project.nvim";
-+      rev = "6f63c15efc4994e54c3240db8ed4089c926083d8";
-+      sha256 = "0mda6cak1qqa5h9j5xng8wq81aqfypizmxpfdfqhzjsswwpa9bjy";
++      owner = "b3nj5m1n";
++      repo = "kommentary";
++      rev = "a5d7cd90059ad99b5e80a1d40d655756d86b5dad";
++      sha256 = "1bgi9dzzlw09llyq09jgnyg7n64s1nk5s5knlkhijrhsw0jmxjkk";
 +    };
-+    meta.homepage = "https://github.com/nvim-telescope/telescope-project.nvim/";
++    meta.homepage = "https://github.com/b3nj5m1n/kommentary/";
 +  };
 +
-   telescope-symbols-nvim = buildVimPluginFrom2Nix {
-     pname = "telescope-symbols-nvim";
-     version = "2021-08-07";
+   kotlin-vim = buildVimPluginFrom2Nix {
+     pname = "kotlin-vim";
+     version = "2021-07-03";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 492080a89e69..58ade2779e74 100644
+index 58ade2779e74..0ea67a01e156 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -495,6 +495,7 @@ nvim-telescope/telescope-frecency.nvim
- nvim-telescope/telescope-fzf-native.nvim@main
- nvim-telescope/telescope-fzf-writer.nvim
- nvim-telescope/telescope-fzy-native.nvim
-+nvim-telescope/telescope-project.nvim
- nvim-telescope/telescope-symbols.nvim
- nvim-telescope/telescope-z.nvim@main
- nvim-telescope/telescope.nvim
+@@ -34,6 +34,7 @@ artur-shaik/vim-javacomplete2
+ autozimu/LanguageClient-neovim
+ axelf4/vim-strip-trailing-whitespace
+ ayu-theme/ayu-vim
++b3nj5m1n/kommentary@main
+ bakpakin/fennel.vim
+ bazelbuild/vim-bazel
+ bbchung/clighter8
