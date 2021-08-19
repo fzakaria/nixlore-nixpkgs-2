@@ -1,59 +1,34 @@
-From: "TheK0tYaRa" <TheK0tYaRa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kotatogram-desktop segfault on voice message recording start
-Date: Thu, 19 Aug 2021 00:22:33 +0000
-Message-ID: <134740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: 2021.8.7 -> 2021.8.8
+Date: Thu, 19 Aug 2021 00:30:17 +0000
+Message-ID: <134741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134740
-X-GitHub-Login: TheK0tYaRa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134741
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On voice message recording start within first ~0.2 seconds the application crashes with a segfault.
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. run kotatogram-desktop
-2. try recording an audio message
-3. segfault
+https://github.com/home-assistant/core/releases/tag/2021.8.8
+###### Things done
 
-### Expected behavior
-Voice message being recorded and then sent if the button was left unpressed with a cursor on it
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/27967034/129987426-eb52d91e-3cdf-4abc-b28b-82a555b32b90.png)
-
-### Additional context
-None
-
-### Notify maintainers
-@ilya-fedin 
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/wv1mbc34jaws00lyhgqr6aix5ql0c1r6-bash-interactive-4.4-p23-dev
-copying path '/nix/store/wv1mbc34jaws00lyhgqr6aix5ql0c1r6-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.57, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
- - channels(thek0tyara): `"home-manager"`
- - channels(root): `"nixos-21.11pre308304.4138cbd913f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: unknown
-# a list of nixos modules affected by the problem
-module: unknown
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/134740
+GitHub: https://github.com/NixOS/nixpkgs/pull/134741
+base-commit: 698d7e277bf5061340e1d2972c42a51b5c4376a7
