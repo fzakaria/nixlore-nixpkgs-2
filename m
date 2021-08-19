@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matplotlib: 3.4.2 -> 3.4.3
-Date: Thu, 19 Aug 2021 23:15:12 +0000
-Message-ID: <134761.c902313182@nixpkgs.nixlore.dev>
-In-Reply-To: <134761@nixpkgs.nixlore.dev>
-References: <134761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hijri-converter: 2.1.3 -> 2.2.0
+Date: Thu, 19 Aug 2021 23:15:32 +0000
+Message-ID: <134891.c902313350@nixpkgs.nixlore.dev>
+In-Reply-To: <134891@nixpkgs.nixlore.dev>
+References: <134891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134761#issuecomment-902313182
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134891#issuecomment-902313350
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created https://github.com/NixOS/nixpkgs/pull/134906.
+Duplicate of #134575
