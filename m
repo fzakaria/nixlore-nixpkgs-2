@@ -1,70 +1,56 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.simple-salesforce: 1.11.2 -> 1.11.3
-Date: Thu, 19 Aug 2021 01:08:53 +0000
-Message-ID: <134699.c901531740@nixpkgs.nixlore.dev>
-In-Reply-To: <134699@nixpkgs.nixlore.dev>
-References: <134699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pytest-qt: 3.3.0 -> 4.0.2
+Date: Thu, 19 Aug 2021 01:20:37 +0000
+Message-ID: <134693.c901536114@nixpkgs.nixlore.dev>
+In-Reply-To: <134693@nixpkgs.nixlore.dev>
+References: <134693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134699#issuecomment-901531740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134693#issuecomment-901536114
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134699` at 45ae7294 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134693` at beddf21f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  3 packages built successfully:
 
-- python38Packages.simple-salesforce
-- python39Packages.simple-salesforce
+- python38Packages.pytest-qt
+- python39Packages.pytest-qt
+- vorta
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: unused-argument
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-Unused argument: `isPy27`.
-Near pkgs/development/python-modules/simple-salesforce/default.nix:7:3:
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/pytest-qt/default.nix:34:0:
 ```
-  |
-7 | , isPy27
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `mock`.
-Near pkgs/development/python-modules/simple-salesforce/default.nix:6:3:
-```
-  |
-6 | , mock
-  |   ^
+   |
+34 |     description = "pytest support for PyQt and PySide applications";
+   | ^
 ```
 --------
 
-Result of `nixpkgs-review pr 134699` at 45ae7294 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134693` at beddf21f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  3 packages built successfully:
 
-- python38Packages.simple-salesforce
-- python39Packages.simple-salesforce
+- python38Packages.pytest-qt
+- python39Packages.pytest-qt
+- vorta
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: unused-argument
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-Unused argument: `mock`.
-Near pkgs/development/python-modules/simple-salesforce/default.nix:6:3:
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/pytest-qt/default.nix:34:0:
 ```
-  |
-6 | , mock
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `isPy27`.
-Near pkgs/development/python-modules/simple-salesforce/default.nix:7:3:
-```
-  |
-7 | , isPy27
-  |   ^
+   |
+34 |     description = "pytest support for PyQt and PySide applications";
+   | ^
 ```
