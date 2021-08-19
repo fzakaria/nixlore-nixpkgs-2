@@ -1,27 +1,27 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyglet: 1.4.2 -> 1.5.19
-Date: Thu, 19 Aug 2021 17:29:21 +0000
-Message-ID: <134735.rc692342783@nixpkgs.nixlore.dev>
-In-Reply-To: <134735.rc692312380@nixpkgs.nixlore.dev>
-References: <134735@nixpkgs.nixlore.dev> <134735.rc692312380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.omegaconf: 1.4.1 -> 2.1.0
+Date: Thu, 19 Aug 2021 17:29:31 +0000
+Message-ID: <134745.rc692342878@nixpkgs.nixlore.dev>
+In-Reply-To: <134745.patch.6ae24c90f0b9@nixpkgs.nixlore.dev>
+References: <134745@nixpkgs.nixlore.dev> <134745.patch.6ae24c90f0b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134735#discussion_r692342783
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134745#discussion_r692342878
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyglet/default.nix b/pkgs/development/python-modules/pyglet/default.nix
-> @@ -55,26 +62,39 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/omegaconf/default.nix b/pkgs/development/python-modules/omegaconf/default.nix
+> @@ -1,20 +1,24 @@
 > [...]
->    checkInputs = [
->      pytest
->    ];
->  
-> +  # test list taken from .travis.yml
->    checkPhase = ''
-> -    py.test tests/unit tests/integration
-> +    PYGLET_HEADLESS=True pytest --ignore=tests/base --ignore=tests/interactive --ignore=tests/integration --ignore=tests/unit/text/test_layout.py
+> -  checkInputs = [ pytest ];
+> -  buildInputs = [ pytest-runner ];
+> -  propagatedBuildInputs = [ pyyaml six ] ++ lib.optional isPy27 pathlib2;
+> +  checkInputs = [ pytestCheckHook pytest-mock ];
+> +  nativeBuildInputs = [ jre_minimal pytest-runner ];
+> +  propagatedBuildInputs = [ antlr4-python3-runtime pyyaml ];
+> +
+> +  disabledTestPaths = [ "tests/test_pydev_resolver_plugin.py" ];  # needs pydevd - not in Nixpkgs
 
-How do I pass the environment variable PYGLET_HEADLESS with pytestCheckHook?
+We could package it.
