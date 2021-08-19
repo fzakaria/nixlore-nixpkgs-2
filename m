@@ -1,45 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taskwarrior-tui: 0.10.4 -> 0.13.29
-Date: Thu, 19 Aug 2021 20:39:46 +0000
-Message-ID: <134874.patch.89df73c693be@nixpkgs.nixlore.dev>
-In-Reply-To: <134874@nixpkgs.nixlore.dev>
-References: <134874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita-pop_os: 1.1 -> 10.3
+Date: Thu, 19 Aug 2021 20:41:01 +0000
+Message-ID: <134875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134874/commits/89df73c693be5529cdf7045deec2ddf25aad3207
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134875
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/taskwarrior-tui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/taskwarrior-tui/default.nix b/pkgs/applications/misc/taskwarrior-tui/default.nix
-index 5c32d8622e33..a591a766e1e6 100644
---- a/pkgs/applications/misc/taskwarrior-tui/default.nix
-+++ b/pkgs/applications/misc/taskwarrior-tui/default.nix
-@@ -5,19 +5,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "taskwarrior-tui";
--  version = "0.10.4";
-+  version = "0.13.29";
- 
-   src = fetchFromGitHub {
-     owner = "kdheepak";
-     repo = "taskwarrior-tui";
-     rev = "v${version}";
--    sha256 = "1rs6xpnmqzp45jkdzi8x06i8764gk7zl86sp6s0hiirbfqf7vwsy";
-+    sha256 = "sha256-56+/WQESbf31UkJU4xONLY2T+WQVM0bI/x1yLZr3elI=";
-   };
- 
-   # Because there's a test that requires terminal access
-   doCheck = false;
- 
--  cargoSha256 = "1c9vw1n6h7irwim1zf3mr0g520jnlvfqdy7y9v9g9xpkvbjr7ich";
-+  cargoSha256 = "sha256-8am66wP2751AAMbWDBKZ89mAgr2poq3CU+aJF+I8/fs=";
- 
-   meta = with lib; {
-     description = "A terminal user interface for taskwarrior ";
+Update to version [10.3](https://github.com/darkomarko42/Marwaita-Pop_os/releases/tag/10.3)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134875
+base-commit: 9783779685e6e1ac08c5a396c64c521f378985c4
