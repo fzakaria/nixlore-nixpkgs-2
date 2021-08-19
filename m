@@ -1,23 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] move-docs.sh: shellcheck 2166
-Date: Thu, 19 Aug 2021 14:56:38 +0000
-Message-ID: <130595.rc692190292@nixpkgs.nixlore.dev>
-In-Reply-To: <130595.rc691421494@nixpkgs.nixlore.dev>
-References: <130595@nixpkgs.nixlore.dev> <130595.rc691421494@nixpkgs.nixlore.dev>
+Subject: Re: Installing httpie fails on MacOS Big Sur 11.4
+Date: Thu, 19 Aug 2021 17:58:53 +0000
+Message-ID: <130929.closed.1629395933@nixpkgs.nixlore.dev>
+In-Reply-To: <130929@nixpkgs.nixlore.dev>
+References: <130929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130595#discussion_r692190292
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130929
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1,7 +1,7 @@
->  set -eu
->  set -o pipefail
->  
-> -if [ -n "${BASH_VERSINFO-}" ] && [ "${BASH_VERSINFO-}" -lt 4 ]; then
-> +if [[ -n "${BASH_VERSINFO-}" && "${BASH_VERSINFO-}" -lt 4 ]]; then
-
-The original commit now looks a bit pointless… The rest is good, in my opinion
+Closed.
