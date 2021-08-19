@@ -1,33 +1,52 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xrestop: 0.4 -> 0.5; clarify license; adopt
-Date: Thu, 19 Aug 2021 12:44:41 +0000
-Message-ID: <134794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xrestop: 0.4 -> 0.5; clarify license; adopt
+Date: Thu, 19 Aug 2021 12:44:42 +0000
+Message-ID: <134794.patch.ccb652c538c6@nixpkgs.nixlore.dev>
+In-Reply-To: <134794@nixpkgs.nixlore.dev>
+References: <134794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134794/commits/ccb652c538c6b09381ac27e948fff3e5f31b1696
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134794
-base-commit: 456481aa3dd633038c86635f3bcf83d339254119
+ pkgs/tools/X11/xrestop/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/X11/xrestop/default.nix b/pkgs/tools/X11/xrestop/default.nix
+index e2b87e7380c1..dd3766160c01 100644
+--- a/pkgs/tools/X11/xrestop/default.nix
++++ b/pkgs/tools/X11/xrestop/default.nix
+@@ -1,19 +1,22 @@
+ { lib, stdenv, fetchurl, xorg, pkg-config, ncurses }:
+-stdenv.mkDerivation {
+ 
++stdenv.mkDerivation rec {
+   pname = "xrestop";
+-  version = "0.4";
++  version = "0.5";
+ 
+   src = fetchurl {
+-    url = "mirror://gentoo/distfiles/xrestop-0.4.tar.gz";
+-    sha256 = "0mz27jpij8am1s32i63mdm58znfijcpfhdqq1npbmvgclyagrhk7";
++    url = "https://xorg.freedesktop.org/archive/individual/app/xrestop-${version}.tar.bz2";
++    sha256 = "06ym32famav8qhdms5k7y5i14nfq89hhvfn5g452jjqzkpcsbl49";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ xorg.libX11 xorg.libXres xorg.libXext ncurses ];
+ 
+-  meta = {
+-    platforms = lib.platforms.unix;
+-    license = lib.licenses.gpl2;
++  meta = with lib; {
++    description = "A 'top' like tool for monitoring X Client server resource usage";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xrestop";
++    maintainers = with maintainers; [ qyliss ];
++    platforms = platforms.unix;
++    license = licenses.gpl2Plus;
+   };
+ }
