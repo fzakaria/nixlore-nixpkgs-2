@@ -1,33 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jdk: fix manpage symlink on darwin
-Date: Thu, 19 Aug 2021 00:16:09 +0000
-Message-ID: <134739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jdk: fix manpage symlink on darwin
+Date: Thu, 19 Aug 2021 00:16:10 +0000
+Message-ID: <134739.patch.a2df7bb8834e@nixpkgs.nixlore.dev>
+In-Reply-To: <134739@nixpkgs.nixlore.dev>
+References: <134739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134739/commits/a2df7bb8834e585e144eb7c04d3ca41d734bc70f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134739
-base-commit: db3e6d7a2c1b9f1d5b404cff4db2fbad5147af6e
+ pkgs/development/compilers/openjdk/darwin/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/compilers/openjdk/darwin/default.nix b/pkgs/development/compilers/openjdk/darwin/default.nix
+index 9478f83477c8..1d6776303bf0 100644
+--- a/pkgs/development/compilers/openjdk/darwin/default.nix
++++ b/pkgs/development/compilers/openjdk/darwin/default.nix
+@@ -65,6 +65,12 @@ let
+       EOF
+     '';
+ 
++    # fixupPhase is moving the man to share/man which breaks it because it's a
++    # relative symlink.
++    postFixup = ''
++      ln -nsf ../zulu-${lib.versions.major version}.jdk/Contents/Home/man $out/share/man
++    '';
++
+     passthru = {
+       home = jdk;
+     };
