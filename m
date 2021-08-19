@@ -1,13 +1,13 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/amazonImageZfs: init
-Date: Thu, 19 Aug 2021 22:15:34 +0000
-Message-ID: <106574.rc692522351@nixpkgs.nixlore.dev>
+Date: Thu, 19 Aug 2021 23:35:58 +0000
+Message-ID: <106574.rc692558498@nixpkgs.nixlore.dev>
 In-Reply-To: <106574.rc692477055@nixpkgs.nixlore.dev>
 References: <106574@nixpkgs.nixlore.dev> <106574.rc692477055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#discussion_r692522351
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#discussion_r692558498
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "tank/user/home".mount = "/home";
 > +      "boot/boot".mount = "/boot";
 
-I don't know. I don't know the expectations with regards to the amazon images generation. I don't know what someone *wanting* to use ZFS would expect to see from a prebuilt image using ZFS.
+At the very least I'd expect `/nix` to be in its own pool. `/home` and `/var` are fairly standard to pull out as well. I'd say this scheme is expected and useful.
