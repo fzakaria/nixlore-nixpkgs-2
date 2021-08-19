@@ -1,84 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.qtawesome: 1.0.2 -> 1.0.3
-Date: Thu, 19 Aug 2021 19:33:31 +0000
-Message-ID: <134738.c902185023@nixpkgs.nixlore.dev>
-In-Reply-To: <134738@nixpkgs.nixlore.dev>
-References: <134738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethtool: 5.4 -> 5.13
+Date: Thu, 19 Aug 2021 19:33:37 +0000
+Message-ID: <134733.c902185085@nixpkgs.nixlore.dev>
+In-Reply-To: <134733@nixpkgs.nixlore.dev>
+References: <134733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134738#issuecomment-902185023
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134733#issuecomment-902185085
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134738` at 1b40521d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+That's 683 rebuilds for this PR according to the bot just above, so on the lower end of 501+.
 
-  1 package skipped due to time constraints:
-
-- cq-editor
-
-  3 packages built successfully:
-
-- python38Packages.qtawesome
-- python38Packages.spyder
-- python39Packages.qtawesome
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/qtawesome/default.nix:23:3:
-```
-   |
-23 |   meta = with lib; {
-   |   ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/qtawesome/default.nix:24:0:
-```
-   |
-24 |     description = "Iconic fonts in PyQt and PySide applications";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 134738` at 1b40521d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- cq-editor
-
-  3 packages built successfully:
-
-- python38Packages.qtawesome
-- python38Packages.spyder
-- python39Packages.qtawesome
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/qtawesome/default.nix:23:3:
-```
-   |
-23 |   meta = with lib; {
-   |   ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/qtawesome/default.nix:24:0:
-```
-   |
-24 |     description = "Iconic fonts in PyQt and PySide applications";
-   | ^
-```
+I've done basic testing of the ethtool CLI with this change, on both aarch64 and amd64. `ethtool -K` still works, `ethtool -m` still successfully reads my SFP28 modules info over i2c. Happy to run some more test cases if my hardware/drivers support it. This is also a version that's shipped in most bleeding-edge distros at this point (Arch, Gentoo, etc.), NixOS is very much the exception in shipping an antique version. r-ryantm didn't pick up new version updates because of the new pkg-config + libmln requirement.
