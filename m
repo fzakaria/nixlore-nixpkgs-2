@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: missing libc in RPATH breaks executables in initramfs
-Date: Thu, 19 Aug 2021 01:36:52 +0000
-Message-ID: <132212.c901541294@nixpkgs.nixlore.dev>
-In-Reply-To: <132212@nixpkgs.nixlore.dev>
-References: <132212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14: remove
+Date: Thu, 19 Aug 2021 07:50:15 +0000
+Message-ID: <132216.c901690115@nixpkgs.nixlore.dev>
+In-Reply-To: <132216@nixpkgs.nixlore.dev>
+References: <132216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132212#issuecomment-901541294
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132216#issuecomment-901690115
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hyperfekt: If just adding the path for the C library doesn't hurt and it helps in this case, I'd say it's fine. Not sure however whether this can be done in a way that also works for other C libraries.
+I guess it'd make sense to add a `go_1_14 = throw` to `aliases.nix`. Apart from that, LGTM :+1:
