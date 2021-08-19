@@ -1,36 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipinfo: 2.0.2 -> 2.1.1
-Date: Thu, 19 Aug 2021 16:00:59 +0000
-Message-ID: <134823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipinfo: 2.0.2 -> 2.1.1
+Date: Thu, 19 Aug 2021 16:01:00 +0000
+Message-ID: <134823.patch.33d54b702c6e@nixpkgs.nixlore.dev>
+In-Reply-To: <134823@nixpkgs.nixlore.dev>
+References: <134823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134823/commits/33d54b702c6eaff26c50b2fa56c07a99844ea90a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.1.1
-
-Change log: https://github.com/ipinfo/cli/releases/tag/ipinfo-2.1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134823
-base-commit: bcc443eb41e7f1c851274a1923084696a7639980
+ pkgs/tools/networking/ipinfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/ipinfo/default.nix b/pkgs/tools/networking/ipinfo/default.nix
+index 926e46bf2257..9a48588d3d86 100644
+--- a/pkgs/tools/networking/ipinfo/default.nix
++++ b/pkgs/tools/networking/ipinfo/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "ipinfo";
+-  version = "2.0.2";
++  version = "2.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = "cli";
+     rev = "${pname}-${version}";
+-    sha256 = "05448p3bp01l5wyhl94023ywxxkmanm4gp4sdz1b71xicy2fnsmz";
++    sha256 = "15pwx94n4qi02r3ppqkpnkikpnbqmr8rrn9gmkbjy2vbdi147qwl";
+   };
+ 
+   vendorSha256 = null;
