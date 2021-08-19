@@ -1,33 +1,42 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polkadot: 0.9.8 -> 0.9.9
-Date: Thu, 19 Aug 2021 09:06:53 +0000
-Message-ID: <134778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polkadot: 0.9.8 -> 0.9.9
+Date: Thu, 19 Aug 2021 09:06:54 +0000
+Message-ID: <134778.patch.f4cb0cace0e0@nixpkgs.nixlore.dev>
+In-Reply-To: <134778@nixpkgs.nixlore.dev>
+References: <134778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134778/commits/f4cb0cace0e00bafe0ac8e8daa0985b6ee240a78
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134778
-base-commit: 42d2ba8d2eccd06f4f8e6e4b6bd543c530e78ff7
+ pkgs/applications/blockchains/polkadot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
+index a1f0b17b2020..b2fc34ca5723 100644
+--- a/pkgs/applications/blockchains/polkadot/default.nix
++++ b/pkgs/applications/blockchains/polkadot/default.nix
+@@ -7,16 +7,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "polkadot";
+-  version = "0.9.8";
++  version = "0.9.9";
+ 
+   src = fetchFromGitHub {
+     owner = "paritytech";
+     repo = "polkadot";
+     rev = "v${version}";
+-    sha256 = "sha256-5PNogoahAZUjIlQsVXwm7j5OmP3/uEEdV0vrIDXXBx8=";
++    sha256 = "sha256-GsGa2y718qWQlP0pLy8X3mVsFpNNnOTVQZpp4+e1RhA=";
+   };
+ 
+-  cargoSha256 = "0iikys90flzmnnb6l2wzag8mp91p6z9y7rjzym2sd6m7xhgbc1x6";
++  cargoSha256 = "03lnw61pgp88iwz2gbcp8y3jvz6v94cn0ynjz6snb9jq88gf25dz";
+ 
+   nativeBuildInputs = [ clang ];
+ 
