@@ -1,72 +1,36 @@
-From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ftxui: init at unstable-2021-08-13
-Date: Thu, 19 Aug 2021 15:17:49 +0000
-Message-ID: <134815.patch.d0f1a3922aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <134815@nixpkgs.nixlore.dev>
-References: <134815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linkedin-matrix: init at 0.5.1
+Date: Thu, 19 Aug 2021 15:18:43 +0000
+Message-ID: <134816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134815/commits/d0f1a3922aa5af94e783151e0baf28282dbb0bdb
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134816
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ftxui/default.nix | 33 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/ftxui/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/ftxui/default.nix b/pkgs/development/libraries/ftxui/default.nix
-new file mode 100644
-index 000000000000..df664a309a7c
---- /dev/null
-+++ b/pkgs/development/libraries/ftxui/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, doxygen
-+, graphviz
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ftxui";
-+  version = "unstable-2021-08-13";
-+
-+  src = fetchFromGitHub {
-+    owner = "ArthurSonzogni";
-+    repo = pname;
-+    rev = "69b0c9e53e523ac43a303964fc9c5bc0da7d5d61";
-+    sha256 = "0cbljksgy1ckw34h0mq70s8sma0p16sznn4z9r4hwv76y530m0ww";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    doxygen
-+    graphviz
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ArthurSonzogni/FTXUI";
-+    description = "Functional Terminal User Interface for C++";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.ivar ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b72f062a14e8..2f6f6ec8ea29 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5041,6 +5041,8 @@ with pkgs;
- 
-   ftop = callPackage ../os-specific/linux/ftop { };
- 
-+  ftxui = callPackage ../development/libraries/ftxui { };
-+
-   fsarchiver = callPackage ../tools/archivers/fsarchiver { };
- 
-   fsfs = callPackage ../tools/filesystems/fsfs { };
+https://gitlab.com/beeper/linkedin/-/releases/v0.5.1
+https://github.com/sumnerevans/linkedin-messaging-api/releases/tag/v0.5.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134816
+base-commit: 7a9682ad1283e41353ef35e93faeb26b4e43104a
