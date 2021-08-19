@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZTS: ZFS Test Suite
-Date: Fri, 13 Aug 2021 22:56:18 +0000
-Message-ID: <108649.c898758955@nixpkgs.nixlore.dev>
-In-Reply-To: <108649@nixpkgs.nixlore.dev>
-References: <108649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deemix: init at 2.0.16
+Date: Thu, 19 Aug 2021 23:08:02 +0000
+Message-ID: <108942.c902310095@nixpkgs.nixlore.dev>
+In-Reply-To: <108942@nixpkgs.nixlore.dev>
+References: <108942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108649#issuecomment-898758955
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108942#issuecomment-902310095
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Superseded by https://github.com/NixOS/nixpkgs/pull/132580
