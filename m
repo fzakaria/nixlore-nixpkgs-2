@@ -1,13 +1,13 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steam/fhsenv: reorder and fix VK_ICD_FILENAMES
-Date: Thu, 19 Aug 2021 23:04:18 +0000
-Message-ID: <126435.rc692547318@nixpkgs.nixlore.dev>
+Date: Thu, 19 Aug 2021 23:23:47 +0000
+Message-ID: <126435.rc692554307@nixpkgs.nixlore.dev>
 In-Reply-To: <126435.rc691844968@nixpkgs.nixlore.dev>
 References: <126435@nixpkgs.nixlore.dev> <126435.rc691844968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126435#discussion_r692547318
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126435#discussion_r692554307
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    environment.systemPackages = [ steam steam.run ];
 > +    environment.systemPackages = [
 
-From what I can tell, the `icd` files you have are driver-specific, and are currently in `/run/opengl-driver/share/...`.
-I took a look at this, and in the FHS that is made, we still have access to this folder, so you might be able to just add all the `icd` files in `/run/opengl-driver/share/vulkan/icd.d/` to `VK_ICD_FILENAMES` for Steam. I am also not sure where the current `icd` files in `/usr/` come from.
-
-In essence, taking the existing `VK_ICD_FILENAMES`, and appending to it itself, but with `/usr` replaced with `/run/opengl-driver`, might make it all work magically.
+most of the icd files come from the `mesa.drivers` package except for the nvidia files which i have no clue where they're _supposed_ to come from.
