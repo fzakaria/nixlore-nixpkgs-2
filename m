@@ -1,39 +1,33 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vimPlugins.{cmd-parse-nvim,range-highlight-nvim}: init
-Date: Thu, 19 Aug 2021 20:16:45 +0000
-Message-ID: <134868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vimPlugins: update
+Date: Thu, 19 Aug 2021 20:16:46 +0000
+Message-ID: <134868.patch.9cbf09b077f1@nixpkgs.nixlore.dev>
+In-Reply-To: <134868@nixpkgs.nixlore.dev>
+References: <134868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134868/commits/9cbf09b077f1263b66af2368c311f3462a7dde76
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`cmd-parser.nvim` is a command-line parser for neovim for plugin authors.
-`range-highglight.nvim` is an extremely lightweight plugin (~ 120loc) that hightlights ranges you have entered in commandline (depends on `cmd-parser.nvim`).
-
-https://github.com/winston0410/cmd-parser.nvim
-https://github.com/winston0410/range-highlight.nvim
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134868
-base-commit: 5fd54aac2a60f37d29ece3b5d21a81273a8bd0f0
+ pkgs/misc/vim-plugins/generated.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 8c7ae8e33a75..f1acd7eb559b 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -5481,8 +5481,8 @@ final: prev:
+     src = fetchFromGitHub {
+       owner = "nvim-telescope";
+       repo = "telescope.nvim";
+-      rev = "615efe666be25117199ec8c9d475b2ef86ac7015";
+-      sha256 = "0wbc1pwrkk5x6fm8zv8s0261ky28w70hjnjzl8m77kl2ib0ld1as";
++      rev = "d6d28dbe324de9826a579155076873888169ba0f";
++      sha256 = "0gxp54b5p1hbaigm7xq0c7dcnq1dbncp80fl8nrmwax34r6rv4d1";
+     };
+     meta.homepage = "https://github.com/nvim-telescope/telescope.nvim/";
+   };
