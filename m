@@ -1,35 +1,15 @@
-From: "Zhenya Vinogradov" <zhenyavinogradov@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sage: fix icon location in the kernel definition
-Date: Thu, 19 Aug 2021 09:33:54 +0000
-Message-ID: <134779.patch.6714723bfaba@nixpkgs.nixlore.dev>
-In-Reply-To: <134779@nixpkgs.nixlore.dev>
-References: <134779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumBeta: 93.0.4577.42 -> 93.0.4577.51
+Date: Thu, 19 Aug 2021 09:36:00 +0000
+Message-ID: <134777.merged.1629365760@nixpkgs.nixlore.dev>
+In-Reply-To: <134777@nixpkgs.nixlore.dev>
+References: <134777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134779/commits/6714723bfaba81b96543818f248b4c07d11cb2d9
-X-GitHub-Login: zhenyavinogradov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134777
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The icon location is incorrect, `doc` directory exists inside `src`
-directory, but not on the top level.
----
- pkgs/applications/science/math/sage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
-index e39db4b1ac2d..b7821db1f9a7 100644
---- a/pkgs/applications/science/math/sage/default.nix
-+++ b/pkgs/applications/science/math/sage/default.nix
-@@ -38,8 +38,8 @@ let
-     ];
-     language = "sagemath";
-     # just one 16x16 logo is available
--    logo32 = "${sage-src}/doc/common/themes/sage/static/sageicon.png";
--    logo64 = "${sage-src}/doc/common/themes/sage/static/sageicon.png";
-+    logo32 = "${sage-src}/src/doc/common/themes/sage/static/sageicon.png";
-+    logo64 = "${sage-src}/src/doc/common/themes/sage/static/sageicon.png";
-   };
- 
-   three = callPackage ./threejs-sage.nix { };
+Merged into master as 3fbb3d909196317505607d3929077a3d061cee0b.
