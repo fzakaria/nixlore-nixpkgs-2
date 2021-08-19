@@ -1,17 +1,15 @@
-From: "photonsphere-org" <photonsphere-org@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anbox local-/bin/sh: git: not found
-Date: Mon, 16 Aug 2021 07:26:50 +0000
-Message-ID: <129118.c899286643@nixpkgs.nixlore.dev>
-In-Reply-To: <129118@nixpkgs.nixlore.dev>
-References: <129118@nixpkgs.nixlore.dev>
+Subject: Re: neovim-0.5.0 installation failed caused by assertion failure
+Date: Thu, 19 Aug 2021 03:56:25 +0000
+Message-ID: <129261.c901589317@nixpkgs.nixlore.dev>
+In-Reply-To: <129261@nixpkgs.nixlore.dev>
+References: <129261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129118#issuecomment-899286643
-X-GitHub-Login: photonsphere-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129261#issuecomment-901589317
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you try with #125600?
-
-Sorry, apparently I missed your reply. Have only tried with nixos-21.05 stable.
+This should be closed, it's not an issue with current nix version 2.3.15 in 21.05 and unstable.
