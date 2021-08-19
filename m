@@ -1,27 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/79] Pantheon 6.0.2
-Date: Wed, 18 Aug 2021 12:44:42 +0000
-Message-ID: <130380.rc691200650@nixpkgs.nixlore.dev>
-In-Reply-To: <130380.patch.75473c2d7002@nixpkgs.nixlore.dev>
-References: <130380@nixpkgs.nixlore.dev> <130380.patch.75473c2d7002@nixpkgs.nixlore.dev>
+Subject: Re: archivy fails to run
+Date: Thu, 19 Aug 2021 00:34:51 +0000
+Message-ID: <130460.closed.1629333291@nixpkgs.nixlore.dev>
+In-Reply-To: <130460@nixpkgs.nixlore.dev>
+References: <130460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#discussion_r691200650
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130460
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +  '';
-> +
-> +  passthru = {
-> +    updateScript = gnome.updateScript {
-> +      packageName = pname;
-> +      attrPath = "gnome.${pname}";
-> +    };
-> +  };
-
-Forgot to remove this.
+Closed.
