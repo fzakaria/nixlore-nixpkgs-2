@@ -1,33 +1,48 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sogo: 5.1.1 -> 5.2.0
-Date: Thu, 19 Aug 2021 16:32:25 +0000
-Message-ID: <134829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sope: 5.1.1 -> 5.2.0
+Date: Thu, 19 Aug 2021 16:32:26 +0000
+Message-ID: <134829.patch.794ebddc8895@nixpkgs.nixlore.dev>
+In-Reply-To: <134829@nixpkgs.nixlore.dev>
+References: <134829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134829/commits/794ebddc8895fa591b1cd0c9763d40d97ac5fc4f
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134829
-base-commit: baed796ec5ea7d259855c61e55639b8554e658bc
+ pkgs/development/libraries/sope/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/sope/default.nix b/pkgs/development/libraries/sope/default.nix
+index 25c65d82632d..df0aeeac3236 100644
+--- a/pkgs/development/libraries/sope/default.nix
++++ b/pkgs/development/libraries/sope/default.nix
+@@ -1,21 +1,21 @@
+-{ gnustep, lib, fetchFromGitHub , libxml2, openssl_1_1
++{ gnustep, lib, fetchFromGitHub , libxml2, openssl
+ , openldap, mariadb, libmysqlclient, postgresql }:
+ with lib;
+ 
+ gnustep.stdenv.mkDerivation rec {
+   pname = "sope";
+-  version = "5.1.1";
++  version = "5.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "inverse-inc";
+     repo = pname;
+     rev = "SOPE-${version}";
+-    sha256 = "0pap7c38kgadyp1a6qkmf9xhk69ybpmhfd4kc2n5nafhdbvks985";
++    sha256 = "14s9rcnglkwl0nmbmpdxxbiqqnr3m8n7x69idm1crgbbjkj4gi68";
+   };
+ 
+   hardeningDisable = [ "format" ];
+   nativeBuildInputs = [ gnustep.make ];
+-  buildInputs = flatten ([ gnustep.base libxml2 openssl_1_1 ]
++  buildInputs = flatten ([ gnustep.base libxml2 openssl ]
+     ++ optional (openldap != null) openldap
+     ++ optionals (mariadb != null) [ libmysqlclient mariadb ]
+     ++ optional (postgresql != null) postgresql);
