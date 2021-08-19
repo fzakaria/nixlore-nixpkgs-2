@@ -1,15 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matplotlib: 3.4.2 -> 3.4.3
-Date: Thu, 19 Aug 2021 05:17:35 +0000
-Message-ID: <134761.c901617956@nixpkgs.nixlore.dev>
-In-Reply-To: <134761@nixpkgs.nixlore.dev>
-References: <134761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onlykey-agent: init at 1.0.2
+Date: Thu, 19 Aug 2021 05:24:50 +0000
+Message-ID: <134764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134761#issuecomment-901617956
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134764
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should target staging
+###### Motivation for this change
+
+This PR adds a new package called onlykey-agent that provides few binaries needed for working with onlykey.
+
+https://docs.crp.to/onlykey-agent.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Based off of #134755
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134764
+base-commit: 3861de42892e9a8dcf2145ad896e7548d479755a
