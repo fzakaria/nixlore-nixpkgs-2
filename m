@@ -1,32 +1,28 @@
 From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] Let's keep kde-open5
-Date: Thu, 19 Aug 2021 09:01:29 +0000
-Message-ID: <134776.patch.f3c17463a181@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] Keep the patch for 7.1.x fresh
+Date: Thu, 19 Aug 2021 09:01:30 +0000
+Message-ID: <134776.patch.7d70d523469c@nixpkgs.nixlore.dev>
 In-Reply-To: <134776@nixpkgs.nixlore.dev>
 References: <134776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134776/commits/f3c17463a181847bb1c084871926ff5e7252b7b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134776/commits/7d70d523469cb79e240f38411bcb06e69763e784
 X-GitHub-Login: ilmari-lauhakangas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/libreoffice/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/office/libreoffice/src-fresh/override.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 53f30dfa0475..abfd223fd001 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -90,6 +90,9 @@ in (mkDrv rec {
-     libs = list:
-       lib.concatMapStringsSep " " (e: "-L${lib.getLib e}/lib") list;
-   in ''
-+    substituteInPlace shell/source/unix/exec/shellexec.cxx \
-+      --replace /usr/bin/xdg-open ${if kdeIntegration then "kde-open5" else "xdg-open"}
-+
-     # configure checks for header 'gpgme++/gpgmepp_version.h',
-     # and if it is found (no matter where) uses a hardcoded path
-     # in what presumably is an effort to make it possible to write
+diff --git a/pkgs/applications/office/libreoffice/src-fresh/override.nix b/pkgs/applications/office/libreoffice/src-fresh/override.nix
+index 0141b74c3890..193b2cd76398 100644
+--- a/pkgs/applications/office/libreoffice/src-fresh/override.nix
++++ b/pkgs/applications/office/libreoffice/src-fresh/override.nix
+@@ -7,4 +7,5 @@ attrs:
+   configureFlags = attrs.configureFlags ++ [
+     (lib.enableFeature kdeIntegration "kf5")
+   ];
++  patches = [ ../xdg-open-brief.patch ]; # drop this when switching fresh to 7.2.0
+ }
