@@ -1,54 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf2: 2.0.13 -> 2.1.4
-Date: Thu, 19 Aug 2021 15:47:27 +0000
-Message-ID: <134784.c902025032@nixpkgs.nixlore.dev>
-In-Reply-To: <134784@nixpkgs.nixlore.dev>
-References: <134784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.stevedore: 3.3.0 -> 3.4.0
+Date: Thu, 19 Aug 2021 15:47:41 +0000
+Message-ID: <134822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134784#issuecomment-902025032
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134822
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134784` at 028b39fc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 3.4.0
 
-  1 package built successfully:
+CHange log: https://docs.openstack.org/stevedore/latest/user/history.html
 
-- iperf2
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/tools/networking/iperf/2.nix:20:3:
-```
-   |
-20 |   meta = with lib; {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 134784` at 028b39fc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- iperf2 <https://gist.github.com/98942186d91b297f84dd44f2626a7d90>
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/tools/networking/iperf/2.nix:20:3:
-```
-   |
-20 |   meta = with lib; {
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134822
+base-commit: bcc443eb41e7f1c851274a1923084696a7639980
