@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.feedgenerator: 1.9.1 -> 1.9.2
-Date: Thu, 19 Aug 2021 09:44:28 +0000
-Message-ID: <134780.patch.04c5a74af098@nixpkgs.nixlore.dev>
-In-Reply-To: <134780@nixpkgs.nixlore.dev>
-References: <134780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell/oidc-client: mark unbroken and dontCheck
+Date: Thu, 19 Aug 2021 09:45:20 +0000
+Message-ID: <134771.c901770452@nixpkgs.nixlore.dev>
+In-Reply-To: <134771@nixpkgs.nixlore.dev>
+References: <134771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134780/commits/04c5a74af098d70a234689a5b501a3c0df04bab5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134771#issuecomment-901770452
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/feedgenerator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Chery-picked as b5c2212cdfceb727b072223e460eb7dcefbc4062, I've also regenerated the package set in the same commit and adjusted the commit message so it refers to the actual attribute name in the first part.
 
-diff --git a/pkgs/development/python-modules/feedgenerator/default.nix b/pkgs/development/python-modules/feedgenerator/default.nix
-index d5eb1306b398..453fdfa649a8 100644
---- a/pkgs/development/python-modules/feedgenerator/default.nix
-+++ b/pkgs/development/python-modules/feedgenerator/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "feedgenerator";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0m6fjnrx3sd0bm6pnbhxxx5ywlwqh8bx0lka386kj28mg3fmm2m2";
-+    sha256 = "b06d6941e8fd6a2c9e71791079e86cbe7a3788c72244acc06f0593b49cda379b";
-   };
- 
-   buildInputs = [ glibcLocales ];
+Note that I've done this on `haskell-updates` for now where we stabilize a package set update and merge a bundle of updates and fixes into `master`. Targeting all haskell related PRs there makes life a little easier for us.
+
+Thanks for upstreaming this fix!
