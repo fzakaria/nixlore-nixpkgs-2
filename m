@@ -1,73 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.feedgenerator: enable tests
-Date: Thu, 19 Aug 2021 08:48:32 +0000
-Message-ID: <134775.patch.dc137c8dab33@nixpkgs.nixlore.dev>
-In-Reply-To: <134775@nixpkgs.nixlore.dev>
-References: <134775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] libreoffice: xdg-open-brief.patch not needed for 7.2
+Date: Thu, 19 Aug 2021 09:01:23 +0000
+Message-ID: <134776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134775/commits/dc137c8dab33c78d46ae36927a75ae735589761b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134776
+X-GitHub-Login: ilmari-lauhakangas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/feedgenerator/default.nix  | 33 +++++++++++++++----
- 1 file changed, 27 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/feedgenerator/default.nix b/pkgs/development/python-modules/feedgenerator/default.nix
-index 652cef1b3c19..c1e988ca769a 100644
---- a/pkgs/development/python-modules/feedgenerator/default.nix
-+++ b/pkgs/development/python-modules/feedgenerator/default.nix
-@@ -1,23 +1,44 @@
--{ lib, buildPythonPackage, glibcLocales, fetchPypi, six, pytz }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, glibcLocales
-+, pytestCheckHook
-+, pythonOlder
-+, pytz
-+, six
-+}:
- 
- buildPythonPackage rec {
-   pname = "feedgenerator";
-   version = "1.9.2";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "sha256-sG1pQej9aiyecXkQeehsvno3iMciRKzAbwWTtJzaN5s=";
-   };
- 
--  buildInputs = [ glibcLocales ];
-+  buildInputs = [
-+    glibcLocales
-+  ];
- 
--  LC_ALL="en_US.UTF-8";
-+  LC_ALL = "en_US.UTF-8";
- 
--  propagatedBuildInputs = [ six pytz ];
-+  propagatedBuildInputs = [
-+    pytz
-+    six
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "feedgenerator" ];
- 
-   meta = with lib; {
--    description = "Standalone version of django.utils.feedgenerator, compatible with Py3k";
--    homepage = "https://github.com/dmdm/feedgenerator-py3k.git";
-+    description = "Standalone version of Django's feedgenerator module";
-+    homepage = "https://github.com/getpelican/feedgenerator";
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ ];
-   };
- }
+xdg-open patch was upstreamed with https://git.libreoffice.org/core/commit/85462ef7aed85bcfb0e0628c5252a07c369ff606
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134776
+base-commit: de5b6e117d15a067255109c8be46d4dab181b9a6
