@@ -1,41 +1,39 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_scala=5F2=5F12:_2.12.13_=E2=86=92_2.12.14?=
-Date: Thu, 19 Aug 2021 20:16:02 +0000
-Message-ID: <134867.patch.cd95007afdb6@nixpkgs.nixlore.dev>
-In-Reply-To: <134867@nixpkgs.nixlore.dev>
-References: <134867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins.{cmd-parse-nvim,range-highlight-nvim}: init
+Date: Thu, 19 Aug 2021 20:16:45 +0000
+Message-ID: <134868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134867/commits/cd95007afdb65695cb8b0a73b45dae35c40113eb
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134868
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/scala/2.x.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/scala/2.x.nix b/pkgs/development/compilers/scala/2.x.nix
-index fe821f18c156..1ffdc5ec0263 100644
---- a/pkgs/development/compilers/scala/2.x.nix
-+++ b/pkgs/development/compilers/scala/2.x.nix
-@@ -1,5 +1,5 @@
--{ stdenv, lib, fetchurl, makeWrapper, jre, gnugrep, coreutils
--, writeScript, common-updater-scripts, git, gnused, nix, nixfmt, majorVersion }:
-+{ stdenv, lib, fetchurl, makeWrapper, jre, gnugrep, coreutils, writeScript
-+, common-updater-scripts, git, gnused, nix, nixfmt, majorVersion }:
- 
- with lib;
- 
-@@ -20,8 +20,8 @@ let
-     };
- 
-     "2.12" = {
--      version = "2.12.13";
--      sha256 = "17548sx7liskkadqiqaajmwp2w7bh9m2d8hp2mwyg8yslmjx4pcc";
-+      version = "2.12.14";
-+      sha256 = "/X4+QDIogBOinAoUR8WX+vew5Jl2LA2YHbIQmel4BCY=";
-       pname = "scala_2_12";
-     };
- 
+`cmd-parser.nvim` is a command-line parser for neovim for plugin authors.
+`range-highglight.nvim` is an extremely lightweight plugin (~ 120loc) that hightlights ranges you have entered in commandline (depends on `cmd-parser.nvim`).
+
+https://github.com/winston0410/cmd-parser.nvim
+https://github.com/winston0410/range-highlight.nvim
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134868
+base-commit: 5fd54aac2a60f37d29ece3b5d21a81273a8bd0f0
