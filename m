@@ -1,34 +1,41 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_oh-my-zsh:_2021-04-26_=E2=86=92_2021-08-18?=
-Date: Thu, 19 Aug 2021 20:08:00 +0000
-Message-ID: <134865@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_oh-my-zsh:_2021-04-26_=E2=86=92_2021-08-18?=
+Date: Thu, 19 Aug 2021 20:08:01 +0000
+Message-ID: <134865.patch.360aff22d3c6@nixpkgs.nixlore.dev>
+In-Reply-To: <134865@nixpkgs.nixlore.dev>
+References: <134865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134865/commits/360aff22d3c6b081535797e091412b26108943b2
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134865
-base-commit: 5fd54aac2a60f37d29ece3b5d21a81273a8bd0f0
+ pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
+index 23c783246e91..7decd474e1e8 100644
+--- a/pkgs/shells/zsh/oh-my-zsh/default.nix
++++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
+@@ -5,15 +5,15 @@
+ , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2021-04-26";
++  version = "2021-08-18";
+   pname = "oh-my-zsh";
+-  rev = "63a7422d8dd5eb93c849df0ab9e679e6f333818a";
++  rev = "cbb534267aca09fd123635fc39a7d00c0e21a5f7";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "ohmyzsh";
+     repo = "ohmyzsh";
+-    sha256 = "1spi6y5jmha0bf1s69mycpmksxjniqmcnvkvmza4rhji8v8b120w";
++    sha256 = "LbgqdIGVvcTUSDVSyH8uJmfuT0ymJvf04AL91HjNWwQ=";
+   };
+ 
+   installPhase = ''
