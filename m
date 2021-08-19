@@ -1,33 +1,44 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "Timothy" <git@timothyklim.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_scalafmt:_2.7.5_=E2=86=92_3.0.0?=
-Date: Thu, 19 Aug 2021 13:12:48 +0000
-Message-ID: <134796@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_scalafmt:_2.7.5_=E2=86=92_3.0.0?=
+Date: Thu, 19 Aug 2021 13:12:49 +0000
+Message-ID: <134796.patch.5dba6be968a9@nixpkgs.nixlore.dev>
+In-Reply-To: <134796@nixpkgs.nixlore.dev>
+References: <134796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134796/commits/5dba6be968a9d1d1be26f6e4dbad16b960336468
 X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134796
-base-commit: 456481aa3dd633038c86635f3bcf83d339254119
+ pkgs/development/tools/scalafmt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/scalafmt/default.nix b/pkgs/development/tools/scalafmt/default.nix
+index c440c83a80e3..cf4faa36b558 100644
+--- a/pkgs/development/tools/scalafmt/default.nix
++++ b/pkgs/development/tools/scalafmt/default.nix
+@@ -2,18 +2,18 @@
+ 
+ let
+   baseName = "scalafmt";
+-  version = "2.7.5";
++  version = "3.0.0";
+   deps = stdenv.mkDerivation {
+     name = "${baseName}-deps-${version}";
+     buildCommand = ''
+       export COURSIER_CACHE=$(pwd)
+-      ${coursier}/bin/coursier fetch org.scalameta:scalafmt-cli_2.12:${version} > deps
++      ${coursier}/bin/coursier fetch org.scalameta:scalafmt-cli_2.13:${version} > deps
+       mkdir -p $out/share/java
+       cp $(< deps) $out/share/java/
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash     = "1xvx9bd6lf9m1r5p05d37qnjlzny6xrbkh8m7z4q4rk7i1vl8xv0";
++    outputHash     = "fZVOyxswtDtCDDGmGzKbRnM5MVncKaicRKyEdPiXOr8=";
+   };
+ in
+ stdenv.mkDerivation {
