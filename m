@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] openstackclient: init at 1.5
-Date: Thu, 19 Aug 2021 22:22:55 +0000
-Message-ID: <134282.c902291274@nixpkgs.nixlore.dev>
-In-Reply-To: <134282@nixpkgs.nixlore.dev>
-References: <134282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn2nix: deprecate phases
+Date: Thu, 19 Aug 2021 23:37:17 +0000
+Message-ID: <134359.c902321275@nixpkgs.nixlore.dev>
+In-Reply-To: <134359@nixpkgs.nixlore.dev>
+References: <134359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134282#issuecomment-902291274
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134359#issuecomment-902321275
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 yep. I left a comment there. Hopefully upstream improves on the reliability at some point and we can turn it back on.
+thanks for improving nixpkgs!
