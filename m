@@ -1,39 +1,58 @@
-From: "jasonrm" <jasonrm@users.noreply.github.com>
+From: "Jason R. McNeil" <jason@mcneil.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mysql80: fix build on darwin
-Date: Thu, 19 Aug 2021 07:46:04 +0000
-Message-ID: <134767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql80: fix build on darwin
+Date: Thu, 19 Aug 2021 07:46:05 +0000
+Message-ID: <134767.patch.5c452f15af7d@nixpkgs.nixlore.dev>
+In-Reply-To: <134767@nixpkgs.nixlore.dev>
+References: <134767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134767/commits/5c452f15af7d11a1609f25ac14b42b82d0185a37
 X-GitHub-Login: jasonrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 sw_vers is called during build since 8.0.26
 
 - https://github.com/mysql/mysql-server/commit/83b87ae7f8b0849cca20778ab0e34f2026619c1e
 
 Fixes #132288
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134767
-base-commit: 6c64610487b576e3b4a15377816511f37492425c
+ pkgs/servers/sql/mysql/8.0.x.nix | 4 ++--
+ pkgs/top-level/all-packages.nix  | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
+index 8e7c5a0425d3..e37789e7ee6c 100644
+--- a/pkgs/servers/sql/mysql/8.0.x.nix
++++ b/pkgs/servers/sql/mysql/8.0.x.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, bison, cmake, pkg-config
+ , boost, icu, libedit, libevent, lz4, ncurses, openssl, protobuf, re2, readline, zlib, zstd
+-, numactl, perl, cctools, CoreServices, developer_cmds, libtirpc, rpcsvc-proto, curl
++, numactl, perl, cctools, CoreServices, developer_cmds, libtirpc, rpcsvc-proto, curl, DarwinTools
+ }:
+ 
+ let
+@@ -32,7 +32,7 @@ self = stdenv.mkDerivation rec {
+   ] ++ lib.optionals stdenv.isLinux [
+     numactl libtirpc
+   ] ++ lib.optionals stdenv.isDarwin [
+-    cctools CoreServices developer_cmds
++    cctools CoreServices developer_cmds DarwinTools
+   ];
+ 
+   outputs = [ "out" "static" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 585235b9afd6..4233179e8620 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20215,7 +20215,7 @@ with pkgs;
+   };
+ 
+   mysql80 = callPackage ../servers/sql/mysql/8.0.x.nix {
+-    inherit (darwin) cctools developer_cmds;
++    inherit (darwin) cctools developer_cmds DarwinTools;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+     boost = boost173; # Configure checks for specific version.
+     protobuf = protobuf3_11;
