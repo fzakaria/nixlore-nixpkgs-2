@@ -1,35 +1,38 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.luv: 0.5.9 -> 0.5.10
-Date: Thu, 19 Aug 2021 09:58:48 +0000
-Message-ID: <134781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.luv: 0.5.9 -> 0.5.10
+Date: Thu, 19 Aug 2021 09:58:49 +0000
+Message-ID: <134781.patch.26f25d4e9dde@nixpkgs.nixlore.dev>
+In-Reply-To: <134781@nixpkgs.nixlore.dev>
+References: <134781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134781/commits/26f25d4e9dde957c4fe9b67300bfba693a7a3a72
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/aantron/luv/releases/tag/0.5.10
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134781
-base-commit: 3fbb3d909196317505607d3929077a3d061cee0b
+ pkgs/development/ocaml-modules/luv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/luv/default.nix b/pkgs/development/ocaml-modules/luv/default.nix
+index 8aaf1bcbddb4..fec487aeac20 100644
+--- a/pkgs/development/ocaml-modules/luv/default.nix
++++ b/pkgs/development/ocaml-modules/luv/default.nix
+@@ -6,12 +6,12 @@
+ 
+ buildDunePackage rec {
+   pname = "luv";
+-  version = "0.5.9";
++  version = "0.5.10";
+   useDune2 = true;
+ 
+   src = fetchurl {
+     url = "https://github.com/aantron/luv/releases/download/${version}/luv-${version}.tar.gz";
+-    sha256 = "0bbv28vgv5mnfbn1gag5fh3n4d9nkffqy3bif3pf47677c493ym2";
++    sha256 = "0zygir01d6vglfs4b3klnbg90glvyl9agq5xnzn8hmsb6d8z0jqp";
+   };
+ 
+   postConfigure = ''
