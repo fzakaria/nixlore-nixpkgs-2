@@ -1,31 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python39Packages.rq: add import check
-Date: Thu, 19 Aug 2021 17:35:25 +0000
-Message-ID: <134833.patch.566823e49394@nixpkgs.nixlore.dev>
-In-Reply-To: <134833@nixpkgs.nixlore.dev>
-References: <134833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.luv: 0.5.9 -> 0.5.10
+Date: Thu, 19 Aug 2021 17:36:41 +0000
+Message-ID: <134781.c902110377@nixpkgs.nixlore.dev>
+In-Reply-To: <134781@nixpkgs.nixlore.dev>
+References: <134781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134833/commits/566823e49394a672541d568e9cdd553481340e52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134781#issuecomment-902110377
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rq/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 134781` at 26f25d4e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
-index c634aedce1ae..abed10521d92 100644
---- a/pkgs/development/python-modules/rq/default.nix
-+++ b/pkgs/development/python-modules/rq/default.nix
-@@ -15,6 +15,8 @@ buildPythonPackage rec {
-   # test require a running redis rerver, which is something we can't do yet
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "rq" ];
-+
-   propagatedBuildInputs = [ click redis ];
- 
-   meta = with lib; {
+  7 packages built successfully:
+
+- haxe (haxe_4_2)
+- hxcpp (haxePackages.hxcpp)
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_4_0
+- haxe_4_1
+
+--------
+
+Result of `nixpkgs-review pr 134781` at 26f25d4e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built successfully:
+
+- haxe (haxe_4_2)
+- hxcpp (haxePackages.hxcpp)
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_4_0
+- haxe_4_1
