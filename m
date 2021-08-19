@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycm: clean up checkPhase
-Date: Thu, 19 Aug 2021 17:32:52 +0000
-Message-ID: <134749.merged.1629394372@nixpkgs.nixlore.dev>
-In-Reply-To: <134749@nixpkgs.nixlore.dev>
-References: <134749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pysaml2: 6.5.2 -> 7.0.1
+Date: Thu, 19 Aug 2021 17:34:51 +0000
+Message-ID: <134830.r734285621@nixpkgs.nixlore.dev>
+In-Reply-To: <134830@nixpkgs.nixlore.dev>
+References: <134830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134749
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134830#pullrequestreview-734285621
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30fbae14f1291deb358c0c4e834bc7c3ff322c42.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 134830 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- python38Packages.pysaml2
+- python39Packages.pysaml2
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
