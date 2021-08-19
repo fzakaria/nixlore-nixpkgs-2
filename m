@@ -1,17 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flitter: init at unstable-2020-10-05
-Date: Thu, 19 Aug 2021 14:23:36 +0000
-Message-ID: <122562.c901959528@nixpkgs.nixlore.dev>
+Date: Thu, 19 Aug 2021 14:24:04 +0000
+Message-ID: <122562.c901959895@nixpkgs.nixlore.dev>
 In-Reply-To: <122562@nixpkgs.nixlore.dev>
 References: <122562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122562#issuecomment-901959528
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122562#issuecomment-901959895
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR author cannot set the status to `needs_merger`. Please wait for an external review.
+Then I guess
 
-If you are not the PR author and you are reading this, please review the [usage](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md) of this bot. You may be able to help. Please make an honest attempt to resolve all outstanding issues before setting to `needs_merger`.
+/status needs_reviewer
