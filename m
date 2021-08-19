@@ -1,41 +1,49 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nextpnr: 2021.08.06 -> 2021.08.16
-Date: Thu, 19 Aug 2021 08:21:37 +0000
-Message-ID: <134773.patch.fcbccbdf4fa6@nixpkgs.nixlore.dev>
-In-Reply-To: <134773@nixpkgs.nixlore.dev>
-References: <134773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-astropy: add empty checkPhase
+Date: Thu, 19 Aug 2021 08:28:56 +0000
+Message-ID: <134774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134773/commits/fcbccbdf4fa656be04eaca3496adbe2b2c994b84
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134774
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
----
- pkgs/development/compilers/nextpnr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+`pytest-astropy` fails to build. `doCheck = false;` is set but somehow the check phase is running.
+```bash
+[...]
+Executing pythonImportsCheckPhase
+pytestcachePhase
+pytestCheckPhase
+Executing pytestCheckPhase
+============================= test session starts ==============================
+platform linux -- Python 3.9.6, pytest-6.2.4, py-1.10.0, pluggy-0.13.1
+rootdir: /build/pytest-astropy-0.8.0
+plugins: hypothesis-6.14.0, astropy-header-0.1.2, doctestplus-0.9.0, filter-subpackage-0.1.1, cov-2.12.1, remotedata-0.3.2, openfiles-0.5.0, arraydiff-0.3
+collected 0 items                                                              
 
-diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
-index 2516d9c8100b..949c70318ace 100644
---- a/pkgs/development/compilers/nextpnr/default.nix
-+++ b/pkgs/development/compilers/nextpnr/default.nix
-@@ -14,14 +14,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nextpnr";
--  version = "2021.08.06";
-+  version = "2021.08.16";
- 
-   srcs = [
-     (fetchFromGitHub {
-       owner  = "YosysHQ";
-       repo   = "nextpnr";
--      rev    = "dd6376433154e008045695f5420469670b0c3a88";
--      sha256 = "197k0a3cjnwinr4nnx7gqvpfi0wdhnmsmvcx12166jg7m1va5kw7";
-+      rev    = "b37d133c43c45862bd5c550b5d7fffaa8c49b968";
-+      sha256 = "0qc9d8cay2j5ggn0mgjq484vv7a14na16s9dmp7bqz7r9cn4b98n";
-       name   = "nextpnr";
-     })
-     (fetchFromGitHub {
+============================ no tests ran in 0.01s =============================
+builder for '/nix/store/yv6b95hqxw6qwybbn28pxgn3msx2lc8c-python3.9-pytest-astropy-0.8.0.drv' failed with exit code 5
+error: build of '/nix/store/yv6b95hqxw6qwybbn28pxgn3msx2lc8c-python3.9-pytest-astropy-0.8.0.drv' failed
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134774
+base-commit: de5b6e117d15a067255109c8be46d4dab181b9a6
