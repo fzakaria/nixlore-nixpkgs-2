@@ -1,27 +1,27 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CHICKEN docs and updates
-Date: Thu, 19 Aug 2021 20:00:09 +0000
-Message-ID: <134514.rc692444078@nixpkgs.nixlore.dev>
-In-Reply-To: <134514.rc691594779@nixpkgs.nixlore.dev>
-References: <134514@nixpkgs.nixlore.dev> <134514.rc691594779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.alectryon: patch to fix permission issues
+Date: Thu, 19 Aug 2021 20:13:39 +0000
+Message-ID: <134529.rc692452051@nixpkgs.nixlore.dev>
+In-Reply-To: <134529.rc692425365@nixpkgs.nixlore.dev>
+References: <134529@nixpkgs.nixlore.dev> <134529.rc692425365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134514#discussion_r692444078
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134529#discussion_r692452051
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/chicken.section.md b/doc/languages-frameworks/chicken.section.md
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/alectryon/c779def3fa268e703d4e0ff8ae0b2981e194b269.patch b/pkgs/development/python-modules/alectryon/c779def3fa268e703d4e0ff8ae0b2981e194b269.patch
+> @@ -0,0 +1,37 @@
 > [...]
+> +From: =?UTF-8?q?Cl=C3=A9ment=20Pit-Claudel?= <clement.pitclaudel@live.com>
+> +Date: Tue, 17 Aug 2021 11:29:16 -0400
+> +Subject: [PATCH] cli: Don't copy permissions of asset files
 > +
-> +## Updating Eggs
+> +* alectryon/cli.py (copy_assets): Use shutil.copyfile (which does not copy file
+> +permissions) instead of shutil.copy.
 > +
-> +nixpkgs does not know about all eggs, but includes support for
-> +[egg2nix](https://github.com/the-kenny/egg2nix), which can be used to
-> +automatically include published eggs.
-> +
-> +The procedure consists of running the following shell commands:
+> +https://github.com/NixOS/nixpkgs/pull/134454
 
-Versions are pinned. We take an all-or-nothing snapshot of working packages, akin to our Node.js integration. This is probably what we desire, but it does mean that introducing new eggs must happen after we update the existing eggs. I'll add this to the doc, too.
+did you submit it to the alectryon project? Then we could fetch that commit? If not please name the patch better than the commit sha.
