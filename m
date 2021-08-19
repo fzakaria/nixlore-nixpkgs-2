@@ -1,49 +1,43 @@
 From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linkedin-messaging: init at v0.5.0
-Date: Thu, 19 Aug 2021 15:18:44 +0000
-Message-ID: <134816.patch.0bf9f386055b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linkedin-matrix: init at v0.5.1
+Date: Thu, 19 Aug 2021 15:18:45 +0000
+Message-ID: <134816.patch.211a7b0039d2@nixpkgs.nixlore.dev>
 In-Reply-To: <134816@nixpkgs.nixlore.dev>
 References: <134816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134816/commits/0bf9f386055b72504d660edb6366482475087753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134816/commits/211a7b0039d2c749531c5117e990ccf59191773f
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linkedin-messaging/default.nix            | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/linkedin-messaging/default.nix
+ pkgs/servers/linkedin-matrix/default.nix | 57 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/servers/linkedin-matrix/default.nix
 
-diff --git a/pkgs/development/python-modules/linkedin-messaging/default.nix b/pkgs/development/python-modules/linkedin-messaging/default.nix
+diff --git a/pkgs/servers/linkedin-matrix/default.nix b/pkgs/servers/linkedin-matrix/default.nix
 new file mode 100644
-index 000000000000..f17dfe43106a
+index 000000000000..464349ccbcfd
 --- /dev/null
-+++ b/pkgs/development/python-modules/linkedin-messaging/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry
-+, aiohttp
-+, beautifulsoup4
-+, dataclasses-json
-+, pytestCheckHook
-+}:
++++ b/pkgs/servers/linkedin-matrix/default.nix
+@@ -0,0 +1,57 @@
++{ lib, python3, fetchFromGitLab }:
++
++with python3.pkgs;
 +
 +buildPythonPackage rec {
-+  pname = "linkedin-messaging";
-+  version = "0.5.0";
++  pname = "linkedin-matrix";
++  version = "0.5.1";
 +  format = "pyproject";
 +
-+  src = fetchFromGitHub {
-+    owner = "sumnerevans";
-+    repo = "linkedin-messaging-api";
++  src = fetchFromGitLab {
++    owner = "beeper";
++    repo = "linkedin";
 +    rev = "v${version}";
-+    sha256 = "sha256-Jjhaua9zUDX+dMaaFNKVf2cojRIfiVjHZvNlmJHw8rc=";
++    sha256 = "sha256-o4EUwkf/6BXL5oFOciyVbYHuVHCIEoZmd4QZjCRWYko=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -51,36 +45,52 @@ index 000000000000..f17dfe43106a
 +  ];
 +
 +  propagatedBuildInputs = [
-+    aiohttp
-+    beautifulsoup4
-+    dataclasses-json
++    asyncpg
++    CommonMark
++    linkedin-messaging
++    mautrix
++    pillow
++    prometheus-client
++    python-olm
++    python_magic
++    ruamel-yaml
++    systemd
++    unpaddedbase64
 +  ];
 +
-+  postPatch = ''
-+    sed -i "/--cov/d" pyproject.toml
++  postInstall = ''
++    mkdir -p $out/bin
++
++    # Make a little wrapper for running linkedin-matrix with its dependencies
++    echo "$linkedinMatrixScript" > $out/bin/linkedin-matrix
++    echo "#!/bin/sh
++      exec python -m linkedin_matrix \"\$@\"
++    " > $out/bin/linkedin-matrix
++    chmod +x $out/bin/linkedin-matrix
++    wrapProgram $out/bin/linkedin-matrix \
++      --prefix PATH : ${lib.makeBinPath [ python3 ]} \
++      --set PYTHONPATH "$PYTHONPATH"
 +  '';
 +
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "linkedin_messaging" ];
++  pythonImportsCheck = [ "linkedin_matrix" ];
 +
 +  meta = with lib; {
-+    description = "An unofficial API for interacting with LinkedIn Messaging.";
-+    homepage = "https://github.com/sumnerevans/linkedin-messaging-api";
++    description = "A LinkedIn Messaging <-> Matrix bridge.";
++    homepage = "https://gitlab.com/beeper/linkedin";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.sumnerevans ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 686dd8c0f363..44e44a5c22c8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4295,6 +4295,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5eaea3f72f88..5f682a173087 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7066,6 +7066,8 @@ with pkgs;
  
-   line_profiler = callPackage ../development/python-modules/line_profiler { };
+   limesurvey = callPackage ../servers/limesurvey { };
  
-+  linkedin-messaging = callPackage ../development/python-modules/linkedin-messaging { };
++  linkedin-matrix = callPackage ../servers/linkedin-matrix { };
 +
-   linkify-it-py = callPackage ../development/python-modules/linkify-it-py { };
+   linuxquota = callPackage ../tools/misc/linuxquota { };
  
-   linode-api = callPackage ../development/python-modules/linode-api { };
+   liquidctl = with python3Packages; toPythonApplication liquidctl;
