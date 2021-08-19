@@ -1,31 +1,24 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/top-level/python-packages.nix
-Date: Thu, 19 Aug 2021 22:16:16 +0000
-Message-ID: <134892.patch.df41785fcaf5@nixpkgs.nixlore.dev>
-In-Reply-To: <134892@nixpkgs.nixlore.dev>
-References: <134892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update earthly maintainer and licenses list
+Date: Thu, 19 Aug 2021 22:17:05 +0000
+Message-ID: <134882.rc692523006@nixpkgs.nixlore.dev>
+In-Reply-To: <134882.rc692502403@nixpkgs.nixlore.dev>
+References: <134882@nixpkgs.nixlore.dev> <134882.rc692502403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134892/commits/df41785fcaf5f753a098fc08da02785de921445c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134882#discussion_r692523006
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
+> @@ -35,7 +35,7 @@ buildGoModule rec {
+>      description = "Build automation for the container era";
+>      homepage = "https://earthly.dev/";
+>      changelog = "https://github.com/earthly/earthly/releases/tag/v${version}";
+> -    license = licenses.bsl11;
+> -    maintainers = with maintainers; [ mdsp ];
+> +    license = with licenses; [ bsl11 mpl20 ];
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f39055bbedc6..ef22cfe3e37b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1930,7 +1930,7 @@ in {
- 
-   desktop-notifier = callPackage ../development/python-modules/desktop-notifier { };
- 
--  detect-secrets= callPackage ../development/python-modules/detect-secrets { };
-+  detect-secrets = callPackage ../development/python-modules/detect-secrets { };
- 
-   devolo-home-control-api = callPackage ../development/python-modules/devolo-home-control-api { };
- 
+https://github.com/earthly/earthly says at the end of the README "Earthly is licensed under the Business Source License 1.1. See licenses/BSL for more information."
