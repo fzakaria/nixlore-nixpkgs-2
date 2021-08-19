@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.trustme: 0.8.0 -> 0.9.0
-Date: Thu, 19 Aug 2021 18:27:24 +0000
-Message-ID: <134633.c902143040@nixpkgs.nixlore.dev>
-In-Reply-To: <134633@nixpkgs.nixlore.dev>
-References: <134633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 1.20.4 -> 2021.8.0
+Date: Thu, 19 Aug 2021 18:31:46 +0000
+Message-ID: <134647.merged.1629397906@nixpkgs.nixlore.dev>
+In-Reply-To: <134647@nixpkgs.nixlore.dev>
+References: <134647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134633#issuecomment-902143040
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134647
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged. Do we want to target staging?
+Merged into master as b3c98e9b5d04924954a08573d4a705958f1820e1.
