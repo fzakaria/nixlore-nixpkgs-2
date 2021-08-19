@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: suggest wpa_supplicant command that doesn't fail with sudo
-Date: Wed, 18 Aug 2021 08:02:36 +0000
-Message-ID: <105521.closed.1629273756@nixpkgs.nixlore.dev>
-In-Reply-To: <105521@nixpkgs.nixlore.dev>
-References: <105521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Thu, 19 Aug 2021 18:01:41 +0000
+Message-ID: <105153.c902125969@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105521
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-902125969
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Periodic merge from `staging-next` into `staging` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/1147975584).
