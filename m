@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "agarden" <agarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: add version 1.76
-Date: Tue, 17 Aug 2021 18:33:24 +0000
-Message-ID: <120132.c900536744@nixpkgs.nixlore.dev>
-In-Reply-To: <120132@nixpkgs.nixlore.dev>
-References: <120132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvpn3: init at 13_beta
+Date: Thu, 19 Aug 2021 13:06:37 +0000
+Message-ID: <120352.c901899723@nixpkgs.nixlore.dev>
+In-Reply-To: <120352@nixpkgs.nixlore.dev>
+References: <120352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120132#issuecomment-900536744
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120352#issuecomment-901899723
+X-GitHub-Login: agarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Boost 1.77 has since been released. Maybe we can skip 1.76 altogether and jump directly to 1.77 .
-
-https://www.boost.org/users/history/version_1_77_0.html
+This works for me, after creating the necessary user and group and adding it to dbus.packages.
