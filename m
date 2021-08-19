@@ -1,59 +1,38 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.jaxlib: add cudatoolkit_11 to rpaths
-Date: Thu, 19 Aug 2021 22:24:48 +0000
-Message-ID: <134894.patch.8f06bd48f26a@nixpkgs.nixlore.dev>
-In-Reply-To: <134894@nixpkgs.nixlore.dev>
-References: <134894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.policyuniverse: init at 1.4.0.20210816
+Date: Thu, 19 Aug 2021 22:25:30 +0000
+Message-ID: <134895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134894/commits/8f06bd48f26af655d9c112b27eb3d22a874685c4
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134895
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jaxlib/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Parse and Process AWS IAM Policies, Statements, ARNs and wildcards.
 
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index af0755bf9dd0..7761c0372994 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -4,11 +4,14 @@
- 
- # For future reference, the easiest way to test the GPU backend is to run
- #   NIX_PATH=.. nix-shell -p python3 python3Packages.jax "python3Packages.jaxlib.override { cudaSupport = true; }"
-+#   export XLA_FLAGS=--xla_gpu_force_compilation_parallelism=1
- #   python -c "from jax.lib import xla_bridge; assert xla_bridge.get_backend().platform == 'gpu'"
- #   python -c "from jax import random; random.PRNGKey(0)"
--# See https://github.com/google/jax/issues/971#issuecomment-508216439. There's
--# no convenient way to test the GPU backend in the derivation since the nix
--# build environment blocks access to the GPU.
-+#   python -c "from jax import random; x = random.normal(random.PRNGKey(0), (100, 100)); x @ x"
-+# There's no convenient way to test the GPU backend in the derivation since the
-+# nix build environment blocks access to the GPU. See also:
-+#   * https://github.com/google/jax/issues/971#issuecomment-508216439
-+#   * https://github.com/google/jax/issues/5723#issuecomment-913038780
- 
- { addOpenGLRunpath, autoPatchelfHook, buildPythonPackage, config, fetchPypi
- , fetchurl, isPy39, lib, stdenv
-@@ -57,6 +60,7 @@ buildPythonPackage rec {
-   # artifacts. autoPatchelfHook runs in postFixup and auto-stripping runs in the
-   # patchPhase. Dependencies:
-   #   * libcudart.so.11.0 -> cudatoolkit_11.lib
-+  #   * libcublas.so.11   -> cudatoolkit_11
-   #   * libcuda.so.1      -> opengl driver in /run/opengl-driver/lib
-   preInstallCheck = lib.optional cudaSupport ''
-     shopt -s globstar
-@@ -65,7 +69,9 @@ buildPythonPackage rec {
- 
-     for file in $out/**/*.so; do
-       rpath=$(patchelf --print-rpath $file)
--      patchelf --set-rpath "$rpath:${lib.makeLibraryPath [ cudatoolkit_11.lib ]}" $file
-+      # For some reason `makeLibraryPath` on `cudatoolkit_11` maps to
-+      # <cudatoolkit_11.lib>/lib which is different from <cudatoolkit_11>/lib.
-+      patchelf --set-rpath "$rpath:${cudatoolkit_11}/lib:${lib.makeLibraryPath [ cudatoolkit_11.lib ]}" $file
-     done
-   '';
- 
+https://github.com/Netflix-Skunkworks/policyuniverse
+
+Is a requirement to fix `checkov`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134895
+base-commit: 24dc7fe1626cc40b5ee8330249ea5018bc9ab685
