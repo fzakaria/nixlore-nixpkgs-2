@@ -1,36 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.py3status: 3.37 -> 3.38
-Date: Thu, 19 Aug 2021 16:07:12 +0000
-Message-ID: <134825.patch.df3bc88e635f@nixpkgs.nixlore.dev>
-In-Reply-To: <134825@nixpkgs.nixlore.dev>
-References: <134825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.bond-api: 0.1.12 -> 0.1.13
+Date: Thu, 19 Aug 2021 16:09:19 +0000
+Message-ID: <134797.c902041314@nixpkgs.nixlore.dev>
+In-Reply-To: <134797@nixpkgs.nixlore.dev>
+References: <134797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134825/commits/df3bc88e635fc37c0eb283b52c8ec64fa555c837
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134797#issuecomment-902041314
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py3status/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 134797` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
-index 1471d7b17336..c8d5068e4e73 100644
---- a/pkgs/development/python-modules/py3status/default.nix
-+++ b/pkgs/development/python-modules/py3status/default.nix
-@@ -24,11 +24,11 @@
- 
- buildPythonPackage rec {
-   pname = "py3status";
--  version = "3.37";
-+  version = "3.38";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e05fe64df57de0f86e9b1aca907cd6f080d85909085e594868af488ce3557809";
-+    sha256 = "5660163a91590f320685263a738ab910c7a86346d9c85a68639a19ab83433ce6";
-   };
- 
-   doCheck = false;
+  3 packages built:
+
+- home-assistant
+- python38Packages.bond-api
+- python39Packages.bond-api
