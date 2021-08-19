@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywemo: 0.6.6 -> 0.6.7
-Date: Thu, 19 Aug 2021 17:46:34 +0000
-Message-ID: <134769.merged.1629395194@nixpkgs.nixlore.dev>
-In-Reply-To: <134769@nixpkgs.nixlore.dev>
-References: <134769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 0.9.8 -> 0.9.9
+Date: Thu, 19 Aug 2021 17:47:08 +0000
+Message-ID: <134778.merged.1629395228@nixpkgs.nixlore.dev>
+In-Reply-To: <134778@nixpkgs.nixlore.dev>
+References: <134778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134778
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff415f37bd2ad704be62b94755d5dbd623250e10.
+Merged into master as 94d00858ba5cac315021e173b1baa9dc4e9463ea.
