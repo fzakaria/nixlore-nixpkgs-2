@@ -1,12 +1,12 @@
 From: "Your Name" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] perlPackages.PodMinimumVersion: init at 50
-Date: Thu, 19 Aug 2021 14:13:39 +0000
-Message-ID: <134808.patch.35ac5defa06a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] perlPackages.PerlCriticPulp: init at 99
+Date: Thu, 19 Aug 2021 14:13:40 +0000
+Message-ID: <134808.patch.93e78ad21eff@nixpkgs.nixlore.dev>
 In-Reply-To: <134808@nixpkgs.nixlore.dev>
 References: <134808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134808/commits/35ac5defa06a128274ba047f49de009a1f4a8daa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134808/commits/93e78ad21eff4d278d1b23e7a73b5b2205ea6158
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4361f2eccdaa..45be9e6636dd 100644
+index 45be9e6636dd..1c91657c72f4 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17305,6 +17305,21 @@ let
+@@ -16927,6 +16927,21 @@ let
+     };
+   };
  
-   Po4a = callPackage ../development/perl-modules/Po4a { };
- 
-+  PodMinimumVersion = buildPerlPackage {
-+    pname = "Pod-MinimumVersion";
-+    version = "50";
++  PerlCriticPulp = buildPerlPackage {
++    pname = "Perl-Critic-Pulp";
++    version = "99";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/K/KR/KRYDE/Pod-MinimumVersion-50.tar.gz";
-+      sha256 = "0bd2812d9aacbd99bb71fa103a4bb129e955c138ba7598734207dc9fb67b5a6f";
++      url = "mirror://cpan/authors/id/K/KR/KRYDE/Perl-Critic-Pulp-99.tar.gz";
++      sha256 = "b8fda842fcbed74d210257c0a284b6dc7b1d0554a47a3de5d97e7d542e23e7fe";
 +    };
-+    propagatedBuildInputs = [ IOString PodParser ];
++    propagatedBuildInputs = [ IOString ListMoreUtils PPI PerlCritic PodMinimumVersion ];
 +    meta = {
-+      homepage = "http://user42.tuxfamily.org/pod-minimumversion/index.html";
-+      description = "Determine minimum Perl version of POD directives";
-+      license = lib.licenses.free;
++      homepage = "http://user42.tuxfamily.org/perl-critic-pulp/index.html";
++      description = "Some add-on policies for Perl::Critic";
++      license = lib.licenses.gpl3Plus;
 +    };
 +  };
 +
-   POE = buildPerlPackage {
-     pname = "POE";
-     version = "1.368";
+   PerlDestructLevel = buildPerlPackage {
+     pname = "Perl-Destruct-Level";
+     version = "0.02";
