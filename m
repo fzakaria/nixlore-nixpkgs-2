@@ -1,67 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Paperless-ng cannot add documents
-Date: Thu, 19 Aug 2021 13:55:19 +0000
-Message-ID: <134802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Use luajit-openresty with Neovim on aarch64-darwin
+Date: Thu, 19 Aug 2021 13:56:37 +0000
+Message-ID: <134791.rc692135723@nixpkgs.nixlore.dev>
+In-Reply-To: <134791.patch.fb5156c0e850@nixpkgs.nixlore.dev>
+References: <134791@nixpkgs.nixlore.dev> <134791.patch.fb5156c0e850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134802
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134791#discussion_r692135723
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27971,31 +27971,9 @@ with pkgs;
+> [...]
+> -    #         no file '/usr/local/lib/lua/5.1/luarocks.so'
+> -    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/lib/lua/5.1/luarocks.so'
+> -    #         no file '/usr/local/lib/lua/5.1/loadall.so')
+> -    # make: *** [GNUmakefile:57: luarocks] Error 1
+> -    #
+> -    # See https://github.com/NixOS/nixpkgs/issues/129099
+> -    # Possibly related: https://github.com/neovim/neovim/issues/7879
+> +    # See issues #129099 and #128959 on https://github.com/NixOS/nixpkgs
 
-Whenever I try to add a document using the web ui, it uploads and then waits forever to finish processing. Looking at the log in the same UI, I see the following lines:
-
-```console
-...
-[2021-08-19 15:24:37,558] [ERROR] [paperless.consumer] Cannot consume /tmp/paperless/paperless-upload-41faim54: File not found.
-[2021-08-19 15:46:09,759] [ERROR] [paperless.consumer] Cannot consume /tmp/paperless/paperless-upload-b4jpxtsc: File not found.
-...
-```
-
-And when doing `systemctl status paperless-ng-server.service` I see that it fails with `documents.consumer.ConsumerError: 2021-07.pdf: Cannot consume /tmp/paperless/paperless-upload-b4jpxtsc: File not found.`.
-
-This is clearly due to the `privateTmp = true` in the services, instead we should share `/tmp` between the `paperless-ng-web` and `paperless-ng-server` services (and potentially the `consumer` too?).
-
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `services.paperless-ng.enable = true;`
-2. upload a document
-3. wait forever
-
-### Expected behavior
-
-The document should upload and finish processing correctly, being readable accross services.
-
-### Notify maintainers
-
-@Flakebi @erikarvstedt
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.94, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
- - channels(ambroisie): `""`
- - channels(root): `"nixos-21.11pre293089.1c2986bbb80"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-- paperless-ng
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/134802
+I'd rather use full URLs here like it was done earlier, but I guess that's a matter of preference
