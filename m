@@ -1,29 +1,31 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: fix updateScript
-Date: Thu, 19 Aug 2021 10:51:02 +0000
-Message-ID: <134786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: fix updateScript
+Date: Thu, 19 Aug 2021 10:51:03 +0000
+Message-ID: <134786.patch.bc8314451c00@nixpkgs.nixlore.dev>
+In-Reply-To: <134786@nixpkgs.nixlore.dev>
+References: <134786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134786/commits/bc8314451c002c2cbe51426ad49c3a5f5609c320
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Maybe `update-vscode.sh` should be used.
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/update-vscode.sh
-
-Probably related: 
-- https://github.com/NixOS/nixpkgs/pull/124291
-- https://github.com/NixOS/nixpkgs/pull/97938
-
-###### Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134786
-base-commit: f5f977290484d2e94b3566c0d476d1dd10defea8
+ pkgs/applications/editors/vscode/vscode.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 338a1e23af2a..03d7ba3ec8c6 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -39,7 +39,7 @@ in
+ 
+     sourceRoot = "";
+ 
+-    updateScript = ./update-vscodium.sh;
++    updateScript = ./update-vscode.sh;
+ 
+     meta = with lib; {
+       description = ''
