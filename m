@@ -1,38 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.micloud: 0.3 -> 0.4
-Date: Thu, 19 Aug 2021 22:01:07 +0000
-Message-ID: <134890.patch.0945db1acd4c@nixpkgs.nixlore.dev>
-In-Reply-To: <134890@nixpkgs.nixlore.dev>
-References: <134890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.hijri-converter: 2.1.3 -> 2.2.0
+Date: Thu, 19 Aug 2021 22:06:54 +0000
+Message-ID: <134891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134890/commits/0945db1acd4cf26680fcdd1e1f026b3934989543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134891
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/micloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2.2.0
 
-diff --git a/pkgs/development/python-modules/micloud/default.nix b/pkgs/development/python-modules/micloud/default.nix
-index 3b3bf4484497..8fdc7910fe83 100644
---- a/pkgs/development/python-modules/micloud/default.nix
-+++ b/pkgs/development/python-modules/micloud/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "micloud";
--  version = "0.3";
-+  version = "0.4";
- 
-   src = fetchFromGitHub {
-     owner = "Squachen";
-     repo = "micloud";
-     rev = "v_${version}";
--    sha256 = "0267zyr79nfb5f9rwdwq3ym258yrpxx1b71xiqmszyz5s83mcixm";
-+    sha256 = "01z1qfln6f7pnxb4ssmyygyamnfgh36fzgn85s8axdwy8wrch20x";
-   };
- 
-   propagatedBuildInputs = [
+Change log: https://github.com/dralshehri/hijri-converter/releases/tag/v2.2.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134891
+base-commit: 24dc7fe1626cc40b5ee8330249ea5018bc9ab685
