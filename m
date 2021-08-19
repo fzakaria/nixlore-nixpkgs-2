@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.trimesh: 3.9.20 -> 3.9.28
-Date: Thu, 19 Aug 2021 15:19:12 +0000
-Message-ID: <134817.patch.1457ec79c781@nixpkgs.nixlore.dev>
-In-Reply-To: <134817@nixpkgs.nixlore.dev>
-References: <134817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libreoffice: xdg-open-brief.patch not needed for 7.2
+Date: Thu, 19 Aug 2021 15:19:38 +0000
+Message-ID: <134776.rc692217708@nixpkgs.nixlore.dev>
+In-Reply-To: <134776.rc692009393@nixpkgs.nixlore.dev>
+References: <134776@nixpkgs.nixlore.dev> <134776.rc692009393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134817/commits/1457ec79c781031f75ba48e7524fd71ee3c4d9ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134776#discussion_r692217708
+X-GitHub-Login: ilmari-lauhakangas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trimesh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+> @@ -92,9 +90,6 @@ in (mkDrv rec {
+>      libs = list:
+>        lib.concatMapStringsSep " " (e: "-L${lib.getLib e}/lib") list;
+>    in ''
+> -    substituteInPlace shell/source/unix/exec/shellexec.cxx \
+> -      --replace /usr/bin/xdg-open ${if kdeIntegration then "kde-open5" else "xdg-open"}
 
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index e9b80d79794a..6c97bae534b4 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "trimesh";
--  version = "3.9.20";
-+  version = "3.9.28";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "476173507224bd07febc94070d30e5d704f541b48cd2db4c3bc2fe562498e22c";
-+    sha256 = "d352f57a1a475ac4fab28031121f1541eb5d9d253ee4f21712cf3871324f5692";
-   };
- 
-   propagatedBuildInputs = [ numpy ];
+Sorry, I just don't know what you are referring to :)
