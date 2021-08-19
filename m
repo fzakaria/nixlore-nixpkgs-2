@@ -1,34 +1,41 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_scala=5F2=5F12:_2.12.13_=E2=86=92_2.12.14?=
-Date: Thu, 19 Aug 2021 20:16:01 +0000
-Message-ID: <134867@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_scala=5F2=5F12:_2.12.13_=E2=86=92_2.12.14?=
+Date: Thu, 19 Aug 2021 20:16:02 +0000
+Message-ID: <134867.patch.cd95007afdb6@nixpkgs.nixlore.dev>
+In-Reply-To: <134867@nixpkgs.nixlore.dev>
+References: <134867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134867/commits/cd95007afdb65695cb8b0a73b45dae35c40113eb
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134867
-base-commit: 5fd54aac2a60f37d29ece3b5d21a81273a8bd0f0
+ pkgs/development/compilers/scala/2.x.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/scala/2.x.nix b/pkgs/development/compilers/scala/2.x.nix
+index fe821f18c156..1ffdc5ec0263 100644
+--- a/pkgs/development/compilers/scala/2.x.nix
++++ b/pkgs/development/compilers/scala/2.x.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, lib, fetchurl, makeWrapper, jre, gnugrep, coreutils
+-, writeScript, common-updater-scripts, git, gnused, nix, nixfmt, majorVersion }:
++{ stdenv, lib, fetchurl, makeWrapper, jre, gnugrep, coreutils, writeScript
++, common-updater-scripts, git, gnused, nix, nixfmt, majorVersion }:
+ 
+ with lib;
+ 
+@@ -20,8 +20,8 @@ let
+     };
+ 
+     "2.12" = {
+-      version = "2.12.13";
+-      sha256 = "17548sx7liskkadqiqaajmwp2w7bh9m2d8hp2mwyg8yslmjx4pcc";
++      version = "2.12.14";
++      sha256 = "/X4+QDIogBOinAoUR8WX+vew5Jl2LA2YHbIQmel4BCY=";
+       pname = "scala_2_12";
+     };
+ 
