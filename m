@@ -1,17 +1,38 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "zhenyavinogradov" <zhenyavinogradov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dyff: init at 1.4.3
-Date: Thu, 19 Aug 2021 09:33:05 +0000
-Message-ID: <134772.r733765995@nixpkgs.nixlore.dev>
-In-Reply-To: <134772@nixpkgs.nixlore.dev>
-References: <134772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: fix icon location in the kernel definition
+Date: Thu, 19 Aug 2021 09:33:53 +0000
+Message-ID: <134779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134772#pullrequestreview-733765995
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134779
+X-GitHub-Login: zhenyavinogradov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
 
-Tested on x86-64 (nixos). It work, and can convert a random json to yaml with `dyff yaml <json path>`
+###### Motivation for this change
+
+The icon location is incorrect, `doc` directory exists inside `src` directory, but not on the top level.
+
+You can verify this with `ls $(nix-build --no-out-link -A sage.lib.src)/src/doc/common/themes/sage/static/sageicon.png`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134779
+base-commit: 32cc33e129012209115ccf8b4c0ba9a8eb811596
