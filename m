@@ -1,25 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 91.0 -> 91.0.1 [High security fix]
-Date: Thu, 19 Aug 2021 03:04:44 +0000
-Message-ID: <134744.c901572790@nixpkgs.nixlore.dev>
-In-Reply-To: <134744@nixpkgs.nixlore.dev>
-References: <134744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: 5.13.11 -> 5.13.12
+Date: Thu, 19 Aug 2021 03:11:26 +0000
+Message-ID: <134757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134744#issuecomment-901572790
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134757
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+###### Motivation for this change
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-134744-to-release-21.05 origin/release-21.05
-cd .worktree/backport-134744-to-release-21.05
-git checkout -b backport-134744-to-release-21.05
-ancref=$(git merge-base 5dd41287233d2d670645966dce7e1413af291e61 58b1998aa9d8e3705a2925bf2a53c355fffcda08)
-git cherry-pick -x $ancref..58b1998aa9d8e3705a2925bf2a53c355fffcda08
-```
+New stable release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134757
+base-commit: 62fe6c9892cf44ed8b2ceac17034af5a15e5318b
