@@ -1,38 +1,94 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cloudsplaining: init at 0.4.5, python3Packages.policy-sentry: init at 0.11.16
-Date: Thu, 19 Aug 2021 22:18:31 +0000
-Message-ID: <134893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cloudsplaining: init at 0.4.5
+Date: Thu, 19 Aug 2021 22:18:32 +0000
+Message-ID: <134893.patch.e0e208254175@nixpkgs.nixlore.dev>
+In-Reply-To: <134893@nixpkgs.nixlore.dev>
+References: <134893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134893/commits/e0e20825417564addcc2ce87b92acad3844a9cc5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for AWS IAM security assessment
-
-https://github.com/salesforce/cloudsplaining
-
-Is a requirement to fix `checkov`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134893
-base-commit: dc1f02f02a6a6fe2f041b3d299ee36f69d3d041b
+ .../python-modules/cloudsplaining/default.nix | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cloudsplaining/default.nix
+
+diff --git a/pkgs/development/python-modules/cloudsplaining/default.nix b/pkgs/development/python-modules/cloudsplaining/default.nix
+new file mode 100644
+index 000000000000..d99f66943d96
+--- /dev/null
++++ b/pkgs/development/python-modules/cloudsplaining/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, boto3
++, botocore
++, buildPythonPackage
++, cached-property
++, click
++, click-option-group
++, fetchFromGitHub
++, jinja2
++, markdown
++, policy-sentry
++, pytestCheckHook
++, pythonOlder
++, pyyaml
++, schema
++}:
++
++buildPythonPackage rec {
++  pname = "cloudsplaining";
++  version = "0.4.5";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "salesforce";
++    repo = pname;
++    rev = version;
++    sha256 = "0s446jji3c9x1gw0lsb03giir91cnv6dgh4nzxg9mc1rm9wy7gzw";
++  };
++
++  propagatedBuildInputs = [
++    boto3
++    botocore
++    cached-property
++    click
++    click-option-group
++    jinja2
++    markdown
++    policy-sentry
++    pyyaml
++    schema
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "cloudsplaining" ];
++
++  meta = with lib; {
++    description = "Python module for AWS IAM security assessment";
++    homepage = "https://github.com/salesforce/cloudsplaining";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 37ce4b573208..d1650b13e071 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1539,6 +1539,8 @@ in {
+ 
+   cloudsmith-api = callPackage ../development/python-modules/cloudsmith-api { };
+ 
++  cloudsplaining = callPackage ../development/python-modules/cloudsplaining { };
++
+   clustershell = callPackage ../development/python-modules/clustershell { };
+ 
+   clvm = callPackage ../development/python-modules/clvm { };
