@@ -1,58 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stevedore: 3.3.0 -> 3.4.0
-Date: Thu, 19 Aug 2021 19:17:54 +0000
-Message-ID: <134822.c902175540@nixpkgs.nixlore.dev>
-In-Reply-To: <134822@nixpkgs.nixlore.dev>
-References: <134822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins.{glow-nvim,gruvbox-nvim}: fix owner
+Date: Thu, 19 Aug 2021 19:18:51 +0000
+Message-ID: <134852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134822#issuecomment-902175540
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134852
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 134822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`pkgs/misc/vim-plugins/update.py` on master crashes with http 404 not found because author of these plugins changed their name
 
-2 packages marked as broken and skipped:
+https://github.com/ellisonleao/glow.nvim
 
-- python38Packages.optuna
-- python39Packages.optuna
+https://github.com/ellisonleao/gruvbox.nvim
 
-  1 package failed to build and already failed to build on hydra master:
+###### Things done
 
-- checkov: log was empty
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  1 package failed to build and are new build failure:
-
-- home-assistant: log was empty
-
-25 packages built:
-
-- jenkins-job-builder (python39Packages.jenkins-job-builder)
-- nox
-- papis (python39Packages.papis)
-- python38Packages.bandit
-- python38Packages.bugwarrior
-- python38Packages.cliff
-- python38Packages.doc8
-- python38Packages.dogpile_cache
-- python38Packages.jenkins-job-builder
-- python38Packages.papis
-- python38Packages.pynx584
-- python38Packages.stevedore
-- python38Packages.subliminal
-- python38Packages.tern
-- python38Packages.virtualenvwrapper
-- python39Packages.bandit
-- python39Packages.bugwarrior
-- python39Packages.cliff
-- python39Packages.doc8
-- python39Packages.dogpile_cache
-- python39Packages.pynx584
-- python39Packages.stevedore
-- python39Packages.subliminal
-- python39Packages.tern
-- python39Packages.virtualenvwrapper
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134852
+base-commit: 6fae01f8ede7a7bdd0b47058e2651815e6cad500
