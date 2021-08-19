@@ -1,38 +1,35 @@
-From: "zhenyavinogradov" <zhenyavinogradov@users.noreply.github.com>
+From: "Zhenya Vinogradov" <zhenyavinogradov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sage: fix icon location in the kernel definition
-Date: Thu, 19 Aug 2021 09:33:53 +0000
-Message-ID: <134779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sage: fix icon location in the kernel definition
+Date: Thu, 19 Aug 2021 09:33:54 +0000
+Message-ID: <134779.patch.6714723bfaba@nixpkgs.nixlore.dev>
+In-Reply-To: <134779@nixpkgs.nixlore.dev>
+References: <134779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134779/commits/6714723bfaba81b96543818f248b4c07d11cb2d9
 X-GitHub-Login: zhenyavinogradov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-The icon location is incorrect, `doc` directory exists inside `src` directory, but not on the top level.
-
-You can verify this with `ls $(nix-build --no-out-link -A sage.lib.src)/src/doc/common/themes/sage/static/sageicon.png`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The icon location is incorrect, `doc` directory exists inside `src`
+directory, but not on the top level.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134779
-base-commit: 32cc33e129012209115ccf8b4c0ba9a8eb811596
+ pkgs/applications/science/math/sage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
+index e39db4b1ac2d..b7821db1f9a7 100644
+--- a/pkgs/applications/science/math/sage/default.nix
++++ b/pkgs/applications/science/math/sage/default.nix
+@@ -38,8 +38,8 @@ let
+     ];
+     language = "sagemath";
+     # just one 16x16 logo is available
+-    logo32 = "${sage-src}/doc/common/themes/sage/static/sageicon.png";
+-    logo64 = "${sage-src}/doc/common/themes/sage/static/sageicon.png";
++    logo32 = "${sage-src}/src/doc/common/themes/sage/static/sageicon.png";
++    logo64 = "${sage-src}/src/doc/common/themes/sage/static/sageicon.png";
+   };
+ 
+   three = callPackage ./threejs-sage.nix { };
