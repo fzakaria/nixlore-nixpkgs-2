@@ -1,36 +1,49 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python38Packages.virtualenv-clone: 0.5.4 -> 0.5.6
-Date: Thu, 19 Aug 2021 20:48:39 +0000
-Message-ID: <134878.patch.bd28b13dbd20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python39Packages.virtualenv-clone: update meta, remove test only depedencies
+Date: Thu, 19 Aug 2021 20:48:40 +0000
+Message-ID: <134878.patch.2f7071098251@nixpkgs.nixlore.dev>
 In-Reply-To: <134878@nixpkgs.nixlore.dev>
 References: <134878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134878/commits/bd28b13dbd20b55a0e24e68c5719718e0f59574f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134878/commits/2f7071098251cdad39872a4f949e0a1d6cdbb606
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/virtualenv-clone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/virtualenv-clone/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/virtualenv-clone/default.nix b/pkgs/development/python-modules/virtualenv-clone/default.nix
-index 4dfebc13075f..d5f33d07614b 100644
+index d5f33d07614b..e49c35ebd8bb 100644
 --- a/pkgs/development/python-modules/virtualenv-clone/default.nix
 +++ b/pkgs/development/python-modules/virtualenv-clone/default.nix
-@@ -7,11 +7,11 @@
+@@ -1,7 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytest
+ , virtualenv
+ }:
  
- buildPythonPackage rec {
-   pname = "virtualenv-clone";
--  version = "0.5.4";
-+  version = "0.5.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0absh96fsxk9di7ir76f5djyfm2c214wnyk53avrhjy8akflhpk6";
-+    sha256 = "997c7d225eabc4d09e77672461f4bdf9f3a8ea9dc9e4a847b0e83dc8bad9573a";
+@@ -14,16 +13,15 @@ buildPythonPackage rec {
+     sha256 = "997c7d225eabc4d09e77672461f4bdf9f3a8ea9dc9e4a847b0e83dc8bad9573a";
    };
  
-   buildInputs = [ pytest ];
+-  buildInputs = [ pytest ];
+   propagatedBuildInputs = [ virtualenv ];
+ 
+-  # needs tox to run the tests
++  # tests are not included in pypi tarball and no module to import
+   doCheck = false;
+ 
+   meta = with lib; {
+     homepage = "https://github.com/edwardgeorge/virtualenv-clone";
+     description = "Script to clone virtualenvs";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+-
+ }
