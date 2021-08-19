@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] Misc static improvements (mainly ocaml and a regression linked to b0b5ef7286dca098f40f5075175105c3c0dfbe05)
-Date: Thu, 19 Aug 2021 00:17:18 +0000
-Message-ID: <133008.c901513842@nixpkgs.nixlore.dev>
-In-Reply-To: <133008@nixpkgs.nixlore.dev>
-References: <133008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.3.1 -> 2.4.0
+Date: Thu, 19 Aug 2021 03:34:18 +0000
+Message-ID: <132723.c901582858@nixpkgs.nixlore.dev>
+In-Reply-To: <132723@nixpkgs.nixlore.dev>
+References: <132723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008#issuecomment-901513842
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132723#issuecomment-901582858
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK give it a rebase on `git merge-base master staging` and let's see what happens!
+>Can you exclude postgres11?
+
+Fixed. Sorry for the delay
