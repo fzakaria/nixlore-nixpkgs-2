@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discourseAllPlugins: init discourse-ldap-auth
-Date: Thu, 19 Aug 2021 13:27:31 +0000
-Message-ID: <132475.merged.1629379651@nixpkgs.nixlore.dev>
+Date: Thu, 19 Aug 2021 13:32:28 +0000
+Message-ID: <132475.c901919215@nixpkgs.nixlore.dev>
 In-Reply-To: <132475@nixpkgs.nixlore.dev>
 References: <132475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132475
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132475#issuecomment-901919215
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14b0f20fa1f56438b74100513c9b1f7c072cf789.
+Successfully created backport PR #134799 for `release-21.05`.
