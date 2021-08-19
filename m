@@ -1,36 +1,42 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.botocore: 1.20.97 -> 1.21.31
-Date: Thu, 19 Aug 2021 19:56:11 +0000
-Message-ID: <134862.patch.33d72275f0e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.s3transfer: 0.4.2 -> 0.5.0
+Date: Thu, 19 Aug 2021 19:56:12 +0000
+Message-ID: <134862.patch.6b43ab7b901e@nixpkgs.nixlore.dev>
 In-Reply-To: <134862@nixpkgs.nixlore.dev>
 References: <134862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134862/commits/33d72275f0e8dae2f68a2f46b658fd71524bcdf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134862/commits/6b43ab7b901e54fdce74e7e08652a3cf80144182
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/botocore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/s3transfer/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index fc275edcc9de..cdb3f54c855e 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
+index e41e4165b9cb..9ed50fb9e49e 100644
+--- a/pkgs/development/python-modules/s3transfer/default.nix
++++ b/pkgs/development/python-modules/s3transfer/default.nix
+@@ -14,15 +14,16 @@
  
  buildPythonPackage rec {
-   pname = "botocore";
--  version = "1.20.106"; # N.B: if you change this, change boto3 and awscli to a matching version
-+  version = "1.21.31"; # N.B: if you change this, change boto3 and awscli to a matching version
+   pname = "s3transfer";
+-  version = "0.4.2";
++  version = "0.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-bVyYOAix0AQ39W0MCEEr2C2fgBL9t35VX5cneh/U1d8=";
-+    sha256 = "sha256-WM0xXirglxrNs9fNqcnDa0HHMYH0GUOnRDgS1tPJrRg=";
+-    sha256 = "sha256-ywIvSxZVHt67sxo3fT8JYA262nNj2MXbeXbn9Hcy4bI=";
++    sha256 = "sha256-UO2CPh3FhorUDI3JIHL3V6oOZToZKEXJSjtnb0pi2kw=";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs =
+-    [ botocore
++    [
++      botocore
+     ] ++ lib.optional (pythonOlder "3") futures;
+ 
+   buildInputs = [
