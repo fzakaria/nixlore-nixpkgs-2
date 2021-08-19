@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.quantities: 0.12.4 -> 0.12.5
-Date: Thu, 19 Aug 2021 16:42:11 +0000
-Message-ID: <134831.patch.6a15ad3b43fc@nixpkgs.nixlore.dev>
-In-Reply-To: <134831@nixpkgs.nixlore.dev>
-References: <134831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Use luajit-openresty with Neovim on aarch64-darwin
+Date: Thu, 19 Aug 2021 16:44:19 +0000
+Message-ID: <134791.rc692311191@nixpkgs.nixlore.dev>
+In-Reply-To: <134791.rc692135723@nixpkgs.nixlore.dev>
+References: <134791@nixpkgs.nixlore.dev> <134791.rc692135723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134831/commits/6a15ad3b43fc68bc7e5a6170f610d35e8296986e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134791#discussion_r692311191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/quantities/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27971,31 +27971,9 @@ with pkgs;
+> [...]
+> -    #         no file '/usr/local/lib/lua/5.1/luarocks.so'
+> -    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/lib/lua/5.1/luarocks.so'
+> -    #         no file '/usr/local/lib/lua/5.1/loadall.so')
+> -    # make: *** [GNUmakefile:57: luarocks] Error 1
+> -    #
+> -    # See https://github.com/NixOS/nixpkgs/issues/129099
+> -    # Possibly related: https://github.com/neovim/neovim/issues/7879
+> +    # See issues #129099 and #128959 on https://github.com/NixOS/nixpkgs
 
-diff --git a/pkgs/development/python-modules/quantities/default.nix b/pkgs/development/python-modules/quantities/default.nix
-index ca6d8f0cfdb3..233eb8a44b32 100644
---- a/pkgs/development/python-modules/quantities/default.nix
-+++ b/pkgs/development/python-modules/quantities/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "quantities";
--  version = "0.12.4";
-+  version = "0.12.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "12qx6cgib3wxmm2cvann4zw4jnhhn24ms61ifq9f3jbh31nn6gd3";
-+    sha256 = "67546963cb2a519b1a4aa43d132ef754360268e5d551b43dd1716903d99812f0";
-   };
- 
-   propagatedBuildInputs = [ numpy ];
+Please use the full links
