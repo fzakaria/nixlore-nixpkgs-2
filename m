@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "mattsawyer77" <mattsawyer77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dust3d: init at 1.0.0-rc.6
-Date: Wed, 18 Aug 2021 01:36:51 +0000
-Message-ID: <98802.c900745783@nixpkgs.nixlore.dev>
-In-Reply-To: <98802@nixpkgs.nixlore.dev>
-References: <98802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Openfortivpn on Darwin Part 2
+Date: Thu, 19 Aug 2021 21:39:17 +0000
+Message-ID: <98805.c902266211@nixpkgs.nixlore.dev>
+In-Reply-To: <98805@nixpkgs.nixlore.dev>
+References: <98805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98802#issuecomment-900745783
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98805#issuecomment-902266211
+X-GitHub-Login: mattsawyer77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+hello, curious why this was closed? I took @bwolf's version and am using it locally as a custom package, and it appears to work with v1.17.0.
