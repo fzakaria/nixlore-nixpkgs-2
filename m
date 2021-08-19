@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] librem-ec-acpi-dkms: init at 0.9.1
-Date: Thu, 19 Aug 2021 19:51:06 +0000
-Message-ID: <134856.rc692438334@nixpkgs.nixlore.dev>
-In-Reply-To: <134856.patch.1b3159e9887d@nixpkgs.nixlore.dev>
-References: <134856@nixpkgs.nixlore.dev> <134856.patch.1b3159e9887d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] squashfs-tools-ng: 1.1.2 -> 1.1.3
+Date: Thu, 19 Aug 2021 19:51:14 +0000
+Message-ID: <134861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134856#discussion_r692438334
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134861
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/purism/librem-ec-acpi-dkms.nix b/pkgs/os-specific/linux/purism/librem-ec-acpi-dkms.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  patches = [
-> +    ./librem-ec-acpi-dkms.patch
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://source.puri.sm/nicole.gaerber/librem-ec-acpi-dkms";
-> +    maintainer = "Nicole Faerber (nicole.faerber@puri.sm)";
+Bot-based backport to `release-21.05`, triggered by a label in #134610.
 
-Please add yourself as a maintainer by adding an alphabetically sorted entry to `maintainers/maintainer-list.nix` and commit this change into a separate commit with the message ``maintainers: add NAME`` into this PR.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134861
+base-commit: a1007637cea374bd1bafd754cfd5388894c49129
