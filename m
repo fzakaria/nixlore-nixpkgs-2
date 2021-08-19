@@ -1,40 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pywemo: 0.6.6 -> 0.6.7
-Date: Thu, 19 Aug 2021 07:54:39 +0000
-Message-ID: <134769.patch.165d455db5da@nixpkgs.nixlore.dev>
-In-Reply-To: <134769@nixpkgs.nixlore.dev>
-References: <134769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diagrams: fix build
+Date: Thu, 19 Aug 2021 07:55:53 +0000
+Message-ID: <134734.c901693746@nixpkgs.nixlore.dev>
+In-Reply-To: <134734@nixpkgs.nixlore.dev>
+References: <134734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134769/commits/165d455db5da729524fe411cced28f650cdac947
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134734#issuecomment-901693746
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywemo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 134734` at 1180e88a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pywemo/default.nix b/pkgs/development/python-modules/pywemo/default.nix
-index 80d69a04333c..878611d8e3fd 100644
---- a/pkgs/development/python-modules/pywemo/default.nix
-+++ b/pkgs/development/python-modules/pywemo/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pywemo";
--  version = "0.6.6";
-+  version = "0.6.7";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
- 
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "04h4av65x0a2iv3a4rpsq19m9pi7wk8j447rr5z7jwap870gs8nd";
-+    sha256 = "sha256-g3/xMCCCsn2EY1DsRuZAcfUIsdkP3mEkYlI+KjYKXOk=";
-   };
- 
-   nativeBuildInputs = [
+  2 packages built successfully:
+
+- python38Packages.diagrams
+- python39Packages.diagrams
+
+--------
+
+Result of `nixpkgs-review pr 134734` at 1180e88a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.diagrams
+- python39Packages.diagrams
