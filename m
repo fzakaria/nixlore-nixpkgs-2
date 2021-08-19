@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openspecfun: 0.5.3 -> 0.5.5
-Date: Thu, 19 Aug 2021 20:43:34 +0000
-Message-ID: <134238.merged.1629405814@nixpkgs.nixlore.dev>
-In-Reply-To: <134238@nixpkgs.nixlore.dev>
-References: <134238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn2nix: deprecate phases
+Date: Thu, 19 Aug 2021 20:50:57 +0000
+Message-ID: <134359.c902235901@nixpkgs.nixlore.dev>
+In-Reply-To: <134359@nixpkgs.nixlore.dev>
+References: <134359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134238
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134359#issuecomment-902235901
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aacc11ab04334883d61527831035e574b959eeb3.
+thanks for merging. I just noticed, that there is an additional `phases`. have a look at #134880
