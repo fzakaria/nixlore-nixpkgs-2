@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Add OCaml packages
-Date: Thu, 19 Aug 2021 14:35:47 +0000
-Message-ID: <134657.rc692171417@nixpkgs.nixlore.dev>
+Date: Thu, 19 Aug 2021 14:38:54 +0000
+Message-ID: <134657.rc692174235@nixpkgs.nixlore.dev>
 In-Reply-To: <134657.patch.09c67b7232a8@nixpkgs.nixlore.dev>
 References: <134657@nixpkgs.nixlore.dev> <134657.patch.09c67b7232a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134657#discussion_r692171417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134657#discussion_r692174235
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/ocaml-modules/noise/default.nix b/pkgs/development/ocaml-modules/noise/default.nix
 > @@ -0,0 +1,59 @@
 > [...]
-> +, tweetnacl
-> +}:
 > +
-> +buildDunePackage rec {
-> +  pname = "noise";
-> +  version = "0.2.0";
-> +
-> +  src = fetchFromGitHub {
+> +  propagatedBuildInputs = [
+> +    callipyge
+> +    chacha
+> +    digestif
+> +    lwt
+> +    nocrypto
+> +    ppx_let
 
-Has a release tarball as  well: <https://github.com/emillon/ocaml-noise/releases/download/v0.2.0/noise-v0.2.0.tbz>
+`ppx_let` is a `nativeBuildInput` most likely not specified correctly in the opam file.
