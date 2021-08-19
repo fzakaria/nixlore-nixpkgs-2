@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.qrcode: 6.1 -> 7.3
-Date: Thu, 19 Aug 2021 17:30:21 +0000
-Message-ID: <134832.patch.e08ba4eb7c98@nixpkgs.nixlore.dev>
-In-Reply-To: <134832@nixpkgs.nixlore.dev>
-References: <134832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dsmr-parser: 0.29 -> 0.30
+Date: Thu, 19 Aug 2021 17:30:31 +0000
+Message-ID: <134770.merged.1629394231@nixpkgs.nixlore.dev>
+In-Reply-To: <134770@nixpkgs.nixlore.dev>
+References: <134770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134832/commits/e08ba4eb7c981cfb9d448f7e714e945b926ea725
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134770
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qrcode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/qrcode/default.nix b/pkgs/development/python-modules/qrcode/default.nix
-index 29f2ab49606f..72f75e7a13a5 100644
---- a/pkgs/development/python-modules/qrcode/default.nix
-+++ b/pkgs/development/python-modules/qrcode/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "qrcode";
--  version = "6.1";
-+  version = "7.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "505253854f607f2abf4d16092c61d4e9d511a3b4392e60bff957a68592b04369";
-+    sha256 = "d72861b65e26b611609f0547f0febe58aed8ae229d6bf4e675834f40742915b3";
-   };
- 
-   propagatedBuildInputs = [ six pillow pymaging_png setuptools ];
+Merged into master as df101d4cac24a400af23b9f229caa454be0b9828.
