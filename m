@@ -1,31 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dyff: init at 1.4.3
-Date: Thu, 19 Aug 2021 17:45:56 +0000
-Message-ID: <134772.rc692353856@nixpkgs.nixlore.dev>
-In-Reply-To: <134772.patch.a2027edd2033@nixpkgs.nixlore.dev>
-References: <134772@nixpkgs.nixlore.dev> <134772.patch.a2027edd2033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywemo: 0.6.6 -> 0.6.7
+Date: Thu, 19 Aug 2021 17:46:34 +0000
+Message-ID: <134769.merged.1629395194@nixpkgs.nixlore.dev>
+In-Reply-To: <134769@nixpkgs.nixlore.dev>
+References: <134769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134772#discussion_r692353856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134769
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/dyff/default.nix b/pkgs/development/tools/dyff/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +let
-> +  version = "1.4.3";
-> +in
-> +
-> +buildGoModule rec {
-> +  inherit version;
-> +
-> +  pname = "dyff";
-
-```suggestion
-buildGoModule rec {
-  pname = "dyff";
-  version = "1.4.3";
-```
+Merged into master as ff415f37bd2ad704be62b94755d5dbd623250e10.
