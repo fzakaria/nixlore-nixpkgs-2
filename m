@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc: 8.10.4 -> 8.10.6
-Date: Mon, 16 Aug 2021 12:50:25 +0000
-Message-ID: <126195.merged.1629118225@nixpkgs.nixlore.dev>
-In-Reply-To: <126195@nixpkgs.nixlore.dev>
-References: <126195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam/fhsenv: reorder and fix VK_ICD_FILENAMES
+Date: Thu, 19 Aug 2021 05:38:08 +0000
+Message-ID: <126435.c901625357@nixpkgs.nixlore.dev>
+In-Reply-To: <126435@nixpkgs.nixlore.dev>
+References: <126435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126195
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126435#issuecomment-901625357
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d5f8216275412a74715cca9f68de3ee56c1b02d6.
+This pr fixes the problem I have where for some reason my nvidia icd files aren't present in /usr/share/vulkan/icd.d at all which causes some games to not work at all
