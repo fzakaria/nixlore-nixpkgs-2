@@ -1,22 +1,17 @@
-From: "jnetod" <jnetod@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] imapsync: 1.727 -> 2.140
-Date: Thu, 19 Aug 2021 00:58:45 +0000
-Message-ID: <128462.rc691701100@nixpkgs.nixlore.dev>
-In-Reply-To: <128462.patch.b0a2c93d826b@nixpkgs.nixlore.dev>
-References: <128462@nixpkgs.nixlore.dev> <128462.patch.b0a2c93d826b@nixpkgs.nixlore.dev>
+Subject: Re: smbprotocol tests fail on macOS
+Date: Thu, 19 Aug 2021 03:49:46 +0000
+Message-ID: <128312.c901587288@nixpkgs.nixlore.dev>
+In-Reply-To: <128312@nixpkgs.nixlore.dev>
+References: <128312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128462#discussion_r691701100
-X-GitHub-Login: jnetod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128312#issuecomment-901587288
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -16453,6 +16480,20 @@ let
->      };
->    };
->  
-> +  PARPacker = buildPerlPackage {
+ This was fixed by 861f36d871ce0354b0e26ee02d2fbda54a787062 (yes, the commit is for another package but it fixed smbprotocol).
 
-Not needed. `Generate stand-alone executables, perl scripts and PAR files`; seems tricky to get it working with nix.
+smbprotocol 1.6.1 builds fine on Darwin.
