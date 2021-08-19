@@ -1,35 +1,44 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell/oidc-client: mark unbroken and dontCheck
-Date: Thu, 19 Aug 2021 08:03:41 +0000
-Message-ID: <134771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell/oidc-client: mark unbroken and disable spec
+Date: Thu, 19 Aug 2021 08:03:42 +0000
+Message-ID: <134771.patch.1c74456e092c@nixpkgs.nixlore.dev>
+In-Reply-To: <134771@nixpkgs.nixlore.dev>
+References: <134771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134771/commits/1c74456e092c0de7360d0f4337c9b3b204d954f8
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Their spec tests OpenID Connect against google.com, which does not work. We have been using this hack in an overlay for over a year now and this package is otherwise fine.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Their spec tests OpenID Connect against google.com, which does not work.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134771
-base-commit: 12db91216ff1a77e3cbf54dbfeb06281b257d3dd
+ .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
+ pkgs/development/haskell-modules/configuration-nix.nix           | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 302c2722ee08..52c971b0ebf8 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3314,7 +3314,6 @@ broken-packages:
+   - OGL
+   - ogmarkup
+   - oi
+-  - oidc-client
+   - om-actor
+   - omaketex
+   - ombra
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index ef0bd0656ffd..ac0845fb5ead 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -167,6 +167,7 @@ self: super: builtins.intersectAttrs super {
+   mongoDB = dontCheck super.mongoDB;
+   network-transport-tcp = dontCheck super.network-transport-tcp;
+   network-transport-zeromq = dontCheck super.network-transport-zeromq; # https://github.com/tweag/network-transport-zeromq/issues/30
++  oidc-client = dontCheck super.oidc-client;            # the spec runs openid against google.com
+   pipes-mongodb = dontCheck super.pipes-mongodb;        # http://hydra.cryp.to/build/926195/log/raw
+   pixiv = dontCheck super.pixiv;
+   raven-haskell = dontCheck super.raven-haskell;        # http://hydra.cryp.to/build/502053/log/raw
