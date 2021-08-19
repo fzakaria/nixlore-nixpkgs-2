@@ -1,67 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.virtualenv-clone: enable tests
-Date: Thu, 19 Aug 2021 20:48:41 +0000
-Message-ID: <134878.patch.a5b943fc0920@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] virtualenv, virtualenv-clone: add top-level attributes
+Date: Thu, 19 Aug 2021 20:48:42 +0000
+Message-ID: <134878.patch.252669adcc51@nixpkgs.nixlore.dev>
 In-Reply-To: <134878@nixpkgs.nixlore.dev>
 References: <134878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134878/commits/a5b943fc0920e7a7d125f1cd26133fb77c924d42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134878/commits/252669adcc51651b716c714de25bc162683bf24d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualenv-clone/default.nix              | 29 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 7 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/virtualenv-clone/default.nix b/pkgs/development/python-modules/virtualenv-clone/default.nix
-index e49c35ebd8bb..0cd5d6a7fe22 100644
---- a/pkgs/development/python-modules/virtualenv-clone/default.nix
-+++ b/pkgs/development/python-modules/virtualenv-clone/default.nix
-@@ -1,22 +1,37 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , virtualenv
-+, pytestCheckHook
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b72f062a14e8..dbb50ebd6cfb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20609,6 +20609,10 @@ with pkgs;
  
- buildPythonPackage rec {
-   pname = "virtualenv-clone";
-   version = "0.5.6";
-+  format = "setuptools";
+   virtlyst = libsForQt5.callPackage ../servers/web-apps/virtlyst { };
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "997c7d225eabc4d09e77672461f4bdf9f3a8ea9dc9e4a847b0e83dc8bad9573a";
-+  src = fetchFromGitHub {
-+    owner = "edwardgeorge";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0xb20fhl99dw5vnyb43sjpj9628nbdnwp5g7m8f2id7w8kpwzvfw";
++  virtualenv = with python3Packages; toPythonApplication virtualenv;
++
++  virtualenv-clone = with python3Packages; toPythonApplication virtualenv-clone;
++
+   virtuoso6 = callPackage ../servers/sql/virtuoso/6.x.nix {
+     openssl = openssl_1_0_2;
    };
- 
--  propagatedBuildInputs = [ virtualenv ];
-+  postPatch = ''
-+    substituteInPlace tests/__init__.py \
-+      --replace "'virtualenv'" "'${virtualenv}/bin/virtualenv'"
- 
--  # tests are not included in pypi tarball and no module to import
--  doCheck = false;
-+    substituteInPlace tests/test_virtualenv_sys.py \
-+      --replace "'virtualenv'" "'${virtualenv}/bin/virtualenv'"
-+  '';
-+
-+  propagatedBuildInputs = [
-+    virtualenv
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/edwardgeorge/virtualenv-clone";
