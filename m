@@ -1,37 +1,74 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] onlykey-cli: 1.2.2 -> 1.2.5
-Date: Thu, 19 Aug 2021 02:57:17 +0000
-Message-ID: <134755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.onlykey-solo-python: init at 0.0.28
+Date: Thu, 19 Aug 2021 02:57:18 +0000
+Message-ID: <134755.patch.d136766caa50@nixpkgs.nixlore.dev>
+In-Reply-To: <134755@nixpkgs.nixlore.dev>
+References: <134755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134755/commits/d136766caa50ddca210491230884365bf485457a
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update onlykey-cli to v1.2.5: https://github.com/trustcrypto/python-onlykey/compare/v1.2.2...v1.2.5
-
-On release-21.05, I couldn't get onlykey-cli to work without #124815 and this update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134755
-base-commit: 6fae01f8ede7a7bdd0b47058e2651815e6cad500
+ .../onlykey-solo-python/default.nix           | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/onlykey-solo-python/default.nix
+
+diff --git a/pkgs/development/python-modules/onlykey-solo-python/default.nix b/pkgs/development/python-modules/onlykey-solo-python/default.nix
+new file mode 100644
+index 000000000000..91f36b01dd4d
+--- /dev/null
++++ b/pkgs/development/python-modules/onlykey-solo-python/default.nix
+@@ -0,0 +1,35 @@
++{ buildPythonPackage
++, click
++, ecdsa
++, fetchPypi
++, fido2
++, intelhex
++, lib
++, pyserial
++, pyusb
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "onlykey-solo-python";
++  version = "0.0.28";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-Mbi5So2OgeXjg4Fzg7v2gAJuh1Y7ZCYu8Lrha/7PQfY=";
++  };
++
++  propagatedBuildInputs = [ click ecdsa fido2 intelhex pyserial pyusb requests ];
++
++  # no tests
++  doCheck = false;
++  pythonImportsCheck = [ "solo" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/trustcrypto/onlykey-solo-python";
++    description = "Python library for OnlyKey with Solo FIDO2";
++    maintainers = with maintainers; [ kalbasit ];
++    license = licenses.asl20;
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 38a487cfcc3f..71455301c651 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5009,6 +5009,8 @@ in {
+ 
+   onkyo-eiscp = callPackage ../development/python-modules/onkyo-eiscp { };
+ 
++  onlykey-solo-python = callPackage ../development/python-modules/onlykey-solo-python { };
++
+   onnx = callPackage ../development/python-modules/onnx { };
+ 
+   open-garage = callPackage ../development/python-modules/open-garage { };
