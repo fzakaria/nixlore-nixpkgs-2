@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pymbolic: 2020.1 -> 2021.1
-Date: Thu, 19 Aug 2021 14:39:56 +0000
-Message-ID: <134810.patch.5e3d416dff8f@nixpkgs.nixlore.dev>
-In-Reply-To: <134810@nixpkgs.nixlore.dev>
-References: <134810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add OCaml packages
+Date: Thu, 19 Aug 2021 14:40:25 +0000
+Message-ID: <134657.rc692175603@nixpkgs.nixlore.dev>
+In-Reply-To: <134657.patch.2cf8eca5e0b6@nixpkgs.nixlore.dev>
+References: <134657@nixpkgs.nixlore.dev> <134657.patch.2cf8eca5e0b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134810/commits/5e3d416dff8fe916cd9babb018c253fe7dee099a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134657#discussion_r692175603
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymbolic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/rfc7748/default.nix b/pkgs/development/ocaml-modules/rfc7748/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    sha256 = "sha256-mgZooyfxrKBVQFn01B8PULmFUW9Zq5HJfgHCSJSkJo4=";
+> +  };
+> +
+> +  useDune2 = true;
+> +
+> +  minimumOCamlVersion = "4.03";
+> +
+> +  propagatedBuildInputs = [ hex zarith ];
 
-diff --git a/pkgs/development/python-modules/pymbolic/default.nix b/pkgs/development/python-modules/pymbolic/default.nix
-index 23c88ca28d45..4faf04d289ee 100644
---- a/pkgs/development/python-modules/pymbolic/default.nix
-+++ b/pkgs/development/python-modules/pymbolic/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "pymbolic";
--  version = "2020.1";
-+  version = "2021.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ca029399f9480f6d51fbac0349fddbb42d937620deb03befa0ba94ac08895e6b";
-+    sha256 = "67d08ef95568408901e59f79591ba41fd3f2caaecb42b7497c38fc82fd60358c";
-   };
- 
-   postConfigure = ''
+`hex` is just a test dependency according to the opam file.
