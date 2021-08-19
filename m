@@ -1,35 +1,48 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pycm: clean up checkPhase
-Date: Thu, 19 Aug 2021 01:45:50 +0000
-Message-ID: <134749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pycm: clean up checkPhase
+Date: Thu, 19 Aug 2021 01:45:51 +0000
+Message-ID: <134749.patch.18c1b519b34d@nixpkgs.nixlore.dev>
+In-Reply-To: <134749@nixpkgs.nixlore.dev>
+References: <134749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134749/commits/18c1b519b34de145f40dd440285c89ffa9a71223
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As promised in #134727.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134749
-base-commit: c250cd8dd20a239f17ecefa5ae03d8c9f347f01f
+ pkgs/development/python-modules/pycm/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycm/default.nix b/pkgs/development/python-modules/pycm/default.nix
+index 614393cf2d59..c56a43e6071c 100644
+--- a/pkgs/development/python-modules/pycm/default.nix
++++ b/pkgs/development/python-modules/pycm/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy3k, matplotlib, numpy, pytest, seaborn }:
++{ lib, buildPythonPackage, fetchFromGitHub, isPy3k, matplotlib, numpy, pytestCheckHook, seaborn }:
+ 
+ buildPythonPackage rec {
+   pname = "pycm";
+@@ -16,16 +16,14 @@ buildPythonPackage rec {
+   # remove a trivial dependency on the author's `art` Python ASCII art library
+   postPatch = ''
+     rm pycm/__main__.py
++    rm Otherfiles/notebook_check.py  # also depends on python3Packages.notebook
+     substituteInPlace setup.py --replace '=get_requires()' '=[]'
+   '';
+ 
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytestCheckHook ];
++  disabledTests = [ "pycm.pycm_compare.Compare" ];  # output formatting error
+   propagatedBuildInputs = [ matplotlib numpy seaborn ];
+ 
+-  checkPhase = ''
+-    pytest Test/
+-  '';
+-
+   meta = with lib; {
+     description = "Multiclass confusion matrix library";
+     homepage = "https://pycm.ir";
