@@ -1,33 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dyff: init at 1.4.3
-Date: Fri, 20 Aug 2021 10:36:54 +0000
-Message-ID: <134772.rc692846767@nixpkgs.nixlore.dev>
-In-Reply-To: <134772.patch.a2027edd2033@nixpkgs.nixlore.dev>
-References: <134772@nixpkgs.nixlore.dev> <134772.patch.a2027edd2033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 0.9.8 -> 0.10.0
+Date: Fri, 20 Aug 2021 10:37:15 +0000
+Message-ID: <134931.merged.1629455835@nixpkgs.nixlore.dev>
+In-Reply-To: <134931@nixpkgs.nixlore.dev>
+References: <134931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134772#discussion_r692846767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134931
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/dyff/default.nix b/pkgs/development/tools/dyff/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    repo = "dyff";
-> +    rev = "v${version}";
-> +    sha256 = "0r1nfwglyw8b46n17bpmgscfmjhjsbk83lgkpm63ysy0h5r84dq8";
-> +  };
-> +
-> +  vendorSha256 = "12mirnw229x5jkzda0c45vnjnv7fjvzf0rm3fcy5f3wza6hkx6q7";
-> +
-> +  subPackages = [ "cmd/dyff" "pkg/dyff" "internal/cmd" ];
-
-```suggestion
-  subPackages = [
-    "cmd/dyff"
-    "pkg/dyff"
-    "internal/cmd"
-  ];
-```
+Merged into master as 90a81b547c6321e2c6503bb4de2a740c1df77768.
