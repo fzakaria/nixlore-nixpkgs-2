@@ -1,25 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.progress: 1.5 -> 1.6
-Date: Fri, 20 Aug 2021 14:46:50 +0000
-Message-ID: <134723.c902746315@nixpkgs.nixlore.dev>
-In-Reply-To: <134723@nixpkgs.nixlore.dev>
-References: <134723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.sushi: 3.38.0 -> 3.38.1
+Date: Fri, 20 Aug 2021 14:48:33 +0000
+Message-ID: <134851.r735109327@nixpkgs.nixlore.dev>
+In-Reply-To: <134851@nixpkgs.nixlore.dev>
+References: <134851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134723#issuecomment-902746315
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134851#pullrequestreview-735109327
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134723` at 0a1f5eb5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  7 packages built successfully:
+https://gitlab.gnome.org/GNOME/sushi/-/blob/3.38.1/NEWS:
 
-- mastodon-archive
-- python38Packages.progress
-- python38Packages.stm32loader
-- python38Packages.vidstab
-- python39Packages.progress
-- stm32loader (python39Packages.stm32loader)
-- python39Packages.vidstab
+- mainWindow: Account for scale factor while estimating window size - [`0ca5bbc0`](https://gitlab.gnome.org/GNOME/sushi/-/commit/0ca5bbc0fa504195345183b38a76b0e8e5b4158d)
+- disable sandboxing: fix [`#63`](https://gitlab.gnome.org/GNOME/sushi/-/issues/63) - [`faab5b2e`](https://gitlab.gnome.org/GNOME/sushi/-/commit/faab5b2eddfbe9a3dca0d36d83b10396e98ea8e3)
+
+Others are just translation updates.
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
