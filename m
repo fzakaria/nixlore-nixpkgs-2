@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.requests-pkcs12: 1.10 -> 1.12
-Date: Fri, 20 Aug 2021 19:00:03 +0000
-Message-ID: <134985.c902894201@nixpkgs.nixlore.dev>
-In-Reply-To: <134985@nixpkgs.nixlore.dev>
-References: <134985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] sogo: 5.1.1 -> 5.2.0
+Date: Fri, 20 Aug 2021 19:00:26 +0000
+Message-ID: <134956.c902894370@nixpkgs.nixlore.dev>
+In-Reply-To: <134956@nixpkgs.nixlore.dev>
+References: <134956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134985#issuecomment-902894201
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134956#issuecomment-902894370
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134985` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes
 
-  4 packages built:
-
-- python38Packages.pytenable
-- python38Packages.requests-pkcs12
-- python39Packages.pytenable
-- python39Packages.requests-pkcs12
+It's not breaking. But as I said, SOGo upstream doesn't mark them. None of the changes in the changelog looked like a security fix to me and we can wait a bit and do some more testing, but I'd still prefer the newest SOGo version on nixpkgs release branches.
