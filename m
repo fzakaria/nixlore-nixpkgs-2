@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bibclean: 3.04 -> 3.06
-Date: Fri, 20 Aug 2021 16:34:23 +0000
-Message-ID: <134968.patch.ed8267003075@nixpkgs.nixlore.dev>
-In-Reply-To: <134968@nixpkgs.nixlore.dev>
-References: <134968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyglet: 1.4.2 -> 1.5.19
+Date: Fri, 20 Aug 2021 16:35:44 +0000
+Message-ID: <134735.c902816444@nixpkgs.nixlore.dev>
+In-Reply-To: <134735@nixpkgs.nixlore.dev>
+References: <134735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134968/commits/ed82670030756d15f8ae12460d45fbfdba3105b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134735#issuecomment-902816444
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/bibclean/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/tools/typesetting/bibclean/default.nix b/pkgs/tools/typesetting/bibclean/default.nix
-index 8c7e123acf73..400319571784 100644
---- a/pkgs/tools/typesetting/bibclean/default.nix
-+++ b/pkgs/tools/typesetting/bibclean/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bibclean";
--  version = "3.04";
-+  version = "3.06";
- 
-   src = fetchurl {
-     url = "http://ftp.math.utah.edu/pub/bibclean/bibclean-${version}.tar.xz";
--    sha256 = "0n5jb6w86y91q5lkcc9sb1kh4c2bk3q2va24gfr0n6v1jzyqp9jg";
-+    sha256 = "sha256-ZXT5uAQrqPoF6uVBazc4o1w40Sn0jnM+JYeOz7qq3kM=";
-   };
- 
-   postPatch = ''
+Result of `nixpkgs-review pr 134735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+7 packages built:
+
+- printrun
+- python38Packages.moderngl-window
+- python38Packages.pyglet
+- python38Packages.pytmx
+- python39Packages.moderngl-window
+- python39Packages.pyglet
+- python39Packages.pytmx
