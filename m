@@ -1,17 +1,37 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] Misc static improvements (mainly ocaml and a regression linked to b0b5ef7286dca098f40f5075175105c3c0dfbe05)
-Date: Thu, 19 Aug 2021 23:52:57 +0000
-Message-ID: <133008.r734559520@nixpkgs.nixlore.dev>
-In-Reply-To: <133008@nixpkgs.nixlore.dev>
-References: <133008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wordpress: caddy support
+Date: Fri, 20 Aug 2021 03:27:56 +0000
+Message-ID: <132663.c902402641@nixpkgs.nixlore.dev>
+In-Reply-To: <132663@nixpkgs.nixlore.dev>
+References: <132663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133008#pullrequestreview-734559520
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132663#issuecomment-902402641
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+That PR has just been merged. There is now a virtualHosts option in caddy that works in the following way
+```
+caddy.virtualHosts."http://hostname" = {
+   serverAliases = [ "www.hostname" ]; (optional)
+   extraConfig = ''
+          root    * /${pkg hostName cfg}/share/wordpress
+          file_server
+          php_fastcgi unix/${config.services.phpfpm.pools."wordpress-${hostName}".socket}
+          @uploads {
+            path_regexp path /uploads\/(.*)\.php
+          }
+          rewrite @uploads /
+          @wp-admin {
+            path  not ^\/wp-admin/*
+          }
+          rewrite @wp-admin {path}/index.php?{query}
+   ''
+};
+```
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+basically at the moment everything is dumped into extraConfig. I'm open to feedback on what to options to extract from caddy users.
+If you don't mind rebasing, I can help you get this merged.
+(the one advantage of having the virtualhosts is that now caddy config is merged and not overridden, so caddy users can use caddy to expose other things).
