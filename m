@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bash: upgrade default version to 5
-Date: Fri, 20 Aug 2021 19:54:33 +0000
-Message-ID: <133495.rc693186000@nixpkgs.nixlore.dev>
-In-Reply-To: <133495.patch.c2b804dcda44@nixpkgs.nixlore.dev>
-References: <133495@nixpkgs.nixlore.dev> <133495.patch.c2b804dcda44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.gudhi: init + several dependencies
+Date: Fri, 20 Aug 2021 20:05:03 +0000
+Message-ID: <133539.rc693191077@nixpkgs.nixlore.dev>
+In-Reply-To: <133539.rc692844848@nixpkgs.nixlore.dev>
+References: <133539@nixpkgs.nixlore.dev> <133539.rc692844848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133495#discussion_r693186000
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539#discussion_r693191077
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -66,6 +66,8 @@ mapAliases ({
->    badtouch = authoscope; # Project was renamed, added 20210626
->    bar-xft = lemonbar-xft;  # added 2015-01-16
->    bashCompletion = bash-completion; # Added 2016-09-28
-> +  bash_5 = bash;
-> +  bashInteractive_5 = bashInteractive;
+> diff --git a/pkgs/development/python-modules/gudhi/default.nix b/pkgs/development/python-modules/gudhi/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    ${cmake}/bin/ctest --output-on-failure
+> +  '';
+> +
+> +  pythonImportsCheck = [ "gudhi" "gudhi.hera" "gudhi.point_cloud" "gudhi.clustering" ];
+> +
+> +  meta = {
+> +    description = "Library for Computational Topology and Topological Data Analysis (TDA)";
+> +    homepage = "https://gudhi.inria.fr/python/3.4.1/";
 
-```suggestion
-  bash_5 = bash; # added 2021-08-20
-  bashInteractive_5 = bashInteractive; # added 2021-08-20
-```
+Okay, will change to latest then.
