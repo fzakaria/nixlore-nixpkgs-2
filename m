@@ -1,41 +1,29 @@
-From: "Alexander Vieth" <aovieth@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] prism-ectool: license is gpl3Plus
-Date: Fri, 20 Aug 2021 20:52:39 +0000
-Message-ID: <134999.patch.6d6c87670b06@nixpkgs.nixlore.dev>
-In-Reply-To: <134999@nixpkgs.nixlore.dev>
-References: <134999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jinja2-git: init at 1.1.0
+Date: Fri, 20 Aug 2021 20:53:56 +0000
+Message-ID: <134889.c902951562@nixpkgs.nixlore.dev>
+In-Reply-To: <134889@nixpkgs.nixlore.dev>
+References: <134889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134999/commits/6d6c87670b06db41915d17719b0d8566098be006
-X-GitHub-Login: avieth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134889#issuecomment-902951562
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Section 14 of the license at the source repository says
+Result of `nixpkgs-review pr 134889` at 3ccb4da8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Each version is given a distinguishing version number.  If the
-Program specifies that a certain numbered version of the GNU General
-Public License "or any later version" applies to it, you have the
-option of following the terms and conditions either of that numbered
-version or of any later version published by the Free Software
-Foundation.  If the Program does not specify a version number of the
-GNU General Public License, you may choose any version ever published
-by the Free Software Foundation.
----
- pkgs/os-specific/linux/purism/ectool/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  2 packages built successfully:
 
-diff --git a/pkgs/os-specific/linux/purism/ectool/default.nix b/pkgs/os-specific/linux/purism/ectool/default.nix
-index c4070abcb529..8f14b2b6f0f8 100644
---- a/pkgs/os-specific/linux/purism/ectool/default.nix
-+++ b/pkgs/os-specific/linux/purism/ectool/default.nix
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "The Purism EC tool";
-     homepage = "https://source.puri.sm/firmware/librem-ec";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-     maintainers = [maintainers.avieth];
-   };
- }
+- python38Packages.jinja2_git
+- python39Packages.jinja2_git
+
+--------
+
+Result of `nixpkgs-review pr 134889` at 479b48bd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.jinja2-git
+- python39Packages.jinja2-git
