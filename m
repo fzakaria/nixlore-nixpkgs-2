@@ -1,28 +1,27 @@
-From: "billewanick" <billewanick@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: add javascript section
-Date: Fri, 20 Aug 2021 14:00:15 +0000
-Message-ID: <133593.rc692970055@nixpkgs.nixlore.dev>
-In-Reply-To: <133593.patch.82790f411ca4@nixpkgs.nixlore.dev>
-References: <133593@nixpkgs.nixlore.dev> <133593.patch.82790f411ca4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phosh: 0.12.1 -> 0.13.1
+Date: Fri, 20 Aug 2021 14:08:03 +0000
+Message-ID: <133559.rc692975918@nixpkgs.nixlore.dev>
+In-Reply-To: <133559.patch.34e8efc3b9de@nixpkgs.nixlore.dev>
+References: <133559@nixpkgs.nixlore.dev> <133559.patch.34e8efc3b9de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133593#discussion_r692970055
-X-GitHub-Login: billewanick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133559#discussion_r692975918
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -0,0 +1,203 @@
+> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+> @@ -24,27 +26,20 @@
 > [...]
-> +
-> +```nix
-> +configurePhase = "ln -s $node_modules node_modules";
-> +```
-> +
-> +#### mkYarnModules {#javascript-yarn2nix-mkYarnModules}
-> +
-> +this will generate a derivation including the node_modules. If you have to build a derivation for an integrated web framework (rails, phoenix..), this is probably the easiest way. Plausible offers a good example of how to do this.
+> -    owner = "Librem5";
+> +    domain = "gitlab.gnome.org";
+> +    group = "World";
+> +    owner = "Phosh";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "048g5sp9jgfiwq6n8my4msm7wy3pdhbg0wxqxvps4m8qf8wa7ffq";
+> +    fetchSubmodules = true;
 
-Plausible is referenced here, but I'm not sure what that refers to.
-Is it this repo? https://github.com/plausible/analytics
+I don't think we need or want those submodules.
