@@ -1,29 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/amazonImageZfs: init
-Date: Fri, 20 Aug 2021 00:29:09 +0000
-Message-ID: <106574.rc692575887@nixpkgs.nixlore.dev>
-In-Reply-To: <106574.patch.71b3d1818197@nixpkgs.nixlore.dev>
-References: <106574@nixpkgs.nixlore.dev> <106574.patch.71b3d1818197@nixpkgs.nixlore.dev>
+Date: Fri, 20 Aug 2021 14:56:57 +0000
+Message-ID: <106574.rc693012949@nixpkgs.nixlore.dev>
+In-Reply-To: <106574.rc692521856@nixpkgs.nixlore.dev>
+References: <106574@nixpkgs.nixlore.dev> <106574.rc692521856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#discussion_r692575887
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#discussion_r693012949
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-> @@ -72,24 +65,86 @@ in {
+> diff --git a/nixos/lib/make-zfs-image.nix b/nixos/lib/make-zfs-image.nix
+> @@ -0,0 +1,340 @@
 > [...]
+> +    vdi = "vdi";
+> +    vpc = "vhd";
+> +    raw = "img";
+> +  }.${formatOpt} or formatOpt;
+> +  bootFilename = "nixos.boot${filenameSuffix}";
+> +  rootFilename = "nixos.root${filenameSuffix}";
 > +
-> +      bootSize = 1000; # 1G is the minimum EBS volume
-> +      bootPoolProperties = {
-> +        ashift = 12;
-> +      };
-> +
-> +      rootSize = cfg.sizeMB;
-> +      rootPoolProperties = {
+> +  # FIXME: merge with channel.nix / make-channel.nix.
 
-I think this is overriding the "autoexpand=on" default from `make-zfs-image.nix` which may explain why that setting was not present in the live system.
-
-When the `zpool online -e" double-for loop ran in postDeviceCommands, the property was not set.
+Your guess is as good as mine? :) https://github.com/NixOS/nixpkgs/commit/9802da517fe4da41d68516029b01c5c1f175b3e4 :grimacing:
