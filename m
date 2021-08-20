@@ -1,41 +1,42 @@
-From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] Drop xdg-open stuff from default.nix as it is overriden from src-still
-Date: Fri, 20 Aug 2021 01:12:27 +0000
-Message-ID: <134916.patch.7efb6066ac9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] polkadot: 0.9.8 -> 0.9.9
+Date: Fri, 20 Aug 2021 01:12:28 +0000
+Message-ID: <134916.patch.f4cb0cace0e0@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/7efb6066ac9a569342f937248e939822c142c3ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/f4cb0cace0e00bafe0ac8e8daa0985b6ee240a78
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/libreoffice/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/applications/blockchains/polkadot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 1c5327ebc6ce..53f30dfa0475 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -63,8 +63,6 @@ in (mkDrv rec {
-     "-fno-visibility-inlines-hidden" # https://bugs.documentfoundation.org/show_bug.cgi?id=78174#c10
-   ];
+diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
+index a1f0b17b2020..b2fc34ca5723 100644
+--- a/pkgs/applications/blockchains/polkadot/default.nix
++++ b/pkgs/applications/blockchains/polkadot/default.nix
+@@ -7,16 +7,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "polkadot";
+-  version = "0.9.8";
++  version = "0.9.9";
  
--  patches = [ ./xdg-open-brief.patch ];
--
-   tarballPath = "external/tarballs";
+   src = fetchFromGitHub {
+     owner = "paritytech";
+     repo = "polkadot";
+     rev = "v${version}";
+-    sha256 = "sha256-5PNogoahAZUjIlQsVXwm7j5OmP3/uEEdV0vrIDXXBx8=";
++    sha256 = "sha256-GsGa2y718qWQlP0pLy8X3mVsFpNNnOTVQZpp4+e1RhA=";
+   };
  
-   postUnpack = ''
-@@ -92,9 +90,6 @@ in (mkDrv rec {
-     libs = list:
-       lib.concatMapStringsSep " " (e: "-L${lib.getLib e}/lib") list;
-   in ''
--    substituteInPlace shell/source/unix/exec/shellexec.cxx \
--      --replace /usr/bin/xdg-open ${if kdeIntegration then "kde-open5" else "xdg-open"}
--
-     # configure checks for header 'gpgme++/gpgmepp_version.h',
-     # and if it is found (no matter where) uses a hardcoded path
-     # in what presumably is an effort to make it possible to write
+-  cargoSha256 = "0iikys90flzmnnb6l2wzag8mp91p6z9y7rjzym2sd6m7xhgbc1x6";
++  cargoSha256 = "03lnw61pgp88iwz2gbcp8y3jvz6v94cn0ynjz6snb9jq88gf25dz";
+ 
+   nativeBuildInputs = [ clang ];
+ 
