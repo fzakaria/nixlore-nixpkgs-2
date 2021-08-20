@@ -1,15 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postsrsd: 1.10 -> 1.11
-Date: Sun, 15 Aug 2021 15:03:05 +0000
-Message-ID: <117235.c899063809@nixpkgs.nixlore.dev>
-In-Reply-To: <117235@nixpkgs.nixlore.dev>
-References: <117235@nixpkgs.nixlore.dev>
+Subject: Re: palemoon: possible improvement
+Date: Fri, 20 Aug 2021 14:19:18 +0000
+Message-ID: <117369.c902726479@nixpkgs.nixlore.dev>
+In-Reply-To: <117369@nixpkgs.nixlore.dev>
+References: <117369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117235#issuecomment-899063809
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117369#issuecomment-902726479
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #134222 for `release-21.05`.
+Should prolly also add `requiredSystemFeatures = [ "big-parallel" ];` to the derivation. Takes >2½h on Hydra with just 2 cores:
+```
+150:37.24(B We know it took a while, but your build finally finished successfully!
+```
