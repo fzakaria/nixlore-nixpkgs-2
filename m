@@ -1,36 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python38Packages.pytest-mpl: 0.12 -> 0.13
-Date: Fri, 20 Aug 2021 01:12:48 +0000
-Message-ID: <134916.patch.58c3c45d7345@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] palemoon: 29.4.0 -> 29.4.0.1
+Date: Fri, 20 Aug 2021 01:12:49 +0000
+Message-ID: <134916.patch.1875fba4c4fe@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/58c3c45d7345f51cdc49891edf4249565dac71f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/1875fba4c4fefdc0f283c53d42c817a969133679
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-mpl/default.nix | 4 ++--
+ pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-mpl/default.nix b/pkgs/development/python-modules/pytest-mpl/default.nix
-index 30a2757ecf32..747411ad7455 100644
---- a/pkgs/development/python-modules/pytest-mpl/default.nix
-+++ b/pkgs/development/python-modules/pytest-mpl/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index bd33624cb340..70adae5d09a5 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -52,14 +52,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "palemoon";
+-  version = "29.4.0";
++  version = "29.4.0.1";
  
- buildPythonPackage rec {
-   pname = "pytest-mpl";
--  version = "0.12";
-+  version = "0.13";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4a223909e5148c99bd18891848c7871457729322c752c9c470bd8dd6bdf9f940";
-+    sha256 = "582db6e14315f9b08cbd2df39b136dc344bfe8a27c2f05b995460fb0969ec19e";
+   src = fetchFromGitHub {
+     githubBase = "repo.palemoon.org";
+     owner = "MoonchildProductions";
+     repo = "Pale-Moon";
+     rev = "${version}_Release";
+-    sha256 = "0hm96n73d446hx4mfsav24mlm6l7fa0dx7br2s1kqcabswh8rk5g";
++    sha256 = "1qzsryhlxvh9xx9j7s4dmxv575z13wdx8iigj8r0pdmg5kx6rpkb";
+     fetchSubmodules = true;
    };
  
-   buildInputs = [
