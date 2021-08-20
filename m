@@ -1,39 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydeconz: 82 -> 83
-Date: Fri, 20 Aug 2021 23:37:45 +0000
-Message-ID: <135020.patch.dcfa55730ace@nixpkgs.nixlore.dev>
-In-Reply-To: <135020@nixpkgs.nixlore.dev>
-References: <135020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cattrs: 1.7.0 -> 1.8.0
+Date: Fri, 20 Aug 2021 23:42:50 +0000
+Message-ID: <135006.c903009982@nixpkgs.nixlore.dev>
+In-Reply-To: <135006@nixpkgs.nixlore.dev>
+References: <135006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135020/commits/dcfa55730aceaa84c8e334d0dbca2d79745f2206
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135006#issuecomment-903009982
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydeconz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/python-modules/pydeconz/default.nix b/pkgs/development/python-modules/pydeconz/default.nix
-index fb0852e2bf11..8703f4460dbe 100644
---- a/pkgs/development/python-modules/pydeconz/default.nix
-+++ b/pkgs/development/python-modules/pydeconz/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "pydeconz";
--  version = "82";
-+  version = "83";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "Kane610";
-     repo = "deconz";
-     rev = "v${version}";
--    sha256 = "sha256-DdZ6bf+2rMjgjm5aRxcSRI/hN0zfP7uV8PaM40c9IJo=";
-+    sha256 = "sha256-PpiVw3jX38kZPFDVvJLb1a6/043BQyGuphf55epr9ys=";
-   };
- 
-   propagatedBuildInputs = [
+Result of `nixpkgs-review pr 135006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages marked as broken and skipped:
+
+- python38Packages.tvdb_api
+- python39Packages.tvdb_api
+- tvnamer
+
+  3 packages failed to build and already failed to build on hydra master:
+
+- apache-airflow: log was empty
+- python38Packages.apache-airflow: log was empty
+- python39Packages.apache-airflow: log was empty
+
+11 packages built:
+
+- cryptop
+- home-assistant
+- mnamer
+- python38Packages.bsblan
+- python38Packages.cattrs
+- python38Packages.pysychonaut
+- python38Packages.requests-cache
+- python39Packages.bsblan
+- python39Packages.cattrs
+- python39Packages.pysychonaut
+- python39Packages.requests-cache
