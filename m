@@ -1,40 +1,41 @@
-From: "Kid" <44045911+kidonng@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nixos/v2ray: update reference links
-Date: Fri, 20 Aug 2021 01:12:35 +0000
-Message-ID: <134916.patch.3b27d83fa51b@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] mautrix-telegram: 2021-08-12 -> 0.10.1
+Date: Fri, 20 Aug 2021 01:12:36 +0000
+Message-ID: <134916.patch.dd39ec87f41d@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/3b27d83fa51b7f06a31c096a49ec1620fac9cbda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/dd39ec87f41db66ae4b9cb68e40cea811f863ebc
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ChangeLog: https://github.com/mautrix/telegram/releases/tag/v0.10.1
 ---
- nixos/modules/services/networking/v2ray.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mautrix-telegram/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/v2ray.nix b/nixos/modules/services/networking/v2ray.nix
-index 6a924a16449a..0b8b5b56e25b 100644
---- a/nixos/modules/services/networking/v2ray.nix
-+++ b/nixos/modules/services/networking/v2ray.nix
-@@ -25,7 +25,7 @@ with lib;
+diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+index 9764e4ab3e3e..fd26dfd3fc5f 100644
+--- a/pkgs/servers/mautrix-telegram/default.nix
++++ b/pkgs/servers/mautrix-telegram/default.nix
+@@ -23,14 +23,14 @@ let
  
-           Either <literal>configFile</literal> or <literal>config</literal> must be specified.
+ in python.pkgs.buildPythonPackage rec {
+   pname = "mautrix-telegram";
+-  version = "unstable-2021-08-12";
++  version = "0.10.1";
+   disabled = python.pythonOlder "3.7";
  
--          See <link xlink:href="https://v2ray.com/en/configuration/overview.html"/>.
-+          See <link xlink:href="https://www.v2fly.org/en_US/config/overview.html"/>.
-         '';
-       };
+   src = fetchFromGitHub {
+     owner = "tulir";
+     repo = pname;
+-    rev = "ec64c83cb01791525a39f937f3b847368021dce8";
+-    sha256 = "0rg4f4abdddhhf1xpz74y4468dv3mnm7k8nj161r1xszrk9f2n76";
++    rev = "v${version}";
++    sha256 = "sha256-1Dmc7WRlT2ivGkdrGDC1b44DE0ovQKfUR0gDiQE4h5c=";
+   };
  
-@@ -47,7 +47,7 @@ with lib;
- 
-           Either `configFile` or `config` must be specified.
- 
--          See <link xlink:href="https://v2ray.com/en/configuration/overview.html"/>.
-+          See <link xlink:href="https://www.v2fly.org/en_US/config/overview.html"/>.
-         '';
-       };
-     };
+   patches = [ ./0001-Re-add-entrypoint.patch ./0002-Don-t-depend-on-pytest-runner.patch ];
