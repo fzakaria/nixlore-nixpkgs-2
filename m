@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerTools.fakeNss: add /etc/nsswitch.conf
-Date: Fri, 20 Aug 2021 14:21:14 +0000
-Message-ID: <134958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerTools.fakeNss: add /etc/nsswitch.conf
+Date: Fri, 20 Aug 2021 14:21:15 +0000
+Message-ID: <134958.patch.8528f390b73a@nixpkgs.nixlore.dev>
+In-Reply-To: <134958@nixpkgs.nixlore.dev>
+References: <134958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134958/commits/8528f390b73a50d6039da06142bd8fbece4ebfc8
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,26 +24,21 @@ unexpected behaviour.
 
 Let's prevent this, and first ask `/etc/hosts` before querying DNS, like
 we do on NixOS too.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134958
-base-commit: c95aae71aeaa4f32d8eac23aaa3a35b38f071832
+ pkgs/build-support/docker/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index d76efac55b1a..832d2949a1aa 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -750,6 +750,9 @@ rec {
+         root:x:0:
+         nobody:x:65534:
+       '')
++      (writeTextDir "etc/nsswitch.conf" ''
++        hosts: files dns
++      '')
+       (runCommand "var-empty" { } ''
+         mkdir -p $out/var/empty
+       '')
