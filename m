@@ -1,51 +1,17 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: networkd network module's linkConfig is missing the ActivationPolicy option
-Date: Fri, 20 Aug 2021 05:46:52 +0000
-Message-ID: <134919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l2loopback: Fix issue with buildEnv using bin output
+Date: Fri, 20 Aug 2021 05:55:53 +0000
+Message-ID: <134818.c902450872@nixpkgs.nixlore.dev>
+In-Reply-To: <134818@nixpkgs.nixlore.dev>
+References: <134818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134919
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134818#issuecomment-902450872
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+The first output (`.bin` or `.out` by convention) is mainly relevant when using the package attribute in the nix language itself (without selecting output like `.dev`), but when installing into environments (primarily `nix-env`) you often want a different choice.  And for cases like `buildInputs` there's other default behavior, as you typically want `.dev` (which propagates others).
 
-https://www.freedesktop.org/software/systemd/man/systemd.network.html#ActivationPolicy=
-
-The `ActivationPolicy` option is missing from the possible options for `systemd.network.networks.<name>.linkConfig`.
-
-https://github.com/NixOS/nixpkgs/blob/2a205b0cdb744bc134134f82f3e9129ac3d7e981/nixos/modules/system/boot/networkd.nix#L376-L405
-
-### Steps To Reproduce
-N/A
-
-### Expected behavior
-Being able to use `linkConfig.ActivationPolicy = "manual"` on a wireguard network.
-
-### Screenshots
-N/A
-
-### Additional context
-N/A
-
-### Notify maintainers
-@flokli @rnhmjoj
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-Irrelevant
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-- systemd.network.networks
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/134919
+From the very beginning there's been quite some [documentation](https://nixos.org/manual/nixpkgs/stable/#sec-multiple-outputs-installing-nixos); feel free to suggest improvements for that.
