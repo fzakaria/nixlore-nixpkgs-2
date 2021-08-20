@@ -1,21 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/httpd: add virtualHosts.<name>.listenAddresses option
-Date: Fri, 20 Aug 2021 14:31:50 +0000
-Message-ID: <134008.r735092799@nixpkgs.nixlore.dev>
+Date: Fri, 20 Aug 2021 14:33:43 +0000
+Message-ID: <134008.c902735683@nixpkgs.nixlore.dev>
 In-Reply-To: <134008@nixpkgs.nixlore.dev>
 References: <134008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134008#pullrequestreview-735092799
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134008#issuecomment-902735683
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> lgtm. I suppose you've tested this manually?
 
-lgtm. I suppose you've tested this manually?
-
-You could test a virtual host with loopback only in the nixosTest to confirm.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+I have. I quickly tested this on a few different configurations I had and found the generated configuration to be equivalent. Thanks for your review and suggestions :heart:
