@@ -1,36 +1,35 @@
-From: "avieth" <avieth@users.noreply.github.com>
+From: "Alexander Vieth" <aovieth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] purism-ectool: init at 0.3.5
-Date: Fri, 20 Aug 2021 20:52:35 +0000
-Message-ID: <134999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add avieth
+Date: Fri, 20 Aug 2021 20:52:36 +0000
+Message-ID: <134999.patch.410a1ecf95e9@nixpkgs.nixlore.dev>
+In-Reply-To: <134999@nixpkgs.nixlore.dev>
+References: <134999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134999/commits/410a1ecf95e90f03695c16802b32d69174119413
 X-GitHub-Login: avieth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the os-specific/linux Purism EC tool
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134999
-base-commit: 09d4d489a9f1eeb6acef3e928b7e963f88d9f7fe
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 01ed4542277c..5c395396638f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1038,6 +1038,12 @@
+     githubId = 1222;
+     name = "Aaron VonderHaar";
+   };
++  avieth = {
++    email = "aovieth@gmail.com";
++    github = "avieth";
++    name = "Alexander Vieth";
++    githubId = 1420272;
++  };
+   avitex = {
+     email = "theavitex@gmail.com";
+     github = "avitex";
