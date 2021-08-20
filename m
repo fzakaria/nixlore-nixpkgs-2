@@ -1,54 +1,74 @@
-From: "Nicolas Berbiche" <nicolas@normie.dev>
+From: "Vladimir Serov" <me@cab404.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] vimPlugins.kommentary: init at 2021-08-17
-Date: Fri, 20 Aug 2021 01:12:19 +0000
-Message-ID: <134916.patch.75df9a286f50@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] pymol: 2.3.0 -> 2.5.0
+Date: Fri, 20 Aug 2021 01:12:20 +0000
+Message-ID: <134916.patch.8992ae0cff94@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/75df9a286f50591a0e7cec79a4b3eabd6856ccbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/8992ae0cff94de1c44215b37dbe2e063217df684
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ .../science/chemistry/pymol/default.nix       | 28 +++++++++++++------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index c0881dbd975c..0ae421d9310e 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2410,6 +2410,18 @@ final: prev:
-     meta.homepage = "https://github.com/JuliaEditorSupport/julia-vim/";
+diff --git a/pkgs/applications/science/chemistry/pymol/default.nix b/pkgs/applications/science/chemistry/pymol/default.nix
+index 2df8b0e6d473..39bbae77a66e 100644
+--- a/pkgs/applications/science/chemistry/pymol/default.nix
++++ b/pkgs/applications/science/chemistry/pymol/default.nix
+@@ -1,8 +1,18 @@
+-{ lib, fetchurl, fetchFromGitHub, makeDesktopItem
+-, python3, python3Packages
+-, glew, glm, freeglut, libpng, libxml2, tk, freetype, msgpack }:
+-
+-
++{ lib
++, fetchFromGitHub
++, makeDesktopItem
++, python3
++, python3Packages
++, netcdf
++, glew
++, glm
++, freeglut
++, libpng
++, libxml2
++, tk
++, freetype
++, msgpack
++}:
+ let
+   pname = "pymol";
+   description = "A Python-enhanced molecular graphics tool";
+@@ -20,15 +30,15 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   inherit pname;
+-  version = "2.3.0";
++  version = "2.5.0";
+   src = fetchFromGitHub {
+     owner = "schrodinger";
+     repo = "pymol-open-source";
+     rev = "v${version}";
+-    sha256 = "175cqi6gfmvv49i3ws19254m7ljs53fy6y82fm1ywshq2h2c93jh";
++    sha256 = "sha256-JdsgcVF1w1xFPZxVcyS+GcWg4a1Bd4SvxFOuSdlz9SM=";
    };
  
-+  kommentary = buildVimPluginFrom2Nix {
-+    pname = "kommentary";
-+    version = "2021-08-17";
-+    src = fetchFromGitHub {
-+      owner = "b3nj5m1n";
-+      repo = "kommentary";
-+      rev = "a5d7cd90059ad99b5e80a1d40d655756d86b5dad";
-+      sha256 = "1bgi9dzzlw09llyq09jgnyg7n64s1nk5s5knlkhijrhsw0jmxjkk";
-+    };
-+    meta.homepage = "https://github.com/b3nj5m1n/kommentary/";
-+  };
-+
-   kotlin-vim = buildVimPluginFrom2Nix {
-     pname = "kotlin-vim";
-     version = "2021-07-03";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 58ade2779e74..0ea67a01e156 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -34,6 +34,7 @@ artur-shaik/vim-javacomplete2
- autozimu/LanguageClient-neovim
- axelf4/vim-strip-trailing-whitespace
- ayu-theme/ayu-vim
-+b3nj5m1n/kommentary@main
- bakpakin/fennel.vim
- bazelbuild/vim-bazel
- bbchung/clighter8
+-  buildInputs = [ python3Packages.numpy glew glm freeglut libpng libxml2 tk freetype msgpack ];
++  buildInputs = [ python3Packages.numpy glew glm freeglut libpng libxml2 tk freetype msgpack netcdf ];
+   NIX_CFLAGS_COMPILE = "-I ${libxml2.dev}/include/libxml2";
+   hardeningDisable = [ "format" ];
+ 
+@@ -49,7 +59,7 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   meta = with lib; {
+-    description = description;
++    inherit description;
+     homepage = "https://www.pymol.org/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ samlich ];
