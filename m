@@ -1,27 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsStatic: Finally obviate overlay!
-Date: Fri, 20 Aug 2021 16:44:05 +0000
-Message-ID: <134923.rc693082882@nixpkgs.nixlore.dev>
-In-Reply-To: <134923.rc692933635@nixpkgs.nixlore.dev>
-References: <134923@nixpkgs.nixlore.dev> <134923.rc692933635@nixpkgs.nixlore.dev>
+Date: Fri, 20 Aug 2021 16:44:20 +0000
+Message-ID: <134923.merged.1629477860@nixpkgs.nixlore.dev>
+In-Reply-To: <134923@nixpkgs.nixlore.dev>
+References: <134923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134923#discussion_r693082882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134923
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-> @@ -108,6 +108,20 @@ rec {
-> [...]
-> +    ++ [ makeStaticLibraries propagateBuildInputs ]
-> +
-> +    # Apple does not provide a static version of libSystem or crt0.o
-> +    # So we can’t build static binaries without extensive hacks.
-> +    ++ lib.optional (!stdenv.hostPlatform.isDarwin) makeStaticBinaries
-> +
-> +    # Glibc doesn’t come with static runtimes by default.
-> +    # ++ lib.optional (stdenv.hostPlatform.libc == "glibc") ((lib.flip overrideInStdenv) [ self.stdenv.glibc.static ])
-
-I'll delete it after --- I think the context was always just the thing I moved it with.
+Merged into staging as 6643acce727e68d36137487973792e65c6d82489.
