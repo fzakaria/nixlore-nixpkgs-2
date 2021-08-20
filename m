@@ -1,38 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.dsmr-parser: 0.29 -> 0.30
-Date: Fri, 20 Aug 2021 01:12:23 +0000
-Message-ID: <134916.patch.3afbd979398a@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.zeep: 4.0.0 -> 4.1.0
+Date: Fri, 20 Aug 2021 01:12:24 +0000
+Message-ID: <134916.patch.12558b99db6a@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/3afbd979398a0d0622d402bd5b20a6d2603a1577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/12558b99db6ae5ded91b9a00bb469ee3149df372
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dsmr-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zeep/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dsmr-parser/default.nix b/pkgs/development/python-modules/dsmr-parser/default.nix
-index 155927368eee..1f59c956560e 100644
---- a/pkgs/development/python-modules/dsmr-parser/default.nix
-+++ b/pkgs/development/python-modules/dsmr-parser/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/zeep/default.nix b/pkgs/development/python-modules/zeep/default.nix
+index 16fb27774631..f88e8bc47420 100644
+--- a/pkgs/development/python-modules/zeep/default.nix
++++ b/pkgs/development/python-modules/zeep/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , aiohttp
+ , aioresponses
+-, appdirs
+ , attrs
+ , buildPythonPackage
+ , cached-property
+@@ -12,6 +11,7 @@
+ , isodate
+ , lxml
+ , mock
++, platformdirs
+ , pretend
+ , pytest-asyncio
+ , pytest-httpx
+@@ -27,28 +27,28 @@
  
  buildPythonPackage rec {
-   pname = "dsmr-parser";
--  version = "0.29";
-+  version = "0.30";
+   pname = "zeep";
+-  version = "4.0.0";
++  version = "4.1.0";
+   disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "ndokter";
-     repo = "dsmr_parser";
-     rev = "v${version}";
--    sha256 = "11d6cwmabzc8p6jkqwj72nrj7p6cxbvr0x3jdrxyx6zki8chyw4p";
-+    sha256 = "sha256-3RXku0L/XQFarECxY1LSs2TwSOlJAOiS6yEepHCGL5U=";
+     owner = "mvantellingen";
+     repo = "python-zeep";
+     rev = version;
+-    sha256 = "1rwmwk47fxs8dxwv5dr6gbnbiyilznifb47fhbxgzj231w0y82cm";
++    sha256 = "sha256-fJLr2LJpbNQTl183R56G7sJILfm04R39qpJxLogQLoo=";
    };
  
    propagatedBuildInputs = [
+-    appdirs
+     attrs
+     cached-property
+     defusedxml
+     httpx
+     isodate
+     lxml
++    platformdirs
+     pytz
+     requests
+-    requests-toolbelt
+     requests-file
++    requests-toolbelt
+     xmlsec
+   ];
+ 
+@@ -62,7 +62,6 @@ buildPythonPackage rec {
+     pytest-httpx
+     pytestCheckHook
+     requests-mock
+-    xmlsec
+   ];
+ 
+   preCheck = ''
