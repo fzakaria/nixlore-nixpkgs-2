@@ -1,41 +1,67 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] binutils: 2.35.1 -> 2.37
-Date: Fri, 20 Aug 2021 01:11:52 +0000
-Message-ID: <134916@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] streamlink-twitch-gui-bin: fix missing player error
+Date: Fri, 20 Aug 2021 01:11:53 +0000
+Message-ID: <134916.patch.70247ea441db@nixpkgs.nixlore.dev>
+In-Reply-To: <134916@nixpkgs.nixlore.dev>
+References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/70247ea441db776c48935ab9e0eafc9783878d20
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Hello binutils, my old friend
-I've come to bump you again
-Because a version softly creeping
-Left its bugs while I was sleeping
-And the patches that were planted in my brain
-Still remains
-Within the source of binutils
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134916
-base-commit: f944bdcffbe89d7092a471b84612c7b7e8559d4c
+ .../video/streamlink-twitch-gui/bin.nix        | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/video/streamlink-twitch-gui/bin.nix b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
+index 32a35eca9200..53e87fbb2b9d 100644
+--- a/pkgs/applications/video/streamlink-twitch-gui/bin.nix
++++ b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
+@@ -28,6 +28,7 @@
+ let
+   basename = "streamlink-twitch-gui";
+   runtimeLibs = lib.makeLibraryPath [ libudev0-shim ];
++  runtimeBins = lib.makeBinPath [ streamlink ];
+   arch =
+     if stdenv.hostPlatform.system == "x86_64-linux"
+     then
+@@ -90,16 +91,23 @@ stdenv.mkDerivation rec {
+   dontConfigure = true;
+ 
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/{bin,opt/${basename},share}
+ 
+     # Install all files, remove unnecessary ones
+     cp -a . $out/opt/${basename}/
+     rm -r $out/opt/${basename}/{{add,remove}-menuitem.sh,credits.html,icons/}
+-
+-    wrapProgram $out/opt/${basename}/${basename} --add-flags "--no-version-check" --prefix LD_LIBRARY_PATH : ${runtimeLibs}
+-
+     ln -s "$out/opt/${basename}/${basename}" $out/bin/
+-    ln -s "${desktopItem}/share/applications" $out/share/
++    cp -r "${desktopItem}/share/applications" $out/share/
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --add-flags "--no-version-check" \
++      --prefix LD_LIBRARY_PATH : ${runtimeLibs} \
++      --prefix PATH : ${runtimeBins}
++    )
+   '';
+ 
+   desktopItem = makeDesktopItem {
+@@ -115,7 +123,7 @@ stdenv.mkDerivation rec {
+     description = "Twitch.tv browser for Streamlink";
+     longDescription = "Browse Twitch.tv and watch streams in your videoplayer of choice";
+     homepage = "https://streamlink.github.io/streamlink-twitch-gui/";
+-    downloadPage = https://github.com/streamlink/streamlink-twitch-gui/releases;
++    downloadPage = "https://github.com/streamlink/streamlink-twitch-gui/releases";
+     license = licenses.mit;
+     maintainers = with maintainers; [ rileyinman ];
+     platforms = [ "x86_64-linux" "i686-linux" ];
