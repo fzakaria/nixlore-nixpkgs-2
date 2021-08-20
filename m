@@ -1,43 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome-dev: Fix the build
-Date: Fri, 20 Aug 2021 11:49:36 +0000
-Message-ID: <134945.patch.88336eea9536@nixpkgs.nixlore.dev>
-In-Reply-To: <134945@nixpkgs.nixlore.dev>
-References: <134945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pulp: 2.4 -> 2.5.0
+Date: Fri, 20 Aug 2021 11:52:25 +0000
+Message-ID: <134909.c902637787@nixpkgs.nixlore.dev>
+In-Reply-To: <134909@nixpkgs.nixlore.dev>
+References: <134909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134945/commits/88336eea953611be8e7da63661000ec7eb9f6032
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134909#issuecomment-902637787
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-crashpad_handler was renamed to chrome_crashpad_handler.
----
- .../networking/browsers/google-chrome/default.nix           | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index 61d304becfd8..34cc5bb9160a 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -75,6 +75,10 @@ let
- 
-   suffix = if channel != "stable" then "-" + channel else "";
- 
-+  crashpadHandlerBinary = if lib.versionAtLeast version "94"
-+    then "chrome_crashpad_handler"
-+    else "crashpad_handler";
-+
- in stdenv.mkDerivation {
-   inherit version;
- 
-@@ -146,7 +150,7 @@ in stdenv.mkDerivation {
-       --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH" \
-       --add-flags ${escapeShellArg commandLineArgs}
- 
--    for elf in $out/share/google/$appname/{chrome,chrome-sandbox,crashpad_handler,nacl_helper}; do
-+    for elf in $out/share/google/$appname/{chrome,chrome-sandbox,${crashpadHandlerBinary},nacl_helper}; do
-       patchelf --set-rpath $rpath $elf
-       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $elf
-     done
+changelog seems void of build changes https://github.com/coin-or/pulp/blob/2.5.0/HISTORY so merging
