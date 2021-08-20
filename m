@@ -1,27 +1,25 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 21.1.7 -> 21.2.1
-Date: Fri, 20 Aug 2021 12:36:46 +0000
-Message-ID: <130259.c902660833@nixpkgs.nixlore.dev>
-In-Reply-To: <130259@nixpkgs.nixlore.dev>
-References: <130259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Pantheon 6.0.2
+Date: Fri, 20 Aug 2021 15:26:14 +0000
+Message-ID: <130380.rc693033364@nixpkgs.nixlore.dev>
+In-Reply-To: <130380.rc692905073@nixpkgs.nixlore.dev>
+References: <130380@nixpkgs.nixlore.dev> <130380.rc692905073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130259#issuecomment-902660833
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#discussion_r693033364
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-maintainers `mesa.tests.devDoesNotDependOnLLVM` (acbfd3f7c09e4df7300261d85edf586c8a5028af) does seem to fail on Darwin:
-```
-building '/nix/store/mk0myh1m49ip93lsififlz01mvpijqfi-mesa-dev-does-not-depend-on-llvm.drv'...
-output '/nix/store/g7dwx6dip1mawg0snpn5gaar94rx2019-mesa-dev-does-not-depend-on-llvm' is not allowed to refer to the following paths:
-  /nix/store/127yj1vk4vka86a8j28lyxxcfxxyrd79-mesa-21.2.1-drivers
-error: build of '/nix/store/mk0myh1m49ip93lsififlz01mvpijqfi-mesa-dev-does-not-depend-on-llvm.drv' failed
-```
-- https://github.com/NixOS/nixpkgs/pull/130259/checks?check_run_id=3381446245
-- https://logs.nix.ci/?key=nixos/nixpkgs.130259&attempt_id=707f9fe2-e1dd-447c-a239-44c716f1e6a4
+> diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
+> @@ -88,9 +88,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+>  
+>    gnome-settings-daemon = callPackage ./core/gnome-settings-daemon { };
+>  
+> -  # Pantheon is using ubuntu and elementary's patchset due to reasons
+> -  # explained here -> https://github.com/elementary/greeter/issues/92#issuecomment-376215614
+> -  # Take note of "I am holding off on "fixing" this bug for as long as possible."
+> +  # Using 3.38 to match Mutter used in Pantheon
 
-Mesa 2.1.7 is still fine: https://hydra.nixos.org/job/nixpkgs/staging-next/mesa.x86_64-darwin
-
-I cannot handle Darwin regressions.
+will test now on my system
