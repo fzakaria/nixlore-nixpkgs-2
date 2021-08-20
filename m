@@ -1,33 +1,45 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iperf2: fix sha256 hash for modified tarball
-Date: Fri, 20 Aug 2021 09:27:09 +0000
-Message-ID: <134935.patch.093842a106c3@nixpkgs.nixlore.dev>
-In-Reply-To: <134935@nixpkgs.nixlore.dev>
-References: <134935@nixpkgs.nixlore.dev>
+Subject: gnomeExtensions.arcmenu fails with a hash mismatch
+Date: Fri, 20 Aug 2021 09:32:08 +0000
+Message-ID: <134936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134935/commits/093842a106c34a2062ae38d2dd2e9f51f8b6e8d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134936
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream reuploaded the iperf2 tarball shortly after release:
-https://sourceforge.net/p/iperf2/tickets/132/?limit=25#1696
----
- pkgs/tools/networking/iperf/2.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+```
+nix-build -A gnomeExtensions.arcmenu.src
+these derivations will be built:
+  /nix/store/jin0n8f9vlvfac2zj1zsxwh7yp05z6df-source.drv
+building '/nix/store/jin0n8f9vlvfac2zj1zsxwh7yp05z6df-source.drv'...
 
-diff --git a/pkgs/tools/networking/iperf/2.nix b/pkgs/tools/networking/iperf/2.nix
-index c2a92d8e7857..82c1ba34f143 100644
---- a/pkgs/tools/networking/iperf/2.nix
-+++ b/pkgs/tools/networking/iperf/2.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/iperf2/files/${pname}-${version}.tar.gz";
--    sha256 = "1h3qyd53hnk73653nbz08bai2wb0x4hz8pwhrnjq6yqckbaadv26";
-+    sha256 = "1yflnj2ni988nm0p158q8lnkiq2gn2chmvsglyn2gqmqhwp3jaq6";
-   };
- 
-   hardeningDisable = [ "format" ];
+trying https://gitlab.com/api/v4/projects/arcmenu%2FArcMenu/repository/archive.tar.gz?sha=v12
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 1175k    0 1175k    0     0  1242k      0 --:--:-- --:--:-- --:--:-- 1241k
+unpacking source archive /build/archive.tar.gz?sha=v12
+hash mismatch in fixed-output derivation '/nix/store/8k7nq03khj5nrh2mr08mqzdyp2yw55zj-source':
+  wanted: sha256:0h12ks0rvbs75d4qi8f4c6x0zaxddjrzdk05qwjj6cyqzw6r8ls7
+  got:    sha256:097sm9w08mbh5p09zp26x27dsi909ydajx9f6mvg9wrz4yx6pv0w
+error: build of '/nix/store/jin0n8f9vlvfac2zj1zsxwh7yp05z6df-source.drv' failed
+```
+Someone should investigate this (maybe the release was re-tagged?) and fix the hash mismatch in nixpkgs.
+
+### Notify maintainers
+
+cc @dkabot
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: gnomeExtensions.arcmenu
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/134936
