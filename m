@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] systemd v249
-Date: Fri, 20 Aug 2021 00:07:29 +0000
-Message-ID: <131618.rc692568965@nixpkgs.nixlore.dev>
+Date: Fri, 20 Aug 2021 00:30:07 +0000
+Message-ID: <131618.rc692576175@nixpkgs.nixlore.dev>
 In-Reply-To: <131618.rc692554726@nixpkgs.nixlore.dev>
 References: <131618@nixpkgs.nixlore.dev> <131618.rc692554726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#discussion_r692568965
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#discussion_r692576175
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +  procpsWithoutSystemd = procps.override { withSystemd = false; };
 > +  procps_pkg = if stdenv.isLinux then procpsWithoutSystemd else procps;
 
-That wouldn't work was it is a different package on not-linux and thus we can't disable it in that case. I shouldn't have removed the comment that I had here before :)
+Ah, this makes sense indeed. I didn't consider that procps would be a different derivation on !linux, but in hindsight it's pretty obvious. Suggested reworded comment block:
+
+```
+# Avoid a circular dependency on Linux systems (systemd depends on tpm2-tss,
+# tpm2-tss tests depend on procps, procps depends on systemd by default). This
+# needs to be conditional based on isLinux because procps for other systems
+# might not support the withSystemd option.
+```
