@@ -1,45 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.unidiff: 0.6.0 -> 0.7.0
-Date: Fri, 20 Aug 2021 13:06:52 +0000
-Message-ID: <134873.c902679899@nixpkgs.nixlore.dev>
-In-Reply-To: <134873@nixpkgs.nixlore.dev>
-References: <134873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic: Finally obviate overlay!
+Date: Fri, 20 Aug 2021 13:10:31 +0000
+Message-ID: <134923.rc692933635@nixpkgs.nixlore.dev>
+In-Reply-To: <134923.patch.3edba5edfcee@nixpkgs.nixlore.dev>
+References: <134923@nixpkgs.nixlore.dev> <134923.patch.3edba5edfcee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134873#issuecomment-902679899
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134923#discussion_r692933635
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134873` at 52c6fc70 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -108,6 +108,20 @@ rec {
+> [...]
+> +    ++ [ makeStaticLibraries propagateBuildInputs ]
+> +
+> +    # Apple does not provide a static version of libSystem or crt0.o
+> +    # So we can’t build static binaries without extensive hacks.
+> +    ++ lib.optional (!stdenv.hostPlatform.isDarwin) makeStaticBinaries
+> +
+> +    # Glibc doesn’t come with static runtimes by default.
+> +    # ++ lib.optional (stdenv.hostPlatform.libc == "glibc") ((lib.flip overrideInStdenv) [ self.stdenv.glibc.static ])
 
-  10 packages built successfully:
+Does this line have a future?
 
-- buildbot (python39Packages.buildbot)
-- buildbot-full (python39Packages.buildbot-full)
-- buildbot-ui (python39Packages.buildbot-ui)
-- detect-secrets
-- python38Packages.buildbot
-- python38Packages.buildbot-full
-- python38Packages.buildbot-ui
-- python38Packages.unidiff
-- python39Packages.unidiff
-- sourcehut.hgsrht
-
---------
-
-Result of `nixpkgs-review pr 134873` at 52c6fc70 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built successfully:
-
-- buildbot (python39Packages.buildbot)
-- buildbot-full (python39Packages.buildbot-full)
-- buildbot-ui (python39Packages.buildbot-ui)
-- detect-secrets
-- python38Packages.buildbot
-- python38Packages.buildbot-full
-- python38Packages.buildbot-ui
-- python38Packages.unidiff
-- python39Packages.unidiff
-- sourcehut.hgsrht
+It has been unchanged since its introduction 3 years ago https://github.com/NixOS/nixpkgs/commit/3c36dccd7ca4bcc3a3899e794864780dc7a4ce8c but this move breaks the little context we have. This might be a good time to delete this commented code.
