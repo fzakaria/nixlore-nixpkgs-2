@@ -1,17 +1,16 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus: systemd unit hardening of exporters
-Date: Fri, 20 Aug 2021 13:12:17 +0000
-Message-ID: <133189.c902683221@nixpkgs.nixlore.dev>
-In-Reply-To: <133189@nixpkgs.nixlore.dev>
-References: <133189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emscripten: 2.0.10 -> 2.0.26
+Date: Fri, 20 Aug 2021 14:49:00 +0000
+Message-ID: <133217.c902748012@nixpkgs.nixlore.dev>
+In-Reply-To: <133217@nixpkgs.nixlore.dev>
+References: <133217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133189#issuecomment-902683221
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133217#issuecomment-902748012
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think marking it as broken is the first step to removing it.
-
-I can add `meta.broken` to the openvpn exporter package, but how can I disable the test? Should I comment it?
+How much effort would be to go directly to 2.0.27 as it is released now? :P 
+I am trying to test this PR in my local Nix User Repository but I'm running into issues, maybe I didn't apply the patches correctly.
