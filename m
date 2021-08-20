@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arpa2common: init at 2.2.14
-Date: Fri, 20 Aug 2021 20:17:39 +0000
-Message-ID: <134965.rc693196963@nixpkgs.nixlore.dev>
-In-Reply-To: <134965.rc693178528@nixpkgs.nixlore.dev>
-References: <134965@nixpkgs.nixlore.dev> <134965.rc693178528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simplejson: 3.17.3 -> 3.17.4
+Date: Fri, 20 Aug 2021 20:18:07 +0000
+Message-ID: <134986.c902934530@nixpkgs.nixlore.dev>
+In-Reply-To: <134986@nixpkgs.nixlore.dev>
+References: <134986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134965#discussion_r693196963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134986#issuecomment-902934530
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arpa2common/default.nix b/pkgs/development/libraries/arpa2common/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +
-> +  # otherwise the tests fail
-> +  preConfigure = "mkdir -p build";
-> +  configurePhase = ''
-> +    runHook preConfigure
-> +
-> +    cd build
-> +    cmake .. -DCMAKE_INSTALL_PREFIX=$out -DCMAKE_PREFIX_PATH=$out
-
-I think we need to overwrite the directory where it install the pkgconfig file because the above path is not correct.
+Do we want to go through staging?
