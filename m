@@ -1,146 +1,272 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] libbfd: fix binutils components patch
-Date: Fri, 20 Aug 2021 01:21:39 +0000
-Message-ID: <134917.patch.f8885d9d0742@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] binutils: add patch for ld file descriptor explosion
+Date: Fri, 20 Aug 2021 01:21:40 +0000
+Message-ID: <134917.patch.ce91080db260@nixpkgs.nixlore.dev>
 In-Reply-To: <134917@nixpkgs.nixlore.dev>
 References: <134917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917/commits/f8885d9d0742deab59d0dfda28dbbf12bf0ecedc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917/commits/ce91080db260c76537c59d887ef48a98c27c9d5c
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: John Ericson <git@JohnEricson.me>
 ---
- .../build-components-separately.patch         | 49 ++++++++++---------
- 1 file changed, 27 insertions(+), 22 deletions(-)
+ .../tools/misc/binutils/default.nix           |   3 +
+ .../misc/binutils/fix-ld-descriptors.patch    | 232 ++++++++++++++++++
+ 2 files changed, 235 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/binutils/fix-ld-descriptors.patch
 
-diff --git a/pkgs/development/tools/misc/binutils/build-components-separately.patch b/pkgs/development/tools/misc/binutils/build-components-separately.patch
-index 38fa4934a28a..8e2052820121 100644
---- a/pkgs/development/tools/misc/binutils/build-components-separately.patch
-+++ b/pkgs/development/tools/misc/binutils/build-components-separately.patch
-@@ -1,8 +1,8 @@
- diff --git a/bfd/configure.ac b/bfd/configure.ac
--index c5bfbd5d..45ad4c26 100644
-+index fec067b2135..377e1f5443f 100644
- --- a/bfd/configure.ac
- +++ b/bfd/configure.ac
--@@ -278,31 +278,19 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
-+@@ -292,30 +292,16 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
-  
-  LT_LIB_M
-  
-@@ -21,24 +21,22 @@ index c5bfbd5d..45ad4c26 100644
- -  if test -n "$x"; then
- -    SHARED_LIBADD="-L`pwd`/../libiberty/pic -liberty"
- -  fi
-+-fi
- -
-+ SHARED_LIBADD="$SHARED_LIBADD $LIBINTL"
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 6128224b852c..e077239dbf51 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -65,6 +65,9 @@ stdenv.mkDerivation {
+     # cross-compiling.
+     ./always-search-rpath.patch
+ 
++    # Remove on the next release
++    # https://sourceware.org/bugzilla/show_bug.cgi?id=28138
++    ./fix-ld-descriptors.patch
+   ] ++ lib.optional stdenv.targetPlatform.isiOS ./support-ios.patch
+     ++ # This patch was suggested by Nick Clifton to fix
+        # https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+diff --git a/pkgs/development/tools/misc/binutils/fix-ld-descriptors.patch b/pkgs/development/tools/misc/binutils/fix-ld-descriptors.patch
+new file mode 100644
+index 000000000000..192d4e02d456
+--- /dev/null
++++ b/pkgs/development/tools/misc/binutils/fix-ld-descriptors.patch
+@@ -0,0 +1,232 @@
++From 1c611b40e6bfc8029bff7696814330b5bc0ee5c0 Mon Sep 17 00:00:00 2001
++From: "H.J. Lu" <hjl.tools@gmail.com>
++Date: Mon, 26 Jul 2021 05:59:55 -0700
++Subject: [PATCH] bfd: Close the file descriptor if there is no archive fd
++
++Close the file descriptor if there is no archive plugin file descriptor
++to avoid running out of file descriptors on thin archives with many
++archive members.
++
++bfd/
++
++	PR ld/28138
++	* plugin.c (bfd_plugin_close_file_descriptor): Close the file
++	descriptor there is no archive plugin file descriptor.
++
++ld/
++
++	PR ld/28138
++	* testsuite/ld-plugin/lto.exp: Run tmpdir/pr28138 only for
++	native build.
++
++	PR ld/28138
++	* testsuite/ld-plugin/lto.exp: Run ld/28138 tests.
++	* testsuite/ld-plugin/pr28138.c: New file.
++	* testsuite/ld-plugin/pr28138-1.c: Likewise.
++	* testsuite/ld-plugin/pr28138-2.c: Likewise.
++	* testsuite/ld-plugin/pr28138-3.c: Likewise.
++	* testsuite/ld-plugin/pr28138-4.c: Likewise.
++	* testsuite/ld-plugin/pr28138-5.c: Likewise.
++	* testsuite/ld-plugin/pr28138-6.c: Likewise.
++	* testsuite/ld-plugin/pr28138-7.c: Likewise.
++
++(cherry picked from commit 5a98fb7513b559e20dfebdbaa2a471afda3b4742)
++(cherry picked from commit 7dc37e1e1209c80e0bab784df6b6bac335e836f2)
++---
++ bfd/plugin.c                       |  8 +++++++
++ ld/testsuite/ld-plugin/lto.exp     | 34 ++++++++++++++++++++++++++++++
++ ld/testsuite/ld-plugin/pr28138-1.c |  6 ++++++
++ ld/testsuite/ld-plugin/pr28138-2.c |  6 ++++++
++ ld/testsuite/ld-plugin/pr28138-3.c |  6 ++++++
++ ld/testsuite/ld-plugin/pr28138-4.c |  6 ++++++
++ ld/testsuite/ld-plugin/pr28138-5.c |  6 ++++++
++ ld/testsuite/ld-plugin/pr28138-6.c |  6 ++++++
++ ld/testsuite/ld-plugin/pr28138-7.c |  6 ++++++
++ ld/testsuite/ld-plugin/pr28138.c   | 20 ++++++++++++++++++
++ 10 files changed, 104 insertions(+)
++ create mode 100644 ld/testsuite/ld-plugin/pr28138-1.c
++ create mode 100644 ld/testsuite/ld-plugin/pr28138-2.c
++ create mode 100644 ld/testsuite/ld-plugin/pr28138-3.c
++ create mode 100644 ld/testsuite/ld-plugin/pr28138-4.c
++ create mode 100644 ld/testsuite/ld-plugin/pr28138-5.c
++ create mode 100644 ld/testsuite/ld-plugin/pr28138-6.c
++ create mode 100644 ld/testsuite/ld-plugin/pr28138-7.c
++ create mode 100644 ld/testsuite/ld-plugin/pr28138.c
++
++diff --git a/bfd/plugin.c b/bfd/plugin.c
++index 6cfa2b66470..3bab8febe88 100644
++--- a/bfd/plugin.c
+++++ b/bfd/plugin.c
++@@ -291,6 +291,14 @@ bfd_plugin_close_file_descriptor (bfd *abfd, int fd)
++ 	     && !bfd_is_thin_archive (abfd->my_archive))
++ 	abfd = abfd->my_archive;
 + 
-+-if test "$enable_shared" = "yes"; then
-    case "${host}" in
-    # More hacks to build DLLs on Windows.
-    *-*-cygwin*)
-      SHARED_LDFLAGS="-no-undefined"
---    SHARED_LIBADD="-L`pwd`/../libiberty -liberty -L`pwd`/../intl -lintl -lcygwin -lkernel32"
--+    SHARED_LIBADD="-liberty -lintl -lcygwin -lkernel32"
--   ;;
-- 
--   # Use built-in libintl on macOS, since it is not provided by libc.
--   *-*-darwin*)
---    SHARED_LIBADD="-L`pwd`/../libiberty/pic -L`pwd`/../intl -liberty -lintl"
--+    SHARED_LIBADD="-liberty -lintl"
-+-    SHARED_LIBADD="-L`pwd`/../libiberty -liberty $SHARED_LIBADD -lcygwin -lkernel32"
-++    SHARED_LIBADD="-liberty $SHARED_LIBADD -lcygwin -lkernel32"
-    ;;
-    esac
-  
- diff --git a/opcodes/Makefile.am b/opcodes/Makefile.am
--index 4f06074a..6836c589 100644
-+index 0e04b4c05c4..848a02662e7 100644
- --- a/opcodes/Makefile.am
- +++ b/opcodes/Makefile.am
- @@ -51,7 +51,7 @@ libopcodes_la_LDFLAGS += -rpath $(rpath_bfdlibdir)
-@@ -50,7 +48,7 @@ index 4f06074a..6836c589 100644
-  
-  BUILD_LIBS = @BUILD_LIBS@
-  BUILD_LIB_DEPS = @BUILD_LIB_DEPS@
--@@ -301,7 +301,7 @@ OFILES = @BFD_MACHINES@
-+@@ -303,7 +303,7 @@ OFILES = @BFD_MACHINES@
-  # development.sh is used to determine -Werror default.
-  CONFIG_STATUS_DEPENDENCIES = $(BFDDIR)/development.sh
-  
-@@ -59,7 +57,7 @@ index 4f06074a..6836c589 100644
-  
-  disassemble.lo: disassemble.c
-  if am__fastdepCC
--@@ -322,12 +322,21 @@ libopcodes_la_SOURCES =  dis-buf.c disassemble.c dis-init.c
-+@@ -324,12 +324,21 @@ libopcodes_la_SOURCES =  dis-buf.c disassemble.c dis-init.c
-  # old version of libbfd, or to pick up libbfd for the wrong architecture
-  # if host != build. So for building with shared libraries we use a
-  # hardcoded path to libbfd.so instead of relying on the entries in libbfd.la.
-@@ -84,18 +82,19 @@ index 4f06074a..6836c589 100644
-  # the build directory so that we don't have to convert all the
-  # programs that use libopcodes.a simultaneously.  This is a hack which
- diff --git a/opcodes/configure.ac b/opcodes/configure.ac
--index 00be9c88..6e589ae4 100644
-+index e564f067334..5da62a3d58b 100644
- --- a/opcodes/configure.ac
- +++ b/opcodes/configure.ac
--@@ -86,6 +86,7 @@ AC_PROG_INSTALL
-+@@ -96,6 +96,8 @@ BFD_CC_FOR_BUILD
-+ AC_SUBST(HDEFINES)
-+ AC_PROG_INSTALL
-  
-- AC_CHECK_HEADERS(string.h strings.h stdlib.h limits.h)
-- ACX_HEADER_STRING
- +GCC_HEADER_STDINT(bfd_stdint.h)
-- 
+++      /* Close the file descriptor if there is no archive plugin file
+++	 descriptor.  */
+++      if (abfd->archive_plugin_fd == -1)
+++	{
+++	  close (fd);
+++	  return;
+++	}
 ++
-  AC_CHECK_DECLS([basename, stpcpy])
-  
--@@ -137,61 +138,27 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
-+ # Check if sigsetjmp is available.  Using AC_CHECK_FUNCS won't do
-+@@ -146,67 +148,31 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
-  
-  LT_LIB_M
-  
-@@ -122,7 +121,7 @@ index 00be9c88..6e589ae4 100644
- -SHARED_LIBADD=
- +SHARED_LIBADD=-liberty
-  SHARED_DEPENDENCIES=
-- if test "$enable_shared" = "yes"; then
-+-if test "$enable_shared" = "yes"; then
- -# When building a shared libopcodes, link against the pic version of libiberty
- -# so that apps that use libopcodes won't need libiberty just to satisfy any
- -# libopcodes references.
-@@ -131,18 +130,24 @@ index 00be9c88..6e589ae4 100644
-  # Note that linking against libbfd as we do here, which is itself linked
-  # against libiberty, may not satisfy all the libopcodes libiberty references
-  # since libbfd may not pull in the entirety of libiberty.
-+ # Also, jam libintl into the right place in all of this: after libiberty,
-+ # which uses it, but before -lcygwin, which it uses.
- -changequote(,)dnl
- -  x=`sed -n -e 's/^[ 	]*PICFLAG[ 	]*=[ 	]*//p' < ../libiberty/Makefile | sed -n '$p'`
- -changequote([,])dnl
- -  if test -n "$x"; then
- -    SHARED_LIBADD="-L`pwd`/../libiberty/pic -liberty"
- -  fi
-+-fi
- -
-+ SHARED_LIBADD="$SHARED_LIBADD $LIBINTL"
++       abfd->archive_plugin_fd_open_count--;
++       /* Dup the archive plugin file descriptor for later use, which
++ 	 will be closed by _bfd_archive_close_and_cleanup.  */
++diff --git a/ld/testsuite/ld-plugin/lto.exp b/ld/testsuite/ld-plugin/lto.exp
++index def69e43ab3..999d911ce6a 100644
++--- a/ld/testsuite/ld-plugin/lto.exp
+++++ b/ld/testsuite/ld-plugin/lto.exp
++@@ -687,6 +687,40 @@ if { [is_elf_format] && [check_lto_shared_available] } {
++     }
++ }
 + 
-+ if test "$enable_shared" = "yes"; then
-    case "${host}" in
-      *-*-cygwin*)
-        SHARED_LDFLAGS="-no-undefined"
---      SHARED_LIBADD="-L`pwd`/../bfd -lbfd -L`pwd`/../libiberty -liberty -L`pwd`/../intl -lintl -lcygwin"
--+      SHARED_LIBADD="-lbfd -liberty -lintl -lcygwin"
-+-      SHARED_LIBADD="-L`pwd`/../bfd -lbfd -L`pwd`/../libiberty -liberty $SHARED_LIBADD"
-++      SHARED_LIBADD="-lbfd -liberty $SHARED_LIBADD"
-        ;;
- -   *-*-darwin*)
- -     SHARED_LIBADD="-Wl,`pwd`/../bfd/.libs/libbfd.dylib ${SHARED_LIBADD}"
+++run_cc_link_tests [list \
+++    [list \
+++	"Build pr28138.a" \
+++	"-T" "" \
+++	{pr28138-1.c pr28138-2.c pr28138-3.c pr28138-4.c pr28138-5.c \
+++	 pr28138-6.c pr28138-7.c} {} "pr28138.a" \
+++    ] \
+++    [list \
+++	"Build pr28138.o" \
+++	"" "" \
+++	{pr28138.c} {} \
+++    ] \
+++]
+++
+++set exec_output [run_host_cmd "sh" \
+++			      "-c \"ulimit -n 20; \
+++			      $CC -Btmpdir/ld -o tmpdir/pr28138 \
+++			      tmpdir/pr28138.o tmpdir/pr28138.a\""]
+++set exec_output [prune_warnings $exec_output]
+++if [string match "" $exec_output] then {
+++    if { [isnative] } {
+++	set exec_output [run_host_cmd "tmpdir/pr28138" ""]
+++	if [string match "PASS" $exec_output] then {
+++	    pass "PR ld/28138"
+++	} else {
+++	    fail "PR ld/28138"
+++	}
+++    } else {
+++	pass "PR ld/28138"
+++    }
+++} else {
+++    fail "PR ld/28138"
+++}
+++
++ set testname "Build liblto-11.a"
++ remote_file host delete "tmpdir/liblto-11.a"
++ set catch_output [run_host_cmd "$ar" "rc $plug_opt tmpdir/liblto-11.a tmpdir/lto-11a.o tmpdir/lto-11b.o tmpdir/lto-11c.o"]
++diff --git a/ld/testsuite/ld-plugin/pr28138-1.c b/ld/testsuite/ld-plugin/pr28138-1.c
++new file mode 100644
++index 00000000000..51d119e1642
++--- /dev/null
+++++ b/ld/testsuite/ld-plugin/pr28138-1.c
++@@ -0,0 +1,6 @@
+++extern int a0(void);
+++int
+++a1(void)
+++{
+++  return 1 + a0();
+++}
++diff --git a/ld/testsuite/ld-plugin/pr28138-2.c b/ld/testsuite/ld-plugin/pr28138-2.c
++new file mode 100644
++index 00000000000..1120cd797e9
++--- /dev/null
+++++ b/ld/testsuite/ld-plugin/pr28138-2.c
++@@ -0,0 +1,6 @@
+++extern int a1(void);
+++int
+++a2(void)
+++{
+++  return 1 + a1();
+++}
++diff --git a/ld/testsuite/ld-plugin/pr28138-3.c b/ld/testsuite/ld-plugin/pr28138-3.c
++new file mode 100644
++index 00000000000..ec464947ee6
++--- /dev/null
+++++ b/ld/testsuite/ld-plugin/pr28138-3.c
++@@ -0,0 +1,6 @@
+++extern int a2(void);
+++int
+++a3(void)
+++{
+++  return 1 + a2();
+++}
++diff --git a/ld/testsuite/ld-plugin/pr28138-4.c b/ld/testsuite/ld-plugin/pr28138-4.c
++new file mode 100644
++index 00000000000..475701b2c5c
++--- /dev/null
+++++ b/ld/testsuite/ld-plugin/pr28138-4.c
++@@ -0,0 +1,6 @@
+++extern int a3(void);
+++int
+++a4(void)
+++{
+++  return 1 + a3();
+++}
++diff --git a/ld/testsuite/ld-plugin/pr28138-5.c b/ld/testsuite/ld-plugin/pr28138-5.c
++new file mode 100644
++index 00000000000..e24f86c363e
++--- /dev/null
+++++ b/ld/testsuite/ld-plugin/pr28138-5.c
++@@ -0,0 +1,6 @@
+++extern int a4(void);
+++int
+++a5(void)
+++{
+++  return 1 + a4();
+++}
++diff --git a/ld/testsuite/ld-plugin/pr28138-6.c b/ld/testsuite/ld-plugin/pr28138-6.c
++new file mode 100644
++index 00000000000..b5b938bdb21
++--- /dev/null
+++++ b/ld/testsuite/ld-plugin/pr28138-6.c
++@@ -0,0 +1,6 @@
+++extern int a5(void);
+++int
+++a6(void)
+++{
+++  return 1 + a5();
+++}
++diff --git a/ld/testsuite/ld-plugin/pr28138-7.c b/ld/testsuite/ld-plugin/pr28138-7.c
++new file mode 100644
++index 00000000000..4ef75bf0f0c
++--- /dev/null
+++++ b/ld/testsuite/ld-plugin/pr28138-7.c
++@@ -0,0 +1,6 @@
+++extern int a6(void);
+++int
+++a7(void)
+++{
+++  return 1 + a6();
+++}
++diff --git a/ld/testsuite/ld-plugin/pr28138.c b/ld/testsuite/ld-plugin/pr28138.c
++new file mode 100644
++index 00000000000..68252c9f382
++--- /dev/null
+++++ b/ld/testsuite/ld-plugin/pr28138.c
++@@ -0,0 +1,20 @@
+++#include <stdio.h>
+++
+++extern int a7(void);
+++
+++int
+++a0(void)
+++{
+++  return 0;
+++}
+++
+++int
+++main()
+++{
+++  if (a7() == 7)
+++    {
+++      printf ("PASS\n");
+++      return 0;
+++    }
+++  return 1;
+++}
++-- 
++2.27.0
++
