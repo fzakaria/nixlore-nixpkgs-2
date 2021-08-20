@@ -1,60 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "andrewchambers" <andrewchambers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.sounddevice: 0.4.1 -> 0.4.2
-Date: Fri, 20 Aug 2021 07:59:07 +0000
-Message-ID: <134845.c902509859@nixpkgs.nixlore.dev>
-In-Reply-To: <134845@nixpkgs.nixlore.dev>
-References: <134845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] collectd: Add more plugins to the disable list.
+Date: Fri, 20 Aug 2021 08:05:47 +0000
+Message-ID: <134927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134845#issuecomment-902509859
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134927
+X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134845` at e95db9d7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  5 packages built successfully:
+Some plugins were missing from the list so you could not disable them.
 
-- friture
-- python38Packages.rtmixer
-- python38Packages.sounddevice
-- python39Packages.rtmixer
-- python39Packages.sounddevice
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/sounddevice/default.nix:34:0:
-```
-   |
-34 |     description = "Play and Record Sound with Python";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 134845` at e95db9d7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- friture
-- python38Packages.rtmixer
-- python38Packages.sounddevice
-- python39Packages.rtmixer
-- python39Packages.sounddevice
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/sounddevice/default.nix:34:0:
-```
-   |
-34 |     description = "Play and Record Sound with Python";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134927
+base-commit: 4e07a002c3a81cd39dc999d0f98b906fb3a718bd
