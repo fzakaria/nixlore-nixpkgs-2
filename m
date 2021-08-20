@@ -1,22 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytest-filter-subpackage: move pytestCheckHook to checkInputs
-Date: Fri, 20 Aug 2021 23:46:11 +0000
-Message-ID: <133497.rc693267233@nixpkgs.nixlore.dev>
-In-Reply-To: <133497.patch.0eeb08aa28b2@nixpkgs.nixlore.dev>
-References: <133497@nixpkgs.nixlore.dev> <133497.patch.0eeb08aa28b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ossutil: init at 1.7.6
+Date: Fri, 20 Aug 2021 23:52:25 +0000
+Message-ID: <133413.rc693268716@nixpkgs.nixlore.dev>
+In-Reply-To: <133413.rc686872538@nixpkgs.nixlore.dev>
+References: <133413@nixpkgs.nixlore.dev> <133413.rc686872538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133497#discussion_r693267233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133413#discussion_r693268716
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
-> @@ -67,6 +68,7 @@ buildPythonPackage rec {
->  
->    checkInputs = [
->      hypothesis
-> +    pytest
+> diff --git a/pkgs/tools/admin/ossutil/default.nix b/pkgs/tools/admin/ossutil/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  # this patch is required to add go mods to fetch dependencies
+> +  patches = [
+> +    (
+> +      fetchpatch {
+> +        url = "https://github.com/aliyun/ossutil/commit/64067e979fb24ffb198a0c4eca718e81b63f514e.patch";
+> +        sha256 = "2pn0BcbNNL+iMema54LRpG/ca5kyDugLIZQ/TMhYG/8=";
+> +      }
+> +    )
 
-This should be pytestCheckHook.
+nixpkgs-fmt does not hard enforce this style but you will find it in many places in nixpkgs like this.
