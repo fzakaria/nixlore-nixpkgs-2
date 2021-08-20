@@ -1,38 +1,58 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bgpq4: 0.0.7 -> 1.2
-Date: Fri, 20 Aug 2021 17:10:23 +0000
-Message-ID: <134972.patch.2f6235855756@nixpkgs.nixlore.dev>
-In-Reply-To: <134972@nixpkgs.nixlore.dev>
-References: <134972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.pyclipper: 1.2.1 -> 1.3.0
+Date: Fri, 20 Aug 2021 17:10:55 +0000
+Message-ID: <134912.c902836121@nixpkgs.nixlore.dev>
+In-Reply-To: <134912@nixpkgs.nixlore.dev>
+References: <134912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134972/commits/2f62358557562a129bff7fe2ac4bf41d31ed579f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134912#issuecomment-902836121
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/bgpq4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 134912` at 8d14dc91 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/bgpq4/default.nix b/pkgs/tools/networking/bgpq4/default.nix
-index 40c65b35a035..bfbb138952a9 100644
---- a/pkgs/tools/networking/bgpq4/default.nix
-+++ b/pkgs/tools/networking/bgpq4/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bgpq4";
--  version = "0.0.7";
-+  version = "1.2";
- 
-   src = fetchFromGitHub {
-     owner = "bgp";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-iEm4BYlJi56Y4OBCdEDgRQ162F65PLZyvHSEQzULFww=";
-+    sha256 = "sha256-8r70tetbTq8GxxtFe71gDYy+wg8yBwYpl1gsu5aAHTA=";
-   };
- 
-   nativeBuildInputs = [
+  1 package skipped due to time constraints:
+
+- noto-fonts-emoji
+
+  12 packages built successfully:
+
+- python38Packages.afdko
+- python38Packages.booleanoperations
+- python38Packages.fontparts
+- python38Packages.nototools
+- python38Packages.pyclipper
+- python38Packages.ufoprocessor
+- python39Packages.afdko
+- python39Packages.booleanoperations
+- python39Packages.fontparts
+- python39Packages.nototools
+- python39Packages.pyclipper
+- python39Packages.ufoprocessor
+
+--------
+
+Result of `nixpkgs-review pr 134912` at b438f0fb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- noto-fonts-emoji
+
+  13 packages built successfully:
+
+- python38Packages.afdko
+- python38Packages.booleanoperations
+- python38Packages.fontparts
+- python38Packages.nototools
+- python38Packages.pyclipper
+- python38Packages.ufoprocessor
+- python39Packages.afdko
+- python39Packages.booleanoperations
+- python39Packages.fontparts
+- python39Packages.nototools
+- python39Packages.pyclipper
+- python39Packages.ufoprocessor
+- twitter-color-emoji
