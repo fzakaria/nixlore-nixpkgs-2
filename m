@@ -1,12 +1,12 @@
 From: "Your Name" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] NixOS AWS AMI: Set the console to 115200n8
-Date: Fri, 20 Aug 2021 18:02:58 +0000
-Message-ID: <134981.patch.0ccd6448d62b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] NixOS AMI: Give grub a 1s timeout now that AWS has emergency console access.
+Date: Fri, 20 Aug 2021 18:02:59 +0000
+Message-ID: <134981.patch.bfd2f800ee35@nixpkgs.nixlore.dev>
 In-Reply-To: <134981@nixpkgs.nixlore.dev>
 References: <134981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134981/commits/0ccd6448d62b93c07ab2bdea4246bc0285b67500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134981/commits/bfd2f800ee353a9f59360f56d647818eaef9f6b4
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,15 +21,15 @@ See:
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
-index 26297a7d0f1f..ad105b96332e 100644
+index ad105b96332e..6bdc661d9964 100644
 --- a/nixos/modules/virtualisation/amazon-image.nix
 +++ b/nixos/modules/virtualisation/amazon-image.nix
-@@ -49,7 +49,7 @@ in
-     ];
-     boot.initrd.kernelModules = [ "xen-blkfront" "xen-netfront" ];
-     boot.initrd.availableKernelModules = [ "ixgbevf" "ena" "nvme" ];
--    boot.kernelParams = mkIf cfg.hvm [ "console=ttyS0" "random.trust_cpu=on" ];
-+    boot.kernelParams = mkIf cfg.hvm [ "console=ttyS0,115200n8" "random.trust_cpu=on" ];
+@@ -63,7 +63,7 @@ in
+     boot.loader.grub.extraPerEntryConfig = mkIf (!cfg.hvm) "root (hd0)";
+     boot.loader.grub.efiSupport = cfg.efi;
+     boot.loader.grub.efiInstallAsRemovable = cfg.efi;
+-    boot.loader.timeout = 0;
++    boot.loader.timeout = 1;
  
-     # Prevent the nouveau kernel module from being loaded, as it
-     # interferes with the nvidia/nvidia-uvm modules needed for CUDA.
+     boot.initrd.network.enable = true;
+ 
