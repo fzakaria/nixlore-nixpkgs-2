@@ -1,15 +1,39 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlx-cli: 0.5.5 -> 0.5.6
-Date: Fri, 20 Aug 2021 20:35:35 +0000
-Message-ID: <134995.merged.1629491735@nixpkgs.nixlore.dev>
-In-Reply-To: <134995@nixpkgs.nixlore.dev>
-References: <134995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove unnecessary dontGzipMan
+Date: Fri, 20 Aug 2021 20:42:29 +0000
+Message-ID: <134963.c902946286@nixpkgs.nixlore.dev>
+In-Reply-To: <134963@nixpkgs.nixlore.dev>
+References: <134963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134963#issuecomment-902946286
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f6ff2a28af2654c7dbef99a168b18cc7d8a4792.
+Result of `nixpkgs-review pr 134963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- meli
+
+  17 packages built:
+
+- aerc
+- afew
+- alot (python39Packages.alot)
+- astroid
+- haskellPackages.notmuch
+- i3status-rust
+- lieer
+- muchsync
+- neomutt
+- notmuch
+- notmuch-addrlookup
+- python38Packages.alot
+- python38Packages.notmuch
+- python38Packages.notmuch2
+- python39Packages.notmuch
+- python39Packages.notmuch2
+- vym
