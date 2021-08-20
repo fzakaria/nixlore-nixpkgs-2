@@ -1,27 +1,17 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.gudhi: init + several dependencies
-Date: Fri, 20 Aug 2021 11:30:56 +0000
-Message-ID: <133539.rc692874449@nixpkgs.nixlore.dev>
-In-Reply-To: <133539.rc692844848@nixpkgs.nixlore.dev>
-References: <133539@nixpkgs.nixlore.dev> <133539.rc692844848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus: systemd unit hardening of exporters
+Date: Fri, 20 Aug 2021 11:37:30 +0000
+Message-ID: <133189.c902631156@nixpkgs.nixlore.dev>
+In-Reply-To: <133189@nixpkgs.nixlore.dev>
+References: <133189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539#discussion_r692874449
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133189#issuecomment-902631156
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gudhi/default.nix b/pkgs/development/python-modules/gudhi/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    ${cmake}/bin/ctest --output-on-failure
-> +  '';
-> +
-> +  pythonImportsCheck = [ "gudhi" "gudhi.hera" "gudhi.point_cloud" "gudhi.clustering" ];
-> +
-> +  meta = {
-> +    description = "Library for Computational Topology and Topological Data Analysis (TDA)";
-> +    homepage = "https://gudhi.inria.fr/python/3.4.1/";
+OpenVPN exporter is now unmaintained: https://github.com/kumina/openvpn_exporter/commit/1cd81583a5affdfc6d5a2175677526e273075df3
 
-Should the homepage option really point to the docs of the latest release? It might be misleading to users if the nix package would lag behind.
+Should we remove this exporter from NixOS?
