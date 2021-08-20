@@ -1,15 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Generate BLS files when GRUB is enabled
-Date: Tue, 17 Aug 2021 10:39:47 +0000
-Message-ID: <94038.c900185802@nixpkgs.nixlore.dev>
-In-Reply-To: <94038@nixpkgs.nixlore.dev>
-References: <94038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r-modules: add GitHub only r packages
+Date: Fri, 20 Aug 2021 11:19:24 +0000
+Message-ID: <93883.rc692868812@nixpkgs.nixlore.dev>
+In-Reply-To: <93883.patch.9406644353ef@nixpkgs.nixlore.dev>
+References: <93883@nixpkgs.nixlore.dev> <93883.patch.9406644353ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94038#issuecomment-900185802
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93883#discussion_r692868812
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -36,11 +36,31 @@ let
+>      meta.platforms = R.meta.platforms;
+>      meta.hydraPlatforms = hydraPlatforms;
+>      meta.broken = broken;
+> -  });
+> +    });
+
+```suggestion
+  });
+```
