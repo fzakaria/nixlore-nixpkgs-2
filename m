@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atanks: 6.5 -> 6.6
-Date: Fri, 20 Aug 2021 18:23:15 +0000
-Message-ID: <134975.merged.1629483795@nixpkgs.nixlore.dev>
-In-Reply-To: <134975@nixpkgs.nixlore.dev>
-References: <134975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.numcodecs: 0.8.1 -> 0.9.0
+Date: Fri, 20 Aug 2021 18:25:56 +0000
+Message-ID: <134804.r735285551@nixpkgs.nixlore.dev>
+In-Reply-To: <134804@nixpkgs.nixlore.dev>
+References: <134804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134975
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134804#pullrequestreview-735285551
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be86a2b10db4bb91a6587222b0468cf21030e098.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
