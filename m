@@ -1,34 +1,40 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildah: 1.22.0 -> 1.22.2
-Date: Fri, 20 Aug 2021 07:07:29 +0000
-Message-ID: <134924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildah: 1.22.0 -> 1.22.2
+Date: Fri, 20 Aug 2021 07:07:30 +0000
+Message-ID: <134924.patch.49526d42c828@nixpkgs.nixlore.dev>
+In-Reply-To: <134924@nixpkgs.nixlore.dev>
+References: <134924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134924/commits/49526d42c828bc3b429ec9377effe654fbab606b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/containers/buildah/releases/tag/v1.22.1
+https://github.com/containers/buildah/releases/tag/v1.22.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134924
-base-commit: 2a23aa28d63f7ae956b3b26d36bcd87b214d044e
+ pkgs/development/tools/buildah/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index d7e546ec44f2..93fe34aba245 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildGoModule rec {
+   pname = "buildah";
+-  version = "1.22.0";
++  version = "1.22.2";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "buildah";
+     rev = "v${version}";
+-    sha256 = "sha256-F2PUqqzW7e6wmme1rTEJ736Sy/SRR1XVf20j5zDI9/s=";
++    sha256 = "sha256-hGw6qpCQZp/lRbagP0lap22oRzsEb+C6Vqn7R6Ckvhs=";
+   };
+ 
+   outputs = [ "out" "man" ];
