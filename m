@@ -1,27 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/amazonImageZfs: init
-Date: Fri, 20 Aug 2021 17:06:38 +0000
-Message-ID: <106574.rc693096119@nixpkgs.nixlore.dev>
-In-Reply-To: <106574.rc692500365@nixpkgs.nixlore.dev>
-References: <106574@nixpkgs.nixlore.dev> <106574.rc692500365@nixpkgs.nixlore.dev>
+Date: Fri, 20 Aug 2021 18:59:42 +0000
+Message-ID: <106574.rc693158299@nixpkgs.nixlore.dev>
+In-Reply-To: <106574.rc692446408@nixpkgs.nixlore.dev>
+References: <106574@nixpkgs.nixlore.dev> <106574.rc692446408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#discussion_r693096119
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#discussion_r693158299
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-zfs-image.nix b/nixos/lib/make-zfs-image.nix
-> @@ -0,0 +1,340 @@
+> diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+> @@ -33,23 +33,28 @@ in
 > [...]
-> +  # Note: datasets will be created from shorter to longer names as a simple topo-sort
-> +  datasets ? {
-> +    "${rootPoolName}/system/root".mount = "/";
-> +    "${rootPoolName}/system/var".mount = "/var";
-> +    "${rootPoolName}/local/nix".mount = "/nix";
-> +    "${rootPoolName}/user/home".mount = "/home";
-> +    "${bootPoolName}/boot".mount = "/boot";
-> +  }
+> +    fileSystems."/boot" = if cfg.efi then {
+>        device = "/dev/disk/by-label/ESP";
+>        fsType = "vfat";
+> -    };
+> +    } else if cfg.zfs.enable then {
+> +      device = "boot/boot";
+> +      fsType = "zfs";
+> +    } else {};
 
-I think deleting defaults here would help. Especially since it also better demonstrates "this is for internal use, external users have to do so much more to make it work just right at the moment".
+I'm remembering what is up here. Since it is SBBR it needs to be EFI, but EFI doesn't support ZFS as a boot target, meaning the boot disk needs to be fat32. I didn't use ZFS for the boot disk for ??? reasons initially. I'll replace the boot  disk which is currently zfs with a boot disk which is fat.
