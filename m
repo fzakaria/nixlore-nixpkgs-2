@@ -1,35 +1,53 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vm: deprecate phases
-Date: Fri, 20 Aug 2021 21:32:53 +0000
-Message-ID: <135004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vm: deprecate phases
+Date: Fri, 20 Aug 2021 21:32:54 +0000
+Message-ID: <135004.patch.ae9337179b73@nixpkgs.nixlore.dev>
+In-Reply-To: <135004@nixpkgs.nixlore.dev>
+References: <135004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135004/commits/ae9337179b73290cfe9a057d40a0f1c08c8365ed
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#28910
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135004
-base-commit: bd8e6aa6d7606d7e5b85fe7891778cdf74cd6371
+ pkgs/build-support/vm/default.nix | 4 +++-
+ pkgs/build-support/vm/test.nix    | 4 ++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index cfc19c03cfdd..3a52d756571c 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -494,7 +494,9 @@ rec {
+      tarball must contain an RPM specfile. */
+ 
+   buildRPM = attrs: runInLinuxImage (stdenv.mkDerivation ({
+-    phases = "prepareImagePhase sysInfoPhase buildPhase installPhase";
++    prePhases = [ prepareImagePhase sysInfoPhase ];
++    dontUnpack = true;
++    dontConfigure = true;
+ 
+     outDir = "rpms/${attrs.diskImage.name}";
+ 
+diff --git a/pkgs/build-support/vm/test.nix b/pkgs/build-support/vm/test.nix
+index 698503032671..1a29554ee80c 100644
+--- a/pkgs/build-support/vm/test.nix
++++ b/pkgs/build-support/vm/test.nix
+@@ -1,4 +1,4 @@
+-with import ../../.. {};
++with import ../../.. { };
+ with vmTools;
+ 
+ {
+@@ -30,7 +30,7 @@ with vmTools;
+     src = patchelf.src;
+     diskImage = diskImages.ubuntu1204i386;
+     memSize = 512;
+-    phases = "sysInfoPhase unpackPhase patchPhase configurePhase buildPhase checkPhase installPhase fixupPhase distPhase";
++    prePhases = [ sysInfoPhase ];
+     sysInfoPhase = ''
+       dpkg-query --list
+     '';
