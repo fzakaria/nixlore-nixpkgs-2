@@ -1,27 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inputplug: init at 0.4.0
-Date: Fri, 20 Aug 2021 21:27:26 +0000
-Message-ID: <134949.rc693227362@nixpkgs.nixlore.dev>
-In-Reply-To: <134949.rc693063730@nixpkgs.nixlore.dev>
-References: <134949@nixpkgs.nixlore.dev> <134949.rc693063730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librem-ec-acpi-dkms: init at 0.9.1
+Date: Fri, 20 Aug 2021 21:27:33 +0000
+Message-ID: <134856.rc693227441@nixpkgs.nixlore.dev>
+In-Reply-To: <134856.patch.1b3159e9887d@nixpkgs.nixlore.dev>
+References: <134856@nixpkgs.nixlore.dev> <134856.patch.1b3159e9887d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134949#discussion_r693227362
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134856#discussion_r693227441
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/inputplug/default.nix b/pkgs/tools/X11/inputplug/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "andrewshadura";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "02pslkjrc20wjc8zr7fck9djbhyahh25xlva7pcabyp4jlh2kf8f";
-> +  };
+> diff --git a/pkgs/os-specific/linux/purism/librem-ec-acpi-dkms.nix b/pkgs/os-specific/linux/purism/librem-ec-acpi-dkms.nix
+> @@ -0,0 +1,36 @@
+> +{ lib, stdenv, fetchgit, kernel }:
 > +
-> +  cargoPatches = [ ./cargo-lock.patch ];
+> +stdenv.mkDerivation rec {
+> +  pname = "librem-ec-acpi-dkms-${version}-${kernel.version}";
+> +  version = "0.9.1";
+> +
+> +  src = fetchgit {
 
-It shouldn't be needed if you use `fetchCrate`, the crates.io version includes a [`Cargo.lock`](https://docs.rs/crate/inputplug/0.4.0/source/Cargo.lock)
+This should use fetchFromGitLab.
