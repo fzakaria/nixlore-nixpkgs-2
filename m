@@ -1,36 +1,38 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] squashfs-tools-ng: 1.1.2 -> 1.1.3
-Date: Fri, 20 Aug 2021 01:12:07 +0000
-Message-ID: <134916.patch.6e25d39cfd74@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.pytest-httpx: 0.12.0 -> 0.12.1
+Date: Fri, 20 Aug 2021 01:12:08 +0000
+Message-ID: <134916.patch.837b2f82563b@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/6e25d39cfd7479a16b11e42b401af5f492de7de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/837b2f82563bb912cfd29261fb58b729bed16e97
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/squashfs-tools-ng/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-httpx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
-index cb4f3820bcc0..1dbaee5ad14c 100644
---- a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
-+++ b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/pytest-httpx/default.nix b/pkgs/development/python-modules/pytest-httpx/default.nix
+index 1773a4b57928..6e7fd37b915e 100644
+--- a/pkgs/development/python-modules/pytest-httpx/default.nix
++++ b/pkgs/development/python-modules/pytest-httpx/default.nix
+@@ -9,13 +9,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "squashfs-tools-ng";
--  version = "1.1.2";
-+  version = "1.1.3";
+ buildPythonPackage rec {
+   pname = "pytest-httpx";
+-  version = "0.12.0";
++  version = "0.12.1";
  
-   src = fetchurl {
-     url = "https://infraroot.at/pub/squashfs/squashfs-tools-ng-${version}.tar.xz";
--    sha256 = "0hlrbiy8xmccczi11ml0lzmg3946l9ck5wpfyw03wn5zgvx29zja";
-+    sha256 = "sha256-q84Pz5qK4cM1Lk5eh+Gwd/VEEdpRczLqg7XnzpSN1w0=";
+   src = fetchFromGitHub {
+     owner = "Colin-b";
+     repo = "pytest_httpx";
+     rev = "v${version}";
+-    sha256 = "sha256-Awhsm8jmoCZTBnfrrauLxAEKtpxTzjPMXmx7HR0f/g4=";
++    sha256 = "sha256-eyR0h0fW5a+L6QslTnM0TPvQCto06aMcKCE+b8LqHcQ=";
    };
  
-   nativeBuildInputs = [ doxygen graphviz pkg-config perl ];
+   buildInputs = [ pytest ];
