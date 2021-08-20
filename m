@@ -1,27 +1,24 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: init at 2.0
-Date: Fri, 20 Aug 2021 14:26:13 +0000
-Message-ID: <134910.rc692989869@nixpkgs.nixlore.dev>
-In-Reply-To: <134910.rc692856709@nixpkgs.nixlore.dev>
-References: <134910@nixpkgs.nixlore.dev> <134910.rc692856709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dovecot: Switch systemd service type to notify
+Date: Fri, 20 Aug 2021 14:31:53 +0000
+Message-ID: <134940.rc692994261@nixpkgs.nixlore.dev>
+In-Reply-To: <134940.patch.60c8c645953f@nixpkgs.nixlore.dev>
+References: <134940@nixpkgs.nixlore.dev> <134940.patch.60c8c645953f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134910#discussion_r692989869
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134940#discussion_r692994261
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/openroad/default.nix b/pkgs/applications/science/electronics/openroad/default.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +    doxygen
-> +    flex
-> +    git
-> +    swig4
-> +  ];
-> +
-> +  buildInputs = [
-> +    boost172
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -429,7 +429,9 @@ in
+>  
+>        startLimitIntervalSec = 60;  # 1 min
+>        serviceConfig = {
+> +        Type = "notify";
+>          ExecStart = "${dovecotPkg}/sbin/dovecot -F";
+> +        ExecStop = "${dovecotPkg}/sbin/doveadm stop";
 
-Boost doesn't guarantee backward compatibility between minor versions and they are pretty explicit in their dependencies about this exact version (not so much for the other library dependencies).
+I'm not sure if this actually does what we want. Looking at the [relevant systemd documentation](https://www.freedesktop.org/software/systemd/man/systemd.service.html#ExecStop=), one thing sticks out: "it is usually not sufficient to specify a command for this setting that only asks the service to terminate (for example, by sending some form of termination signal to it), but does not wait for it to do so". Does doveadm do that?
