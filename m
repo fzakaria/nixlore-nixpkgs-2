@@ -1,29 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] jinja2-git: init at 1.1.0
-Date: Fri, 20 Aug 2021 20:53:56 +0000
-Message-ID: <134889.c902951562@nixpkgs.nixlore.dev>
-In-Reply-To: <134889@nixpkgs.nixlore.dev>
-References: <134889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librem-ec-acpi-dkms: init at 0.9.1
+Date: Fri, 20 Aug 2021 20:59:26 +0000
+Message-ID: <134856.rc693215976@nixpkgs.nixlore.dev>
+In-Reply-To: <134856.rc692438334@nixpkgs.nixlore.dev>
+References: <134856@nixpkgs.nixlore.dev> <134856.rc692438334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134889#issuecomment-902951562
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134856#discussion_r693215976
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134889` at 3ccb4da8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/purism/librem-ec-acpi-dkms.nix b/pkgs/os-specific/linux/purism/librem-ec-acpi-dkms.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  patches = [
+> +    ./librem-ec-acpi-dkms.patch
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://source.puri.sm/nicole.gaerber/librem-ec-acpi-dkms";
+> +    maintainer = "Nicole Faerber (nicole.faerber@puri.sm)";
 
-  2 packages built successfully:
-
-- python38Packages.jinja2_git
-- python39Packages.jinja2_git
-
---------
-
-Result of `nixpkgs-review pr 134889` at 479b48bd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.jinja2-git
-- python39Packages.jinja2-git
+The maintainer of the nix package.
