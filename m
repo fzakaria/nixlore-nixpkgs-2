@@ -1,54 +1,31 @@
-From: "figsoda" <figsoda@pm.me>
+From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] vimPlugins.cmp-nvim-lua: init at 2021-08-17
-Date: Fri, 20 Aug 2021 01:13:00 +0000
-Message-ID: <134916.patch.eaa6024ce06f@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] Let's keep kde-open5 in default.nix
+Date: Fri, 20 Aug 2021 01:13:01 +0000
+Message-ID: <134916.patch.cc00012c9792@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/eaa6024ce06fc35a4c3a24d201f1160199e9fc78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/cc00012c97920ae49e6565375c2386f707a22db0
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ pkgs/applications/office/libreoffice/src-still/override.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 24b60ea1d9e3..a6e233b38c85 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -567,6 +567,18 @@ final: prev:
-     meta.homepage = "https://github.com/hrsh7th/cmp-nvim-lsp/";
-   };
- 
-+  cmp-nvim-lua = buildVimPluginFrom2Nix {
-+    pname = "cmp-nvim-lua";
-+    version = "2021-08-17";
-+    src = fetchFromGitHub {
-+      owner = "hrsh7th";
-+      repo = "cmp-nvim-lua";
-+      rev = "6bcd10433e48dc50f5330d113bd6ec6647f128dc";
-+      sha256 = "1nkncgrp95li2403wkcph1bglcdnlbj2pjybqx5rp27pazpi5rga";
-+    };
-+    meta.homepage = "https://github.com/hrsh7th/cmp-nvim-lua/";
-+  };
-+
-   cmp-path = buildVimPluginFrom2Nix {
-     pname = "cmp-path";
-     version = "2021-08-09";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 39973d77e098..fec993838536 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -217,6 +217,7 @@ hrsh7th/cmp-buffer@main
- hrsh7th/cmp-calc@main
- hrsh7th/cmp-emoji@main
- hrsh7th/cmp-nvim-lsp@main
-+hrsh7th/cmp-nvim-lua@main
- hrsh7th/cmp-path@main
- hrsh7th/cmp-vsnip@main
- hrsh7th/nvim-cmp@main
+diff --git a/pkgs/applications/office/libreoffice/src-still/override.nix b/pkgs/applications/office/libreoffice/src-still/override.nix
+index e309e800f21e..110a52ed9f96 100644
+--- a/pkgs/applications/office/libreoffice/src-still/override.nix
++++ b/pkgs/applications/office/libreoffice/src-still/override.nix
+@@ -8,8 +8,4 @@ attrs:
+     (lib.enableFeature kdeIntegration "kf5")
+   ];
+   patches = [ ../xdg-open-brief.patch ];
+-  postPatch = attrs.postPatch + ''
+-    substituteInPlace shell/source/unix/exec/shellexec.cxx \
+-      --replace /usr/bin/xdg-open ${if kdeIntegration then "kde-open5" else "xdg-open"}
+-  '';
+ }
