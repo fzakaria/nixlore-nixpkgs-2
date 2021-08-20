@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.detect-secrets: transform to buildPythonPackage
-Date: Fri, 20 Aug 2021 21:16:06 +0000
-Message-ID: <134892.merged.1629494166@nixpkgs.nixlore.dev>
-In-Reply-To: <134892@nixpkgs.nixlore.dev>
-References: <134892@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_scala=5F2=5F12:_2.12.13_=E2=86=92_2.12.14?=
+Date: Fri, 20 Aug 2021 21:16:48 +0000
+Message-ID: <134867.merged.1629494208@nixpkgs.nixlore.dev>
+In-Reply-To: <134867@nixpkgs.nixlore.dev>
+References: <134867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134867
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0450b3978104948414c0d8f21f04fa45f25c254.
+Merged into master as b6ca47d6a812c40681f7e40b132eebdb8e992f61.
