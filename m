@@ -1,37 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pydeconz: 82 -> 83
-Date: Fri, 20 Aug 2021 23:37:44 +0000
-Message-ID: <135020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pydeconz: 82 -> 83
+Date: Fri, 20 Aug 2021 23:37:45 +0000
+Message-ID: <135020.patch.dcfa55730ace@nixpkgs.nixlore.dev>
+In-Reply-To: <135020@nixpkgs.nixlore.dev>
+References: <135020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135020/commits/dcfa55730aceaa84c8e334d0dbca2d79745f2206
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 83
-
-Change log: https://github.com/Kane610/deconz/releases/tag/v83
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135020
-base-commit: 1d87f9866c857b72f60eb6c9f7f4701a38ac2136
+ pkgs/development/python-modules/pydeconz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydeconz/default.nix b/pkgs/development/python-modules/pydeconz/default.nix
+index fb0852e2bf11..8703f4460dbe 100644
+--- a/pkgs/development/python-modules/pydeconz/default.nix
++++ b/pkgs/development/python-modules/pydeconz/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pydeconz";
+-  version = "82";
++  version = "83";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Kane610";
+     repo = "deconz";
+     rev = "v${version}";
+-    sha256 = "sha256-DdZ6bf+2rMjgjm5aRxcSRI/hN0zfP7uV8PaM40c9IJo=";
++    sha256 = "sha256-PpiVw3jX38kZPFDVvJLb1a6/043BQyGuphf55epr9ys=";
+   };
+ 
+   propagatedBuildInputs = [
