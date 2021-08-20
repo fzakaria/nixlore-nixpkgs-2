@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_scala=5F2=5F12:_2.12.13_=E2=86=92_2.12.14?=
-Date: Fri, 20 Aug 2021 21:16:48 +0000
-Message-ID: <134867.merged.1629494208@nixpkgs.nixlore.dev>
-In-Reply-To: <134867@nixpkgs.nixlore.dev>
-References: <134867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiotractive: 0.5.2 -> 0.5.3
+Date: Fri, 20 Aug 2021 21:17:25 +0000
+Message-ID: <134962.merged.1629494245@nixpkgs.nixlore.dev>
+In-Reply-To: <134962@nixpkgs.nixlore.dev>
+References: <134962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134962
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6ca47d6a812c40681f7e40b132eebdb8e992f61.
+Merged into master as 56d789658a78d19a10536d9763856765c0a036f5.
