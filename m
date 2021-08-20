@@ -1,35 +1,44 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boundary: 0.5.0 -> 0.5.1
-Date: Fri, 20 Aug 2021 13:53:43 +0000
-Message-ID: <134955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boundary: 0.5.0 -> 0.5.1
+Date: Fri, 20 Aug 2021 13:53:44 +0000
+Message-ID: <134955.patch.639bef8af5b9@nixpkgs.nixlore.dev>
+In-Reply-To: <134955@nixpkgs.nixlore.dev>
+References: <134955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134955/commits/639bef8af5b9e7f1ac5b34fe0ce4619f7a845bda
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump boundary to `0.5.1`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134955
-base-commit: c9a7d141ef5a71f2526f876026293ada2a003142
+ pkgs/tools/networking/boundary/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
+index 925587ae9337..7b96bcb05c8e 100644
+--- a/pkgs/tools/networking/boundary/default.nix
++++ b/pkgs/tools/networking/boundary/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "boundary";
+-  version = "0.5.0";
++  version = "0.5.1";
+ 
+   src =
+     let
+@@ -14,9 +14,9 @@ stdenv.mkDerivation rec {
+         x86_64-darwin = "darwin_amd64";
+       };
+       sha256 = selectSystem {
+-        x86_64-linux = "sha256-5ggbM6Ev4TkpyG0yPGCh22QSqefyO32Q2k2kthHgkTc=";
+-        aarch64-linux = "sha256-oboMI2OxemIEX+IcBkN/DoACGXzyxsxHg4OD3ugbLR0=";
+-        x86_64-darwin = "sha256-dpSI7I37vChljHSV0mwUDymngIFoQ5sWAszJ9MePMG8=";
++        x86_64-linux = "sha256-+e4wo2vYSE3Z0icHcOu9aW6ZR6EDKiTe+S58d9s/1m4=";
++        aarch64-linux = "sha256-WR9SmUO/fHivUAAYpbXujQC0zjUmG8ATiTqGVZHly1s=";
++        x86_64-darwin = "sha256-Ih2uO4s0rukGDC8DhamaFb0HT4OKiBtQovRTD3rL9XY=";
+       };
+     in
+     fetchzip {
