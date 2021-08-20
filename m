@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome-dev: Fix the build
-Date: Fri, 20 Aug 2021 12:18:03 +0000
-Message-ID: <134945.merged.1629461883@nixpkgs.nixlore.dev>
-In-Reply-To: <134945@nixpkgs.nixlore.dev>
-References: <134945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] binutils: 2.35.1 -> 2.38
+Date: Fri, 20 Aug 2021 12:18:47 +0000
+Message-ID: <134917.c902651706@nixpkgs.nixlore.dev>
+In-Reply-To: <134917@nixpkgs.nixlore.dev>
+References: <134917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134945
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-902651706
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d212eb429c23df49b99b287ed8b805c47fac6a51.
+Yes, but e.g. that Fedora 35 will be released in October, so I can't see a guarantee that basically all (our) packages will work well now (or have patches available already).
