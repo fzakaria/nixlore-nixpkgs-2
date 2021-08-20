@@ -1,37 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python38Packages.ptpython: 3.0.17 -> 3.0.19
-Date: Fri, 20 Aug 2021 01:13:18 +0000
-Message-ID: <134916.patch.b3c1aa694849@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python38Packages.py3status: 3.37 -> 3.38
+Date: Fri, 20 Aug 2021 01:13:19 +0000
+Message-ID: <134916.patch.63b8b5227f3e@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/b3c1aa694849d9cf22d79517c7ce8556d66e8f86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/63b8b5227f3ee6033b28a37a5abd78f99ba467ea
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ptpython/default.nix | 4 ++--
+ pkgs/development/python-modules/py3status/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ptpython/default.nix b/pkgs/development/python-modules/ptpython/default.nix
-index 2e8bde6f5367..f6befe1bd622 100644
---- a/pkgs/development/python-modules/ptpython/default.nix
-+++ b/pkgs/development/python-modules/ptpython/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
+index 1471d7b17336..c8d5068e4e73 100644
+--- a/pkgs/development/python-modules/py3status/default.nix
++++ b/pkgs/development/python-modules/py3status/default.nix
+@@ -24,11 +24,11 @@
  
  buildPythonPackage rec {
-   pname = "ptpython";
--  version = "3.0.17";
-+  version = "3.0.19";
-   disabled = !isPy3k;
+   pname = "py3status";
+-  version = "3.37";
++  version = "3.38";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "911d25cca31a8e4f9b2ecd16dcdad793b8859e94fca1275f3485d8cdf20b13de";
-+    sha256 = "b3d41ce7c2ce0e7e55051347eae400fc56b9b42b1c4a9db25b19ccf6195bfc12";
+-    sha256 = "e05fe64df57de0f86e9b1aca907cd6f080d85909085e594868af488ce3557809";
++    sha256 = "5660163a91590f320685263a738ab910c7a86346d9c85a68639a19ab83433ce6";
    };
  
-   propagatedBuildInputs = [
+   doCheck = false;
