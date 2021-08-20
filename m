@@ -1,34 +1,57 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radare2: 5.3.1 -> 5.4.0
-Date: Fri, 20 Aug 2021 23:01:47 +0000
-Message-ID: <135015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radare2: 5.3.1 -> 5.4.0
+Date: Fri, 20 Aug 2021 23:01:48 +0000
+Message-ID: <135015.patch.3c8ec85839e4@nixpkgs.nixlore.dev>
+In-Reply-To: <135015@nixpkgs.nixlore.dev>
+References: <135015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135015/commits/3c8ec85839e40f8d72f0a922e922573b8c7c5c0f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135015
-base-commit: 1d87f9866c857b72f60eb6c9f7f4701a38ac2136
+ .../tools/analysis/radare2/default.nix        | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+index 5c239cfc63e1..1c7c290405fc 100644
+--- a/pkgs/development/tools/analysis/radare2/default.nix
++++ b/pkgs/development/tools/analysis/radare2/default.nix
+@@ -26,17 +26,32 @@
+ , luaBindings ? false
+ }:
+ 
++let
++  # FIXME: how to keep this up-to-date
++  # https://github.com/radareorg/vector35-arch-arm64/
++  arm64 = fetchFromGitHub {
++    owner = "radareorg";
++    repo = "vector35-arch-arm64";
++    rev = "5837915960c2ce862a77c99a374abfb7d18a8534";
++    sha256 = "sha256-bs8wjOX+txB193oqIIZ7yx9pwpVhR3HAaWuDLPLG7m4=";
++  };
++in
+ stdenv.mkDerivation rec {
+   pname = "radare2";
+-  version = "5.3.1";
++  version = "5.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "radare";
+     repo = "radare2";
+     rev = version;
+-    sha256 = "sha256-VS8eG5RXwKtJSLmyaSifopJU7WYGMUcznn+burPqEYE=";
++    sha256 = "sha256-KRHMJ0lW0OF8ejcrigp4caPsuR3iaGcglCYxJSUhGJw=";
+   };
+ 
++  preBuild = ''
++    cp -r ${arm64} libr/asm/arch/arm/v35arm64/arch-arm64
++    chmod -R +w libr/asm/arch/arm/v35arm64/arch-arm64
++  '';
++
+   postInstall = ''
+     install -D -m755 $src/binr/r2pm/r2pm $out/bin/r2pm
+   '';
