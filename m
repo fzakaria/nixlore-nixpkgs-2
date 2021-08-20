@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appstream-glib: fix broken build
-Date: Fri, 20 Aug 2021 10:44:47 +0000
-Message-ID: <134918.merged.1629456287@nixpkgs.nixlore.dev>
-In-Reply-To: <134918@nixpkgs.nixlore.dev>
-References: <134918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Perl::Critic::Community: init at 1.0.0
+Date: Fri, 20 Aug 2021 10:47:04 +0000
+Message-ID: <134808.r734906499@nixpkgs.nixlore.dev>
+In-Reply-To: <134808@nixpkgs.nixlore.dev>
+References: <134808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134808#pullrequestreview-734906499
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa60b5c8768cd853ac8d0a7dd004b6bd6814d6d2.
+Approved.
+
+LGTM
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
