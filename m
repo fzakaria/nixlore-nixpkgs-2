@@ -1,15 +1,30 @@
-From: "gpanders" <gpanders@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim compiles against Lua 5.1 instead of luajit on aarch64-darwin
-Date: Thu, 19 Aug 2021 11:59:42 +0000
-Message-ID: <128959.c901855106@nixpkgs.nixlore.dev>
-In-Reply-To: <128959@nixpkgs.nixlore.dev>
-References: <128959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r-modules: fix R packages
+Date: Fri, 20 Aug 2021 11:18:18 +0000
+Message-ID: <128735.rc692868246@nixpkgs.nixlore.dev>
+In-Reply-To: <128735.patch.174c5e166e2e@nixpkgs.nixlore.dev>
+References: <128735@nixpkgs.nixlore.dev> <128735.patch.174c5e166e2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128959#issuecomment-901855106
-X-GitHub-Login: gpanders
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128735#discussion_r692868246
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -948,6 +953,18 @@ let
+> [...]
+> +        export R_CACHE_ROOTPATH=$TMP
+> +      '';
+> +    });
+> +
+> +    lpsymphony = old.lpsymphony.overrideDerivation (attrs: {
+> +      preConfigure = ''
+> +        patchShebangs configure
+> +        '';
+
+```suggestion
+        patchShebangs configure
+      '';
+```
