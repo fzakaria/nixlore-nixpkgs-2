@@ -1,15 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "timsofteng" <timsofteng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildenv: fix regression introduced by #134215
-Date: Fri, 20 Aug 2021 13:03:00 +0000
-Message-ID: <134950.merged.1629464580@nixpkgs.nixlore.dev>
-In-Reply-To: <134950@nixpkgs.nixlore.dev>
-References: <134950@nixpkgs.nixlore.dev>
+Subject: Adding mitzasql
+Date: Fri, 20 Aug 2021 13:06:15 +0000
+Message-ID: <134953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134950
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134953
+X-GitHub-Login: timsofteng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4896b73a18631b764fb2bd407a299739d088fb85.
+**Project description**
+TUI tool to work with databases.
+
+**Metadata**
+
+* homepage https://github.com/vladbalmos/mitzasql:
+* source https://github.com/vladbalmos/mitzasql:
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/134953
