@@ -1,38 +1,52 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] terragrunt: 0.31.3 -> 0.31.5
-Date: Fri, 20 Aug 2021 01:12:38 +0000
-Message-ID: <134916.patch.5390478d5a5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] xrestop: 0.4 -> 0.5; clarify license; adopt
+Date: Fri, 20 Aug 2021 01:12:39 +0000
+Message-ID: <134916.patch.ccb652c538c6@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/5390478d5a5f3c8cc1cfc886b6750df1dfe30dc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/ccb652c538c6b09381ac27e948fff3e5f31b1696
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/X11/xrestop/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
-index 66e80f6648dc..dba9ff4ae789 100644
---- a/pkgs/applications/networking/cluster/terragrunt/default.nix
-+++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/X11/xrestop/default.nix b/pkgs/tools/X11/xrestop/default.nix
+index e2b87e7380c1..dd3766160c01 100644
+--- a/pkgs/tools/X11/xrestop/default.nix
++++ b/pkgs/tools/X11/xrestop/default.nix
+@@ -1,19 +1,22 @@
+ { lib, stdenv, fetchurl, xorg, pkg-config, ncurses }:
+-stdenv.mkDerivation {
  
- buildGoModule rec {
-   pname = "terragrunt";
--  version = "0.31.3";
-+  version = "0.31.5";
++stdenv.mkDerivation rec {
+   pname = "xrestop";
+-  version = "0.4";
++  version = "0.5";
  
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-I7S7B+mQxLdMWiLAkUIW39kXGU9k647OOhHysYotkfU=";
-+    sha256 = "sha256-yovrqDGvw+GwzEiuveO2eLnP7mVVY5CQB0agzxIsHto=";
+   src = fetchurl {
+-    url = "mirror://gentoo/distfiles/xrestop-0.4.tar.gz";
+-    sha256 = "0mz27jpij8am1s32i63mdm58znfijcpfhdqq1npbmvgclyagrhk7";
++    url = "https://xorg.freedesktop.org/archive/individual/app/xrestop-${version}.tar.bz2";
++    sha256 = "06ym32famav8qhdms5k7y5i14nfq89hhvfn5g452jjqzkpcsbl49";
    };
  
-   vendorSha256 = "sha256-CVWg2SvRO//xye05G3svGeqgaTKdRcoERrR7Tp0JZUo=";
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ xorg.libX11 xorg.libXres xorg.libXext ncurses ];
+ 
+-  meta = {
+-    platforms = lib.platforms.unix;
+-    license = lib.licenses.gpl2;
++  meta = with lib; {
++    description = "A 'top' like tool for monitoring X Client server resource usage";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xrestop";
++    maintainers = with maintainers; [ qyliss ];
++    platforms = platforms.unix;
++    license = licenses.gpl2Plus;
+   };
+ }
