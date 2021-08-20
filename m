@@ -1,73 +1,78 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ko: general improvements
-Date: Fri, 20 Aug 2021 13:27:59 +0000
-Message-ID: <134954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ko: general improvements
+Date: Fri, 20 Aug 2021 13:28:00 +0000
+Message-ID: <134954.patch.6bda04bd87d5@nixpkgs.nixlore.dev>
+In-Reply-To: <134954@nixpkgs.nixlore.dev>
+References: <134954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134954/commits/6bda04bd87d5e7874deffea4af42897995f38c0d
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 * exclude cmd/ko so the correct entrypoint is built
-
-Current build outputs this warning on every command:
-```
-2021/08/20 13:53:46 NOTICE!
------------------------------------------------------------------
-Please install ko from github.com/google/ko.
-
-For more information see:
-   https://github.com/google/ko/issues/258
------------------------------------------------------------------
-```
-* suppress GOROOT warnings during tests
-
-Example of the warnings:
-```
-2021/08/20 13:21:20 NOTICE!
------------------------------------------------------------------
-ko and go have mismatched GOROOT:
-    go/build.Default.GOROOT = "go"
-    $(go env GOROOT) = "/nix/store/d358abhmxia8l28xhif8rjhb75cqzh37-go-1.16.7/share/go"
-
-Inferring GOROOT="/nix/store/d358abhmxia8l28xhif8rjhb75cqzh37-go-1.16.7/share/go"
-
-Run this to remove this warning:
-    export GOROOT=$(go env GOROOT)
-
-For more information see:
-    https://github.com/google/ko/issues/106
------------------------------------------------------------------
-```
 * add ldflags for smaller builds and version
-  * 35MB -> 31MB
+* suppress GOROOT warnings during tests
 * add completion
 * add changelog
 * add long description
-* added myself as a maintainer
-
-@NickCao
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134954
-base-commit: 2b7e9a65a153a96d8bdba0da9e3afe1bf65e6f79
+ pkgs/development/tools/ko/default.nix | 28 +++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/ko/default.nix b/pkgs/development/tools/ko/default.nix
+index 4754a32db825..614b5d4c9df4 100644
+--- a/pkgs/development/tools/ko/default.nix
++++ b/pkgs/development/tools/ko/default.nix
+@@ -2,6 +2,7 @@
+ , buildGoModule
+ , fetchFromGitHub
+ , git
++, installShellFiles
+ }:
+ 
+ buildGoModule rec {
+@@ -14,18 +15,37 @@ buildGoModule rec {
+     rev = "v${version}";
+     sha256 = "sha256-LoOXZY4uF7GSS3Dh/ozCsLJTxgmPmZZuEisJ4ShjCBc=";
+   };
+-
+   vendorSha256 = null;
+-  excludedPackages = "test";
++  # Don't build the legacy main.go or test dir
++  excludedPackages = "\\(cmd/ko\\|test\\)";
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [ "-s" "-w" "-X github.com/google/ko/pkg/commands.Version=${version}" ];
++
+   checkInputs = [ git ];
+   preCheck = ''
++    # resolves some complaints from ko
++    export GOROOT="$(go env GOROOT)"
+     git init
+   '';
+ 
++  postInstall = ''
++    installShellCompletion --cmd ko \
++      --bash <($out/bin/ko completion) \
++      --zsh <($out/bin/ko completion --zsh)
++  '';
++
+   meta = with lib; {
+-    description = "A simple, fast container image builder for Go applications.";
+     homepage = "https://github.com/google/ko";
++    changelog = "https://github.com/google/ko/releases/tag/v${version}";
++    description = "Build and deploy Go applications on Kubernetes";
++    longDescription = ''
++      ko is a simple, fast container image builder for Go applications.
++      It's ideal for use cases where your image contains a single Go application without any/many dependencies on the OS base image (e.g. no cgo, no OS package dependencies).
++      ko builds images by effectively executing go build on your local machine, and as such doesn't require docker to be installed. This can make it a good fit for lightweight CI/CD use cases.
++      ko also includes support for simple YAML templating which makes it a powerful tool for Kubernetes applications.
++    '';
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ nickcao ];
++    maintainers = with maintainers; [ nickcao jk ];
+   };
+ }
