@@ -1,15 +1,21 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] github-runner: 2.279.0 -> 2.280.1
-Date: Fri, 20 Aug 2021 04:06:00 +0000
-Message-ID: <133698.c902414324@nixpkgs.nixlore.dev>
-In-Reply-To: <133698@nixpkgs.nixlore.dev>
-References: <133698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: add javascript section
+Date: Fri, 20 Aug 2021 06:18:44 +0000
+Message-ID: <133593.c902460470@nixpkgs.nixlore.dev>
+In-Reply-To: <133593@nixpkgs.nixlore.dev>
+References: <133593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133698#issuecomment-902414324
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133593#issuecomment-902460470
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a heads-up that [2.280.3](https://github.com/actions/runner/releases/tag/v2.280.3) is already out and due to the self-update/refusal to run older versions, 2.280.1 will arrive pre-broken (see #120263) /:
+I think I've addressed all the comments. I'm happy to change anything I might have forgotten.
+
+I've added some more details regarding yarn2nix
+I've added a section on packaging something outside of nixpkgs
+I've added a commit moving the node section inside of the javascript section. I've done it in a separate commit to show i haven't modified anything from that section.
+
+There are still things that could be improved, but I would like to submit this as a first pass.
