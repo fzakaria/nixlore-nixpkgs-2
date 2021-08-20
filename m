@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] purism-ectool: init at 0.3.5
-Date: Fri, 20 Aug 2021 21:23:16 +0000
-Message-ID: <134999.rc693225850@nixpkgs.nixlore.dev>
-In-Reply-To: <134999.patch.ea4302c83008@nixpkgs.nixlore.dev>
-References: <134999@nixpkgs.nixlore.dev> <134999.patch.ea4302c83008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluej: 5.0.1 -> 5.0.2
+Date: Fri, 20 Aug 2021 21:23:47 +0000
+Message-ID: <134977.merged.1629494627@nixpkgs.nixlore.dev>
+In-Reply-To: <134977@nixpkgs.nixlore.dev>
+References: <134977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134999#discussion_r693225850
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134977
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -326,6 +326,8 @@ with pkgs;
->  
->    deviceTree = callPackage ../os-specific/linux/device-tree {};
->  
-> +  purism-ec-tool = callPackage ../os-specific/linux/purism/ectool.nix {};
-
-```suggestion
-  purism-ec-tool = callPackage ../os-specific/linux/purism/ectool {};
-```
+Merged into master as 8267a0e13fe7bee10826ddca7f99ef0fc0233463.
