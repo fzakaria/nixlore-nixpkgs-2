@@ -1,15 +1,15 @@
-From: "agarden" <agarden@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn3: init at 13_beta
-Date: Thu, 19 Aug 2021 13:06:37 +0000
-Message-ID: <120352.c901899723@nixpkgs.nixlore.dev>
-In-Reply-To: <120352@nixpkgs.nixlore.dev>
-References: <120352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
+Date: Fri, 20 Aug 2021 14:41:33 +0000
+Message-ID: <120479.c902740744@nixpkgs.nixlore.dev>
+In-Reply-To: <120479@nixpkgs.nixlore.dev>
+References: <120479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120352#issuecomment-901899723
-X-GitHub-Login: agarden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#issuecomment-902740744
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me, after creating the necessary user and group and adding it to dbus.packages.
+What's the status here? Let us know if help would be useful :)
