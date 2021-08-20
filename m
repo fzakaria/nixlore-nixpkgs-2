@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam/fhsenv: re-order VK_ICD files
-Date: Fri, 20 Aug 2021 19:40:54 +0000
-Message-ID: <130984.c902915331@nixpkgs.nixlore.dev>
-In-Reply-To: <130984@nixpkgs.nixlore.dev>
-References: <130984@nixpkgs.nixlore.dev>
+Subject: Re: Audio Support for Dell XPS 17 9700
+Date: Fri, 20 Aug 2021 21:28:39 +0000
+Message-ID: <130882.c902967638@nixpkgs.nixlore.dev>
+In-Reply-To: <130882@nixpkgs.nixlore.dev>
+References: <130882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130984#issuecomment-902915331
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130882#issuecomment-902967638
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should probably check in `/run/opengl-drivers/` first, as that will likely contain nvidia drivers as well, the existing ICD files that get mounted at `/usr/share/vulkan/` are coming from the mesa package, which wouldn't include them
+https://github.com/NixOS/nixos-hardware/pull/291 is ready to go and fully tested. I consider this issue resolved.
