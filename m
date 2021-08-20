@@ -1,38 +1,38 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] exploitdb: 2021-08-17 -> 2021-08-19
-Date: Fri, 20 Aug 2021 01:12:33 +0000
-Message-ID: <134916.patch.b86e886f996d@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] iperf2: 2.0.13 -> 2.1.4
+Date: Fri, 20 Aug 2021 01:12:34 +0000
+Message-ID: <134916.patch.028b39fcf8d2@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/b86e886f996d37f5e61d804e044fd35f8bf15b28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/028b39fcf8d2735e468df9b49f4aab511fccbbc1
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/iperf/2.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 5197fa96cc01..0adad70f86a2 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/networking/iperf/2.nix b/pkgs/tools/networking/iperf/2.nix
+index 3270a25e67b2..c2a92d8e7857 100644
+--- a/pkgs/tools/networking/iperf/2.nix
++++ b/pkgs/tools/networking/iperf/2.nix
+@@ -1,11 +1,12 @@
+ { lib, stdenv, fetchurl }:
  
  stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-08-17";
-+  version = "2021-08-19";
+-  name = "iperf-2.0.13";
++  pname = "iperf";
++  version = "2.1.4";
  
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-rtnlPt5fsiN44AlaAZ6v7Z2u6by+OFvtMtwtWVYQvdg=";
-+    sha256 = "sha256-4GUjQ36FXgDZpLkGXSLy1GEx5+SYYumRpRR2Ucqzeuc=";
+   src = fetchurl {
+-    url = "mirror://sourceforge/iperf2/files/${name}.tar.gz";
+-    sha256 = "1bbq6xr0vrd88zssfiadvw3awyn236yv94fsdl9q2sh9cv4xx2n8";
++    url = "mirror://sourceforge/iperf2/files/${pname}-${version}.tar.gz";
++    sha256 = "1h3qyd53hnk73653nbz08bai2wb0x4hz8pwhrnjq6yqckbaadv26";
    };
  
-   installPhase = ''
+   hardeningDisable = [ "format" ];
