@@ -1,18 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mangohud not worked
-Date: Fri, 20 Aug 2021 01:43:41 +0000
-Message-ID: <134679.c902366456@nixpkgs.nixlore.dev>
-In-Reply-To: <134679@nixpkgs.nixlore.dev>
-References: <134679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.59.0 -> 1.59.1
+Date: Fri, 20 Aug 2021 02:01:48 +0000
+Message-ID: <134915.c902372677@nixpkgs.nixlore.dev>
+In-Reply-To: <134915@nixpkgs.nixlore.dev>
+References: <134915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134679#issuecomment-902366456
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134915#issuecomment-902372677
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ZerataX Is MangoHud still working on your computer with the Nvidia card?
-
-It works for me, on a nvidia-intel `prime` setup, although the library is also not in `/run/opengl-drivers/lib` 🤔 
-![image](https://user-images.githubusercontent.com/30902201/130165865-e9292a81-c129-449d-b4a9-d1698ff4470f.png)
+Oops! I'll fix!
