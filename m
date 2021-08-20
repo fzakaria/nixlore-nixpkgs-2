@@ -1,36 +1,28 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] salt: 3003.1 -> 3003.2
-Date: Fri, 20 Aug 2021 01:13:05 +0000
-Message-ID: <134916.patch.da3e6504941a@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] Keep the patch for 7.1.x fresh
+Date: Fri, 20 Aug 2021 01:13:06 +0000
+Message-ID: <134916.patch.7d70d523469c@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/da3e6504941a8162f08a9b1e99914d807deada71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/7d70d523469cb79e240f38411bcb06e69763e784
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/salt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/libreoffice/src-fresh/override.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
-index 0620bb285341..cd4abc51bcf9 100644
---- a/pkgs/tools/admin/salt/default.nix
-+++ b/pkgs/tools/admin/salt/default.nix
-@@ -7,11 +7,11 @@
- }:
- python3.pkgs.buildPythonApplication rec {
-   pname = "salt";
--  version = "3003.1";
-+  version = "3003.2";
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "inGE095NFydhjw0/u6eeVDia7/hbcvTOuCALzBZ/br4=";
-+    sha256 = "c8hsRLF22M/cAzux5C5P3I3TQkgz+qLqDQk4+hc4Vqk=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+diff --git a/pkgs/applications/office/libreoffice/src-fresh/override.nix b/pkgs/applications/office/libreoffice/src-fresh/override.nix
+index 0141b74c3890..193b2cd76398 100644
+--- a/pkgs/applications/office/libreoffice/src-fresh/override.nix
++++ b/pkgs/applications/office/libreoffice/src-fresh/override.nix
+@@ -7,4 +7,5 @@ attrs:
+   configureFlags = attrs.configureFlags ++ [
+     (lib.enableFeature kdeIntegration "kf5")
+   ];
++  patches = [ ../xdg-open-brief.patch ]; # drop this when switching fresh to 7.2.0
+ }
