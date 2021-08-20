@@ -1,38 +1,40 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "Kid" <44045911+kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] iperf2: 2.0.13 -> 2.1.4
-Date: Fri, 20 Aug 2021 01:12:34 +0000
-Message-ID: <134916.patch.028b39fcf8d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nixos/v2ray: update reference links
+Date: Fri, 20 Aug 2021 01:12:35 +0000
+Message-ID: <134916.patch.3b27d83fa51b@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/028b39fcf8d2735e468df9b49f4aab511fccbbc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/3b27d83fa51b7f06a31c096a49ec1620fac9cbda
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/iperf/2.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/v2ray.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/iperf/2.nix b/pkgs/tools/networking/iperf/2.nix
-index 3270a25e67b2..c2a92d8e7857 100644
---- a/pkgs/tools/networking/iperf/2.nix
-+++ b/pkgs/tools/networking/iperf/2.nix
-@@ -1,11 +1,12 @@
- { lib, stdenv, fetchurl }:
+diff --git a/nixos/modules/services/networking/v2ray.nix b/nixos/modules/services/networking/v2ray.nix
+index 6a924a16449a..0b8b5b56e25b 100644
+--- a/nixos/modules/services/networking/v2ray.nix
++++ b/nixos/modules/services/networking/v2ray.nix
+@@ -25,7 +25,7 @@ with lib;
  
- stdenv.mkDerivation rec {
--  name = "iperf-2.0.13";
-+  pname = "iperf";
-+  version = "2.1.4";
+           Either <literal>configFile</literal> or <literal>config</literal> must be specified.
  
-   src = fetchurl {
--    url = "mirror://sourceforge/iperf2/files/${name}.tar.gz";
--    sha256 = "1bbq6xr0vrd88zssfiadvw3awyn236yv94fsdl9q2sh9cv4xx2n8";
-+    url = "mirror://sourceforge/iperf2/files/${pname}-${version}.tar.gz";
-+    sha256 = "1h3qyd53hnk73653nbz08bai2wb0x4hz8pwhrnjq6yqckbaadv26";
-   };
+-          See <link xlink:href="https://v2ray.com/en/configuration/overview.html"/>.
++          See <link xlink:href="https://www.v2fly.org/en_US/config/overview.html"/>.
+         '';
+       };
  
-   hardeningDisable = [ "format" ];
+@@ -47,7 +47,7 @@ with lib;
+ 
+           Either `configFile` or `config` must be specified.
+ 
+-          See <link xlink:href="https://v2ray.com/en/configuration/overview.html"/>.
++          See <link xlink:href="https://www.v2fly.org/en_US/config/overview.html"/>.
+         '';
+       };
+     };
