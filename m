@@ -1,62 +1,52 @@
-From: "piegames" <git@piegames.de>
+From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] matrix-appservice-irc: add update script
-Date: Fri, 20 Aug 2021 01:12:11 +0000
-Message-ID: <134916.patch.df7232c70587@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] sonobuoy: 0.50.0 -> 0.53.2
+Date: Fri, 20 Aug 2021 01:12:12 +0000
+Message-ID: <134916.patch.99bdddc7e1d8@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/df7232c70587155970ff8fa75ce89737291bf6d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/99bdddc7e1d82710a25142474ea5d14d54ed40bf
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../matrix-appservice-irc/default.nix         |  1 +
- .../matrix-appservice-irc/update.sh           | 24 +++++++++++++++++++
- 2 files changed, 25 insertions(+)
- create mode 100755 pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
+ pkgs/applications/networking/cluster/sonobuoy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-index ab92c29ee3dc..7b5779b958d2 100644
---- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-+++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-@@ -20,6 +20,7 @@ ourNodePackages."${packageName}".override {
-   '';
+diff --git a/pkgs/applications/networking/cluster/sonobuoy/default.nix b/pkgs/applications/networking/cluster/sonobuoy/default.nix
+index 8f4324f43435..fc30699f225f 100644
+--- a/pkgs/applications/networking/cluster/sonobuoy/default.nix
++++ b/pkgs/applications/networking/cluster/sonobuoy/default.nix
+@@ -1,11 +1,11 @@
+ { lib, buildGoModule, fetchFromGitHub }:
  
-   passthru.tests.matrix-appservice-irc = nixosTests.matrix-appservice-irc;
-+  passthru.updateScript = ./update.sh;
+ # SHA of ${version} for the tool's help output. Unfortunately this is needed in build flags.
+-let rev = "f6e19140201d6bf2f1274bf6567087bc25154210";
++let rev = "981a3ffd4368600eb1a5bca3f12a251e80895d37";
+ in
+ buildGoModule rec {
+   pname = "sonobuoy";
+-  version = "0.50.0"; # Do not forget to update `rev` above
++  version = "0.53.2"; # Do not forget to update `rev` above
  
-   meta = with lib; {
-     description = "Node.js IRC bridge for Matrix";
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh b/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
-new file mode 100755
-index 000000000000..f6cf0c029765
---- /dev/null
-+++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
-@@ -0,0 +1,24 @@
-+#!/usr/bin/env nix-shell
-+#! nix-shell -i bash -p nodePackages.node2nix nodejs-12_x curl jq
-+
-+set -euo pipefail
-+# cd to the folder containing this script
-+cd "$(dirname "$0")"
-+
-+CURRENT_VERSION=$(nix eval --raw '(with import ../../../../. {}; matrix-appservice-irc.version)')
-+TARGET_VERSION="$(curl https://api.github.com/repos/matrix-org/matrix-appservice-irc/releases/latest | jq -r ".tag_name")"
-+
-+if [[ "$CURRENT_VERSION" == "$TARGET_VERSION" ]]; then
-+    echo "matrix-appservice-irc is up-to-date: ${CURRENT_VERSION}"
-+    exit 0
-+fi
-+
-+echo "matrix-appservice-irc: $CURRENT_VERSION -> $TARGET_VERSION"
-+
-+sed -i "s/#$CURRENT_VERSION/#$TARGET_VERSION/" package.json
-+
-+./generate-dependencies.sh
-+
-+# Apparently this is done by r-ryantm, so only uncomment for manual usage
-+#git add ./package.json ./node-packages.nix
-+#git commit -m "matrix-appservice-irc: ${CURRENT_VERSION} -> ${TARGET_VERSION}"
+   buildFlagsArray =
+     let t = "github.com/vmware-tanzu/sonobuoy";
+@@ -17,13 +17,13 @@ buildGoModule rec {
+     '';
+ 
+   src = fetchFromGitHub {
+-    sha256 = "sha256-LhprsDlWZjNRE6pu7V9WBszy/+bNpn5KoRopIoWvdsg=";
++    sha256 = "sha256-8bUZsknG1Z2TKWwtuJtnauK8ibikGphl3oiLXT3PZzY=";
+     rev = "v${version}";
+     repo = "sonobuoy";
+     owner = "vmware-tanzu";
+   };
+ 
+-  vendorSha256 = "sha256-0Vx74nz0djJB12UPybo2Z8KVpSyKHuKPFymh/Rlpv88=";
++  vendorSha256 = "sha256-Lkwv95BZa7nFEXk1KcwXIRVpj9DZmqnWjkdrZkO/k24=";
+ 
+   subPackages = [ "." ];
+ 
