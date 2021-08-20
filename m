@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firestarter: 1.7.4 -> 2.0
-Date: Fri, 20 Aug 2021 20:10:21 +0000
-Message-ID: <134992.merged.1629490221@nixpkgs.nixlore.dev>
-In-Reply-To: <134992@nixpkgs.nixlore.dev>
-References: <134992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.md-toc: 8.0.0 -> 8.0.1
+Date: Fri, 20 Aug 2021 20:12:44 +0000
+Message-ID: <134987.merged.1629490364@nixpkgs.nixlore.dev>
+In-Reply-To: <134987@nixpkgs.nixlore.dev>
+References: <134987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134987
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bf574a9e958442c3a8446e623d1e1ad0472fdeb.
+Merged into master as eed03ab8eefe5160f4625cc17f199c7dfc6ae555.
