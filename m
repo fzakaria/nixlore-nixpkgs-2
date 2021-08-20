@@ -1,19 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.22.0 -> 1.22.2
-Date: Fri, 20 Aug 2021 07:26:54 +0000
-Message-ID: <134924.r734746779@nixpkgs.nixlore.dev>
-In-Reply-To: <134924@nixpkgs.nixlore.dev>
-References: <134924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l2loopback: Fix issue with buildEnv using bin output
+Date: Fri, 20 Aug 2021 07:30:02 +0000
+Message-ID: <134818.c902494638@nixpkgs.nixlore.dev>
+In-Reply-To: <134818@nixpkgs.nixlore.dev>
+References: <134818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134924#pullrequestreview-734746779
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134818#issuecomment-902494638
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+@vcunat Can you explain why d355fc85f1f3ac65f7c3d1df7c4f209e0e155df1 shows different behavior? With this `aggregateModules` seems to use the `out` output for `v4l2loopback`.
