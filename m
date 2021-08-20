@@ -1,38 +1,51 @@
-From: "zeri42" <zeri42@users.noreply.github.com>
+From: "zeri42" <68825133+zeri42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spring: 104.0.1 -> 105.0.1
-Date: Fri, 20 Aug 2021 22:28:17 +0000
-Message-ID: <135011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spring: 104.0.1 -> 105.0.1
+Date: Fri, 20 Aug 2021 22:28:18 +0000
+Message-ID: <135011.patch.ec17a789122a@nixpkgs.nixlore.dev>
+In-Reply-To: <135011@nixpkgs.nixlore.dev>
+References: <135011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135011/commits/ec17a789122a06a1de5cacbb4fcdd3e6d378b116
 X-GitHub-Login: zeri42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This was marked as broken and upstream has patched the issue.
-
-###### Things done
-- version bump
-- removed broken marker and comment
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135011
-base-commit: 9b962429be9a6820ec1746a0e6350cfe98cc9bcf
+ pkgs/games/spring/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/games/spring/default.nix b/pkgs/games/spring/default.nix
+index 21aca5730628..b6e6505fd088 100644
+--- a/pkgs/games/spring/default.nix
++++ b/pkgs/games/spring/default.nix
+@@ -7,9 +7,9 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "spring";
+-  version = "104.0.1-${buildId}-g${shortRev}";
++  version = "105.0.1-${buildId}-g${shortRev}";
+   # usually the latest in https://github.com/spring/spring/commits/maintenance
+-  rev = "f266c8107b3e5dda5a78061ef00ca0ed8736d6f2";
++  rev = "8581792eac65e07cbed182ccb1e90424ce3bd8fc";
+   shortRev = builtins.substring 0 7 rev;
+   buildId = "1486";
+ 
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     owner = "spring";
+     repo = pname;
+     inherit rev;
+-    sha256 = "1nx68d894yfmqc6df72hmk75ph26fqdvlmmq58cca0vbwpz9hf5v";
++    sha256 = "05lvd8grqmv7vl8rrx02rhl0qhmm58dyi6s78b64j3fkia4sfj1r";
+     fetchSubmodules = true;
+   };
+ 
+@@ -60,7 +60,5 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ phreedom qknight domenkozar sorki ];
+     platforms = platforms.linux;
+-    # error: 'snprintf' was not declared in this scope
+-    broken = true;
+   };
+ }
