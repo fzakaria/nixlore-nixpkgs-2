@@ -1,151 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "oceileachair" <oceileachair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pyenchant: 3.2.0 -> 3.2.1
-Date: Fri, 20 Aug 2021 15:04:16 +0000
-Message-ID: <134732.c902758780@nixpkgs.nixlore.dev>
-In-Reply-To: <134732@nixpkgs.nixlore.dev>
-References: <134732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome.gnome-shell: 40.3 -> 40.4
+Date: Fri, 20 Aug 2021 15:07:42 +0000
+Message-ID: <134960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134732#issuecomment-902758780
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134960
+X-GitHub-Login: oceileachair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134732` at c6d62b9f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  20 packages built successfully:
+GNOME released version 40.4. This PR updates the version of gnome-shell to 40.4 from 40.3.
 
-- apostrophe
-- ocrfeeder
-- paperwork
-- pyspread
-- python38Packages.paperwork-backend
-- python38Packages.paperwork-shell
-- python38Packages.pyenchant
-- python38Packages.pygtkspellcheck
-- python38Packages.skytemple-ssb-debugger
-- python38Packages.sopel
-- python38Packages.sphinxcontrib-spelling
-- python39Packages.paperwork-backend
-- python39Packages.paperwork-shell
-- python39Packages.pyenchant
-- python39Packages.pygtkspellcheck
-- python39Packages.skytemple-ssb-debugger
-- python39Packages.sopel
-- python39Packages.sphinxcontrib-spelling
-- retext
-- skytemple
+###### Things done
 
-  4 suggestions:
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/opt/local/lib/' doesn't match anything in file 'enchant/_enchant.py'
-Near pkgs/development/python-modules/pyenchant/default.nix:39:0:
-```
-   |
-39 |     description = "pyenchant: Python bindings for the Enchant spellchecker";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/pyenchant/default.nix:38:3:
-```
-   |
-38 |   meta = with lib; {
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/pyenchant/default.nix:41:5:
-```
-   |
-41 |     license = licenses.lgpl21;
-   |     ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/pyenchant/default.nix:39:0:
-```
-   |
-39 |     description = "pyenchant: Python bindings for the Enchant spellchecker";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 134732` at c6d62b9f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  21 packages built successfully:
-
-- apostrophe
-- mwic
-- ocrfeeder
-- paperwork
-- pyspread
-- python38Packages.paperwork-backend
-- python38Packages.paperwork-shell
-- python38Packages.pyenchant
-- python38Packages.pygtkspellcheck
-- python38Packages.skytemple-ssb-debugger
-- python38Packages.sopel
-- python38Packages.sphinxcontrib-spelling
-- python39Packages.paperwork-backend
-- python39Packages.paperwork-shell
-- python39Packages.pyenchant
-- python39Packages.pygtkspellcheck
-- python39Packages.skytemple-ssb-debugger
-- python39Packages.sopel
-- python39Packages.sphinxcontrib-spelling
-- retext
-- skytemple
-
-  4 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/pyenchant/default.nix:41:5:
-```
-   |
-41 |     license = licenses.lgpl21;
-   |     ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/pyenchant/default.nix:39:0:
-```
-   |
-39 |     description = "pyenchant: Python bindings for the Enchant spellchecker";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/pyenchant/default.nix:38:3:
-```
-   |
-38 |   meta = with lib; {
-   |   ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/opt/local/lib/' doesn't match anything in file 'enchant/_enchant.py'
-Near pkgs/development/python-modules/pyenchant/default.nix:39:0:
-```
-   |
-39 |     description = "pyenchant: Python bindings for the Enchant spellchecker";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134960
+base-commit: 3cc7e2f037acfa6eb86ed04e5b3c923695597779
