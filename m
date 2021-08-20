@@ -1,28 +1,15 @@
-From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] Keep the patch for 7.1.x fresh
-Date: Fri, 20 Aug 2021 01:13:06 +0000
-Message-ID: <134916.patch.7d70d523469c@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] Merge pull request #134819 from lunik1/iosevka-update
+Date: Fri, 20 Aug 2021 01:13:07 +0000
+Message-ID: <134916.patch.94aabc6811cb@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/7d70d523469cb79e240f38411bcb06e69763e784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/94aabc6811cb2a088600244546891363eca3f1e6
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/libreoffice/src-fresh/override.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/office/libreoffice/src-fresh/override.nix b/pkgs/applications/office/libreoffice/src-fresh/override.nix
-index 0141b74c3890..193b2cd76398 100644
---- a/pkgs/applications/office/libreoffice/src-fresh/override.nix
-+++ b/pkgs/applications/office/libreoffice/src-fresh/override.nix
-@@ -7,4 +7,5 @@ attrs:
-   configureFlags = attrs.configureFlags ++ [
-     (lib.enableFeature kdeIntegration "kf5")
-   ];
-+  patches = [ ../xdg-open-brief.patch ]; # drop this when switching fresh to 7.2.0
- }
+[nixlore: commit 94aabc6811cb2a088600244546891363eca3f1e6 is a merge and has no patch of its own.]
