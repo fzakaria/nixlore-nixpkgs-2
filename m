@@ -1,15 +1,23 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libvirt: 7.0.0 -> 7.7.0
-Date: Thu, 19 Aug 2021 19:33:28 +0000
-Message-ID: <130805.c902185000@nixpkgs.nixlore.dev>
-In-Reply-To: <130805@nixpkgs.nixlore.dev>
-References: <130805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] move-docs.sh: shellcheck 2166
+Date: Fri, 20 Aug 2021 08:03:29 +0000
+Message-ID: <130595.rc692750272@nixpkgs.nixlore.dev>
+In-Reply-To: <130595.rc691421494@nixpkgs.nixlore.dev>
+References: <130595@nixpkgs.nixlore.dev> <130595.rc691421494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130805#issuecomment-902185000
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130595#discussion_r692750272
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis @AmineChikhaoui @edolstra @rbvermaa @domenkozar, I have @'ed you because you are the maintainers of `nixopsUnstable` which is the only package that is now failing to build due to this PR's changes. Could you contribute to this PR by figuring out this build failure since it is beyond my knowledge? Thanks.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1,7 +1,7 @@
+>  set -eu
+>  set -o pipefail
+>  
+> -if [ -n "${BASH_VERSINFO-}" ] && [ "${BASH_VERSINFO-}" -lt 4 ]; then
+> +if [[ -n "${BASH_VERSINFO-}" && "${BASH_VERSINFO-}" -lt 4 ]]; then
+
+yeah I missed it. Let me just squash those.
