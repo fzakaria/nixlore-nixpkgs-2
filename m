@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] binutils: 2.35.1 -> 2.38
-Date: Fri, 20 Aug 2021 12:22:31 +0000
-Message-ID: <134917.c902653622@nixpkgs.nixlore.dev>
-In-Reply-To: <134917@nixpkgs.nixlore.dev>
-References: <134917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Kernels 2021-08-18
+Date: Fri, 20 Aug 2021 12:26:15 +0000
+Message-ID: <134692.c902655459@nixpkgs.nixlore.dev>
+In-Reply-To: <134692@nixpkgs.nixlore.dev>
+References: <134692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-902653622
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134692#issuecomment-902655459
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right, but I don't expect us to get ready with this (especially bintuils considering the last attempts) noticeably faster :)
+No, I am of the opinion that the hardened kernels should not be used because they cannot keep up with updates, so I am not going to dedicate any time to them. Feel free to fix the updater and the sources.
