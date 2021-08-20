@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aws-sam-translator: 1.37.0 -> 1.38.0
-Date: Fri, 20 Aug 2021 10:37:27 +0000
-Message-ID: <134897.merged.1629455847@nixpkgs.nixlore.dev>
-In-Reply-To: <134897@nixpkgs.nixlore.dev>
-References: <134897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.code-theme-converter: init at 1.2.1
+Date: Fri, 20 Aug 2021 10:38:13 +0000
+Message-ID: <134928.merged.1629455893@nixpkgs.nixlore.dev>
+In-Reply-To: <134928@nixpkgs.nixlore.dev>
+References: <134928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134928
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c6fb7f32dc0ab1f1e91ba30c19f0abdb6ad8295.
+Merged into master as d2d0327ee71d8bdfb2cd34d01c9c8c7ab4f2c3b1.
