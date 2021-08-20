@@ -1,15 +1,15 @@
-From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM Crashes when displayManager.autoLogin is set
-Date: Sat, 14 Aug 2021 07:11:45 +0000
-Message-ID: <97795.c898852692@nixpkgs.nixlore.dev>
-In-Reply-To: <97795@nixpkgs.nixlore.dev>
-References: <97795@nixpkgs.nixlore.dev>
+Subject: Re: Update Swift to 5.3
+Date: Fri, 20 Aug 2021 19:53:55 +0000
+Message-ID: <97859.closed.1629489235@nixpkgs.nixlore.dev>
+In-Reply-To: <97859@nixpkgs.nixlore.dev>
+References: <97859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97795#issuecomment-898852692
-X-GitHub-Login: ilmari-lauhakangas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97859
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot, the annoying workaround is no longer needed and time to desktop is fast again!
+Closed.
