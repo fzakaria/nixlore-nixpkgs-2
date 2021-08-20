@@ -1,36 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python38Packages.py3status: 3.37 -> 3.38
-Date: Fri, 20 Aug 2021 01:13:19 +0000
-Message-ID: <134916.patch.63b8b5227f3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python38Packages.pdf2image: 1.15.1 -> 1.16.0
+Date: Fri, 20 Aug 2021 01:13:20 +0000
+Message-ID: <134916.patch.b0d19a0777aa@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/63b8b5227f3ee6033b28a37a5abd78f99ba467ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/b0d19a0777aaf46941abacd17a6309946d8df3e0
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py3status/default.nix | 4 ++--
+ pkgs/development/python-modules/pdf2image/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
-index 1471d7b17336..c8d5068e4e73 100644
---- a/pkgs/development/python-modules/py3status/default.nix
-+++ b/pkgs/development/python-modules/py3status/default.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/development/python-modules/pdf2image/default.nix b/pkgs/development/python-modules/pdf2image/default.nix
+index 43a319716ec9..c3c0538bf503 100644
+--- a/pkgs/development/python-modules/pdf2image/default.nix
++++ b/pkgs/development/python-modules/pdf2image/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "py3status";
--  version = "3.37";
-+  version = "3.38";
+   pname = "pdf2image";
+-  version = "1.15.1";
++  version = "1.16.0";
+ 
+   propagatedBuildInputs = [ pillow poppler_utils ];
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e05fe64df57de0f86e9b1aca907cd6f080d85909085e594868af488ce3557809";
-+    sha256 = "5660163a91590f320685263a738ab910c7a86346d9c85a68639a19ab83433ce6";
+-    sha256 = "aa6013c1b5b25ceb90caa34834f1ed343e969cfa532100e1472cfe0e96a639b5";
++    sha256 = "d58ed94d978a70c73c2bb7fdf8acbaf2a7089c29ff8141be5f45433c0c4293bb";
    };
  
-   doCheck = false;
+   meta = with lib; {
