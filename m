@@ -1,27 +1,27 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phosh: 0.12.1 -> 0.13.1
-Date: Fri, 20 Aug 2021 17:43:51 +0000
-Message-ID: <133559.rc693116978@nixpkgs.nixlore.dev>
-In-Reply-To: <133559.rc692975918@nixpkgs.nixlore.dev>
-References: <133559@nixpkgs.nixlore.dev> <133559.rc692975918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add isMachO helper function
+Date: Fri, 20 Aug 2021 20:09:38 +0000
+Message-ID: <133808.rc693193287@nixpkgs.nixlore.dev>
+In-Reply-To: <133808.rc688830268@nixpkgs.nixlore.dev>
+References: <133808@nixpkgs.nixlore.dev> <133808.rc688830268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133559#discussion_r693116978
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133808#discussion_r693193287
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
-> @@ -24,27 +26,20 @@
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -199,6 +199,29 @@ isELF() {
 > [...]
-> -    owner = "Librem5";
-> +    domain = "gitlab.gnome.org";
-> +    group = "World";
-> +    owner = "Phosh";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "048g5sp9jgfiwq6n8my4msm7wy3pdhbg0wxqxvps4m8qf8wa7ffq";
-> +    fetchSubmodules = true;
+> 
+> +# Return success if the specified file is a Mach-O object.
+> +isMachO() {
+> +    local fn="$1"
+> +    local fd
+> +    local magic
+> +    exec {fd}< "$fn"
+> +    read -r -n 4 -u "$fd" magic
 
-Ok, added a short comment to explain the necessity.
+Well, if it is not part of stdenv and this approach is alright. In most other scenarios this would be an unnecessary workaround. I don't know which tools are exactly part of stdenv but file seems to be unix-core enough that it could have been.
