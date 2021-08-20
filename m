@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] github-runner: 2.279.0 -> 2.280.1
-Date: Fri, 20 Aug 2021 11:09:16 +0000
-Message-ID: <133698.rc692863771@nixpkgs.nixlore.dev>
+Date: Fri, 20 Aug 2021 11:13:44 +0000
+Message-ID: <133698.rc692865995@nixpkgs.nixlore.dev>
 In-Reply-To: <133698.rc688235657@nixpkgs.nixlore.dev>
 References: <133698@nixpkgs.nixlore.dev> <133698.rc688235657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133698#discussion_r692863771
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133698#discussion_r692865995
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      ]) ++ [
 > +      path = [
 
-This would mean that basically every github action is broken, right?
+Not necessarily. You might be using the runner without the checkout action—I just don't think this is a common use case. If we leave those packages out, everybody else has to figure out the packages required to use the checkout action themselves. I'd definitively keep them.
