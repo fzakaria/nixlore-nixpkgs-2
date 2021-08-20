@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/amazonImageZfs: init
-Date: Fri, 20 Aug 2021 15:12:14 +0000
-Message-ID: <106574.rc693023750@nixpkgs.nixlore.dev>
+Date: Fri, 20 Aug 2021 17:06:38 +0000
+Message-ID: <106574.rc693096119@nixpkgs.nixlore.dev>
 In-Reply-To: <106574.rc692500365@nixpkgs.nixlore.dev>
 References: <106574@nixpkgs.nixlore.dev> <106574.rc692500365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#discussion_r693023750
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#discussion_r693096119
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "${bootPoolName}/boot".mount = "/boot";
 > +  }
 
-We could delete all these and require the user to specify them. The only existing call site now _does_ use the module system.
+I think deleting defaults here would help. Especially since it also better demonstrates "this is for internal use, external users have to do so much more to make it work just right at the moment".
