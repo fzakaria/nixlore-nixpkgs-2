@@ -1,17 +1,17 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mangohud not worked
-Date: Fri, 20 Aug 2021 05:28:13 +0000
-Message-ID: <134679.c902441796@nixpkgs.nixlore.dev>
-In-Reply-To: <134679@nixpkgs.nixlore.dev>
-References: <134679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l2loopback: Fix issue with buildEnv using bin output
+Date: Fri, 20 Aug 2021 05:31:49 +0000
+Message-ID: <134818.c902443132@nixpkgs.nixlore.dev>
+In-Reply-To: <134818@nixpkgs.nixlore.dev>
+References: <134818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134679#issuecomment-902441796
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134818#issuecomment-902443132
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-M ... And how can I be ... Maybe it is connected with the nucleus and NVIDIA drivers.
----
-Put now 455 NVIDIA drivers and kernel 5_4. Still as it was, no change.
+> I don't get why this is needed.
+
+The default `outputsToInstall` value is defined in `pkgs/stdenv/generic/make-derivation.nix`
