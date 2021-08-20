@@ -1,38 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.pytest-httpx: 0.12.0 -> 0.12.1
-Date: Fri, 20 Aug 2021 01:12:08 +0000
-Message-ID: <134916.patch.837b2f82563b@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] firmwareLinuxNonfree: 2021-07-16 -> 2021-08-18
+Date: Fri, 20 Aug 2021 01:12:09 +0000
+Message-ID: <134916.patch.3239c7bc8dab@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/837b2f82563bb912cfd29261fb58b729bed16e97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/3239c7bc8dababb8583b2d1f0eb801d82ff1064e
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-httpx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../linux/firmware/firmware-linux-nonfree/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-httpx/default.nix b/pkgs/development/python-modules/pytest-httpx/default.nix
-index 1773a4b57928..6e7fd37b915e 100644
---- a/pkgs/development/python-modules/pytest-httpx/default.nix
-+++ b/pkgs/development/python-modules/pytest-httpx/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+index 4293f53e47d1..1ae8ed3ec773 100644
+--- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
++++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+@@ -2,12 +2,12 @@
  
- buildPythonPackage rec {
-   pname = "pytest-httpx";
--  version = "0.12.0";
-+  version = "0.12.1";
+ stdenvNoCC.mkDerivation rec {
+   pname = "firmware-linux-nonfree";
+-  version = "2021-07-16";
++  version = "2021-08-18";
  
-   src = fetchFromGitHub {
-     owner = "Colin-b";
-     repo = "pytest_httpx";
-     rev = "v${version}";
--    sha256 = "sha256-Awhsm8jmoCZTBnfrrauLxAEKtpxTzjPMXmx7HR0f/g4=";
-+    sha256 = "sha256-eyR0h0fW5a+L6QslTnM0TPvQCto06aMcKCE+b8LqHcQ=";
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
+-    rev = "refs/tags/" + lib.replaceStrings ["-"] [""] version;
+-    sha256 = "185pnaqf2qmhbcdvvldmbar09zgaxhh3h8x9bxn6079bcdpaskn6";
++    rev = "refs/tags/" + lib.replaceStrings [ "-" ] [ "" ] version;
++    sha256 = "sha256-RLPTbH2quBqCF3fi70GtOE0i3lEdaL5xo67xk8gbYMo=";
    };
  
-   buildInputs = [ pytest ];
+   installFlags = [ "DESTDIR=$(out)" ];
+@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   outputHashMode = "recursive";
+   outputHashAlgo = "sha256";
+-  outputHash = "0g470hj2ylpviijfpjqzsndn2k8kkscj27wqwk51xlk8cr3mrahb";
++  outputHash = "sha256-0ZNgRGImh6sqln7bNP0a0lbSPEp7GwVoIuuOxW2Y9OM=";
+ 
+   meta = with lib; {
+     description = "Binary firmware collection packaged by kernel.org";
