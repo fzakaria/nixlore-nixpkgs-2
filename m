@@ -1,39 +1,57 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/22] binutils: inline reuseLibs
-Date: Fri, 20 Aug 2021 01:21:50 +0000
-Message-ID: <134917.patch.a3accfbea9c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/22] binutils: sort configureFlags
+Date: Fri, 20 Aug 2021 01:21:51 +0000
+Message-ID: <134917.patch.8f7c9816aaf7@nixpkgs.nixlore.dev>
 In-Reply-To: <134917@nixpkgs.nixlore.dev>
 References: <134917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917/commits/a3accfbea9c4cd68227fda6690556b7a7dd701c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917/commits/8f7c9816aaf7cc4347c3aa1cec916f20d2622fc7
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/binutils/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../tools/misc/binutils/default.nix           | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index 9f6b4599e840..b86237b84e69 100644
+index b86237b84e69..4fc5ae6dc151 100644
 --- a/pkgs/development/tools/misc/binutils/default.nix
 +++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -28,7 +28,6 @@ assert enableGold -> execFormatIsELF stdenv.targetPlatform;
+@@ -122,11 +122,7 @@ stdenv.mkDerivation {
  
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
--  reuseLibs = enableShared && withAllTargets;
+   configurePlatforms = [ "build" "host" "target" ];
  
-   version = "2.37";
+-  configureFlags =
+-    (if enableShared then [ "--enable-shared" "--disable-static" ]
+-                     else [ "--disable-shared" "--enable-static" ])
+-  ++ lib.optional withAllTargets "--enable-targets=all"
+-  ++ [
++  configureFlags = [
+     "--enable-64-bit-bfd"
+     "--with-system-zlib"
  
-@@ -155,7 +154,7 @@ stdenv.mkDerivation {
+@@ -147,12 +143,15 @@ stdenv.mkDerivation {
+     # for us to do is not leave it to chance, and force the program prefix to be
+     # what we want it to be.
+     "--program-prefix=${targetPrefix}"
+-  ] ++ lib.optionals enableGold [
+-    "--enable-gold"
+-    "--enable-plugins"
+-  ];
+-
+-  doCheck = false; # fails
++  ] ++ lib.optionals withAllTargets [ "--enable-targets=all" ]
++    ++ lib.optionals enableGold [ "--enable-gold" "--enable-plugins" ]
++    ++ (if enableShared
++        then [ "--enable-shared" "--disable-static" ]
++        else [ "--disable-shared" "--enable-static" ]
++       );
++
++  # Fails
++  doCheck = false;
  
-   doCheck = false; # fails
- 
--  postFixup = lib.optionalString reuseLibs ''
-+  postFixup = lib.optionalString (enableShared && withAllTargets) ''
+   postFixup = lib.optionalString (enableShared && withAllTargets) ''
      rm "$out"/lib/lib{bfd,opcodes}-${version}.so
-     ln -s '${lib.getLib libbfd}/lib/libbfd-${version}.so' "$out/lib/"
-     ln -s '${lib.getLib libopcodes}/lib/libopcodes-${version}.so' "$out/lib/"
