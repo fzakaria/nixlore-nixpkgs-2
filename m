@@ -1,27 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phosh: 0.12.1 -> 0.13.1
-Date: Fri, 20 Aug 2021 14:25:12 +0000
-Message-ID: <133559.rc692989106@nixpkgs.nixlore.dev>
-In-Reply-To: <133559.rc692975918@nixpkgs.nixlore.dev>
-References: <133559@nixpkgs.nixlore.dev> <133559.rc692975918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/httpd: add virtualHosts.<name>.listenAddresses option
+Date: Fri, 20 Aug 2021 14:27:44 +0000
+Message-ID: <134008.rc692991102@nixpkgs.nixlore.dev>
+In-Reply-To: <134008.patch.98e354074fdd@nixpkgs.nixlore.dev>
+References: <134008@nixpkgs.nixlore.dev> <134008.patch.98e354074fdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133559#discussion_r692989106
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134008#discussion_r692991102
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
-> @@ -24,27 +26,20 @@
+> diff --git a/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix b/nixos/modules/services/web-servers/apache-httpd/vhost-options.nix
+> @@ -47,10 +47,27 @@ in
 > [...]
-> -    owner = "Librem5";
-> +    domain = "gitlab.gnome.org";
-> +    group = "World";
-> +    owner = "Phosh";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "048g5sp9jgfiwq6n8my4msm7wy3pdhbg0wxqxvps4m8qf8wa7ffq";
-> +    fetchSubmodules = true;
+> +
+> +    listenAddresses = mkOption {
+> +      type = with types; nonEmptyListOf str;
+> +
+> +      description = ''
+> +        Listen addresses for this virtual host.
+> +        Compared to <literal>listen</literal> this only sets the addreses
+> +        and the ports are choosen automatically.
 
-Maybe we should start adding comments when `fetchSubmodules` is necessary.
+```suggestion
+        and the ports are chosen automatically.
+```
