@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.gudhi: init + several dependencies
-Date: Fri, 20 Aug 2021 10:34:12 +0000
-Message-ID: <133539.rc692845236@nixpkgs.nixlore.dev>
-In-Reply-To: <133539.patch.5c0698c5feea@nixpkgs.nixlore.dev>
-References: <133539@nixpkgs.nixlore.dev> <133539.patch.5c0698c5feea@nixpkgs.nixlore.dev>
+Date: Fri, 20 Aug 2021 10:34:40 +0000
+Message-ID: <133539.rc692845483@nixpkgs.nixlore.dev>
+In-Reply-To: <133539.patch.eb683a5d7753@nixpkgs.nixlore.dev>
+References: <133539@nixpkgs.nixlore.dev> <133539.patch.eb683a5d7753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539#discussion_r692845236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539#discussion_r692845483
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gudhi/default.nix b/pkgs/development/python-modules/gudhi/default.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/development/python-modules/POT/default.nix b/pkgs/development/python-modules/POT/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +buildPythonPackage rec {
-> +  pname = "gudhi";
-> +  version = "3.4.1";
+> +  nativeBuildInputs = [ numpy cython ];
+> +  propagatedBuildInputs = [ numpy scipy ]
+> +    ++ lib.optionals enableGPU [ cupy ]
+> +    ++ lib.optionals enableDimensionalityReduction [ pymanopt autograd ];
+> +  checkInputs = [ matplotlib scikit-learn pytestCheckHook ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "GUDHI";
-> +    repo = "gudhi-devel";
-> +    rev = "tags/gudhi-release-${version}";
+> +  preCheck = ''
+> +    rm -r ot
 
-```suggestion
-    rev = "gudhi-release-${version}";
-```
+Please comment what this is.
