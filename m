@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codec2: 0.9.2 -> 1.0.0
-Date: Fri, 20 Aug 2021 23:11:27 +0000
-Message-ID: <135016.patch.35dc1fc50326@nixpkgs.nixlore.dev>
-In-Reply-To: <135016@nixpkgs.nixlore.dev>
-References: <135016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.squoosh/cli: init at 0.7.2
+Date: Fri, 20 Aug 2021 23:12:23 +0000
+Message-ID: <135017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135016/commits/35dc1fc50326bda37d156b926824ae54421ae547
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135017
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/codec2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/codec2/default.nix b/pkgs/development/libraries/codec2/default.nix
-index 88b35f16c308..a860470af317 100644
---- a/pkgs/development/libraries/codec2/default.nix
-+++ b/pkgs/development/libraries/codec2/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codec2";
--  version = "0.9.2";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "drowe67";
-     repo = "codec2";
-     rev = "v${version}";
--    sha256 = "1jpvr7bra8srz8jvnlbmhf8andbaavq5v01qjnp2f61za93rzwba";
-+    sha256 = "sha256-R4H6gwmc8nPgRfhNms7n7jMCHhkzX7i/zfGT4CYSsY8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Add node package [`@squoosh/cli`](https://www.npmjs.com/package/@squoosh/cli), the official CLI for image compression web app [Squoosh](https://squoosh.app/).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135017
+base-commit: 1d87f9866c857b72f60eb6c9f7f4701a38ac2136
