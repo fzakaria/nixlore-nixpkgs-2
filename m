@@ -1,91 +1,48 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/22] libbfd: update build-components-separately.patch for 2.38
-Date: Fri, 20 Aug 2021 01:21:55 +0000
-Message-ID: <134917.patch.3de6fbcfa277@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/22] binutils: move src hack out of srcs attrset
+Date: Fri, 20 Aug 2021 01:21:56 +0000
+Message-ID: <134917.patch.aa9448db2abf@nixpkgs.nixlore.dev>
 In-Reply-To: <134917@nixpkgs.nixlore.dev>
 References: <134917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917/commits/3de6fbcfa277d12abde12814943b41f56f219898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917/commits/aa9448db2abf5fea1086eb43f1d7bedf5a23b85b
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise the patch application fails as:
-
-    applying patch /nix/store/y0l0144l12q7jpq4jv735shgxv8ygxwh-build-components-separately.patch
-    1 out of 3 hunks FAILED -- saving rejects to file opcodes/Makefile.am.rej
-    1 out of 2 hunks FAILED -- saving rejects to file opcodes/configure.ac.rej
-1 out of 2 hunks FAILED -- saving rejects to file opcodes/configure.ac.rej
 ---
- .../build-components-separately.patch         | 26 +++++--------------
- 1 file changed, 6 insertions(+), 20 deletions(-)
+ pkgs/development/tools/misc/binutils/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/binutils/build-components-separately.patch b/pkgs/development/tools/misc/binutils/build-components-separately.patch
-index 8e2052820121..0b4162d84880 100644
---- a/pkgs/development/tools/misc/binutils/build-components-separately.patch
-+++ b/pkgs/development/tools/misc/binutils/build-components-separately.patch
-@@ -57,10 +57,7 @@ index 0e04b4c05c4..848a02662e7 100644
-  
-  disassemble.lo: disassemble.c
-  if am__fastdepCC
--@@ -324,12 +324,21 @@ libopcodes_la_SOURCES =  dis-buf.c disassemble.c dis-init.c
-- # old version of libbfd, or to pick up libbfd for the wrong architecture
-- # if host != build. So for building with shared libraries we use a
-- # hardcoded path to libbfd.so instead of relying on the entries in libbfd.la.
-+@@ -327,9 +327,18 @@ libopcodes_la_SOURCES =  dis-buf.c disassemble.c dis-init.c
- -libopcodes_la_DEPENDENCIES = $(OFILES) @SHARED_DEPENDENCIES@
- +libopcodes_la_DEPENDENCIES = $(OFILES) @SHARED_DEPENDENCIES@ libtool-soversion
-  libopcodes_la_LIBADD = $(OFILES) @SHARED_LIBADD@
-@@ -85,7 +82,7 @@ diff --git a/opcodes/configure.ac b/opcodes/configure.ac
- index e564f067334..5da62a3d58b 100644
- --- a/opcodes/configure.ac
- +++ b/opcodes/configure.ac
--@@ -96,6 +96,8 @@ BFD_CC_FOR_BUILD
-+@@ -98,6 +98,8 @@ BFD_64_BIT
-  AC_SUBST(HDEFINES)
-  AC_PROG_INSTALL
-  
-@@ -94,7 +91,7 @@ index e564f067334..5da62a3d58b 100644
-  AC_CHECK_DECLS([basename, stpcpy])
-  
-  # Check if sigsetjmp is available.  Using AC_CHECK_FUNCS won't do
--@@ -146,67 +148,31 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
-+@@ -148,44 +150,21 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
-  
-  LT_LIB_M
-  
-@@ -139,29 +136,18 @@ index e564f067334..5da62a3d58b 100644
- -    SHARED_LIBADD="-L`pwd`/../libiberty/pic -liberty"
- -  fi
- -fi
---
-+ 
-  SHARED_LIBADD="$SHARED_LIBADD $LIBINTL"
-  
-- if test "$enable_shared" = "yes"; then
-+@@ -193,11 +172,10 @@ if test "$enable_shared" = "yes"; then
-    case "${host}" in
-      *-*-cygwin*)
-        SHARED_LDFLAGS="-no-undefined"
- -      SHARED_LIBADD="-L`pwd`/../bfd -lbfd -L`pwd`/../libiberty -liberty $SHARED_LIBADD"
- +      SHARED_LIBADD="-lbfd -liberty $SHARED_LIBADD"
-        ;;
---   *-*-darwin*)
---     SHARED_LIBADD="-Wl,`pwd`/../bfd/.libs/libbfd.dylib ${SHARED_LIBADD}"
---     SHARED_DEPENDENCIES="../bfd/libbfd.la"
---     ;;
-      *)
---      case "$host_vendor" in
---        hp)
---          SHARED_LIBADD="-Wl,`pwd`/../bfd/.libs/libbfd.sl ${SHARED_LIBADD}"
---	  ;;
---	*)
---          SHARED_LIBADD="-Wl,`pwd`/../bfd/.libs/libbfd.so ${SHARED_LIBADD}"
---	  ;;
---      esac
-+-      SHARED_LIBADD="../bfd/libbfd.la ${SHARED_LIBADD}"
- -      SHARED_DEPENDENCIES="../bfd/libbfd.la"
- +      SHARED_LIBADD="-lbfd ${SHARED_LIBADD}"
-        ;;
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 4a4e223ded0c..be99d8e31747 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -33,11 +33,10 @@ let
+   version = "2.38";
+ 
+   srcs = {
+-    # HACK: to ensure that we preserve source from bootstrap binutils to not rebuild LLVM
+-    normal = stdenv.__bootPackages.binutils-unwrapped.src or (fetchurl {
++    normal = fetchurl {
+       url = "mirror://gnu/binutils/binutils-${version}.tar.bz2";
+       sha256 = "sha256-Bw7HHPB3pqWOC5WfBaCaNQFTeMLYpR6Q866r/jBZDvg=";
+-    });
++    };
+     vc4-none = fetchFromGitHub {
+       owner = "itszor";
+       repo = "binutils-vc4";
+@@ -55,7 +54,10 @@ stdenv.mkDerivation {
+   pname = targetPrefix + "binutils";
+   inherit version;
+ 
+-  src = srcs.${targetPlatform.system} or srcs.normal;
++  # HACK: Ensure that we preserve source from bootstrap binutils to not rebuild LLVM
++  src = stdenv.__bootPackages.binutils-unwrapped.src
++    or srcs.${targetPlatform.system}
++    or srcs.normal;
+ 
+   # WARN: this package is used for bootstrapping fetchurl, and thus cannot use
+   # fetchpatch! All mutable patches (generated by GitHub or cgit) that are
