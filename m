@@ -1,21 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: add javascript section
-Date: Fri, 20 Aug 2021 06:18:44 +0000
-Message-ID: <133593.c902460470@nixpkgs.nixlore.dev>
-In-Reply-To: <133593@nixpkgs.nixlore.dev>
-References: <133593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-runner: 2.279.0 -> 2.280.1
+Date: Fri, 20 Aug 2021 11:09:16 +0000
+Message-ID: <133698.rc692863771@nixpkgs.nixlore.dev>
+In-Reply-To: <133698.rc688235657@nixpkgs.nixlore.dev>
+References: <133698@nixpkgs.nixlore.dev> <133698.rc688235657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133593#issuecomment-902460470
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133698#discussion_r692863771
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've addressed all the comments. I'm happy to change anything I might have forgotten.
+> diff --git a/nixos/modules/services/continuous-integration/github-runner.nix b/nixos/modules/services/continuous-integration/github-runner.nix
+> @@ -120,13 +120,7 @@ in
+> [...]
+> -      path = (with pkgs; [
+> -        bash
+> -        coreutils
+> -        git
+> -        gnutar
+> -        gzip
+> -      ]) ++ [
+> +      path = [
 
-I've added some more details regarding yarn2nix
-I've added a section on packaging something outside of nixpkgs
-I've added a commit moving the node section inside of the javascript section. I've done it in a separate commit to show i haven't modified anything from that section.
-
-There are still things that could be improved, but I would like to submit this as a first pass.
+This would mean that basically every github action is broken, right?
