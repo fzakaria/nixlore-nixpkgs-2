@@ -1,38 +1,47 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-media-driver: 21.3.1 -> 21.3.2
-Date: Fri, 20 Aug 2021 14:21:09 +0000
-Message-ID: <134957.patch.32b0abf16429@nixpkgs.nixlore.dev>
-In-Reply-To: <134957@nixpkgs.nixlore.dev>
-References: <134957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools.fakeNss: add /etc/nsswitch.conf
+Date: Fri, 20 Aug 2021 14:21:14 +0000
+Message-ID: <134958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134957/commits/32b0abf16429e9e24fbfe9cb77ddd53d3d74d43a
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134958
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-media-driver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Apparently, a non-existent nsswitch.conf causes a very misleading host
+resolution, differing from the defaults people are used to.
 
-diff --git a/pkgs/development/libraries/intel-media-driver/default.nix b/pkgs/development/libraries/intel-media-driver/default.nix
-index 7cc25ec3fac9..b8f4d592b627 100644
---- a/pkgs/development/libraries/intel-media-driver/default.nix
-+++ b/pkgs/development/libraries/intel-media-driver/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-media-driver";
--  version = "21.3.1";
-+  version = "21.3.2";
- 
-   src = fetchFromGitHub {
-     owner  = "intel";
-     repo   = "media-driver";
-     rev    = "intel-media-${version}";
--    sha256 = "0f6lgnca68aj9gdbxla2mwgap33ksdgiss0m7dk35r0slgf0hdxr";
-+    sha256 = "0d2w1wmq6w2hjyja7zn9f3glykk14mvphj00dbqkbsla311gkqw4";
-   };
- 
-   cmakeFlags = [
+According to
+https://github.com/golang/go/issues/22846#issuecomment-346377144, glibc
+says the default is "dns [!UNAVAIL=return] files".
+
+This means, `/etc/hosts` isn't really honored, causing all sorts of
+unexpected behaviour.
+
+Let's prevent this, and first ask `/etc/hosts` before querying DNS, like
+we do on NixOS too.
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/134958
+base-commit: c95aae71aeaa4f32d8eac23aaa3a35b38f071832
