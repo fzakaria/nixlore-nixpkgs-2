@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.gudhi: init + several dependencies
-Date: Fri, 20 Aug 2021 19:45:40 +0000
-Message-ID: <133539.rc693181722@nixpkgs.nixlore.dev>
-In-Reply-To: <133539.patch.eb683a5d7753@nixpkgs.nixlore.dev>
-References: <133539@nixpkgs.nixlore.dev> <133539.patch.eb683a5d7753@nixpkgs.nixlore.dev>
+Date: Fri, 20 Aug 2021 19:50:33 +0000
+Message-ID: <133539.rc693184040@nixpkgs.nixlore.dev>
+In-Reply-To: <133539.rc693181722@nixpkgs.nixlore.dev>
+References: <133539@nixpkgs.nixlore.dev> <133539.rc693181722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539#discussion_r693181722
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133539#discussion_r693184040
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  POT = callPackage ../development/python-modules/pot { };
 
-pname, attr and directory name should match here.
+Thank you, missed the point about attrname in contribution guide.
