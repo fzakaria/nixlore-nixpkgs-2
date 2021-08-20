@@ -1,27 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic: Finally obviate overlay!
-Date: Fri, 20 Aug 2021 16:47:22 +0000
-Message-ID: <134923.rc693084820@nixpkgs.nixlore.dev>
-In-Reply-To: <134923.rc692933635@nixpkgs.nixlore.dev>
-References: <134923@nixpkgs.nixlore.dev> <134923.rc692933635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-21.05] Kernels 2021-08-18
+Date: Fri, 20 Aug 2021 16:50:37 +0000
+Message-ID: <134947.merged.1629478237@nixpkgs.nixlore.dev>
+In-Reply-To: <134947@nixpkgs.nixlore.dev>
+References: <134947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134923#discussion_r693084820
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134947
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-> @@ -108,6 +108,20 @@ rec {
-> [...]
-> +    ++ [ makeStaticLibraries propagateBuildInputs ]
-> +
-> +    # Apple does not provide a static version of libSystem or crt0.o
-> +    # So we can’t build static binaries without extensive hacks.
-> +    ++ lib.optional (!stdenv.hostPlatform.isDarwin) makeStaticBinaries
-> +
-> +    # Glibc doesn’t come with static runtimes by default.
-> +    # ++ lib.optional (stdenv.hostPlatform.libc == "glibc") ((lib.flip overrideInStdenv) [ self.stdenv.glibc.static ])
-
-@sternenseemann since that one had the typo, neither is doing anything. Maybe we just would compile glibc properly now? Or maybe no one is testing without musl?
+Merged into release-21.05 as 1dc32d71d5d8fe18ff13f31488fafc1d9145f886.
