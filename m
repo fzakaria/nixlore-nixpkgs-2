@@ -1,39 +1,70 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] palemoon: 29.4.0 -> 29.4.0.1
-Date: Fri, 20 Aug 2021 01:12:49 +0000
-Message-ID: <134916.patch.1875fba4c4fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] libemf2svg: init at 1.1.0
+Date: Fri, 20 Aug 2021 01:12:50 +0000
+Message-ID: <134916.patch.89e61c9812eb@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/1875fba4c4fefdc0f283c53d42c817a969133679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/89e61c9812eb849797cda3e373e85e57fc353186
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/libemf2svg/default.nix          | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/libemf2svg/default.nix
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index bd33624cb340..70adae5d09a5 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -52,14 +52,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "29.4.0";
-+  version = "29.4.0.1";
+diff --git a/pkgs/development/libraries/libemf2svg/default.nix b/pkgs/development/libraries/libemf2svg/default.nix
+new file mode 100644
+index 000000000000..4bb7caa02615
+--- /dev/null
++++ b/pkgs/development/libraries/libemf2svg/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, fontconfig
++, freetype
++, libpng
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libemf2svg";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "kakwa";
++    repo = pname;
++    rev = version;
++    sha256 = "04g6dp5xadszqjyjl162x26mfhhwinia65hbkl3mv70bs4an9898";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ fontconfig freetype libpng ];
++
++  meta = with lib; {
++    description = "Microsoft EMF to SVG conversion library";
++    homepage = "https://github.com/kakwa/libemf2svg";
++    maintainers = with maintainers; [ erdnaxe ];
++    license = licenses.gpl2Only;
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b72f062a14e8..11e531637301 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16756,6 +16756,8 @@ with pkgs;
  
-   src = fetchFromGitHub {
-     githubBase = "repo.palemoon.org";
-     owner = "MoonchildProductions";
-     repo = "Pale-Moon";
-     rev = "${version}_Release";
--    sha256 = "0hm96n73d446hx4mfsav24mlm6l7fa0dx7br2s1kqcabswh8rk5g";
-+    sha256 = "1qzsryhlxvh9xx9j7s4dmxv575z13wdx8iigj8r0pdmg5kx6rpkb";
-     fetchSubmodules = true;
-   };
+   libechonest = callPackage ../development/libraries/libechonest { };
  
++  libemf2svg = callPackage ../development/libraries/libemf2svg { };
++
+   libev = callPackage ../development/libraries/libev { };
+ 
+   libevent = callPackage ../development/libraries/libevent { };
