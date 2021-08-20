@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "avieth" <avieth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.pyclipper: 1.2.1 -> 1.3.0
-Date: Fri, 20 Aug 2021 21:06:26 +0000
-Message-ID: <134912.c902957400@nixpkgs.nixlore.dev>
-In-Reply-To: <134912@nixpkgs.nixlore.dev>
-References: <134912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librem-ec-acpi-dkms: init at 0.9.1
+Date: Fri, 20 Aug 2021 21:09:34 +0000
+Message-ID: <134856.rc693220308@nixpkgs.nixlore.dev>
+In-Reply-To: <134856.rc692438334@nixpkgs.nixlore.dev>
+References: <134856@nixpkgs.nixlore.dev> <134856.rc692438334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134912#issuecomment-902957400
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134856#discussion_r693220308
+X-GitHub-Login: avieth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:point_up: Quietly pushed a tests-enabling commit on top of this because they pass for me on macos 10.15 & nixos x86_64.
+> diff --git a/pkgs/os-specific/linux/purism/librem-ec-acpi-dkms.nix b/pkgs/os-specific/linux/purism/librem-ec-acpi-dkms.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  patches = [
+> +    ./librem-ec-acpi-dkms.patch
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://source.puri.sm/nicole.gaerber/librem-ec-acpi-dkms";
+> +    maintainer = "Nicole Faerber (nicole.faerber@puri.sm)";
+
+Ok, fixed!
