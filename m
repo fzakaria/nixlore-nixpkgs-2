@@ -1,35 +1,62 @@
-From: =?utf-8?q?Fabian_George_Dr=C3=B6ge?= <fabian.g.droege@gmail.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] maintainer: add fabiangd
-Date: Fri, 20 Aug 2021 01:11:58 +0000
-Message-ID: <134916.patch.fc21dffa67a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] hck: init at 0.5.4
+Date: Fri, 20 Aug 2021 01:11:59 +0000
+Message-ID: <134916.patch.49daefd70201@nixpkgs.nixlore.dev>
 In-Reply-To: <134916@nixpkgs.nixlore.dev>
 References: <134916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/fc21dffa67a54db3cc7aa547828c570be4eba87d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134916/commits/49daefd702017091e2cfcf4ee105ed7aa017d6e8
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/text/hck/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/text/hck/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2e1efa65be99..77780db1b2d0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3477,6 +3477,12 @@
-       fingerprint = "2F6C 930F D3C4 7E38 6AFA  4EB4 E23C D2DD 36A4 397F";
-     }];
-   };
-+  fabiangd = {
-+    email = "fabian.g.droege@gmail.com";
-+    name = "Fabian G. Dröge";
-+    github = "FabianGD";
-+    githubId = 40316600;
+diff --git a/pkgs/tools/text/hck/default.nix b/pkgs/tools/text/hck/default.nix
+new file mode 100644
+index 000000000000..f10c01ca2fd6
+--- /dev/null
++++ b/pkgs/tools/text/hck/default.nix
+@@ -0,0 +1,23 @@
++{ fetchFromGitHub, lib, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "hck";
++  version = "0.5.4";
++
++  src = fetchFromGitHub {
++    owner = "sstadick";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1zdzi98qywlwk5bp47963vya2p2ahrbjkc9h63lmb05wlas9s78y";
 +  };
-   fabianhauser = {
-     email = "fabian.nixos@fh2.ch";
-     github = "fabianhauser";
++
++  cargoSha256 = "0lvd5xpgh2vq2lszzb0fs6ha2vb419a5w0hlkq3287vq3ya3p4qg";
++
++  meta = with lib; {
++    description = "A close to drop in replacement for cut that can use a regex delimiter instead of a fixed string";
++    homepage = "https://github.com/sstadick/hck";
++    changelog = "https://github.com/sstadick/hck/blob/v${version}/CHANGELOG.md";
++    license = with licenses; [ mit /* or */ unlicense ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 295755039c6b..82916a692b36 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31463,6 +31463,8 @@ with pkgs;
+ 
+   hatari = callPackage ../misc/emulators/hatari { };
+ 
++  hck = callPackage ../tools/text/hck { };
++
+   helm = callPackage ../applications/audio/helm { };
+ 
+   helmfile = callPackage ../applications/networking/cluster/helmfile { };
