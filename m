@@ -1,36 +1,38 @@
-From: "oceileachair" <oceileachair@users.noreply.github.com>
+From: "Fionn Kelleher" <self@osslate.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome.gnome-shell: 40.3 -> 40.4
-Date: Fri, 20 Aug 2021 15:07:42 +0000
-Message-ID: <134960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome.gnome-shell: 40.3 -> 40.4
+Date: Fri, 20 Aug 2021 15:07:43 +0000
+Message-ID: <134960.patch.d440090d3dbe@nixpkgs.nixlore.dev>
+In-Reply-To: <134960@nixpkgs.nixlore.dev>
+References: <134960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134960/commits/d440090d3dbe62b80252561695e6cb535942dfd1
 X-GitHub-Login: oceileachair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-GNOME released version 40.4. This PR updates the version of gnome-shell to 40.4 from 40.3.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/134960
-base-commit: 3cc7e2f037acfa6eb86ed04e5b3c923695597779
+ pkgs/desktops/gnome/core/gnome-shell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+index aa7efdf51c83..6a7cb1742ba6 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+@@ -66,13 +66,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell";
+-  version = "40.3";
++  version = "40.4";
+ 
+   outputs = [ "out" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-erEMbulpmCjdch6/jOHeRk3KqpHUlYI79LhMiTmejCs=";
++    sha256 = "160z8bz2kqmrs6a4cs2gakv0rl9ba69p3ij2xjakqav50n9r3i9b";
+   };
+ 
+   patches = [
