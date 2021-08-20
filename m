@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "bjpbakker" <bjpbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks: compress-man-pages.sh: Do not attempt to compress .xz files
-Date: Fri, 20 Aug 2021 11:31:47 +0000
-Message-ID: <134881.c902628663@nixpkgs.nixlore.dev>
-In-Reply-To: <134881@nixpkgs.nixlore.dev>
-References: <134881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xcolor: unstable -> 0.5.0
+Date: Fri, 20 Aug 2021 11:44:01 +0000
+Message-ID: <134937.c902634077@nixpkgs.nixlore.dev>
+In-Reply-To: <134937@nixpkgs.nixlore.dev>
+References: <134937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134881#issuecomment-902628663
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134937#issuecomment-902634077
+X-GitHub-Login: bjpbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change looks good to me.
+Thanks for the feedback, wasn't aware of the utility functions yet. Good to have these :)
