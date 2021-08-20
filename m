@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bftpd: 5.9 -> 6.0
-Date: Fri, 20 Aug 2021 16:25:32 +0000
-Message-ID: <134967.patch.36e05dbeb24f@nixpkgs.nixlore.dev>
-In-Reply-To: <134967@nixpkgs.nixlore.dev>
-References: <134967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dovecot: Switch systemd service type to notify
+Date: Fri, 20 Aug 2021 16:30:57 +0000
+Message-ID: <134940.c902813787@nixpkgs.nixlore.dev>
+In-Reply-To: <134940@nixpkgs.nixlore.dev>
+References: <134940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134967/commits/36e05dbeb24f008c212411e23f51aad2f5103251
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134940#issuecomment-902813787
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/ftp/bftpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yes. See https://github.com/dovecot/core/blob/master/src/doveadm/doveadm-master.c#L70
 
-diff --git a/pkgs/servers/ftp/bftpd/default.nix b/pkgs/servers/ftp/bftpd/default.nix
-index cd7c1a07d2d4..015802ac31eb 100644
---- a/pkgs/servers/ftp/bftpd/default.nix
-+++ b/pkgs/servers/ftp/bftpd/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bftpd";
--  version = "5.9";
-+  version = "6.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/${pname}/${pname}/${pname}-${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-LMcjPdePlKqVD3kdlPxF4LlVp9BLJFkgTg+WWaWPrqY=";
-+    sha256 = "sha256-t+YCys67drYKcD3GXxSVzZo4HTRZArIpA6EofeyPAlw=";
-   };
- 
-   preConfigure = ''
+> On 20. Aug 2021, at 16:32, ajs124 ***@***.***> wrote:
+> 
+> ﻿
+> @ajs124 commented on this pull request.
+> 
+> In nixos/modules/services/mail/dovecot.nix:
+> 
+> >          ExecStart = "${dovecotPkg}/sbin/dovecot -F";
+> +        ExecStop = "${dovecotPkg}/sbin/doveadm stop";
+> I'm not sure if this actually does what we want. Looking at the relevant systemd documentation, one thing sticks out: "it is usually not sufficient to specify a command for this setting that only asks the service to terminate (for example, by sending some form of termination signal to it), but does not wait for it to do so". Does doveadm do that?
+> 
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub, or unsubscribe.
+> Triage notifications on the go with GitHub Mobile for iOS or Android.
