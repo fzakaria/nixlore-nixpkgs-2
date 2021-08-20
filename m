@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: redis-6.0.13: 1 advisory [8.8]
-Date: Thu, 19 Aug 2021 18:33:02 +0000
-Message-ID: <128423.closed.1629397982@nixpkgs.nixlore.dev>
-In-Reply-To: <128423@nixpkgs.nixlore.dev>
-References: <128423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nats: init
+Date: Fri, 20 Aug 2021 18:52:22 +0000
+Message-ID: <128189.r735303819@nixpkgs.nixlore.dev>
+In-Reply-To: <128189@nixpkgs.nixlore.dev>
+References: <128189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128423
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128189#pullrequestreview-735303819
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Sorry, I meant to comment on this. Without being a subject matter expert LGTM :+1:
+
+@SuperSandro2000 is there anything else you would like to see before this is merged?
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
