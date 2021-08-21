@@ -1,49 +1,40 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.PerlCritic: shortenPerlShebang on Darwin
-Date: Sat, 21 Aug 2021 14:57:21 +0000
-Message-ID: <135079.c903128915@nixpkgs.nixlore.dev>
-In-Reply-To: <135079@nixpkgs.nixlore.dev>
-References: <135079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openal: 1.19.1 -> 1.21.1
+Date: Sat, 21 Aug 2021 15:05:47 +0000
+Message-ID: <135081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135079#issuecomment-903128915
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135081
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135079` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  31 packages built:
+Changelog: https://github.com/kcat/openal-soft/blob/master/ChangeLog.
 
-- freecell-solver
-- perl532Packages.CLIHelpers
-- perl532Packages.DistZillaPluginBundleTestingMania
-- perl532Packages.DistZillaPluginTestCompile
-- perl532Packages.DistZillaPluginTestMinimumVersion
-- perl532Packages.DistZillaPluginTestPerlCritic
-- perl532Packages.PerlCritic
-- perl532Packages.PerlCriticCommunity
-- perl532Packages.PerlCriticMoose
-- perl532Packages.PerlCriticPolicyVariablesProhibitLoopOnHash
-- perl532Packages.PerlCriticPulp
-- perl532Packages.PerlMinimumVersion
-- perl532Packages.TaskFreecellSolverTesting
-- perl532Packages.TestMinimumVersion
-- perl532Packages.TestPerlCritic
-- perl532Packages.TestPerlTidy
-- perl534Packages.CLIHelpers
-- perl534Packages.DistZillaPluginBundleTestingMania
-- perl534Packages.DistZillaPluginTestCompile
-- perl534Packages.DistZillaPluginTestMinimumVersion
-- perl534Packages.DistZillaPluginTestPerlCritic
-- perl534Packages.PerlCritic
-- perl534Packages.PerlCriticCommunity
-- perl534Packages.PerlCriticMoose
-- perl534Packages.PerlCriticPolicyVariablesProhibitLoopOnHash
-- perl534Packages.PerlCriticPulp
-- perl534Packages.PerlMinimumVersion
-- perl534Packages.TaskFreecellSolverTesting
-- perl534Packages.TestMinimumVersion
-- perl534Packages.TestPerlCritic
-- perl534Packages.TestPerlTidy
+The main goal was to support cross-compilation, but it doesn't work due to the library using `<atomic>`, and that errors out with `cannot find gnu/stubs-32.h` for some reason. (note that 1.19.1 had a 'native-tools' target, but that was also not fully working as I'd like to.)
+
+Anyhow, I did the update anyways, so let's share :hearts:.
+
+If anyone has a clue on the cross-compilation stuff, please let me know.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I tested building minetest and executing it, the sound worked fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135081
+base-commit: 2615ae99e585195bea4dcb19555acc1567d9730a
