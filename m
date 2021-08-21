@@ -1,34 +1,35 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: drop aarch64 gcc8 workaround
-Date: Sat, 21 Aug 2021 08:29:06 +0000
-Message-ID: <135042@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] trivy: buildFlagsArray -> ldflags
+Date: Sat, 21 Aug 2021 08:29:07 +0000
+Message-ID: <135041.patch.aea56b0189d5@nixpkgs.nixlore.dev>
+In-Reply-To: <135041@nixpkgs.nixlore.dev>
+References: <135041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135041/commits/aea56b0189d550f481176b027fee5cee65cd0813
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135042
-base-commit: 00125db0e92779dd3e3a4ffaec1a84d0fb8a5654
+ pkgs/tools/admin/trivy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
+index 50ca76f0d6d3..c3b90d99bafb 100644
+--- a/pkgs/tools/admin/trivy/default.nix
++++ b/pkgs/tools/admin/trivy/default.nix
+@@ -15,9 +15,9 @@ buildGoModule rec {
+ 
+   excludedPackages = "misc";
+ 
+-  preBuild = ''
+-    buildFlagsArray+=("-ldflags" "-s -w -X main.version=v${version}")
+-  '';
++  ldflags = [
++    "-s" "-w" "-X main.version=v${version}"
++  ];
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''
