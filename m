@@ -1,35 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-sound: 2.2.5 -> 2.2.7
-Date: Sat, 21 Aug 2021 21:13:20 +0000
-Message-ID: <134885.c903177119@nixpkgs.nixlore.dev>
-In-Reply-To: <134885@nixpkgs.nixlore.dev>
-References: <134885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avocode: 4.15.0 -> 4.15.1
+Date: Sat, 21 Aug 2021 22:05:17 +0000
+Message-ID: <134973.c903181755@nixpkgs.nixlore.dev>
+In-Reply-To: <134973@nixpkgs.nixlore.dev>
+References: <134973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134885#issuecomment-903177119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134973#issuecomment-903181755
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134885` at 97c0d90a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 134973` at 2e1d8566 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built successfully:
+  1 package built successfully:
 
-- pantheon.elementary-greeter
-- pantheon.switchboard-plug-sound
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
+- avocode
 
---------
+  1 suggestion:
 
-Result of `nixpkgs-review pr 134885` at 97c0d90a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-  5 packages built successfully:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-- pantheon.elementary-greeter
-- pantheon.switchboard-plug-sound
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
+Near pkgs/applications/graphics/avocode/default.nix:73:3:
+```
+   |
+73 |   installPhase = ''
+   |   ^
+```
