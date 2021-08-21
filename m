@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] AWS AMI: Make the serial console access useful.
-Date: Sat, 21 Aug 2021 09:34:32 +0000
-Message-ID: <134981.rc693331491@nixpkgs.nixlore.dev>
-In-Reply-To: <134981.patch.c042c1a1f8bf@nixpkgs.nixlore.dev>
-References: <134981@nixpkgs.nixlore.dev> <134981.patch.c042c1a1f8bf@nixpkgs.nixlore.dev>
+Date: Sat, 21 Aug 2021 09:39:26 +0000
+Message-ID: <134981.rc693332029@nixpkgs.nixlore.dev>
+In-Reply-To: <134981.rc693331491@nixpkgs.nixlore.dev>
+References: <134981@nixpkgs.nixlore.dev> <134981.rc693331491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134981#discussion_r693331491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134981#discussion_r693332029
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    boot.loader.grub.extraConfig = ''
 > +      serial --unit=0 --speed=115200 --word=8 --parity=no --stop=1
 
-Lately I was wondering if we should make this the default for grub?
-It's quite useful for servers with IPMI too.
-cc @samueldr
+I would at least introduce a  `boot.loader.grub.serial.enable` option rather duplicating this everywhere.
