@@ -1,26 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux config: enable Landlock LSM
-Date: Sat, 21 Aug 2021 10:25:37 +0000
-Message-ID: <133618.rc693336899@nixpkgs.nixlore.dev>
-In-Reply-To: <133618.patch.a045864f59de@nixpkgs.nixlore.dev>
-References: <133618@nixpkgs.nixlore.dev> <133618.patch.a045864f59de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] staticjinja: 3.0.1 -> 4.1.0, pythonPackages.docopt-ng: init at 0.7.2
+Date: Sat, 21 Aug 2021 11:32:36 +0000
+Message-ID: <133635.rc693343382@nixpkgs.nixlore.dev>
+In-Reply-To: <133635.rc693334756@nixpkgs.nixlore.dev>
+References: <133635@nixpkgs.nixlore.dev> <133635.rc693334756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133618#discussion_r693336899
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133635#discussion_r693343382
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -443,6 +443,9 @@ let
->        SECURITY_SELINUX_BOOTPARAM_VALUE = whenOlder "5.1" (freeform "0"); # Disable SELinux by default
->        # Prevent processes from ptracing non-children processes
->        SECURITY_YAMA                    = option yes;
-> +      # The goal of Landlock is to enable to restrict ambient rights (e.g. global filesystem access) for a set of processes. this does not have any effect if a
-> +      # program does not support it
+> diff --git a/pkgs/development/python-modules/docopt-ng/default.nix b/pkgs/development/python-modules/docopt-ng/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  };
+> +
+> +  pythonImportsCheck = [ "docopt" ];
+> +  doCheck = false; # no tests in the package
+> +
+> +  meta = with lib; {
+> +    description = "More-magic command line arguments parser. Now with more maintenance!";
+> +    homepage = "https://github.com/bazaar-projects/docopt-ng";
 
-```suggestion
-      # The goal of Landlock is to enable to restrict ambient rights (e.g. global filesystem access) for a set of processes.
-      # This does not have any effect if a program does not support it
-```
+> `Now with more maintenance!`
+
+ironic :)
+
+done
