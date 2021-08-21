@@ -1,36 +1,55 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomachine-client: 7.4.1 -> 7.6.2
-Date: Sat, 21 Aug 2021 17:03:22 +0000
-Message-ID: <135090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomachine-client: 7.4.1 -> 7.6.2
+Date: Sat, 21 Aug 2021 17:03:23 +0000
+Message-ID: <135090.patch.73bae61cda32@nixpkgs.nixlore.dev>
+In-Reply-To: <135090@nixpkgs.nixlore.dev>
+References: <135090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135090/commits/73bae61cda32b0aa20fd844b45387b8a50de5e20
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update `nomachine-client` to the latest version.
-
-###### Things done
-- Tested manually by connecting to a remote machine
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135090
-base-commit: f6b27bd905fa0b642b8c6b39bd2f4f168c9d2727
+ pkgs/tools/admin/nomachine-client/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
+index 0daa65cc9804..be4bef1e1609 100644
+--- a/pkgs/tools/admin/nomachine-client/default.nix
++++ b/pkgs/tools/admin/nomachine-client/default.nix
+@@ -1,9 +1,9 @@
+ { lib, stdenv, file, fetchurl, makeWrapper,
+   autoPatchelfHook, jsoncpp, libpulseaudio }:
+ let
+-  versionMajor = "7.4";
+-  versionMinor = "1";
+-  versionBuild_x86_64 = "1";
++  versionMajor = "7.6";
++  versionMinor = "2";
++  versionBuild_x86_64 = "4";
+   versionBuild_i686 = "1";
+ in
+   stdenv.mkDerivation rec {
+@@ -14,12 +14,12 @@ in
+       if stdenv.hostPlatform.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz";
+-          sha256 = "1qir9ii0h5ali87mjzjl72dm1ky626d7y59jfpglakqxzqhjamdz";
++          sha256 = "1kkdf9dlp4j453blnwp1sds4r3h3fy863pvhdh466mrq3f10qca8";
+         }
+       else if stdenv.hostPlatform.system == "i686-linux" then
+         fetchurl {
+           url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz";
+-          sha256 = "1gxiysc09k3jz1pkkyfqgw2fygcnmrnskk6b9vn4fjnvsab4py60";
++          sha256 = "0h4c90hzhbg0qdb585bc9gry9cf9hd8r53m2jha4fdqhzd95ydln";
+         }
+       else
+         throw "NoMachine client is not supported on ${stdenv.hostPlatform.system}";
+@@ -90,4 +90,3 @@ in
+       platforms = [ "x86_64-linux" "i686-linux" ];
+     };
+   }
+-
