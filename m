@@ -1,35 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.trimesh: 3.9.20 -> 3.9.29
-Date: Sat, 21 Aug 2021 10:19:32 +0000
-Message-ID: <135058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.trimesh: 3.9.20 -> 3.9.29
+Date: Sat, 21 Aug 2021 10:19:33 +0000
+Message-ID: <135058.patch.a64bd658fb77@nixpkgs.nixlore.dev>
+In-Reply-To: <135058@nixpkgs.nixlore.dev>
+References: <135058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135058/commits/a64bd658fb775e747d4e1976d87da28f9607617b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.9.29
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135058
-base-commit: 8ea364404e8cba42304ce970319e3261efd16f99
+ .../development/python-modules/trimesh/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
+index e9b80d79794a..12179e6a60a7 100644
+--- a/pkgs/development/python-modules/trimesh/default.nix
++++ b/pkgs/development/python-modules/trimesh/default.nix
+@@ -1,12 +1,16 @@
+-{ lib, buildPythonPackage, fetchPypi, numpy }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, numpy
++}:
+ 
+ buildPythonPackage rec {
+   pname = "trimesh";
+-  version = "3.9.20";
++  version = "3.9.29";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "476173507224bd07febc94070d30e5d704f541b48cd2db4c3bc2fe562498e22c";
++    sha256 = "sha256-YEddrun9rLcWk2u3Tfus8W014bU4BKWXWOOhCW/jSlY=";
+   };
+ 
+   propagatedBuildInputs = [ numpy ];
+@@ -15,8 +19,10 @@ buildPythonPackage rec {
+   # optional dependencies
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "trimesh" ];
++
+   meta = with lib; {
+-    description = "Python library for loading and using triangular meshes.";
++    description = "Python library for loading and using triangular meshes";
+     homepage = "https://trimsh.org/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ gebner ];
