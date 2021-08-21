@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git error when running nix-prefetch-git on some repositories
-Date: Sat, 21 Aug 2021 02:55:02 +0000
-Message-ID: <113926.c903043404@nixpkgs.nixlore.dev>
-In-Reply-To: <113926@nixpkgs.nixlore.dev>
-References: <113926@nixpkgs.nixlore.dev>
+Subject: Re: mingwW64: rhash 1.4.0 derivation fails to install
+Date: Sat, 21 Aug 2021 02:55:09 +0000
+Message-ID: <113742.c903043421@nixpkgs.nixlore.dev>
+In-Reply-To: <113742@nixpkgs.nixlore.dev>
+References: <113742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113926#issuecomment-903043404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113742#issuecomment-903043421
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
