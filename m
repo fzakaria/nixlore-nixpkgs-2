@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Improve/fix "nix-prefetch-git --fetch-lfs"
-Date: Sat, 21 Aug 2021 17:50:21 +0000
-Message-ID: <134122.rc693382526@nixpkgs.nixlore.dev>
-In-Reply-To: <134122.patch.fcc16ac46558@nixpkgs.nixlore.dev>
-References: <134122@nixpkgs.nixlore.dev> <134122.patch.fcc16ac46558@nixpkgs.nixlore.dev>
+Date: Sat, 21 Aug 2021 17:56:56 +0000
+Message-ID: <134122.rc693383164@nixpkgs.nixlore.dev>
+In-Reply-To: <134122.rc693382474@nixpkgs.nixlore.dev>
+References: <134122@nixpkgs.nixlore.dev> <134122.rc693382474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134122#discussion_r693382526
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134122#discussion_r693383164
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,9 @@ Content-Transfer-Encoding: 8bit
 >      if [ -n "$fetchLFS" ]; then
 > -        HOME=$TMPDIR
 > +        tmpHomePath="$(mktemp -d "${TMPDIR:-/tmp}/nix-prefetch-git-tmp-home-XXXXXXXX")"
-> +        exit_handlers+=(remove_tmpHomePath)
 
-Can we execute the command directly?
+Hi @SuperSandro2000,
+
+>TMPDIR is always populated.
+
+I tested in NixOS and Ubuntu. It's not set there.
