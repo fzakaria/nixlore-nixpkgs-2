@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: 3.2.3 -> 3.2.3.1
-Date: Sat, 21 Aug 2021 18:59:45 +0000
-Message-ID: <135048.merged.1629572385@nixpkgs.nixlore.dev>
-In-Reply-To: <135048@nixpkgs.nixlore.dev>
-References: <135048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] AWS AMI: Make the serial console access useful.
+Date: Sat, 21 Aug 2021 19:11:55 +0000
+Message-ID: <134981.rc693390365@nixpkgs.nixlore.dev>
+In-Reply-To: <134981.rc693331491@nixpkgs.nixlore.dev>
+References: <134981@nixpkgs.nixlore.dev> <134981.rc693331491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135048
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134981#discussion_r693390365
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dc80389045dd62e3299fdcbac34e7f83beffd00.
+> diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+> @@ -63,7 +71,12 @@ in
+>      boot.loader.grub.extraPerEntryConfig = mkIf (!cfg.hvm) "root (hd0)";
+>      boot.loader.grub.efiSupport = cfg.efi;
+>      boot.loader.grub.efiInstallAsRemovable = cfg.efi;
+> -    boot.loader.timeout = 0;
+> +    boot.loader.timeout = 1;
+> +    boot.loader.grub.extraConfig = ''
+> +      serial --unit=0 --speed=115200 --word=8 --parity=no --stop=1
+
+Not sure about enabling by default, as I don't recall whether GRUB will forcibly print a problematic warning/error message like it does for some "non-error" cases.
+
+Though +1 for an option.
