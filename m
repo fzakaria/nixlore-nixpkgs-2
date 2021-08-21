@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cocoapods: 1.10.1 -> 1.10.2
-Date: Sat, 21 Aug 2021 00:24:10 +0000
-Message-ID: <134396.merged.1629505450@nixpkgs.nixlore.dev>
-In-Reply-To: <134396@nixpkgs.nixlore.dev>
-References: <134396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.graphql-engine: 2.0.5 -> 2.0.7
+Date: Sat, 21 Aug 2021 01:33:06 +0000
+Message-ID: <134404.r735454527@nixpkgs.nixlore.dev>
+In-Reply-To: <134404@nixpkgs.nixlore.dev>
+References: <134404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134396
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134404#pullrequestreview-735454527
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed73dee1169e18e6773b45d482ac5f0c2dc829b0.
+Approved.
+
+LGTM, both `haskell-graphql-engine` and `hasura-cli` build on my machine.  (Although because `hspec` is overridden, about half of Hackage needs to build!)
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
