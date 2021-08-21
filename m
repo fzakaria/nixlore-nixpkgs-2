@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.mcstatus: 6.4.0 -> 6.5.0
-Date: Sat, 21 Aug 2021 19:57:25 +0000
-Message-ID: <135103.merged.1629575845@nixpkgs.nixlore.dev>
-In-Reply-To: <135103@nixpkgs.nixlore.dev>
-References: <135103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bettercap: 2.31.1 -> 2.32.0
+Date: Sat, 21 Aug 2021 19:58:03 +0000
+Message-ID: <135101.r735518118@nixpkgs.nixlore.dev>
+In-Reply-To: <135101@nixpkgs.nixlore.dev>
+References: <135101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135103
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135101#pullrequestreview-735518118
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 894e04a23f063710085cc42786de5d45acac35ed.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
