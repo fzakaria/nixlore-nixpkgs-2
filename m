@@ -1,12 +1,12 @@
 From: "tekeri" <tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ofono: allow users to change configuration via /etc
-Date: Sat, 21 Aug 2021 07:40:01 +0000
-Message-ID: <134123.rc693320209@nixpkgs.nixlore.dev>
+Date: Sat, 21 Aug 2021 07:52:13 +0000
+Message-ID: <134123.rc693321445@nixpkgs.nixlore.dev>
 In-Reply-To: <134123.rc689055202@nixpkgs.nixlore.dev>
 References: <134123@nixpkgs.nixlore.dev> <134123.rc689055202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134123#discussion_r693320209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134123#discussion_r693321445
 X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  postPatch = "substituteInPlace Makefile.am --replace 'dist_conf_DATA += plugins/phonesim.conf' ''";
 
-@jtojnar I got it and it works. Thanks for giving the cleaner suggestion.
+pushed
