@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: ensure pre/post phase hooks are strings
-Date: Sat, 21 Aug 2021 12:49:30 +0000
-Message-ID: <134578.merged.1629550170@nixpkgs.nixlore.dev>
-In-Reply-To: <134578@nixpkgs.nixlore.dev>
-References: <134578@nixpkgs.nixlore.dev>
+Subject: Re: steam/proton: missing icd files for nvidia
+Date: Sat, 21 Aug 2021 18:10:59 +0000
+Message-ID: <134556.c903154892@nixpkgs.nixlore.dev>
+In-Reply-To: <134556@nixpkgs.nixlore.dev>
+References: <134556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134578
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134556#issuecomment-903154892
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2573f352e36ac5a5977a77b6a9329d86fe62ac3.
+It's not a complete duplicate, because the nvidia icd's only exist under `/run/opengl-driver/share/vulkan/icd.d`, so it's of no benefit that the mesa drivers are the ones that are listed
