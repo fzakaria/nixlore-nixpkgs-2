@@ -1,16 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] foomatic-db ppd files
-Date: Sat, 21 Aug 2021 10:56:31 +0000
-Message-ID: <133537.r735487467@nixpkgs.nixlore.dev>
-In-Reply-To: <133537@nixpkgs.nixlore.dev>
-References: <133537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.geomet: 0.2.1 -> 0.3.0
+Date: Sat, 21 Aug 2021 12:14:53 +0000
+Message-ID: <133432.c903107876@nixpkgs.nixlore.dev>
+In-Reply-To: <133432@nixpkgs.nixlore.dev>
+References: <133432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133537#pullrequestreview-735487467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133432#issuecomment-903107876
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You get the gist. I did not comment everything.
-Also we should probably remove the -v from most commands to make the build less noisy.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 133432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- python38Packages.cassandra-driver
+- python38Packages.geomet
+- python39Packages.cassandra-driver
+- python39Packages.geomet
