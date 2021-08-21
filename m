@@ -1,17 +1,15 @@
-From: "wwilson" <wwilson@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] source combinators: extend, trace, cutAt, focusAt and more
-Date: Wed, 18 Aug 2021 02:25:39 +0000
-Message-ID: <112083.c900763201@nixpkgs.nixlore.dev>
-In-Reply-To: <112083@nixpkgs.nixlore.dev>
-References: <112083@nixpkgs.nixlore.dev>
+Subject: Re: bootstrap-tools binaries crash on aarch64 with 64k page size
+Date: Sat, 21 Aug 2021 02:55:13 +0000
+Message-ID: <112086.c903043432@nixpkgs.nixlore.dev>
+In-Reply-To: <112086@nixpkgs.nixlore.dev>
+References: <112086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083#issuecomment-900763201
-X-GitHub-Login: wwilson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112086#issuecomment-903043432
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw that https://github.com/NixOS/nixpkgs/pull/124875 got merged! That’s great!!
-
-What are the steps to getting this one reviewed and merged as well?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
