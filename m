@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] home-assistant: 2021.8.7 -> 2021.8.8
-Date: Sat, 21 Aug 2021 08:06:51 +0000
-Message-ID: <134741.c903079590@nixpkgs.nixlore.dev>
+Date: Sat, 21 Aug 2021 08:07:20 +0000
+Message-ID: <134741.r735478031@nixpkgs.nixlore.dev>
 In-Reply-To: <134741@nixpkgs.nixlore.dev>
 References: <134741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134741#issuecomment-903079590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134741#pullrequestreview-735478031
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134741` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- home-assistant
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
