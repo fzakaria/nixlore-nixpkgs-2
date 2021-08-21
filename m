@@ -1,36 +1,49 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sphinx: drop imagemagick dependency
-Date: Sat, 21 Aug 2021 05:44:37 +0000
-Message-ID: <135031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinx: drop imagemagick dependency
+Date: Sat, 21 Aug 2021 05:44:38 +0000
+Message-ID: <135031.patch.406d8cbf6875@nixpkgs.nixlore.dev>
+In-Reply-To: <135031@nixpkgs.nixlore.dev>
+References: <135031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135031/commits/406d8cbf687514b2992bce0f3bec7ace6b29515a
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove rust from closure
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135031
-base-commit: f355e8a0605e95226005bf3cb383006e7c43c46c
+ pkgs/development/python-modules/sphinx/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index d37ccd3e4489..f4b5c60fb1e1 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -22,7 +22,6 @@
+ , sphinxcontrib-websupport
+ # check phase
+ , html5lib
+-, imagemagick
+ , pytestCheckHook
+ , typed-ast
+ }:
+@@ -61,7 +60,6 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    imagemagick
+     html5lib
+     pytestCheckHook
+   ] ++ lib.optionals (pythonOlder "3.8") [
+@@ -74,6 +72,10 @@ buildPythonPackage rec {
+     "test_defaults"
+     "test_defaults_json"
+     "test_latex_images"
++
++    # requires imagemagick (increases build closure size), doesn't
++    # test anything substantial
++    "test_ext_imgconverter"
+   ];
+ 
+   meta = with lib; {
