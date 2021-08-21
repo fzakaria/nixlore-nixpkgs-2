@@ -1,36 +1,32 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "Romanos Skiadas" <rom.skiad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: Improve awesome wm example
-Date: Sat, 21 Aug 2021 21:19:09 +0000
-Message-ID: <135117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: Improve awesome wm example
+Date: Sat, 21 Aug 2021 21:19:10 +0000
+Message-ID: <135117.patch.a41302fea6d6@nixpkgs.nixlore.dev>
+In-Reply-To: <135117@nixpkgs.nixlore.dev>
+References: <135117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135117/commits/a41302fea6d6393fe55d8ea7c6278637cca4d923
 X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 use a useful example instead of a package that doesn't seem to exist
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135117
-base-commit: 77506e4f258f1922148986a73a713006318e9fe9
+ nixos/modules/services/x11/window-managers/awesome.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/window-managers/awesome.nix b/nixos/modules/services/x11/window-managers/awesome.nix
+index 089e9f769f0a..37a14e34f57e 100644
+--- a/nixos/modules/services/x11/window-managers/awesome.nix
++++ b/nixos/modules/services/x11/window-managers/awesome.nix
+@@ -27,7 +27,7 @@ in
+         default = [];
+         type = types.listOf types.package;
+         description = "List of lua packages available for being used in the Awesome configuration.";
+-        example = literalExample "[ luaPackages.oocairo ]";
++        example = literalExample "[ pkgs.luaPackages.vicious ]";
+       };
+ 
+       package = mkOption {
