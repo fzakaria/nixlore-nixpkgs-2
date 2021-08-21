@@ -1,51 +1,47 @@
-From: "Antoine Martin" <antoine@alarsyo.net>
+From: "alarsyo" <alarsyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/wakeonwlan: add new service to release notes
-Date: Sat, 21 Aug 2021 10:47:03 +0000
-Message-ID: <135063.patch.1a84dfb92c34@nixpkgs.nixlore.dev>
-In-Reply-To: <135063@nixpkgs.nixlore.dev>
-References: <135063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wakeonwlan: init WoWLAN service
+Date: Sat, 21 Aug 2021 10:50:23 +0000
+Message-ID: <135063.rc693339267@nixpkgs.nixlore.dev>
+In-Reply-To: <135063.patch.82f480894b2c@nixpkgs.nixlore.dev>
+References: <135063@nixpkgs.nixlore.dev> <135063.patch.82f480894b2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135063/commits/1a84dfb92c346342f6ff0f1f2c734f4a18b6a2e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135063#discussion_r693339267
 X-GitHub-Login: alarsyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../doc/manual/from_md/release-notes/rl-2205.section.xml  | 8 ++++++++
- nixos/doc/manual/release-notes/rl-2205.section.md         | 2 ++
- 2 files changed, 10 insertions(+)
+> diff --git a/nixos/modules/services/networking/wakeonwlan.nix b/nixos/modules/services/networking/wakeonwlan.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +              "any"
+> +              "disconnect"
+> +              "eap-identity-request"
+> +              "gtk-rekey-failure"
+> +              "magic-packet"
+> +              "rfkill-release"
+> +            ]);
+> +            description = "Wake-On-WiFiLan methods for this interface.";
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 13089b1f8668..142e3f9e1aa6 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -272,6 +272,14 @@
-           <link linkend="opt-services.tetrd.enable">services.tetrd</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <literal>wakeonwlan</literal>, a service to enable Wake on
-+          Wireless LAN similar to the <literal>wakeonlan</literal>
-+          service for ethernet Wake on LAN. Available as
-+          <link linkend="opt-services.wakeonwlan.interfaces">services.wakeonwlan</link>.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <link xlink:href="https://github.com/mbrubeck/agate">agate</link>,
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index e5960e0794eb..c270e1d24e87 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -79,6 +79,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - [tetrd](https://tetrd.app), share your internet connection from your device to your PC and vice versa through a USB cable. Available at [services.tetrd](#opt-services.tetrd.enable).
- 
-+- `wakeonwlan`, a service to enable Wake on Wireless LAN similar to the `wakeonlan` service for ethernet Wake on LAN. Available as [services.wakeonwlan](#opt-services.wakeonwlan.interfaces).
-+
- - [agate](https://github.com/mbrubeck/agate), a very simple server for the Gemini hypertext protocol. Available as [services.agate](options.html#opt-services.agate.enable).
- 
- - [ArchiSteamFarm](https://github.com/JustArchiNET/ArchiSteamFarm), a C# application with primary purpose of idling Steam cards from multiple accounts simultaneously. Available as [services.archisteamfarm](options.html#opt-services.archisteamfarm.enable).
+Note that `iw` supports more methods, I've only added methods that do not need additional parameters :
+```
+phy <phyname> wowlan enable [any] [disconnect] [magic-packet] [gtk-rekey-failure] [eap-identity-request] [4way-handshake] [rfkill-release] [net-detect [interval <in_msecs> | scan_plans [<interval_secs:iterations>*] <interval_secs>] [delay <in_secs>] [freqs <freq>+] [matches [ssid <ssid>]+]] [active [ssid <ssid>]+|passive] [randomise[=<addr>/<mask>]]] [tcp <config-file>] [patterns [offset1+]<pattern1> ...]
+		Enable WoWLAN with the given triggers.
+		Each pattern is given as a bytestring with '-' in places where any byte
+		may be present, e.g. 00:11:22:-:44 will match 00:11:22:33:44 and
+		00:11:22:33:ff:44 etc.
+		Offset and pattern should be separated by '+', e.g. 18+43:34:00:12 will match '43:34:00:12' after 18 bytes of offset in Rx packet.
+		
+		The TCP configuration file contains:
+		  source=ip[:port]
+		  dest=ip:port@mac
+		  data=<hex data packet>
+		  data.interval=seconds
+		  [wake=<hex packet with masked out bytes indicated by '-'>]
+		  [data.seq=len,offset[,start]]
+		  [data.tok=len,offset,<token stream>]
+		
+		Net-detect configuration example:
+		 iw phy0 wowlan enable net-detect interval 5000 delay 30 freqs 2412 2422 matches ssid foo ssid bar
+```
