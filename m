@@ -1,36 +1,52 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-c: unvendor curl dependency
-Date: Sat, 21 Aug 2021 05:19:11 +0000
-Message-ID: <135030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-c: unvendor curl dependency
+Date: Sat, 21 Aug 2021 05:19:12 +0000
+Message-ID: <135030.patch.b63dc5dfa86b@nixpkgs.nixlore.dev>
+In-Reply-To: <135030@nixpkgs.nixlore.dev>
+References: <135030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135030/commits/b63dc5dfa86bfad0739db8f67632bcc74465ced1
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allows to avoid issues like #131969 by leveraging curl that works
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135030
-base-commit: 1bf55a993f8eb1f9c05181ac87d20591da939b2a
+ pkgs/development/tools/rust/cargo-c/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-c/default.nix b/pkgs/development/tools/rust/cargo-c/default.nix
+index 71394c098907..9ff40a420314 100644
+--- a/pkgs/development/tools/rust/cargo-c/default.nix
++++ b/pkgs/development/tools/rust/cargo-c/default.nix
+@@ -1,5 +1,5 @@
+ { rustPlatform, stdenv, lib, fetchFromGitHub, fetchurl
+-, pkg-config, openssl
++, pkg-config, curl, openssl
+ , CoreFoundation, libiconv, Security
+ }:
+ 
+@@ -30,10 +30,20 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "0b952xkg0l31laqlhsv3cqdag7v15k9na6xr6q9y8xwy1fjh9gzv";
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl ]
++  nativeBuildInputs = [ pkg-config (lib.getDev curl) ];
++  buildInputs = [ openssl curl ]
+   ++ lib.optionals stdenv.isDarwin [ CoreFoundation libiconv Security ];
+ 
++  # Ensure that we are avoiding build of the curl vendored in curl-sys
++  doInstallCheck = stdenv.hostPlatform.libc == "glibc";
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    ldd "$out/bin/cargo-cbuild" | grep libcurl.so
++
++    runHook postInstallCheck
++  '';
++
+   meta = with lib; {
+     description = "A cargo subcommand to build and install C-ABI compatibile dynamic and static libraries";
+     longDescription = ''
