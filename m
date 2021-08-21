@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dosage: 2018.04.08 -> 2.17
-Date: Sat, 21 Aug 2021 13:04:25 +0000
-Message-ID: <132535.merged.1629551065@nixpkgs.nixlore.dev>
-In-Reply-To: <132535@nixpkgs.nixlore.dev>
-References: <132535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydroxide: 0.2.19 -> 0.2.20
+Date: Sat, 21 Aug 2021 13:34:45 +0000
+Message-ID: <132221.c903117312@nixpkgs.nixlore.dev>
+In-Reply-To: <132221@nixpkgs.nixlore.dev>
+References: <132221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132535
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132221#issuecomment-903117312
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c654ddbc062083cb37a7e8ea251b4d434405972.
+This is another patch version bump, should this be backported like the [previous bump](https://github.com/NixOS/nixpkgs/pull/131209)? 21.05 still has 0.2.19.
