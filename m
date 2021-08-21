@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cloudsplaining: init at 0.4.5, python3Packages.policy-sentry: init at 0.11.16
-Date: Sat, 21 Aug 2021 10:12:28 +0000
-Message-ID: <134893.merged.1629540748@nixpkgs.nixlore.dev>
-In-Reply-To: <134893@nixpkgs.nixlore.dev>
-References: <134893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydmd: init at 0.3.3
+Date: Sat, 21 Aug 2021 10:18:47 +0000
+Message-ID: <135055.c903095033@nixpkgs.nixlore.dev>
+In-Reply-To: <135055@nixpkgs.nixlore.dev>
+References: <135055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134893
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135055#issuecomment-903095033
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 108abf5c8af23e59e757cd9d3a248bf3e47415cd.
+Result of `nixpkgs-review pr 135055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.pydmd
+- python39Packages.pydmd
