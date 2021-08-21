@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "etircopyh" <etircopyh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.twisted: 20.3.0 -> 21.7.0
-Date: Sat, 21 Aug 2021 17:54:43 +0000
-Message-ID: <132900.r735511723@nixpkgs.nixlore.dev>
-In-Reply-To: <132900@nixpkgs.nixlore.dev>
-References: <132900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [DRAFT] librewolf: init at 90.0.2
+Date: Sat, 21 Aug 2021 18:14:46 +0000
+Message-ID: <132992.c903155362@nixpkgs.nixlore.dev>
+In-Reply-To: <132992@nixpkgs.nixlore.dev>
+References: <132992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132900#pullrequestreview-735511723
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132992#issuecomment-903155362
+X-GitHub-Login: etircopyh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I just noticed that we can't use python3Packages as inputs anywhere in python-modules.
+I'd personally rather use firedragon. It seems to have more reasonable defaults. Surprised it hasn't been added to nixpkgs yet.
