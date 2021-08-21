@@ -1,41 +1,91 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/ceph: Add MDS/CephFS test scenario
-Date: Sat, 21 Aug 2021 12:10:53 +0000
-Message-ID: <135073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/ceph: Add MDS/CephFS test scenario
+Date: Sat, 21 Aug 2021 12:10:54 +0000
+Message-ID: <135073.patch.a5eed3466b53@nixpkgs.nixlore.dev>
+In-Reply-To: <135073@nixpkgs.nixlore.dev>
+References: <135073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135073/commits/a5eed3466b5345da0fed65c105767850390381e4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm trying to get CephFS working, but as soon as I add an MDS and a Ceph filesystem the health of the cluster goes to WARN, because the MDS restarts all the time.
-
-On top of that I think we need might need to define `mon.N` sections in `ceph.conf` (like so https://github.com/ceph/ceph/blob/3a3fef13d0fbeac87f8658c14c2945411475cdbd/src/sample.ceph.conf#L230-L240) for the MDS to find one.
-```
-monA # [    6.990658] ceph-mds[871]: 2021-08-21T12:04:48.049+0000 7f3a068cd640 -1 monclient(hunting): handle_auth_bad_method server allowed_methods [2] but i only support [2]
-monA # [    6.994386] ceph-mds[871]: failed to fetch mon config (--no-mon-config to skip)
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135073
-base-commit: 899475a8a3cb18ea9f144189daaebd52d0fe501c
+ nixos/tests/ceph-multi-node.nix | 48 +++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+
+diff --git a/nixos/tests/ceph-multi-node.nix b/nixos/tests/ceph-multi-node.nix
+index 33736e27b984..84dfd276fd76 100644
+--- a/nixos/tests/ceph-multi-node.nix
++++ b/nixos/tests/ceph-multi-node.nix
+@@ -68,6 +68,10 @@ let
+     };
+   };
+   cephConfigMonA = generateCephConfig { daemonConfig = {
++    mds = {
++      enable = true;
++      daemons = [ cfg.monA.name ];
++    };
+     mon = {
+       enable = true;
+       daemons = [ cfg.monA.name ];
+@@ -198,6 +202,40 @@ let
+         "ceph osd pool delete multi-node-other-test multi-node-other-test --yes-i-really-really-mean-it",
+     )
+ 
++    # Add a metadata service according to https://docs.ceph.com/en/latest/cephfs/add-remove-mds/
++    monA.succeed(
++        "mkdir -p /var/lib/ceph/mds/ceph-${cfg.monA.name}",
++        "ceph auth get-or-create mds.${cfg.monA.name} mon 'profile mds' mgr 'profile mds' mds 'allow *' osd 'allow *' > /var/lib/ceph/mds/ceph-${cfg.monA.name}/keyring",
++        "chown -R ceph:ceph /var/lib/ceph/mds",
++        # Run ceph-mds once to connect it to a mon, otherwise it errors out. Are we missing [mon.N] sections in ceph.conf?
++        #   ceph-mds[881]: failed to fetch mon config (--no-mon-config to skip)
++        #"ceph-mds --cluster ceph -i ${cfg.monA.name} -m ${cfg.monA.ip}:6789",
++        "systemctl start ceph-mds.target",
++    )
++    monA.wait_for_unit("ceph-mds-${cfg.monA.name}.service")
++    monA.wait_until_succeeds("ceph mds stat | grep 'up:standby'")
++
++    # Create a Ceph filesystem according to https://docs.ceph.com/en/latest/cephfs/createfs/
++    monA.succeed(
++        "ceph osd pool create cephfs_data",
++        "ceph osd pool create cephfs_metadata",
++        "ceph fs new cephfs cephfs_metadata cephfs_data",
++    )
++    monA.wait_until_succeeds("ceph mds stat | grep 'up:active'")
++    monA.wait_until_succeeds("ceph -s | grep 'mds: 1/1'")
++    monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
++
++    # Mount the Ceph filesystem
++    monA.succeed(
++        "ceph auth get-or-create client.cephfs mon 'allow r' osd 'allow *' mds 'allow rwps path=/' > /etc/ceph/ceph.client.cephfs.keyring",
++        "mkdir /cephfs",
++        "mount.ceph :/ /cephfs -o name=cephfs",
++        "mount | grep -q cephfs",
++        "cp /etc/machine-id /cephfs/machine-id",
++    )
++
++    monA.log(monA.execute("mount | grep ceph")[0])
++
+     # Shut down ceph on all machines in a very unpolite way
+     monA.crash()
+     osd0.crash()
+@@ -216,6 +254,16 @@ let
+     monA.wait_until_succeeds("ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in'")
+     monA.wait_until_succeeds("ceph -s | grep 'mgr: ${cfg.monA.name}(active,'")
+     monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
++
++    monA.wait_for_unit("ceph-mds-${cfg.monA.name}.service")
++    monA.wait_until_succeeds("ceph -s | grep 'mds: 1/1'")
++
++    # Mount the Ceph filesystem and verify the machine-id
++    monA.succeed(
++        "mount.ceph :/ /cephfs -o name=cephfs",
++        "diff /etc/machine-id /cephfs/machine-id",
++    )
++
+   '';
+ in {
+   name = "basic-multi-node-ceph-cluster";
