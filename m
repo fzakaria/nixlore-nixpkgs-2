@@ -1,15 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam/proton: missing icd files for nvidia
-Date: Sat, 21 Aug 2021 18:10:59 +0000
-Message-ID: <134556.c903154892@nixpkgs.nixlore.dev>
-In-Reply-To: <134556@nixpkgs.nixlore.dev>
-References: <134556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] candle: write user settings to ~/.config/candle, not ${candle}/bin
+Date: Sat, 21 Aug 2021 18:53:39 +0000
+Message-ID: <134605.rc693388569@nixpkgs.nixlore.dev>
+In-Reply-To: <134605.patch.ba16639fa7e4@nixpkgs.nixlore.dev>
+References: <134605@nixpkgs.nixlore.dev> <134605.patch.ba16639fa7e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134556#issuecomment-903154892
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134605#discussion_r693388569
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not a complete duplicate, because the nvidia icd's only exist under `/run/opengl-driver/share/vulkan/icd.d`, so it's of no benefit that the mesa drivers are the ones that are listed
+> diff --git a/pkgs/applications/misc/candle/default.nix b/pkgs/applications/misc/candle/default.nix
+> @@ -24,9 +26,10 @@ mkDerivation rec {
+>    buildInputs = [ qtbase qtserialport ];
+>  
+>    meta = with lib; {
+> -    description = "GRBL controller application with G-Code visualizer written in Qt";
+> +    description =
+> +      "GRBL controller application with G-Code visualizer written in Qt";
+
+```suggestion
+    description = "GRBL controller application with G-Code visualizer written in Qt";
+```
