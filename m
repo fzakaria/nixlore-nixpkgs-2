@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.28.105 -> 1.28.106
-Date: Sat, 21 Aug 2021 19:44:57 +0000
-Message-ID: <135105.patch.0d9847b96f26@nixpkgs.nixlore.dev>
-In-Reply-To: <135105@nixpkgs.nixlore.dev>
-References: <135105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-socket: 0.3.3 -> 0.4.0
+Date: Sat, 21 Aug 2021 19:56:23 +0000
+Message-ID: <135106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135105/commits/0d9847b96f26a49255f59a08bd08f72f913f3f13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135106
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.4.0
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 924b9a7fb827..fe7cfb6c7b36 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -90,11 +90,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.28.105";
-+  version = "1.28.106";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "1E2KWG5vHYBuph6Pv9J6FBOsUpegx4Ix/H99ZQ/x4zI=";
-+    sha256 = "gr8d5Dh6ZHb2kThVOA61BoGo64MB77qF7ualUY2RRq0=";
-   };
- 
-   dontConfigure = true;
+Change log: https://github.com/miketheman/pytest-socket/releases/tag/0.4.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135106
+base-commit: ecd21f06bde1d263e28e187ef2798c9055de72d6
