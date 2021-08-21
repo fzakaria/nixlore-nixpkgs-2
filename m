@@ -1,32 +1,29 @@
-From: "0xACE" <0xACE@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-rebuild switch silently fails when out of RAM
-Date: Sat, 21 Aug 2021 06:45:13 +0000
-Message-ID: <135033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sagemaker: 2.46.0 -> 2.54.0
+Date: Sat, 21 Aug 2021 06:48:21 +0000
+Message-ID: <134863.c903070383@nixpkgs.nixlore.dev>
+In-Reply-To: <134863@nixpkgs.nixlore.dev>
+References: <134863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135033
-X-GitHub-Login: 0xACE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134863#issuecomment-903070383
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running on a low RAM machine (e.g. 1GB RAM)
-```
-# nix-rebuild switch
-```
-The program may silently die leaving the user to believe the operation finished correctly.
+Result of `nixpkgs-review pr 134863` at 45027134 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This problem was difficult to debug as I believed the `nix-rebuild switch` was running as expected.
+  2 packages built successfully:
 
-I would recommend there is a message or something that indicates failure. As the current method of detection is `sudo dmesg`
+- python38Packages.sagemaker
+- python39Packages.sagemaker
 
-It seems like RAM usage is a problem in more than one place:
-```
-$ command time -v nix-instantiate '<nixpkgs/nixos>' -A system
-...
-Maximum resident set size (kbytes): 1126000
-...
-```
+--------
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/135033
+Result of `nixpkgs-review pr 134863` at 45027134 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.sagemaker
+- python39Packages.sagemaker
