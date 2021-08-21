@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-fastly-exporter: init at v6.1.0
-Date: Sat, 21 Aug 2021 12:39:36 +0000
-Message-ID: <133726.rc693349882@nixpkgs.nixlore.dev>
+Date: Sat, 21 Aug 2021 12:39:48 +0000
+Message-ID: <133726.rc693349913@nixpkgs.nixlore.dev>
 In-Reply-To: <133726.patch.2f669293bfb9@nixpkgs.nixlore.dev>
 References: <133726@nixpkgs.nixlore.dev> <133726.patch.2f669293bfb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133726#discussion_r693349882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133726#discussion_r693349913
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/monitoring/prometheus/fastly-exporter.nix b/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
 > @@ -0,0 +1,22 @@
 > [...]
-> +    owner = "peterbourgon";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "0my0pcxix5rk73m5ciz513nwmjcm7vjs6r8wg3vddm0xixv7zq94";
-> +  };
 > +
 > +  vendorSha256 = "1w9asky8h8l5gc0c6cv89m38qw50hyhma8qbsw3zirplhk9mb3r2";
 > +  meta = with lib; {
+> +    description = "Prometheus exporter for the Fastly Real-time Analytics API";
+> +    homepage = "https://github.com/peterbourgon/fastly-exporter";
+> +    license = licenses.asl20;
+> +    maintainers = [ teams.deshaw.members ];
+> +    platforms = platforms.unix;
 
 ```suggestion
-  vendorSha256 = "1w9asky8h8l5gc0c6cv89m38qw50hyhma8qbsw3zirplhk9mb3r2";
-
-  meta = with lib; {
 ```
