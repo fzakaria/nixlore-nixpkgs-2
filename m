@@ -1,34 +1,38 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tut: 0.0.26 -> 0.0.27
-Date: Sat, 21 Aug 2021 03:36:41 +0000
-Message-ID: <135028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tut: 0.0.26 -> 0.0.27
+Date: Sat, 21 Aug 2021 03:36:42 +0000
+Message-ID: <135028.patch.21e4e62d2918@nixpkgs.nixlore.dev>
+In-Reply-To: <135028@nixpkgs.nixlore.dev>
+References: <135028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135028/commits/21e4e62d29184b6559da032203e7142dcbe2564e
 X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135028
-base-commit: 121acc3649597cccc88be8375816e2b326e99807
+ pkgs/applications/misc/tut/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/tut/default.nix b/pkgs/applications/misc/tut/default.nix
+index 2e811fa8843b..f3e74fdbe942 100644
+--- a/pkgs/applications/misc/tut/default.nix
++++ b/pkgs/applications/misc/tut/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "tut";
+-  version = "0.0.26";
++  version = "0.0.27";
+ 
+   src = fetchFromGitHub {
+     owner = "RasmusLindroth";
+     repo = pname;
+     rev = version;
+-    sha256 = "1d4n55p9hl4c8i2yz3gq3r7kma7j32pr976dhd7xdwhxadvn3aal";
++    sha256 = "sha256-P5tIu6cmh37haWJodBGmzgE8f0QUTwIQes9AuiaVSxU=";
+   };
+ 
+   vendorSha256 = "1zmwfgl1mayqcqk93368l94d6yah1qb0x11vf9b2x7zbzxzfshg9";
