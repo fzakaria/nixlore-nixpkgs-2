@@ -1,53 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beets: unstable-2021-05-13 -> 1.5.0
-Date: Sat, 21 Aug 2021 11:02:49 +0000
-Message-ID: <135064.patch.1735c18f8872@nixpkgs.nixlore.dev>
-In-Reply-To: <135064@nixpkgs.nixlore.dev>
-References: <135064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Remove xrelkd as maintainer from `Ethereum`-related packages
+Date: Sat, 21 Aug 2021 11:04:04 +0000
+Message-ID: <135065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135064/commits/1735c18f88722b97a77ec47575e99a5d5e33d4a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135065
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove updateScript.
----
- pkgs/tools/audio/beets/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+Sorry, I have no time to maintain `Ethereum`-related packages!
 
-diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-index 059174ae0a27..94f97e29af2f 100644
---- a/pkgs/tools/audio/beets/default.nix
-+++ b/pkgs/tools/audio/beets/default.nix
-@@ -100,18 +100,13 @@ let
- 
- in pythonPackages.buildPythonApplication rec {
-   pname = "beets";
--  # While there is a stable version, 1.4.9, it is more than 1000 commits behind
--  # master and lacks many bug fixes and improvements[1]. Also important,
--  # unstable does not require bs1770gain[2].
--  # [1]: https://discourse.beets.io/t/forming-a-beets-core-team/639
--  # [2]: https://github.com/NixOS/nixpkgs/pull/90504
--  version = "unstable-2021-05-13";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "beetbox";
-     repo = "beets";
--    rev = "1faa41f8c558d3f4415e5e48cf4513d50b466d34";
--    sha256 = "sha256-P0bV7WNqCYe9+3lqnFmAoRlb2asdsBUjzRMc24RngpU=";
-+    rev = "v${version}";
-+    sha256 = "sha256-yQMCJUwpjDDhPffBS6LUq6z4iT1VyFQE0R27XEbYXbY=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -266,7 +261,6 @@ in pythonPackages.buildPythonApplication rec {
-   passthru = {
-     # FIXME: remove in favor of pkgs.beetsExternalPlugins
-     externalPlugins = beetsExternalPlugins;
--    updateScript = unstableGitUpdater { url = "https://github.com/beetbox/beets"; };
-   };
- 
-   meta = with lib; {
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135065
+base-commit: 09d4d489a9f1eeb6acef3e928b7e963f88d9f7fe
