@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aria: 1.35.0 -> 1.36.0
-Date: Sat, 21 Aug 2021 10:40:57 +0000
-Message-ID: <135061.patch.d4cc8e3296f6@nixpkgs.nixlore.dev>
-In-Reply-To: <135061@nixpkgs.nixlore.dev>
-References: <135061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.libXft: 2.3.3 -> 2.3.4
+Date: Sat, 21 Aug 2021 10:42:27 +0000
+Message-ID: <135062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135061/commits/d4cc8e3296f692e22387f496087d8c8c345681d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135062
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/aria2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The colour emoji library patch seems to have been split into multiple different commits.  I don't have working colour emoji on my system at the best of times, so I'd appreciate it if somebody who did could test that `st` can render colour emoji with this patch.
 
-diff --git a/pkgs/tools/networking/aria2/default.nix b/pkgs/tools/networking/aria2/default.nix
-index 7e4f06302f2e..db239e034f51 100644
---- a/pkgs/tools/networking/aria2/default.nix
-+++ b/pkgs/tools/networking/aria2/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aria2";
--  version = "1.35.0";
-+  version = "1.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "aria2";
-     repo = "aria2";
-     rev = "release-${version}";
--    sha256 = "195r3711ly3drf9jkygwdc2m7q99hiqlfrig3ip1127b837gzsf9";
-+    sha256 = "sha256-ErjFfSJDIgZq0qy0Zn5uZ9bZS2AtJq4FuBVuUuQgPTI=";
-   };
- 
-   nativeBuildInputs = [ pkg-config autoreconfHook sphinx ];
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135062
+base-commit: 70f18928afb729dc705cdd07ae7fa5711bc3d49e
