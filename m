@@ -1,36 +1,39 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/37] mate.mate-utils: 1.24.0 -> 1.26.0
-Date: Sat, 21 Aug 2021 16:00:59 +0000
-Message-ID: <135084.patch.34571ab29f28@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/37] mate.mozo: 1.24.1 -> 1.26.0
+Date: Sat, 21 Aug 2021 16:01:00 +0000
+Message-ID: <135084.patch.ed62d5100a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <135084@nixpkgs.nixlore.dev>
 References: <135084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135084/commits/34571ab29f2865eb24a5c25bdf5e7eab43f1ccf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135084/commits/ed62d5100a3b6d3f7db5f37a30717a9423bb3779
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-utils/default.nix | 4 ++--
+ pkgs/desktops/mate/mozo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-utils/default.nix b/pkgs/desktops/mate/mate-utils/default.nix
-index 0b7b181bd576..6801368dc43c 100644
---- a/pkgs/desktops/mate/mate-utils/default.nix
-+++ b/pkgs/desktops/mate/mate-utils/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/desktops/mate/mozo/default.nix b/pkgs/desktops/mate/mozo/default.nix
+index 4122e8231654..037989083bc3 100644
+--- a/pkgs/desktops/mate/mozo/default.nix
++++ b/pkgs/desktops/mate/mozo/default.nix
+@@ -2,14 +2,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "mate-utils";
--  version = "1.24.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "mozo";
+-  version = "1.24.1";
 +  version = "1.26.0";
+ 
+   format = "other";
+   doCheck = false;
  
    src = fetchurl {
      url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1b16n1628gcsym5mph6lr9x5xm4rgkxsa8xwr2wlx8g2gw2775i1";
-+    sha256 = "0bkqj8qwwml9xyvb680yy06lv3dzwkv89yrzz5jamvz88ar6m9bw";
+-    sha256 = "14ps43gdh1sfvq49yhl58gxq3rc0d25i2d7r4ghlzf07ssxl53b0";
++    sha256 = "1hnxqdk69g7j809k6picgq8y626hnyznlzxd0pi743gshpwwnhj6";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ pkg-config gettext gobject-introspection wrapGAppsHook ];
