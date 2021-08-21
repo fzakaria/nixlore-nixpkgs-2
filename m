@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libertinus: 6.9 -> 7.040
-Date: Sat, 21 Aug 2021 12:52:10 +0000
-Message-ID: <132297.merged.1629550330@nixpkgs.nixlore.dev>
-In-Reply-To: <132297@nixpkgs.nixlore.dev>
-References: <132297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dosage: 2018.04.08 -> 2.17
+Date: Sat, 21 Aug 2021 13:04:25 +0000
+Message-ID: <132535.merged.1629551065@nixpkgs.nixlore.dev>
+In-Reply-To: <132535@nixpkgs.nixlore.dev>
+References: <132535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132535
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d34322fe83d7715bfc5eec424524cd925c4408ee.
+Merged into master as 4c654ddbc062083cb37a7e8ea251b4d434405972.
