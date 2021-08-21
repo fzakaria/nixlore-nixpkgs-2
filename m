@@ -1,27 +1,32 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-shell: 40.3 -> 40.4
-Date: Sat, 21 Aug 2021 12:47:36 +0000
-Message-ID: <134960.r735493681@nixpkgs.nixlore.dev>
-In-Reply-To: <134960@nixpkgs.nixlore.dev>
-References: <134960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydmd: init at 0.3.3
+Date: Sat, 21 Aug 2021 12:55:00 +0000
+Message-ID: <135055.c903112598@nixpkgs.nixlore.dev>
+In-Reply-To: <135055@nixpkgs.nixlore.dev>
+References: <135055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134960#pullrequestreview-735493681
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135055#issuecomment-903112598
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream diff looks good to me, not tested with the change yet.
+Result of `nixpkgs-review pr 135055` at 3dbd616b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/40.3...40.4
-- https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/40.4/NEWS
+  2 packages failed to build:
 
-> * Don't include hidden search results in keynav [Florian; [#4470](https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/4470)]
-> * Always take workarea into account when allocating workspaces [Marco; [!1892](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1892)]
-> * Add focus indication for switches [vanadiae; [!1920](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1920)]
-> * Fix glitch when dragging window preview in overview [Sebastian; [!1847](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1847)]
-> * workspace: Handle skip-taskbar changes  [Daniel; [!1925](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1925)]
-> * screenShield: Fix suspend inhibitor accounting [Sebastian; [!1927](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1927)]
-> * Fixed crash [Florian; [!1935](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1935)]
-> * Misc. bug fixes and cleanups [Florian, Sebastian; [!1921](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1921), [!1926](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1926), [!1932](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1932), [!1938](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1938), [!1945](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1945), [!1950](https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1950)]
+- python38Packages.pydmd <https://gist.github.com/e75399a9ffdc8b853628c0fd741cf0ab>
+- python39Packages.pydmd <https://gist.github.com/b33a91d7d24374f00e38590bd3b40cad>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 135055` at 02753974 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pydmd
+- python39Packages.pydmd
