@@ -1,35 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dpkt: add pythonImportsCheck
-Date: Sat, 21 Aug 2021 09:31:42 +0000
-Message-ID: <135050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dpkt: add pythonImportsCheck
+Date: Sat, 21 Aug 2021 09:31:43 +0000
+Message-ID: <135050.patch.3316342ced45@nixpkgs.nixlore.dev>
+In-Reply-To: <135050@nixpkgs.nixlore.dev>
+References: <135050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135050/commits/3316342ced4515e7c9e2b83d626c95778ff28c39
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add `pythonImportsCheck`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135050
-base-commit: 0ee9ae4986d670e4b11498e673a2aafc03aed78c
+ pkgs/development/python-modules/dpkt/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/dpkt/default.nix b/pkgs/development/python-modules/dpkt/default.nix
+index a64ed8e2dc40..74817e60cbcf 100644
+--- a/pkgs/development/python-modules/dpkt/default.nix
++++ b/pkgs/development/python-modules/dpkt/default.nix
+@@ -1,4 +1,7 @@
+-{ lib, fetchPypi, buildPythonPackage }:
++{ lib
++, fetchPypi
++, buildPythonPackage
++}:
+ 
+ buildPythonPackage rec {
+   pname = "dpkt";
+@@ -9,6 +12,11 @@ buildPythonPackage rec {
+     sha256 = "74899d557ec4e337db29cecc80548b23a1205384d30ee407397cfb9ab178e3d4";
+   };
+ 
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "dpkt" ];
++
+   meta = with lib; {
+     description = "Fast, simple packet creation / parsing, with definitions for the basic TCP/IP protocols";
+     homepage = "https://github.com/kbandla/dpkt";
