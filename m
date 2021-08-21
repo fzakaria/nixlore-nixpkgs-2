@@ -1,15 +1,493 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] battop: init a version 0.2.4
-Date: Sat, 21 Aug 2021 13:24:05 +0000
-Message-ID: <133012.merged.1629552245@nixpkgs.nixlore.dev>
-In-Reply-To: <133012@nixpkgs.nixlore.dev>
-References: <133012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.twisted: 20.3.0 -> 21.7.0
+Date: Sat, 21 Aug 2021 15:44:21 +0000
+Message-ID: <132900.c903135323@nixpkgs.nixlore.dev>
+In-Reply-To: <132900@nixpkgs.nixlore.dev>
+References: <132900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132900#issuecomment-903135323
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d14e627987b9b0f0749d418b0d8761e489baa1c2.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 132900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+17 packages marked as broken and skipped:
+
+- pypi2nix
+- python38Packages.optuna
+- python38Packages.pathy
+- python38Packages.pymatgen-lammps
+- python38Packages.skein
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.textacy
+- python39Packages.optuna
+- python39Packages.pathy
+- python39Packages.pymatgen-lammps
+- python39Packages.skein
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- thrift-0_10
+- tribler
+
+  27 packages failed to build and already failed to build on hydra master:
+
+- apache-airflow: log was empty
+- cq-editor: log was empty
+- paperless-ng: log was empty
+- python38Packages.apache-airflow: log was empty
+- python38Packages.carbon: log was empty
+- python38Packages.datashader: log was empty
+- python38Packages.graphite-web: log was empty
+- python38Packages.ipydatawidgets: log was empty
+- python38Packages.jupyterlab-git: log was empty
+- python38Packages.nbdime: log was empty
+- python38Packages.robotframework-selenium2library: log was empty
+- python38Packages.robotframework-seleniumlibrary: log was empty
+- python38Packages.robotframework-tools: log was empty
+- python38Packages.tokenizers: log was empty
+- python38Packages.transformers: log was empty
+- python39Packages.apache-airflow: log was empty
+- python39Packages.carbon: log was empty
+- python39Packages.graphite-web: log was empty
+- python39Packages.ipydatawidgets: log was empty
+- python39Packages.jupyterlab-git: log was empty
+- python39Packages.nbdime: log was empty
+- python39Packages.robotframework-selenium2library: log was empty
+- python39Packages.robotframework-seleniumlibrary: log was empty
+- python39Packages.robotframework-tools: log was empty
+- python39Packages.tokenizers: log was empty
+- python39Packages.transformers: log was empty
+- theharvester: log was empty
+
+423 packages built:
+
+- alot (python39Packages.alot)
+- anki
+- ankisyncd
+- ansible (ansible_2_11 ,python39Packages.ansible-core)
+- ansible-lint (python39Packages.ansible-lint)
+- ansible_2_10 (python39Packages.ansible-base)
+- apio
+- arion
+- arrow-cpp
+- aws-sam-cli
+- awscli2
+- blocksat-cli (python39Packages.blocksat-cli)
+- borgmatic
+- buildbot (python39Packages.buildbot)
+- buildbot-full (python39Packages.buildbot-full)
+- buildbot-ui (python39Packages.buildbot-ui)
+- buildbot-worker (python39Packages.buildbot-worker)
+- bump2version
+- check-esxi-hardware
+- cloud-custodian
+- cloud-init
+- cyclonedx-python
+- deeptools
+- deluge (deluge-2_x)
+- docker-compose
+- dt-schema
+- expliot
+- flexget
+- giara
+- gnome-keysign
+- gns3-gui
+- gns3-server
+- grab-site
+- haskellPackages.nvfetcher
+- home-assistant
+- hydrus
+- ihaskell
+- inkcut
+- inkscape-extensions.inkcut
+- jupyter
+- magic-wormhole (python39Packages.magic-wormhole)
+- matrix-commander
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-pam
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- mirage-im
+- mnemosyne
+- nbstripout
+- nvchecker (python39Packages.nvchecker)
+- nvfetcher
+- opsdroid
+- pantalaimon
+- powerdns-admin
+- privacyidea
+- python38Packages.APScheduler
+- python38Packages.Nikola
+- python38Packages.Pweave
+- python38Packages.alot
+- python38Packages.altair
+- python38Packages.ansible-base
+- python38Packages.ansible-core
+- python38Packages.ansible-kernel
+- python38Packages.ansible-lint
+- python38Packages.apispec
+- python38Packages.asdf
+- python38Packages.autobahn
+- python38Packages.aws-sam-translator
+- python38Packages.batchspawner
+- python38Packages.blocksat-cli
+- python38Packages.bravado-core
+- python38Packages.buildbot
+- python38Packages.buildbot-full
+- python38Packages.buildbot-ui
+- python38Packages.buildbot-worker
+- python38Packages.cassandra-driver
+- python38Packages.castepxbin
+- python38Packages.catboost
+- python38Packages.celery
+- python38Packages.cfn-lint
+- python38Packages.channels
+- python38Packages.channels-redis
+- python38Packages.chart-studio
+- python38Packages.connexion
+- python38Packages.cufflinks
+- python38Packages.cve-bin-tool
+- python38Packages.daphne
+- python38Packages.dash
+- python38Packages.datasets
+- python38Packages.django-raster
+- python38Packages.django-simple-captcha
+- python38Packages.djmail
+- python38Packages.dockerspawner
+- python38Packages.flask-appbuilder
+- python38Packages.flask-restplus
+- python38Packages.flask-restx
+- python38Packages.flower
+- python38Packages.foolscap
+- python38Packages.gensim
+- python38Packages.geoip2
+- python38Packages.google-cloud-bigquery
+- python38Packages.graphite_api
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.influxgraph
+- python38Packages.intake
+- python38Packages.ipympl
+- python38Packages.ipyvue
+- python38Packages.ipyvuetify
+- python38Packages.ipywidgets
+- python38Packages.jsonmerge
+- python38Packages.jsonschema
+- python38Packages.jupyter
+- python38Packages.jupyter-sphinx
+- python38Packages.jupyter-telemetry
+- python38Packages.jupyter_server
+- python38Packages.jupyterhub
+- python38Packages.jupyterhub-ldapauthenticator
+- python38Packages.jupyterhub-systemdspawner
+- python38Packages.jupyterhub-tmpauthenticator
+- python38Packages.jupyterlab
+- python38Packages.jupyterlab_launcher
+- python38Packages.jupyterlab_server
+- python38Packages.jupytext
+- python38Packages.klein
+- python38Packages.kmapper
+- python38Packages.labgrid
+- python38Packages.ldaptor
+- python38Packages.lightparam
+- python38Packages.livelossplot
+- python38Packages.magic-wormhole
+- python38Packages.magic-wormhole-mailbox-server
+- python38Packages.magic-wormhole-transit-relay
+- python38Packages.matrix-nio
+- python38Packages.mocket
+- python38Packages.modeled
+- python38Packages.moretools
+- python38Packages.moto
+- python38Packages.nbclassic
+- python38Packages.nbclient
+- python38Packages.nbconflux
+- python38Packages.nbconvert
+- python38Packages.nbformat
+- python38Packages.nbmerge
+- python38Packages.nbsmoke
+- python38Packages.nbsphinx
+- python38Packages.nbval
+- python38Packages.nix-kernel
+- python38Packages.notebook
+- python38Packages.notedown
+- python38Packages.nvchecker
+- python38Packages.oauthenticator
+- python38Packages.onnx
+- python38Packages.openapi-core
+- python38Packages.openapi-schema-validator
+- python38Packages.openapi-spec-validator
+- python38Packages.openerz-api
+- python38Packages.papermill
+- python38Packages.phik
+- python38Packages.pika
+- python38Packages.pika-pool
+- python38Packages.plotly
+- python38Packages.pook
+- python38Packages.prance
+- python38Packages.praw
+- python38Packages.prawcore
+- python38Packages.pyarrow
+- python38Packages.pyee
+- python38Packages.pykwalify
+- python38Packages.pymatgen
+- python38Packages.pymodbus
+- python38Packages.pyppeteer
+- python38Packages.python-telegram-bot
+- python38Packages.pyutil
+- python38Packages.pywbem
+- python38Packages.qiskit
+- python38Packages.qiskit-aer
+- python38Packages.qiskit-aqua
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.qiskit-ignis
+- python38Packages.qiskit-terra
+- python38Packages.qreactor
+- python38Packages.rachiopy
+- python38Packages.robomachine
+- python38Packages.robotframework
+- python38Packages.robotframework-databaselibrary
+- python38Packages.robotframework-requests
+- python38Packages.robotframework-sshlibrary
+- python38Packages.robotstatuschecker
+- python38Packages.robotsuite
+- python38Packages.scikit-tda
+- python38Packages.scrapy
+- python38Packages.scrapy-deltafetch
+- python38Packages.scrapy-fake-useragent
+- python38Packages.scrapy-splash
+- python38Packages.setuptoolsTrial
+- python38Packages.slack-sdk
+- python38Packages.smart-open
+- python38Packages.snowflake-connector-python
+- python38Packages.snowflake-sqlalchemy
+- python38Packages.sopel
+- python38Packages.sphinxcontrib-openapi
+- python38Packages.spyder
+- python38Packages.structlog
+- python38Packages.stytra
+- python38Packages.sumo
+- python38Packages.sunpy
+- python38Packages.swagger-spec-validator
+- python38Packages.synergy
+- python38Packages.tensorboardx
+- python38Packages.testfixtures
+- python38Packages.towncrier
+- python38Packages.treq
+- python38Packages.ttp
+- python38Packages.tubes
+- python38Packages.twisted
+- python38Packages.txaio
+- python38Packages.txamqp
+- python38Packages.txdbus
+- python38Packages.txgithub
+- python38Packages.txredisapi
+- python38Packages.txrequests
+- python38Packages.txtorcon
+- python38Packages.vega
+- python38Packages.vncdo
+- python38Packages.warlock
+- python38Packages.webthing
+- python38Packages.west
+- python38Packages.widgetsnbextension
+- python38Packages.zetup
+- python38Packages.zfec
+- python38Packages.zigpy-znp
+- python39Packages.APScheduler
+- python39Packages.Nikola
+- python39Packages.Pweave
+- python39Packages.altair
+- python39Packages.ansible-kernel
+- python39Packages.apispec
+- python39Packages.asdf
+- python39Packages.autobahn
+- python39Packages.aws-sam-translator
+- python39Packages.batchspawner
+- python39Packages.bravado-core
+- python39Packages.cassandra-driver
+- python39Packages.castepxbin
+- python39Packages.catboost
+- python39Packages.celery
+- python39Packages.cfn-lint
+- python39Packages.channels
+- python39Packages.channels-redis
+- python39Packages.chart-studio
+- python39Packages.connexion
+- python39Packages.cufflinks
+- python39Packages.cve-bin-tool
+- python39Packages.daphne
+- python39Packages.dash
+- python39Packages.datasets
+- python39Packages.datashader
+- python39Packages.django-raster
+- python39Packages.django-simple-captcha
+- python39Packages.djmail
+- python39Packages.dockerspawner
+- python39Packages.flask-appbuilder
+- python39Packages.flask-restplus
+- python39Packages.flask-restx
+- python39Packages.flower
+- python39Packages.foolscap
+- python39Packages.gensim
+- python39Packages.geoip2
+- python39Packages.google-cloud-bigquery
+- python39Packages.graphite_api
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.influxgraph
+- python39Packages.intake
+- python39Packages.ipympl
+- python39Packages.ipyvue
+- python39Packages.ipyvuetify
+- python39Packages.ipywidgets
+- python39Packages.jsonmerge
+- python39Packages.jsonschema
+- python39Packages.jupyter
+- python39Packages.jupyter-sphinx
+- python39Packages.jupyter-telemetry
+- python39Packages.jupyter_server
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab_launcher
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.klein
+- python39Packages.kmapper
+- python39Packages.labgrid
+- python39Packages.ldaptor
+- python39Packages.lightparam
+- python39Packages.livelossplot
+- python39Packages.magic-wormhole-mailbox-server
+- python39Packages.magic-wormhole-transit-relay
+- python39Packages.matrix-nio
+- python39Packages.mocket
+- python39Packages.modeled
+- python39Packages.moretools
+- python39Packages.moto
+- python39Packages.nbclassic
+- python39Packages.nbclient
+- python39Packages.nbconflux
+- python39Packages.nbconvert
+- python39Packages.nbformat
+- python39Packages.nbmerge
+- python39Packages.nbsmoke
+- python39Packages.nbsphinx
+- python39Packages.nbval
+- python39Packages.nix-kernel
+- python39Packages.notebook
+- python39Packages.notedown
+- python39Packages.oauthenticator
+- python39Packages.onnx
+- python39Packages.openapi-core
+- python39Packages.openapi-schema-validator
+- python39Packages.openapi-spec-validator
+- python39Packages.openerz-api
+- python39Packages.papermill
+- python39Packages.phik
+- python39Packages.pika
+- python39Packages.pika-pool
+- python39Packages.plotly
+- python39Packages.pook
+- python39Packages.prance
+- python39Packages.praw
+- python39Packages.prawcore
+- python39Packages.pyarrow
+- python39Packages.pyee
+- python39Packages.pykwalify
+- python39Packages.pymatgen
+- python39Packages.pymodbus
+- python39Packages.pyppeteer
+- python39Packages.python-telegram-bot
+- python39Packages.pyutil
+- python39Packages.pywbem
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-aqua
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-terra
+- python39Packages.qreactor
+- python39Packages.rachiopy
+- python39Packages.robomachine
+- python39Packages.robotframework
+- python39Packages.robotframework-databaselibrary
+- python39Packages.robotframework-requests
+- python39Packages.robotframework-sshlibrary
+- python39Packages.robotstatuschecker
+- python39Packages.robotsuite
+- python39Packages.scikit-tda
+- python39Packages.scrapy
+- python39Packages.scrapy-deltafetch
+- python39Packages.scrapy-fake-useragent
+- python39Packages.scrapy-splash
+- python39Packages.setuptoolsTrial
+- python39Packages.slack-sdk
+- python39Packages.smart-open
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+- python39Packages.sopel
+- python39Packages.sphinxcontrib-openapi
+- python39Packages.structlog
+- python39Packages.stytra
+- python39Packages.sumo
+- python39Packages.sunpy
+- python39Packages.swagger-spec-validator
+- python39Packages.synergy
+- python39Packages.tensorboardx
+- python39Packages.testfixtures
+- python39Packages.towncrier
+- python39Packages.treq
+- ttp (python39Packages.ttp)
+- python39Packages.tubes
+- python39Packages.twisted
+- python39Packages.txaio
+- python39Packages.txamqp
+- python39Packages.txdbus
+- python39Packages.txgithub
+- python39Packages.txredisapi
+- python39Packages.txrequests
+- python39Packages.txtorcon
+- python39Packages.vega
+- vncdo (python39Packages.vncdo)
+- python39Packages.warlock
+- python39Packages.webthing
+- python39Packages.west
+- python39Packages.widgetsnbextension
+- python39Packages.zetup
+- python39Packages.zfec
+- python39Packages.zigpy-znp
+- qmk
+- rmview
+- snakemake
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- streamlit
+- syncplay
+- tahoe-lafs
+- thrift
+- tinyprog
+- tts
+- urlwatch
+- vorta
+- weechatScripts.weechat-matrix
+- whipper
