@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skopeo: 1.4.0 -> 1.4.1
-Date: Sat, 21 Aug 2021 13:50:12 +0000
-Message-ID: <135040.c903119212@nixpkgs.nixlore.dev>
-In-Reply-To: <135040@nixpkgs.nixlore.dev>
-References: <135040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codec2: 0.9.2 -> 1.0.0
+Date: Sat, 21 Aug 2021 14:19:11 +0000
+Message-ID: <135016.merged.1629555551@nixpkgs.nixlore.dev>
+In-Reply-To: <135016@nixpkgs.nixlore.dev>
+References: <135016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135040#issuecomment-903119212
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135016
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135040` at 5b633901 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nix-prefetch-docker
-- skopeo
-
---------
-
-Result of `nixpkgs-review pr 135040` at 5b633901 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nix-prefetch-docker
-- skopeo
+Merged into master as 5ba2dd5523c6a7f9ecc5aecaded38cae7703b083.
