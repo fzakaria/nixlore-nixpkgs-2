@@ -1,25 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rigsofrods: 0.4.7.0 -> 2021.04
-Date: Sat, 21 Aug 2021 10:21:40 +0000
-Message-ID: <131564.rc693336478@nixpkgs.nixlore.dev>
-In-Reply-To: <131564.rc687557516@nixpkgs.nixlore.dev>
-References: <131564@nixpkgs.nixlore.dev> <131564.rc687557516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] systemd v249
+Date: Sat, 21 Aug 2021 18:05:55 +0000
+Message-ID: <131618.rc693384015@nixpkgs.nixlore.dev>
+In-Reply-To: <131618.rc693304974@nixpkgs.nixlore.dev>
+References: <131618@nixpkgs.nixlore.dev> <131618.rc693304974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131564#discussion_r693336478
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#discussion_r693384015
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ogre/default.nix b/pkgs/development/libraries/ogre/default.nix
-> @@ -34,12 +54,13 @@ stdenv.mkDerivation rec {
->       libXxf86vm libICE
->       libXrender
->       SDL2
-> +     pugixml
->     ] ++ lib.optional withNvidiaCg nvidia_cg_toolkit;
+> diff --git a/nixos/release-small.nix b/nixos/release-small.nix
+> @@ -4,7 +4,7 @@
 >  
->    meta = {
+>  { nixpkgs ? { outPath = (import ../lib).cleanSource ./..; revCount = 56789; shortRev = "gfedcba"; }
+>  , stableBranch ? false
+> -, supportedSystems ? [ "x86_64-linux" ] # no i686-linux
+> +, supportedSystems ? [ "x86_64-linux" "aarch64-linux" ] # no i686-linux
 
-If we are redoing large parts of the package anyway we can also clean this up.
+Ok, I intend to drop that commit before rebasing onto staging anyway. I'll fix the name if we need another revision of these patches.
