@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Improve/fix "nix-prefetch-git --fetch-lfs"
-Date: Sat, 21 Aug 2021 17:49:53 +0000
-Message-ID: <134122.rc693382474@nixpkgs.nixlore.dev>
+Date: Sat, 21 Aug 2021 17:50:21 +0000
+Message-ID: <134122.rc693382526@nixpkgs.nixlore.dev>
 In-Reply-To: <134122.patch.fcc16ac46558@nixpkgs.nixlore.dev>
 References: <134122@nixpkgs.nixlore.dev> <134122.patch.fcc16ac46558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134122#discussion_r693382474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134122#discussion_r693382526
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      if [ -n "$fetchLFS" ]; then
 > -        HOME=$TMPDIR
 > +        tmpHomePath="$(mktemp -d "${TMPDIR:-/tmp}/nix-prefetch-git-tmp-home-XXXXXXXX")"
+> +        exit_handlers+=(remove_tmpHomePath)
 
-```suggestion
-        tmpHomePath="$(mktemp -d "$TMPDIR/nix-prefetch-git-tmp-home-XXXXXXXX")"
-```
-TMPDIR is always populated.
+Can we execute the command directly?
