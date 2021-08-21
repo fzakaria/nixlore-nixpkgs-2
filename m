@@ -1,27 +1,15 @@
-From: "lambdadog" <lambdadog@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] plover.dev-with-plugins: init
-Date: Tue, 17 Aug 2021 16:47:53 +0000
-Message-ID: <119702.rc690548462@nixpkgs.nixlore.dev>
-In-Reply-To: <119702.rc687039275@nixpkgs.nixlore.dev>
-References: <119702@nixpkgs.nixlore.dev> <119702.rc687039275@nixpkgs.nixlore.dev>
+Subject: Re: IntelliJ IDEA Ultimate 2021.1 crashes on startup
+Date: Sat, 21 Aug 2021 15:24:54 +0000
+Message-ID: <119618.c903132761@nixpkgs.nixlore.dev>
+In-Reply-To: <119618@nixpkgs.nixlore.dev>
+References: <119618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119702#discussion_r690548462
-X-GitHub-Login: lambdadog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119618#issuecomment-903132761
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
-> @@ -24,32 +29,78 @@
-> [...]
-> +      description = "OpenSteno Plover stenography software plugin manager";
-> +      homepage = "https://github.com/benoit-pierre/plover_plugins_manager";
-> +      license = licenses.gpl2Plus;
-> +      maintainers = with maintainers; [ evils ];
-> +    };
-> +  };
-> +
-> +  dev-with-plugins = dev.overrideAttrs (old: {
-
-Upon research you may be interested in the `PYTHONUSERBASE` environmental variable, which I don't believe that `buildPythonPackage` co-opts for its own usage.
+This should now be fixed
