@@ -1,107 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.PerlTidy: revert "use shortenPerlShebang on darwin"
-Date: Sat, 21 Aug 2021 19:32:18 +0000
-Message-ID: <135049.c903165679@nixpkgs.nixlore.dev>
-In-Reply-To: <135049@nixpkgs.nixlore.dev>
-References: <135049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] AWS AMI: Make the serial console access useful.
+Date: Sat, 21 Aug 2021 19:34:18 +0000
+Message-ID: <134981.rc693392571@nixpkgs.nixlore.dev>
+In-Reply-To: <134981.rc693331491@nixpkgs.nixlore.dev>
+References: <134981@nixpkgs.nixlore.dev> <134981.rc693331491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135049#issuecomment-903165679
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134981#discussion_r693392571
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135049` at ddf68a8f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+> @@ -63,7 +71,12 @@ in
+>      boot.loader.grub.extraPerEntryConfig = mkIf (!cfg.hvm) "root (hd0)";
+>      boot.loader.grub.efiSupport = cfg.efi;
+>      boot.loader.grub.efiInstallAsRemovable = cfg.efi;
+> -    boot.loader.timeout = 0;
+> +    boot.loader.timeout = 1;
+> +    boot.loader.grub.extraConfig = ''
+> +      serial --unit=0 --speed=115200 --word=8 --parity=no --stop=1
 
-  2 packages skipped due to time constraints:
-
-- libsForQt512.kpat
-- libsForQt514.kpat
-
-  36 packages built successfully:
-
-- freecell-solver
-- gnome.aisleriot
-- libsForQt5.kpat (libsForQt515.kpat ,plasma5Packages.kpat)
-- perl532Packages.CLIHelpers
-- perl532Packages.DistZillaPluginBundleTestingMania
-- perl532Packages.DistZillaPluginTestCompile
-- perl532Packages.DistZillaPluginTestMinimumVersion
-- perl532Packages.DistZillaPluginTestPerlCritic
-- perl532Packages.PerlCritic
-- perl532Packages.PerlCriticCommunity
-- perl532Packages.PerlCriticMoose
-- perl532Packages.PerlCriticPolicyVariablesProhibitLoopOnHash
-- perl532Packages.PerlCriticPulp
-- perl532Packages.PerlMinimumVersion
-- perl532Packages.PerlTidy
-- perl532Packages.TaskFreecellSolverTesting
-- perl532Packages.TestMinimumVersion
-- perl532Packages.TestPerlCritic
-- perl532Packages.TestPerlTidy
-- perl534Packages.CLIHelpers
-- perl534Packages.DistZillaPluginBundleTestingMania
-- perl534Packages.DistZillaPluginTestCompile
-- perl534Packages.DistZillaPluginTestMinimumVersion
-- perl534Packages.DistZillaPluginTestPerlCritic
-- perlcritic (perl534Packages.PerlCritic)
-- perl534Packages.PerlCriticCommunity
-- perl534Packages.PerlCriticMoose
-- perl534Packages.PerlCriticPolicyVariablesProhibitLoopOnHash
-- perl534Packages.PerlCriticPulp
-- perl534Packages.PerlMinimumVersion
-- perl534Packages.PerlTidy
-- perl534Packages.TaskFreecellSolverTesting
-- perl534Packages.TestMinimumVersion
-- perl534Packages.TestPerlCritic
-- perl534Packages.TestPerlTidy
-- pysolfc
-
---------
-
-Result of `nixpkgs-review pr 135049` at ddf68a8f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages skipped due to time constraints:
-
-- libsForQt512.kpat
-- libsForQt514.kpat
-
-  36 packages built successfully:
-
-- freecell-solver
-- gnome.aisleriot
-- libsForQt5.kpat (libsForQt515.kpat ,plasma5Packages.kpat)
-- perl532Packages.CLIHelpers
-- perl532Packages.DistZillaPluginBundleTestingMania
-- perl532Packages.DistZillaPluginTestCompile
-- perl532Packages.DistZillaPluginTestMinimumVersion
-- perl532Packages.DistZillaPluginTestPerlCritic
-- perl532Packages.PerlCritic
-- perl532Packages.PerlCriticCommunity
-- perl532Packages.PerlCriticMoose
-- perl532Packages.PerlCriticPolicyVariablesProhibitLoopOnHash
-- perl532Packages.PerlCriticPulp
-- perl532Packages.PerlMinimumVersion
-- perl532Packages.PerlTidy
-- perl532Packages.TaskFreecellSolverTesting
-- perl532Packages.TestMinimumVersion
-- perl532Packages.TestPerlCritic
-- perl532Packages.TestPerlTidy
-- perl534Packages.CLIHelpers
-- perl534Packages.DistZillaPluginBundleTestingMania
-- perl534Packages.DistZillaPluginTestCompile
-- perl534Packages.DistZillaPluginTestMinimumVersion
-- perl534Packages.DistZillaPluginTestPerlCritic
-- perlcritic (perl534Packages.PerlCritic)
-- perl534Packages.PerlCriticCommunity
-- perl534Packages.PerlCriticMoose
-- perl534Packages.PerlCriticPolicyVariablesProhibitLoopOnHash
-- perl534Packages.PerlCriticPulp
-- perl534Packages.PerlMinimumVersion
-- perl534Packages.PerlTidy
-- perl534Packages.TaskFreecellSolverTesting
-- perl534Packages.TestMinimumVersion
-- perl534Packages.TestPerlCritic
-- perl534Packages.TestPerlTidy
-- pysolfc
+I don't think this is universally correct, so I'd hesitate to make it a `serial.enable` option. I know of some bare metal which uses other versions of this.
