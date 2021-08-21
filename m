@@ -1,15 +1,20 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pip-tools: 6.1.0 -> 6.2.0
-Date: Sat, 21 Aug 2021 02:42:31 +0000
-Message-ID: <134721.merged.1629513751@nixpkgs.nixlore.dev>
-In-Reply-To: <134721@nixpkgs.nixlore.dev>
-References: <134721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-21.05] ffmpeg, ffmpeg-full: enable basic tests
+Date: Sat, 21 Aug 2021 02:46:04 +0000
+Message-ID: <135025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134721
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135025
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 121acc3649597cccc88be8375816e2b326e99807.
+Bot-based backport to `staging-21.05`, triggered by a label in #134726.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135025
+base-commit: 124ccc3fcdf7bebadb3b0429f93694d2121d6459
