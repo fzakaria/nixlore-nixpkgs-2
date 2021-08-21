@@ -1,55 +1,37 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: drop aarch64 gcc8 workaround
-Date: Sat, 21 Aug 2021 08:29:07 +0000
-Message-ID: <135042.patch.d56fbfc6429f@nixpkgs.nixlore.dev>
-In-Reply-To: <135042@nixpkgs.nixlore.dev>
-References: <135042@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] envdir-go: buildFlagsArray -> ldflags
+Date: Sat, 21 Aug 2021 08:29:08 +0000
+Message-ID: <135041.patch.8f311a36b083@nixpkgs.nixlore.dev>
+In-Reply-To: <135041@nixpkgs.nixlore.dev>
+References: <135041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135042/commits/d56fbfc6429f4b09f568c9987060033306d2180f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135041/commits/8f311a36b0832dcde041169dca6beb40ce3a26a4
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 21 ++++++---------------
- 1 file changed, 6 insertions(+), 15 deletions(-)
+ pkgs/tools/misc/envdir-go/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e48f3c30a411..e8a0656955d6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11501,26 +11501,17 @@ with pkgs;
+diff --git a/pkgs/tools/misc/envdir-go/default.nix b/pkgs/tools/misc/envdir-go/default.nix
+index eafc71030ac8..8f847df3d5d1 100644
+--- a/pkgs/tools/misc/envdir-go/default.nix
++++ b/pkgs/tools/misc/envdir-go/default.nix
+@@ -14,10 +14,10 @@ buildGoPackage rec {
+     sha256 = "1wdlblj127skgynf9amk7waabc3abbyxys9dvyc6c72zpcpdy5nc";
+   };
  
-   glslang = callPackage ../development/compilers/glslang { };
+-  preBuild = ''
+-   # TODO: is there a way to get the commit ref so we can set main.buildCommit?
+-    buildFlagsArray+=("-ldflags" "-X main.buildDate=1970-01-01T00:00:00+0000 -X main.buildVersion=${version}")
+-'';
++  # TODO: is there a way to get the commit ref so we can set main.buildCommit?
++  ldflags = [
++    "-X main.buildDate=1970-01-01T00:00:00+0000" "-X main.buildVersion=${version}"
++  ];
  
--  go_1_15 = callPackage ../development/compilers/go/1.15.nix ({
-+  go_1_15 = callPackage ../development/compilers/go/1.15.nix {
-     inherit (darwin.apple_sdk.frameworks) Security Foundation;
--  } // lib.optionalAttrs (stdenv.cc.isGNU && stdenv.isAarch64) {
--    stdenv = gcc8Stdenv;
--    buildPackages = buildPackages // { stdenv = buildPackages.gcc8Stdenv; };
--  });
-+  };
- 
--  go_1_16 = callPackage ../development/compilers/go/1.16.nix ({
-+  go_1_16 = callPackage ../development/compilers/go/1.16.nix {
-     inherit (darwin.apple_sdk.frameworks) Security Foundation;
--  } // lib.optionalAttrs (stdenv.cc.isGNU && stdenv.isAarch64) {
--    stdenv = gcc8Stdenv;
--    buildPackages = buildPackages // { stdenv = buildPackages.gcc8Stdenv; };
--  });
-+  };
- 
--  go_2-dev = callPackage ../development/compilers/go/2-dev.nix ({
-+  go_2-dev = callPackage ../development/compilers/go/2-dev.nix {
-     inherit (darwin.apple_sdk.frameworks) Security Foundation;
--  } // lib.optionalAttrs (stdenv.cc.isGNU && stdenv.isAarch64) {
--    stdenv = gcc8Stdenv;
--    buildPackages = buildPackages // { stdenv = buildPackages.gcc8Stdenv; };
--  });
-+  };
- 
-   go = go_1_16;
- 
+   meta = {
+     description = "A go rewrite of envdir";
