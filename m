@@ -1,21 +1,35 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] binutils: 2.35.1 -> 2.38
-Date: Sat, 21 Aug 2021 21:11:56 +0000
-Message-ID: <134917.c903176996@nixpkgs.nixlore.dev>
-In-Reply-To: <134917@nixpkgs.nixlore.dev>
-References: <134917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-sound: 2.2.5 -> 2.2.7
+Date: Sat, 21 Aug 2021 21:13:20 +0000
+Message-ID: <134885.c903177119@nixpkgs.nixlore.dev>
+In-Reply-To: <134885@nixpkgs.nixlore.dev>
+References: <134885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-903176996
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134885#issuecomment-903177119
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> See https://github.com/NixOS/nixpkgs/pull/118945/files for some fixes.
+Result of `nixpkgs-review pr 134885` at 97c0d90a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Awesome, incorporated those fixes.
+  5 packages built successfully:
 
-Can you explain this patch? https://github.com/NixOS/nixpkgs/pull/134917/commits/8d0b634e0a0d5b6668b5bd447b3feffcd2da9399
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-sound
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
 
-I took it from the branch just in case, but not sure why it's needed
+--------
+
+Result of `nixpkgs-review pr 134885` at 97c0d90a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-sound
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
