@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: add virtualHosts.<name>.listenAddresses option
-Date: Sat, 21 Aug 2021 07:30:36 +0000
-Message-ID: <134008.merged.1629531036@nixpkgs.nixlore.dev>
-In-Reply-To: <134008@nixpkgs.nixlore.dev>
-References: <134008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/licenses: add warning about deprecated licenses being used
+Date: Sat, 21 Aug 2021 09:47:26 +0000
+Message-ID: <133580.c903091429@nixpkgs.nixlore.dev>
+In-Reply-To: <133580@nixpkgs.nixlore.dev>
+References: <133580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134008
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133580#issuecomment-903091429
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1cdf552dce2469e9088e0c86fa33eb34b0ca23f.
+I don't think we can do that right now because that would trigger a gazillion warnings.
