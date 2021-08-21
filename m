@@ -1,15 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openal-soft: cleanup, remove ? null from inputs
-Date: Sat, 21 Aug 2021 17:36:30 +0000
-Message-ID: <135091.merged.1629567390@nixpkgs.nixlore.dev>
-In-Reply-To: <135091@nixpkgs.nixlore.dev>
-References: <135091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: add e-mail delivery regression test
+Date: Sat, 21 Aug 2021 17:37:51 +0000
+Message-ID: <135094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135091
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135094
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7b54aee7d5f4144c315097be26da0877d01c1dce.
+###### Motivation for this change
+
+Adds a regression test for the behavior described in
+
+* https://github.com/twisted/twisted/pull/1225#issuecomment-788560006
+* https://github.com/matrix-org/synapse/issues/6211
+
+Should be fixed with #132900
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+CC @Ma27 @fadenb @sumnerevans
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135094
+base-commit: d7a27417ff92e0fe2c83656817bc1e46e4507d91
