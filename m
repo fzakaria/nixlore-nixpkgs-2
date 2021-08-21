@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawpile,drawpile-server-headless: 2.1.17 -> 2.1.19
-Date: Sat, 21 Aug 2021 18:44:39 +0000
-Message-ID: <134331.rc693387771@nixpkgs.nixlore.dev>
-In-Reply-To: <134331.rc693273931@nixpkgs.nixlore.dev>
-References: <134331@nixpkgs.nixlore.dev> <134331.rc693273931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndpi: 3.4 -> 4.0
+Date: Sat, 21 Aug 2021 18:52:52 +0000
+Message-ID: <134234.merged.1629571972@nixpkgs.nixlore.dev>
+In-Reply-To: <134234@nixpkgs.nixlore.dev>
+References: <134234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134331#discussion_r693387771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134234
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
-> @@ -69,23 +69,15 @@ let
-> [...]
->      rev = version;
-> -    sha256 = "sha256-AFFY+FcY9ExAur13OoWR9285RZtBe6jnRIrwi5raiCM=";
-> +    sha256 = "sha256-MNmzcqTHfMms6q3ZilrChE5WoGzGxnAOkB0a75udA1I=";
->    };
->  
-> -  patches = [
-> -    # fix for libmicrohttpd 0.9.71
-> -    (fetchpatch {
-
-https://github.com/jtojnar/nixpkgs-hammering
+Merged into master as 7b1d58c81612a43638451ac6cb7fa2665fd3c921.
