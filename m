@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydroxide: 0.2.19 -> 0.2.20
-Date: Sat, 21 Aug 2021 13:34:45 +0000
-Message-ID: <132221.c903117312@nixpkgs.nixlore.dev>
-In-Reply-To: <132221@nixpkgs.nixlore.dev>
-References: <132221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dokuwiki: add caddy webserver support
+Date: Sat, 21 Aug 2021 16:36:13 +0000
+Message-ID: <132551.c903141974@nixpkgs.nixlore.dev>
+In-Reply-To: <132551@nixpkgs.nixlore.dev>
+References: <132551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132221#issuecomment-903117312
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132551#issuecomment-903141974
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is another patch version bump, should this be backported like the [previous bump](https://github.com/NixOS/nixpkgs/pull/131209)? 21.05 still has 0.2.19.
+Sorry to be adding more work for you.
+Caddy has now support for a virtualHosts attribute in order to not override other configs.
+When you have a moment, could you use that attribute ? (it would enable people to use caddy for other things)
