@@ -1,22 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mail-notification: remove
-Date: Sat, 21 Aug 2021 08:01:08 +0000
-Message-ID: <134976.rc693322242@nixpkgs.nixlore.dev>
-In-Reply-To: <134976.rc693197486@nixpkgs.nixlore.dev>
-References: <134976@nixpkgs.nixlore.dev> <134976.rc693197486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 2021.8.7 -> 2021.8.8
+Date: Sat, 21 Aug 2021 08:06:51 +0000
+Message-ID: <134741.c903079590@nixpkgs.nixlore.dev>
+In-Reply-To: <134741@nixpkgs.nixlore.dev>
+References: <134741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134976#discussion_r693322242
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134741#issuecomment-903079590
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -25814,8 +25814,6 @@ with pkgs;
->  
->    magic-wormhole = with python3Packages; toPythonApplication magic-wormhole;
->  
-> -  mail-notification = callPackage ../desktops/gnome-2/desktop/mail-notification {};
+Result of `nixpkgs-review pr 134741` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done
+  1 package built:
+
+- home-assistant
