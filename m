@@ -1,39 +1,20 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] factorio-demo: 1.1.37 -> 1.1.38
-Date: Sat, 21 Aug 2021 00:21:10 +0000
-Message-ID: <135021.patch.b0c792ec4167@nixpkgs.nixlore.dev>
-In-Reply-To: <135021@nixpkgs.nixlore.dev>
-References: <135021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] warzone2100: 4.1.1 -> 4.1.3
+Date: Sat, 21 Aug 2021 00:24:42 +0000
+Message-ID: <135022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135021/commits/b0c792ec416724018fa90feef92d73b97a656be6
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135022
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/versions.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-21.05`, triggered by a label in #134363.
 
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index b83f8e5907d2..a8e395b2731b 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -28,12 +28,12 @@
-         "version": "1.1.37"
-       },
-       "stable": {
--        "name": "factorio_demo_x64-1.1.37.tar.xz",
-+        "name": "factorio_demo_x64-1.1.38.tar.xz",
-         "needsAuth": false,
--        "sha256": "06qwx9wd3990d3256y9y5qsxa0936076jgwhinmrlvjp9lxwl4ly",
-+        "sha256": "0y53w01dyfmavw1yxbjqjiirmvw32bnf9bqz0isnd72dvkg0kziv",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.37/demo/linux64",
--        "version": "1.1.37"
-+        "url": "https://factorio.com/get-download/1.1.38/demo/linux64",
-+        "version": "1.1.38"
-       }
-     },
-     "headless": {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135022
+base-commit: f5c2a9a8de5f8971e277214b7dc16bc9e0a0673d
