@@ -1,38 +1,52 @@
-From: "chreekat" <chreekat@users.noreply.github.com>
+From: "Bryan Richter" <bryan.richter@relexsolutions.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Set dontCheck on haskellPackages.monomer
-Date: Sat, 21 Aug 2021 15:37:17 +0000
-Message-ID: <135082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.monomer: set dontCheck
+Date: Sat, 21 Aug 2021 15:37:18 +0000
+Message-ID: <135082.patch.1c4be54c2016@nixpkgs.nixlore.dev>
+In-Reply-To: <135082@nixpkgs.nixlore.dev>
+References: <135082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135082/commits/1c4be54c2016d069a7dac3224d11f9c275e94407
 X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: monomer is currently marked as transitively unbuildable, but NixOS/cabal2nix#516 will fix that. Once it does, this patch will make monomer buildable, itself.
+Monomer's tests want a display, which currently isn't provided in the Nix sandbox.
 
-###### Motivation for this change
-
-monomer's test suite requires a DISPLAY, like a number of other packages that currently can't be tested in the Nix sandbox.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I also reordered the other packages that are in the same boat so they're
+all in one place.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135082
-base-commit: 6f8d57aca775092eb5b3d2257006a6b026236218
+ .../development/haskell-modules/configuration-nix.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 97a751a2e43c..3553b4fe6a13 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -223,7 +223,11 @@ self: super: builtins.intersectAttrs super {
+   wxcore = super.wxcore.override { wxGTK = pkgs.wxGTK30; };
+ 
+   # Test suite wants to connect to $DISPLAY.
++  bindings-GLFW = dontCheck super.bindings-GLFW;
++  gi-gtk-declarative = dontCheck super.gi-gtk-declarative;
++  gi-gtk-declarative-app-simple = dontCheck super.gi-gtk-declarative-app-simple;
+   hsqml = dontCheck (addExtraLibraries (super.hsqml.override { qt5 = pkgs.qt5Full; }) [pkgs.libGLU pkgs.libGL]);
++  monomer = dontCheck super.monomer;
+ 
+   # Wants to check against a real DB, Needs freetds
+   odbc = dontCheck (addExtraLibraries super.odbc [ pkgs.freetds ]);
+@@ -352,13 +356,6 @@ self: super: builtins.intersectAttrs super {
+   # Looks like Avahi provides the missing library
+   dnssd = super.dnssd.override { dns_sd = pkgs.avahi.override { withLibdnssdCompat = true; }; };
+ 
+-  # requires an X11 display
+-  bindings-GLFW = dontCheck super.bindings-GLFW;
+-
+-  # requires an X11 display in test suite
+-  gi-gtk-declarative = dontCheck super.gi-gtk-declarative;
+-  gi-gtk-declarative-app-simple = dontCheck super.gi-gtk-declarative-app-simple;
+-
+   # tests depend on executable
+   ghcide = overrideCabal super.ghcide (drv: {
+     preCheck = ''export PATH="$PWD/dist/build/ghcide:$PATH"'';
