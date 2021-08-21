@@ -1,15 +1,15 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pydmd: init at 0.3.3
-Date: Sat, 21 Aug 2021 18:26:06 +0000
-Message-ID: <135055.c903156975@nixpkgs.nixlore.dev>
-In-Reply-To: <135055@nixpkgs.nixlore.dev>
-References: <135055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.netcdf4: 1.5.6 -> 1.5.7
+Date: Sat, 21 Aug 2021 18:33:41 +0000
+Message-ID: <134902.merged.1629570821@nixpkgs.nixlore.dev>
+In-Reply-To: <134902@nixpkgs.nixlore.dev>
+References: <134902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135055#issuecomment-903156975
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134902
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How could I missed these links? :) Thank you, will try to report it to the upstream, although the error (SVD non-convergence) doesn't look encouraging.
+Merged into master as 9cbe2092cec58fd7a9e184787b6d92ac434c4003.
