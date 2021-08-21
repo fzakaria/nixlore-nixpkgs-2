@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot change file type associations in KDE
-Date: Sat, 21 Aug 2021 02:55:10 +0000
-Message-ID: <108240.c903043423@nixpkgs.nixlore.dev>
-In-Reply-To: <108240@nixpkgs.nixlore.dev>
-References: <108240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cmake/setup-hook.sh: Don't skip build-RPATH
+Date: Sat, 21 Aug 2021 12:04:07 +0000
+Message-ID: <108496.c903106527@nixpkgs.nixlore.dev>
+In-Reply-To: <108496@nixpkgs.nixlore.dev>
+References: <108496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108240#issuecomment-903043423
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108496#issuecomment-903106527
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Note: I'm currently rebuilding to verify that 199be771c1f5954aba841ec38977490364ac4740 is working.
