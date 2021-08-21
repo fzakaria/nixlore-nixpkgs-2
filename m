@@ -1,27 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openipmi: add new package
-Date: Sat, 21 Aug 2021 01:30:23 +0000
-Message-ID: <132598.rc693283477@nixpkgs.nixlore.dev>
-In-Reply-To: <132598.rc682620928@nixpkgs.nixlore.dev>
-References: <132598@nixpkgs.nixlore.dev> <132598.rc682620928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: 0.19.1 -> 0.19.2
+Date: Sat, 21 Aug 2021 07:17:10 +0000
+Message-ID: <133005.merged.1629530230@nixpkgs.nixlore.dev>
+In-Reply-To: <133005@nixpkgs.nixlore.dev>
+References: <133005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132598#discussion_r693283477
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133005
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/openipmi/default.nix b/pkgs/tools/system/openipmi/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "mirror://sourceforge/openipmi/${pname}-${version}.tar.gz";
-> +    sha256 = "05wpkn74nxqp5p6sa2yaf2ajrh8b0gfkb7y4r86lnigz4rvz6lkh";
-> +  };
-> +
-> +  buildInputs = [ popt python ncurses readline ];
-> +  outputs = [ "dev" "bin" "out" "man" ];
-
-I would like to add openipmi as an input to collectd.
+Merged into master as caab09b8d4baa9dd3b6f264667b27e3ccfad76f3.
