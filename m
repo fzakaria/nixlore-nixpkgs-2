@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shebangs of some perl packages have several duplicates
-Date: Sat, 21 Aug 2021 02:55:17 +0000
-Message-ID: <113330.c903043441@nixpkgs.nixlore.dev>
-In-Reply-To: <113330@nixpkgs.nixlore.dev>
-References: <113330@nixpkgs.nixlore.dev>
+Subject: Re: Package request: "calendar"
+Date: Sat, 21 Aug 2021 02:55:22 +0000
+Message-ID: <113483.c903043455@nixpkgs.nixlore.dev>
+In-Reply-To: <113483@nixpkgs.nixlore.dev>
+References: <113483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113330#issuecomment-903043441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113483#issuecomment-903043455
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
