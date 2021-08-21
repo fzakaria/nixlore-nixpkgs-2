@@ -1,22 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-fastly-exporter: init at v6.1.0
-Date: Sat, 21 Aug 2021 12:39:17 +0000
-Message-ID: <133726.rc693349863@nixpkgs.nixlore.dev>
+Date: Sat, 21 Aug 2021 12:39:36 +0000
+Message-ID: <133726.rc693349882@nixpkgs.nixlore.dev>
 In-Reply-To: <133726.patch.2f669293bfb9@nixpkgs.nixlore.dev>
 References: <133726@nixpkgs.nixlore.dev> <133726.patch.2f669293bfb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133726#discussion_r693349863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133726#discussion_r693349882
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20334,6 +20334,7 @@ with pkgs;
->    prometheus-dnsmasq-exporter = callPackage ../servers/monitoring/prometheus/dnsmasq-exporter.nix { };
->    prometheus-dovecot-exporter = callPackage ../servers/monitoring/prometheus/dovecot-exporter.nix { };
->    prometheus-domain-exporter = callPackage ../servers/monitoring/prometheus/domain-exporter.nix { };
-> +  prometheus-fastly-exporter = callPackage ../servers/monitoring/prometheus/fastly-exporter.nix { };
+> diff --git a/pkgs/servers/monitoring/prometheus/fastly-exporter.nix b/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    owner = "peterbourgon";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "0my0pcxix5rk73m5ciz513nwmjcm7vjs6r8wg3vddm0xixv7zq94";
+> +  };
+> +
+> +  vendorSha256 = "1w9asky8h8l5gc0c6cv89m38qw50hyhma8qbsw3zirplhk9mb3r2";
+> +  meta = with lib; {
 
-Please also add a module and a test.
+```suggestion
+  vendorSha256 = "1w9asky8h8l5gc0c6cv89m38qw50hyhma8qbsw3zirplhk9mb3r2";
+
+  meta = with lib; {
+```
