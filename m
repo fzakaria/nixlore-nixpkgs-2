@@ -1,37 +1,35 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gitea ssh with a custom domain
-Date: Sat, 21 Aug 2021 07:16:56 +0000
-Message-ID: <135034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2021-08-19 -> 2021-08-21
+Date: Sat, 21 Aug 2021 07:20:30 +0000
+Message-ID: <135035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135034
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135035
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Setting up gitea, perhaps we should add instructions on how to make ssh work with a custom domain ?
-I've got `services.gitea.ssh.enable = true;`
-and I've verified that I can clone a repo by using the IP address of the instance.
-I can `git clone ssh://gitea@144.76.153.92:/happysalada/union.git`
-however i've got it setup on a custom domain at git.union.rocks
-for the love of me I can't figure out how to make `git clone ssh://gitea@git.union.rocks/happysalada/union.git`
-Could it be a setting in the reverse proxy ?
-I have to say I really don't know here.
-I've also got
-```
-    domain = "git.union.rocks";
-    rootUrl = "https://git.union.rocks";
-    httpPort = 3030;
-    httpAddress = "127.0.0.1";
-    cookieSecure = true;
-```
-I'm happy to make a PR to add a section in the manual on gitea.
+###### Motivation for this change
+Update to latest upstream release 2021-08-21
 
-@disassembler @kolaente @ma27
+###### Things done
 
-(this is in no rush, I can continue using https)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/135034
+GitHub: https://github.com/NixOS/nixpkgs/pull/135035
+base-commit: caab09b8d4baa9dd3b6f264667b27e3ccfad76f3
