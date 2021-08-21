@@ -1,15 +1,23 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bootstrap-tools binaries crash on aarch64 with 64k page size
-Date: Sat, 21 Aug 2021 02:55:13 +0000
-Message-ID: <112086.c903043432@nixpkgs.nixlore.dev>
-In-Reply-To: <112086@nixpkgs.nixlore.dev>
-References: <112086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] source combinators: extend, trace, cutAt, focusAt and more
+Date: Sat, 21 Aug 2021 07:20:56 +0000
+Message-ID: <112083.c903074092@nixpkgs.nixlore.dev>
+In-Reply-To: <112083@nixpkgs.nixlore.dev>
+References: <112083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112086#issuecomment-903043432
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083#issuecomment-903074092
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I'm too busy to champion this PR :(
+Some things that help:
+
+ - Use it in practice to validate the design
+   - You can `let inherit (import (pr + "/lib")) sources` where `pr` is a pin of this PR's branch.
+ - Show your interest and approval
+   - :+1: reaction on the PR top
+   - Review the PR (can also be a partial review afaic)
+ - Promote it in the community
