@@ -1,39 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pymongo: 3.11.4 -> 3.12.0, python3Packages.motor: 2.4.0 -> 2.5.1
-Date: Sat, 21 Aug 2021 22:56:27 +0000
-Message-ID: <135132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pymongo: 3.11.4 -> 3.12.0
+Date: Sat, 21 Aug 2021 22:56:28 +0000
+Message-ID: <135132.patch.25c03d1effae@nixpkgs.nixlore.dev>
+In-Reply-To: <135132@nixpkgs.nixlore.dev>
+References: <135132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135132/commits/25c03d1effae4dd07037124336c9691dc5e3b86c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream releases.
-
-Change log:
-- https://motor.readthedocs.io/en/2.5.1/changelog.html
-- https://pymongo.readthedocs.io/en/stable/changelog.html#changes-in-version-3-12-0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135132
-base-commit: 5e8c8603f03927c17379e858282e6606a885ac57
+ .../python-modules/pymongo/default.nix           | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
+index b81edaac6688..0d18175d7e6d 100644
+--- a/pkgs/development/python-modules/pymongo/default.nix
++++ b/pkgs/development/python-modules/pymongo/default.nix
+@@ -1,20 +1,28 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++}:
+ 
+ buildPythonPackage rec {
+   pname = "pymongo";
+-  version = "3.11.4";
++  version = "3.12.0";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "539d4cb1b16b57026999c53e5aab857fe706e70ae5310cc8c232479923f932e6";
++    sha256 = "sha256-uI0XQhWbyToHhzP5eJ9WPO8m9eNw66gQR2pxqpjl+8I=";
+   };
+ 
+   # Tests call a running mongodb instance
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "pymongo" ];
++
+   meta = with lib; {
++    description = "Python driver for MongoDB";
+     homepage = "https://github.com/mongodb/mongo-python-driver";
+     license = licenses.asl20;
+-    description = "Python driver for MongoDB";
++    maintainers = with maintainers; [ ];
+   };
+ }
