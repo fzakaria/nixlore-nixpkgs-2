@@ -1,35 +1,37 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] ticker: buildFlagsArray -> ldflags
-Date: Sat, 21 Aug 2021 08:28:59 +0000
-Message-ID: <135041.patch.950b52dec0e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] kube3d: buildFlagsArray -> ldflags
+Date: Sat, 21 Aug 2021 08:29:00 +0000
+Message-ID: <135041.patch.ae31e8b19976@nixpkgs.nixlore.dev>
 In-Reply-To: <135041@nixpkgs.nixlore.dev>
 References: <135041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135041/commits/950b52dec0e9d7066d14a7842e2cfd308677141c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135041/commits/ae31e8b1997662919847f9012cb8d54538b91743
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/ticker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/kube3d/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/ticker/default.nix b/pkgs/applications/misc/ticker/default.nix
-index a3e2dc11c6f7..8e70a70423b9 100644
---- a/pkgs/applications/misc/ticker/default.nix
-+++ b/pkgs/applications/misc/ticker/default.nix
-@@ -16,9 +16,9 @@ buildGoModule rec {
+diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+index e565657a5cbd..3652405194f5 100644
+--- a/pkgs/applications/networking/cluster/kube3d/default.nix
++++ b/pkgs/applications/networking/cluster/kube3d/default.nix
+@@ -17,10 +17,10 @@ buildGoModule rec {
  
-   vendorSha256 = "sha256-XBfTVd3X3IDxLCAaNnijf6E5bw+AZ94UdOG9w7BOdBU=";
+   excludedPackages = "\\(tools\\|docgen\\)";
  
--  preBuild = ''
--    buildFlagsArray+=("-ldflags" "-s -w -X github.com/achannarasappa/ticker/cmd.Version=v${version}")
--  '';
-+  ldflags = [
-+    "-s" "-w" "-X github.com/achannarasappa/ticker/cmd.Version=v${version}"
-+  ];
+-  preBuild = let t = "github.com/rancher/k3d/v4/version"; in
+-    ''
+-      buildFlagsArray+=("-ldflags" "-s -w -X ${t}.Version=v${version} -X ${t}.K3sVersion=v${k3sVersion}")
+-    '';
++  ldflags = let t = "github.com/rancher/k3d/v4/version"; in
++    [
++      "-s" "-w" "-X ${t}.Version=v${version}" "-X ${t}.K3sVersion=v${k3sVersion}"
++    ];
  
-   # Tests require internet
    doCheck = false;
+ 
