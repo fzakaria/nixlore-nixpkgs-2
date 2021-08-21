@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Improve/fix "nix-prefetch-git --fetch-lfs"
-Date: Sat, 21 Aug 2021 17:56:56 +0000
-Message-ID: <134122.rc693383164@nixpkgs.nixlore.dev>
-In-Reply-To: <134122.rc693382474@nixpkgs.nixlore.dev>
-References: <134122@nixpkgs.nixlore.dev> <134122.rc693382474@nixpkgs.nixlore.dev>
+Date: Sat, 21 Aug 2021 17:58:05 +0000
+Message-ID: <134122.rc693383296@nixpkgs.nixlore.dev>
+In-Reply-To: <134122.rc693382526@nixpkgs.nixlore.dev>
+References: <134122@nixpkgs.nixlore.dev> <134122.rc693382526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134122#discussion_r693383164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134122#discussion_r693383296
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      if [ -n "$fetchLFS" ]; then
 > -        HOME=$TMPDIR
 > +        tmpHomePath="$(mktemp -d "${TMPDIR:-/tmp}/nix-prefetch-git-tmp-home-XXXXXXXX")"
+> +        exit_handlers+=(remove_tmpHomePath)
 
-Hi @SuperSandro2000,
-
->TMPDIR is always populated.
-
-I tested in NixOS and Ubuntu. It's not set there.
+IMHO, doing changes like that is orthogonal to this patch series. Other places use exit_handlers like that.
