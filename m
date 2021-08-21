@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jibri: init at 8.0-93-g51fe7a2
-Date: Sat, 21 Aug 2021 00:34:26 +0000
-Message-ID: <134237.r735448494@nixpkgs.nixlore.dev>
-In-Reply-To: <134237@nixpkgs.nixlore.dev>
-References: <134237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawpile,drawpile-server-headless: 2.1.17 -> 2.1.19
+Date: Sat, 21 Aug 2021 00:58:24 +0000
+Message-ID: <134331.rc693279314@nixpkgs.nixlore.dev>
+In-Reply-To: <134331.rc693273931@nixpkgs.nixlore.dev>
+References: <134331@nixpkgs.nixlore.dev> <134331.rc693273931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134237#pullrequestreview-735448494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134331#discussion_r693279314
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
+> @@ -69,23 +69,15 @@ let
+> [...]
+>      rev = version;
+> -    sha256 = "sha256-AFFY+FcY9ExAur13OoWR9285RZtBe6jnRIrwi5raiCM=";
+> +    sha256 = "sha256-MNmzcqTHfMms6q3ZilrChE5WoGzGxnAOkB0a75udA1I=";
+>    };
+>  
+> -  patches = [
+> -    # fix for libmicrohttpd 0.9.71
+> -    (fetchpatch {
+
+Done
+9c0644262fc9b5a7c52c25b74d919c324fb34b6a
