@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: add javascript section
-Date: Sat, 21 Aug 2021 07:22:00 +0000
-Message-ID: <133593.merged.1629530520@nixpkgs.nixlore.dev>
-In-Reply-To: <133593@nixpkgs.nixlore.dev>
-References: <133593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/httpd: add virtualHosts.<name>.listenAddresses option
+Date: Sat, 21 Aug 2021 07:30:36 +0000
+Message-ID: <134008.merged.1629531036@nixpkgs.nixlore.dev>
+In-Reply-To: <134008@nixpkgs.nixlore.dev>
+References: <134008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133593
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134008
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71b36882e466d2d7991c8fc66ce7c92cf88a70ce.
+Merged into master as a1cdf552dce2469e9088e0c86fa33eb34b0ca23f.
