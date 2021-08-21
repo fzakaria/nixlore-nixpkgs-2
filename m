@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-21.05] ffmpeg, ffmpeg-full: enable basic tests
-Date: Sat, 21 Aug 2021 02:46:04 +0000
-Message-ID: <135025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg, ffmpeg-full: enable basic tests
+Date: Sat, 21 Aug 2021 02:46:05 +0000
+Message-ID: <134726.c903042345@nixpkgs.nixlore.dev>
+In-Reply-To: <134726@nixpkgs.nixlore.dev>
+References: <134726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134726#issuecomment-903042345
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-21.05`, triggered by a label in #134726.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/135025
-base-commit: 124ccc3fcdf7bebadb3b0429f93694d2121d6459
+Successfully created backport PR #135025 for `staging-21.05`.
