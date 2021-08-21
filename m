@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squirrel-sql: 4.1.0 -> 4.2.0
-Date: Sat, 21 Aug 2021 16:47:36 +0000
-Message-ID: <134848.c903143399@nixpkgs.nixlore.dev>
-In-Reply-To: <134848@nixpkgs.nixlore.dev>
-References: <134848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inputplug: init at 0.4.0
+Date: Sat, 21 Aug 2021 16:52:56 +0000
+Message-ID: <134949.rc693376790@nixpkgs.nixlore.dev>
+In-Reply-To: <134949.rc693363584@nixpkgs.nixlore.dev>
+References: <134949@nixpkgs.nixlore.dev> <134949.rc693363584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134848#issuecomment-903143399
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134949#discussion_r693376790
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 134848` at 7f8422b2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/X11/inputplug/default.nix b/pkgs/tools/X11/inputplug/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "00gv2i2pxy56l6ysslbscxinr4r0mpk9p2ivkrnjnwhc8j3v8v7h";
+> +  };
+> +
+> +  nativeBuildInputs = [ installShellFiles pkg-config ];
+> +  buildInputs = [ libbsd ];
+> +
+> +  cargoHash = "sha256:161kz47d4psfvh0vm98k8qappg50lpsw1ybyy7s3g3bp6ivfz8jv";
 
-  1 package built successfully:
-
-- squirrel-sql
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/development/tools/database/squirrel-sql/default.nix:73:5:
-```
-   |
-73 |     license = licenses.lgpl21;
-   |     ^
-```
+it should be `cargoSha256` not `cargoHash256`
