@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.influxdb-client: 1.19.0 -> 1.20.0
-Date: Sat, 21 Aug 2021 12:22:06 +0000
-Message-ID: <135036.merged.1629548526@nixpkgs.nixlore.dev>
-In-Reply-To: <135036@nixpkgs.nixlore.dev>
-References: <135036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudfoundry-cli: 7.2.0 -> 7.3.0
+Date: Sat, 21 Aug 2021 12:31:25 +0000
+Message-ID: <135010.r735492742@nixpkgs.nixlore.dev>
+In-Reply-To: <135010@nixpkgs.nixlore.dev>
+References: <135010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135036
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135010#pullrequestreview-735492742
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d3803a2f446e516398c3cec8a01a11750641289.
+Approved.
+
+WFM macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
