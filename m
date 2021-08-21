@@ -1,37 +1,44 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hakrawler: 20201224-e39a514 -> 2.0
-Date: Sat, 21 Aug 2021 23:38:29 +0000
-Message-ID: <135138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hakrawler: 20201224-e39a514 -> 2.0
+Date: Sat, 21 Aug 2021 23:38:30 +0000
+Message-ID: <135138.patch.a1307749a124@nixpkgs.nixlore.dev>
+In-Reply-To: <135138@nixpkgs.nixlore.dev>
+References: <135138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135138/commits/a1307749a12474b7e4dfb1be63d2b238cdd0d613
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.0
-
-Change log: https://github.com/hakluke/hakrawler/releases/tag/2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135138
-base-commit: 1c145df9ae6f06d96e1e3127011ec3513b09dd3e
+ pkgs/tools/security/hakrawler/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/hakrawler/default.nix b/pkgs/tools/security/hakrawler/default.nix
+index fc5ee32bcbab..0e2174e50ae5 100644
+--- a/pkgs/tools/security/hakrawler/default.nix
++++ b/pkgs/tools/security/hakrawler/default.nix
+@@ -5,17 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "hakrawler";
+-  version = "20201224-${lib.strings.substring 0 7 rev}";
+-  rev = "e39a514d0e179d33362ee244c017fb65cc2c12a5";
++  version = "2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hakluke";
+     repo = "hakrawler";
+-    inherit rev;
+-    sha256 = "0wpqfbpgnr94q5n7i4zh806k8n0phyg0ncnz43hqh4bbdh7l1y8a";
++    rev = version;
++    sha256 = "sha256-g0hJGRPLgnWAeB25iIw/JRANrYowfRtAniDD/yAQWYk=";
+   };
+ 
+-  vendorSha256 = "18zs2l77ds0a3wxfqcd91h269g0agnwhginrx3j6gj30dbfls8a1";
++  vendorSha256 = "sha256-VmMNUNThRP1jEAjZeJC4q1IvnQEDqoOM+7a0AnABQnU=";
+ 
+   meta = with lib; {
+     description = "Web crawler for the discovery of endpoints and assets";
