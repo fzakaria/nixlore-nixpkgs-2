@@ -1,35 +1,35 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] starboard: buildFlagsArray -> ldflags
-Date: Sat, 21 Aug 2021 08:29:02 +0000
-Message-ID: <135041.patch.e69c632fce9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] drone-cli: buildFlagsArray -> ldflags
+Date: Sat, 21 Aug 2021 08:29:03 +0000
+Message-ID: <135041.patch.380ddb56e51a@nixpkgs.nixlore.dev>
 In-Reply-To: <135041@nixpkgs.nixlore.dev>
 References: <135041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135041/commits/e69c632fce9f6c5c10e1fcb4f1545b6fad9b31a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135041/commits/380ddb56e51a0442b9ed8bc63f4b11d9cd3a061a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/starboard/default.nix | 6 +++---
+ .../tools/continuous-integration/drone-cli/default.nix      | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/starboard/default.nix b/pkgs/applications/networking/cluster/starboard/default.nix
-index d92518c0b4cc..066b70e8e254 100644
---- a/pkgs/applications/networking/cluster/starboard/default.nix
-+++ b/pkgs/applications/networking/cluster/starboard/default.nix
-@@ -16,9 +16,9 @@ buildGoModule rec {
-   # Don't build and check the integration tests
-   excludedPackages = "itest";
+diff --git a/pkgs/development/tools/continuous-integration/drone-cli/default.nix b/pkgs/development/tools/continuous-integration/drone-cli/default.nix
+index 4534298d395e..21dbbcf0b72c 100644
+--- a/pkgs/development/tools/continuous-integration/drone-cli/default.nix
++++ b/pkgs/development/tools/continuous-integration/drone-cli/default.nix
+@@ -9,9 +9,9 @@ buildGoModule rec {
+ 
+   doCheck = false;
  
 -  preBuild = ''
--    buildFlagsArray+=("-ldflags" "-s -w -X main.version=v${version}")
+-    buildFlagsArray+=("-ldflags" "-X main.version=${version}")
 -  '';
 +  ldflags = [
-+    "-s" "-w" "-X main.version=v${version}"
++    "-X main.version=${version}"
 +  ];
  
-   preCheck = ''
-     # Remove test that requires networking
+   src = fetchFromGitHub {
+     owner = "drone";
