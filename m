@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: power.ups does not work correctly for netclient
-Date: Sat, 21 Aug 2021 02:55:19 +0000
-Message-ID: <113735.c903043446@nixpkgs.nixlore.dev>
-In-Reply-To: <113735@nixpkgs.nixlore.dev>
-References: <113735@nixpkgs.nixlore.dev>
+Subject: Re: raspberrypi-eeprom requires vcgencmd in PATH
+Date: Sat, 21 Aug 2021 02:56:09 +0000
+Message-ID: <113851.c903043551@nixpkgs.nixlore.dev>
+In-Reply-To: <113851@nixpkgs.nixlore.dev>
+References: <113851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113735#issuecomment-903043446
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113851#issuecomment-903043551
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Not stale. This is still an issue.
