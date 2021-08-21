@@ -1,34 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anytype: remove usage of aliases
-Date: Sat, 21 Aug 2021 16:55:12 +0000
-Message-ID: <135088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anytype: remove usage of aliases
+Date: Sat, 21 Aug 2021 16:55:13 +0000
+Message-ID: <135088.patch.aaf3fcae3c00@nixpkgs.nixlore.dev>
+In-Reply-To: <135088@nixpkgs.nixlore.dev>
+References: <135088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135088/commits/aaf3fcae3c00be082759cb5ba794d41b8478709e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135088
-base-commit: f6b27bd905fa0b642b8c6b39bd2f4f168c9d2727
+ pkgs/applications/misc/anytype/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
+index 5574caad9021..c479820ba08e 100644
+--- a/pkgs/applications/misc/anytype/default.nix
++++ b/pkgs/applications/misc/anytype/default.nix
+@@ -15,9 +15,8 @@ in
+ appimageTools.wrapType2 {
+   inherit name src;
+ 
+-  extraPkgs = { pkgs, ... }@args: [
+-    pkgs.gnome3.libsecret
+-  ] ++ appimageTools.defaultFhsEnvArgs.multiPkgs args;
++  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs)
++    ++ [ pkgs.libsecret ];
+ 
+   extraInstallCommands = ''
+     mv $out/bin/${name} $out/bin/${pname}
