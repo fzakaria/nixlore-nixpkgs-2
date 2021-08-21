@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/formats: fix #133802
-Date: Sat, 21 Aug 2021 07:03:11 +0000
-Message-ID: <133807.r735474281@nixpkgs.nixlore.dev>
-In-Reply-To: <133807@nixpkgs.nixlore.dev>
-References: <133807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: add javascript section
+Date: Sat, 21 Aug 2021 07:22:00 +0000
+Message-ID: <133593.merged.1629530520@nixpkgs.nixlore.dev>
+In-Reply-To: <133593@nixpkgs.nixlore.dev>
+References: <133593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133807#pullrequestreview-735474281
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133593
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 71b36882e466d2d7991c8fc66ce7c92cf88a70ce.
