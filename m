@@ -1,17 +1,15 @@
-From: "oceileachair" <oceileachair@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-shell: 40.3 -> 40.4
-Date: Sat, 21 Aug 2021 11:08:47 +0000
-Message-ID: <134960.c903100381@nixpkgs.nixlore.dev>
-In-Reply-To: <134960@nixpkgs.nixlore.dev>
-References: <134960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] engelsystem: 3.1.0 -> 3.2.0
+Date: Sat, 21 Aug 2021 11:18:42 +0000
+Message-ID: <134991.c903101427@nixpkgs.nixlore.dev>
+In-Reply-To: <134991@nixpkgs.nixlore.dev>
+References: <134991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134960#issuecomment-903100381
-X-GitHub-Login: oceileachair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134991#issuecomment-903101427
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't build it at the time due to limited disk space, but I can confirm that it builds and runs on my machine. `gnome-shell --version` outputs `40.4`, but opening GNOME Settings -> About outputs GNOME Version as 40.3. Not sure entirely what's happening here.
-
-I know that GNOME Settings [reads an XML file](https://gitlab.gnome.org/GNOME/gnome-control-center/-/blob/master/panels/info-overview/cc-info-overview-panel.c#L152) containing the version, but not sure what component of GNOME sets that version.
+Seems like the release zip is incomplete, I'm not good enough with composer to know how to fix this
