@@ -1,15 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-shell: 40.3 -> 40.4
-Date: Sat, 21 Aug 2021 14:33:43 +0000
-Message-ID: <134960.c903125392@nixpkgs.nixlore.dev>
-In-Reply-To: <134960@nixpkgs.nixlore.dev>
-References: <134960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inputplug: init at 0.4.0
+Date: Sat, 21 Aug 2021 14:51:43 +0000
+Message-ID: <134949.rc693363574@nixpkgs.nixlore.dev>
+In-Reply-To: <134949.patch.de85b9bb8f93@nixpkgs.nixlore.dev>
+References: <134949@nixpkgs.nixlore.dev> <134949.patch.de85b9bb8f93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134960#issuecomment-903125392
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134949#discussion_r693363574
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.
+> diff --git a/pkgs/tools/X11/inputplug/default.nix b/pkgs/tools/X11/inputplug/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  version = "0.4.0";
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    sha256 = "00gv2i2pxy56l6ysslbscxinr4r0mpk9p2ivkrnjnwhc8j3v8v7h";
+> +  };
+> +
+> +  nativeBuildInputs = [ installShellFiles pkg-config ];
+
+```suggestion
+  nativeBuildInputs = [ installShellFiles pkg-config ];
+
+```
