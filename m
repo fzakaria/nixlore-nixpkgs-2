@@ -1,34 +1,27 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions: Auto-update: 82 new, 111 updated, 4 removed
-Date: Sat, 21 Aug 2021 11:09:55 +0000
-Message-ID: <135066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions: Auto-update
+Date: Sat, 21 Aug 2021 11:09:56 +0000
+Message-ID: <135066.patch.ccb353897142@nixpkgs.nixlore.dev>
+In-Reply-To: <135066@nixpkgs.nixlore.dev>
+References: <135066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135066/commits/ccb3538971421eb4d6a1166e833487975c0f26f0
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Supersedes #126412.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135066
-base-commit: 8ea364404e8cba42304ce970319e3261efd16f99
+ .../desktops/gnome/extensions/collisions.json |  33 ++
+ .../gnome/extensions/extensionRenames.nix     |  17 +-
+ .../desktops/gnome/extensions/extensions.json | 375 +++++++++++-------
+ 3 files changed, 276 insertions(+), 149 deletions(-)
+
+[nixlore: this patch is 1219775 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
+diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/ccb3538971421eb4d6a1166e833487975c0f26f0.patch
