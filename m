@@ -1,38 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-08-19 -> 2021-08-21
-Date: Sat, 21 Aug 2021 07:20:31 +0000
-Message-ID: <135035.patch.7934686ac099@nixpkgs.nixlore.dev>
-In-Reply-To: <135035@nixpkgs.nixlore.dev>
-References: <135035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] sogo: 5.1.1 -> 5.2.0
+Date: Sat, 21 Aug 2021 07:27:48 +0000
+Message-ID: <134956.c903074856@nixpkgs.nixlore.dev>
+In-Reply-To: <134956@nixpkgs.nixlore.dev>
+References: <134956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135035/commits/7934686ac09921a09b9d8d8fe2f2b414ba152e02
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134956#issuecomment-903074856
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 134956` at bb74e9be run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 0adad70f86a2..24b45aae1332 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-08-19";
-+  version = "2021-08-21";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-4GUjQ36FXgDZpLkGXSLy1GEx5+SYYumRpRR2Ucqzeuc=";
-+    sha256 = "sha256-3XSk6a8gaCF8X1Plyfyi1Jtfp2sDLgbstv67hvlM3Gk=";
-   };
- 
-   installPhase = ''
+  2 packages built successfully:
+
+- sogo
+- sope
+
+--------
+
+Result of `nixpkgs-review pr 134956` at bb74e9be run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- sogo
+- sope
