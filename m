@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Use luajit-openresty with Neovim on aarch64-darwin
-Date: Sat, 21 Aug 2021 09:15:56 +0000
-Message-ID: <134791.merged.1629537356@nixpkgs.nixlore.dev>
-In-Reply-To: <134791@nixpkgs.nixlore.dev>
-References: <134791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyupgrade: 2.23.3 -> 2.24.0
+Date: Sat, 21 Aug 2021 09:16:02 +0000
+Message-ID: <135047.c903087865@nixpkgs.nixlore.dev>
+In-Reply-To: <135047@nixpkgs.nixlore.dev>
+References: <135047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134791
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135047#issuecomment-903087865
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 965c1c560a4b4e04fe1427ce866e4745a163347a.
+Result of `nixpkgs-review pr 135047` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.pyupgrade
+- pyupgrade (python39Packages.pyupgrade)
