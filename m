@@ -1,89 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] treewide: buildFlagsArray -> ldflags
-Date: Sat, 21 Aug 2021 10:35:12 +0000
-Message-ID: <135041.c903096797@nixpkgs.nixlore.dev>
-In-Reply-To: <135041@nixpkgs.nixlore.dev>
-References: <135041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.smart-open: 5.1.0 -> 5.2.0
+Date: Sat, 21 Aug 2021 10:42:42 +0000
+Message-ID: <135051.c903097552@nixpkgs.nixlore.dev>
+In-Reply-To: <135051@nixpkgs.nixlore.dev>
+References: <135051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135041#issuecomment-903096797
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135051#issuecomment-903097552
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135041` at c2995424 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 135051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  19 packages built successfully:
+  8 packages marked as broken and skipped:
 
-- assh
-- dgoss
-- dockle
-- drone-cli
-- envdir
-- gitleaks
-- golangci-lint
-- goss
-- grype
-- kiterunner
-- kube3d
-- noti
-- safe
-- starboard
-- starboard-octant-plugin
-- telegraf
-- teler
-- ticker
-- trivy
+- python38Packages.pathy
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.textacy
+- python39Packages.pathy
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
 
-  1 suggestion:
+  5 packages built:
 
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/development/go-packages/generic/default.nix:253:5:
-```
-    |
-253 |     meta = {
-    |     ^
-```
---------
-
-Result of `nixpkgs-review pr 135041` at c2995424 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  20 packages built successfully:
-
-- assh
-- dgoss
-- dockle
-- drone-cli
-- envdir
-- gitleaks
-- golangci-lint
-- goss
-- grype
-- kiterunner
-- kube3d
-- noti
-- safe
-- starboard
-- starboard-octant-plugin
-- telegraf
-- teler
-- ticker
-- trivy
-- vimPlugins.vim-go
-
-  1 suggestion:
-
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/development/go-packages/generic/default.nix:253:5:
-```
-    |
-253 |     meta = {
-    |     ^
-```
+- python38Packages.gensim
+- python38Packages.smart-open
+- python39Packages.gensim
+- python39Packages.smart-open
+- snakemake
