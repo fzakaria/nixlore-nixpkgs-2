@@ -1,20 +1,38 @@
-From: "bobberb" <bobberb@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himalaya: 2.2.1 -> 3.0.0
-Date: Sun, 13 Dec 2026 18:59:56 +0000
-Message-ID: <593854.r6321602510@nixpkgs.nixlore.dev>
-In-Reply-To: <593854@nixpkgs.nixlore.dev>
-References: <593854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidenv: regenerate repo.json
+Date: Sat, 21 Aug 2021 10:14:26 +0000
+Message-ID: <135056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593854#pullrequestreview-6321602510
-X-GitHub-Login: bobberb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135056
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built x86_64-linux: default features, plus `--no-default-features` with `pimdir,rustls-aws,imap`. Tests pass, binary runs, docs and completions are installed. LGTM after a rebase, a few nits:
+###### Motivation for this change
 
-- `env.NIX_LDFLAGS = "-rpath ..."` looks unneeded. The cargo setup hook forces system sqlite and the ld-wrapper already puts sqlite and aws-lc in the RUNPATH. I built the pimdir variant with it emptied and got the same RUNPATH, and postInstall ran fine. Do you have a case that fails without it? If not, I'd drop it, since it currently applies to every build (including non-pimdir, mingw, darwin).
-- The mingw `sqlite'` override would be better fixed in `sqlite` itself, or at least left with a TODO pointing at an issue.
-- `__darwinAllowLocalNetworking` only allows localhost, so the comment could say the tests bind local sockets rather than "require network".
-- Release note: needs a rebase (conflict), and per the docs bot something like "`himalaya` 3.0.0 is a low-level CLI and drops ..." reads better than "brings breaking changes / It becomes".
+I need platform version 31 for a project.
+
+###### Things done
+
+Currently using this branch in the project I needed it for. `nixpkgs-review` fails to build one derivation, but that requires a fixed derivation to be added to the store manually, which needs an account to download.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135056
+base-commit: 8ea364404e8cba42304ce970319e3261efd16f99
