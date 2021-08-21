@@ -1,36 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/37] mate.eom: 1.24.2 -> 1.26.0
-Date: Sat, 21 Aug 2021 16:00:35 +0000
-Message-ID: <135084.patch.738a1824f0f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/37] mate.libmatekbd: 1.24.1 -> 1.26.0
+Date: Sat, 21 Aug 2021 16:00:36 +0000
+Message-ID: <135084.patch.e08af763d85b@nixpkgs.nixlore.dev>
 In-Reply-To: <135084@nixpkgs.nixlore.dev>
 References: <135084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135084/commits/738a1824f0f0ee999415356cdc6ddd2a1b41fea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135084/commits/e08af763d85ba4afa6f9b517f62d6db4b2fea854
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/eom/default.nix | 4 ++--
+ pkgs/desktops/mate/libmatekbd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/eom/default.nix b/pkgs/desktops/mate/eom/default.nix
-index 27c120796541..7947247bf1c6 100644
---- a/pkgs/desktops/mate/eom/default.nix
-+++ b/pkgs/desktops/mate/eom/default.nix
+diff --git a/pkgs/desktops/mate/libmatekbd/default.nix b/pkgs/desktops/mate/libmatekbd/default.nix
+index 8d0b567f1615..967e223f2b0e 100644
+--- a/pkgs/desktops/mate/libmatekbd/default.nix
++++ b/pkgs/desktops/mate/libmatekbd/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "eom";
--  version = "1.24.2";
+   pname = "libmatekbd";
+-  version = "1.24.1";
 +  version = "1.26.0";
  
    src = fetchurl {
      url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "08rjckr1hdw7c31f2hzz3vq0rn0c5z3hmvl409y6k6ns583k1bgf";
-+    sha256 = "1nv7q0yw11grgxr5lyvll0f7fl823kpjp05z81bwgnvd76m6kw97";
+-    sha256 = "17mcxfkvl14p04id3n5kbhpjwjq00c8wmbyciyy2hm7kwdln6zx8";
++    sha256 = "1b8iv2hmy8z2zzdsx8j5g583ddxh178bq8dnlqng9ifbn35fh3i2";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ pkg-config gettext ];
