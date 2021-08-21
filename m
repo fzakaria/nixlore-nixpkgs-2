@@ -1,36 +1,56 @@
-From: "p3psi-boo" <p3psi-boo@users.noreply.github.com>
+From: "p3psi" <43925055+p3psi-boo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clfswm: support custom package
-Date: Sat, 21 Aug 2021 19:58:14 +0000
-Message-ID: <135108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clfswm: support custom package
+Date: Sat, 21 Aug 2021 19:58:15 +0000
+Message-ID: <135108.patch.9e507a931486@nixpkgs.nixlore.dev>
+In-Reply-To: <135108@nixpkgs.nixlore.dev>
+References: <135108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135108/commits/9e507a93148613753b87bf00b39d7bf218355170
 X-GitHub-Login: p3psi-boo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fix example
 
-To support custom package, like [LdBeth/CLFSWM](https://github.com/LdBeth/CLFSWM)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Remove example
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135108
-base-commit: 6cc260cfd60f094500b79e279069b499806bf6d8
+ .../services/x11/window-managers/clfswm.nix      | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/x11/window-managers/clfswm.nix b/nixos/modules/services/x11/window-managers/clfswm.nix
+index 171660c53ac3..5015852db69f 100644
+--- a/nixos/modules/services/x11/window-managers/clfswm.nix
++++ b/nixos/modules/services/x11/window-managers/clfswm.nix
+@@ -8,17 +8,27 @@ in
+ 
+ {
+   options = {
+-    services.xserver.windowManager.clfswm.enable = mkEnableOption "clfswm";
++    services.xserver.windowManager.clfswm = {
++      enable = mkEnableOption "clfswm";
++      package = mkOption {
++        type        = types.package;
++        default     = pkgs.lispPackages.clfswm;
++        defaultText = "pkgs.lispPackages.clfswm";
++        description = ''
++          clfswm package to use.
++        '';
++      };
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+     services.xserver.windowManager.session = singleton {
+       name = "clfswm";
+       start = ''
+-        ${pkgs.lispPackages.clfswm}/bin/clfswm &
++        ${cfg.package}/bin/clfswm &
+         waitPID=$!
+       '';
+     };
+-    environment.systemPackages = [ pkgs.lispPackages.clfswm ];
++    environment.systemPackages = [ cfg.package ];
+   };
+ }
