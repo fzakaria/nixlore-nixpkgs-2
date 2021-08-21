@@ -1,36 +1,56 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] factorio: 1.1.37 -> 1.1.38
-Date: Sat, 21 Aug 2021 00:21:07 +0000
-Message-ID: <135021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] factorio: 1.1.37 -> 1.1.38
+Date: Sat, 21 Aug 2021 00:21:08 +0000
+Message-ID: <135021.patch.745542a016a9@nixpkgs.nixlore.dev>
+In-Reply-To: <135021@nixpkgs.nixlore.dev>
+References: <135021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135021/commits/745542a016a900d56ecc6ea4c664da2444a1043e
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://forums.factorio.com/viewtopic.php?t=99653&p=551022
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135021
-base-commit: 3fa9700cd01ed6fd6b49a6b480d0838571eaf6d0
+ pkgs/games/factorio/versions.json | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
+index acbc0c4cbc22..496433f059f2 100644
+--- a/pkgs/games/factorio/versions.json
++++ b/pkgs/games/factorio/versions.json
+@@ -10,12 +10,12 @@
+         "version": "1.1.37"
+       },
+       "stable": {
+-        "name": "factorio_alpha_x64-1.1.37.tar.xz",
++        "name": "factorio_alpha_x64-1.1.38.tar.xz",
+         "needsAuth": true,
+-        "sha256": "0aj8w38lx8bx3d894qxr416x515ijadrlcynvvqjaj1zx3acldzh",
++        "sha256": "0cjhfyz4j06yn08n239ajjjpgykh39hzifhmd0ygr5szw9gdc851",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.37/alpha/linux64",
+-        "version": "1.1.37"
++        "url": "https://factorio.com/get-download/1.1.38/alpha/linux64",
++        "version": "1.1.38"
+       }
+     },
+     "demo": {
+@@ -46,12 +46,12 @@
+         "version": "1.1.37"
+       },
+       "stable": {
+-        "name": "factorio_headless_x64-1.1.37.tar.xz",
++        "name": "factorio_headless_x64-1.1.38.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0hawwjdaxgbrkb80vn9jk6dn0286mq35zkgg5vvv5zhi339pqwwg",
++        "sha256": "1c929pa9ifz0cvmx9k5yd267hjd5p7fdbln0czl3dq1vlskk1w71",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.37/headless/linux64",
+-        "version": "1.1.37"
++        "url": "https://factorio.com/get-download/1.1.38/headless/linux64",
++        "version": "1.1.38"
+       }
+     }
+   }
