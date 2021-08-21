@@ -1,35 +1,35 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] drone-cli: buildFlagsArray -> ldflags
-Date: Sat, 21 Aug 2021 08:29:03 +0000
-Message-ID: <135041.patch.380ddb56e51a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] dockle: buildFlagsArray -> ldflags
+Date: Sat, 21 Aug 2021 08:29:04 +0000
+Message-ID: <135041.patch.69c7777320a5@nixpkgs.nixlore.dev>
 In-Reply-To: <135041@nixpkgs.nixlore.dev>
 References: <135041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135041/commits/380ddb56e51a0442b9ed8bc63f4b11d9cd3a061a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135041/commits/69c7777320a584e119e613064e0396bddc242102
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/drone-cli/default.nix      | 6 +++---
+ pkgs/development/tools/dockle/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/drone-cli/default.nix b/pkgs/development/tools/continuous-integration/drone-cli/default.nix
-index 4534298d395e..21dbbcf0b72c 100644
---- a/pkgs/development/tools/continuous-integration/drone-cli/default.nix
-+++ b/pkgs/development/tools/continuous-integration/drone-cli/default.nix
-@@ -9,9 +9,9 @@ buildGoModule rec {
- 
-   doCheck = false;
+diff --git a/pkgs/development/tools/dockle/default.nix b/pkgs/development/tools/dockle/default.nix
+index 437f7f2da581..084f5eea21d3 100644
+--- a/pkgs/development/tools/dockle/default.nix
++++ b/pkgs/development/tools/dockle/default.nix
+@@ -16,9 +16,9 @@ buildGoModule rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ btrfs-progs lvm2 ];
  
 -  preBuild = ''
--    buildFlagsArray+=("-ldflags" "-X main.version=${version}")
+-    buildFlagsArray+=("-ldflags" "-s -w -X main.version=${version}")
 -  '';
 +  ldflags = [
-+    "-X main.version=${version}"
++    "-s" "-w" "-X main.version=${version}"
 +  ];
  
-   src = fetchFromGitHub {
-     owner = "drone";
+   preCheck = ''
+     # Remove tests that use networking
