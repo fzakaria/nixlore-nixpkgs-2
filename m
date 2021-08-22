@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] ptcollab: 0.4.1 -> 0.4.2
-Date: Sun, 22 Aug 2021 14:11:15 +0000
-Message-ID: <135287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptcollab: 0.4.1 -> 0.4.2
+Date: Sun, 22 Aug 2021 14:11:16 +0000
+Message-ID: <135260.c903275249@nixpkgs.nixlore.dev>
+In-Reply-To: <135260@nixpkgs.nixlore.dev>
+References: <135260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135260#issuecomment-903275249
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #135260.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/135287
-base-commit: 422b95f54fe8edc264710cbc3a13ae643e0c5f1e
+Successfully created backport PR #135287 for `release-21.05`.
