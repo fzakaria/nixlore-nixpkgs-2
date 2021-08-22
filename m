@@ -1,60 +1,67 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pytest-mpl: 0.12 -> 0.13
-Date: Sun, 22 Aug 2021 19:38:38 +0000
-Message-ID: <135205.c903319926@nixpkgs.nixlore.dev>
-In-Reply-To: <135205@nixpkgs.nixlore.dev>
-References: <135205@nixpkgs.nixlore.dev>
+Subject: netbsd.compat cannot be cross-compiled
+Date: Sun, 22 Aug 2021 19:38:44 +0000
+Message-ID: <135332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135205#issuecomment-903319926
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135332
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135205` at 637cad02 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+`netbsd.compat` cross-compilation is broken. The package appears to cross-compile successfully, but produces native object files for the build system's architecture rather than the host system. This causes downstream failures when cross-compiling libs which depend on libnbcompat.
 
-  2 packages marked as broken and skipped:
+### Steps To Reproduce
 
-- python38Packages.datashader
-- python39Packages.datashader
+On an x86_64 builder:
+```
+> nix-build . -A pkgsCross.muslpi.netbsd.compat
+> readelf -h result/lib/libnbcompat.a
+<snip>
+File: result/lib/libnbcompat.a(rec_utils.lo)
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          1112 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         12
+  Section header string table index: 11
+```
+### Expected behavior
+libnbcompat should produce libraries for the host platform
 
-  14 packages built successfully:
+### Additional context
+netbsd.compat is a dependency of netbsd.fts, which is used as a compatibility shim when compiling for musl platforms, because musl libc does not have builtin fts support.
 
-- python38Packages.colorcet
-- python38Packages.holoviews
-- python38Packages.hvplot
-- python38Packages.intake
-- python38Packages.nbsmoke
-- python38Packages.pytest-mpl
-- python38Packages.runway-python
-- python39Packages.colorcet
-- python39Packages.holoviews
-- python39Packages.hvplot
-- python39Packages.intake
-- python39Packages.nbsmoke
-- python39Packages.pytest-mpl
-- python39Packages.runway-python
+I plan to switch our toplevel fts to use musl-fts until this is resolved. A number of other musl-focused distros use musl-fts for this purpose: https://repology.org/project/musl-fts/versions.
 
---------
+### Notify maintainers
+@Ericson2314
 
-Result of `nixpkgs-review pr 135205` at 637cad02 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Metadata
 
-  16 packages built successfully:
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: netbsd.compat
+# a list of nixos modules affected by the problem
+module:
+```
 
-- python38Packages.colorcet
-- python38Packages.datashader
-- python38Packages.holoviews
-- python38Packages.hvplot
-- python38Packages.intake
-- python38Packages.nbsmoke
-- python38Packages.pytest-mpl
-- python38Packages.runway-python
-- python39Packages.colorcet
-- python39Packages.datashader
-- python39Packages.holoviews
-- python39Packages.hvplot
-- python39Packages.intake
-- python39Packages.nbsmoke
-- python39Packages.pytest-mpl
-- python39Packages.runway-python
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/135332
