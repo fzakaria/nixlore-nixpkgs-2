@@ -1,39 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.desktop-notifier: 3.3.1 -> 3.3.2
-Date: Sun, 22 Aug 2021 11:20:24 +0000
-Message-ID: <135258.patch.939b767fc7f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.maestral: 1.4.6 -> 1.4.8
+Date: Sun, 22 Aug 2021 11:20:25 +0000
+Message-ID: <135258.patch.0bff301efb11@nixpkgs.nixlore.dev>
 In-Reply-To: <135258@nixpkgs.nixlore.dev>
 References: <135258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135258/commits/939b767fc7f35800ce06849280b09cd72a30e788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135258/commits/0bff301efb117ea3919a8d02641de843c607b727
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/desktop-notifier/default.nix | 4 ++--
+ pkgs/development/python-modules/maestral/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
-index ee6e1db06aca..51d041e3a808 100644
---- a/pkgs/development/python-modules/desktop-notifier/default.nix
-+++ b/pkgs/development/python-modules/desktop-notifier/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
+index 50180f43b8ed..070030582648 100644
+--- a/pkgs/development/python-modules/maestral/default.nix
++++ b/pkgs/development/python-modules/maestral/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "desktop-notifier";
--  version = "3.3.1";
-+  version = "3.3.2";
+   pname = "maestral";
+-  version = "1.4.6";
++  version = "1.4.8";
    disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
      owner = "SamSchott";
-     repo = pname;
+     repo = "maestral";
      rev = "v${version}";
--    sha256 = "sha256-GbsbwCKRTgLk0xK6MGKb1Tp6cd8q3h6OUdJ2f+VPyzk=";
-+    sha256 = "sha256-h7an/Fm9pNnThCHXg9PAKG822dqXE/CUuW8lDJlwMfw=";
+-    sha256 = "sha256-kaRcM8Z0xeDp3JYputKZmzTfYYq2oKpF7AM6ciFF7I4=";
++    sha256 = "sha256-sxPogzQW+P8yrqaaJHrQu7e0ztgwWUI0kLikcmrhYoQ=";
    };
  
    propagatedBuildInputs = [
