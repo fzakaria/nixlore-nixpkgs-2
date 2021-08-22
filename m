@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grocy: 3.1.0 -> 3.1.1
-Date: Sun, 22 Aug 2021 20:06:09 +0000
-Message-ID: <135335.patch.e52facaf7575@nixpkgs.nixlore.dev>
-In-Reply-To: <135335@nixpkgs.nixlore.dev>
-References: <135335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.14.6 -> 1.15.0
+Date: Sun, 22 Aug 2021 20:08:12 +0000
+Message-ID: <135254.r735606363@nixpkgs.nixlore.dev>
+In-Reply-To: <135254@nixpkgs.nixlore.dev>
+References: <135254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135335/commits/e52facaf7575ce3e520b8081523cad96e6fd36a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135254#pullrequestreview-735606363
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/grocy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/grocy/default.nix b/pkgs/servers/grocy/default.nix
-index 96c7cbbdf710..a417b8e38f7e 100644
---- a/pkgs/servers/grocy/default.nix
-+++ b/pkgs/servers/grocy/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "grocy";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   src = fetchurl {
-     url = "https://github.com/grocy/grocy/releases/download/v${version}/grocy_${version}.zip";
--    sha256 = "sha256-ohviTI2np6z+SjV2CDScouI8Lh2Ru4+CE00KlgT40i8=";
-+    sha256 = "sha256-xoYjaZF7Frz+QPZ37fBSbgXTwsR/+Na+XsP5tfATgNg=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Reviewed-by: kolaente <kolaente@users.noreply.github.com>
