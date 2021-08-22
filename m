@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: split dev output
-Date: Sun, 22 Aug 2021 22:37:22 +0000
-Message-ID: <135340.c903340569@nixpkgs.nixlore.dev>
-In-Reply-To: <135340@nixpkgs.nixlore.dev>
-References: <135340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.envisage: 5.0.0 -> 6.0.1
+Date: Sun, 22 Aug 2021 22:47:13 +0000
+Message-ID: <135159.r735617323@nixpkgs.nixlore.dev>
+In-Reply-To: <135159@nixpkgs.nixlore.dev>
+References: <135159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135340#issuecomment-903340569
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135159#pullrequestreview-735617323
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The man output gets installed by default, but you can turn it off to save disk space.
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
