@@ -1,37 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmq-server: 3.9.3 -> 3.9.4
-Date: Sun, 22 Aug 2021 12:02:06 +0000
-Message-ID: <135264.patch.2961221b6eff@nixpkgs.nixlore.dev>
-In-Reply-To: <135264@nixpkgs.nixlore.dev>
-References: <135264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.31.0 -> 0.33.0
+Date: Sun, 22 Aug 2021 12:02:12 +0000
+Message-ID: <135243.c903258171@nixpkgs.nixlore.dev>
+In-Reply-To: <135243@nixpkgs.nixlore.dev>
+References: <135243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135264/commits/2961221b6eff225e8b55d6b7a54c01606b0aef6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135243#issuecomment-903258171
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/amqp/rabbitmq-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Can't build it on darwin:
+```
+# github.com/open-telemetry/opentelemetry-collector-contrib/cmd/otelcontribcol
+/nix/store/5psc6givws1ww94hbvr8411mb59nqqy4-go-1.16.7/share/go/pkg/tool/darwin_amd64/link: running clang failed: exit status 1
+duplicate symbol '_readdrivestat' in:
+    /private/tmp/nix-build-opentelemetry-collector-0.33.0.drv-0/go-link-390201380/000029.o
+    /private/tmp/nix-build-opentelemetry-collector-0.33.0.drv-0/go-link-390201380/000032.o
+ld: 1 duplicate symbol for architecture x86_64
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+builder for '/nix/store/34057slahhipnfp1y3qyji0512yyhz5i-opentelemetry-collector-0.33.0.drv' failed with exit code 1
+error: build of '/nix/store/34057slahhipnfp1y3qyji0512yyhz5i-opentelemetry-collector-0.33.0.drv' failed
+```
 
-diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
-index a3ff060f9337..33541da86b28 100644
---- a/pkgs/servers/amqp/rabbitmq-server/default.nix
-+++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
-@@ -27,12 +27,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rabbitmq-server";
--  version = "3.9.3";
-+  version = "3.9.4";
- 
-   # when updating, consider bumping elixir version in all-packages.nix
-   src = fetchurl {
-     url = "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-33nrS29t/a8D8Rl+d/ipRU2923QKr+EAN3rgxisCR0U=";
-+    sha256 = "sha256-L2ftgdk7QmWl3iQR52G4SwZyI4NURybVMQ1WtcHPvHE=";
-   };
- 
-   nativeBuildInputs = [ unzip xmlto docbook_xml_dtd_45 docbook_xsl zip rsync ];
+Will wait for ofborg: https://github.com/NixOS/nixpkgs/pull/135243/checks?check_run_id=3392948661
