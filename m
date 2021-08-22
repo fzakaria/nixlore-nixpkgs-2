@@ -1,19 +1,34 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.libXft: 2.3.3 -> 2.3.4
-Date: Sun, 22 Aug 2021 18:04:14 +0000
-Message-ID: <135062.r735598443@nixpkgs.nixlore.dev>
-In-Reply-To: <135062@nixpkgs.nixlore.dev>
-References: <135062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat: 0.18.2 -> 0.18.3
+Date: Sun, 22 Aug 2021 18:07:42 +0000
+Message-ID: <135320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135062#pullrequestreview-735598443
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135320
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-![image](https://user-images.githubusercontent.com/4971975/130365345-0b4b9785-ed6e-45c1-9254-92c15da733bf.png)
+###### Things done
 
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135320
+base-commit: 607fea187f3d8e128fffea79e4c0534516bba9c0
