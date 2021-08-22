@@ -1,18 +1,15 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 2.1.15 -> 2.1.40 (fixes #112849) [DRAFT for others to pick up]
-Date: Wed, 18 Aug 2021 16:45:41 +0000
-Message-ID: <112921.c901267073@nixpkgs.nixlore.dev>
-In-Reply-To: <112921@nixpkgs.nixlore.dev>
-References: <112921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems: add mips-embedded
+Date: Sun, 22 Aug 2021 17:27:10 +0000
+Message-ID: <112627.c903302575@nixpkgs.nixlore.dev>
+In-Reply-To: <112627@nixpkgs.nixlore.dev>
+References: <112627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112921#issuecomment-901267073
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112627#issuecomment-903302575
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*heavy heavy curses*
-https://github.com/bazelbuild/rules_rust/issues/64#issuecomment-687704649
-
-Making progress, now debugging the Qt build
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
