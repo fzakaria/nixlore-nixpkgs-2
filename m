@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dovecot: Switch systemd service type to notify
-Date: Sun, 22 Aug 2021 17:15:10 +0000
-Message-ID: <134940.merged.1629652510@nixpkgs.nixlore.dev>
-In-Reply-To: <134940@nixpkgs.nixlore.dev>
-References: <134940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.PerlTidy: revert "use shortenPerlShebang on darwin"
+Date: Sun, 22 Aug 2021 17:35:10 +0000
+Message-ID: <135049.merged.1629653710@nixpkgs.nixlore.dev>
+In-Reply-To: <135049@nixpkgs.nixlore.dev>
+References: <135049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134940
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135049
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e19ea6cd153234004dfb505aef00179ce91c8a3.
+Merged into master as a55701fecaddf1ccfc3aa44695ca1d8ea454cfd9.
