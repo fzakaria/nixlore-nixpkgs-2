@@ -1,35 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloud-init: add licenses
-Date: Sun, 22 Aug 2021 09:42:58 +0000
-Message-ID: <135244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloud-init: add licenses
+Date: Sun, 22 Aug 2021 09:42:59 +0000
+Message-ID: <135244.patch.fe473b56444e@nixpkgs.nixlore.dev>
+In-Reply-To: <135244@nixpkgs.nixlore.dev>
+References: <135244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135244/commits/fe473b56444e352b55acc6294f8d890c65daf917
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add [licensing details](https://github.com/canonical/cloud-init/blob/main/LICENSE).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135244
-base-commit: 4fdfea5fcc1af256d2057a8eda1a29f494f23bf6
+ pkgs/tools/virtualization/cloud-init/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
+index 439cf47e55c1..dd30969ed8bd 100644
+--- a/pkgs/tools/virtualization/cloud-init/default.nix
++++ b/pkgs/tools/virtualization/cloud-init/default.nix
+@@ -104,6 +104,7 @@ buildPythonApplication rec {
+   meta = with lib; {
+     homepage = "https://cloudinit.readthedocs.org";
+     description = "Provides configuration and customization of cloud instance";
++    license = with licenses; [ asl20 gpl3Plus ];
+     maintainers = with maintainers; [ madjar phile314 ];
+     platforms = platforms.all;
+   };
