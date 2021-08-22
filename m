@@ -1,54 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.pyodbc: 4.0.31 -> 4.0.32
-Date: Sun, 22 Aug 2021 17:38:16 +0000
-Message-ID: <135174.c903304098@nixpkgs.nixlore.dev>
-In-Reply-To: <135174@nixpkgs.nixlore.dev>
-References: <135174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskopen: 1.1.4 -> 1.1.5
+Date: Sun, 22 Aug 2021 17:40:08 +0000
+Message-ID: <135179.c903304310@nixpkgs.nixlore.dev>
+In-Reply-To: <135179@nixpkgs.nixlore.dev>
+References: <135179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135174#issuecomment-903304098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135179#issuecomment-903304310
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135174` at 763f9227 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 135179` at 5ad72572 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package built successfully:
 
-- python38Packages.pyodbc
-- python39Packages.pyodbc
+- taskopen
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/development/python-modules/pyodbc/default.nix:18:0:
+Near pkgs/applications/misc/taskopen/default.nix:13:3:
 ```
    |
-18 |     description = "Python ODBC module to connect to almost any database";
-   | ^
+13 |   installPhase = ''
+   |   ^
 ```
---------
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-Result of `nixpkgs-review pr 135174` at 763f9227 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+which is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-  2 packages built successfully:
-
-- python38Packages.pyodbc
-- python39Packages.pyodbc
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/pyodbc/default.nix:18:0:
+Near pkgs/applications/misc/taskopen/default.nix:11:3:
 ```
    |
-18 |     description = "Python ODBC module to connect to almost any database";
-   | ^
+11 |   buildInputs = [ which perl ] ++ (with perlPackages; [ JSON ]);
+   |   ^
 ```
