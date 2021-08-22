@@ -1,42 +1,28 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskopen: 1.1.4 -> 1.1.5
-Date: Sun, 22 Aug 2021 17:40:08 +0000
-Message-ID: <135179.c903304310@nixpkgs.nixlore.dev>
-In-Reply-To: <135179@nixpkgs.nixlore.dev>
-References: <135179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hasura-graphql-engine: add Lassulus as maintainer for additional packages
+Date: Sun, 22 Aug 2021 17:40:27 +0000
+Message-ID: <135164.rc693533980@nixpkgs.nixlore.dev>
+In-Reply-To: <135164.rc693432416@nixpkgs.nixlore.dev>
+References: <135164@nixpkgs.nixlore.dev> <135164.rc693432416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135179#issuecomment-903304310
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135164#discussion_r693533980
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135179` at 5ad72572 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1302,6 +1302,17 @@ self: super: {
+> [...]
+> +    hspec-discover = dontCheck super.hspec-discover_2_8_3;
+> +  });
+> +  hasura-ekg-json = super.hasura-ekg-json.overrideScope (self: super: {
+> +    ekg-core = self.hasura-ekg-core;
+> +    hspec = dontCheck self.hspec_2_8_3;
+> +    hspec-core = dontCheck self.hspec-core_2_8_3;
+> +    hspec-discover = dontCheck super.hspec-discover_2_8_3;
+> +  });
 
-  1 package built successfully:
-
-- taskopen
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/taskopen/default.nix:13:3:
-```
-   |
-13 |   installPhase = ''
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-which is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/misc/taskopen/default.nix:11:3:
-```
-   |
-11 |   buildInputs = [ which perl ] ++ (with perlPackages; [ JSON ]);
-   |   ^
-```
+I like the second solution. I have done similar things with hls.
+Only issue with this is that we loose the duplicate key errors if we end up with overlays in both attrsets.
