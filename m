@@ -1,31 +1,18 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] maestral-gui: Add pythonImportsCheck
-Date: Sun, 22 Aug 2021 11:20:28 +0000
-Message-ID: <135258.patch.51a14e3340e3@nixpkgs.nixlore.dev>
-In-Reply-To: <135258@nixpkgs.nixlore.dev>
-References: <135258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.11.2 -> 8.11.3
+Date: Sun, 22 Aug 2021 11:21:18 +0000
+Message-ID: <135130.r735566459@nixpkgs.nixlore.dev>
+In-Reply-To: <135130@nixpkgs.nixlore.dev>
+References: <135130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135258/commits/51a14e3340e38fe2568d9f92beb0ca418dc42a64
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135130#pullrequestreview-735566459
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/maestral-qt/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
-index cff3e3f13f4c..2040aa39cebd 100644
---- a/pkgs/applications/networking/maestral-qt/default.nix
-+++ b/pkgs/applications/networking/maestral-qt/default.nix
-@@ -40,6 +40,8 @@ python3.pkgs.buildPythonApplication rec {
-   # no tests
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "maestral_qt" ];
-+
-   meta = with lib; {
-     description = "GUI front-end for maestral (an open-source Dropbox client) for Linux";
-     license = licenses.mit;
+~~vips: remove unused fetchpatch~~
+Ignore, I'm failing at committing a suggestion, but I'm impressed at the automated tooling, I'll open a new PR with the fetchpatch removed
