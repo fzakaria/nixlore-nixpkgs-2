@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: releaseTools.debBuild doesn't seem to work anymore and should/maybe be removed.
-Date: Sat, 21 Aug 2021 21:43:39 +0000
-Message-ID: <134572.c903179813@nixpkgs.nixlore.dev>
-In-Reply-To: <134572@nixpkgs.nixlore.dev>
-References: <134572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luks: automatic tpm unlocking
+Date: Sun, 22 Aug 2021 18:08:24 +0000
+Message-ID: <134577.c903308043@nixpkgs.nixlore.dev>
+In-Reply-To: <134577@nixpkgs.nixlore.dev>
+References: <134577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134572#issuecomment-903179813
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134577#issuecomment-903308043
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please ask the maintainers and/or relevant contributors from the file's history.
+@cwyc reading through http://0pointer.net/blog/unlocking-luks2-volumes-with-tpm2-fido2-pkcs11-security-hardware-on-systemd-248.html, could we also use `systemd-cryptenroll` (depends on https://github.com/NixOS/nixpkgs/pull/131618) for this?
