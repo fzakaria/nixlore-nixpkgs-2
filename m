@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pycdio: 2.1.0 -> 2.1.1
-Date: Sun, 22 Aug 2021 17:14:59 +0000
-Message-ID: <135263.r735595395@nixpkgs.nixlore.dev>
-In-Reply-To: <135263@nixpkgs.nixlore.dev>
-References: <135263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cointop: 1.6.5 -> 1.6.6
+Date: Sun, 22 Aug 2021 17:15:51 +0000
+Message-ID: <135314.merged.1629652551@nixpkgs.nixlore.dev>
+In-Reply-To: <135314@nixpkgs.nixlore.dev>
+References: <135314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135263#pullrequestreview-735595395
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135314
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as b4692e4197869c42c46d77e31af7e687e1892f55.
