@@ -1,21 +1,27 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elementary-planner: 2.6.9 -> 2.7
-Date: Sun, 22 Aug 2021 15:50:48 +0000
-Message-ID: <135307.rc693521240@nixpkgs.nixlore.dev>
-In-Reply-To: <135307.rc693519852@nixpkgs.nixlore.dev>
-References: <135307@nixpkgs.nixlore.dev> <135307.rc693519852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] octoprint: 1.5.3 -> 1.6.1
+Date: Sun, 22 Aug 2021 15:51:01 +0000
+Message-ID: <135302.rc693521251@nixpkgs.nixlore.dev>
+In-Reply-To: <135302.patch.9ec7deee8bcf@nixpkgs.nixlore.dev>
+References: <135302@nixpkgs.nixlore.dev> <135302.patch.9ec7deee8bcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135307#discussion_r693521240
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135302#discussion_r693521251
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/elementary-planner/default.nix b/pkgs/applications/office/elementary-planner/default.nix
-> @@ -58,6 +60,8 @@ stdenv.mkDerivation rec {
->      sqlite
->      webkitgtk
->      libgdata # required by some dependency transitively
+> diff --git a/pkgs/development/python-modules/immutabledict/default.nix b/pkgs/development/python-modules/immutabledict/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-Zz+48w9G0j3TlAULl59bf0xTmJgrmevIVPuHPmRrlno=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "";
+> +    homepage = "";
 
-I'm not sure what's the rationale for this comment, as a matter of fact `libgdata` is listed as a direct dependency in [`meson.build`](https://github.com/alainm23/planner/blob/master/meson.build).
+You forgot something here.
