@@ -1,52 +1,52 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.ppx_cstubs: 0.6.1.1 -> 0.6.1.2
-Date: Sun, 22 Aug 2021 05:43:58 +0000
-Message-ID: <135191.patch.40dc9cbff05d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.integers: 0.4.0 -> 0.5.1
+Date: Sun, 22 Aug 2021 05:43:59 +0000
+Message-ID: <135191.patch.727892c1c953@nixpkgs.nixlore.dev>
 In-Reply-To: <135191@nixpkgs.nixlore.dev>
 References: <135191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135191/commits/40dc9cbff05dedc0559bd1b52c8fa2e79615e263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135191/commits/727892c1c9538c83b861e513cdd51f8057ac8467
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fdopen/ppx_cstubs/raw/0.6.1.2/CHANGES.md
+https://github.com/ocamllabs/ocaml-integers/raw/0.5.1/CHANGES.md
 ---
- pkgs/development/ocaml-modules/ppx_cstubs/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/integers/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_cstubs/default.nix b/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
-index b4ddb4dd5e45..6ad6c4cd8985 100644
---- a/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/ocaml-modules/integers/default.nix b/pkgs/development/ocaml-modules/integers/default.nix
+index 97443bf5706e..ed5ccbedb64d 100644
+--- a/pkgs/development/ocaml-modules/integers/default.nix
++++ b/pkgs/development/ocaml-modules/integers/default.nix
+@@ -1,20 +1,23 @@
+-{ lib, fetchzip, buildDunePackage, ocaml }:
++{ lib, fetchFromGitHub, buildDunePackage, ocaml }:
  
  buildDunePackage rec {
-   pname = "ppx_cstubs";
--  version = "0.6.1.1";
-+  version = "0.6.1.2";
+   pname = "integers";
+-  version = "0.4.0";
++  version = "0.5.1";
  
-   useDune2 = true;
+   useDune2 = lib.versionAtLeast ocaml.version "4.08";
  
-@@ -21,7 +21,7 @@ buildDunePackage rec {
-     owner = "fdopen";
-     repo = "ppx_cstubs";
-     rev = version;
--    sha256 = "0rgg78435ypi6ryhcq5ljkch4qjvra2jqjd47c2hhhcbwvi2ssxh";
-+    sha256 = "15cjb9ygnvp2kv85rrb7ncz7yalifyl7wd2hp2cl8r1qrpgi1d0w";
+-  src = fetchzip {
+-    url = "https://github.com/ocamllabs/ocaml-integers/archive/${version}.tar.gz";
+-    sha256 = "0yp3ab0ph7mp5741g7333x4nx8djjvxzpnv3zvsndyzcycspn9dd";
++  src = fetchFromGitHub {
++    owner = "ocamllabs";
++    repo = "ocaml-integers";
++    rev = version;
++    sha256 = "0by5pc851fk7ccxqy1w2qc5jwn9z8whyqhs5gxlm5986vr9msnyi";
    };
  
-   buildInputs = [
-@@ -37,8 +37,9 @@ buildDunePackage rec {
- 
-   meta = with lib; {
-     homepage = "https://github.com/fdopen/ppx_cstubs";
-+    changelog = "https://github.com/fdopen/ppx_cstubs/raw/${version}/CHANGES.md";
-     description = "Preprocessor for easier stub generation with ocaml-ctypes";
--    license = licenses.mit;
-+    license = licenses.lgpl21Plus;
-     maintainers = [ maintainers.osener ];
+   meta = {
+     description = "Various signed and unsigned integer types for OCaml";
+     license = lib.licenses.mit;
+     homepage = "https://github.com/ocamllabs/ocaml-integers";
++    changelog = "https://github.com/ocamllabs/ocaml-integers/raw/${version}/CHANGES.md";
+     maintainers = [ lib.maintainers.vbgl ];
    };
  }
