@@ -1,45 +1,21 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.bitarray: 2.2.1 -> 2.3.1
-Date: Sun, 22 Aug 2021 17:41:16 +0000
-Message-ID: <130858.c903304466@nixpkgs.nixlore.dev>
+Date: Sun, 22 Aug 2021 18:14:00 +0000
+Message-ID: <130858.c903308840@nixpkgs.nixlore.dev>
 In-Reply-To: <130858@nixpkgs.nixlore.dev>
 References: <130858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130858#issuecomment-903304466
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130858#issuecomment-903308840
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130858` [1](https://github.com/Mic92/nixpkgs-review)
+> On nixos x86_64, `homeassistant`'s test fail at
+> 
+> ```
+> FAILED tests/components/august/test_lock.py::test_lock_update_via_pubnub[pyloop]
+> ```
 
-  1 package failed to build:
-- home-assistant
-
-  13 packages built:
-- glasgow (python39Packages.glasgow)
-
-- python38Packages.bitarray
-
-- python38Packages.extractcode
-
-- python38Packages.glasgow
-
-- python38Packages.pyatv
-
-- python38Packages.scancode-toolkit
-
-- python38Packages.typecode
-
-- python39Packages.bitarray
-
-- python39Packages.extractcode
-
-- python39Packages.pyatv
-
-- python39Packages.scancode-toolkit
-
-- python39Packages.typecode
-
-- sacad
+@fabaff @mweinelt can you take a look at this?
