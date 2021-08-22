@@ -1,21 +1,17 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib: optimize setAttrByPath and cleaup imports
-Date: Sun, 22 Aug 2021 22:34:40 +0000
-Message-ID: <134969.rc693566957@nixpkgs.nixlore.dev>
-In-Reply-To: <134969.patch.3f4ce46a4702@nixpkgs.nixlore.dev>
-References: <134969@nixpkgs.nixlore.dev> <134969.patch.3f4ce46a4702@nixpkgs.nixlore.dev>
+Date: Sun, 22 Aug 2021 22:50:50 +0000
+Message-ID: <134969.r735616398@nixpkgs.nixlore.dev>
+In-Reply-To: <134969@nixpkgs.nixlore.dev>
+References: <134969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134969#discussion_r693566957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134969#pullrequestreview-735616398
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -56,9 +56,7 @@ rec {
->    */
->    setAttrByPath = attrPath: value:
->      if attrPath == [] then value
+The evaluation performance report (see checks) doesn't show an unambiguous improvement.
 
-This conditional seems to have become redundant. I don't expect it to be particularly frequent, so it wouldn't surprise me if removing it improves performance. That might not show in the stats though. Not sure if this is relevant after the other suggestion, so try that one first.
+You can ignore its _cpuTime_ measurement because it's too noisy. The other values are exact, although (peak) _gc-heap-size_ looks suspiciously round. _gc-totalBytes_ shows that this PR generates more garbage on balance currently. It's not a lot though, so I think you can make it negative by inlining, preventing some env allocation.
