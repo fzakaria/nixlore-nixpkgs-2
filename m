@@ -1,42 +1,217 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terracognita: 0.7.1 -> 0.7.2
-Date: Sun, 22 Aug 2021 19:45:11 +0000
-Message-ID: <135333.patch.02ac43e5ed88@nixpkgs.nixlore.dev>
-In-Reply-To: <135333@nixpkgs.nixlore.dev>
-References: <135333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bleach: 3.3.1 -> 4.0.0
+Date: Sun, 22 Aug 2021 19:51:03 +0000
+Message-ID: <135269.c903321390@nixpkgs.nixlore.dev>
+In-Reply-To: <135269@nixpkgs.nixlore.dev>
+References: <135269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135333/commits/02ac43e5ed8839d3e2e1be175b74c0d0baddfcd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135269#issuecomment-903321390
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/terracognita/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/tools/misc/terracognita/default.nix b/pkgs/development/tools/misc/terracognita/default.nix
-index cc5f6f72a4cf..1d33f5929bbf 100644
---- a/pkgs/development/tools/misc/terracognita/default.nix
-+++ b/pkgs/development/tools/misc/terracognita/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "terracognita";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "cycloidio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "119rbjg3lsm73mdw6ymvslyj4y4ghj3a3dvxnvkrm55v9g0s03l9";
-+    sha256 = "sha256-n+aCNKGujvmXSFmLo2h1d29NFgdk/G+ehGwMHCJQoU8=";
-   };
- 
--  vendorSha256 = "1fvp53d694a4aj8l4hj7q2lvyadn9y9c52q4bzl6yrfjq6708y8d";
-+  vendorSha256 = "sha256-i6AkLAXGOXe3jmAKKQN6aX/DvovSS9CYFYO28bYIdUw=";
- 
-   doCheck = false;
- 
+Result of `nixpkgs-review pr 135269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- python38Packages.skein
+- python39Packages.skein
+
+  15 packages failed to build and already failed to build on hydra master:
+
+- apache-airflow: log was empty
+- cq-editor: log was empty
+- home-assistant: log was empty
+- python38Packages.apache-airflow: log was empty
+- python38Packages.ipydatawidgets: log was empty
+- python38Packages.jupyterlab-git: log was empty
+- python38Packages.nbdime: log was empty
+- python38Packages.robotframework-tools: log was empty
+- python38Packages.toggl-cli: log was empty
+- python39Packages.apache-airflow: log was empty
+- python39Packages.ipydatawidgets: log was empty
+- python39Packages.jupyterlab-git: log was empty
+- python39Packages.nbdime: log was empty
+- python39Packages.robotframework-tools: log was empty
+- python39Packages.toggl-cli: log was empty
+
+  3 packages failed to build and are new build failures:
+
+- python38Packages.scikit-tda: log was empty
+- sublime-music: log was empty
+- zerobin: log was empty
+
+168 packages built:
+
+- banking
+- check_systemd
+- evdevremapkeys
+- ihaskell
+- isso
+- jupyter
+- keepkey_agent (python39Packages.keepkey_agent)
+- ledger_agent (python39Packages.ledger_agent)
+- luigi
+- mailman-web (python39Packages.mailman-web)
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- mnemosyne
+- onlykey-agent
+- opsdroid
+- python38Packages.Nikola
+- python38Packages.Pweave
+- python38Packages.ansible-kernel
+- python38Packages.ansible-runner
+- python38Packages.batchspawner
+- python38Packages.bleach
+- python38Packages.cufflinks
+- python38Packages.datashader
+- python38Packages.dockerspawner
+- python38Packages.fints
+- python38Packages.gtts
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.intake
+- python38Packages.ipympl
+- python38Packages.ipyvue
+- python38Packages.ipyvuetify
+- python38Packages.ipywidgets
+- python38Packages.jupyter
+- python38Packages.jupyter-sphinx
+- python38Packages.jupyter_server
+- python38Packages.jupyterhub
+- python38Packages.jupyterhub-ldapauthenticator
+- python38Packages.jupyterhub-systemdspawner
+- python38Packages.jupyterhub-tmpauthenticator
+- python38Packages.jupyterlab
+- python38Packages.jupyterlab_launcher
+- python38Packages.jupyterlab_server
+- python38Packages.jupytext
+- python38Packages.keepkey_agent
+- python38Packages.kmapper
+- python38Packages.ledger_agent
+- python38Packages.libagent
+- python38Packages.lightparam
+- python38Packages.livelossplot
+- python38Packages.mailman-web
+- python38Packages.modeled
+- python38Packages.moretools
+- python38Packages.nagiosplugin
+- python38Packages.nbclassic
+- python38Packages.nbclient
+- python38Packages.nbconflux
+- python38Packages.nbconvert
+- python38Packages.nbsmoke
+- python38Packages.nbsphinx
+- python38Packages.ndjson
+- python38Packages.nix-kernel
+- python38Packages.notebook
+- python38Packages.notedown
+- python38Packages.oauthenticator
+- python38Packages.papermill
+- python38Packages.phik
+- python38Packages.postorius
+- python38Packages.pypiserver
+- python38Packages.python-daemon
+- python38Packages.qiskit
+- python38Packages.qiskit-aer
+- python38Packages.qiskit-aqua
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.qiskit-ignis
+- python38Packages.qiskit-terra
+- python38Packages.readme
+- python38Packages.readme_renderer
+- python38Packages.restview
+- python38Packages.salmon-mail
+- python38Packages.spyder
+- python38Packages.stytra
+- python38Packages.trezor_agent
+- python38Packages.twine
+- python38Packages.vega
+- python38Packages.widgetsnbextension
+- python38Packages.zetup
+- python39Packages.Nikola
+- python39Packages.Pweave
+- python39Packages.ansible-kernel
+- python39Packages.ansible-runner
+- python39Packages.batchspawner
+- python39Packages.bleach
+- python39Packages.cufflinks
+- python39Packages.datashader
+- python39Packages.dockerspawner
+- python39Packages.fints
+- python39Packages.gtts
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.intake
+- python39Packages.ipympl
+- python39Packages.ipyvue
+- python39Packages.ipyvuetify
+- python39Packages.ipywidgets
+- python39Packages.jupyter
+- python39Packages.jupyter-sphinx
+- python39Packages.jupyter_server
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab_launcher
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.kmapper
+- python39Packages.libagent
+- python39Packages.lightparam
+- python39Packages.livelossplot
+- python39Packages.modeled
+- python39Packages.moretools
+- python39Packages.nagiosplugin
+- python39Packages.nbclassic
+- python39Packages.nbclient
+- python39Packages.nbconflux
+- python39Packages.nbconvert
+- python39Packages.nbsmoke
+- python39Packages.nbsphinx
+- python39Packages.ndjson
+- python39Packages.nix-kernel
+- python39Packages.notebook
+- python39Packages.notedown
+- python39Packages.oauthenticator
+- python39Packages.papermill
+- python39Packages.phik
+- python39Packages.postorius
+- python39Packages.pypiserver
+- python39Packages.python-daemon
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-aqua
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-terra
+- python39Packages.readme
+- python39Packages.readme_renderer
+- python39Packages.restview
+- python39Packages.salmon-mail
+- python39Packages.scikit-tda
+- python39Packages.stytra
+- trezor_agent (python39Packages.trezor_agent)
+- twine (python39Packages.twine)
+- python39Packages.vega
+- python39Packages.widgetsnbextension
+- python39Packages.zetup
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- wlc
