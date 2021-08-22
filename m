@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mail-notification: remove
-Date: Sun, 22 Aug 2021 09:23:56 +0000
-Message-ID: <134976.merged.1629624236@nixpkgs.nixlore.dev>
-In-Reply-To: <134976@nixpkgs.nixlore.dev>
-References: <134976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Hardened Kernels 2021-08-18
+Date: Sun, 22 Aug 2021 09:43:41 +0000
+Message-ID: <135008.r735558882@nixpkgs.nixlore.dev>
+In-Reply-To: <135008@nixpkgs.nixlore.dev>
+References: <135008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134976
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135008#pullrequestreview-735558882
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 193c893efdd5aec34bd70ed6b7dc5ea14ce30db6.
+Approved.
+
+All hardened kernels now build again.  I can't see why delay merging.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
