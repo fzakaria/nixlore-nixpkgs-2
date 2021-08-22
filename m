@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox: Added checks for new addon behaviour since v91
-Date: Sun, 22 Aug 2021 20:16:10 +0000
-Message-ID: <133504.rc693551505@nixpkgs.nixlore.dev>
+Date: Sun, 22 Aug 2021 20:19:56 +0000
+Message-ID: <133504.rc693551933@nixpkgs.nixlore.dev>
 In-Reply-To: <133504.rc693549225@nixpkgs.nixlore.dev>
 References: <133504@nixpkgs.nixlore.dev> <133504.rc693549225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133504#discussion_r693551505
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133504#discussion_r693551933
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  myFirefox = wrapFirefox firefox-unwrapped {
 > +  # Nix firefox addons only work in ESR build.
 
-Maybe say 78/91 ESR to be clearer here. We can likely expect 91 ESR to be the last ESR series to allow for unsigned addons.
+Hmm I don't think so because there needs to be a way for corporations to deploy internal addons not published in the firefox addon store~ I rewrote it to `Nix firefox addons only work in the firefox-esr package` . Is that okay?
