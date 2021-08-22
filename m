@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pytest-sanic: 1.7.1 -> 1.8.1
-Date: Sun, 22 Aug 2021 15:04:39 +0000
-Message-ID: <135267.merged.1629644679@nixpkgs.nixlore.dev>
-In-Reply-To: <135267@nixpkgs.nixlore.dev>
-References: <135267@nixpkgs.nixlore.dev>
+Subject: Re: barman cron tries to run barman wrapper script with python
+Date: Sun, 22 Aug 2021 15:04:58 +0000
+Message-ID: <135238.c903282566@nixpkgs.nixlore.dev>
+In-Reply-To: <135238@nixpkgs.nixlore.dev>
+References: <135238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135267
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135238#issuecomment-903282566
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb1218321bf67b0c29d085e660ccf50fcfa5c932.
+As this "feature" is intended to use the correct python executable (and nix already handles this properly), i propose to patch de file command_wrapper.py:1012 and remove the sys.executable from the command line.
