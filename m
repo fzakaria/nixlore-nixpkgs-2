@@ -1,38 +1,80 @@
-From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmrig-mo: 6.14.1-mo1 -> 6.14.1-mo2
-Date: Sun, 22 Aug 2021 14:41:24 +0000
-Message-ID: <135297.patch.a1876c1437d5@nixpkgs.nixlore.dev>
-In-Reply-To: <135297@nixpkgs.nixlore.dev>
-References: <135297@nixpkgs.nixlore.dev>
+Subject: "The Stanley Parable" don't start on Steam
+Date: Sun, 22 Aug 2021 14:44:17 +0000
+Message-ID: <135298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135297/commits/a1876c1437d52dc9f92c4edd83ca48d75a884452
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135298
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xmrig/moneroocean.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/misc/xmrig/moneroocean.nix b/pkgs/applications/misc/xmrig/moneroocean.nix
-index 4edf2e2567af..fa9f1644b50e 100644
---- a/pkgs/applications/misc/xmrig/moneroocean.nix
-+++ b/pkgs/applications/misc/xmrig/moneroocean.nix
-@@ -2,13 +2,13 @@
- 
- xmrig.overrideAttrs (oldAttrs: rec {
-   pname = "xmrig-mo";
--  version = "6.14.1-mo1";
-+  version = "6.14.1-mo2";
- 
-   src = fetchFromGitHub {
-     owner = "MoneroOcean";
-     repo = "xmrig";
-     rev = "v${version}";
--    sha256 = "sha256-1YG0llNv1VR8ocNFxYLZFXMzowNNqpqSyIu7iCr/rfM=";
-+    sha256 = "sha256-bfD/zxUo4ZDLRDpFbD/FCAvBISHvhRaYXwwiYFd10No=";
-   };
- 
-   meta = with lib; {
+```
+/bin/sh\0-c\0/home/kevincox/.local/share/Steam/ubuntu12_32/reaper SteamLaunch AppId=221910 -- '/home/kevincox/.local/share/Steam/steamapps/common/The Stanley Parable/stanley' -game thestanleyparable\0
+Game update: AppID 221910 "", ProcID 48773, IP 0.0.0.0:0
+ERROR: ld.so: object '/home/kevincox/.local/share/Steam/ubuntu12_32/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
+Starting app 221910
+>>> Adding process 48773 for game ID 221910
+GameAction [AppID 221910, ActionID 1] : LaunchApp changed task to WaitingGameWindow with ""
+GameAction [AppID 221910, ActionID 1] : LaunchApp changed task to Completed with ""
+ERROR: ld.so: object '/home/kevincox/.local/share/Steam/ubuntu12_64/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS64): ignored.
+ERROR: ld.so: object '/home/kevincox/.local/share/Steam/ubuntu12_32/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
+pid 48775 != 48774, skipping destruction (fork without exec?)
+ERROR: ld.so: object '/home/kevincox/.local/share/Steam/ubuntu12_32/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
+ERROR: ld.so: object '/home/kevincox/.local/share/Steam/ubuntu12_32/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
+ERROR: ld.so: object '/home/kevincox/.local/share/Steam/ubuntu12_64/gameoverlayrenderer.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS64): ignored.
+libGL error: MESA-LOADER: failed to open radeonsi: /home/kevincox/.local/share/Steam/steamapps/common/The Stanley Parable/bin/libstdc++.so.6: version `CXXABI_1.3.8' not found (required by /run/opengl-driver-32/lib/dri/radeonsi_dri.so) (search paths /run/opengl-driver-32/lib/dri)
+libGL error: failed to load driver: radeonsi
+libGL error: MESA-LOADER: failed to open swrast: /home/kevincox/.local/share/Steam/steamapps/common/The Stanley Parable/bin/libstdc++.so.6: version `CXXABI_1.3.8' not found (required by /run/opengl-driver-32/lib/dri/swrast_dri.so) (search paths /run/opengl-driver-32/lib/dri)
+libGL error: failed to load driver: swrast
+>>> Adding process 48774 for game ID 221910
+>>> Adding process 48776 for game ID 221910
+SDL video target is 'x11'
+SDL video target is 'x11'
+
+Failed to create GL context: Could not create GL context
+>>> Adding process 48777 for game ID 221910
+>>> Adding process 48778 for game ID 221910
+Game removed: AppID 221910 "", ProcID 48773 
+Uploaded AppInterfaceStats to Steam
+Exiting app 221910
+No cached sticky mapping in ActivateActionSet.Installing breakpad exception handler for appid(steam)/version(1626824053)
+Installing breakpad exception handler for appid(steam)/version(1626824053)
+```
+
+### Steps To Reproduce
+
+Install and Launch The Stanley Parable on Steam.
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Additional context
+
+Previous occurrence: https://github.com/NixOS/nixpkgs/issues/92572
+
+Fix: `rm ~/'.local/share/Steam/steamapps/common/The Stanley Parable/bin/libstdc++.so.6'`
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.57, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.11pre309670.253aecf69ed"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: steam
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/135298
