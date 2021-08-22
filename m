@@ -1,43 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.immutables: 0.15 -> 0.16
-Date: Sun, 22 Aug 2021 17:05:13 +0000
-Message-ID: <135259.c903299595@nixpkgs.nixlore.dev>
-In-Reply-To: <135259@nixpkgs.nixlore.dev>
-References: <135259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pycdio: 2.1.0 -> 2.1.1
+Date: Sun, 22 Aug 2021 17:14:59 +0000
+Message-ID: <135263.r735595395@nixpkgs.nixlore.dev>
+In-Reply-To: <135263@nixpkgs.nixlore.dev>
+References: <135263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135259#issuecomment-903299595
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135263#pullrequestreview-735595395
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages marked as broken and skipped:
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
-- python38Packages.tvdb_api
-- python39Packages.tvdb_api
-- tvnamer
-
-  6 packages failed to build:
-
-- apache-airflow
-- home-assistant
-- python38Packages.apache-airflow
-- python38Packages.pysychonaut
-- python38Packages.requests-cache
-- python39Packages.apache-airflow
-
-  10 packages built:
-
-- cryptop
-- mnamer
-- python38Packages.bsblan
-- python38Packages.cattrs
-- python38Packages.immutables
-- python39Packages.bsblan
-- python39Packages.cattrs
-- python39Packages.immutables
-- python39Packages.pysychonaut
-- python39Packages.requests-cache
+Reviewed-by: risicle <risicle@users.noreply.github.com>
