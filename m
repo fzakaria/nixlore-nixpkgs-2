@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "yeongsheng-tan" <yeongsheng-tan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] octoprint: 1.5.3 -> 1.6.1
-Date: Sun, 22 Aug 2021 01:36:09 +0000
-Message-ID: <132164.c903199371@nixpkgs.nixlore.dev>
-In-Reply-To: <132164@nixpkgs.nixlore.dev>
-References: <132164@nixpkgs.nixlore.dev>
+Subject: Re: MySQL 8.0 build fails on macOS with "Could not run sw_vers" message
+Date: Sun, 22 Aug 2021 11:20:05 +0000
+Message-ID: <132288.c903253077@nixpkgs.nixlore.dev>
+In-Reply-To: <132288@nixpkgs.nixlore.dev>
+References: <132288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132164#issuecomment-903199371
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132288#issuecomment-903253077
+X-GitHub-Login: yeongsheng-tan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't run into that issue and am not particularly inclined to try to pin all those packages. Since the package is already broken, one possibility is to merge this PR and mark the package as broken. Users who acknowledge that it might not work can override the broken attribute and use it anyway.
+Coolio @jasonrm . saved me a lot of hair pulling hours.
