@@ -1,36 +1,44 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elvish: 0.15.0 -> 0.16.1
-Date: Sun, 22 Aug 2021 10:10:04 +0000
-Message-ID: <135248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elvish: 0.15.0 -> 0.16.1
+Date: Sun, 22 Aug 2021 10:10:05 +0000
+Message-ID: <135248.patch.515a6fbe79cf@nixpkgs.nixlore.dev>
+In-Reply-To: <135248@nixpkgs.nixlore.dev>
+References: <135248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135248/commits/515a6fbe79cf705afb61fd599f64e40b39165023
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://elv.sh/blog/0.16.0-release-notes.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135248
-base-commit: fbfc876625d740e71f1969828cb4fa13792a673a
+ pkgs/shells/elvish/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
+index de25503e4aa0..6ef08992f963 100644
+--- a/pkgs/shells/elvish/default.nix
++++ b/pkgs/shells/elvish/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "elvish";
+-  version = "0.15.0";
++  version = "0.16.1";
+ 
+   excludedPackages = [ "website" ];
+ 
+@@ -12,10 +12,10 @@ buildGoModule rec {
+     owner = "elves";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1jksdpf86miz1dv3vrmvpvz4k1c2m23dway6a7b1cypg03c68a75";
++    sha256 = "sha256-i7RJiR1Mta2TrWBSUk0WM3InMV2cwbdlp3KHUdZgQ8I=";
+   };
+ 
+-  vendorSha256 = "124m9680pl7wrh7ld7v39dfl86r6vih1pjk3bmbihy0fjgxnnq0b";
++  vendorSha256 = "sha256-5tZwGrp/L9L+pf/yp8zlbb0voe60+if+NNf8ua2MujI=";
+ 
+   doCheck = false;
+ 
