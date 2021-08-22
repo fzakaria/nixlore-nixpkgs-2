@@ -1,19 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSUserEnvBubblewrap: mount vulkan ICDs
-Date: Sun, 22 Aug 2021 05:19:24 +0000
-Message-ID: <135024.c903215454@nixpkgs.nixlore.dev>
-In-Reply-To: <135024@nixpkgs.nixlore.dev>
-References: <135024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages_zen: 5.13.9-zen1 -> 5.13.10-zen1
+Date: Sun, 22 Aug 2021 05:45:45 +0000
+Message-ID: <134708.rc693446022@nixpkgs.nixlore.dev>
+In-Reply-To: <134708.rc693339610@nixpkgs.nixlore.dev>
+References: <134708@nixpkgs.nixlore.dev> <134708.rc693339610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135024#issuecomment-903215454
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134708#discussion_r693446022
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh cool, this looks like it might be a cleaner solution than my PR. I'll try and test this later.
-> 
-> Also, would the 32 bit files (under /run/opengl-driver-32) need to be mounted this way as well?
+> diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+> @@ -1,28 +1,33 @@
+> [...]
+> +  # having the full version string here makes it easier to update
+> +  modDirVersion = "5.13.10-zen1";
+> +  parts = lib.splitString "-" modDirVersion;
+> +  version = lib.elemAt parts 0;
+> +  suffix = lib.elemAt parts 1;
+> +
+> +  numbers = lib.splitString "." version;
+> +  branch = "${lib.elemAt numbers 0}.${lib.elemAt numbers 1}";
 
-Currently no, The unfortunate reality is that the file is named the same `nvidia_icd.json`, so one will overwrite the other... We could start installing the drivers with the arch suffixed, similar to mesa which has `radeon_icd.x86_64.json`
+Auto-update for linux kernels is done with an updater script. I haven't gotten around to making it include the zen kernels though.
+
+Complexity for update purposes should go there IMO.
