@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] treewide: Fix homepages
-Date: Sun, 22 Aug 2021 16:30:31 +0000
-Message-ID: <135285.merged.1629649831@nixpkgs.nixlore.dev>
-In-Reply-To: <135285@nixpkgs.nixlore.dev>
-References: <135285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowenv: 2.0.3 -> 2.0.4
+Date: Sun, 22 Aug 2021 16:30:53 +0000
+Message-ID: <135283.merged.1629649853@nixpkgs.nixlore.dev>
+In-Reply-To: <135283@nixpkgs.nixlore.dev>
+References: <135283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135285
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135283
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 354afc6ecd3f964b9670071cc73757727592d262.
+Merged into master as 23074f9514893d4e301378e629c5691284418323.
