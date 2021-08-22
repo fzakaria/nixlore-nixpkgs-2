@@ -1,35 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ucx: 1.10.1 -> 1.11.0
-Date: Sun, 22 Aug 2021 08:50:05 +0000
-Message-ID: <135230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ucx: 1.10.1 -> 1.11.0
+Date: Sun, 22 Aug 2021 08:50:06 +0000
+Message-ID: <135230.patch.257c768efa02@nixpkgs.nixlore.dev>
+In-Reply-To: <135230@nixpkgs.nixlore.dev>
+References: <135230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135230/commits/257c768efa0287f80cac43faffdcdca179751573
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Release notes: https://github.com/openucx/ucx/releases/tag/v1.11.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135230
-base-commit: 093cf40f3f040f9d6e6f6cc04906f34908bc7777
+ pkgs/development/libraries/ucx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
+index 872e7fbc4f21..7e1f36f0f96e 100644
+--- a/pkgs/development/libraries/ucx/default.nix
++++ b/pkgs/development/libraries/ucx/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ucx";
+-  version = "1.10.1";
++  version = "1.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openucx";
+     repo = "ucx";
+     rev = "v${version}";
+-    sha256 = "1jl7wrmcpf6lakpi1gvjcs18cy0mmwgsv5wdd80zyl41cpd8gm8d";
++    sha256 = "1ww5a9m1jbjjhsjlvjvlcvcv0sv388irfx8xdh0pd9w03xv754d0";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook doxygen ];
