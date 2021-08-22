@@ -1,26 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bitwig Studio 4.0.1: can't open gtk file dialog
-Date: Sun, 22 Aug 2021 07:33:07 +0000
-Message-ID: <133554.c903227055@nixpkgs.nixlore.dev>
-In-Reply-To: <133554@nixpkgs.nixlore.dev>
-References: <133554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sx: init
+Date: Sun, 22 Aug 2021 17:45:08 +0000
+Message-ID: <133438.c903304911@nixpkgs.nixlore.dev>
+In-Reply-To: <133438@nixpkgs.nixlore.dev>
+References: <133438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133554#issuecomment-903227055
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133438#issuecomment-903304911
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for having a look into this. I guess we should fix the embedded JDK as it's the way how it is shipped and it should be a compatible version.
-
-I tried to add 
-```
-    find $out -type f -executable \
-      -not -name '*.so.*' \
-      -not -name '*.so' \
-      -not -name '*.jar' \
-      -not -name 'jspawnhelper' \
-      -not -path '*/resources/*' | \
-```
-to `bitwig-studio4.nix` which does not improve the situation.
+resolved merge conflicts
