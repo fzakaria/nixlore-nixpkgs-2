@@ -1,41 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shipyard: 0.3.2 -> 0.3.27
-Date: Sun, 22 Aug 2021 14:20:06 +0000
-Message-ID: <135292.patch.0876f5cd619b@nixpkgs.nixlore.dev>
-In-Reply-To: <135292@nixpkgs.nixlore.dev>
-References: <135292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.transmission-rpc: 3.2.6 -> 3.2.7
+Date: Sun, 22 Aug 2021 14:22:49 +0000
+Message-ID: <135256.c903276839@nixpkgs.nixlore.dev>
+In-Reply-To: <135256@nixpkgs.nixlore.dev>
+References: <135256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135292/commits/0876f5cd619bfc56d733c3831b3e1139d9c3de38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135256#issuecomment-903276839
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/shipyard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 135256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/virtualization/shipyard/default.nix b/pkgs/tools/virtualization/shipyard/default.nix
-index cd8a4c36a920..d4e3ee240b15 100644
---- a/pkgs/tools/virtualization/shipyard/default.nix
-+++ b/pkgs/tools/virtualization/shipyard/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "shipyard";
--  version = "0.3.2";
-+  version = "0.3.27";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "shipyard-run";
-     repo = pname;
--    sha256 = "sha256-9eGaOSmHrJlcLOvZuLaNu8D/D/rWiyFb4ztxybUP0uM=";
-+    sha256 = "sha256-VbcOoIMhY4FpfQbC2ESFaPoV9AS5DpGvid8jcQxLuEE=";
-   };
--  vendorSha256 = "sha256-tTkPFftPDNXafIjAjNg6V6e/+2S/v5Do/YyAXPaGIqA=";
-+  vendorSha256 = "sha256-YClNdtnakJJOEytTbopTXeZy218N4vHP3tQLavLgPbg=";
- 
-   buildFlagsArray = [
-     "-ldflags=-s -w -X main.version=${version}"
+  3 packages built:
+
+- flexget
+- python38Packages.transmission-rpc
+- python39Packages.transmission-rpc
