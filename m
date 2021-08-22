@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] binutils: 2.35.1 -> 2.38
-Date: Sun, 22 Aug 2021 11:02:02 +0000
-Message-ID: <134917.c903250780@nixpkgs.nixlore.dev>
-In-Reply-To: <134917@nixpkgs.nixlore.dev>
-References: <134917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto: 0.8.0 -> 0.9.0
+Date: Sun, 22 Aug 2021 16:05:19 +0000
+Message-ID: <134997.merged.1629648319@nixpkgs.nixlore.dev>
+In-Reply-To: <134997@nixpkgs.nixlore.dev>
+References: <134997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-903250780
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134997
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's see: https://hydra.nixos.org/eval/1698327
+Merged into master as 3e47f0968752bf205c7fb524ab4596599d5a9dfe.
