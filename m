@@ -1,38 +1,39 @@
-From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] betterlockscreen: 4.0.1 -> 4.0.3
-Date: Sun, 22 Aug 2021 09:11:04 +0000
-Message-ID: <135234.patch.c3f4e8e45d01@nixpkgs.nixlore.dev>
-In-Reply-To: <135234@nixpkgs.nixlore.dev>
-References: <135234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brook: 20200201 -> 20210701
+Date: Sun, 22 Aug 2021 09:13:51 +0000
+Message-ID: <135113.c903238426@nixpkgs.nixlore.dev>
+In-Reply-To: <135113@nixpkgs.nixlore.dev>
+References: <135113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135234/commits/c3f4e8e45d014f22068d60ee2edadef03920ef4b
-X-GitHub-Login: robertodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135113#issuecomment-903238426
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/betterlockscreen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 135113` at 960c5f47 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/screensavers/betterlockscreen/default.nix b/pkgs/misc/screensavers/betterlockscreen/default.nix
-index e449de9ca255..8d228890d054 100644
---- a/pkgs/misc/screensavers/betterlockscreen/default.nix
-+++ b/pkgs/misc/screensavers/betterlockscreen/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "betterlockscreen";
--  version = "4.0.1";
-+  version = "4.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "pavanjadhaw";
-     repo = "betterlockscreen";
-     rev = "v${version}";
--    sha256 = "sha256-eteuNEGc1BOlYgV7/hwe7z4zqqs/6EJzB88126U1jiU=";
-+    sha256 = "sha256-d4uI/S7Kr8yvzc4/L0BX8+TBXb4AVNMJp4gb8uXgBwA=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  1 package built successfully:
+
+- brook
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/brook/default.nix:19:5:
+```
+   |
+19 |     license = with licenses; [ gpl3 ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 135113` at 232b2f89 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- brook
