@@ -1,16 +1,16 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] systemd v249
-Date: Sun, 22 Aug 2021 12:01:12 +0000
-Message-ID: <131618.c903258005@nixpkgs.nixlore.dev>
+Date: Sun, 22 Aug 2021 13:42:20 +0000
+Message-ID: <131618.c903271094@nixpkgs.nixlore.dev>
 In-Reply-To: <131618@nixpkgs.nixlore.dev>
 References: <131618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#issuecomment-903258005
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#issuecomment-903271094
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I have a bit of time tomorrow. Let me try to look upstream where the related code is, I'll post what I find.
-If I find a fix, I'll try to test locally.
+The `/var/empty/usr` issue isn't entirely new. It also happens on current master: https://hydra.nixos.org/build/150468269/log
+It is likely unrelated. Systemd actually ignored the return value of `base_filesystem_create` for new namespaces.
