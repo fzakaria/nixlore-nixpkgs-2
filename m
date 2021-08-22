@@ -1,15 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shebangs of some perl packages have several duplicates
-Date: Sat, 21 Aug 2021 09:22:40 +0000
-Message-ID: <113330.c903088614@nixpkgs.nixlore.dev>
-In-Reply-To: <113330@nixpkgs.nixlore.dev>
-References: <113330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/locale: set TZ to :/etc/localtime
+Date: Sun, 22 Aug 2021 17:27:07 +0000
+Message-ID: <113555.c903302568@nixpkgs.nixlore.dev>
+In-Reply-To: <113555@nixpkgs.nixlore.dev>
+References: <113555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113330#issuecomment-903088614
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113555#issuecomment-903302568
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl thanks for noticing this, I was forgetting about it. It looks like 6 distinct dependencies are already enough to break the scripts on darwin so deduplicating is not enough. I should be able to revert my old changes to perltidy and NYTProf, though, let me check.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
