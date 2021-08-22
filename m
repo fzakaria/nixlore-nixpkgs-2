@@ -1,117 +1,176 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] systemd v249
-Date: Sun, 22 Aug 2021 14:36:43 +0000
-Message-ID: <131618.c903278680@nixpkgs.nixlore.dev>
+Date: Sun, 22 Aug 2021 17:51:27 +0000
+Message-ID: <131618.c903305707@nixpkgs.nixlore.dev>
 In-Reply-To: <131618@nixpkgs.nixlore.dev>
 References: <131618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#issuecomment-903278680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#issuecomment-903305707
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the same issue this is what it looks like when trying to start a unit with confinement enabled:
-```
-machine # [ 1536.063338] systemd[929]: Bind-mounting /var/empty on /var/empty (MS_BIND|MS_REC "")...                                                                                                                                                                                                                                                                                                                      
-machine # [ 1536.063870] systemd[929]: Failed to create directory at /var/empty/root: Operation not permitted                                                                                                                                                                                                                                                                                                             
-machine # [ 1536.064435] systemd[929]: Failed to create directory at /var/empty/usr: Operation not permitted                                                                                                                                                                                                                                                                                                              
-machine # [ 1536.065003] systemd[929]: Applying namespace mount on /var/empty/                                                                                                                                                                                                                                                                                                                                            
-machine # [ 1536.065416] systemd[929]: Successfully unmounted /var/empty                                                                                                                                                                                                                                                                                                                                                  
-machine # [ 1536.065816] systemd[929]: Mounting tmpfs (tmpfs) on /var/empty/ (MS_NODEV|MS_STRICTATIME "mode=0755,size=10%,nr_inodes=400k")...                                                                                                                                                                                  
-machine # [ 1536.066507] systemd[929]: Applying namespace mount on /var/empty/bin/sh                                                                                                                                                                                                                                                                                                                                      
-machine # [ 1536.066962] systemd[929]: Followed source symlinks /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23/bin/bash → /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23/bin/bash.                                                                                                                                          
-machine # [ 1536.068018] systemd[929]: Bind-mounting /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23/bin/bash on /var/empty/bin/sh (MS_BIND|MS_REC "")...                                                                                                                                                                                         
-machine # [ 1536.068864] systemd[929]: Failed to mount /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23/bin/bash (type n/a) on /var/empty/bin/sh (MS_BIND|MS_REC ""): No such file or directory                                                                                                                                                     
-machine # [ 1536.069893] systemd[929]: Bind-mounting /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23/bin/bash on /var/empty/bin/sh (MS_BIND|MS_REC "")...                                                                                                                                                                                                                                            
-machine # [ 1536.070721] systemd[929]: Successfully mounted /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23/bin/bash to /var/empty/bin/sh                                                                                                                                                                                                         
-machine # [ 1536.071488] systemd[929]: Applying namespace mount on /var/empty/nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1                                                                                                                                                                                                                                 
-machine # [ 1536.072151] systemd-logind[771]: Got message type=signal sender=:1.1 destination=n/a path=/org/freedesktop/systemd1/unit/basic_2dconfinement_2eservice interface=org.freedesktop.DBus.Properties member=PropertiesChanged cookie=120 reply_cookie=0 signature=sa{sv}as error-name=n/a error-message=n/a            
-machine # [ 1536.073586] systemd[1]: Sent message type=signal sender=n/a destination=n/a path=/org/freedesktop/systemd1/unit/basic_2dconfinement_2eservice interface=org.freedesktop.DBus.Properties member=PropertiesChanged cookie=120 reply_cookie=0 signature=sa{sv}as error-name=n/a error-message=n/a                                                             
-machine # [ 1536.074975] systemd[929]: Followed source symlinks /nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 → /nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1.                                                                                                                                                                                                                                    
-machine # [ 1536.075876] systemd[929]: Bind-mounting /nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 on /var/empty/nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 (MS_BIND|MS_REC "")...                                                                                                                                                                                                              
-machine # [ 1536.076855] systemd[929]: Failed to mount /nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 (type n/a) on /var/empty/nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 (MS_BIND|MS_REC ""): No such file or directory                                                                                                                       
-machine # [ 1536.077990] systemd[929]: Bind-mounting /nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 on /var/empty/nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 (MS_BIND|MS_REC "")...                                                                                                                                                                                                              
-machine # [ 1536.078959] systemd[929]: Successfully mounted /nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 to /var/empty/nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1                                                                                                                                   
-machine # [ 1536.079862] systemd[929]: Applying namespace mount on /var/empty/nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23                                                                                                                                                                                                                                                                         
-machine # [ 1536.080554] systemd[929]: Followed source symlinks /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 → /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23.                                                                                                                                                                                                              
-machine # [ 1536.081538] systemd[929]: Bind-mounting /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 on /var/empty/nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 (MS_BIND|MS_REC "")...                                                                                                                                      
-machine # [ 1536.082610] systemd[929]: Failed to mount /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 (type n/a) on /var/empty/nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 (MS_BIND|MS_REC ""): No such file or directory                                                                                                 
-machine # [ 1536.084117] systemd[929]: Bind-mounting /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 on /var/empty/nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 (MS_BIND|MS_REC "")...                                                                                                                                      
-machine # [ 1536.085476] systemd[929]: Successfully mounted /nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 to /var/empty/nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23                                                                                                              
-machine # [ 1536.086747] systemd[929]: Applying namespace mount on /var/empty/nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start                                                                                                                                                                                                           
-machine # [ 1536.087712] systemd[929]: Followed source symlinks /nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start → /nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start.                                                                                                                                      
-machine # [ 1536.089080] systemd[929]: Bind-mounting /nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start on /var/empty/nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start (MS_BIND|MS_REC "")...                                                                                                                
-machine # [ 1536.090559] systemd[929]: Failed to mount /nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start (type n/a) on /var/empty/nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start (MS_BIND|MS_REC ""): No such file or directory                                                                           
-machine # [ 1536.092250] systemd[929]: Bind-mounting /nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start on /var/empty/nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start (MS_BIND|MS_REC "")...                                                                                                                
-machine # [ 1536.093728] systemd[929]: Successfully mounted /nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start to /var/empty/nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start                                                                                        
-machine # [ 1536.095117] systemd[929]: Applying namespace mount on /var/empty/nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23                                                                                                                                                                                                                                  
-machine # [ 1536.095964] systemd[929]: Followed source symlinks /nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 → /nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23.                                                                                                                                                                                   
-machine # [ 1536.097077] systemd[929]: Bind-mounting /nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 on /var/empty/nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 (MS_BIND|MS_REC "")...                                                                                                                                                                                                                
-machine # [ 1536.098294] systemd[929]: Failed to mount /nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 (type n/a) on /var/empty/nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 (MS_BIND|MS_REC ""): No such file or directory                                                                                                                         
-machine # [ 1536.099724] systemd[929]: Bind-mounting /nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 on /var/empty/nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 (MS_BIND|MS_REC "")...                                                                                                                                                             
-machine # [ 1536.100956] systemd[929]: Successfully mounted /nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 to /var/empty/nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23                                                                                                                                     
-machine # [ 1536.102100] systemd[929]: Applying namespace mount on /var/empty/nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47                                                                                                                                                                                                                                 
-machine # [ 1536.102948] systemd[929]: Followed source symlinks /nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 → /nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47.                                                                                                                                                                                                                                    
-machine # [ 1536.104069] systemd[929]: Bind-mounting /nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 on /var/empty/nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 (MS_BIND|MS_REC "")...                                                                                                                                                                                                              
-machine # [ 1536.105301] systemd[929]: Failed to mount /nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 (type n/a) on /var/empty/nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 (MS_BIND|MS_REC ""): No such file or directory                                                                                                                       
-machine # [ 1536.106750] systemd[929]: Bind-mounting /nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 on /var/empty/nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 (MS_BIND|MS_REC "")...                                                                                                                                                           
-machine # [ 1536.107985] systemd[929]: Successfully mounted /nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 to /var/empty/nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47
-machine # [ 1536.109134] systemd[929]: Applying namespace mount on /var/empty/nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5                                                                                                                                                                                                                                                                                   
-machine # [ 1536.109980] systemd[929]: Followed source symlinks /nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 → /nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5.                                                                                                                                                                               
-machine # [ 1536.111108] systemd[929]: Bind-mounting /nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 on /var/empty/nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 (MS_BIND|MS_REC "")...                                                                                                                                                          
-machine # [ 1536.112354] systemd[929]: Failed to mount /nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 (type n/a) on /var/empty/nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 (MS_BIND|MS_REC ""): No such file or directory                                                                                                                     
-machine # [ 1536.113820] systemd[929]: Bind-mounting /nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 on /var/empty/nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 (MS_BIND|MS_REC "")...                                                                                                                                                          
-machine # [ 1536.115067] systemd[929]: Successfully mounted /nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 to /var/empty/nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5                                                                                                                                                                         
-machine # [ 1536.116225] systemd[929]: Applying namespace mount on /var/empty/nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10                                       
-machine # [ 1536.117103] systemd[1]: Got message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1 interface=org.freedesktop.systemd1.Manager member=GetUnit cookie=2 reply_cookie=0 signature=s error-name=n/a error-message=n/a
-machine # [ 1536.118719] systemd[929]: Followed source symlinks /nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 → /nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10.                                                                                                                                                                     
-machine # [ 1536.119914] systemd[929]: Bind-mounting /nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 on /var/empty/nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 (MS_BIND|MS_REC "")...                                                                                                                                                
-machine # [ 1536.121211] systemd[929]: Failed to mount /nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 (type n/a) on /var/empty/nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 (MS_BIND|MS_REC ""): No such file or directory                                                                                                           
-machine # [ 1536.122732] systemd[929]: Bind-mounting /nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 on /var/empty/nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 (MS_BIND|MS_REC "")...                                                                                                                                                
-machine # [ 1536.124025] systemd[929]: Successfully mounted /nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 to /var/empty/nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10
-machine # [ 1536.125232] systemd[929]: Applying namespace mount on /var/empty/nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2             
-machine # [ 1536.126069] systemd[929]: Followed source symlinks /nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 → /nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2.
-machine # [ 1536.127168] systemd[929]: Bind-mounting /nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 on /var/empty/nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 (MS_BIND|MS_REC "")...
-machine # [ 1536.128374] systemd[929]: Failed to mount /nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 (type n/a) on /var/empty/nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 (MS_BIND|MS_REC ""): No such file or directory
-machine # [ 1536.129825] systemd[929]: Bind-mounting /nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 on /var/empty/nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 (MS_BIND|MS_REC "")...
-machine # [ 1536.131030] systemd[929]: Successfully mounted /nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 to /var/empty/nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2
-machine # [ 1536.132147] systemd[929]: Applying namespace mount on /var/empty/run/credentials         
-machine # [ 1536.132740] systemd[929]: Applying namespace mount on /var/empty/run/systemd/incoming    
-machine # [ 1536.133373] systemd[929]: Followed source symlinks /run/systemd/propagate/basic-confinement.service → /run/systemd/propagate/basic-confinement.service.
-machine # [ 1536.134391] systemd[929]: Bind-mounting /run/systemd/propagate/basic-confinement.service on /var/empty/run/systemd/incoming (MS_BIND "")...
-machine # [ 1536.135326] systemd[929]: Failed to mount /run/systemd/propagate/basic-confinement.service (type n/a) on /var/empty/run/systemd/incoming (MS_BIND ""): No such file or directory
-machine # [ 1536.136481] systemd[929]: Bind-mounting /run/systemd/propagate/basic-confinement.service on /var/empty/run/systemd/incoming (MS_BIND "")...
-machine # [ 1536.137418] systemd[929]: Successfully mounted /run/systemd/propagate/basic-confinement.service to /var/empty/run/systemd/incoming                                                              
-machine # [ 1536.138310] systemd[929]: Remounted /var/empty/bin/sh.                                   
-machine # [ 1536.138762] systemd[929]: Remounted /var/empty/nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1.                                                                                        
-machine # [ 1536.139504] systemd[1]: Sent message type=method_return sender=org.freedesktop.systemd1 destination=n/a path=n/a interface=n/a member=n/a cookie=15 reply_cookie=2 signature=o error-name=n/a error-message=n/a
-machine # [ 1536.140852] systemd[1]: Got message type=method_call sender=n/a destination=org.freedesktop.systemd1 path=/org/freedesktop/systemd1/unit/basic_2dconfinement_2eservice interface=org.freedesktop.DBus.Properties member=Get cookie=3 reply_cookie=0 signature=ss error-name=n/a error-message=n/a
-machine # [ 1536.142646] systemd[929]: Remounted /var/empty/nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23.                                                                             
-machine # [ 1536.143447] systemd[929]: Remounted /var/empty/nix/store/c772217q53bcs5wparqnhxq8q7s9kdyh-unit-script-basic-confinement-start.                                                                  
-machine # [ 1536.144317] systemd[1]: Sent message type=method_return sender=org.freedesktop.systemd1 destination=n/a path=n/a interface=n/a member=n/a cookie=16 reply_cookie=3 signature=v error-name=n/a error-message=n/a
-machine # [ 1536.145652] systemd[1]: Bus private-bus-connection: changing state RUNNING → CLOSING     
-machine # [ 1536.146311] systemd[1]: Bus private-bus-connection: changing state CLOSING → CLOSED      
-machine # [ 1536.146968] systemd[1]: Got disconnect on private connection.                            
-machine # [ 1536.147460] systemd[929]: Remounted /var/empty/nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23.                                                                                         
-machine # [ 1536.148202] systemd[929]: Remounted /var/empty/nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47.                                                                                        
-machine # [ 1536.148952] systemd[929]: Remounted /var/empty/nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5.                                                                                       
-machine # [ 1536.149684] systemd[929]: Remounted /var/empty/nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10.                                                                                  
-machine # [ 1536.150469] systemd[929]: Remounted /var/empty/nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2.                                                                                          
-machine # [ 1536.151213] systemd[929]: Remounted /var/empty/run/systemd/incoming.                     
-machine # [ 1536.151740] systemd[1]: systemd-journald.service: Got notification message from PID 458 (FDSTORE=1)                                                                                             
-machine # [ 1536.152464] systemd[1]: systemd-journald.service: Added fd 22 (n/a) to fd store.         
-machine # [ 1536.153092] systemd[1]: systemd-journald.service: Received EPOLLHUP on stored fd 22 (stored), closing.                                                                                          
-machine # [ 1536.153848] systemd[1]: Received SIGCHLD from PID 929 ((nt-start)).                      
-machine # [ 1536.154384] systemd[1]: Child 929 ((nt-start)) died (code=exited, status=203/EXEC)       
-machine # [ 1536.155020] systemd[1]: basic-confinement.service: Child 929 belongs to basic-confinement.service.                                                                                              
-machine # [ 1536.155725] systemd[1]: basic-confinement.service: Main process exited, code=exited, status=203/EXEC                                                                                            
-machine # [ 1536.156504] systemd[1]: basic-confinement.service: Failed with result 'exit-code'.       
-machine # [ 1536.157166] systemd[1]: basic-confinement.service: Service will not restart (restart setting)                                                                                                   
-machine # [ 1536.157865] systemd[1]: basic-confinement.service: Changed running -> failed            
+It seems like systemd tries to access the ExecStart exectuable via `/prco/self/fd/%d` which isn't there anymore as it does `chroot` just before that.
+
+After setting up all the (ro) bind mounts systemd chroots (within a new mount namespace) to `/var/empty` (our `RootDirectory`):
+```                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+[pid   367] chdir("/var/empty")         = 0                                                                                                                                                                                                                                                                                                                 
+[pid   367] mount("/var/empty", "/", NULL, MS_MOVE, NULL) = 0                                                                                                                                                                                                                                                                                               
+[pid   367] chroot(".")                 = 0                                                                                                                                                                                                                                                                                                                 
+[pid   367] chdir("/")                  = 0                                                                                                                                                                                                                                                                                                                 
+[pid   367] mount(NULL, "/", NULL, MS_REC|MS_SHARED, NULL) = 0                                                                                                                                                                                                                                                                                              
+[pid   367] mount(NULL, "/run/systemd/incoming", NULL, MS_SLAVE, NULL) = 0
 ```
 
-It pretty much looks like `/var/empty/nix` is missing from the sandbox and isn't created when it tries to bind-mount the paths into it.
+Immediately after it then tries to access the executable (https://github.com/systemd/systemd/blob/f95d1ef5fafd96c65a9da57fa2bcdd503fce694c/src/core/execute.c#L4351-L4353):
+```                                                                                                                                                                                                                                                                                  
+[pid   367] openat(AT_FDCWD, "/nix/store/ivhfzqxzgk0474zy9zz9babd1ldkjpfb-unit-script-basic-confinement-start/bin/basic-confinement-start", O_RDONLY|O_CLOEXEC|O_PATH) = 3                                                                                                                                                                                  
+[pid   367] newfstatat(3, "", {st_mode=S_IFREG|0555, st_size=76, ...}, AT_EMPTY_PATH) = 0                                                                                                                                                                                                                                                                   
+[pid   367] access("/proc/self/fd/3", X_OK) = -1 ENOENT (No such file or directory)                                                                                           
+[pid   367] statfs("/proc/", 0x7ffec01d64a0) = -1 ENOENT (No such file or directory)
+[pid   367] close(3)                    = 0
+```
 
-Update: The errors that we are seeing above are misleading. Mounting is tried twice. The first time without trying to create any of the parent directories (within the new mount namespace) and the second time after trying to create the parent directories (but ignoring the return value): https://github.com/systemd/systemd/blob/f95d1ef5fafd96c65a9da57fa2bcdd503fce694c/src/core/namespace.c#L1367-L1393
+But there is not `/proc` at that path anymore. Here is the corresponding mount table (just before the `chdir` & `chroot` above):
+```
+/ /dev rw,nosuid master:226 - tmpfs tmpfs rw,size=4096k,nr_inodes=65536,mode=755,uid=555941888,gid=555941888
+/ /dev/mqueue rw,nosuid,nodev,noexec,relatime master:409 - mqueue mqueue rw
+/ /dev/pts rw,nosuid,noexec,relatime master:397 - devpts devpts rw,gid=555941891,mode=620,ptmxmode=666
+/ /dev/shm rw,nosuid,nodev master:383 - tmpfs tmpfs rw,size=13184448k,nr_inodes=409600,uid=555941888,gid=555941888
+/ /proc rw,nosuid,nodev,noexec,relatime master:408 - proc proc rw
+/ /run rw,nosuid,nodev master:398 - tmpfs tmpfs rw,size=26368896k,nr_inodes=819200,mode=755,uid=555941888,gid=555941888
+/ /run/keys rw,nosuid,nodev,relatime master:412 - ramfs none rw,mode=750
+/ /run/user/0 rw,nosuid,nodev,relatime master:550 - tmpfs tmpfs rw,size=13184448k,nr_inodes=3296112,mode=700,uid=555941888,gid=555941888
+/ /run/wrappers rw,nodev,relatime master:413 - tmpfs tmpfs rw,mode=755,uid=555941888,gid=555941888
+/ /sys ro,nosuid,nodev,noexec,relatime master:203 - sysfs sysfs rw
+/ /sys/fs/cgroup ro,nosuid,nodev,noexec master:410 - tmpfs tmpfs ro,size=4096k,nr_inodes=1024,mode=755,uid=555941888,gid=555941888
+/ /sys/fs/cgroup/systemd rw,nosuid,nodev,noexec,relatime master:411 - cgroup cgroup rw,xattr,name=systemd
+/ /sys/fs/cgroup/unified rw,nosuid,nodev,noexec,relatime master:414 - cgroup2 cgroup2 rw,nsdelegate,memory_recursiveprot
+/ /tmp rw,nosuid,nodev master:199 - tmpfs tmpfs rw,size=13184448k,nr_inodes=409600,uid=555941888,gid=555941888
+/ /var/empty rw,nodev - tmpfs tmpfs rw,size=13184448k,nr_inodes=409600,mode=755,uid=555941888,gid=555941888
+/.#machine.tmp.2R1ZqvKiFU7715321801a98f3e / rw,relatime master:197 - tmpfs tmpfs rw
+/.#proc-kmsg57947c1f49c45046//deleted /proc/kmsg rw,nosuid,nodev master:398 - tmpfs tmpfs rw,size=26368896k,nr_inodes=819200,mode=755,uid=555941888,gid=555941888
+/.#proc-sys-kernel-random-boot-id9fc0bec3172289e7//deleted /proc/sys/kernel/random/boot_id ro,nosuid,nodev,noexec master:398 - tmpfs tmpfs rw,size=26368896k,nr_inodes=819200,mode=755,uid=555941888,gid=555941888
+/.#proc-sys-kernel-random-boot-id9fc0bec3172289e7//deleted /proc/sys/kernel/random/boot_id rw,nosuid,nodev master:398 - tmpfs tmpfs rw,size=26368896k,nr_inodes=819200,mode=755,uid=555941888,gid=555941888
+/acpi /proc/acpi ro,nosuid,nodev,noexec,relatime master:408 - proc proc rw
+/asound /proc/asound ro,nosuid,nodev,noexec,relatime master:408 - proc proc rw
+/bus /proc/bus ro,nosuid,nodev,noexec,relatime master:408 - proc proc rw
+/fs /proc/fs ro,nosuid,nodev,noexec,relatime master:408 - proc proc rw
+/host /run/host ro,nosuid,nodev,noexec master:399 - tmpfs tmpfs rw,size=26368896k,nr_inodes=819200,mode=755,uid=555941888,gid=555941888
+/irq /proc/irq ro,nosuid,nodev,noexec,relatime master:408 - proc proc rw
+/scsi /proc/scsi ro,nosuid,nodev,noexec,relatime master:408 - proc proc rw
+/store /nix/store ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 /var/empty/nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 /var/empty/nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23/bin/bash /var/empty/bin/sh ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 /var/empty/nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 /var/empty/nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/ivhfzqxzgk0474zy9zz9babd1ldkjpfb-unit-script-basic-confinement-start /var/empty/nix/store/ivhfzqxzgk0474zy9zz9babd1ldkjpfb-unit-script-basic-confinement-start ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/jz2jcdy3vkbq8ryw0gr8qw6qlrm3qwcc-tzdata-2021a/share/zoneinfo/Europe/Berlin /etc/localtime ro,nosuid,nodev,relatime master:407 - zfs tank/nix rw,xattr,posixacl
+/store/khxp7n920m5cncavw2fah7npcjbnfs1m-etc-os-release /run/host/os-release ro,nosuid,nodev,noexec,relatime master:400 - zfs tank/nix rw,xattr,posixacl
+/store/khxp7n920m5cncavw2fah7npcjbnfs1m-etc-os-release /run/host/os-release ro,relatime master:402 - zfs tank/nix rw,xattr,posixacl
+/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 /var/empty/nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 /var/empty/nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 /var/empty/nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/sys /proc/sys ro,nosuid,nodev,noexec,relatime master:408 - proc proc rw
+/systemd/nspawn/propagate/tmp.2R1ZqvKiFU-b05849ffb33222ee /run/host/incoming ro master:401 - tmpfs tmpfs rw,size=32961120k,mode=755
+/systemd/nspawn/propagate/tmp.2R1ZqvKiFU-b05849ffb33222ee /run/host/incoming rw,nosuid,nodev master:403 - tmpfs tmpfs rw,size=32961120k,mode=755
+/systemd/propagate/basic-confinement.service /var/empty/run/systemd/incoming ro,nosuid,nodev master:398 - tmpfs tmpfs rw,size=26368896k,nr_inodes=819200,mode=755,uid=555941888,gid=555941888
+/var/nix/daemon-socket /nix/var/nix/daemon-socket ro,relatime master:405 - zfs tank/nix rw,xattr,posixacl
+/var/nix/db /nix/var/nix/db ro,relatime master:406 - zfs tank/nix rw,xattr,posixacl
+```
+
+If we filter that for paths in `/var/empty` we get this:
+```
+/ /var/empty rw,nodev - tmpfs tmpfs rw,size=13184448k,nr_inodes=409600,mode=755,uid=555941888,gid=555941888
+/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 /var/empty/nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 /var/empty/nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23/bin/bash /var/empty/bin/sh ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 /var/empty/nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 /var/empty/nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/ivhfzqxzgk0474zy9zz9babd1ldkjpfb-unit-script-basic-confinement-start /var/empty/nix/store/ivhfzqxzgk0474zy9zz9babd1ldkjpfb-unit-script-basic-confinement-start ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 /var/empty/nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 /var/empty/nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 /var/empty/nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2 ro,relatime master:404 - zfs tank/nix rw,xattr,posixacl
+/systemd/propagate/basic-confinement.service /var/empty/run/systemd/incoming ro,nosuid,nodev master:398 - tmpfs tmpfs rw,size=26368896k,nr_inodes=819200,mode=755,uid=555941888,gid=555941888
+```
+
+And indeed there is no profs in that mount table anymore. I actually believe that this might be a bug in systemd and we might (again?) be the first to discover that...
+
+
+Just for the record this was the unit configuration that I debugged above:
+```
+# /etc/systemd/system/basic-confinement.service
+[Service]
+BindReadOnlyPaths=/nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23/bin/bash:/bin/sh
+BindReadOnlyPaths=/nix/store/043h5mh7ax05lnjycay7jc500834nc6l-libidn2-2.3.1
+BindReadOnlyPaths=/nix/store/39k586qrghljxiyqvv72ni5fk89vshib-bash-interactive-4.4-p23
+BindReadOnlyPaths=/nix/store/can473ld4dc8izcjlm4i5daxsh1yl5d8-bash-4.4-p23
+BindReadOnlyPaths=/nix/store/cvr0kjg2q7z2wwhjblx6c73rv422k8cm-glibc-2.33-47
+BindReadOnlyPaths=/nix/store/ivhfzqxzgk0474zy9zz9babd1ldkjpfb-unit-script-basic-confinement-start
+BindReadOnlyPaths=/nix/store/qd39ja6l01kylh3k5bd4s06v7s9q05hv-readline-7.0p5
+BindReadOnlyPaths=/nix/store/wb33nijl4nzmvrl6rm65kaf2a57q5v4i-libunistring-0.9.10
+BindReadOnlyPaths=/nix/store/yn7nd41grg2mzvzliphalk70hs0rfpdr-ncurses-6.2
+
+# /nix/store/4gicky66fagh97498jzfyi4ina7fmxli-system-units/basic-confinement.service.d/overrides.conf
+[Unit]
+
+[Service]
+Environment="LOCALE_ARCHIVE=/nix/store/6gwm4hrhhqm1bdmm96hkda4n0azm7ngs-glibc-locales-2.33-47/lib/locale/locale-archive"
+Environment="PATH=/nix/store/jj6z78skpdcya84iqbn9cf59sxjy5msv-coreutils-8.32/bin:/nix/store/2nrji9a3q54bnbf6bh2i01pv7hnb4320-findutils-4.8.0/bin:/nix/store/azjjb2azlva4ifsiyazrl8ajck5njfxn-gnugrep-3.6/bin:/nix/store/pp6q8mh5ilgsf67cciggkqcrrw8z2hip-gnused-4.8/bin:/nix/store/0ini994cv34bfcw20fqqy88wvsnpxx1n-systemd-249.3/bin:/nix/store/jj6z78skpd>
+Environment="TZDIR=/nix/store/jz2jcdy3vkbq8ryw0gr8qw6qlrm3qwcc-tzdata-2021a/share/zoneinfo"
+
+
+
+ExecStart=/nix/store/ivhfzqxzgk0474zy9zz9babd1ldkjpfb-unit-script-basic-confinement-start/bin/basic-confinement-start 
+MountAPIVFS=false
+PrivateDevices=false
+PrivateMounts=true
+PrivateTmp=false
+PrivateUsers=false
+ProtectControlGroups=false
+ProtectKernelModules=false
+ProtectKernelTunables=false
+RootDirectory=/var/empty
+TemporaryFileSystem=/
+```
+
+Generated by this Nix expression:
+```nix
+let
+  pkgs = import ./. { };
+
+  container = pkgs.nixos {
+    boot.isContainer = true;
+    networking.useDHCP = false;
+    users.users.root.initialPassword = "password";
+    systemd.services.nix-daemon.script = "read";
+
+
+   systemd.services.basic-confinement = {
+     confinement = {
+       mode = "chroot-only";
+       enable = true;
+     };
+     script = "read";
+   };
+
+  };
+in
+  pkgs.writeShellScript "run-container" ''
+    set -ex
+    TMPDIR=$(mktemp -d)
+    cd $TMPDIR
+    ${container.config.systemd.package}/bin/systemd-nspawn \
+      -D "$TMPDIR" \
+      --bind-ro=/nix/store \
+        --bind-ro=/nix/var/nix/db \
+        --bind-ro=/nix/var/nix/daemon-socket \
+      --ephemeral \
+      --private-users=pick \
+      ${container.config.system.build.toplevel}/init "$@"
+    rm -rf $TMPDIR
+  ''
+```
