@@ -1,35 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.yamale: switch to pytestCheckHook
-Date: Sun, 22 Aug 2021 07:24:08 +0000
-Message-ID: <135216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.yamale: switch to pytestCheckHook
+Date: Sun, 22 Aug 2021 07:24:09 +0000
+Message-ID: <135216.patch.0d5e3692b192@nixpkgs.nixlore.dev>
+In-Reply-To: <135216@nixpkgs.nixlore.dev>
+References: <135216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135216/commits/0d5e3692b192bdb706c52f4581813d1969c72fd3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Switch to `pytestCheckHook`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135216
-base-commit: 0de959e5724b5075a36ce733c0fe3d9e28a01c58
+ pkgs/development/python-modules/yamale/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yamale/default.nix b/pkgs/development/python-modules/yamale/default.nix
+index 5d292644139f..f590e8d896c0 100644
+--- a/pkgs/development/python-modules/yamale/default.nix
++++ b/pkgs/development/python-modules/yamale/default.nix
+@@ -1,8 +1,8 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy3k
+-, pytest
++, pythonOlder
++, pytestCheckHook
+ , pyyaml
+ , ruamel_yaml
+ }:
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+   pname = "yamale";
+   version = "3.0.8";
+ 
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "23andMe";
+@@ -26,8 +26,9 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    pytest
++    pytestCheckHook
+   ];
++
+   pythonImportsCheck = [ "yamale" ];
+ 
+   meta = with lib; {
