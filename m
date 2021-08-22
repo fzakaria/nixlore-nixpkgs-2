@@ -1,68 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: 8.11.2 -> 8.11.3
-Date: Sun, 22 Aug 2021 05:40:08 +0000
-Message-ID: <135130.c903216864@nixpkgs.nixlore.dev>
-In-Reply-To: <135130@nixpkgs.nixlore.dev>
-References: <135130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.integers: 0.4.0 -> 0.5.1
+Date: Sun, 22 Aug 2021 05:43:57 +0000
+Message-ID: <135191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135130#issuecomment-903216864
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135191
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135130` at 556a8fd8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+###### Motivation for this change
 
-- photoflow <https://gist.github.com/1c566dbd6209d5c4cecaa750aed4bbfa>
+https://github.com/ocamllabs/ocaml-integers/raw/0.5.1/CHANGES.md
 
-  9 packages built successfully:
+###### Things done
 
-- imgproxy
-- joplin
-- nip2
-- python38Packages.pyvips
-- python39Packages.pyvips
-- rubyPackages.ruby-vips (rubyPackages_2_7.ruby-vips)
-- rubyPackages_2_6.ruby-vips
-- rubyPackages_3_0.ruby-vips
-- vips
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/tools/graphics/vips/default.nix:22:3:
-```
-   |
-22 | , fetchpatch
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 135130` at 556a8fd8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- photoflow
-
-  9 packages failed to build:
-
-- imgproxy <https://gist.github.com/075cca937a264e57f9e2a227cbad1b6a>
-- joplin <https://gist.github.com/fffa14fe2f3a92d65f87ebe34230f77d>
-- nip2 <https://gist.github.com/5bb62cf07750ae403482874cfd5196cd>
-- python38Packages.pyvips <https://gist.github.com/37a979828ebf0547a022e44cf636954c>
-- python39Packages.pyvips <https://gist.github.com/0acdb875488a0f66a748bedc489dc062>
-- rubyPackages.ruby-vips <https://gist.github.com/50db5115eebeca28712e554c989532e8> (rubyPackages_2_7.ruby-vips)
-- rubyPackages_2_6.ruby-vips <https://gist.github.com/eedf1110bb3d1b8637a86e3845bf6d7c>
-- rubyPackages_3_0.ruby-vips <https://gist.github.com/4fbccf6f58468b86521c56b285fd5bb1>
-- vips <https://gist.github.com/92b695ef601b930b8267bcc8bd572abd>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135191
+base-commit: 8c8cf04de23f2d79c02ce6ddadb71ddc6490ab7f
