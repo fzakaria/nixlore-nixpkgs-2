@@ -1,37 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pdoc3: 0.9.2 -> 0.10.0
-Date: Sun, 22 Aug 2021 11:46:52 +0000
-Message-ID: <135261.patch.50c9c67319ff@nixpkgs.nixlore.dev>
-In-Reply-To: <135261@nixpkgs.nixlore.dev>
-References: <135261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-21.05] Hardened Kernels 2021-08-18
+Date: Sun, 22 Aug 2021 11:49:07 +0000
+Message-ID: <135245.c903256523@nixpkgs.nixlore.dev>
+In-Reply-To: <135245@nixpkgs.nixlore.dev>
+References: <135245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135261/commits/50c9c67319ff1e4798d26ce270945760923df24d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135245#issuecomment-903256523
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pdoc3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+4.14 won't evaluate, though that's not a regression of this PR:
+```
+nix-repl> (hardenedLinuxPackagesFor linux_4_14 {}).kernel 
+error: The option `settings.CC_STACKPROTECTOR_REGULAR.tristate' has conflicting definition values:
+- In `pkgs/os-specific/linux/kernel/common-config.nix': "y"
+- In `structuredExtraConfig': "n"
+```
 
-diff --git a/pkgs/development/python-modules/pdoc3/default.nix b/pkgs/development/python-modules/pdoc3/default.nix
-index 66bed253cb86..1a3996311570 100644
---- a/pkgs/development/python-modules/pdoc3/default.nix
-+++ b/pkgs/development/python-modules/pdoc3/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "pdoc3";
--  version = "0.9.2";
-+  version = "0.10.0";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9df5d931f25f353c69c46819a3bd03ef96dd286f2a70bb1b93a23a781f91faa1";
-+    sha256 = "5f22e7bcb969006738e1aa4219c75a32f34c2d62d46dc9d2fb2d3e0b0287e4b7";
-   };
- 
-   nativeBuildInputs = [ setuptools-git setuptools-scm ];
+EDIT: I'm just guessing that this is the intended way it should be called.
