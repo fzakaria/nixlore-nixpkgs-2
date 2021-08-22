@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraformer: 0.8.11 -> 0.8.15
-Date: Sun, 22 Aug 2021 06:06:41 +0000
-Message-ID: <135187.merged.1629612401@nixpkgs.nixlore.dev>
-In-Reply-To: <135187@nixpkgs.nixlore.dev>
-References: <135187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/distccd: init
+Date: Sun, 22 Aug 2021 06:06:48 +0000
+Message-ID: <135182.rc693448042@nixpkgs.nixlore.dev>
+In-Reply-To: <135182.patch.58a40e05b2cd@nixpkgs.nixlore.dev>
+References: <135182@nixpkgs.nixlore.dev> <135182.patch.58a40e05b2cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135187
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135182#discussion_r693448042
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27f400532840de788af170164034f0fa59e5089b.
+> diff --git a/nixos/modules/services/development/distccd.nix b/nixos/modules/services/development/distccd.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +        '';
+> +      };
+> +
+> +      maxJobs = mkOption {
+> +        type = types.nullOr types.int;
+> +        default = null;
+> +        description = ''
+> +          Maximum number of tasks distccd shoudl execute at any time.
+
+Typo: shoudl -> should
