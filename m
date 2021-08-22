@@ -1,36 +1,39 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] maestral-gui: 1.4.6 -> 1.4.8
-Date: Sun, 22 Aug 2021 11:20:23 +0000
-Message-ID: <135258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.desktop-notifier: 3.3.1 -> 3.3.2
+Date: Sun, 22 Aug 2021 11:20:24 +0000
+Message-ID: <135258.patch.939b767fc7f3@nixpkgs.nixlore.dev>
+In-Reply-To: <135258@nixpkgs.nixlore.dev>
+References: <135258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135258/commits/939b767fc7f35800ce06849280b09cd72a30e788
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update, including update for dependency desktop-notifier.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135258
-base-commit: ea76e351fe55a7c1fe7ba4fdc6d529f44a3c7d95
+ pkgs/development/python-modules/desktop-notifier/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
+index ee6e1db06aca..51d041e3a808 100644
+--- a/pkgs/development/python-modules/desktop-notifier/default.nix
++++ b/pkgs/development/python-modules/desktop-notifier/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "desktop-notifier";
+-  version = "3.3.1";
++  version = "3.3.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "SamSchott";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-GbsbwCKRTgLk0xK6MGKb1Tp6cd8q3h6OUdJ2f+VPyzk=";
++    sha256 = "sha256-h7an/Fm9pNnThCHXg9PAKG822dqXE/CUuW8lDJlwMfw=";
+   };
+ 
+   propagatedBuildInputs = [
