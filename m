@@ -1,31 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] arandr: fix homepage
-Date: Sun, 22 Aug 2021 14:09:31 +0000
-Message-ID: <135285.patch.e6d5267332e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] argocd: fix homepage
+Date: Sun, 22 Aug 2021 14:09:32 +0000
+Message-ID: <135285.patch.aeb86aecd4da@nixpkgs.nixlore.dev>
 In-Reply-To: <135285@nixpkgs.nixlore.dev>
 References: <135285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135285/commits/e6d5267332e2206d6fb2866d7d9b91bfe41f2748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135285/commits/aeb86aecd4dae9561f9c4d9dcef42b1dcb98c8a2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/arandr/default.nix | 2 +-
+ pkgs/applications/networking/cluster/argocd/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/X11/arandr/default.nix b/pkgs/tools/X11/arandr/default.nix
-index e6f4b5f6ff19..4e4146a55994 100644
---- a/pkgs/tools/X11/arandr/default.nix
-+++ b/pkgs/tools/X11/arandr/default.nix
-@@ -32,7 +32,7 @@ in buildPythonApplication rec {
-   propagatedBuildInputs = [ xrandr pygobject3 ];
- 
-   meta = {
--    homepage = "http://christian.amsuess.com/tools/arandr/";
-+    homepage = "https://christian.amsuess.com/tools/arandr/";
-     description = "A simple visual front end for XRandR";
-     license = lib.licenses.gpl3;
-     maintainers = [ lib.maintainers.domenkozar ];
+diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+index 9fdd7de045a4..a0468f506dfb 100644
+--- a/pkgs/applications/networking/cluster/argocd/default.nix
++++ b/pkgs/applications/networking/cluster/argocd/default.nix
+@@ -68,7 +68,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Declarative continuous deployment for Kubernetes";
+     downloadPage = "https://github.com/argoproj/argo-cd";
+-    homepage = "https://argoproj.github.io/projects/argo-cd";
++    homepage = "https://argo-cd.readthedocs.io/en/stable/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ shahrukh330 superherointj ];
+   };
