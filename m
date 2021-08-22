@@ -1,33 +1,36 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/graphics/meh/default.nix
-Date: Sun, 22 Aug 2021 14:46:37 +0000
-Message-ID: <135299.patch.c001fff576f6@nixpkgs.nixlore.dev>
-In-Reply-To: <135299@nixpkgs.nixlore.dev>
-References: <135299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdk: fix url
+Date: Sun, 22 Aug 2021 14:57:21 +0000
+Message-ID: <135300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135299/commits/c001fff576f68b4fcc8326cee7829ffaf16dcbfa
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135300
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/graphics/meh/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The mirror ftp.gnu.org doesn't exist.
 
-diff --git a/pkgs/applications/graphics/meh/default.nix b/pkgs/applications/graphics/meh/default.nix
-index 2adc00c2e409..d23176c2518d 100644
---- a/pkgs/applications/graphics/meh/default.nix
-+++ b/pkgs/applications/graphics/meh/default.nix
-@@ -1,7 +1,8 @@
- { lib, stdenv, fetchFromGitHub, libX11, libXext, libjpeg, libpng, giflib }:
- 
- stdenv.mkDerivation {
--  name = "meh-unstable-2018-10-22";
-+  pname = "meh";
-+  version = "unstable-2018-10-22";
- 
-   src = fetchFromGitHub {
-     owner = "jhawthorn";
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135300
+base-commit: d7a27417ff92e0fe2c83656817bc1e46e4507d91
