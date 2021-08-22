@@ -1,12 +1,12 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-socket: 0.3.3 -> 0.4.0
-Date: Sun, 22 Aug 2021 00:53:09 +0000
-Message-ID: <135106.r735530078@nixpkgs.nixlore.dev>
-In-Reply-To: <135106@nixpkgs.nixlore.dev>
-References: <135106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.aiohttp-jinja2: 1.4.2 -> 1.5
+Date: Sun, 22 Aug 2021 00:57:23 +0000
+Message-ID: <135107.r735530233@nixpkgs.nixlore.dev>
+In-Reply-To: <135107@nixpkgs.nixlore.dev>
+References: <135107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135106#pullrequestreview-735530078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135107#pullrequestreview-735530233
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
