@@ -1,30 +1,30 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] teleconsole: remove unnecessary buildFlags
-Date: Sun, 22 Aug 2021 07:32:21 +0000
-Message-ID: <135220.patch.4b10649f5070@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pond: mark as broken on aarch64
+Date: Sun, 22 Aug 2021 07:32:22 +0000
+Message-ID: <135220.patch.dbd8cc460328@nixpkgs.nixlore.dev>
 In-Reply-To: <135220@nixpkgs.nixlore.dev>
 References: <135220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135220/commits/4b10649f50709989bc79b8e98aac969c67e2f21e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135220/commits/dbd8cc460328011d3d016c11418af0053bc13695
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/teleconsole/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../networking/instant-messengers/pond/default.nix             | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/misc/teleconsole/default.nix b/pkgs/tools/misc/teleconsole/default.nix
-index 63277c90d47a..3bf1f5cd34b6 100644
---- a/pkgs/tools/misc/teleconsole/default.nix
-+++ b/pkgs/tools/misc/teleconsole/default.nix
-@@ -25,7 +25,6 @@ buildGoPackage rec {
+diff --git a/pkgs/applications/networking/instant-messengers/pond/default.nix b/pkgs/applications/networking/instant-messengers/pond/default.nix
+index 81a9477e2cac..f26cd0109444 100644
+--- a/pkgs/applications/networking/instant-messengers/pond/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pond/default.nix
+@@ -30,4 +30,7 @@ buildGoPackage rec {
+       -e "s,golang.org/x/crypto/bn256,github.com/agl/pond/bn256cgo,g" \
+       -e "s,bn256\.,bn256cgo.,g"
    '';
- 
-   CGO_ENABLED = 1;
--  buildFlags = [ "-ldflags" ];
- 
-   meta = with lib; {
-     homepage = "https://www.teleconsole.com/";
++
++  # https://hydra.nixos.org/build/150102618/nixlog/2
++  meta.broken = stdenv.isAarch64;
+ }
