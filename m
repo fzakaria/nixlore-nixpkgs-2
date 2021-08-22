@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pybase64: switch to pytestCheckHook
-Date: Sun, 22 Aug 2021 22:20:39 +0000
-Message-ID: <135347.c903338653@nixpkgs.nixlore.dev>
-In-Reply-To: <135347@nixpkgs.nixlore.dev>
-References: <135347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talloc: 2.3.2 -> 2.3.3
+Date: Sun, 22 Aug 2021 22:24:42 +0000
+Message-ID: <135184.r735615785@nixpkgs.nixlore.dev>
+In-Reply-To: <135184@nixpkgs.nixlore.dev>
+References: <135184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135347#issuecomment-903338653
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135184#pullrequestreview-735615785
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135347` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
 
-- python38Packages.pybase64
-- python39Packages.pybase64
+Reviewed-by: risicle <risicle@users.noreply.github.com>
