@@ -1,22 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwgen: update meta
-Date: Sun, 22 Aug 2021 10:05:15 +0000
-Message-ID: <135246.c903244167@nixpkgs.nixlore.dev>
-In-Reply-To: <135246@nixpkgs.nixlore.dev>
-References: <135246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.sopel: 7.1.2 -> 7.1.3
+Date: Sun, 22 Aug 2021 10:06:25 +0000
+Message-ID: <135240.r735560584@nixpkgs.nixlore.dev>
+In-Reply-To: <135240@nixpkgs.nixlore.dev>
+References: <135240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135246#issuecomment-903244167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135240#pullrequestreview-735560584
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135246` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Change looks good to me.
 
-- pwgen
-- qtpass
-- rofi-pass
-- x2goserver
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
