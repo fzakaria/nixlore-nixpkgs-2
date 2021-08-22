@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-lsp-server: make some dependencies optional
-Date: Sun, 22 Aug 2021 16:35:22 +0000
-Message-ID: <135276.rc693526568@nixpkgs.nixlore.dev>
-In-Reply-To: <135276.rc693507531@nixpkgs.nixlore.dev>
-References: <135276@nixpkgs.nixlore.dev> <135276.rc693507531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bgpdump: 1.6.0 -> 1.6.2
+Date: Sun, 22 Aug 2021 16:35:57 +0000
+Message-ID: <135290.merged.1629650157@nixpkgs.nixlore.dev>
+In-Reply-To: <135290@nixpkgs.nixlore.dev>
+References: <135290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135276#discussion_r693526568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135290
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
-> @@ -22,8 +22,21 @@
-> [...]
-> +, withFlake8 ? true
-> +, withMccabe ? true
-> +, withPycodestyle ? true
-> +, withPydocstyle ? true
-> +, withPyflakes ? true
-> +, withPylint ? true
-> +, withRope ? true
-> +, withYapf ? true
-
-Could we group the options into less logical ones?
+Merged into master as 4b60f7d9afc83cd757dba2578ae20d29b23bab85.
