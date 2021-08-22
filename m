@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-4 -> 7.1.0-5
-Date: Sun, 22 Aug 2021 17:34:38 +0000
-Message-ID: <135303.r735596633@nixpkgs.nixlore.dev>
-In-Reply-To: <135303@nixpkgs.nixlore.dev>
-References: <135303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 0.4.0 -> 0.4.1
+Date: Sun, 22 Aug 2021 17:35:41 +0000
+Message-ID: <135311.merged.1629653741@nixpkgs.nixlore.dev>
+In-Reply-To: <135311@nixpkgs.nixlore.dev>
+References: <135311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135303#pullrequestreview-735596633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135311
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 1bca6f41fb4f8221c43d69cacbeb6de611c35f15.
