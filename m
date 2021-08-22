@@ -1,19 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 2.56 -> 2.63
-Date: Sun, 22 Aug 2021 15:29:27 +0000
-Message-ID: <135279.r735587726@nixpkgs.nixlore.dev>
-In-Reply-To: <135279@nixpkgs.nixlore.dev>
-References: <135279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elementary-planner: 2.6.9 -> 2.7
+Date: Sun, 22 Aug 2021 15:39:38 +0000
+Message-ID: <135307.rc693519852@nixpkgs.nixlore.dev>
+In-Reply-To: <135307.patch.6a9976a9c309@nixpkgs.nixlore.dev>
+References: <135307@nixpkgs.nixlore.dev> <135307.patch.6a9976a9c309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135279#pullrequestreview-735587726
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135307#discussion_r693519852
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/office/elementary-planner/default.nix b/pkgs/applications/office/elementary-planner/default.nix
+> @@ -58,6 +60,8 @@ stdenv.mkDerivation rec {
+>      sqlite
+>      webkitgtk
+>      libgdata # required by some dependency transitively
 
-Builds & runs, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+You don't know which exactly?
