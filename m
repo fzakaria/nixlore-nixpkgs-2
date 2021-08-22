@@ -1,73 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-buildx: 0.6.1 -> 0.6.2
-Date: Sun, 22 Aug 2021 22:10:44 +0000
-Message-ID: <135120.c903337630@nixpkgs.nixlore.dev>
-In-Reply-To: <135120@nixpkgs.nixlore.dev>
-References: <135120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pybase64: switch to pytestCheckHook
+Date: Sun, 22 Aug 2021 22:13:21 +0000
+Message-ID: <135347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135120#issuecomment-903337630
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135347
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135120` at 6745446b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Switch to `pytestCheckHook`
 
-  11 packages built successfully:
+In conjunction with #135266
 
-- charliecloud
-- docker (docker-edge ,docker_20_10)
-- docker-buildx
-- docker-client
-- docker-gc
-- fn-cli
-- grype
-- out-of-tree
-- pipework
-- python38Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
+###### Things done
 
-  1 suggestion:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-modules/generic/default.nix:246:5:
-```
-    |
-246 |     installPhase = args.installPhase or ''
-    |     ^
-```
---------
-
-Result of `nixpkgs-review pr 135120` at 6745446b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built successfully:
-
-- charliecloud
-- docker (docker-edge ,docker_20_10)
-- docker-buildx
-- docker-client
-- docker-gc
-- fn-cli
-- grype
-- nvidia-docker
-- out-of-tree
-- pipework
-- python38Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-modules/generic/default.nix:246:5:
-```
-    |
-246 |     installPhase = args.installPhase or ''
-    |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135347
+base-commit: 2142a0a8c9bf402c263f4ec563c4f2b39c769465
