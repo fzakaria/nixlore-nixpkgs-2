@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sx: init
-Date: Sun, 22 Aug 2021 17:45:08 +0000
-Message-ID: <133438.c903304911@nixpkgs.nixlore.dev>
-In-Reply-To: <133438@nixpkgs.nixlore.dev>
-References: <133438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: Added checks for new addon behaviour since v91
+Date: Sun, 22 Aug 2021 19:57:59 +0000
+Message-ID: <133504.rc693549225@nixpkgs.nixlore.dev>
+In-Reply-To: <133504.patch.d031843a1eee@nixpkgs.nixlore.dev>
+References: <133504@nixpkgs.nixlore.dev> <133504.patch.d031843a1eee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133438#issuecomment-903304911
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133504#discussion_r693549225
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolved merge conflicts
+> diff --git a/doc/builders/packages/firefox.section.md b/doc/builders/packages/firefox.section.md
+> @@ -2,11 +2,12 @@
+> [...]
+>  
+> -The `wrapFirefox` function allows to pass policies, preferences and extension that are available to firefox. With the help of `fetchFirefoxAddon` this allows build a firefox version that already comes with addons pre-installed:
+> +The `wrapFirefox` function allows to pass policies, preferences and extension that are available to Firefox. With the help of `fetchFirefoxAddon` this allows build a Firefox version that already comes with addons pre-installed:
+>  
+>  ```nix
+>  {
+> -  myFirefox = wrapFirefox firefox-unwrapped {
+> +  # Nix firefox addons only work in ESR build.
+
+Only in ESR builds meaning 91.0 ESR works, but 91.0 does not?
