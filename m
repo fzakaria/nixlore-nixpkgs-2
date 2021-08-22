@@ -1,39 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teleport: 7.0.2 -> 7.0.3
-Date: Sun, 22 Aug 2021 05:15:02 +0000
-Message-ID: <135186.patch.90f14b7b8f7d@nixpkgs.nixlore.dev>
-In-Reply-To: <135186@nixpkgs.nixlore.dev>
-References: <135186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-notifications: 2.1.7 -> 2.2.0
+Date: Sun, 22 Aug 2021 05:17:07 +0000
+Message-ID: <135165.c903215276@nixpkgs.nixlore.dev>
+In-Reply-To: <135165@nixpkgs.nixlore.dev>
+References: <135165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135186/commits/90f14b7b8f7de344f5cebf6ce9ca465e4cebbc48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135165#issuecomment-903215276
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/teleport/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 135165` at 1b0ef0f5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-index 97c8568e4036..05094045fd32 100644
---- a/pkgs/servers/teleport/default.nix
-+++ b/pkgs/servers/teleport/default.nix
-@@ -10,14 +10,14 @@ let
- in
- buildGoModule rec {
-   pname = "teleport";
--  version = "7.0.2";
-+  version = "7.0.3";
- 
-   # This repo has a private submodule "e" which fetchgit cannot handle without failing.
-   src = fetchFromGitHub {
-     owner = "gravitational";
-     repo = "teleport";
-     rev = "v${version}";
--    sha256 = "sha256-Sj7WQRgEiU5G/MDKFtEy/KJ2g0WENxbCnMA9CNcTUaY=";
-+    sha256 = "sha256-pWe4n/HilieUYfoO0OElC9ccMaTOaMcVadUfWUJJGhk=";
-   };
- 
-   vendorSha256 = null;
+  5 packages built successfully:
+
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-notifications
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+
+--------
+
+Result of `nixpkgs-review pr 135165` at 1b0ef0f5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages skipped due to time constraints:
+
+- pantheon.elementary-greeter
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+
+  1 package built successfully:
+
+- pantheon.switchboard-plug-notifications
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix:4:3:
+```
+  |
+4 | , fetchpatch
+  |   ^
+```
