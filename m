@@ -1,23 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.tali: 40.1 -> 40.2
-Date: Sun, 22 Aug 2021 02:56:37 +0000
-Message-ID: <135161.r735535070@nixpkgs.nixlore.dev>
-In-Reply-To: <135161@nixpkgs.nixlore.dev>
-References: <135161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.12.20 -> 0.12.22
+Date: Sun, 22 Aug 2021 03:00:11 +0000
+Message-ID: <135136.c903205775@nixpkgs.nixlore.dev>
+In-Reply-To: <135136@nixpkgs.nixlore.dev>
+References: <135136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135161#pullrequestreview-735535070
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135136#issuecomment-903205775
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 135136` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://gitlab.gnome.org/GNOME/tali/-/blob/40.2/NEWS
+  4 packages built:
 
-Only some translation updates, builds and works.
-
-![屏幕截图 2021-08-22 11 00 43](https://user-images.githubusercontent.com/20080233/130340448-b3628ef4-daa7-47e8-ae1d-ba4b57f4cbf5.png)
-
-Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
+- deltachat-desktop
+- esbuild
+- netlify-cli
+- vscode-extensions.matklad.rust-analyzer
