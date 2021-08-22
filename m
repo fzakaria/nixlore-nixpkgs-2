@@ -1,22 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shared-mime-info: split outputs
-Date: Sun, 22 Aug 2021 21:30:40 +0000
-Message-ID: <135343.rc693559938@nixpkgs.nixlore.dev>
-In-Reply-To: <135343.patch.7feefdc31c1c@nixpkgs.nixlore.dev>
-References: <135343@nixpkgs.nixlore.dev> <135343.patch.7feefdc31c1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maestral-gui: 1.4.6 -> 1.4.8
+Date: Sun, 22 Aug 2021 21:32:21 +0000
+Message-ID: <135258.rc693560126@nixpkgs.nixlore.dev>
+In-Reply-To: <135258.rc693557230@nixpkgs.nixlore.dev>
+References: <135258@nixpkgs.nixlore.dev> <135258.rc693557230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135343#discussion_r693559938
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135258#discussion_r693560126
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/shared-mime-info/default.nix b/pkgs/data/misc/shared-mime-info/default.nix
-> @@ -53,6 +53,8 @@ stdenv.mkDerivation rec {
->      "-Dupdate-mimedb=true"
+> diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
+> @@ -44,8 +45,26 @@ buildPythonPackage rec {
+>      "--prefix" "PYTHONPATH" ":" "$out/lib/${python.libPrefix}/site-packages"
 >    ];
 >  
-> +  outputs = [ "out" "dev" "man" ];
+> -  # no tests
+> -  doCheck = false;
+> +  checkInputs = [
+> +    pytestCheckHook
+> +    pytest-benchmark
 
-Conventionally, it goes after pname/version
+I've disabled the single `"test_performance"` benchmark, is that good enough? I don't know how to do it from setup.cfg, would it need to be patched?
