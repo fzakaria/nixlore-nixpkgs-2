@@ -1,34 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-delete-merged-branches: 6.0.5 -> 6.3.0
-Date: Sun, 22 Aug 2021 18:10:24 +0000
-Message-ID: <135321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-delete-merged-branches: 6.0.5 -> 6.3.0
+Date: Sun, 22 Aug 2021 18:10:25 +0000
+Message-ID: <135321.patch.905174cb9167@nixpkgs.nixlore.dev>
+In-Reply-To: <135321@nixpkgs.nixlore.dev>
+References: <135321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135321/commits/905174cb9167f80484586fba72d75156123f23cf
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135321
-base-commit: 607fea187f3d8e128fffea79e4c0534516bba9c0
+ .../git-and-tools/git-delete-merged-branches/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix b/pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix
+index 5193cd2531f4..fca3200dce8b 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "git-delete-merged-branches";
+-  version = "6.0.5";
++  version = "6.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hartwork";
+     repo = pname;
+     rev = version;
+-    sha256 = "1mlmikcpm94nymid35v9rx9dyprhwidgwbdfd5zhsw502d40v0xp";
++    sha256 = "sha256-mUgSIwU39BT0bCA2UQANe2Yzkgl2xAmXQQ9P2bLoEMc=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
