@@ -1,27 +1,20 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hasura-graphql-engine: add Lassulus as maintainer for additional packages
-Date: Sun, 22 Aug 2021 17:42:17 +0000
-Message-ID: <135164.rc693534205@nixpkgs.nixlore.dev>
-In-Reply-To: <135164.rc693432416@nixpkgs.nixlore.dev>
-References: <135164@nixpkgs.nixlore.dev> <135164.rc693432416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] captive-browser: fix empty string in interface args
+Date: Sun, 22 Aug 2021 17:44:35 +0000
+Message-ID: <135318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135164#discussion_r693534205
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135318
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1302,6 +1302,17 @@ self: super: {
-> [...]
-> +    hspec-discover = dontCheck super.hspec-discover_2_8_3;
-> +  });
-> +  hasura-ekg-json = super.hasura-ekg-json.overrideScope (self: super: {
-> +    ekg-core = self.hasura-ekg-core;
-> +    hspec = dontCheck self.hspec_2_8_3;
-> +    hspec-core = dontCheck self.hspec-core_2_8_3;
-> +    hspec-discover = dontCheck super.hspec-discover_2_8_3;
-> +  });
+Bot-based backport to `release-21.05`, triggered by a label in #132347.
 
-I would have taken the first solution. Since I don't think we need to export any of the dependencies?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135318
+base-commit: 4e749dc0a118cd6f203a8f11ed38670d083bd4e6
