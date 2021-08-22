@@ -1,19 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.sopel: 7.1.2 -> 7.1.3
-Date: Sun, 22 Aug 2021 10:06:25 +0000
-Message-ID: <135240.r735560584@nixpkgs.nixlore.dev>
-In-Reply-To: <135240@nixpkgs.nixlore.dev>
-References: <135240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-pantheon-shell: 2.8.4 -> 6.0.0
+Date: Sun, 22 Aug 2021 10:07:16 +0000
+Message-ID: <135202.c903244440@nixpkgs.nixlore.dev>
+In-Reply-To: <135202@nixpkgs.nixlore.dev>
+References: <135202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135240#pullrequestreview-735560584
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135202#issuecomment-903244440
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 135202` at 86ff5ca8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  5 packages built successfully:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+
+--------
+
+Result of `nixpkgs-review pr 135202` at 86ff5ca8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix:3:65:
+```
+  |
+3 | , gala, wingpanel, elementary-dock, switchboard, gettext, bamf, fetchpatch }:
+  |                                                                 ^
+```
