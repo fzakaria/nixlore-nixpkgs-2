@@ -1,43 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.immutables: 0.15 -> 0.16
-Date: Sun, 22 Aug 2021 13:42:59 +0000
-Message-ID: <135259.c903271176@nixpkgs.nixlore.dev>
-In-Reply-To: <135259@nixpkgs.nixlore.dev>
-References: <135259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.txtorcon: 20.0.0 -> 21.1.0
+Date: Sun, 22 Aug 2021 13:45:10 +0000
+Message-ID: <135251.c903271445@nixpkgs.nixlore.dev>
+In-Reply-To: <135251@nixpkgs.nixlore.dev>
+References: <135251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135259#issuecomment-903271176
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135251#issuecomment-903271445
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 135251` at 16814510 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages marked as broken and skipped:
+  6 packages built successfully:
 
-- python38Packages.tvdb_api
-- python39Packages.tvdb_api
-- tvnamer
+- gnome-keysign
+- magic-wormhole (python39Packages.magic-wormhole)
+- python38Packages.magic-wormhole
+- python38Packages.txtorcon
+- python39Packages.txtorcon
+- tahoe-lafs
 
-  6 packages failed to build:
+--------
 
-- apache-airflow
-- home-assistant
-- python38Packages.apache-airflow
-- python38Packages.pysychonaut
-- python38Packages.requests-cache
-- python39Packages.apache-airflow
+Result of `nixpkgs-review pr 135251` at 16814510 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  10 packages built:
+  6 packages built successfully:
 
-- cryptop
-- mnamer
-- python38Packages.bsblan
-- python38Packages.cattrs
-- python38Packages.immutables
-- python39Packages.bsblan
-- python39Packages.cattrs
-- python39Packages.immutables
-- python39Packages.pysychonaut
-- python39Packages.requests-cache
+- gnome-keysign
+- magic-wormhole (python39Packages.magic-wormhole)
+- python38Packages.magic-wormhole
+- python38Packages.txtorcon
+- python39Packages.txtorcon
+- tahoe-lafs
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `isPy27`.
+Near pkgs/development/python-modules/txtorcon/default.nix:3:10:
+```
+  |
+3 | , GeoIP, isPy27}:
+  |          ^
+```
