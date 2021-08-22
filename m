@@ -1,35 +1,52 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.dash-to-dock: switch to fork to make it work with GNOME 40
-Date: Sun, 22 Aug 2021 14:29:19 +0000
-Message-ID: <135293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.dash-to-dock: switch to fork to make it work with GNOME 40
+Date: Sun, 22 Aug 2021 14:29:20 +0000
+Message-ID: <135293.patch.1f88a017f223@nixpkgs.nixlore.dev>
+In-Reply-To: <135293@nixpkgs.nixlore.dev>
+References: <135293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135293/commits/1f88a017f223bb0ce67a384b999520c4a4854ff1
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Extension doesn't work at all currently.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135293
-base-commit: 5f7f50d73f2cc09f38725469413e39de66216a67
+ .../gnome/extensions/dash-to-dock/default.nix         | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix b/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix
+index ebf15cada970..6efefd1fb032 100644
+--- a/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix
++++ b/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix
+@@ -2,22 +2,25 @@
+ , fetchFromGitHub
+ , glib
+ , gettext
++, sassc
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-dash-to-dock";
+-  version = "69";
++  version = "unstable-2021-07-07";
+ 
++  # temporarily switched to https://github.com/micheleg/dash-to-dock/pull/1402 because upstream doesn't work with GNOME 40 yet.
+   src = fetchFromGitHub {
+-    owner = "micheleg";
++    owner = "ewlsh";
+     repo = "dash-to-dock";
+-    rev = "extensions.gnome.org-v" + version;
+-    hash = "sha256-YuLtC7E8dK57JSuFdbDQe5Ml+KQfl9qSdrHdVhFaNiE=";
++    rev = "e4beec847181e4163b0a99ceaef4c4582cc8ae4c";
++    hash = "sha256-7UVnLXH7COnIbqxbt3CCscuu1YyPH6ax5DlKdaHCT/0=";
+   };
+ 
+   nativeBuildInputs = [
+     glib
+     gettext
++    sassc
+   ];
+ 
+   makeFlags = [
