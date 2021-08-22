@@ -1,15 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 105: tuxguitar-1.5.4: 1 advisory [7.5]
-Date: Sat, 21 Aug 2021 21:59:13 +0000
-Message-ID: <133979.c903181197@nixpkgs.nixlore.dev>
-In-Reply-To: <133979@nixpkgs.nixlore.dev>
-References: <133979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.bitarray: 2.2.1 -> 2.2.5
+Date: Sun, 22 Aug 2021 07:49:39 +0000
+Message-ID: <133783.c903228625@nixpkgs.nixlore.dev>
+In-Reply-To: <133783@nixpkgs.nixlore.dev>
+References: <133783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133979#issuecomment-903181197
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133783#issuecomment-903228625
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried the proof of concept in the referenced bug report which is still exploitable in `openjdk  1.8.0_272`.
+Superseded by #130858.
