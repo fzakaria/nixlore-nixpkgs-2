@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: 0.20.3 -> 0.20.4
-Date: Sun, 22 Aug 2021 21:09:12 +0000
-Message-ID: <135342.closed.1629666552@nixpkgs.nixlore.dev>
-In-Reply-To: <135342@nixpkgs.nixlore.dev>
-References: <135342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprspace: 0.1.5 -> 0.1.6
+Date: Sun, 22 Aug 2021 21:10:09 +0000
+Message-ID: <135341.merged.1629666609@nixpkgs.nixlore.dev>
+In-Reply-To: <135341@nixpkgs.nixlore.dev>
+References: <135341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135342
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135341
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f795a37dcbc3207af9c13276904c361dde287037.
