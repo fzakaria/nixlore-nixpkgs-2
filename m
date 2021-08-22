@@ -1,69 +1,37 @@
-From: "treed" <treed@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: barman cron tries to run barman wrapper script with python
-Date: Sun, 22 Aug 2021 09:25:10 +0000
-Message-ID: <135238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status-rust: 0.20.3 -> 0.20.4
+Date: Sun, 22 Aug 2021 09:26:18 +0000
+Message-ID: <135239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135238
-X-GitHub-Login: treed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135239
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
 
-The `barman cron` command is supposed to run minutely to launch various barman-related commands. However, it is hard-coded to prepend the command with a python interpreter. It *is* getting a real python interpreter, but the `barman` which is in the path is not Python, but a shell wrapper script.
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install barman
-2. Add a cron for barman
-3. Cron fails to run correctly
+ChangeLog: https://github.com/greshake/i3status-rust/releases/tag/v0.20.4
 
-The cron config in question:
-```nix
-    services.cron = {
-      enable = true;
-      systemCronJobs = [
-        "* * * * * barman ${pkgs.systemd}/bin/systemd-cat -t barman-cron ${pkgs.barman}/bin/barman -c /etc/barman.conf -q cron --keep-descriptors"
-      ];
-    };
-```
-### Expected behavior
+###### Things done
 
-`barman cron` is able to execute its various subprocesses
-
-### Screenshots
-
-Aug 22 02:21:07 neta barman-cron[2578]: SyntaxError: invalid syntax
-Aug 22 02:21:07 neta barman-cron[2577]:   File "/nix/store/a731yhifww58ixxbafrgkmraal1wcv0f-barman-2.12/bin/barman", line 2
-Aug 22 02:21:07 neta barman-cron[2577]:     export PATH='/nix/store/4s0h5aawbap3xhldxhcijvl26751qrjr-python3-3.8.9/bin:/nix/store/a731yhifww58ixxbafrgkmraal1wcv0f-barman-2.12/bin:/nix/store/22l1yckhf52hyyjnz14b77zbcqffph8j-python3.8-jmespath-0.10.0/bin:/nix/store/74hn6s7fa8k0qf20hj9f9vm92j6r4npf-python3.8-docutils-0.16/bin:/nix/store/i3lcb8bsy3vailhmnn9lwa9kaw9f3fdg-python3.8-argcomplete-1.12.2/bin:/nix/store/8hw5xh692ihfdzrv64rj3afxkj2fsi5r-python3.8-chardet-4.0.0/bin'${PATH:+':'}$PATH
-
-You can see the execve call from strace here:
-
-[pid  2560] execve("/nix/store/4s0h5aawbap3xhldxhcijvl26751qrjr-python3-3.8.9/bin/python3.8", ["/nix/store/4s0h5aawbap3xhldxhcijvl26751qrjr-python3-3.8.9/bin/python3.8", "/nix/store/a731yhifww58ixxbafrgkmraal1wcv0f-barman-2.12/bin/barman", "-c", "/etc/barman.conf", "-q", "receive-wal", "zenithia"], 0x7ffcbd6fa408 /* 30 vars */ <unfinished ...>
-
-### Notify maintainers
-
-@freezeboy
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.43, NixOS, 21.05.961.1f91fd10406 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: barman
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/135238
+GitHub: https://github.com/NixOS/nixpkgs/pull/135239
+base-commit: 193c893efdd5aec34bd70ed6b7dc5ea14ce30db6
