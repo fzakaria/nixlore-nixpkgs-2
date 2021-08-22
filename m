@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadical: 1.3.0 -> 1.4.1
-Date: Sun, 22 Aug 2021 18:01:59 +0000
-Message-ID: <135262.merged.1629655319@nixpkgs.nixlore.dev>
-In-Reply-To: <135262@nixpkgs.nixlore.dev>
-References: <135262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 0.174.2 -> 0.175.0
+Date: Sun, 22 Aug 2021 18:03:49 +0000
+Message-ID: <135155.r735598430@nixpkgs.nixlore.dev>
+In-Reply-To: <135155@nixpkgs.nixlore.dev>
+References: <135155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135262
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135155#pullrequestreview-735598430
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 607fea187f3d8e128fffea79e4c0534516bba9c0.
+Approved.
+
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
