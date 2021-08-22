@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.aiohttp-jinja2: 1.4.2 -> 1.5
-Date: Sun, 22 Aug 2021 07:25:33 +0000
-Message-ID: <135107.r735547818@nixpkgs.nixlore.dev>
-In-Reply-To: <135107@nixpkgs.nixlore.dev>
-References: <135107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.28.2 -> 0.29
+Date: Sun, 22 Aug 2021 07:26:03 +0000
+Message-ID: <135185.c903226365@nixpkgs.nixlore.dev>
+In-Reply-To: <135185@nixpkgs.nixlore.dev>
+References: <135185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135107#pullrequestreview-735547818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135185#issuecomment-903226365
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 135185` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- lazygit
