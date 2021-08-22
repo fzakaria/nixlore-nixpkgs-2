@@ -1,36 +1,58 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taskopen: 1.1.4 -> 1.1.5
-Date: Sun, 22 Aug 2021 04:16:47 +0000
-Message-ID: <135179.patch.5ad725729fd6@nixpkgs.nixlore.dev>
-In-Reply-To: <135179@nixpkgs.nixlore.dev>
-References: <135179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dogecoin: 1.14.3 -> 1.14.4
+Date: Sun, 22 Aug 2021 04:22:29 +0000
+Message-ID: <135126.c903211299@nixpkgs.nixlore.dev>
+In-Reply-To: <135126@nixpkgs.nixlore.dev>
+References: <135126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135179/commits/5ad725729fd62ae3c3d39f26e76ba197950da3c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135126#issuecomment-903211299
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/taskopen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 135126` at 477064c0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/taskopen/default.nix b/pkgs/applications/misc/taskopen/default.nix
-index 8933faf5fb01..91790359af4e 100644
---- a/pkgs/applications/misc/taskopen/default.nix
-+++ b/pkgs/applications/misc/taskopen/default.nix
-@@ -1,10 +1,10 @@
- { fetchurl, lib, stdenv, makeWrapper, which, perl, perlPackages }:
- 
- stdenv.mkDerivation {
--  name = "taskopen-1.1.4";
-+  name = "taskopen-1.1.5";
-   src = fetchurl {
--    url = "https://github.com/ValiValpas/taskopen/archive/v1.1.4.tar.gz";
--    sha256 = "774dd89f5c92462098dd6227e181268e5ec9930bbc569f25784000df185c71ba";
-+    url = "https://github.com/ValiValpas/taskopen/archive/v1.1.5.tar.gz";
-+    sha256 = "sha256-7fncdt1wCJ4zNLrCf93yRFD8Q4XQ3DCJ1+zJg9Gcl3w=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  2 packages built successfully:
+
+- dogecoin
+- dogecoind
+
+--------
+
+Result of `nixpkgs-review pr 135126` at 477064c0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- dogecoin
+- dogecoind
+
+  2 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/blockchains/dogecoin/default.nix:20:3:
+```
+   |
+20 |   buildInputs = [ openssl db5 openssl util-linux
+   |   ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/applications/blockchains/dogecoin/default.nix:9:3:
+```
+  |
+9 |   name = "dogecoin" + (toString (optional (!withGui) "d")) + "-" + version;
+  |   ^
+```
+Near pkgs/applications/blockchains/dogecoin/default.nix:10:3:
+```
+   |
+10 |   version = "1.14.4";
+   |   ^
+```
