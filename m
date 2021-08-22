@@ -1,45 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sensu-go-agent: 6.2.7 -> 6.4.0
-Date: Sun, 22 Aug 2021 13:52:31 +0000
-Message-ID: <135281.patch.fba25793dc25@nixpkgs.nixlore.dev>
-In-Reply-To: <135281@nixpkgs.nixlore.dev>
-References: <135281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-a11y: 2.2.0 -> 2.3.0
+Date: Sun, 22 Aug 2021 13:53:04 +0000
+Message-ID: <135166.c903272511@nixpkgs.nixlore.dev>
+In-Reply-To: <135166@nixpkgs.nixlore.dev>
+References: <135166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135281/commits/fba25793dc2553db16ba9238c230ce70fbddc248
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135166#issuecomment-903272511
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/sensu-go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 135166` at 711eb0e4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/sensu-go/default.nix b/pkgs/servers/monitoring/sensu-go/default.nix
-index 881d677b3e59..fd9945a5fc17 100644
---- a/pkgs/servers/monitoring/sensu-go/default.nix
-+++ b/pkgs/servers/monitoring/sensu-go/default.nix
-@@ -4,19 +4,19 @@ let
-   generic = { subPackages, pname, postInstall ? "" }:
-     buildGoModule rec {
-       inherit pname;
--      version = "6.2.7";
-+      version = "6.4.0";
-       shortRev = "3a1ac58"; # for internal version info
- 
-       src = fetchFromGitHub {
-         owner = "sensu";
-         repo = "sensu-go";
-         rev = "v${version}";
--        sha256 = "sha256-JPX7MfxdlI6jLHVybAR4xtd/IiVGDrhrYUSlXohhpGc=";
-+        sha256 = "sha256-+pt5BxQ2hUP1i0gCJl9XAB0zdyU/nz4wEhvs9s9y9YA=";
-       };
- 
-       inherit subPackages postInstall;
- 
--  vendorSha256 = "sha256-bGQADjT9SMxZnWb3k7wVSsF7VWWuESBL/VDG76vj+Tk=";
-+  vendorSha256 = "sha256-8uDQRR/GXne2S/6MJ3c2Nn2TYGA7YwhQ9vPgbI+EYVU=";
- 
-   doCheck = false;
- 
+  5 packages built successfully:
+
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+
+--------
+
+Result of `nixpkgs-review pr 135166` at 711eb0e4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix:29:5:
+```
+   |
+29 |     (substituteAll {
+   |     ^
+```
