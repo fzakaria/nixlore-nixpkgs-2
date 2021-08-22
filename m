@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weylus: init at 0.11.2 & nixos/weylus: init
-Date: Sun, 22 Aug 2021 16:31:36 +0000
-Message-ID: <135284.r735592389@nixpkgs.nixlore.dev>
-In-Reply-To: <135284@nixpkgs.nixlore.dev>
-References: <135284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.txtorcon: 20.0.0 -> 21.1.0
+Date: Sun, 22 Aug 2021 16:32:13 +0000
+Message-ID: <135251.r735592433@nixpkgs.nixlore.dev>
+In-Reply-To: <135251@nixpkgs.nixlore.dev>
+References: <135251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135284#pullrequestreview-735592389
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135251#pullrequestreview-735592433
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 135251 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+
+- gnome-keysign
+- magic-wormhole (python39Packages.magic-wormhole)
+- python38Packages.magic-wormhole
+- python38Packages.txtorcon
+- python39Packages.txtorcon
+- tahoe-lafs
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
