@@ -1,34 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlkit: build on darwin
-Date: Sun, 22 Aug 2021 07:31:22 +0000
-Message-ID: <135218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlkit: build on darwin
+Date: Sun, 22 Aug 2021 07:31:23 +0000
+Message-ID: <135218.patch.2ae7ba4434f0@nixpkgs.nixlore.dev>
+In-Reply-To: <135218@nixpkgs.nixlore.dev>
+References: <135218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135218/commits/2ae7ba4434f060b56cf64ed02c8eabce6103f4c0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135218
-base-commit: baabfbf9e55347f76b8297f57b15eb3e29eb5ce3
+ pkgs/development/compilers/mlkit/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/compilers/mlkit/default.nix b/pkgs/development/compilers/mlkit/default.nix
+index 1769b31b5a5c..77d2fe6cac9d 100644
+--- a/pkgs/development/compilers/mlkit/default.nix
++++ b/pkgs/development/compilers/mlkit/default.nix
+@@ -18,7 +18,9 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Standard ML Compiler and Toolkit";
+     homepage = "https://elsman.com/mlkit/";
++    changelog = "https://github.com/melsman/mlkit/blob/v${version}/NEWS.md";
+     license = licenses.gpl2Plus;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ athas ];
+   };
+ }
