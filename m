@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "treed" <treed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zeroc-ice-36: 3.6.3 -> 3.6.5, fix; zeroc-ice: 3.7.2 -> 3.7.6, enable tests; both: clarify license
-Date: Sun, 22 Aug 2021 19:20:47 +0000
-Message-ID: <135087.merged.1629660047@nixpkgs.nixlore.dev>
-In-Reply-To: <135087@nixpkgs.nixlore.dev>
-References: <135087@nixpkgs.nixlore.dev>
+Subject: Re: barman cron tries to run barman wrapper script with python
+Date: Sun, 22 Aug 2021 19:21:41 +0000
+Message-ID: <135238.c903317863@nixpkgs.nixlore.dev>
+In-Reply-To: <135238@nixpkgs.nixlore.dev>
+References: <135238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135087
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135238#issuecomment-903317863
+X-GitHub-Login: treed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14f81d33ca92d9a304fe83257da4c9b5b350a4f4.
+Yeah, I figured the fix would involve something like that. Sounds reasonable to me.
+
+> On Aug 22, 2021, at 08:05, freezeboy ***@***.***> wrote:
+> 
+> ﻿
+> As this "feature" is intended to use the correct python executable (and nix already handles this properly), i propose to patch de file command_wrapper.py:1012 and remove the sys.executable from the command line.
+> 
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub, or unsubscribe.
+> Triage notifications on the go with GitHub Mobile for iOS or Android.
