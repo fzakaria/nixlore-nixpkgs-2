@@ -1,15 +1,19 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nip2: Fix location of builtins by setting VIPSHOME
-Date: Sun, 22 Aug 2021 15:28:26 +0000
-Message-ID: <135309.c903286230@nixpkgs.nixlore.dev>
-In-Reply-To: <135309@nixpkgs.nixlore.dev>
-References: <135309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: 2.56 -> 2.63
+Date: Sun, 22 Aug 2021 15:29:27 +0000
+Message-ID: <135279.r735587726@nixpkgs.nixlore.dev>
+In-Reply-To: <135279@nixpkgs.nixlore.dev>
+References: <135279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135309#issuecomment-903286230
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135279#pullrequestreview-735587726
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible people to double check, based on git log: @marsam @womfoo
+Approved.
+
+Builds & runs, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
