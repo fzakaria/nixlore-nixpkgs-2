@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] filtron: init at 0.2.0
-Date: Sun, 22 Aug 2021 16:44:48 +0000
-Message-ID: <93181.rc693527640@nixpkgs.nixlore.dev>
-In-Reply-To: <93181.patch.64de340d726c@nixpkgs.nixlore.dev>
-References: <93181@nixpkgs.nixlore.dev> <93181.patch.64de340d726c@nixpkgs.nixlore.dev>
+Date: Sun, 22 Aug 2021 17:22:11 +0000
+Message-ID: <93181.rc693531932@nixpkgs.nixlore.dev>
+In-Reply-To: <93181.rc693527640@nixpkgs.nixlore.dev>
+References: <93181@nixpkgs.nixlore.dev> <93181.rc693527640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93181#discussion_r693527640
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93181#discussion_r693531932
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-No tests? Please add a comment.
+I have tried to fix the tests with a substituteInPlace but it requires much more work than I anticipated, so I marked upstream tests as obsolete and therefore I turned off the tests.
