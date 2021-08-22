@@ -1,15 +1,24 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: 4.11.2 -> 4.12.0
-Date: Sun, 22 Aug 2021 14:12:13 +0000
-Message-ID: <135114.merged.1629641533@nixpkgs.nixlore.dev>
-In-Reply-To: <135114@nixpkgs.nixlore.dev>
-References: <135114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.awesome-wm-widgets: init at a83ba6ff7
+Date: Sun, 22 Aug 2021 14:12:43 +0000
+Message-ID: <135272.rc693508442@nixpkgs.nixlore.dev>
+In-Reply-To: <135272.patch.9d7a084116cd@nixpkgs.nixlore.dev>
+References: <135272@nixpkgs.nixlore.dev> <135272.patch.9d7a084116cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135114
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135272#discussion_r693508442
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9736306b9e7f4a59bb75c3823bcdf4492f5c14a.
+> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+> @@ -132,6 +138,43 @@ with self; {
+>      };
+>    };
+>  
+> +  awesome-wm-widgets = toLuaModule(stdenv.mkDerivation rec {
+> +    pname = "awesome-wm-widgets";
+> +    version = "a83ba6ff7";
+
+Please never use short shas anywhere longterm. Either use the full sha or a tag. Also version should be in unstable-XXXX-XX-XX format.
