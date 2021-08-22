@@ -1,17 +1,15 @@
-From: "critbase" <critbase@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSUserEnvBubblewrap: mount vulkan ICDs
-Date: Sun, 22 Aug 2021 00:55:11 +0000
-Message-ID: <135024.c903195423@nixpkgs.nixlore.dev>
-In-Reply-To: <135024@nixpkgs.nixlore.dev>
-References: <135024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] binutils: 2.35.1 -> 2.38
+Date: Sun, 22 Aug 2021 01:20:01 +0000
+Message-ID: <134917.c903197928@nixpkgs.nixlore.dev>
+In-Reply-To: <134917@nixpkgs.nixlore.dev>
+References: <134917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135024#issuecomment-903195423
-X-GitHub-Login: critbase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-903197928
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh cool, this looks like it might be a cleaner solution than my PR. I'll try and test this later.
-
-Also, would the 32 bit files (under /run/opengl-driver-32) need to be mounted this way as well?
+Alright, some of the last remaining failures are due to `libopcodes` build being broken, something's wrong with the new patch. I'm investigating.
