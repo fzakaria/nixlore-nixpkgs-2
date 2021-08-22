@@ -1,36 +1,60 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texmaker: 5.1.0 -> 5.1.1
-Date: Sun, 22 Aug 2021 19:34:37 +0000
-Message-ID: <135331.patch.cb88fc7036dd@nixpkgs.nixlore.dev>
-In-Reply-To: <135331@nixpkgs.nixlore.dev>
-References: <135331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pytest-mpl: 0.12 -> 0.13
+Date: Sun, 22 Aug 2021 19:38:38 +0000
+Message-ID: <135205.c903319926@nixpkgs.nixlore.dev>
+In-Reply-To: <135205@nixpkgs.nixlore.dev>
+References: <135205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135331/commits/cb88fc7036ddf2100c8dd55dec0c09b57fffc9ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135205#issuecomment-903319926
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/texmaker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 135205` at 637cad02 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/texmaker/default.nix b/pkgs/applications/editors/texmaker/default.nix
-index 960e7301126c..265783fe878f 100644
---- a/pkgs/applications/editors/texmaker/default.nix
-+++ b/pkgs/applications/editors/texmaker/default.nix
-@@ -2,11 +2,11 @@
- 
- mkDerivation rec {
-   pname = "texmaker";
--  version = "5.1.0";
-+  version = "5.1.1";
- 
-   src = fetchurl {
-     url = "http://www.xm1math.net/texmaker/${pname}-${version}.tar.bz2";
--    sha256 = "0zhqq9s5r2w44p7xhlxkj0c10jyx0hji5bjdpgp7xdlrvckr9yf6";
-+    sha256 = "sha256-gANJknSWIMN+B0uAOtPil8EbjyWt4E+xOxOseR87Dd4=";
-   };
- 
-   buildInputs = [ qtbase qtscript poppler zlib qtwebengine ];
+  2 packages marked as broken and skipped:
+
+- python38Packages.datashader
+- python39Packages.datashader
+
+  14 packages built successfully:
+
+- python38Packages.colorcet
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.intake
+- python38Packages.nbsmoke
+- python38Packages.pytest-mpl
+- python38Packages.runway-python
+- python39Packages.colorcet
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.intake
+- python39Packages.nbsmoke
+- python39Packages.pytest-mpl
+- python39Packages.runway-python
+
+--------
+
+Result of `nixpkgs-review pr 135205` at 637cad02 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages built successfully:
+
+- python38Packages.colorcet
+- python38Packages.datashader
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.intake
+- python38Packages.nbsmoke
+- python38Packages.pytest-mpl
+- python38Packages.runway-python
+- python39Packages.colorcet
+- python39Packages.datashader
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.intake
+- python39Packages.nbsmoke
+- python39Packages.pytest-mpl
+- python39Packages.runway-python
