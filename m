@@ -1,37 +1,52 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.integers: 0.4.0 -> 0.5.1
-Date: Sun, 22 Aug 2021 05:43:57 +0000
-Message-ID: <135191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.ppx_cstubs: 0.6.1.1 -> 0.6.1.2
+Date: Sun, 22 Aug 2021 05:43:58 +0000
+Message-ID: <135191.patch.40dc9cbff05d@nixpkgs.nixlore.dev>
+In-Reply-To: <135191@nixpkgs.nixlore.dev>
+References: <135191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135191/commits/40dc9cbff05dedc0559bd1b52c8fa2e79615e263
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-https://github.com/ocamllabs/ocaml-integers/raw/0.5.1/CHANGES.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/fdopen/ppx_cstubs/raw/0.6.1.2/CHANGES.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135191
-base-commit: 8c8cf04de23f2d79c02ce6ddadb71ddc6490ab7f
+ pkgs/development/ocaml-modules/ppx_cstubs/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ppx_cstubs/default.nix b/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
+index b4ddb4dd5e45..6ad6c4cd8985 100644
+--- a/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildDunePackage rec {
+   pname = "ppx_cstubs";
+-  version = "0.6.1.1";
++  version = "0.6.1.2";
+ 
+   useDune2 = true;
+ 
+@@ -21,7 +21,7 @@ buildDunePackage rec {
+     owner = "fdopen";
+     repo = "ppx_cstubs";
+     rev = version;
+-    sha256 = "0rgg78435ypi6ryhcq5ljkch4qjvra2jqjd47c2hhhcbwvi2ssxh";
++    sha256 = "15cjb9ygnvp2kv85rrb7ncz7yalifyl7wd2hp2cl8r1qrpgi1d0w";
+   };
+ 
+   buildInputs = [
+@@ -37,8 +37,9 @@ buildDunePackage rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/fdopen/ppx_cstubs";
++    changelog = "https://github.com/fdopen/ppx_cstubs/raw/${version}/CHANGES.md";
+     description = "Preprocessor for easier stub generation with ocaml-ctypes";
+-    license = licenses.mit;
++    license = licenses.lgpl21Plus;
+     maintainers = [ maintainers.osener ];
+   };
+ }
