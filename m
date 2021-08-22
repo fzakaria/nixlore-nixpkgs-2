@@ -1,45 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] ansible: fix https url
-Date: Sun, 22 Aug 2021 14:09:30 +0000
-Message-ID: <135285.patch.b113d0c2039a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] arandr: fix homepage
+Date: Sun, 22 Aug 2021 14:09:31 +0000
+Message-ID: <135285.patch.e6d5267332e2@nixpkgs.nixlore.dev>
 In-Reply-To: <135285@nixpkgs.nixlore.dev>
 References: <135285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135285/commits/b113d0c2039ab55212638dcd1a6d0de44ce321f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135285/commits/e6d5267332e2206d6fb2866d7d9b91bfe41f2748
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ansible/collections.nix | 2 +-
- pkgs/development/python-modules/ansible/legacy.nix      | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/X11/arandr/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/ansible/collections.nix b/pkgs/development/python-modules/ansible/collections.nix
-index 05aa0b2b2945..0c58defb583f 100644
---- a/pkgs/development/python-modules/ansible/collections.nix
-+++ b/pkgs/development/python-modules/ansible/collections.nix
-@@ -72,7 +72,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/tools/X11/arandr/default.nix b/pkgs/tools/X11/arandr/default.nix
+index e6f4b5f6ff19..4e4146a55994 100644
+--- a/pkgs/tools/X11/arandr/default.nix
++++ b/pkgs/tools/X11/arandr/default.nix
+@@ -32,7 +32,7 @@ in buildPythonApplication rec {
+   propagatedBuildInputs = [ xrandr pygobject3 ];
  
-   meta = with lib; {
-     description = "Radically simple IT automation";
--    homepage = "http://www.ansible.com";
-+    homepage = "https://www.ansible.com";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ hexa ];
-   };
-diff --git a/pkgs/development/python-modules/ansible/legacy.nix b/pkgs/development/python-modules/ansible/legacy.nix
-index 7eb0f3f94049..e7687f9b99de 100644
---- a/pkgs/development/python-modules/ansible/legacy.nix
-+++ b/pkgs/development/python-modules/ansible/legacy.nix
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   meta = with lib; {
--    homepage = "http://www.ansible.com";
-+    homepage = "https://www.ansible.com";
-     description = "Radically simple IT automation";
-     license = [ licenses.gpl3 ] ;
-     maintainers = with maintainers; [ joamaki costrouc hexa ];
+   meta = {
+-    homepage = "http://christian.amsuess.com/tools/arandr/";
++    homepage = "https://christian.amsuess.com/tools/arandr/";
+     description = "A simple visual front end for XRandR";
+     license = lib.licenses.gpl3;
+     maintainers = [ lib.maintainers.domenkozar ];
