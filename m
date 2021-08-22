@@ -1,28 +1,38 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.31.0 -> 0.33.0
-Date: Sun, 22 Aug 2021 12:02:12 +0000
-Message-ID: <135243.c903258171@nixpkgs.nixlore.dev>
-In-Reply-To: <135243@nixpkgs.nixlore.dev>
-References: <135243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.importlib-metadata: 4.0.1 -> 4.6.4, python3Packages.importlib-resources: 5.1.2 -> 5.2.2
+Date: Sun, 22 Aug 2021 12:03:00 +0000
+Message-ID: <135265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135243#issuecomment-903258171
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135265
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't build it on darwin:
-```
-# github.com/open-telemetry/opentelemetry-collector-contrib/cmd/otelcontribcol
-/nix/store/5psc6givws1ww94hbvr8411mb59nqqy4-go-1.16.7/share/go/pkg/tool/darwin_amd64/link: running clang failed: exit status 1
-duplicate symbol '_readdrivestat' in:
-    /private/tmp/nix-build-opentelemetry-collector-0.33.0.drv-0/go-link-390201380/000029.o
-    /private/tmp/nix-build-opentelemetry-collector-0.33.0.drv-0/go-link-390201380/000032.o
-ld: 1 duplicate symbol for architecture x86_64
-clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-builder for '/nix/store/34057slahhipnfp1y3qyji0512yyhz5i-opentelemetry-collector-0.33.0.drv' failed with exit code 1
-error: build of '/nix/store/34057slahhipnfp1y3qyji0512yyhz5i-opentelemetry-collector-0.33.0.drv' failed
-```
+###### Motivation for this change
+Update to latest upstream releases.
 
-Will wait for ofborg: https://github.com/NixOS/nixpkgs/pull/135243/checks?check_run_id=3392948661
+- https://github.com/python/importlib_resources/blob/main/CHANGES.rst#v522
+- https://github.com/python/importlib_metadata/blob/main/CHANGES.rst
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135265
+base-commit: 42f8c46335960a82c39f8ae10f03a17e755f41d3
