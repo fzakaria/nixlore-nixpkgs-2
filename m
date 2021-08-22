@@ -1,40 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.txtorcon: 20.0.0 -> 21.1.0
-Date: Sun, 22 Aug 2021 10:36:54 +0000
-Message-ID: <135251.patch.16814510951c@nixpkgs.nixlore.dev>
-In-Reply-To: <135251@nixpkgs.nixlore.dev>
-References: <135251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poedit: 2.4.3 -> 3.0
+Date: Sun, 22 Aug 2021 10:37:36 +0000
+Message-ID: <135252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135251/commits/16814510951c1d47195f141182b62b10589f26a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135252
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/txtorcon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/txtorcon/default.nix b/pkgs/development/python-modules/txtorcon/default.nix
-index 01a7cd3d87ac..08a316ece8c9 100644
---- a/pkgs/development/python-modules/txtorcon/default.nix
-+++ b/pkgs/development/python-modules/txtorcon/default.nix
-@@ -4,7 +4,7 @@
- 
- buildPythonPackage rec {
-   pname = "txtorcon";
--  version = "20.0.0";
-+  version = "21.1.0";
- 
-   checkInputs = [ pytest mock lsof GeoIP ];
-   propagatedBuildInputs = [
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0yipb41w2icbj50d3z1j92d8w6xhbqd1rnmd31vzb5k3g20x0b0j";
-+    sha256 = "aebf0b9ec6c69a029f6b61fd534e785692e28fdcd2fd003ce3cc132b9393b7d6";
-   };
- 
-   # zope.interface issue
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] macOS
+  - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135252
+base-commit: 1279b329fa0f9472d301a7d3d2a27c0ce2948c2e
