@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-21.05] Hardened Kernels 2021-08-18
-Date: Sun, 22 Aug 2021 09:49:04 +0000
-Message-ID: <135245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] linuxPackages_hardened: fix update.py
+Date: Sun, 22 Aug 2021 09:49:05 +0000
+Message-ID: <135245.patch.6c74fc118a43@nixpkgs.nixlore.dev>
+In-Reply-To: <135245@nixpkgs.nixlore.dev>
+References: <135245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135245/commits/6c74fc118a43d3a48ac26a074f17a027ac3bcaa7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #135008.
+this is kind of hack, idk how this worked before, tbh
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit e82f9673c5ec76b71409b3ec7e5c99043df63976)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135245
-base-commit: 422b95f54fe8edc264710cbc3a13ae643e0c5f1e
+ pkgs/os-specific/linux/kernel/hardened/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
+index e96ac9ca8554..8ff65107926f 100755
+--- a/pkgs/os-specific/linux/kernel/hardened/update.py
++++ b/pkgs/os-specific/linux/kernel/hardened/update.py
+@@ -226,7 +226,7 @@ for release in repo.get_releases():
+     else:
+         # Fall back to the latest patch for this major kernel version,
+         # skipping patches for kernels newer than the packaged one.
+-        if kernel_version > packaged_kernel_version:
++        if '.'.join(str(x) for x in kernel_version) > '.'.join(str(x) for x in packaged_kernel_version):
+             continue
+         elif (
+             kernel_key not in releases or releases[kernel_key].version < version
