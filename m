@@ -1,43 +1,34 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpio: add patch for CVE-2021-38185
-Date: Sun, 22 Aug 2021 17:22:03 +0000
-Message-ID: <135316.patch.b2c07a1a290a@nixpkgs.nixlore.dev>
-In-Reply-To: <135316@nixpkgs.nixlore.dev>
-References: <135316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rubyPackages: update
+Date: Sun, 22 Aug 2021 17:28:03 +0000
+Message-ID: <135317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135316/commits/b2c07a1a290a22ab202b7f140122b9382edf0f27
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135317
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/cpio/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/archivers/cpio/default.nix b/pkgs/tools/archivers/cpio/default.nix
-index 5b88e10b1c37..c172edd1fd98 100644
---- a/pkgs/tools/archivers/cpio/default.nix
-+++ b/pkgs/tools/archivers/cpio/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, fetchpatch }:
- 
- let
-   version = "2.13";
-@@ -11,6 +11,14 @@ in stdenv.mkDerivation {
-     sha256 = "0vbgnhkawdllgnkdn6zn1f56fczwk0518krakz2qbwhxmv2vvdga";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-38185.patch";
-+      url = "https://git.savannah.gnu.org/cgit/cpio.git/patch/?id=dd96882877721703e19272fe25034560b794061b";
-+      sha256 = "0vmr0qjwj2ldnzsvccl105ckwgx3ssvn9mp3f27ss0kiyigrzz32";
-+    })
-+  ];
-+
-   preConfigure = if stdenv.isCygwin then ''
-     sed -i gnu/fpending.h -e 's,include <stdio_ext.h>,,'
-   '' else null;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135317
+base-commit: b4692e4197869c42c46d77e31af7e687e1892f55
