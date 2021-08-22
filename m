@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woeusb-ng: Init at 0.2.8
-Date: Sat, 21 Aug 2021 13:19:39 +0000
-Message-ID: <134407.rc693354036@nixpkgs.nixlore.dev>
-In-Reply-To: <134407.patch.dcddbb959a2d@nixpkgs.nixlore.dev>
-References: <134407@nixpkgs.nixlore.dev> <134407.patch.dcddbb959a2d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhallToNix: Permit inputs referring to derivations
+Date: Sun, 22 Aug 2021 02:25:01 +0000
+Message-ID: <134459.merged.1629599101@nixpkgs.nixlore.dev>
+In-Reply-To: <134459@nixpkgs.nixlore.dev>
+References: <134459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134407#discussion_r693354036
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134459
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/woeusb-ng/default.nix b/pkgs/tools/misc/woeusb-ng/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "woeusb-ng";
-> +  version = "0.2.8";
-> +
-> +  doCheck = false;
-> +
-> +  src = fetchurl {
-
-Why not fetchFromGitHub?
+Merged into master as 9a8850aea97840dca1cc1087447ed89dbfe183dc.
