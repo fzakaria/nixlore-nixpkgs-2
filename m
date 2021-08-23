@@ -1,25 +1,37 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mirrors: refresh the mirrors list
-Date: Mon, 23 Aug 2021 20:44:32 +0000
-Message-ID: <135464.rc694295795@nixpkgs.nixlore.dev>
-In-Reply-To: <135464.rc694291018@nixpkgs.nixlore.dev>
-References: <135464@nixpkgs.nixlore.dev> <135464.rc694291018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/paperless-ng: allow using postgresql via a unix socket
+Date: Mon, 23 Aug 2021 20:45:16 +0000
+Message-ID: <135472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135464#discussion_r694295795
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135472
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
-> @@ -229,13 +212,6 @@
->      "http://archives.fedoraproject.org/pub/archive/fedora/"
->    ];
->  
-> -  # Old SUSE distributions.  Unfortunately there is no master site,
-> -  # since SUSE actually delete their old distributions (see
-> -  # ftp://ftp.suse.com/pub/suse/discontinued/deleted-20070817/README.txt).
-> -  oldsuse = [
+###### Motivation for this change
+paperless-ng supports two databases: sqlite3 and postgresql. Normally I use postgresql for all services via the postgresql unix socket. That's better in my opinion than via tcp because the postgresql user must not have a password.
 
-Does not look like it's used no.
+The problem is that the systemd hardenings of paperless-ng do not allow this. This PR lowers the systemd hardenings to allow this.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135472
+base-commit: d5ed2b114ce102d147dac99b477104fb200f6340
