@@ -1,27 +1,41 @@
-From: "p3psi-boo" <p3psi-boo@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clfswm: support custom package
-Date: Mon, 23 Aug 2021 18:29:08 +0000
-Message-ID: <135108.rc694210877@nixpkgs.nixlore.dev>
-In-Reply-To: <135108.rc694001545@nixpkgs.nixlore.dev>
-References: <135108@nixpkgs.nixlore.dev> <135108.rc694001545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 15.0.1 -> 15.0.2
+Date: Mon, 23 Aug 2021 18:29:33 +0000
+Message-ID: <135181.c904010919@nixpkgs.nixlore.dev>
+In-Reply-To: <135181@nixpkgs.nixlore.dev>
+References: <135181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135108#discussion_r694210877
-X-GitHub-Login: p3psi-boo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135181#issuecomment-904010919
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/clfswm.nix b/nixos/modules/services/x11/window-managers/clfswm.nix
-> @@ -8,17 +8,28 @@ in
-> [...]
-> -    services.xserver.windowManager.clfswm.enable = mkEnableOption "clfswm";
-> +    services.xserver.windowManager.clfswm = {
-> +      enable = mkEnableOption "clfswm";
-> +      package = mkOption {
-> +        type        = types.package;
-> +        default     = pkgs.lispPackages.clfswm;
-> +        defaultText = "pkgs.lispPackages.clfswm";
-> +        example     = "pkgs.lispPackages.clfswm";
+Result of `nixpkgs-review pr 135181` at 1aa8a9fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed it, thanks for the reminder. But it doesn't seem necessary, as it can be done with `overlay` (unless someone needs both versions).
+  2 packages built successfully:
+
+- keycloak
+- nixos-install-tools
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/keycloak/default.nix:30:3:
+```
+   |
+30 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 135181` at 1aa8a9fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- keycloak
+- nixos-install-tools
