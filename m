@@ -1,40 +1,29 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_qgis:_3.16.9_=E2=86=92_3.16.10?=
-Date: Mon, 23 Aug 2021 21:49:45 +0000
-Message-ID: <135476.patch.ac47659bde28@nixpkgs.nixlore.dev>
-In-Reply-To: <135476@nixpkgs.nixlore.dev>
-References: <135476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ng: 1.4.5 -> 1.5.0
+Date: Mon, 23 Aug 2021 21:51:28 +0000
+Message-ID: <135475.rc694333853@nixpkgs.nixlore.dev>
+In-Reply-To: <135475.patch.ca8482a6a726@nixpkgs.nixlore.dev>
+References: <135475@nixpkgs.nixlore.dev> <135475.patch.ca8482a6a726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135476/commits/ac47659bde28ef2f9b600e9e1b0f4915d0340161
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135475#discussion_r694333853
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/paperless-ng/default.nix b/pkgs/applications/office/paperless-ng/default.nix
+> @@ -40,20 +40,18 @@ let
+> [...]
+> +    sha256 = "oVSq0AWksuWC81MF5xiZ6ZbdKKtqqphmL+xIzJLaDMw=";
+>    };
+>  
+>    format = "other";
+>  
+>    # Make bind address configurable
+> -  # Fix tests with Pillow 8.3.1: https://github.com/jonaswinkler/paperless-ng/pull/1183
+>    prePatch = ''
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index b32dd4c8fe2f..bdd8ace1e3d5 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -24,7 +24,7 @@ let
-     six
-   ];
- in mkDerivation rec {
--  version = "3.16.9";
-+  version = "3.16.10";
-   pname = "qgis";
-   name = "${pname}-unwrapped-${version}";
- 
-@@ -32,7 +32,7 @@ in mkDerivation rec {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "sha256-Y9WVgKEMOSMaXxfC9EQ8yqBYEj4XNL7YdMp8vjV55d0=";
-+    sha256 = "sha256-/lsfyTDlkZNIVHg5qgZW7qfOyTC2+1r3ZbsnQmEdy30=";
-   };
- 
-   passthru = {
+```suggestion
+  postPatch = ''
+```
