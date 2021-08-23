@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages.nix: fix alphabetical order
-Date: Mon, 23 Aug 2021 23:28:39 +0000
-Message-ID: <135482.merged.1629761319@nixpkgs.nixlore.dev>
-In-Reply-To: <135482@nixpkgs.nixlore.dev>
-References: <135482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] octoprint: 1.5.3 -> 1.6.1
+Date: Mon, 23 Aug 2021 23:32:13 +0000
+Message-ID: <135302.merged.1629761533@nixpkgs.nixlore.dev>
+In-Reply-To: <135302@nixpkgs.nixlore.dev>
+References: <135302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135482
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135302
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c9134acf92aee2c005594a5f23cf76ea364a48e.
+Merged into master as 53fdb18b411af1c3370c89b5f03615b9ef89dbbd.
