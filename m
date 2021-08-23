@@ -1,15 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless-ng: fix web file upload
-Date: Mon, 23 Aug 2021 21:08:15 +0000
-Message-ID: <135442.c904133055@nixpkgs.nixlore.dev>
-In-Reply-To: <135442@nixpkgs.nixlore.dev>
-References: <135442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pandas-datareader: 0.9.0 -> 0.10.0
+Date: Mon, 23 Aug 2021 21:09:03 +0000
+Message-ID: <135421.r736569477@nixpkgs.nixlore.dev>
+In-Reply-To: <135421@nixpkgs.nixlore.dev>
+References: <135421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135442#issuecomment-904133055
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135421#pullrequestreview-736569477
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might want to add a comment explaining the reason for joining namespaces, to make it more apparent rather than having to `blame` the file.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
