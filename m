@@ -1,27 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add OCaml packages
-Date: Mon, 23 Aug 2021 21:17:51 +0000
-Message-ID: <134657.rc694315762@nixpkgs.nixlore.dev>
-In-Reply-To: <134657.patch.2cf8eca5e0b6@nixpkgs.nixlore.dev>
-References: <134657@nixpkgs.nixlore.dev> <134657.patch.2cf8eca5e0b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: optimize setAttrByPath and cleaup imports
+Date: Mon, 23 Aug 2021 21:43:07 +0000
+Message-ID: <134969.rc694329663@nixpkgs.nixlore.dev>
+In-Reply-To: <134969.patch.3f4ce46a4702@nixpkgs.nixlore.dev>
+References: <134969@nixpkgs.nixlore.dev> <134969.patch.3f4ce46a4702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134657#discussion_r694315762
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134969#discussion_r694329663
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/rfc7748/default.nix b/pkgs/development/ocaml-modules/rfc7748/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -5,11 +5,11 @@ let
 > [...]
-> +  useDune2 = true;
-> +
-> +  minimumOCamlVersion = "4.03";
-> +
-> +  propagatedBuildInputs = [ zarith ];
-> +
-> +  doCheck = true;
-> +  checkInputs = [ hex ounit ];
+>    inherit (lib.strings) concatStringsSep sanitizeDerivationName;
+> -  inherit (lib.lists) fold foldr concatMap concatLists;
+> +  inherit (lib.lists) foldr foldl' concatMap concatLists;
+>  in
+>  
+>  rec {
+> -  inherit (builtins) attrNames listToAttrs hasAttr isAttrs getAttr;
+> +  inherit (builtins) attrNames listToAttrs hasAttr isAttrs getAttr elemAt;
 
-hex is not specified as a dependency.
+This change creates `lib.attrsets.elemAt`, which isn't right. Could you move it to the let bindings above?
