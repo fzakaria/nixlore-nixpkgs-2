@@ -1,72 +1,71 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghc: enable build on aarch64-darwin (aka Apple Silicon)
-Date: Mon, 23 Aug 2021 12:00:04 +0000
-Message-ID: <135345.c903699454@nixpkgs.nixlore.dev>
-In-Reply-To: <135345@nixpkgs.nixlore.dev>
-References: <135345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aws-sam-translator: enable tests
+Date: Mon, 23 Aug 2021 12:04:46 +0000
+Message-ID: <135399.c903702869@nixpkgs.nixlore.dev>
+In-Reply-To: <135399@nixpkgs.nixlore.dev>
+References: <135399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135345#issuecomment-903699454
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135399#issuecomment-903702869
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135345` at c6da7b96 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 135399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages skipped due to time constraints:
+  8 packages marked as broken and skipped:
 
-- haskell.compiler.ghc901
-- haskell.compiler.ghcHEAD
-- haskell.compiler.integer-simple.ghc901
-- haskell.compiler.native-bignum.ghcHEAD
+- python38Packages.pathy
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.textacy
+- python39Packages.pathy
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
 
-  2 packages built successfully:
+  42 packages built:
 
-- haskell.compiler.ghc8105Binary
-- haskell.compiler.ghc8105BinaryMinimal
-
-  1 suggestion:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/compilers/ghc/8.10.5-binary.nix:150:3:
-```
-    |
-150 |   name = "ghc-${version}-binary";
-    |   ^
-```
-Near pkgs/development/compilers/ghc/8.10.5-binary.nix:148:10:
-```
-    |
-148 |   inherit version;
-    |          ^
-```
---------
-
-Result of `nixpkgs-review pr 135345` at fb382c85 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- haskell.compiler.ghc8105BinaryMinimal
-
-  1 suggestion:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/compilers/ghc/8.10.5-binary.nix:150:3:
-```
-    |
-150 |   name = "ghc-${version}-binary";
-    |   ^
-```
-Near pkgs/development/compilers/ghc/8.10.5-binary.nix:148:10:
-```
-    |
-148 |   inherit version;
-    |          ^
-```
+- aws-sam-cli
+- buildbot (python39Packages.buildbot)
+- buildbot-full (python39Packages.buildbot-full)
+- buildbot-ui (python39Packages.buildbot-ui)
+- python38Packages.aws-sam-translator
+- python38Packages.buildbot
+- python38Packages.buildbot-full
+- python38Packages.buildbot-ui
+- python38Packages.celery
+- python38Packages.cfn-lint
+- python38Packages.django-raster
+- python38Packages.djmail
+- python38Packages.flower
+- python38Packages.gensim
+- python38Packages.moto
+- python38Packages.slack-sdk
+- python38Packages.smart-open
+- python38Packages.tensorboardx
+- python39Packages.aws-sam-translator
+- python39Packages.celery
+- python39Packages.cfn-lint
+- python39Packages.django-raster
+- python39Packages.djmail
+- python39Packages.flower
+- python39Packages.gensim
+- python39Packages.moto
+- python39Packages.slack-sdk
+- python39Packages.smart-open
+- python39Packages.tensorboardx
+- snakemake
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- tts
