@@ -1,15 +1,15 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "alarsyo" <alarsyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixODBC: Add additional URL
-Date: Mon, 23 Aug 2021 20:31:54 +0000
-Message-ID: <135467.c904102331@nixpkgs.nixlore.dev>
-In-Reply-To: <135467@nixpkgs.nixlore.dev>
-References: <135467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless-ng: fix web file upload
+Date: Mon, 23 Aug 2021 20:31:59 +0000
+Message-ID: <135442.c904102396@nixpkgs.nixlore.dev>
+In-Reply-To: <135442@nixpkgs.nixlore.dev>
+References: <135442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135467#issuecomment-904102331
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135442#issuecomment-904102396
+X-GitHub-Login: alarsyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135467` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Tests seem to run fine for me, though the `result/log.html` mentioned in the manual doesn't get created (`result` symlinks to an empty store path for me)
