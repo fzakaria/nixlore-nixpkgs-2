@@ -1,52 +1,34 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python39Packages.zipp: update meta, remove unused checkInputs
-Date: Mon, 23 Aug 2021 22:17:35 +0000
-Message-ID: <135477.patch.899b703f197d@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python39Packages.setuptools-scm: relax tomli ping
+Date: Mon, 23 Aug 2021 22:17:36 +0000
+Message-ID: <135477.patch.2839e854660c@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/899b703f197dd986184f61646e89077353db1b74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/2839e854660c67447f571da7c3d97ab1054d02df
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests are not run anyway
 ---
- pkgs/development/python-modules/zipp/default.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ pkgs/development/python-modules/setuptools-scm/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
-index a857acf683f1..c070e2327772 100644
---- a/pkgs/development/python-modules/zipp/default.nix
-+++ b/pkgs/development/python-modules/zipp/default.nix
-@@ -2,8 +2,6 @@
- , buildPythonPackage
- , fetchPypi
- , setuptools-scm
--, pytest
--, pytest-flake8
- , more-itertools
- }:
- 
-@@ -20,12 +18,6 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ more-itertools ];
- 
--  checkInputs = [ pytest pytest-flake8 ];
--
--  checkPhase = ''
--    pytest
--  '';
--
-   # Prevent infinite recursion with pytest
-   doCheck = false;
- 
-@@ -33,5 +25,6 @@ buildPythonPackage rec {
-     description = "Pathlib-compatible object wrapper for zip files";
-     homepage = "https://github.com/jaraco/zipp";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
+diff --git a/pkgs/development/python-modules/setuptools-scm/default.nix b/pkgs/development/python-modules/setuptools-scm/default.nix
+index e80a153ae66f..87f8c3d13ae4 100644
+--- a/pkgs/development/python-modules/setuptools-scm/default.nix
++++ b/pkgs/development/python-modules/setuptools-scm/default.nix
+@@ -12,6 +12,11 @@ buildPythonPackage rec {
+     sha256 = "sha256-0ZJaacsH6bKUFqJ1ufrbAJojwUis6QWy+yIGSabBjpI=";
    };
- }
+ 
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "tomli~=1.0.0" "tomli>=1.0.0"
++  '';
++
+   # TODO: figure out why both toml and tomli are needed when only tomli is listed in setuptools-scm
+   # if not both are listed some packages like zipp silently fallback to a 0.0.0 version number and break version pins in other packages
+   propagatedBuildInputs = [ toml tomli ];
