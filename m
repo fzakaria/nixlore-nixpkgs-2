@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.13.10-zen1 -> 5.13.12-zen1
-Date: Mon, 23 Aug 2021 20:57:53 +0000
-Message-ID: <135294.merged.1629752273@nixpkgs.nixlore.dev>
-In-Reply-To: <135294@nixpkgs.nixlore.dev>
-References: <135294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.phonopy: 2.10.0 -> 2.11.0
+Date: Mon, 23 Aug 2021 20:59:44 +0000
+Message-ID: <135422.r736562193@nixpkgs.nixlore.dev>
+In-Reply-To: <135422@nixpkgs.nixlore.dev>
+References: <135422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135294
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135422#pullrequestreview-736562193
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbd68fe33435629a0fc255ce8f35bf18c52b754b.
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
