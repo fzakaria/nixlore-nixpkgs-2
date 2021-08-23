@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.jupyter_client: 7.0.1 -> 7.0.2
-Date: Mon, 23 Aug 2021 22:18:54 +0000
-Message-ID: <135477.patch.d229c023d25e@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.kiwisolver: 1.3.1 -> 1.3.2
+Date: Mon, 23 Aug 2021 22:18:55 +0000
+Message-ID: <135477.patch.c9436194e033@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/d229c023d25ed7a358352ca94e8ad0a04d91eb11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/c9436194e033acbe620745e6ac923eaf940f9971
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jupyter_client/default.nix | 4 ++--
+ pkgs/development/python-modules/kiwisolver/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter_client/default.nix b/pkgs/development/python-modules/jupyter_client/default.nix
-index 35faf676f378..e30b3cb63a71 100644
---- a/pkgs/development/python-modules/jupyter_client/default.nix
-+++ b/pkgs/development/python-modules/jupyter_client/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/kiwisolver/default.nix b/pkgs/development/python-modules/kiwisolver/default.nix
+index 2b157494f919..e5649c58e465 100644
+--- a/pkgs/development/python-modules/kiwisolver/default.nix
++++ b/pkgs/development/python-modules/kiwisolver/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "jupyter_client";
--  version = "7.0.1";
-+  version = "7.0.2";
+   pname = "kiwisolver";
+-  version = "1.3.1";
++  version = "1.3.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "48822a93d9d75daa5fde235c35cf7a92fc979384735962501d4eb60b197fb43a";
-+    sha256 = "0c6cabd07e003a2e9692394bf1ae794188ad17d2e250ed747232d7a473aa772c";
+-    sha256 = "950a199911a8d94683a6b10321f9345d5a3a8433ec58b217ace979e18f16e248";
++    sha256 = "fc4453705b81d03568d5b808ad8f09c77c47534f6ac2e72e733f9ca4714aa75c";
    };
  
-   propagatedBuildInputs = [
+   NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-I${lib.getDev libcxx}/include/c++/v1";
