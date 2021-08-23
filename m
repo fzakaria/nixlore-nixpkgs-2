@@ -1,40 +1,43 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] postfixadmin: stdenv.lib -> lib
-Date: Mon, 23 Aug 2021 18:31:03 +0000
-Message-ID: <135463.patch.52a6502174b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/postfixadmin: fix eval & pin to PHP 7.4
+Date: Mon, 23 Aug 2021 18:31:04 +0000
+Message-ID: <135463.patch.749caaef5bd6@nixpkgs.nixlore.dev>
 In-Reply-To: <135463@nixpkgs.nixlore.dev>
 References: <135463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135463/commits/52a6502174b2d7cbdd29abf3c0faa2418b2c0cae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135463/commits/749caaef5bd6cfd2c843a4f2e9fc2d29952d2109
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/postfixadmin/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Even though some PHP8 compat fixes seem to be in the release that's
+packaged here, it seems as if there are still some minor issues[1].
 
-diff --git a/pkgs/servers/postfixadmin/default.nix b/pkgs/servers/postfixadmin/default.nix
-index 186d8b5ef091..e561b3931f73 100644
---- a/pkgs/servers/postfixadmin/default.nix
-+++ b/pkgs/servers/postfixadmin/default.nix
-@@ -1,4 +1,4 @@
--{ fetchFromGitHub, stdenv }:
-+{ fetchFromGitHub, stdenv, lib }:
+[1] https://github.com/postfixadmin/postfixadmin/issues/395
+---
+ nixos/modules/services/mail/postfixadmin.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/mail/postfixadmin.nix b/nixos/modules/services/mail/postfixadmin.nix
+index 967e0e240550..f5c8efb3076c 100644
+--- a/nixos/modules/services/mail/postfixadmin.nix
++++ b/nixos/modules/services/mail/postfixadmin.nix
+@@ -138,7 +138,7 @@ in
+       wantedBy = [ "multi-user.target" ];
+       path = [
+         pgsql.package
+-        pkgs.utillinux
++        pkgs.util-linux
+       ];
+       script = ''
+         set -eu
+@@ -177,6 +177,7 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "postfixadmin";
-@@ -21,8 +21,8 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Web based virtual user administration interface for Postfix mail servers";
-     homepage = "https://postfixadmin.sourceforge.io/";
--    maintainers = with stdenv.lib.maintainers; [ globin ];
--    license = stdenv.lib.licenses.gpl2Plus;
--    platforms = stdenv.lib.platforms.all;
-+    maintainers = with lib.maintainers; [ globin ];
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.all;
-   };
- }
+     services.phpfpm.pools.postfixadmin = {
+       user = user;
++      phpPackage = pkgs.php74;
+       phpOptions = ''
+         error_log = 'stderr'
+         log_errors = on
