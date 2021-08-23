@@ -1,77 +1,38 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/48] haskellPackages.dhall-nix: downgrade to 1.1.21 for dhall 1.39
-Date: Mon, 23 Aug 2021 15:22:15 +0000
-Message-ID: <135453.patch.51e99b6e4c51@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/48] haskell/configuration-hackage2nix: fix comment about stackage bounds
+Date: Mon, 23 Aug 2021 15:22:16 +0000
+Message-ID: <135453.patch.c4ed2a618c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <135453@nixpkgs.nixlore.dev>
 References: <135453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135453/commits/51e99b6e4c516fa0e9838a4abf0ba0f5061e4d12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135453/commits/c4ed2a618c5f8b51c1be5983c9c2e662d76679ad
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stackage LTS hasn't upgraded to 1.40 yet -- dhall-nix is not part of
-stackage and thus ahead.
+No funny business with string replacement going on anymore, but there
+are still some caveats.
 ---
- .../configuration-hackage2nix/main.yaml       |  2 ++
- .../haskell-modules/hackage-packages.nix      | 25 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
+ .../haskell-modules/configuration-hackage2nix/main.yaml    | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index ec51f8c03ae4..4581c14a1a84 100644
+index 4581c14a1a84..28e67925b45c 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -91,6 +91,8 @@ default-package-overrides:
-   - streamly-bytestring < 0.1.3
-   - streamly-lmdb < 0.3.0
-   - streamly-process
-+  # dhall-nix is not part of stackage, remove if dhall >= 1.40
-+  - dhall-nix < 1.1.22
- 
- extra-packages:
-   - base16-bytestring < 1               # required for cabal-install etc.
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 9b20d98de473..3fc787739ddd 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -74788,6 +74788,30 @@ self: {
-      }) {};
- 
-   "dhall-nix" = callPackage
-+    ({ mkDerivation, base, containers, data-fix, dhall, hnix
-+     , lens-family-core, neat-interpolation, optparse-generic, text
-+     }:
-+     mkDerivation {
-+       pname = "dhall-nix";
-+       version = "1.1.21";
-+       sha256 = "0yqqjq8yqswcaiqrrgx37rlwvxgciwhvird34hsaq4fr3kbjgv4h";
-+       revision = "1";
-+       editedCabalFile = "0pnnlm299sw7jgz6a1bg18nvc2qfgylinc90b3da0cpvaardp6wz";
-+       isLibrary = true;
-+       isExecutable = true;
-+       libraryHaskellDepends = [
-+         base containers data-fix dhall hnix lens-family-core
-+         neat-interpolation text
-+       ];
-+       executableHaskellDepends = [
-+         base dhall hnix optparse-generic text
-+       ];
-+       description = "Dhall to Nix compiler";
-+       license = lib.licenses.bsd3;
-+       maintainers = with lib.maintainers; [ Gabriel439 ];
-+     }) {};
-+
-+  "dhall-nix_1_1_22" = callPackage
-     ({ mkDerivation, base, containers, data-fix, dhall, hnix
-      , lens-family-core, neat-interpolation, optparse-generic, text
-      }:
-@@ -74806,6 +74830,7 @@ self: {
-        ];
-        description = "Dhall to Nix compiler";
-        license = lib.licenses.bsd3;
-+       hydraPlatforms = lib.platforms.none;
-        maintainers = with lib.maintainers; [ Gabriel439 ];
-      }) {};
- 
+@@ -63,10 +63,9 @@ core-packages:
+ # available on Hackage, `hackage2nix` would generate two packages, `aeson`
+ # at version 1.4.6.0 and `aeson_1_5_0_0` at version 1.5.0.0.
+ #
+-# WARNING: This list is generated semiautomatically based on the most recent
+-# LTS package set. If you want to add entries to it, you must do so before the
+-# comment saying "# LTS Haskell x.y". Any changes after that comment will be
+-# lost the next time `update-stackage.sh` runs.
++# WARNING: We import a list of default-package-overrides from stackage which is
++# tracked in stackage.yaml. Adding conflicting overrides with stackage here will
++# not work.
+ default-package-overrides:
+   # This was only intended for ghc-7.0.4, and has very old deps, one hidden behind a flag
+   - MissingH ==1.4.2.0
