@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
-Date: Mon, 23 Aug 2021 11:37:17 +0000
-Message-ID: <133431.c903686386@nixpkgs.nixlore.dev>
-In-Reply-To: <133431@nixpkgs.nixlore.dev>
-References: <133431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bash: upgrade default version to 5
+Date: Mon, 23 Aug 2021 12:25:28 +0000
+Message-ID: <133495.c903717633@nixpkgs.nixlore.dev>
+In-Reply-To: <133495@nixpkgs.nixlore.dev>
+References: <133495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-903686386
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133495#issuecomment-903717633
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem as if that's the case currently :)
+Took me a bit to squash, I was hoping a little for a hydra test this weekend.
+I'm still not ready to do those by myself.
