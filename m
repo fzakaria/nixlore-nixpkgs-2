@@ -1,46 +1,38 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptop: add setuptools to fix crash
-Date: Mon, 23 Aug 2021 08:16:09 +0000
-Message-ID: <135406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptop: add setuptools to fix crash
+Date: Mon, 23 Aug 2021 08:16:10 +0000
+Message-ID: <135406.patch.71c47ca2449a@nixpkgs.nixlore.dev>
+In-Reply-To: <135406@nixpkgs.nixlore.dev>
+References: <135406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135406/commits/71c47ca2449a3632e8093c9c4f4036a7b31eec59
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Without setuptools, cryptop crashes at runtime
-
-###### Motivation for this change
-
-cryptop currently crashes like this if `setuptools` is not present, this PR fixes this:
-```
-❯ cryptop
-Traceback (most recent call last):
-  File "/nix/store/5jha8pv45cxh56wzvs4lqkx0njbym5s4-cryptop-0.2.0/bin/.cryptop-wrapped", line 6, in <module>
-    from cryptop.cryptop import main
-  File "/nix/store/5jha8pv45cxh56wzvs4lqkx0njbym5s4-cryptop-0.2.0/lib/python3.9/site-packages/cryptop/cryptop.py", line 8, in <module>
-    import pkg_resources
-ModuleNotFoundError: No module named 'pkg_resources'
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135406
-base-commit: 5bc8b980b9178ef9a4bb622320cf34e59ea2ea10
+ pkgs/applications/blockchains/cryptop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/cryptop/default.nix b/pkgs/applications/blockchains/cryptop/default.nix
+index f0bcda579301..d93a10436fc3 100644
+--- a/pkgs/applications/blockchains/cryptop/default.nix
++++ b/pkgs/applications/blockchains/cryptop/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonApplication, fetchPypi, requests, requests-cache }:
++{ lib, buildPythonApplication, fetchPypi, requests, requests-cache, setuptools }:
+ 
+ buildPythonApplication rec {
+   pname = "cryptop";
+@@ -9,7 +9,7 @@ buildPythonApplication rec {
+     sha256 = "0akrrz735vjfrm78plwyg84vabj0x3qficq9xxmy9kr40fhdkzpb";
+   };
+ 
+-  propagatedBuildInputs = [ requests requests-cache ];
++  propagatedBuildInputs = [ setuptools requests requests-cache ];
+ 
+   # No tests in archive
+   doCheck = false;
