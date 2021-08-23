@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.django-environ: 0.4.5 -> 0.5.0
-Date: Mon, 23 Aug 2021 22:18:45 +0000
-Message-ID: <135477.patch.d5be30682299@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.dpkt: 1.9.7.1 -> 1.9.7.2
+Date: Mon, 23 Aug 2021 22:18:46 +0000
+Message-ID: <135477.patch.6b9688702352@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/d5be30682299bd94b0852e9f11ff184bfa264058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/6b96887023528dec6df11e12aa19091756be15be
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django_environ/default.nix | 4 ++--
+ pkgs/development/python-modules/dpkt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django_environ/default.nix b/pkgs/development/python-modules/django_environ/default.nix
-index 3f01a2b294a1..6baaf58e7d09 100644
---- a/pkgs/development/python-modules/django_environ/default.nix
-+++ b/pkgs/development/python-modules/django_environ/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/dpkt/default.nix b/pkgs/development/python-modules/dpkt/default.nix
+index 74817e60cbcf..a1036e099ea8 100644
+--- a/pkgs/development/python-modules/dpkt/default.nix
++++ b/pkgs/development/python-modules/dpkt/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "django-environ";
--  version = "0.4.5";
-+  version = "0.5.0";
+   pname = "dpkt";
+-  version = "1.9.7.1";
++  version = "1.9.7.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6c9d87660142608f63ec7d5ce5564c49b603ea8ff25da595fd6098f6dc82afde";
-+    sha256 = "a8726675c1ebefa4706b36398c4d3c5c790d335ffe55c4a10378f6bfd57ad8d0";
+-    sha256 = "74899d557ec4e337db29cecc80548b23a1205384d30ee407397cfb9ab178e3d4";
++    sha256 = "80f977667ebbad2b5c4f7b7f45ee8bea6622fb71723f68a9a8fe6274520c853b";
    };
  
-   # The testsuite fails to modify the base environment
+   # Project has no tests
