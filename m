@@ -1,40 +1,34 @@
-From: "Austin Butler" <austinabutler@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.poetry: 1.1.7 -> 1.1.8
-Date: Mon, 23 Aug 2021 22:17:44 +0000
-Message-ID: <135477.patch.1d0ac9b56277@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.pytest_6_1: relax pluggy constraints
+Date: Mon, 23 Aug 2021 22:17:45 +0000
+Message-ID: <135477.patch.7fcb39704b32@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/1d0ac9b56277bd9ddca3d994703d90ff81cdb6ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/7fcb39704b325e20a041b3bccd7552b409e060d3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/poetry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
-index 7287797ef331..4b7d35093662 100644
---- a/pkgs/development/python-modules/poetry/default.nix
-+++ b/pkgs/development/python-modules/poetry/default.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b87e79955ee2..73275412b5da 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6871,6 +6871,11 @@ in {
+       inherit version;
+       sha256 = "c0a7e94a8cdbc5422a51ccdad8e6f1024795939cc89159a0ae7f0b316ad3823e";
+     };
++
++    postPatch = ''
++      substituteInPlace setup.cfg \
++        --replace "pluggy>=0.12,<1.0" "pluggy>=0.12,<2.0"
++    '';
+   });
  
- buildPythonPackage rec {
-   pname = "poetry";
--  version = "1.1.7";
-+  version = "1.1.8";
-   format = "pyproject";
-   disabled = isPy27;
- 
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "python-poetry";
-     repo = pname;
-     rev = version;
--    sha256 = "03cbzjw0sb8rs85iq191ndk9523d6qpymh2nhw5bvcxfvsf9042d";
-+    sha256 = "0qcgjb78nj69sppd8146519q9422xxg1bi34gyxy51sjkvd5lxhz";
-   };
- 
-   postPatch = ''
+   pytest-aiohttp = callPackage ../development/python-modules/pytest-aiohttp { };
