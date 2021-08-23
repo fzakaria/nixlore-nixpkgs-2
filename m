@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: fig2dev-3.2.7b: 1 advisory [5.5]
-Date: Thu, 19 Aug 2021 11:08:57 +0000
-Message-ID: <90763.closed.1629371337@nixpkgs.nixlore.dev>
-In-Reply-To: <90763@nixpkgs.nixlore.dev>
-References: <90763@nixpkgs.nixlore.dev>
+Subject: Re: package request: vouch-proxy
+Date: Mon, 23 Aug 2021 14:33:12 +0000
+Message-ID: <90728.c903829792@nixpkgs.nixlore.dev>
+In-Reply-To: <90728@nixpkgs.nixlore.dev>
+References: <90728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90763
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90728#issuecomment-903829792
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This can be closed as #135395 is merged
