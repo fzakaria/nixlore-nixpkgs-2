@@ -1,36 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.kiwisolver: 1.3.1 -> 1.3.2
-Date: Mon, 23 Aug 2021 22:18:55 +0000
-Message-ID: <135477.patch.c9436194e033@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.labelbox: 3.1.0 -> 3.2.0
+Date: Mon, 23 Aug 2021 22:18:56 +0000
+Message-ID: <135477.patch.9305faf3578c@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/c9436194e033acbe620745e6ac923eaf940f9971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/9305faf3578c64e918d38dcb64fe84dd9ff90175
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/kiwisolver/default.nix | 4 ++--
+ pkgs/development/python-modules/labelbox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kiwisolver/default.nix b/pkgs/development/python-modules/kiwisolver/default.nix
-index 2b157494f919..e5649c58e465 100644
---- a/pkgs/development/python-modules/kiwisolver/default.nix
-+++ b/pkgs/development/python-modules/kiwisolver/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
+index 97417b663652..5f8057df849d 100644
+--- a/pkgs/development/python-modules/labelbox/default.nix
++++ b/pkgs/development/python-modules/labelbox/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "kiwisolver";
--  version = "1.3.1";
-+  version = "1.3.2";
+   pname = "labelbox";
+-  version = "3.1.0";
++  version = "3.2.0";
+   disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "950a199911a8d94683a6b10321f9345d5a3a8433ec58b217ace979e18f16e248";
-+    sha256 = "fc4453705b81d03568d5b808ad8f09c77c47534f6ac2e72e733f9ca4714aa75c";
+   src = fetchFromGitHub {
+     owner = "Labelbox";
+     repo = "labelbox-python";
+     rev = "V${version}";
+-    sha256 = "0hqjwilz1d5jidgsambr2zrp4czy53rq01p2ib6mndzsdh86nv7w";
++    sha256 = "0vp1lk7hipa4ixa1zcy99r9b5xb1gv54h4i0izx6fv4zf9m0gmw1";
    };
  
-   NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-I${lib.getDev libcxx}/include/c++/v1";
+   propagatedBuildInputs = [
