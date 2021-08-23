@@ -1,36 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.titlecase: 2.2.0 -> 2.3
-Date: Mon, 23 Aug 2021 04:55:52 +0000
-Message-ID: <135367.patch.a40d0232fa26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python39Packages.titlecase: update meta, add import check, cleanup tests
+Date: Mon, 23 Aug 2021 04:55:53 +0000
+Message-ID: <135367.patch.4ad57227c002@nixpkgs.nixlore.dev>
 In-Reply-To: <135367@nixpkgs.nixlore.dev>
 References: <135367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135367/commits/a40d0232fa269180da9f7de019a1e87d67c4cefe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135367/commits/4ad57227c002e3b53aad2f50e0de6ec2e0cd35cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/titlecase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/titlecase/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/titlecase/default.nix b/pkgs/development/python-modules/titlecase/default.nix
-index 7a250c680e3c..02c04fa496c6 100644
+index 02c04fa496c6..48fbf84e93a9 100644
 --- a/pkgs/development/python-modules/titlecase/default.nix
 +++ b/pkgs/development/python-modules/titlecase/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,4 +1,4 @@
+-{ buildPythonPackage, lib, nose, fetchPypi, regex }:
++{ buildPythonPackage, lib, fetchPypi, regex }:
  
  buildPythonPackage rec {
    pname = "titlecase";
--  version = "2.2.0";
-+  version = "2.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5d97ee51da37fb57c8753b79efa8edfdf3f10c0060de926efee970081e28d52f";
-+    sha256 = "9a1595ed9b88f3ce4362a7602ee63cf074e10ac80d1256b32ea1ec5ffa265fa0";
-   };
+@@ -11,11 +11,15 @@ buildPythonPackage rec {
  
    propagatedBuildInputs = [ regex ];
+ 
+-  checkInputs = [ nose ];
++  # no tests run
++  doCheck = false;
+ 
+-  meta = {
++  pythonImportsCheck = [ "titlecase" ];
++
++  meta = with lib; {
+     homepage = "https://github.com/ppannuto/python-titlecase";
+     description = "Python Port of John Gruber's titlecase.pl";
+-    license = lib.licenses.mit;
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }
