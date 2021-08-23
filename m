@@ -1,33 +1,81 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc: enable libgomp for musl targets
-Date: Mon, 23 Aug 2021 03:52:21 +0000
-Message-ID: <135360.patch.ccc96a4c4446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: enable libgomp for musl targets
+Date: Mon, 23 Aug 2021 03:55:16 +0000
+Message-ID: <135360.c903421333@nixpkgs.nixlore.dev>
 In-Reply-To: <135360@nixpkgs.nixlore.dev>
 References: <135360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135360/commits/ccc96a4c44467af2b74557ca8e70138bc3a922ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135360#issuecomment-903421333
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libgomp has been disabled on musl since musl support was first added to
-nixpkgs (15d401dcfa24ca91f26f1bfb69c4a5eaf0f46aeb), but seems to work
-fine. Tested down to gcc 6 (gcc 4.8 already doesn't build for musl)
----
- pkgs/development/compilers/gcc/common/configure-flags.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 135360` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-index 4686a387712f..000174a38bb8 100644
---- a/pkgs/development/compilers/gcc/common/configure-flags.nix
-+++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
-@@ -93,6 +93,7 @@ let
-       # libsanitizer requires netrom/netrom.h which is not
-       # available in uclibc.
-       "--disable-libsanitizer"
-+    ] ++ lib.optionals (targetPlatform.libc == "uclibc") [
-       # In uclibc cases, libgomp needs an additional '-ldl'
-       # and as I don't know how to pass it, I disable libgomp.
-       "--disable-libgomp"
+  63 packages built:
+
+- bundix
+- busybox-sandbox-shell
+- cabal2nix
+- cachix
+- common-updater-scripts
+- crate2nix
+- crystal2nix
+- dep2nix
+- dydisnix
+- fusionInventory
+- go2nix
+- hci
+- hercules-ci-agent
+- hubstaff
+- hydra-unstable
+- libnixxml
+- lispPackages.quicklisp-to-nix
+- lispPackages.quicklisp-to-nix-system-info
+- nix (nixStable)
+- nix-binary-cache
+- nix-bundle
+- nix-direnv
+- nix-doc
+- nix-du
+- nix-index
+- nix-pin
+- nix-plugins
+- nix-prefetch
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-review (nixpkgs-review)
+- nix-serve
+- nix-simple-deploy
+- nix-template
+- nix-update
+- nix-update-source
+- nixFlakes (nixUnstable)
+- nixStatic
+- nixos-generators
+- nixos-install-tools
+- nixos-option
+- nixos-rebuild
+- nixos-shell
+- nixui
+- nvfetcher
+- python38Packages.nassl
+- python38Packages.nix-kernel
+- python38Packages.nixpkgs
+- python38Packages.pythonix
+- python38Packages.sslyze
+- python39Packages.nassl
+- python39Packages.nix-kernel
+- python39Packages.nixpkgs
+- python39Packages.pythonix
+- sslyze (python39Packages.sslyze)
+- update-nix-fetchgit
+- vgo2nix
+- vulnix
