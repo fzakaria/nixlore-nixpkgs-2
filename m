@@ -1,35 +1,31 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python-packages.nix: fix alphabetical order
-Date: Mon, 23 Aug 2021 22:51:18 +0000
-Message-ID: <135482.patch.2b81dc4fb653@nixpkgs.nixlore.dev>
-In-Reply-To: <135482@nixpkgs.nixlore.dev>
-References: <135482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.tinydb: 4.5.0 -> 4.5.1
+Date: Mon, 23 Aug 2021 22:53:43 +0000
+Message-ID: <135364.c904187127@nixpkgs.nixlore.dev>
+In-Reply-To: <135364@nixpkgs.nixlore.dev>
+References: <135364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135482/commits/2b81dc4fb65326d41258ee3920cefa13d1825d3c
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135364#issuecomment-904187127
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 135364` at 42183d1c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 428913333280..6c828ee3d430 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5084,10 +5084,10 @@ in {
- 
-   openwrt-ubus-rpc = callPackage ../development/python-modules/openwrt-ubus-rpc { };
- 
--  opt-einsum = callPackage ../development/python-modules/opt-einsum { };
--
-   opsdroid_get_image_size = callPackage ../development/python-modules/opsdroid_get_image_size { };
- 
-+  opt-einsum = callPackage ../development/python-modules/opt-einsum { };
-+
-   optuna = callPackage ../development/python-modules/optuna { };
- 
-   opuslib = callPackage ../development/python-modules/opuslib { };
+  3 packages built successfully:
+
+- archivy
+- python38Packages.tinydb
+- python39Packages.tinydb
+
+--------
+
+Result of `nixpkgs-review pr 135364` at 42183d1c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- archivy
+- python38Packages.tinydb
+- python39Packages.tinydb
