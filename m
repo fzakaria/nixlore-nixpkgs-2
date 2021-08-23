@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-knot-exporter: 2020-01-30 -> 2021-08-21
-Date: Mon, 23 Aug 2021 11:35:51 +0000
-Message-ID: <135430.merged.1629718551@nixpkgs.nixlore.dev>
-In-Reply-To: <135430@nixpkgs.nixlore.dev>
-References: <135430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghc: enable build on aarch64-darwin (aka Apple Silicon)
+Date: Mon, 23 Aug 2021 11:37:01 +0000
+Message-ID: <135345.c903686236@nixpkgs.nixlore.dev>
+In-Reply-To: <135345@nixpkgs.nixlore.dev>
+References: <135345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135430
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135345#issuecomment-903686236
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6df01218a0c74614bbaae5c84ac31272db0512a6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cant-install-ghc-8-10-4-on-apple-silicon/14657/2
