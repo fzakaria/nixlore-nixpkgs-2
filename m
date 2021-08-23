@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swego: 0.94 -> 0.97
-Date: Mon, 23 Aug 2021 06:16:02 +0000
-Message-ID: <135363.merged.1629699362@nixpkgs.nixlore.dev>
-In-Reply-To: <135363@nixpkgs.nixlore.dev>
-References: <135363@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.torch:_0.12_=E2=86=92_0.13?=
+Date: Mon, 23 Aug 2021 06:16:20 +0000
+Message-ID: <135346.c903475802@nixpkgs.nixlore.dev>
+In-Reply-To: <135346@nixpkgs.nixlore.dev>
+References: <135346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135363
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135346#issuecomment-903475802
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2689bd2472f25285db834c474344b7a925941f53.
+@GrahamcOfBorg build ocamlPackages.torch
