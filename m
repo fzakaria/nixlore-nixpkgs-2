@@ -1,39 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyezviz: 0.1.9.1 -> 0.1.9.2
-Date: Mon, 23 Aug 2021 23:37:09 +0000
-Message-ID: <135487.patch.239b1d4de2f9@nixpkgs.nixlore.dev>
-In-Reply-To: <135487@nixpkgs.nixlore.dev>
-References: <135487@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.6.2_=E2=86=92_1.6.5?=
+Date: Mon, 23 Aug 2021 23:43:03 +0000
+Message-ID: <135427.c904209210@nixpkgs.nixlore.dev>
+In-Reply-To: <135427@nixpkgs.nixlore.dev>
+References: <135427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135487/commits/239b1d4de2f9024c82955693fa541fd9d1533e48
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135427#issuecomment-904209210
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyezviz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 135427` at 26397e77 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pyezviz/default.nix b/pkgs/development/python-modules/pyezviz/default.nix
-index ebd0dc2aeb03..1c2593d5a6df 100644
---- a/pkgs/development/python-modules/pyezviz/default.nix
-+++ b/pkgs/development/python-modules/pyezviz/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyezviz";
--  version = "0.1.9.1";
-+  version = "0.1.9.2";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "baqs";
-     repo = "pyEzviz";
-     rev = version;
--    sha256 = "sha256-KsdJC09KugvAgkRZ5H5zrIJ5hC5Vt4QwGWML8kNnR7Y=";
-+    sha256 = "sha256-t5b2PuHC+ZY2uh+ryS+bjTS7kReZi0Rvlvkr98JFyH4=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package failed to build:
+
+- lagrange <https://gist.github.com/85e87f9b18e1059f7aa9a7e36d5241db>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/browsers/lagrange/default.nix:46:3:
+```
+   |
+46 |   installPhase = lib.optionalString stdenv.isDarwin ''
+   |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 135427` at 26397e77 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- lagrange
