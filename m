@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghc: enable build on aarch64-darwin (aka Apple Silicon)
-Date: Mon, 23 Aug 2021 21:13:45 +0000
-Message-ID: <135345.c904137091@nixpkgs.nixlore.dev>
-In-Reply-To: <135345@nixpkgs.nixlore.dev>
-References: <135345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hqplayerd: 4.25.2 -> 4.25.2-66
+Date: Mon, 23 Aug 2021 21:15:31 +0000
+Message-ID: <135460.merged.1629753331@nixpkgs.nixlore.dev>
+In-Reply-To: <135460@nixpkgs.nixlore.dev>
+References: <135460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135345#issuecomment-904137091
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135460
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak are you sure you're getting a segfault? I can compile ghc, but it gets killed (most likely due to missing signing)
+Merged into master as 400b6feb49104e764eb034bd4840446199c6beef.
