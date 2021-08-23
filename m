@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.53.0 -> 1.54.0
-Date: Mon, 23 Aug 2021 20:35:45 +0000
-Message-ID: <135470.closed.1629750945@nixpkgs.nixlore.dev>
-In-Reply-To: <135470@nixpkgs.nixlore.dev>
-References: <135470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mirrors: refresh the mirrors list
+Date: Mon, 23 Aug 2021 20:35:46 +0000
+Message-ID: <135464.c904105518@nixpkgs.nixlore.dev>
+In-Reply-To: <135464@nixpkgs.nixlore.dev>
+References: <135464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135470
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135464#issuecomment-904105518
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please target master.
