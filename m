@@ -1,41 +1,37 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Erlang package set improvements
-Date: Mon, 23 Aug 2021 14:12:38 +0000
-Message-ID: <135450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] beamPackages: Use nixpkgs fixed-point instead of rec
+Date: Mon, 23 Aug 2021 14:12:39 +0000
+Message-ID: <135450.patch.914705b89520@nixpkgs.nixlore.dev>
+In-Reply-To: <135450@nixpkgs.nixlore.dev>
+References: <135450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135450/commits/914705b89520b0dc43c316a8c527124d437075aa
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-These two commits fix these problems:
-- Overlays to `beam` were previously not applied properly. E.g. overriding `beam.interpreters.erlangR24` would not influence `beam.interpreters.erlang`, even though `erlangR24` is the default.
-- Similarly, the package set `beam.packages.erlangR24` was completely separate from `beam.packages.erlang`, sharing no evaluations.
-
-To fix the latter and make changing the default version convenient, `beam.defaultVersion = "erlangR24"` is introduced.
-
-Ping @DianaOlympos @happysalada
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Ensures that overlays are properly applied
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135450
-base-commit: 037a58f93ca57b663555a33fd094b5a298346110
+ pkgs/top-level/beam-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
+index 334aac359b37..0e17410a21dc 100644
+--- a/pkgs/top-level/beam-packages.nix
++++ b/pkgs/top-level/beam-packages.nix
+@@ -1,10 +1,10 @@
+-{ callPackage, wxGTK30, buildPackages, wxSupport ? true }:
++{ beam, callPackage, wxGTK30, buildPackages, wxSupport ? true }:
+ 
+-rec {
++with beam; {
+   lib = callPackage ../development/beam-modules/lib.nix { };
+ 
+   # Each
+-  interpreters = rec {
++  interpreters = with beam.interpreters; {
+ 
+     # R24 is the default version.
+     erlang = erlangR24; # The main switch to change default Erlang version.
