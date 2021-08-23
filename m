@@ -1,23 +1,29 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] analog: Fix substitution so it can find its language files
-Date: Mon, 23 Aug 2021 15:51:29 +0000
-Message-ID: <133540.rc694097325@nixpkgs.nixlore.dev>
-In-Reply-To: <133540.rc693331203@nixpkgs.nixlore.dev>
-References: <133540@nixpkgs.nixlore.dev> <133540.rc693331203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
+Date: Mon, 23 Aug 2021 17:59:52 +0000
+Message-ID: <133431.c903989303@nixpkgs.nixlore.dev>
+In-Reply-To: <133431@nixpkgs.nixlore.dev>
+References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133540#discussion_r694097325
-X-GitHub-Login: p-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-903989303
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/analog/default.nix b/pkgs/tools/admin/analog/default.nix
-> @@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
->    postPatch = ''
->      sed -i src/anlghead.h \
->        -e "s|#define DEFAULTCONFIGFILE .*|#define DEFAULTCONFIGFILE \"$out/etc/analog.cfg\"|g" \
-> -      -e "s|#define LANGDIR .*|#define LANGDIR \"$out/share/$pname}/lang/\"|g"
-> +      -e "s|#define LANGDIR .*|#define LANGDIR \"$out/share/$pname/lang/\"|g"
+> I'm not sure if it's good to test them separately and then merge without testing those two updates together.
 
-4b917336f4858963e718e120bb555859e9d7c70b removed exactly what you are suggesting. Is there a reason to prefer one over the other?
+I haven't taken a close look at bintuils, but considering that I even had to do some workarounds to get gcc building (yay, compatibility), I guess this will take a while (no idea if it'll land in 21.11), so it's rather likely that this will be here for a while after a `git pull upstream staging --rebase` for a while :) 
+
+> Quick look: the bootstrapping change is OK-ish, I think. The rest seems good.
+
+OK, great! :) 
+
+> I'm not sure why diffutils update was included
+
+With this change, the package compiled again (but good point, should perhaps add a note to the commit message).
+
+>  Nit: 2.33-master.patch.gz should be deleted
+
+Oh, good point :)
