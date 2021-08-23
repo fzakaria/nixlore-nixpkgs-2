@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ricochet-refresh: init at 3.0.10
-Date: Mon, 23 Aug 2021 07:59:10 +0000
-Message-ID: <128440.rc693746590@nixpkgs.nixlore.dev>
+Date: Mon, 23 Aug 2021 08:33:16 +0000
+Message-ID: <128440.rc693770295@nixpkgs.nixlore.dev>
 In-Reply-To: <128440.rc661050205@nixpkgs.nixlore.dev>
 References: <128440@nixpkgs.nixlore.dev> <128440.rc661050205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128440#discussion_r693746590
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128440#discussion_r693770295
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl {
 > +    url = "https://github.com/blueprint-freespeech/ricochet-refresh/releases/download/v${version}-release/ricochet-refresh-${version}-linux-x86_64.tar.gz";
 
-According to their docs https://github.com/blueprint-freespeech/ricochet-refresh/blob/main/BUILDING.md#qt-sdk it looks like plain standard qmake.
+> looks like plain standard qmake
+
+yepp, see my [ninja edit](https://github.com/NixOS/nixpkgs/pull/128440#issuecomment-903491817)
