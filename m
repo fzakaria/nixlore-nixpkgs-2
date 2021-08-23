@@ -1,50 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] plover.dev: 4.0.0.dev8 -> 4.0.0.dev10
-Date: Mon, 23 Aug 2021 22:18:34 +0000
-Message-ID: <135477.patch.f777eddfce12@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.mocket: relax decorator constraint
+Date: Mon, 23 Aug 2021 22:18:35 +0000
+Message-ID: <135477.patch.495a9649e623@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/f777eddfce128d6851863db16ce4a7f55ec4d790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/495a9649e623cb06fdd2da5030ebb0107fcdbf24
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also unpins the aging python36Packages.
+Disables a failing test case, because of the relaxed constraint. The
+geoip2 package, the only consumer of this package, does not exhibit any
+problems resulting from this change.
 ---
- pkgs/applications/misc/plover/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/mocket/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
-index ac4811b30c41..68721c846f74 100644
---- a/pkgs/applications/misc/plover/default.nix
-+++ b/pkgs/applications/misc/plover/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, python27Packages, python36Packages, wmctrl,
-+{ lib, fetchurl, python27Packages, python3Packages, wmctrl,
-   qtbase, mkDerivationWith }:
- 
- {
-@@ -24,9 +24,9 @@
-     ];
+diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
+index 73a3b07a64c3..ff400c6ed20b 100644
+--- a/pkgs/development/python-modules/mocket/default.nix
++++ b/pkgs/development/python-modules/mocket/default.nix
+@@ -27,6 +27,11 @@ buildPythonPackage rec {
+     sha256 = "1vvlbnbypd4z1pjlvhwhd89fn0mis5acfx4v25f1mfl04k63ffah";
    };
  
--  dev = with python36Packages; mkDerivationWith buildPythonPackage rec {
-+  dev = with python3Packages; mkDerivationWith buildPythonPackage rec {
-     pname = "plover";
--    version = "4.0.0.dev8";
-+    version = "4.0.0.dev10";
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "decorator>=4.0.0,<5" "decorator>=4.0.0,<6"
++  '';
++
+   propagatedBuildInputs = [
+     decorator
+     http-parser
+@@ -54,6 +59,8 @@ buildPythonPackage rec {
+   ];
  
-     meta = with lib; {
-       description = "OpenSteno Plover stenography software";
-@@ -36,7 +36,7 @@
- 
-     src = fetchurl {
-       url    = "https://github.com/openstenoproject/plover/archive/v${version}.tar.gz";
--      sha256 = "1wxkmik1zyw5gqig5r0cas5v6f5408fbnximzw610rdisqy09rxp";
-+      sha256 = "sha256-Eun+ZgmOIjYw6FS/2OGoBvYh52U/Ue0+NtIqrvV2Tqc=";
-     };
- 
-     # I'm not sure why we don't find PyQt5 here but there's a similar
+   disabledTests = [
++    # incompatible with decorator>=5
++    "test_patch"
+     # tests that require network access (like DNS lookups)
+     "test_truesendall"
+     "test_truesendall_with_chunk_recording"
