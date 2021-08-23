@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dragonfly: init at 0.32.0
-Date: Mon, 23 Aug 2021 11:21:50 +0000
-Message-ID: <131526.rc693884178@nixpkgs.nixlore.dev>
-In-Reply-To: <131526.patch.25afe58b96c2@nixpkgs.nixlore.dev>
-References: <131526@nixpkgs.nixlore.dev> <131526.patch.25afe58b96c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib/modules: improve errors for `options`/`config`-mixups
+Date: Mon, 23 Aug 2021 21:16:50 +0000
+Message-ID: <131205.c904139296@nixpkgs.nixlore.dev>
+In-Reply-To: <131205@nixpkgs.nixlore.dev>
+References: <131205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131526#discussion_r693884178
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131205#issuecomment-904139296
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kaldi-active-grammar/fork.nix b/pkgs/development/python-modules/kaldi-active-grammar/fork.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +    "bin"
-> +    "fstbin"
-> +    "lmbin"
-> +  ];
-> +
-> +  postPatch = ''
-> +    # Replace the shebangs for the various build scripts
-> +    patchShebangs .
-
-Can you please list the files that need patching or at least the directories? Checking all files is incredible slow.
+I’m pretty sure this should be a separate function indeed. nix is lazy for a reason, we can separate these things logically and then compose them together without incurring extra costs.
