@@ -1,18 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-mac-integration: 2.1.3 -> 3.0.1
-Date: Mon, 23 Aug 2021 12:28:48 +0000
-Message-ID: <134860.r736059729@nixpkgs.nixlore.dev>
-In-Reply-To: <134860@nixpkgs.nixlore.dev>
-References: <134860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] binutils: 2.35.1 -> 2.38
+Date: Mon, 23 Aug 2021 13:28:02 +0000
+Message-ID: <134917.c903768593@nixpkgs.nixlore.dev>
+In-Reply-To: <134917@nixpkgs.nixlore.dev>
+References: <134917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134860#pullrequestreview-736059729
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-903768593
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs look okay but there are some Mac related BC breaks so it would be nice to test run at least a few apps depending on this.
-
-- [3.0.0](https://gitlab.gnome.org/GNOME/gtk-mac-integration/-/blob/gtk-mac-integration-3.0.0/NEWS#L1-9)
-- [3.0.1](https://gitlab.gnome.org/GNOME/gtk-mac-integration/-/blob/gtk-mac-integration-3.0.1/NEWS#L1-6)
+This change breaks cross-compiling `gcc` from `aarch64` to `armv7l` (tried `nix-build -A pkgs.pkgsCross.armv7l-hf-multiplatform.stdenv` on `aarch64` host), see [gcc.log](https://github.com/NixOS/nixpkgs/files/7032247/gcc.log).
+`x86_64` -> `armv7l` and `x86_64` -> `aarch64` is working fine.
