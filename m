@@ -1,25 +1,30 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/formats: fix #133802
-Date: Mon, 23 Aug 2021 22:37:00 +0000
-Message-ID: <133807.rc694354242@nixpkgs.nixlore.dev>
-In-Reply-To: <133807.rc689125386@nixpkgs.nixlore.dev>
-References: <133807@nixpkgs.nixlore.dev> <133807.rc689125386@nixpkgs.nixlore.dev>
+Date: Mon, 23 Aug 2021 22:53:47 +0000
+Message-ID: <133807.c904187157@nixpkgs.nixlore.dev>
+In-Reply-To: <133807@nixpkgs.nixlore.dev>
+References: <133807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133807#discussion_r694354242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133807#issuecomment-904187157
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -48,13 +48,19 @@ rec {
->  
->    };
->  
-> -  # YAML has been a strict superset of JSON since 1.2
->    yaml = {}:
->      let jsonSet = json {};
->      in jsonSet // {
+> What do you suggest to fix this?
 
-And YAML as JSON does not work, so we should not inherit attributes from json unless we know that such attributes do not cause code that requires JSON to accept the YAML type. This is why inheriting from `json` is fragile.
+You could essentially inline it. Just copy the code that you need from `json` to keep `yaml` working.
+
+This was essentially pre-existing tech debt, but considering that `yaml` diverges more from `json` with this PR, it should be fixed. Sorry to burden you with a problem you didn't create :(
+
+> both can serialize the same data structures
+
+That is correct. The `type` is all about the input, which is ok to reuse. The only problem is `jsonSet //` which isn't even needed anymore.
+
+```diff
+-    in jsonSet // {
++    in {
+```
+
+I guess I didn't need to go all theoretical for such a small change. I learn :)
