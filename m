@@ -1,36 +1,82 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.pytest: relax pluggy constraints
-Date: Mon, 23 Aug 2021 22:17:27 +0000
-Message-ID: <135477.patch.95f169c6cfbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python39Packages.backports-entry-points-selectable: init at 1.1.0
+Date: Mon, 23 Aug 2021 22:17:28 +0000
+Message-ID: <135477.patch.88fdb6361504@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/95f169c6cfbdb9c4a2fa759756a5fd2cfa59bac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/88fdb63615042300b8f3d670492a70fbdbb888d9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently possible without further changes:
-https://github.com/pytest-dev/pytest/pull/9040
 ---
- pkgs/development/python-modules/pytest/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../default.nix                               | 30 +++++++++++++++++++
+ pkgs/top-level/python-aliases.nix             |  1 -
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/backports-entry-points-selectable/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index 19289426d71a..d5b1d14937a0 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -27,6 +27,11 @@ buildPythonPackage rec {
-     sha256 = "50bcad0a0b9c5a72c8e4e7c9855a3ad496ca6a881a3641b4260605450772c54b";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "pluggy>=0.12,<1.0.0a1" "pluggy>=0.23,<2.0"
-+  '';
+diff --git a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+new file mode 100644
+index 000000000000..2c1fa41f469b
+--- /dev/null
++++ b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildPythonPackage, fetchPypi, pythonOlder, setuptools-scm, importlib-metadata }:
 +
-   nativeBuildInputs = [ setuptools-scm ];
++buildPythonPackage rec {
++  pname = "backports-entry-points-selectable";
++  version = "1.1.0";
++
++  src = fetchPypi {
++    pname = "backports.entry_points_selectable";
++    inherit version;
++    sha256 = "988468260ec1c196dab6ae1149260e2f5472c9110334e5d51adcb77867361f6a";
++  };
++
++  nativeBuildInputs = [ setuptools-scm ];
++
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ];
++
++  # no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "backports.entry_points_selectable" ];
++
++  meta = with lib; {
++    description = "Compatibility shim providing selectable entry points for older implementations";
++    homepage = "https://github.com/jaraco/backports.entry_points_selectable";
++    license = licenses.mit;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index cd35fb250390..27b467cbb2a4 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -33,7 +33,6 @@ in
+   ### Deprecated aliases - for backward compatibility
  
-   propagatedBuildInputs = [
+ mapAliases ({
+-  backports-entry-points-selectable = throw "backports-entry-points-selectable has been removed"; # added 2021-07-01
+   blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # Added 2020-11-29
+   bt_proximity = bt-proximity; # added 2021-07-02
+   bugseverywhere = throw "bugseverywhere has been removed: Abandoned by upstream."; # Added 2019-11-27
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a70e3910ae14..b87e79955ee2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -981,6 +981,8 @@ in {
+ 
+   backports-datetime-fromisoformat = callPackage ../development/python-modules/backports-datetime-fromisoformat { };
+ 
++  backports-entry-points-selectable = callPackage ../development/python-modules/backports-entry-points-selectable { };
++
+   backports_functools_lru_cache = callPackage ../development/python-modules/backports_functools_lru_cache { };
+ 
+   backports_shutil_get_terminal_size = callPackage ../development/python-modules/backports_shutil_get_terminal_size { };
