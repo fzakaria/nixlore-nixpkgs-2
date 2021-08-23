@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.param: 1.10.1 -> 1.11.1
-Date: Mon, 23 Aug 2021 09:18:16 +0000
-Message-ID: <135426.patch.e7e8eecf588b@nixpkgs.nixlore.dev>
-In-Reply-To: <135426@nixpkgs.nixlore.dev>
-References: <135426@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lagrange:_1.6.2_=E2=86=92_1.6.5?=
+Date: Mon, 23 Aug 2021 09:22:30 +0000
+Message-ID: <135427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135426/commits/e7e8eecf588ba400f3a525d55af242bbd322536d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135427
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/param/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+[Changelog](https://github.com/skyjake/lagrange/releases)
 
-diff --git a/pkgs/development/python-modules/param/default.nix b/pkgs/development/python-modules/param/default.nix
-index 8e090561ed06..0ae362dd28ac 100644
---- a/pkgs/development/python-modules/param/default.nix
-+++ b/pkgs/development/python-modules/param/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "param";
--  version = "1.10.1";
-+  version = "1.11.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1f0f1133fbadcd2c5138e579b9934e29fd00f803af01d9bf6f9e6b80ecf1999b";
-+    sha256 = "b9857df01495bd55ddafb214fd1ed017d20699ce42ec2a0fd190d99caa03099f";
-   };
- 
-   checkInputs = [ flake8 nose ];
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135427
+base-commit: 3a3987504858097e8cba897fdfab8db9749c6826
