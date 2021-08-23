@@ -1,21 +1,21 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] r-modules: fix R packages
-Date: Mon, 23 Aug 2021 23:15:12 +0000
-Message-ID: <128735.c904197509@nixpkgs.nixlore.dev>
+Date: Mon, 23 Aug 2021 23:29:47 +0000
+Message-ID: <128735.r736647020@nixpkgs.nixlore.dev>
 In-Reply-To: <128735@nixpkgs.nixlore.dev>
 References: <128735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128735#issuecomment-904197509
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128735#pullrequestreview-736647020
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For `fftwtools`, I made the change because of the hydra build log which showed fftwtools breaking without pkg-config: https://hydra.nixos.org/build/146252915/log/tail
+Approved.
 
-lwgeom seems to be a mixup at my end. I'll remove it from this PR and see if it builds for me. 
+I think the approach in the PR you mentioned is also fine, but personally I'd rather wait until there are at least a few packages with the same requirements before introducing a more general solution. There is no special override category for `patchShebangs configure`, for example, and that certainly happens a whole lot more.
 
-Other packages I have attempted to fix are
-- `r_import` - there was a naming collision with Nix, 
-- `R_cache` - there is another PR to fix R_cache,  #129746. Here I just patch R_cache, #129746 is more general and creates a new override category so any future packages that expect a home directory can be easily fixed.
+Therefore, I'm happy with the current changes once the `lwgeom` change is double-checked. Please post a comment when this PR is ready so we don't miss it :)
+
+Reviewed-by: collares <collares@users.noreply.github.com>
