@@ -1,17 +1,27 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] nixos/sourcehut: updates, fixes, hardening
-Date: Mon, 23 Aug 2021 18:36:59 +0000
-Message-ID: <133984.c904015695@nixpkgs.nixlore.dev>
-In-Reply-To: <133984@nixpkgs.nixlore.dev>
-References: <133984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gocd-server, gocd-agent: 19.3.0-8959 -> 21.2.0-12498
+Date: Mon, 23 Aug 2021 19:17:54 +0000
+Message-ID: <133901.rc694242684@nixpkgs.nixlore.dev>
+In-Reply-To: <133901.patch.91025323b6c2@nixpkgs.nixlore.dev>
+References: <133901@nixpkgs.nixlore.dev> <133901.patch.91025323b6c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#issuecomment-904015695
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133901#discussion_r694242684
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a revamping of `services.redis` to support per-application `redis-server` as it's supposed to be used since Redis databases are only mere key prefixes without any configuration or ACL of their own.
-I'm trying to [push upstream](https://lists.sr.ht/~sircmpwn/sr.ht-dev/%3C20210823170053.1485245-1-julm%2Bsrht%40sourcephile.fr%3E) some support for using Unix sockets with `redis-server`.
-The rest of the diff is mostly options to configure Celery (the Python library used by Sourcehut to manage webhooks and other stuffs like `listssrht-process`), and a better integration of `listssrht-lmtp` into `postfix` (AFAIU some work will have to me done upstream to avoid [backscattering](http://www.postfix.org/BACKSCATTER_README.html#random)).
+> diff --git a/nixos/modules/services/continuous-integration/gocd-server/default.nix b/nixos/modules/services/continuous-integration/gocd-server/default.nix
+> @@ -67,9 +67,18 @@ in {
+> [...]
+> +        '';
+> +      };
+> +
+>        packages = mkOption {
+> -        default = [ pkgs.stdenv pkgs.jre pkgs.git config.programs.ssh.package pkgs.nix ];
+> -        defaultText = "[ pkgs.stdenv pkgs.jre pkgs.git config.programs.ssh.package pkgs.nix ]";
+> +        default = [ pkgs.stdenv pkgs.git config.programs.ssh.package pkgs.nix ];
+> +        defaultText = "[ pkgs.stdenv pkgs.git config.programs.ssh.package pkgs.nix ]";
+
+Very minor nitpick: I believe these should be using `literalExample`, so that they can be rendered without quotes
