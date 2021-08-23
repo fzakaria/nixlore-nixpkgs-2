@@ -1,39 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.chart-studio: 5.2.2 -> 5.3.0
-Date: Mon, 23 Aug 2021 22:18:43 +0000
-Message-ID: <135477.patch.94bddb0b85a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.commoncode: 21.7.23 -> 21.8.27
+Date: Mon, 23 Aug 2021 22:18:44 +0000
+Message-ID: <135477.patch.78503c408575@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/94bddb0b85a5fa6783f8e7bafbbcd0d9b61684eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/78503c4085759871735e77609eebe9aa9d3ef6bc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chart-studio/default.nix | 4 ++--
+ pkgs/development/python-modules/commoncode/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chart-studio/default.nix b/pkgs/development/python-modules/chart-studio/default.nix
-index a373246d49f7..9d8c6ecb84d5 100644
---- a/pkgs/development/python-modules/chart-studio/default.nix
-+++ b/pkgs/development/python-modules/chart-studio/default.nix
-@@ -10,14 +10,14 @@
- 
+diff --git a/pkgs/development/python-modules/commoncode/default.nix b/pkgs/development/python-modules/commoncode/default.nix
+index 7c9528c06e52..e7dfb65e7946 100644
+--- a/pkgs/development/python-modules/commoncode/default.nix
++++ b/pkgs/development/python-modules/commoncode/default.nix
+@@ -14,11 +14,11 @@
+ }:
  buildPythonPackage rec {
-   pname = "chart-studio";
--  version = "5.2.2";
-+  version = "5.3.0";
+   pname = "commoncode";
+-  version = "21.7.23";
++  version = "21.8.27";
  
-   # chart-studio was split from plotly
-   src = fetchFromGitHub {
-     owner = "plotly";
-     repo = "plotly.py";
-     rev = "v${version}";
--    sha256 = "14msi6i2caca5riirfv81nskh8w3avnflyr2phm62kygk125h1v7";
-+    sha256 = "059rq278r5zb2sngby7jzh8kd9c48sd82b6b7s5bbrmzj42sds3n";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "38511dcd7c518bf7fec4944c78e1118304f2f2582a7e6792cc5773aebe95a086";
++    sha256 = "789ee1798cd74ab4516d2e547473d69717d3b2ed7ee180ab2746e0bdfd0d88a4";
    };
  
-   sourceRoot = "source/packages/python/chart-studio";
+   dontConfigure = true;
