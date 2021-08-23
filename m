@@ -1,36 +1,62 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leo Maroni" <git@em0lar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/paperless-ng: fix web file upload
-Date: Mon, 23 Aug 2021 12:31:03 +0000
-Message-ID: <135442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/paperless-ng: fix web file upload
+Date: Mon, 23 Aug 2021 12:31:04 +0000
+Message-ID: <135442.patch.21482724329d@nixpkgs.nixlore.dev>
+In-Reply-To: <135442@nixpkgs.nixlore.dev>
+References: <135442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135442/commits/21482724329dc52a307a3808a9ef5265a6e7b29e
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A file uploaded via the web interface is stored in the /tmp directory of the paperless-ng-web systemd service. Therefore, the paperless-ng-consumer and the paperless-ng-server systemd service cannot access the file. This is fixed with sharing the /tmp directory between these services.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135442
-base-commit: b9e35f1c8681de3d225ec36fae720011d4c51f94
+ nixos/modules/services/misc/paperless-ng.nix |  3 +++
+ nixos/tests/paperless-ng.nix                 | 14 ++++++++++++--
+ 2 files changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
+index 9eaf8fa8859c..03773510018e 100644
+--- a/nixos/modules/services/misc/paperless-ng.nix
++++ b/nixos/modules/services/misc/paperless-ng.nix
+@@ -283,6 +283,9 @@ in
+         PATH = mkForce cfg.package.path;
+         PYTHONPATH = "${cfg.package.pythonPath}:${cfg.package}/lib/paperless-ng/src";
+       };
++      # Allow the web interface to access the private /tmp directory of the server.
++      # This is required to support uploading files via the web interface.
++      unitConfig.JoinsNamespaceOf = "paperless-ng-server.service";
+       # Bind to `paperless-ng-server` so that the web server never runs
+       # during migrations
+       bindsTo = [ "paperless-ng-server.service" ];
+diff --git a/nixos/tests/paperless-ng.nix b/nixos/tests/paperless-ng.nix
+index d8aafc2a08fd..a4b2f348ec32 100644
+--- a/nixos/tests/paperless-ng.nix
++++ b/nixos/tests/paperless-ng.nix
+@@ -25,12 +25,22 @@ import ./make-test-python.nix ({ lib, ... }: {
+         # Wait until server accepts connections
+         machine.wait_until_succeeds("curl -fs localhost:28981")
+ 
+-    with subtest("Document is consumed"):
++    with subtest("Create web test doc"):
++        machine.succeed(
++            "convert -size 400x40 xc:white -font 'DejaVu-Sans' -pointsize 20 -fill black "
++            "-annotate +5+20 'hello web 16-10-2005' /tmp/webdoc.png"
++        )
++        machine.wait_until_succeeds("curl -u admin:admin -F document=@/tmp/webdoc.png -fs localhost:28981/api/documents/post_document/")
++
++    with subtest("Documents are consumed"):
+         machine.wait_until_succeeds(
+-            "(($(curl -u admin:admin -fs localhost:28981/api/documents/ | jq .count) == 1))"
++            "(($(curl -u admin:admin -fs localhost:28981/api/documents/ | jq .count) == 2))"
+         )
+         assert "2005-10-16" in machine.succeed(
+             "curl -u admin:admin -fs localhost:28981/api/documents/ | jq '.results | .[0] | .created'"
+         )
++        assert "2005-10-16" in machine.succeed(
++            "curl -u admin:admin -fs localhost:28981/api/documents/ | jq '.results | .[1] | .created'"
++        )
+   '';
+ })
