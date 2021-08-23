@@ -1,12 +1,12 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] xcruiser: explicitly set LIBDIR and CONFDIR
-Date: Mon, 23 Aug 2021 08:35:42 +0000
-Message-ID: <135414.patch.bace74bbf8e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] xvkbd: explicitly set LIBDIR and CONFDIR
+Date: Mon, 23 Aug 2021 08:35:43 +0000
+Message-ID: <135414.patch.79031203b88f@nixpkgs.nixlore.dev>
 In-Reply-To: <135414@nixpkgs.nixlore.dev>
 References: <135414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135414/commits/bace74bbf8e9bac15802c5382d7e46fd26be72ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135414/commits/79031203b88f8b96b1321416f59e23481cceed45
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,23 +18,25 @@ to set `LIBDIR` and `CONFDIR` away from incorrectly embedded
 
 Issue: https://github.com/NixOS/nixpkgs/issues/135337
 ---
- pkgs/applications/misc/xcruiser/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/X11/xvkbd/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/xcruiser/default.nix b/pkgs/applications/misc/xcruiser/default.nix
-index 2e4771563a04..db7fe260b924 100644
---- a/pkgs/applications/misc/xcruiser/default.nix
-+++ b/pkgs/applications/misc/xcruiser/default.nix
-@@ -12,8 +12,10 @@ stdenv.mkDerivation {
-   buildInputs = [ libXt libXaw libXpm libXext ];
- 
+diff --git a/pkgs/tools/X11/xvkbd/default.nix b/pkgs/tools/X11/xvkbd/default.nix
+index 05936d1d1f3d..d751cb8f087a 100644
+--- a/pkgs/tools/X11/xvkbd/default.nix
++++ b/pkgs/tools/X11/xvkbd/default.nix
+@@ -13,9 +13,11 @@ stdenv.mkDerivation {
+   buildInputs = [ libXt libXaw libXtst xorgproto libXi Xaw3d libXpm ];
+   installTargets = [ "install" "install.man" ];
    makeFlags = [
 -    "BINDIR=$(out)/bin"
 -    "XAPPLOADDIR=$(out)/etc/X11/app-defaults"
+-    "MANPATH=$(out)/man"
 +    "BINDIR=${placeholder "out"}/bin"
 +    "CONFDIR=${placeholder "out"}/etc/X11"
 +    "LIBDIR=${placeholder "out"}/lib/X11"
 +    "XAPPLOADDIR=${placeholder "out"}/etc/X11/app-defaults"
++    "MANPATH=${placeholder "out"}/man"
    ];
  
    meta = with lib; {
