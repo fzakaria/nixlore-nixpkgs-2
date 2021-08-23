@@ -1,62 +1,73 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python2Packages.contextlib2: reinit at 0.6.0.post1
-Date: Mon, 23 Aug 2021 22:17:29 +0000
-Message-ID: <135477.patch.dcba1d01dbae@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python2Packages.pluggy: reinit at 0.13.1
+Date: Mon, 23 Aug 2021 22:17:30 +0000
+Message-ID: <135477.patch.2522f92483e9@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/dcba1d01dbaef1c64d2ff3fe39a170eefe74ae14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/2522f92483e98129061a281be4966ddf8025dc87
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/contextlib2/0.nix          | 23 +++++++++++++++++++
- pkgs/top-level/python2-packages.nix           |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/contextlib2/0.nix
+ pkgs/development/python-modules/pluggy/0.nix | 34 ++++++++++++++++++++
+ pkgs/top-level/python2-packages.nix          |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pluggy/0.nix
 
-diff --git a/pkgs/development/python-modules/contextlib2/0.nix b/pkgs/development/python-modules/contextlib2/0.nix
+diff --git a/pkgs/development/python-modules/pluggy/0.nix b/pkgs/development/python-modules/pluggy/0.nix
 new file mode 100644
-index 000000000000..38d9fb696e28
+index 000000000000..30fa2e1945b2
 --- /dev/null
-+++ b/pkgs/development/python-modules/contextlib2/0.nix
-@@ -0,0 +1,23 @@
-+{ lib
-+, buildPythonPackage
++++ b/pkgs/development/python-modules/pluggy/0.nix
+@@ -0,0 +1,34 @@
++{ buildPythonPackage
++, lib
 +, fetchPypi
-+, unittest2
++, setuptools-scm
++, importlib-metadata
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "contextlib2";
-+  version = "0.6.0.post1";
++  pname = "pluggy";
++  version = "0.13.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "01f490098c18b19d2bd5bb5dc445b2054d2fa97f09a4280ba2c5f3c394c8162e";
++    sha256 = "15b2acde666561e1298d71b523007ed7364de07029219b604cf808bfa1c765b0";
 +  };
 +
-+  checkInputs = [ unittest2 ];
++  checkPhase = ''
++    py.test
++  '';
++
++  # To prevent infinite recursion with pytest
++  doCheck = false;
++
++  nativeBuildInputs = [ setuptools-scm ];
++
++  propagatedBuildInputs = [ importlib-metadata ];
 +
 +  meta = {
-+    description = "Backports and enhancements for the contextlib module";
-+    homepage = "https://contextlib2.readthedocs.org/";
-+    license = lib.licenses.psfl;
++    description = "Plugin and hook calling mechanisms for Python";
++    homepage = "https://github.com/pytest-dev/pluggy";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index caa44e5947e1..0b4fd6d242da 100644
+index 0b4fd6d242da..de4e68c02475 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -70,6 +70,8 @@ with self; with super; {
+@@ -395,6 +395,8 @@ with self; with super; {
  
-   construct = callPackage ../development/python-modules/construct/2.10.54.nix { };
+   pip = callPackage ../development/python-modules/pip/20.nix { };
  
-+  contextlib2 = callPackage ../development/python-modules/contextlib2/0.nix { };
++  pluggy = callPackage ../development/python-modules/pluggy/0.nix { };
 +
-   convertdate = callPackage ../development/python-modules/convertdate/2.2.x.nix { };
+   postorius = disabled super.postorius;
  
-   cryptography = callPackage ../development/python-modules/cryptography/3.3.nix { };
+   praw = callPackage ../development/python-modules/praw/6.3.nix { };
