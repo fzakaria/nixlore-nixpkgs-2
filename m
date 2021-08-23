@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.ipython: 7.26.0 -> 7.27.0
-Date: Mon, 23 Aug 2021 22:18:53 +0000
-Message-ID: <135477.patch.f2ed073a9056@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.jupyter_client: 7.0.1 -> 7.0.2
+Date: Mon, 23 Aug 2021 22:18:54 +0000
+Message-ID: <135477.patch.d229c023d25e@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/f2ed073a9056488b5e49d8b925386d5dee5135ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/d229c023d25ed7a358352ca94e8ad0a04d91eb11
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipython/default.nix | 4 ++--
+ pkgs/development/python-modules/jupyter_client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index f03db08bc49b..548ba874cd70 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -23,12 +23,12 @@
+diff --git a/pkgs/development/python-modules/jupyter_client/default.nix b/pkgs/development/python-modules/jupyter_client/default.nix
+index 35faf676f378..e30b3cb63a71 100644
+--- a/pkgs/development/python-modules/jupyter_client/default.nix
++++ b/pkgs/development/python-modules/jupyter_client/default.nix
+@@ -14,11 +14,11 @@
  
  buildPythonPackage rec {
-   pname = "ipython";
--  version = "7.26.0";
-+  version = "7.27.0";
-   disabled = pythonOlder "3.7";
+   pname = "jupyter_client";
+-  version = "7.0.1";
++  version = "7.0.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0cff04bb042800129348701f7bd68a430a844e8fb193979c08f6c99f28bb735e";
-+    sha256 = "58b55ebfdfa260dad10d509702dc2857cb25ad82609506b070cf2d7b7df5af13";
+-    sha256 = "48822a93d9d75daa5fde235c35cf7a92fc979384735962501d4eb60b197fb43a";
++    sha256 = "0c6cabd07e003a2e9692394bf1ae794188ad17d2e250ed747232d7a473aa772c";
    };
  
-   prePatch = lib.optionalString stdenv.isDarwin ''
+   propagatedBuildInputs = [
