@@ -1,19 +1,24 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.mutter: 40.1 -> 40.4
-Date: Mon, 23 Aug 2021 07:51:53 +0000
-Message-ID: <135393.r735818482@nixpkgs.nixlore.dev>
-In-Reply-To: <135393@nixpkgs.nixlore.dev>
-References: <135393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cramfsswap: 1.4.1 -> 1.4.2, cleanup
+Date: Mon, 23 Aug 2021 07:53:00 +0000
+Message-ID: <135400.c903528057@nixpkgs.nixlore.dev>
+In-Reply-To: <135400@nixpkgs.nixlore.dev>
+References: <135400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135393#pullrequestreview-735818482
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135400#issuecomment-903528057
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 135400` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  6 packages built:
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+- binwalk (python39Packages.binwalk)
+- cramfsswap
+- diffoscope
+- python38Packages.binwalk
+- python38Packages.binwalk-full
+- python39Packages.binwalk-full
