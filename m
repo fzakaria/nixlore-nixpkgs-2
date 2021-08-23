@@ -1,29 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pandas-datareader: 0.9.0 -> 0.10.0
-Date: Mon, 23 Aug 2021 19:52:12 +0000
-Message-ID: <135421.c904073567@nixpkgs.nixlore.dev>
-In-Reply-To: <135421@nixpkgs.nixlore.dev>
-References: <135421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Erlang package set improvements
+Date: Mon, 23 Aug 2021 20:02:04 +0000
+Message-ID: <135450.c904079740@nixpkgs.nixlore.dev>
+In-Reply-To: <135450@nixpkgs.nixlore.dev>
+References: <135450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135421#issuecomment-904073567
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135450#issuecomment-904079740
+X-GitHub-Login: DianaOlympos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135421` at da5e1cf9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thank you so much, that seem good for me but i will wait for @happysalada to have a look.
 
-  2 packages built successfully:
-
-- python38Packages.pandas-datareader
-- python39Packages.pandas-datareader
-
---------
-
-Result of `nixpkgs-review pr 135421` at da5e1cf9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pandas-datareader
-- python39Packages.pandas-datareader
+And now i feel like i need to fix the broken libs we use ... and i have no time for it :(
