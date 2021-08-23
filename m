@@ -1,46 +1,38 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.Modulecpmfile: init at 0.002
-Date: Mon, 23 Aug 2021 02:59:14 +0000
-Message-ID: <135354.patch.d56b0736c1a4@nixpkgs.nixlore.dev>
-In-Reply-To: <135354@nixpkgs.nixlore.dev>
-References: <135354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Appcpm: 0.997000 -> 0.997006
+Date: Mon, 23 Aug 2021 03:03:19 +0000
+Message-ID: <135355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135354/commits/d56b0736c1a4a6e8a2e3bf680e8f79d9c3f6253c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135355
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 13d48f0782c8..da02e9c5dcc8 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -13226,6 +13226,23 @@ let
-     };
-   };
- 
-+  Modulecpmfile = buildPerlModule {
-+    pname = "Module-cpmfile";
-+    version = "0.002";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/S/SK/SKAJI/Module-cpmfile-0.002.tar.gz";
-+      sha256 = "18dxc5wgds1way0dvd6dx5rhc2siyaa38nhpy4gb5v7ldnj3yjc8";
-+    };
-+    buildInputs = [ ModuleBuildTiny ModuleCPANfile Test2Suite ];
-+    propagatedBuildInputs = [ YAMLPP ];
-+    meta = {
-+      homepage = "https://github.com/skaji/cpmfile";
-+      description = "Parse cpmfile";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      maintainers = [ maintainers.zakame ];
-+    };
-+  };
-+
-   ModuleBuild = buildPerlPackage {
-     pname = "Module-Build";
-     version = "0.4231";
+https://metacpan.org/release/SKAJI/App-cpm-0.997006
+
+Needs #135353 #135354
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135355
+base-commit: b7b29b244b056984cbd314090d819388528b46d0
