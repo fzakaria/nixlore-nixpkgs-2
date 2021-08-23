@@ -1,15 +1,16 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.backports-entry-points-selectable: 1.0.4 -> 1.1.0
-Date: Mon, 23 Aug 2021 23:13:50 +0000
-Message-ID: <135478.closed.1629760430@nixpkgs.nixlore.dev>
-In-Reply-To: <135478@nixpkgs.nixlore.dev>
-References: <135478@nixpkgs.nixlore.dev>
+Subject: NixOS channel updates stuck
+Date: Mon, 23 Aug 2021 23:21:43 +0000
+Message-ID: <135484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135478
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135484
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+See NixOS/nixos-org-configurations#159. Channel updates have been stuck for a few days.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/135484
