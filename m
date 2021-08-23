@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python3Packages.mautrix: 0.10.5 -> 0.10.6
-Date: Mon, 23 Aug 2021 22:18:57 +0000
-Message-ID: <135477.patch.ae0d5b484a67@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.minidump: 0.0.18 -> 0.0.19
+Date: Mon, 23 Aug 2021 22:18:58 +0000
+Message-ID: <135477.patch.cfe336796f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/ae0d5b484a67f61be67d1232e64772a57f9ee70a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/cfe336796f6ef0a5f2a9e53a11cd21e9fe7b9f62
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mautrix/default.nix | 4 ++--
+ pkgs/development/python-modules/minidump/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index f0005eef61bf..1b8bcb293892 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/minidump/default.nix b/pkgs/development/python-modules/minidump/default.nix
+index 6c00ad650bb5..589b7e351c1e 100644
+--- a/pkgs/development/python-modules/minidump/default.nix
++++ b/pkgs/development/python-modules/minidump/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.10.5";
-+  version = "0.10.6";
+   pname = "minidump";
+-  version = "0.0.18";
++  version = "0.0.19";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b7d52d72a9739963b6d39d5e58ef367c00490a90cf7795f23c8b2e2c140c8882";
-+    sha256 = "2738370469f8ce27efc37aa6e17319a4149246c9a0da822c8d81d948f0c7e1a7";
+-    sha256 = "sha256-uf4KZc9C1gWRgHu4ttk1fpL2pG8oUb79uvCIlHItB/8=";
++    sha256 = "67b3327cb96e319633653a353c6281703772335dc84797d6fdce7daf0b3be077";
    };
  
-   propagatedBuildInputs = [
+   # Upstream doesn't have tests
