@@ -1,25 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pynacl: doesn't cross-compile
-Date: Mon, 23 Aug 2021 00:37:30 +0000
-Message-ID: <135149.c903360803@nixpkgs.nixlore.dev>
-In-Reply-To: <135149@nixpkgs.nixlore.dev>
-References: <135149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.importlib-metadata: 4.0.1 -> 4.6.4, python3Packages.importlib-resources: 5.1.2 -> 5.2.2
+Date: Mon, 23 Aug 2021 01:10:52 +0000
+Message-ID: <135265.merged.1629681052@nixpkgs.nixlore.dev>
+In-Reply-To: <135265@nixpkgs.nixlore.dev>
+References: <135265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135149#issuecomment-903360803
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135265
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- It seems to be that every package that declares `cffi` in it's `propagatedBuildInputs` is failing to cross compile. If I put it in `nativeBuildInputs` it fails with another error though:
- ```
-      > Executing pipInstallPhase
-       > /build/PyNaCl-1.4.0/dist /build/PyNaCl-1.4.0
-       > Processing ./PyNaCl-1.4.0-cp39-cp39-linux_armv6l.whl
-       > Requirement already satisfied: cffi>=1.4.1 in /nix/store/lf0ydk1cjzgrsll3j3vx3yngmvmwcnrd-python3.9-cffi-1.14.5/lib/python3.9/site-packages (from PyNaCl==1.4.0) (1.14.5)
-       > ERROR: Could not find a version that satisfies the requirement six (from pynacl) (from versions: none)
-       > ERROR: No matching distribution found for six
-```
-
-Should I open another, conglomerate, issue for all the other packages?
+Merged into staging as f5bf551cb7efb52af7bfaa7e77db7a8aef7bdcb3.
