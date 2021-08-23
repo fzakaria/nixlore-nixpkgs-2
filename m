@@ -1,31 +1,28 @@
-From: "kennyballou" <kennyballou@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pympress|python-gi missing GLIBC
-Date: Sun, 22 Aug 2021 22:27:48 +0000
-Message-ID: <115576.c903339562@nixpkgs.nixlore.dev>
+Date: Mon, 23 Aug 2021 04:20:49 +0000
+Message-ID: <115576.c903431129@nixpkgs.nixlore.dev>
 In-Reply-To: <115576@nixpkgs.nixlore.dev>
 References: <115576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115576#issuecomment-903339562
-X-GitHub-Login: kennyballou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115576#issuecomment-903431129
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm receiving a different error with version `1.6.3`:
-
+Cannot reproduce, and this is the nixpkgs-unstable cached build:
 ```
+$ nix-env -iA unstable.pympress
+installing 'pympress-1.6.3'
+...
+copying path '/nix/store/xb12807ap8h0510lkp67szz2alk9bshh-pympress-1.6.3' from 'https://cache.nixos.org'...
+...
 
-ERROR: Gobject Introspections and/or pycairo module is missing, make sure Gtk, pygobject and pycairo are installed on your system.
-
-Try your operating system’s package manager, or try running: pip install pygobject pycairo
-pip will then download and compile pygobject and pycairo, for which you need the Gtk and cairo headers (or development packages).
-
-For instructions, refer to https://github.com/Cimbali/pympress/blob/master/README.md#dependencies
-If using a virtualenv or anaconda, you can also try allowing system site packages.
-
+$ pympress --version
+Pympress: 1.6.3 ; Python: 3.9.6 ; OS: Linux 5.10.47-linuxkit #1 SMP Sat Jul 3 21:51:47 UTC 2021 ; Gtk 3.24.30 ; GLib 2.68.3 ; Poppler 21.06.1 cairo ; Cairo 1.16.0 , pycairo 1.20.1
 ```
+https://user-images.githubusercontent.com/238528/130389531-d282d79b-4080-49ff-8047-dc261f9f6235.png
 
-The same result was given after installing the updated `pympress` (`nix-channel --update && nix-env --upgrade`) and after trying `nix-shell -p pympress` (`nix-shell --pure -p pympress` caused even more issues, but that's likely inability to connect to X).
-
-I'm fine closing this out if it's working for others; I'm no stranger to my setup being the cause of issues than the package itself.
+But this is nixpkgs running on lnl7/nix Docker image, not NixOS.
