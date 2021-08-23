@@ -1,71 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aws-sam-translator: enable tests
-Date: Mon, 23 Aug 2021 12:04:46 +0000
-Message-ID: <135399.c903702869@nixpkgs.nixlore.dev>
-In-Reply-To: <135399@nixpkgs.nixlore.dev>
-References: <135399@nixpkgs.nixlore.dev>
+Subject: Python mutf8
+Date: Mon, 23 Aug 2021 12:10:08 +0000
+Message-ID: <135440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135399#issuecomment-903702869
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135440
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  8 packages marked as broken and skipped:
+A project to process MUTF-8 encoded strings. MUTF-8 is a modification of UTF-8 that allows using Unicode characters, while still being able to manipulate strings as a C-style NULL terminated string.
 
-- python38Packages.pathy
-- python38Packages.spacy
-- python38Packages.spacy-transformers
-- python38Packages.textacy
-- python39Packages.pathy
-- python39Packages.spacy
-- python39Packages.spacy-transformers
-- python39Packages.textacy
+https://en.wikipedia.org/wiki/UTF-8#Modified_UTF-8
 
-  42 packages built:
+This format is used in Java class files:
 
-- aws-sam-cli
-- buildbot (python39Packages.buildbot)
-- buildbot-full (python39Packages.buildbot-full)
-- buildbot-ui (python39Packages.buildbot-ui)
-- python38Packages.aws-sam-translator
-- python38Packages.buildbot
-- python38Packages.buildbot-full
-- python38Packages.buildbot-ui
-- python38Packages.celery
-- python38Packages.cfn-lint
-- python38Packages.django-raster
-- python38Packages.djmail
-- python38Packages.flower
-- python38Packages.gensim
-- python38Packages.moto
-- python38Packages.slack-sdk
-- python38Packages.smart-open
-- python38Packages.tensorboardx
-- python39Packages.aws-sam-translator
-- python39Packages.celery
-- python39Packages.cfn-lint
-- python39Packages.django-raster
-- python39Packages.djmail
-- python39Packages.flower
-- python39Packages.gensim
-- python39Packages.moto
-- python39Packages.slack-sdk
-- python39Packages.smart-open
-- python39Packages.tensorboardx
-- snakemake
-- sourcehut.buildsrht
-- sourcehut.coresrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
-- tts
+https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-4.html#jvms-4.4.7
+
+as well as Android Dalvik: https://source.android.com/devices/tech/dalvik/dex-format#mutf-8
+
+**Metadata**
+
+* homepage URL: https://github.com/TkTech/mutf8
+* source URL: https://github.com/TkTech/mutf8
+* license: MIT
+* platforms: Linux, Python
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/135440
