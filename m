@@ -1,47 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.immutabledict: 2.1.0 -> 2.2.0
-Date: Mon, 23 Aug 2021 22:18:19 +0000
-Message-ID: <135477.patch.6914f2a36349@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.pykka: fix build, tests and refactor
+Date: Mon, 23 Aug 2021 22:18:20 +0000
+Message-ID: <135477.patch.ebe4ea3be238@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/6914f2a363492bdeaca570698daea82f77ee7baa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/ebe4ea3be238597bc974b98014b13d7048c3bf15
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tests were not available in the PyPi package anymore.
 ---
- .../python-modules/immutabledict/default.nix           | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../python-modules/pykka/default.nix          | 32 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/immutabledict/default.nix b/pkgs/development/python-modules/immutabledict/default.nix
-index 54fef8720ca5..b45b852f85fc 100644
---- a/pkgs/development/python-modules/immutabledict/default.nix
-+++ b/pkgs/development/python-modules/immutabledict/default.nix
-@@ -7,22 +7,16 @@
+diff --git a/pkgs/development/python-modules/pykka/default.nix b/pkgs/development/python-modules/pykka/default.nix
+index f219375f93ef..dfd84fe066d0 100644
+--- a/pkgs/development/python-modules/pykka/default.nix
++++ b/pkgs/development/python-modules/pykka/default.nix
+@@ -1,21 +1,39 @@
+-{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, pytest-mock }:
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, poetry-core
++, pytestCheckHook
++, pytest-mock
++}:
  
  buildPythonPackage rec {
-   pname = "immutabledict";
--  version = "2.1.0";
-+  version = "2.2.0";
-   format = "pyproject";
+-  pname = "Pykka";
++  pname = "pykka";
+   version = "3.0.1";
++  format = "pyproject";
++  disabled = pythonOlder "3.6.1";
  
-   src = fetchFromGitHub {
-     owner = "corenting";
-     repo = "immutabledict";
-     rev = "v${version}";
--    sha256 = "1n71154nfb6vr41iv00xcwkxmwnn1vwzbr3s23bjvlhvmnjb48a8";
-+    sha256 = "sha256-Jf7ad3ImPfEvCBrUZ1NVXMCBqwLmd0hwpKfe9rVsehc=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "da59f77bc6a70e01996259da806d09b0dbc00dabe874ca9558fd5eb1698709c9";
++  src = fetchFromGitHub {
++    owner = "jodal";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1h3brgm8y4a9s991y0drkp0vvmxix9f2b49f9w6ibhkhr37gc0lh";
    };
  
--  # https://github.com/corenting/immutabledict/issues/56
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "poetry.masonry.api" "poetry.core.masonry.api"
--  '';
--
-   nativeBuildInputs = [
-     poetry-core
-   ];
+-  checkInputs = [ pytestCheckHook pytest-mock ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    pytest-mock
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://www.pykka.org/";
+     description = "A Python implementation of the actor model";
+     changelog = "https://github.com/jodal/pykka/blob/v${version}/docs/changes.rst";
+-    maintainers = [ maintainers.marsam ];
++    maintainers = with maintainers; [ marsam ];
+     license = licenses.asl20;
+   };
+ }
