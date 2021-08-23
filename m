@@ -1,22 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lucenepp: 3.0.7 -> 3.0.8
-Date: Mon, 23 Aug 2021 09:45:05 +0000
-Message-ID: <134481.c903610516@nixpkgs.nixlore.dev>
-In-Reply-To: <134481@nixpkgs.nixlore.dev>
-References: <134481@nixpkgs.nixlore.dev>
+Date: Mon, 23 Aug 2021 10:42:51 +0000
+Message-ID: <134481.rc693860971@nixpkgs.nixlore.dev>
+In-Reply-To: <134481.rc693785107@nixpkgs.nixlore.dev>
+References: <134481@nixpkgs.nixlore.dev> <134481.rc693785107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134481#issuecomment-903610516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134481#discussion_r693860971
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/development/libraries/lucene++/default.nix b/pkgs/development/libraries/lucene++/default.nix
+> @@ -1,28 +1,36 @@
+> [...]
+>  
+> -  cmakeFlags = [ "-DGTEST_INCLUDE_DIR=${gtest}/include" ];
+> -  nativeBuildInputs = [ cmake ];
+> -  buildInputs = [ boost gtest ];
+> +  checkPhase= ''
+> +    runHook preCheck
+> +    LD_LIBRARY_PATH=$PWD/src/contrib:$PWD/src/core \
+> +            src/test/lucene++-tester
 
-Result of `nixpkgs-review pr 134481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> You mean like this ? :
 
-2 packages built:
-
-- lucenepp
-- poedit
+Yeah but that is only useful when using test target.
