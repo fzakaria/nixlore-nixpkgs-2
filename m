@@ -1,38 +1,101 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/48] haskellPackages.hpack-dhall: remove now unnecessary override
-Date: Mon, 23 Aug 2021 15:22:09 +0000
-Message-ID: <135453.patch.968a107addb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/48] haskell.compiler.*: make big-parallel
+Date: Mon, 23 Aug 2021 15:22:10 +0000
+Message-ID: <135453.patch.b4f66903e3d5@nixpkgs.nixlore.dev>
 In-Reply-To: <135453@nixpkgs.nixlore.dev>
 References: <135453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135453/commits/968a107addb40d5d19b1666b6542493776b24de9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135453/commits/b4f66903e3d55fd32061b790ad3080b0c963a5fb
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue was resolved upstream
+Compiling GHC on Hydra takes 3h or more (with -j2) whereas even on an
+outdated CPU GHC can be compiled in under an hour with -j4. To get a
+higher NIX_BUILD_CORES value at build time, we'll have to mark GHC
+big-parallel.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/development/compilers/ghc/8.10.6.nix | 4 ++++
+ pkgs/development/compilers/ghc/8.8.4.nix  | 4 ++++
+ pkgs/development/compilers/ghc/9.0.1.nix  | 4 ++++
+ pkgs/development/compilers/ghc/9.2.1.nix  | 4 ++++
+ pkgs/development/compilers/ghc/head.nix   | 4 ++++
+ 5 files changed, 20 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8f45269c3008..0f3d54cec6c9 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -120,14 +120,6 @@ self: super: {
-   # Jailbreak is necessary for QuickCheck dependency.
-   vector = doJailbreak (if pkgs.stdenv.isi686 then appendConfigureFlag super.vector "--ghc-options=-msse2" else super.vector);
+diff --git a/pkgs/development/compilers/ghc/8.10.6.nix b/pkgs/development/compilers/ghc/8.10.6.nix
+index 859c23a796b7..748116afb105 100644
+--- a/pkgs/development/compilers/ghc/8.10.6.nix
++++ b/pkgs/development/compilers/ghc/8.10.6.nix
+@@ -281,6 +281,10 @@ stdenv.mkDerivation (rec {
+     # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+     ++ lib.optional stdenv.targetPlatform.isMusl "pie";
  
--  # Test suite fails due golden tests checking text representation
--  # of normalized dhall expressions, and newer dhall versions format
--  # differently.
--  hpack-dhall =
--    if pkgs.lib.versionOlder "0.5.2" super.hpack-dhall.version
--    then throw "Drop dontCheck override for hpack-dhall > 0.5.2"
--    else dontCheck super.hpack-dhall;
--
-   inline-c-cpp = overrideCabal super.inline-c-cpp (drv: {
-     postPatch = (drv.postPatch or "") + ''
-       substituteInPlace inline-c-cpp.cabal --replace "-optc-std=c++11" ""
++  # big-parallel allows us to build with more than 2 cores on
++  # Hydra which already warrants a significant speedup
++  requiredSystemFeatures = [ "big-parallel" ];
++
+   postInstall = ''
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index 66862fca7318..bb47b1daee47 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -291,6 +291,10 @@ stdenv.mkDerivation (rec {
+     # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+     ++ lib.optional stdenv.targetPlatform.isMusl "pie";
+ 
++  # big-parallel allows us to build with more than 2 cores on
++  # Hydra which already warrants a significant speedup
++  requiredSystemFeatures = [ "big-parallel" ];
++
+   postInstall = ''
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+index bf94fc3c4d00..c2cc1358e821 100644
+--- a/pkgs/development/compilers/ghc/9.0.1.nix
++++ b/pkgs/development/compilers/ghc/9.0.1.nix
+@@ -268,6 +268,10 @@ stdenv.mkDerivation (rec {
+     # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+     ++ lib.optional stdenv.targetPlatform.isMusl "pie";
+ 
++  # big-parallel allows us to build with more than 2 cores on
++  # Hydra which already warrants a significant speedup
++  requiredSystemFeatures = [ "big-parallel" ];
++
+   postInstall = ''
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
+index c77fde7f06e9..46bacd5df1a8 100644
+--- a/pkgs/development/compilers/ghc/9.2.1.nix
++++ b/pkgs/development/compilers/ghc/9.2.1.nix
+@@ -268,6 +268,10 @@ stdenv.mkDerivation (rec {
+     # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+     ++ lib.optional stdenv.targetPlatform.isMusl "pie";
+ 
++  # big-parallel allows us to build with more than 2 cores on
++  # Hydra which already warrants a significant speedup
++  requiredSystemFeatures = [ "big-parallel" ];
++
+   postInstall = ''
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 6b7d7c21e491..6eefc067d6e8 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -285,6 +285,10 @@ stdenv.mkDerivation (rec {
+     # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
+     ++ lib.optional stdenv.targetPlatform.isMusl "pie";
+ 
++  # big-parallel allows us to build with more than 2 cores on
++  # Hydra which already warrants a significant speedup
++  requiredSystemFeatures = [ "big-parallel" ];
++
+   postInstall = ''
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
