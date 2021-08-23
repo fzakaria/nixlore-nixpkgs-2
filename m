@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-release: 0.16.3 -> 0.17.0, fix license
-Date: Mon, 23 Aug 2021 19:52:10 +0000
-Message-ID: <135457.merged.1629748330@nixpkgs.nixlore.dev>
-In-Reply-To: <135457@nixpkgs.nixlore.dev>
-References: <135457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pandas-datareader: 0.9.0 -> 0.10.0
+Date: Mon, 23 Aug 2021 19:52:12 +0000
+Message-ID: <135421.c904073567@nixpkgs.nixlore.dev>
+In-Reply-To: <135421@nixpkgs.nixlore.dev>
+References: <135421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135457
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135421#issuecomment-904073567
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c023f1bed5b39df5b1467c553aeba73d08e337e0.
+Result of `nixpkgs-review pr 135421` at da5e1cf9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pandas-datareader
+- python39Packages.pandas-datareader
+
+--------
+
+Result of `nixpkgs-review pr 135421` at da5e1cf9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pandas-datareader
+- python39Packages.pandas-datareader
