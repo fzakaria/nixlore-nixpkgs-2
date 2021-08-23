@@ -1,105 +1,41 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.editorconfig-nvim: init at 2021-08-18
-Date: Mon, 23 Aug 2021 22:55:45 +0000
-Message-ID: <135452.c904187873@nixpkgs.nixlore.dev>
-In-Reply-To: <135452@nixpkgs.nixlore.dev>
-References: <135452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.*: make big-parallel
+Date: Mon, 23 Aug 2021 23:03:41 +0000
+Message-ID: <135483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135452#issuecomment-904187873
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135483
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135452` at b86e9a8c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Compiling GHC on Hydra takes 3h or more (with -j2) whereas even on an
+outdated CPU GHC can be compiled in under an hour with -j4. To get a
+higher NIX_BUILD_CORES value at build time, we'll have to mark GHC
+big-parallel.
 
-  3 packages built successfully:
+We likely want to do this set rebuild on haskell-updates if there's nothing else on going on.
 
-- spacevim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzy-native-nvim
+###### Motivation for this change
 
-  2 suggestions:
+###### Things done
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
---------
-
-Result of `nixpkgs-review pr 135452` at b86e9a8c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  32 packages built successfully:
-
-- spacevim
-- tests.vim.test_vim_with_vim_nix
-- vimPlugins.Coqtail
-- vimPlugins.bufferline-nvim
-- vimPlugins.chadtree
-- vimPlugins.cmp-nvim-lsp
-- vimPlugins.coc-nvim
-- vimPlugins.dracula-vim
-- vimPlugins.editorconfig-nvim
-- vimPlugins.friendly-snippets
-- vimPlugins.gitsigns-nvim
-- vimPlugins.lightspeed-nvim
-- vimPlugins.luasnip
-- vimPlugins.ncm2-neosnippet
-- vimPlugins.neosnippet-vim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-gps
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-lspconfig
-- vimPlugins.sql-nvim
-- vimPlugins.symbols-outline-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.toggleterm-nvim
-- vimPlugins.vim-dadbod
-- vimPlugins.vim-fugitive
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135483
+base-commit: 968a107addb40d5d19b1666b6542493776b24de9
