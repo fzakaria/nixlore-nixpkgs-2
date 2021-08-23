@@ -1,25 +1,20 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't launch discord from rofi
-Date: Mon, 23 Aug 2021 18:45:11 +0000
-Message-ID: <124965.c904020549@nixpkgs.nixlore.dev>
-In-Reply-To: <124965@nixpkgs.nixlore.dev>
-References: <124965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
+Date: Mon, 23 Aug 2021 21:56:04 +0000
+Message-ID: <124556.c904160207@nixpkgs.nixlore.dev>
+In-Reply-To: <124556@nixpkgs.nixlore.dev>
+References: <124556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124965#issuecomment-904020549
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#issuecomment-904160207
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into this same issue on Ubuntu + nix (I can't run any gtk applications through rofi that have not been installed through nix).
-The problem for me is that rofi sets `$GDK_PIXBUF_MODULE_FILE` for all started programs instead of just the ones coming through nix. This makes other locally installed progams use the loaders.cache in nix-store instead of my system loaders.cache.
-My dirty fix is to use `overrideAttrs` to get a rofi derivation without gdk-pixbuf in buildInputs:
+@hrhino Thanks for the feedback!
+I've added `--add-flags`, `--prefix` and `--suffix` now, without impacting the resulting binary size too much. They were slightly more involved than the previous ones - but hopefully the generated code should still be relatively easy enough to read/understand.
 
-```nix
-pkgs.rofi.overrideAttrs (oldAttrs: rec {                                                                         
-  buildInputs = builtins.filter (x: x.pname != "gdk-pixbuf") oldAttrs.buildInputs;                                         
-} )
-```
+I turned on -Os (optimize for small size) to keep the binary size small as well.
 
-This removes `export GDK_PIXBUF_MODULE_FILE` from rofi wrapper and everything works again (for me).
+Although the compiler will automatically throw away functions that are not being used - the debug string won't - so in order to keep the debug string clean - I only include the C-functions used by --prefix and --suffix if they are actually used.
