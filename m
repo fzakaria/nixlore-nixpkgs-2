@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/formats: fix #133802
-Date: Mon, 23 Aug 2021 22:30:21 +0000
-Message-ID: <133807.rc694351579@nixpkgs.nixlore.dev>
+Date: Mon, 23 Aug 2021 22:37:00 +0000
+Message-ID: <133807.rc694354242@nixpkgs.nixlore.dev>
 In-Reply-To: <133807.rc689125386@nixpkgs.nixlore.dev>
 References: <133807@nixpkgs.nixlore.dev> <133807.rc689125386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133807#discussion_r694351579
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133807#discussion_r694354242
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >      let jsonSet = json {};
 >      in jsonSet // {
 
-By specification json is a subset of yaml. That way was right according to the specification. This PR is just to generate a YAMLish syntax. JSON as YAML works, software understand it but sometimes you want to generate dotfiles and its a bit harder to grasp what is going on compared to the documentation of the upstream software.
+And YAML as JSON does not work, so we should not inherit attributes from json unless we know that such attributes do not cause code that requires JSON to accept the YAML type. This is why inheriting from `json` is fragile.
