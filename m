@@ -1,39 +1,72 @@
-From: "dedsm" <dedsm@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Yubikey Luks encryption salt should be stored in the initramfs instead of a separate filesystem
-Date: Mon, 23 Aug 2021 18:15:50 +0000
-Message-ID: <135462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.zeroc-ice: 3.7.5 -> 3.7.6
+Date: Mon, 23 Aug 2021 18:25:58 +0000
+Message-ID: <135405.c904008513@nixpkgs.nixlore.dev>
+In-Reply-To: <135405@nixpkgs.nixlore.dev>
+References: <135405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135462
-X-GitHub-Login: dedsm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135405#issuecomment-904008513
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Right now the only option for storing the salt of the challenge for yubikey+luks encrypted devices is in another filesystem, I've been using the EFI partition for this and in less than a week of using NixOS I've been locked out of the system because of a corruption in the vfat partition due to (I think) hibernation.
+Result of `nixpkgs-review pr 135405` at ee1d9e12 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Coincidentally, the only file that gets corrupted is the one with the salt for the decryption of the device.
+  2 packages built successfully:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use the yubikey + luks encryption as described in the wiki https://nixos.wiki/wiki/Yubikey_based_Full_Disk_Encryption_(FDE)_on_NixOS
-2. damage (or change) the salt in the storage path
-3. reboot and suffer
+- python38Packages.zeroc-ice
+- python39Packages.zeroc-ice
 
-### Expected behavior
-If we can include the salt in the configuration.nix itself and use it to store it in the initrd instead of having to mount a filesystem in the boot process, we could skip this issue, with the bonus that everything could be handled inside nix files.
+  2 suggestions:
 
-An example of this working is how Archlinux handles it: https://github.com/agherzan/yubikey-full-disk-encryption
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-boot.initrd.luks
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/zeroc-ice/default.nix:17:0:
 ```
+   |
+17 |     description = "Comprehensive RPC framework with support for Python, C++, .NET, Java, JavaScript and more.";
+   | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/135462
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/zeroc-ice/default.nix:16:5:
+```
+   |
+16 |     license = licenses.gpl2;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 135405` at ee1d9e12 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.zeroc-ice
+- python39Packages.zeroc-ice
+
+  2 suggestions:
+
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/zeroc-ice/default.nix:17:0:
+```
+   |
+17 |     description = "Comprehensive RPC framework with support for Python, C++, .NET, Java, JavaScript and more.";
+   | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/zeroc-ice/default.nix:16:5:
+```
+   |
+16 |     license = licenses.gpl2;
+   |     ^
+```
