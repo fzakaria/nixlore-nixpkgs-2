@@ -1,15 +1,17 @@
-From: "johnjameswhitman" <johnjameswhitman@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.wlanInterfaces.<name>.mac sets wrong device
-Date: Sun, 22 Aug 2021 15:23:28 +0000
-Message-ID: <121398.c903285517@nixpkgs.nixlore.dev>
-In-Reply-To: <121398@nixpkgs.nixlore.dev>
-References: <121398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
+Date: Mon, 23 Aug 2021 12:03:53 +0000
+Message-ID: <121518.r736037947@nixpkgs.nixlore.dev>
+In-Reply-To: <121518@nixpkgs.nixlore.dev>
+References: <121518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121398#issuecomment-903285517
-X-GitHub-Login: johnjameswhitman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#pullrequestreview-736037947
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running into this issue again so will create a PR from the forked repo.
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
