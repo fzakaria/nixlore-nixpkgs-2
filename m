@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.xattr: init at 61.60.1
-Date: Sun, 22 Aug 2021 20:21:16 +0000
-Message-ID: <126079.closed.1629663676@nixpkgs.nixlore.dev>
-In-Reply-To: <126079@nixpkgs.nixlore.dev>
-References: <126079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: Auto-update: 26 new, 70 changed.
+Date: Mon, 23 Aug 2021 10:44:34 +0000
+Message-ID: <126412.closed.1629715474@nixpkgs.nixlore.dev>
+In-Reply-To: <126412@nixpkgs.nixlore.dev>
+References: <126412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126079
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126412
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
