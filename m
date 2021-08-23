@@ -1,19 +1,17 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keycloak service is broken in recent nixpkgs
-Date: Mon, 23 Aug 2021 10:36:37 +0000
-Message-ID: <135313.c903648653@nixpkgs.nixlore.dev>
-In-Reply-To: <135313@nixpkgs.nixlore.dev>
-References: <135313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghc: enable build on aarch64-darwin (aka Apple Silicon)
+Date: Mon, 23 Aug 2021 10:38:11 +0000
+Message-ID: <135345.c903649750@nixpkgs.nixlore.dev>
+In-Reply-To: <135345@nixpkgs.nixlore.dev>
+References: <135345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135313#issuecomment-903648653
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135345#issuecomment-903649750
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does indeed sound like the connection to the database was lost and it reverted to using the embedded one. I'll see if I can reproduce it and if the default module configuration has to be updated.
+> has mentioned to me that GHC doesn't like to be reverse bootstrapped
 
-Ahh, that sounds like a very plausible explanation for what's going on. When the service finally starts, it comes up with no obvious errors, but it's so verbose, I didn't notice whether it mentioned the database location.
-
-I'll take a look at the logs more carefully when I have a chance.
+We already bootstrap GHC 8.8.4 using GHC 8.10.2 for aarch64 and musl: https://github.com/NixOS/nixpkgs/blob/076b80d0859de5bbcb60e03b7fde14b726994b10/pkgs/top-level/haskell-packages.nix#L60-L70
