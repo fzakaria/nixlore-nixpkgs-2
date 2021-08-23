@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python3Packages.plotly: 5.2.2 -> 5.3.0
-Date: Mon, 23 Aug 2021 22:19:01 +0000
-Message-ID: <135477.patch.d89e0a4f77b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3Packages.prettytable: 2.1.0 -> 2.2.0
+Date: Mon, 23 Aug 2021 22:19:02 +0000
+Message-ID: <135477.patch.d91533198b73@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/d89e0a4f77b46a8fea435276a5124378c16b788d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/d91533198b733b9a4e3656003430f38f0e9d69ab
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plotly/default.nix | 4 ++--
+ pkgs/development/python-modules/prettytable/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index 8db9466e0fb2..4b849dd016b8 100644
---- a/pkgs/development/python-modules/plotly/default.nix
-+++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/prettytable/default.nix b/pkgs/development/python-modules/prettytable/default.nix
+index 23702f8e8cfb..5b3253b31b39 100644
+--- a/pkgs/development/python-modules/prettytable/default.nix
++++ b/pkgs/development/python-modules/prettytable/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "plotly";
--  version = "5.2.2";
-+  version = "5.3.0";
+   pname = "prettytable";
+-  version = "2.1.0";
++  version = "2.2.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "809f0674a7991daaf4f287964d617d24e9fa44463acd5a5352ebd874cfd98b07";
-+    sha256 = "b6dc306c56e7d5fa7d017718894099b27290b427abf4acad8e5b77fdc3bd32ec";
+-    sha256 = "5882ed9092b391bb8f6e91f59bcdbd748924ff556bb7c634089d5519be87baa0";
++    sha256 = "bd81678c108e6c73d4f1e47cd4283de301faaa6ff6220bcd1d4022038c56b416";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ setuptools-scm ];
