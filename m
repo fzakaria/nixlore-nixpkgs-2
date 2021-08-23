@@ -1,36 +1,52 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] python39Packages.google-cloud-core: 1.7.2 -> 2.0.0
-Date: Mon, 23 Aug 2021 11:19:36 +0000
-Message-ID: <135435.patch.fcb5dabb174f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] python39Packages.google-cloud-spanner: 3.7.0 -> 3.8.0
+Date: Mon, 23 Aug 2021 11:19:37 +0000
+Message-ID: <135435.patch.0683b38c3846@nixpkgs.nixlore.dev>
 In-Reply-To: <135435@nixpkgs.nixlore.dev>
 References: <135435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135435/commits/fcb5dabb174f9ad13a9611ca2ae13128459e5438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135435/commits/0683b38c384601220dd438e2c2d9b32779e0c495
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google-cloud-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/google-cloud-spanner/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-core/default.nix b/pkgs/development/python-modules/google-cloud-core/default.nix
-index b9edb4224d8c..a51ed3840207 100644
---- a/pkgs/development/python-modules/google-cloud-core/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-core/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+index 5f03a181183b..c6e1021f3430 100644
+--- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
++++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+@@ -14,11 +14,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-core";
--  version = "1.7.2";
-+  version = "2.0.0";
+   pname = "google-cloud-spanner";
+-  version = "3.7.0";
++  version = "3.8.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-sQMKrcuyrrTuUUdUJjUa+DwQckVrkY+4/bgGZsS7Y7U=";
-+    sha256 = "sha256-kO6ZZIzPnhGhZ4Gn/FjRPlj2YrQ5xzfUjCTvGGYsJwI=";
+-    sha256 = "sha256-4LGSB7KU+RGvjSQ/w1vXxa5fkfFT4C5omhk/LnGSUng=";
++    sha256 = "sha256-K8K0JjKHWojSVFnUr3GhJP4gflYTXH6V7Mywu4hTvRQ=";
    };
  
-   propagatedBuildInputs = [ google-api-core ];
+   propagatedBuildInputs = [
+@@ -43,8 +43,13 @@ buildPythonPackage rec {
+ 
+   disabledTestPaths = [
+     # Requires credentials
+-    "tests/system/test_system.py"
+-    "tests/system/test_system_dbapi.py"
++    "tests/system/test_backup_api.py"
++    "tests/system/test_database_api.py"
++    "tests/system/test_dbapi.py"
++    "tests/system/test_instance_api.py"
++    "tests/system/test_session_api.py"
++    "tests/system/test_streaming_chunking.py"
++    "tests/system/test_table_api.py"
+     "tests/unit/spanner_dbapi/test_connect.py"
+     "tests/unit/spanner_dbapi/test_connection.py"
+     "tests/unit/spanner_dbapi/test_cursor.py"
