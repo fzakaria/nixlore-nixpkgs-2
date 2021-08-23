@@ -1,39 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sx-go: init at 0.4.0
-Date: Mon, 23 Aug 2021 19:09:12 +0000
-Message-ID: <135465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sx-go: init at 0.4.0
+Date: Mon, 23 Aug 2021 19:09:13 +0000
+Message-ID: <135465.patch.094fbf06263d@nixpkgs.nixlore.dev>
+In-Reply-To: <135465@nixpkgs.nixlore.dev>
+References: <135465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135465/commits/094fbf06263d767e72d23a81e033f18b83ef2213
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Command-line network scanner
-
-https://github.com/v-byte-cpu/sx
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135465
-base-commit: c3df8057dad986bf7f3928de1b5233fadb52bb15
+ pkgs/tools/security/sx-go/default.nix | 35 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/security/sx-go/default.nix
+
+diff --git a/pkgs/tools/security/sx-go/default.nix b/pkgs/tools/security/sx-go/default.nix
+new file mode 100644
+index 000000000000..c9dbb6559857
+--- /dev/null
++++ b/pkgs/tools/security/sx-go/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, libpcap
++}:
++
++buildGoModule rec {
++  pname = "sx-go";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "v-byte-cpu";
++    repo = "sx";
++    rev = "v${version}";
++    sha256 = "0djpwy40wj5asky8a16i7a117816p8g94p5y0wkl74jp07cybmrl";
++  };
++
++  vendorSha256 = "0n1h9jch0zfafli8djjr6wkgfxxpnh4q873d5mr1xg8a25qhlifr";
++
++  buildInputs = [
++    libpcap
++  ];
++
++  postFixup = ''
++    # Rename binary to avoid conflict with sx
++    mv $out/bin/sx $out/bin/${pname}
++  '';
++
++  meta = with lib; {
++    description = "Command-line network scanner";
++    homepage = "https://github.com/v-byte-cpu/sx";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30db04579be1..ab2eb2f78d07 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -891,6 +891,8 @@ with pkgs;
+ 
+   redfang = callPackage ../tools/networking/redfang { };
+ 
++  sx-go = callPackage ../tools/security/sx-go { };
++
+   tfk8s = callPackage ../tools/misc/tfk8s { };
+ 
+   tnat64 = callPackage ../tools/networking/tnat64 { };
