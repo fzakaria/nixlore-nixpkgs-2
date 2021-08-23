@@ -1,31 +1,28 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sensu-go-agent: 6.2.7 -> 6.4.0
-Date: Mon, 23 Aug 2021 05:30:14 +0000
-Message-ID: <135281.c903456141@nixpkgs.nixlore.dev>
-In-Reply-To: <135281@nixpkgs.nixlore.dev>
-References: <135281@nixpkgs.nixlore.dev>
+Subject: Package Pantheon Tweaks
+Date: Mon, 23 Aug 2021 05:36:14 +0000
+Message-ID: <135376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135281#issuecomment-903456141
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135376
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135281` at fba25793 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+A system settings panel for the Pantheon Desktop that lets you easily and safely customise your desktop's appearance.
 
-  3 packages built successfully:
+Only useful with #130380 
 
-- sensu-go-agent
-- sensu-go-backend
-- sensu-go-cli
+cc @bobby285271 
 
---------
+**Metadata**
 
-Result of `nixpkgs-review pr 135281` at fba25793 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* homepage URL: https://github.com/pantheon-tweaks/pantheon-tweaks
+* source URL: https://github.com/pantheon-tweaks/pantheon-tweaks
+* license: GPL-3.0+ (Source https://github.com/pantheon-tweaks/pantheon-tweaks/blob/b49cd28968dace5d2dbab2da09a3685ee772c0e7/data/pantheon-tweaks.appdata.xml.in#L48 )
+* platforms: linux
 
-  3 packages built successfully:
-
-- sensu-go-agent
-- sensu-go-backend
-- sensu-go-cli
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/135376
