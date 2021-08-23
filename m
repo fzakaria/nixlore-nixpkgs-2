@@ -1,15 +1,34 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "EggBaconAndSpam" <EggBaconAndSpam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tt-rss-theme-feedly: 2.5.0 -> 2.8.2
-Date: Mon, 23 Aug 2021 13:35:10 +0000
-Message-ID: <135383.merged.1629725710@nixpkgs.nixlore.dev>
-In-Reply-To: <135383@nixpkgs.nixlore.dev>
-References: <135383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: 2.32-48 -> 2.32-54
+Date: Mon, 23 Aug 2021 13:47:24 +0000
+Message-ID: <135448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135383
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135448
+X-GitHub-Login: EggBaconAndSpam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a542dede725b05460e451cb51eb8d023bcffce2.
+###### Motivation for this change
+Includes fix for [CVE-2021-35942](https://nvd.nist.gov/vuln/detail/CVE-2021-35942). See https://github.com/NixOS/nixpkgs/issues/133956.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135448
+base-commit: 04e6f86cdaea02064a243ca2030d88cd3724f504
