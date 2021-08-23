@@ -1,70 +1,160 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.pykka: fix build, tests and refactor
-Date: Mon, 23 Aug 2021 22:18:20 +0000
-Message-ID: <135477.patch.ebe4ea3be238@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.ipykernel: add missing deps and split off tests
+Date: Mon, 23 Aug 2021 22:18:21 +0000
+Message-ID: <135477.patch.9e3b98531616@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/ebe4ea3be238597bc974b98014b13d7048c3bf15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/9e3b985316169038739ce85227ead27e828c0aea
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests were not available in the PyPi package anymore.
----
- .../python-modules/pykka/default.nix          | 32 +++++++++++++++----
- 1 file changed, 25 insertions(+), 7 deletions(-)
+The package now requires debugpy and the tests require ipyparallel.
 
-diff --git a/pkgs/development/python-modules/pykka/default.nix b/pkgs/development/python-modules/pykka/default.nix
-index f219375f93ef..dfd84fe066d0 100644
---- a/pkgs/development/python-modules/pykka/default.nix
-+++ b/pkgs/development/python-modules/pykka/default.nix
-@@ -1,21 +1,39 @@
--{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, pytest-mock }:
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, poetry-core
-+, pytestCheckHook
-+, pytest-mock
-+}:
+The latter causes an infinite recursion, which is why I split out the
+tests into `passthru.tests.pytest`. There is not dedicated tests output,
+because the tests require relative imports.
+---
+ .../python-modules/ipykernel/default.nix      | 47 +++++----------
+ .../python-modules/ipykernel/tests.nix        | 57 +++++++++++++++++++
+ 2 files changed, 72 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ipykernel/tests.nix
+
+diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
+index db87d371e3f2..a34af6eca28f 100644
+--- a/pkgs/development/python-modules/ipykernel/default.nix
++++ b/pkgs/development/python-modules/ipykernel/default.nix
+@@ -1,15 +1,14 @@
+ { lib
+ , stdenv
+ , buildPythonPackage
++, callPackage
+ , fetchPypi
+-, flaky
++, debugpy
+ , ipython
+ , jupyter_client
+-, traitlets
+ , tornado
++, traitlets
+ , pythonOlder
+-, pytestCheckHook
+-, nose
+ }:
  
  buildPythonPackage rec {
--  pname = "Pykka";
-+  pname = "pykka";
-   version = "3.0.1";
-+  format = "pyproject";
-+  disabled = pythonOlder "3.6.1";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "da59f77bc6a70e01996259da806d09b0dbc00dabe874ca9558fd5eb1698709c9";
-+  src = fetchFromGitHub {
-+    owner = "jodal";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1h3brgm8y4a9s991y0drkp0vvmxix9f2b49f9w6ibhkhr37gc0lh";
+@@ -21,36 +20,20 @@ buildPythonPackage rec {
+     sha256 = "4439459f171d77f35b7f7e72dace5d7c2dd10a5c9e2c22b173ad9048fbfe7656";
    };
  
--  checkInputs = [ pytestCheckHook pytest-mock ];
-+  nativeBuildInputs = [
-+    poetry-core
+-  propagatedBuildInputs = [ ipython jupyter_client traitlets tornado ];
+-
+-  checkInputs = [ pytestCheckHook nose flaky ];
+-  dontUseSetuptoolsCheck = true;
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-  disabledTests = lib.optionals stdenv.isDarwin ([
+-    # see https://github.com/NixOS/nixpkgs/issues/76197
+-    "test_subprocess_print"
+-    "test_subprocess_error"
+-    "test_ipython_start_kernel_no_userns"
++  propagatedBuildInputs = [
++    debugpy
++    ipython
++    jupyter_client
++    tornado
++    traitlets
 +  ];
+ 
+-    # https://github.com/ipython/ipykernel/issues/506
+-    "test_unc_paths"
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    # flaky test https://github.com/ipython/ipykernel/issues/485
+-    "test_shutdown"
++  # check in passthru.tests.pytest to escape infinite recursion with ipyparallel
++  doCheck = false;
+ 
+-    # test regression https://github.com/ipython/ipykernel/issues/486
+-    "test_sys_path_profile_dir"
+-    "test_save_history"
+-    "test_help_output"
+-    "test_write_kernel_spec"
+-    "test_ipython_start_kernel_userns"
+-    "ZMQDisplayPublisherTests"
+-  ]);
+-
+-  # Some of the tests use localhost networking.
+-  __darwinAllowLocalNetworking = true;
++  passthru.tests = {
++    pytest = callPackage ./tests.nix { };
++  };
+ 
+   meta = {
+     description = "IPython Kernel for Jupyter";
+diff --git a/pkgs/development/python-modules/ipykernel/tests.nix b/pkgs/development/python-modules/ipykernel/tests.nix
+new file mode 100644
+index 000000000000..9375dbc2bfdc
+--- /dev/null
++++ b/pkgs/development/python-modules/ipykernel/tests.nix
+@@ -0,0 +1,57 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, pythonOlder
++, flaky
++, ipykernel
++, ipyparallel
++, nose
++, pytestCheckHook
++
++}:
++
++buildPythonPackage rec {
++  pname = "ipykernel-tests";
++  inherit (ipykernel) version;
++
++  src = ipykernel.src;
++
++  dontBuild = true;
++  dontInstall = true;
 +
 +  checkInputs = [
++    flaky
++    ipykernel
++    ipyparallel
++    nose
 +    pytestCheckHook
-+    pytest-mock
 +  ];
- 
-   meta = with lib; {
-     homepage = "https://www.pykka.org/";
-     description = "A Python implementation of the actor model";
-     changelog = "https://github.com/jodal/pykka/blob/v${version}/docs/changes.rst";
--    maintainers = [ maintainers.marsam ];
-+    maintainers = with maintainers; [ marsam ];
-     license = licenses.asl20;
-   };
- }
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  disabledTests = lib.optionals stdenv.isDarwin ([
++    # see https://github.com/NixOS/nixpkgs/issues/76197
++    "test_subprocess_print"
++    "test_subprocess_error"
++    "test_ipython_start_kernel_no_userns"
++
++    # https://github.com/ipython/ipykernel/issues/506
++    "test_unc_paths"
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    # flaky test https://github.com/ipython/ipykernel/issues/485
++    "test_shutdown"
++
++    # test regression https://github.com/ipython/ipykernel/issues/486
++    "test_sys_path_profile_dir"
++    "test_save_history"
++    "test_help_output"
++    "test_write_kernel_spec"
++    "test_ipython_start_kernel_userns"
++    "ZMQDisplayPublisherTests"
++  ]);
++
++  # Some of the tests use localhost networking.
++  __darwinAllowLocalNetworking = true;
++}
