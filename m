@@ -1,50 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.requests: restore python2 compatibility
-Date: Mon, 23 Aug 2021 22:17:32 +0000
-Message-ID: <135477.patch.2a7260989f34@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.pytest_4: relax pluggy constraints
+Date: Mon, 23 Aug 2021 22:17:33 +0000
+Message-ID: <135477.patch.26f55ce2b756@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/2a7260989f343573cc6c29815d4ed6cb6fe6d195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/26f55ce2b756bfb6a8c3c53bb984e5ff9ea64ee4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Following 7e27631e46c8121e5b906083e1de74ec53de2730
 ---
- pkgs/development/python-modules/requests/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/pytest/4.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-index 8b5514f63936..4dfd4fd623d4 100644
---- a/pkgs/development/python-modules/requests/default.nix
-+++ b/pkgs/development/python-modules/requests/default.nix
-@@ -1,4 +1,6 @@
- { lib
-+, brotli
-+, brotlicffi
- , buildPythonPackage
- , certifi
- , chardet
-@@ -9,6 +11,8 @@
- , pytestCheckHook
- , urllib3
- , isPy27
-+, isPy3k
-+, trustme
- }:
+diff --git a/pkgs/development/python-modules/pytest/4.nix b/pkgs/development/python-modules/pytest/4.nix
+index c764b55d1f10..fd6d3507afb8 100644
+--- a/pkgs/development/python-modules/pytest/4.nix
++++ b/pkgs/development/python-modules/pytest/4.nix
+@@ -11,6 +11,11 @@ buildPythonPackage rec {
+     sha256 = "50fa82392f2120cc3ec2ca0a75ee615be4c479e66669789771f1758332be4353";
+   };
  
- buildPythonPackage rec {
-@@ -32,6 +36,11 @@ buildPythonPackage rec {
-     chardet
-     idna
-     urllib3
-+  ] ++ lib.optionals (isPy3k) [
-+    brotlicffi
-+    charset-normalizer
-+  ] ++ lib.optionals (isPy27) [
-+    brotli
-   ];
- 
-   checkInputs = [
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "pluggy>=0.12,<1.0" "pluggy>=0.12,<2.0"
++  '';
++
+   checkInputs = [ hypothesis mock ];
+   buildInputs = [ setuptools-scm ];
+   propagatedBuildInputs = [ attrs py setuptools six pluggy more-itertools atomicwrites wcwidth packaging ]
