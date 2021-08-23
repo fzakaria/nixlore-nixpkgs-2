@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
-Date: Mon, 23 Aug 2021 14:49:20 +0000
-Message-ID: <133431.c903842961@nixpkgs.nixlore.dev>
-In-Reply-To: <133431@nixpkgs.nixlore.dev>
-References: <133431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ossutil: init at 1.7.6
+Date: Mon, 23 Aug 2021 15:26:26 +0000
+Message-ID: <133413.rc694075898@nixpkgs.nixlore.dev>
+In-Reply-To: <133413.rc686872538@nixpkgs.nixlore.dev>
+References: <133413@nixpkgs.nixlore.dev> <133413.rc686872538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-903842961
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133413#discussion_r694075898
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick look: the bootstrapping change is OK-ish, I think.  The rest seems good.
+> diff --git a/pkgs/tools/admin/ossutil/default.nix b/pkgs/tools/admin/ossutil/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  # this patch is required to add go mods to fetch dependencies
+> +  patches = [
+> +    (
+> +      fetchpatch {
+> +        url = "https://github.com/aliyun/ossutil/commit/64067e979fb24ffb198a0c4eca718e81b63f514e.patch";
+> +        sha256 = "2pn0BcbNNL+iMema54LRpG/ca5kyDugLIZQ/TMhYG/8=";
+> +      }
+> +    )
 
-I'm not sure why diffutils update was included.  Nit: `2.33-master.patch.gz` should be deleted.
+Sounds good, I've updated it!
