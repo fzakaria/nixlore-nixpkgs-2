@@ -1,12 +1,12 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] xxkb: explicitly set LIBDIR and CONFDIR
-Date: Mon, 23 Aug 2021 08:35:41 +0000
-Message-ID: <135414.patch.1333bd9ac04f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] xcruiser: explicitly set LIBDIR and CONFDIR
+Date: Mon, 23 Aug 2021 08:35:42 +0000
+Message-ID: <135414.patch.bace74bbf8e9@nixpkgs.nixlore.dev>
 In-Reply-To: <135414@nixpkgs.nixlore.dev>
 References: <135414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135414/commits/1333bd9ac04fa4be2050b356bd2906a882b716ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135414/commits/bace74bbf8e9bac15802c5382d7e46fd26be72ba
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +18,23 @@ to set `LIBDIR` and `CONFDIR` away from incorrectly embedded
 
 Issue: https://github.com/NixOS/nixpkgs/issues/135337
 ---
- pkgs/applications/misc/xxkb/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/misc/xcruiser/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/xxkb/default.nix b/pkgs/applications/misc/xxkb/default.nix
-index 7a0111785c14..b579579195f6 100644
---- a/pkgs/applications/misc/xxkb/default.nix
-+++ b/pkgs/applications/misc/xxkb/default.nix
-@@ -24,7 +24,9 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/misc/xcruiser/default.nix b/pkgs/applications/misc/xcruiser/default.nix
+index 2e4771563a04..db7fe260b924 100644
+--- a/pkgs/applications/misc/xcruiser/default.nix
++++ b/pkgs/applications/misc/xcruiser/default.nix
+@@ -12,8 +12,10 @@ stdenv.mkDerivation {
+   buildInputs = [ libXt libXaw libXpm libXext ];
  
    makeFlags = [
-     "BINDIR=${placeholder "out"}/bin"
+-    "BINDIR=$(out)/bin"
+-    "XAPPLOADDIR=$(out)/etc/X11/app-defaults"
++    "BINDIR=${placeholder "out"}/bin"
 +    "CONFDIR=${placeholder "out"}/etc/X11"
-     "PIXMAPDIR=${placeholder "out"}/share/xxkb"
 +    "LIBDIR=${placeholder "out"}/lib/X11"
-     "XAPPLOADDIR=${placeholder "out"}/etc/X11/app-defaults"
-     "MANDIR=${placeholder "man"}/share/man"
++    "XAPPLOADDIR=${placeholder "out"}/etc/X11/app-defaults"
    ];
+ 
+   meta = with lib; {
