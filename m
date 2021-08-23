@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tt-rss-theme-feedly: 2.5.0 -> 2.8.2
-Date: Mon, 23 Aug 2021 06:11:32 +0000
-Message-ID: <135383.patch.e75485b96348@nixpkgs.nixlore.dev>
-In-Reply-To: <135383@nixpkgs.nixlore.dev>
-References: <135383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-box: 5.4.0 -> 5.4.1
+Date: Mon, 23 Aug 2021 06:12:16 +0000
+Message-ID: <135384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135383/commits/e75485b96348298791b8b327ad7643a7c9a0e043
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135384
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tt-rss/theme-feedly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 5.4.1
 
-diff --git a/pkgs/servers/tt-rss/theme-feedly/default.nix b/pkgs/servers/tt-rss/theme-feedly/default.nix
-index f6882611a25b..ac0642261bfd 100644
---- a/pkgs/servers/tt-rss/theme-feedly/default.nix
-+++ b/pkgs/servers/tt-rss/theme-feedly/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tt-rss-theme-feedly";
--  version = "2.5.0";
-+  version = "2.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "levito";
-     repo = "tt-rss-feedly-theme";
-     rev = "v${version}";
--    sha256 = "sha256-wZ6Q4cxvJKot1TWE8tOVZeaaeBSXghmkYkOK9GjAnEM=";
-+    sha256 = "sha256-OQclPtQkz5oOZuYzrdfekTUX1J111HtwuxAvWC4h9YI=";
-   };
- 
-   dontBuild = true;
+Change log: https://github.com/cdgriffith/Box/releases/tag/5.4.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135384
+base-commit: da1d0c8056856b456d823ae472989b40ba3d9e92
