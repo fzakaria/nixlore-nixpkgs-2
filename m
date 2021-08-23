@@ -1,17 +1,21 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghc: enable build on aarch64-darwin (aka Apple Silicon)
-Date: Mon, 23 Aug 2021 10:38:11 +0000
-Message-ID: <135345.c903649750@nixpkgs.nixlore.dev>
-In-Reply-To: <135345@nixpkgs.nixlore.dev>
-References: <135345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canon-cups-ufr2: update url
+Date: Mon, 23 Aug 2021 10:40:55 +0000
+Message-ID: <135142.c903651497@nixpkgs.nixlore.dev>
+In-Reply-To: <135142@nixpkgs.nixlore.dev>
+References: <135142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135345#issuecomment-903649750
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135142#issuecomment-903651497
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> has mentioned to me that GHC doesn't like to be reverse bootstrapped
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-We already bootstrap GHC 8.8.4 using GHC 8.10.2 for aarch64 and musl: https://github.com/NixOS/nixpkgs/blob/076b80d0859de5bbcb60e03b7fde14b726994b10/pkgs/top-level/haskell-packages.nix#L60-L70
+Result of `nixpkgs-review pr 135142` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- canon-cups-ufr2
