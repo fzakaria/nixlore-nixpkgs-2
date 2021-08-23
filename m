@@ -1,74 +1,103 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.django-ipware: 3.0.7 -> 4.0.0
-Date: Mon, 23 Aug 2021 09:32:43 +0000
-Message-ID: <135338.c903601829@nixpkgs.nixlore.dev>
-In-Reply-To: <135338@nixpkgs.nixlore.dev>
-References: <135338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: enable libgomp for musl targets
+Date: Mon, 23 Aug 2021 09:42:57 +0000
+Message-ID: <135360.c903609031@nixpkgs.nixlore.dev>
+In-Reply-To: <135360@nixpkgs.nixlore.dev>
+References: <135360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135338#issuecomment-903601829
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135360#issuecomment-903609031
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135338` at c3d7b5cf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-  2 packages built successfully:
+Result of `nixpkgs-review pr 135360` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- python38Packages.django-ipware
-- python39Packages.django-ipware
+1 package marked as broken and skipped:
 
-  2 suggestions:
+- ovftool
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+3 packages blacklisted:
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+- tests.nixos-functions.nixos-test
+- tests.nixos-functions.nixosTest-test
+- tests.trivial
 
-Near pkgs/development/python-modules/django-ipware/default.nix:8:0:
-```
-  |
-8 |     description = "A Django application to retrieve user's IP address";
-  | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+  1 package failed to build and are new build failure:
 
-Package does not have a maintainer. Consider adding yourself?
+- nixos-install-tools: log was empty
 
-Near pkgs/development/python-modules/django-ipware/default.nix:7:3:
-```
-  |
-7 |   meta = {
-  |   ^
-```
---------
+69 packages built:
 
-Result of `nixpkgs-review pr 135338` at c3d7b5cf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.django-ipware
-- python39Packages.django-ipware
-
-  2 suggestions:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/django-ipware/default.nix:8:0:
-```
-  |
-8 |     description = "A Django application to retrieve user's IP address";
-  | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/django-ipware/default.nix:7:3:
-```
-  |
-7 |   meta = {
-  |   ^
-```
+- bundix
+- busybox-sandbox-shell
+- cabal2nix
+- cachix
+- common-updater-scripts
+- crate2nix
+- crystal2nix
+- dep2nix
+- dydisnix
+- fusionInventory
+- go2nix
+- haskellPackages.cabal2nix-unstable
+- haskellPackages.cachix
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-cnix-expr
+- haskellPackages.hercules-ci-cnix-store
+- haskellPackages.nix-paths
+- haskellPackages.nvfetcher
+- haskellPackages.update-nix-fetchgit
+- hercules-ci-agent
+- hubstaff
+- hydra-unstable
+- libnixxml
+- lispPackages.quicklisp-to-nix
+- lispPackages.quicklisp-to-nix-system-info
+- nix (nixStable)
+- nix-bundle
+- nix-direnv
+- nix-doc
+- nix-du
+- nix-index
+- nix-pin
+- nix-plugins
+- nix-prefetch
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-serve
+- nix-simple-deploy
+- nix-template
+- nix-update
+- nix-update-source
+- nixStatic
+- nixUnstable
+- nixos-generators
+- nixos-option
+- nixos-rebuild
+- nixos-shell
+- nixpkgs-review
+- nixui
+- nvfetcher
+- pkgsStatic.stdenv
+- python38Packages.nassl
+- python38Packages.nix-kernel
+- python38Packages.nixpkgs
+- python38Packages.pythonix
+- python38Packages.sslyze
+- python39Packages.nassl
+- python39Packages.nix-kernel
+- python39Packages.nixpkgs
+- python39Packages.pythonix
+- sslyze (python39Packages.sslyze)
+- update-nix-fetchgit
+- vgo2nix
+- vulnix
