@@ -1,102 +1,64 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] python39Packages.tensorflow-tensorboard: 2.4.0 -> 2.6.0
-Date: Mon, 23 Aug 2021 11:19:44 +0000
-Message-ID: <135435.patch.9084979fc34c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] python39Packages.tesnorboard-data-server: init at 0.6.1
+Date: Mon, 23 Aug 2021 11:19:45 +0000
+Message-ID: <135435.patch.3b7677852aab@nixpkgs.nixlore.dev>
 In-Reply-To: <135435@nixpkgs.nixlore.dev>
 References: <135435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135435/commits/9084979fc34c662707086469c4be6f820dce93a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135435/commits/3b7677852aab327a56b4e050915ddefbbe262a1b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tensorflow-tensorboard/default.nix        | 42 ++++++++++++++-----
- 1 file changed, 32 insertions(+), 10 deletions(-)
+ .../tensorboard-data-server/default.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tensorboard-data-server/default.nix
 
-diff --git a/pkgs/development/python-modules/tensorflow-tensorboard/default.nix b/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
-index 031254205066..123c339fea48 100644
---- a/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
-@@ -1,4 +1,7 @@
--{ lib, fetchPypi, buildPythonPackage, isPy3k
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, pythonOlder
- , numpy
- , wheel
- , werkzeug
-@@ -7,6 +10,8 @@
- , markdown
- , absl-py
- , google-auth-oauthlib
-+, setuptools
-+, tensorboard-data-server
- , tensorboard-plugin-wit
- , tensorboard-plugin-profile
- }:
-@@ -17,27 +22,44 @@
- 
- buildPythonPackage rec {
-   pname = "tensorflow-tensorboard";
--  version = "2.4.0";
-+  version = "2.6.0";
-   format = "wheel";
--  disabled = !isPy3k;
+diff --git a/pkgs/development/python-modules/tensorboard-data-server/default.nix b/pkgs/development/python-modules/tensorboard-data-server/default.nix
+new file mode 100644
+index 000000000000..74f53d7c6763
+--- /dev/null
++++ b/pkgs/development/python-modules/tensorboard-data-server/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, fetchPypi, pythonOlder }:
++
++buildPythonPackage rec {
++  pname = "tensorboard-data-server";
++  version = "0.6.1";
++  format = "wheel";
 +  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     pname = "tensorboard";
-     inherit version format;
++
++  src = fetchPypi {
++    pname = "tensorboard_data_server";
++    inherit version format;
 +    dist = "py3";
-     python = "py3";
--    sha256 = "0f17h6i398n8maam0r3rssqvdqnqbwjyf96nnhf482anm1iwdq6d";
-+    sha256 = "sha256-99rEzftS0UyeP3RYXOKq+OYgNiCoZOUfr4SYiwn3u9s=";
-   };
++    python = "py3";
++    sha256 = "sha256-gJ/piHaC01wffR9U8PQPmLsfdxsUJltFPKBR4s5Y/Kc=";
++  };
++
++  pythonImportsCheck = [ "tensorboard_data_server" ];
++
++  meta = with lib; {
++    description = "Fast data loading for TensorBoard";
++    homepage = "https://github.com/tensorflow/tensorboard/tree/master/tensorboard/data/server";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ abbradar ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bc0389c3fcd4..05044196bf10 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8635,6 +8635,8 @@ in {
  
-+  postPatch = ''
-+    chmod u+rwx -R ./dist
-+    pushd dist
-+    wheel unpack --dest unpacked ./*.whl
-+    pushd unpacked/tensorboard-${version}
-+
-+    substituteInPlace tensorboard-${version}.dist-info/METADATA \
-+      --replace "google-auth (<2,>=1.6.3)" "google-auth (<3,>=1.6.3)"
-+
-+    popd
-+    wheel pack ./unpacked/tensorboard-${version}
-+    popd
-+  '';
-+
-   propagatedBuildInputs = [
--    numpy
--    werkzeug
--    protobuf
--    markdown
--    grpcio
-     absl-py
-+    grpcio
-     google-auth-oauthlib
-+    markdown
-+    numpy
-+    protobuf
-+    setuptools
-+    tensorboard-data-server
-     tensorboard-plugin-profile
-     tensorboard-plugin-wit
-+    werkzeug
-     # not declared in install_requires, but used at runtime
-     # https://github.com/NixOS/nixpkgs/issues/73840
-     wheel
-@@ -60,7 +82,7 @@ buildPythonPackage rec {
+   tenacity = callPackage ../development/python-modules/tenacity { };
  
-   meta = with lib; {
-     description = "TensorFlow's Visualization Toolkit";
--    homepage = "http://tensorflow.org";
-+    homepage = "https://www.tensorflow.org/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ abbradar ];
-   };
++  tensorboard-data-server = callPackage ../development/python-modules/tensorboard-data-server { };
++
+   tensorboard-plugin-profile = callPackage ../development/python-modules/tensorboard-plugin-profile { };
+ 
+   tensorboard-plugin-wit = callPackage ../development/python-modules/tensorboard-plugin-wit {};
