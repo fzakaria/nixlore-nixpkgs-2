@@ -1,71 +1,50 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pytools: 2021.2.7 -> 2021.2.8
-Date: Mon, 23 Aug 2021 19:24:47 +0000
-Message-ID: <135391.c904057345@nixpkgs.nixlore.dev>
-In-Reply-To: <135391@nixpkgs.nixlore.dev>
-References: <135391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unixODBC: Add additional URL
+Date: Mon, 23 Aug 2021 19:26:39 +0000
+Message-ID: <135467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135391#issuecomment-904057345
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135467
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135391` at 1bdde2bf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages marked as broken and skipped:
+I just ran into a build where the FTP server error'ed out. The HTTP link (taken from their homepage) worked.
+By now, the build works again, but it's probably worth adding another mirror just in case.
+```
+% curl "ftp://ftp.unixodbc.org/pub/unixODBC/unixODBC-2.3.9.tar.gz" --output ftp.tgz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 1636k  100 1636k    0     0  47608      0  0:00:35  0:00:35 --:--:-- 41007
+% curl "http://www.unixodbc.org/unixODBC-2.3.9.tar.gz" --output http.tgz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 1636k  100 1636k    0     0  51134      0  0:00:32  0:00:32 --:--:-- 33246
+% shasum < ftp.tgz 
+8787833ccfa6b7b6b14a391ae9cbefcff13fb753  -
+% shasum < http.tgz
+8787833ccfa6b7b6b14a391ae9cbefcff13fb753  -
+```
+###### Things done
 
-- python38Packages.pycuda
-- python39Packages.pycuda
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  16 packages failed to build:
-
-- python38Packages.cgen <https://gist.github.com/8e28cd2d308d6575186f2fdf24b1f137>
-- python38Packages.genpy <https://gist.github.com/549c0781dec98edd404dacb720cc9823>
-- python38Packages.loo-py <https://gist.github.com/6f5de354d0af3489b6ac51aee8aaa64f>
-- python38Packages.pymbolic <https://gist.github.com/df8740a2fbfb460c3567c5b353b7ecff>
-- python38Packages.pyopencl <https://gist.github.com/770c5a4bb5da5dea863f3b2711b0637a>
-- python38Packages.pytools <https://gist.github.com/e4683330c0a67e15aba345a4b1dbb304>
-- python38Packages.reikna <https://gist.github.com/97e3eedf58737ae0f5b1327491227c17>
-- python38Packages.sasmodels <https://gist.github.com/6984b32f405630bc7b4b23837b4e3955>
-- python39Packages.cgen <https://gist.github.com/7b316c316fcaaa3b03ad94e5596b2353>
-- python39Packages.genpy <https://gist.github.com/b43b5ba0b7251cf0eff21097e6b44f7b>
-- python39Packages.loo-py <https://gist.github.com/1c77eaa1c824107187b387ad58621f23>
-- python39Packages.pymbolic <https://gist.github.com/2abe9fd0da101686d2fd9708e998afbb>
-- python39Packages.pyopencl <https://gist.github.com/9aa797c8ae563ad6767cde46321feefc>
-- python39Packages.pytools <https://gist.github.com/8c143cc03523e6d5e3d9098a4835e022>
-- python39Packages.reikna <https://gist.github.com/8bc1c6fdca5b5766bd23aa4b78bc778d>
-- python39Packages.sasmodels <https://gist.github.com/77edb341c54bce17bbdf422339bff385>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 135391` at 1bdde2bf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages skipped due to time constraints:
-
-- python38Packages.pycuda
-- python39Packages.pycuda
-- xpraWithNvenc
-
-  16 packages built successfully:
-
-- python38Packages.cgen
-- python38Packages.genpy
-- python38Packages.loo-py
-- python38Packages.pymbolic
-- python38Packages.pyopencl
-- python38Packages.pytools
-- python38Packages.reikna
-- python38Packages.sasmodels
-- python39Packages.cgen
-- python39Packages.genpy
-- python39Packages.loo-py
-- python39Packages.pymbolic
-- python39Packages.pyopencl
-- python39Packages.pytools
-- python39Packages.reikna
-- python39Packages.sasmodels
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135467
+base-commit: c3df8057dad986bf7f3928de1b5233fadb52bb15
