@@ -1,40 +1,51 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musl-fts: use as fts library instead of netbsd.fts
-Date: Mon, 23 Aug 2021 00:12:05 +0000
-Message-ID: <135349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musl-fts: use as fts library instead of netbsd.fts
+Date: Mon, 23 Aug 2021 00:12:06 +0000
+Message-ID: <135349.patch.78ccec60922f@nixpkgs.nixlore.dev>
+In-Reply-To: <135349@nixpkgs.nixlore.dev>
+References: <135349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135349/commits/78ccec60922f96cd7cd9faeaae58657d0ca27d33
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-netbsd.fts currently does not cross compile (see https://github.com/NixOS/nixpkgs/issues/135332), so we switch to musl-fts until this is resolved. A number of other musl-focused distros use musl-fts for this purpose.
+netbsd.fts currently does not cross compile, so we switch to musl-fts
+until this is resolved.
+A number of other musl-focused distros use musl-fts for this purpose.
 
-Also add setup hook to musl-fts to add -lfts flag which is implicit on glibc, so it is a drop-in replacement.
-
-###### Motivation for this change
-
-fixes e.g. pkgsCross.muslpi.libselinux
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also add setup hook to musl-fts to add -lfts flag which is implicit on
+glibc, so it is a drop-in replacement.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135349
-base-commit: 9711fddc58b080ce3c57f4163b08921d36ba11d2
+ pkgs/os-specific/linux/musl-fts/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix             | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/musl-fts/default.nix b/pkgs/os-specific/linux/musl-fts/default.nix
+index cdb1cca47c6a..7318965eed7f 100644
+--- a/pkgs/os-specific/linux/musl-fts/default.nix
++++ b/pkgs/os-specific/linux/musl-fts/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  setupHook = ../../bsd/netbsd/fts-setup-hook.sh;
++
+   meta = with lib; {
+     homepage = "https://github.com/void-linux/musl-fts";
+     description = "An implementation of fts(3) for musl-libc";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9c67e1e90af0..26ff2c7862ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32713,7 +32713,7 @@ with pkgs;
+                       mount wall hostname more sysctl getconf
+                       getent locale killall xxd watch;
+ 
+-  fts = if stdenv.hostPlatform.isMusl then netbsd.fts else null;
++  fts = if stdenv.hostPlatform.isMusl then musl-fts else null;
+ 
+   bsdSetupHook = makeSetupHook {
+     name = "bsd-setup-hook";
