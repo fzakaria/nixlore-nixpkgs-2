@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 5.7.29123.0808 -> 5.7.31792.0820
-Date: Mon, 23 Aug 2021 07:59:29 +0000
-Message-ID: <135110.closed.1629705569@nixpkgs.nixlore.dev>
-In-Reply-To: <135110@nixpkgs.nixlore.dev>
-References: <135110@nixpkgs.nixlore.dev>
+Subject: Re: [staging] xorg.xorgcffiles: 1.0.6 -> 1.0.7 broke transfig
+Date: Mon, 23 Aug 2021 07:59:56 +0000
+Message-ID: <135337.c903532173@nixpkgs.nixlore.dev>
+In-Reply-To: <135337@nixpkgs.nixlore.dev>
+References: <135337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135337#issuecomment-903532173
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Confirmed by bisecting down to https://gitlab.freedesktop.org/xorg/util/cf/-/commit/d47131ed97ee491bb883c29ec0b106e8d5acfcd3 with this tiny local change:
+
+```diff
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -833,6 +833,8 @@ self: super:
+   });
+
+   xorgcffiles = super.xorgcffiles.overrideAttrs (attrs: {
++    src = /home/slyfox/dev/git/xorg-cf-files;
++
+     postInstall = lib.optionalString stdenv.isDarwin ''
+       substituteInPlace $out/lib/X11/config/darwin.cf --replace "/usr/bin/" ""
+     '';
+```
+
+I wonder why `LinuxDistribution == LinuxRedHat` matches for nixpkgs.
