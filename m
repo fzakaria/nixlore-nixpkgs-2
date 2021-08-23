@@ -1,35 +1,38 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/48] haskell.compiler.ghc921: bootstrap using ghc8102BinaryMinimal on arm
-Date: Mon, 23 Aug 2021 15:22:08 +0000
-Message-ID: <135453.patch.b83ae81600b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/48] haskellPackages.hpack-dhall: remove now unnecessary override
+Date: Mon, 23 Aug 2021 15:22:09 +0000
+Message-ID: <135453.patch.968a107addb4@nixpkgs.nixlore.dev>
 In-Reply-To: <135453@nixpkgs.nixlore.dev>
 References: <135453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135453/commits/b83ae81600b2a5c1705bbabc27757b2551c651e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135453/commits/968a107addb40d5d19b1666b6542493776b24de9
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Issue was resolved upstream
 ---
- pkgs/top-level/haskell-packages.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 4101990a73ee..49538a5efec8 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -94,7 +94,11 @@ in {
-       llvmPackages = pkgs.llvmPackages_10;
-     };
-     ghc921 = callPackage ../development/compilers/ghc/9.2.1.nix {
--      bootPkgs = packages.ghc8102Binary;
-+      # aarch64 ghc8102Binary exceeds max output size on hydra
-+      bootPkgs = if stdenv.isAarch64 || stdenv.isAarch32 then
-+          packages.ghc8102BinaryMinimal
-+        else
-+          packages.ghc8102Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_10;
-       llvmPackages = pkgs.llvmPackages_10;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8f45269c3008..0f3d54cec6c9 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -120,14 +120,6 @@ self: super: {
+   # Jailbreak is necessary for QuickCheck dependency.
+   vector = doJailbreak (if pkgs.stdenv.isi686 then appendConfigureFlag super.vector "--ghc-options=-msse2" else super.vector);
+ 
+-  # Test suite fails due golden tests checking text representation
+-  # of normalized dhall expressions, and newer dhall versions format
+-  # differently.
+-  hpack-dhall =
+-    if pkgs.lib.versionOlder "0.5.2" super.hpack-dhall.version
+-    then throw "Drop dontCheck override for hpack-dhall > 0.5.2"
+-    else dontCheck super.hpack-dhall;
+-
+   inline-c-cpp = overrideCabal super.inline-c-cpp (drv: {
+     postPatch = (drv.postPatch or "") + ''
+       substituteInPlace inline-c-cpp.cabal --replace "-optc-std=c++11" ""
