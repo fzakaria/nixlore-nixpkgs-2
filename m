@@ -1,39 +1,55 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python39Packages.Cython: 0.29.22 -> 0.29.24
-Date: Mon, 23 Aug 2021 22:17:40 +0000
-Message-ID: <135477.patch.feef2fca1680@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python39Packages.Cython: minor formatting cleanups
+Date: Mon, 23 Aug 2021 22:17:41 +0000
+Message-ID: <135477.patch.88b309b76f4f@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/feef2fca168068cafb0a32de846723dec952c1f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/88b309b76f4f892996f0a596d99ed42a026c5d70
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required to build numpy
-
-RuntimeError: Building NumPy requires Cython >= 0.29.24, found 0.29.22 at /nix/store/7qrl7hhzvbmd966b61w3n0dkamn863gn-python3.9-Cython-0.29.22/lib/python3.9/site-packages/Cython/init.py
 ---
- pkgs/development/python-modules/Cython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/Cython/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
-index dcede9506e32..7c27f370bd14 100644
+index 7c27f370bd14..e22037cbbb9f 100644
 --- a/pkgs/development/python-modules/Cython/default.nix
 +++ b/pkgs/development/python-modules/Cython/default.nix
-@@ -26,11 +26,11 @@ let
+@@ -12,8 +12,7 @@
+ }:
  
- in buildPythonPackage rec {
-   pname = "Cython";
--  version = "0.29.22";
-+  version = "0.29.24";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-32uDx6bR2WfqiaKQPkqTE3djSil0WWUuRVFzTEgZVAY=";
-+    sha256 = "sha256-zfBNB8NgCGDowuuq1Oj1KsP+shJFPBdkpJrAjIJ+hEM=";
-   };
- 
+ let
+-  excludedTests = []
+-    ++ [ "reimport_from_subinterpreter" ]
++  excludedTests = [ "reimport_from_subinterpreter" ]
+     # cython's testsuite is not working very well with libc++
+     # We are however optimistic about things outside of testsuite still working
+     ++ lib.optionals (stdenv.cc.isClang or false) [ "cpdef_extern_func" "libcpp_algo" ]
+@@ -36,9 +35,11 @@ in buildPythonPackage rec {
    nativeBuildInputs = [
+     pkg-config
+   ];
++
+   checkInputs = [
+     gdb numpy ncurses
+   ];
++
+   buildInputs = [ glibcLocales ];
+   LC_ALL = "en_US.UTF-8";
+ 
+@@ -71,9 +72,7 @@ in buildPythonPackage rec {
+   # https://github.com/cython/cython/issues/2785
+   # Temporary solution
+   doCheck = false;
+-
+-#   doCheck = !stdenv.isDarwin;
+-
++  # doCheck = !stdenv.isDarwin;
+ 
+   meta = {
+     description = "An optimising static compiler for both the Python programming language and the extended Cython programming language";
