@@ -1,19 +1,42 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghc: enable build on aarch64-darwin (aka Apple Silicon)
-Date: Mon, 23 Aug 2021 16:44:56 +0000
-Message-ID: <135345.c903939121@nixpkgs.nixlore.dev>
-In-Reply-To: <135345@nixpkgs.nixlore.dev>
-References: <135345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden: 1.27.1 -> 1.28.1
+Date: Mon, 23 Aug 2021 16:46:20 +0000
+Message-ID: <135067.c903940036@nixpkgs.nixlore.dev>
+In-Reply-To: <135067@nixpkgs.nixlore.dev>
+References: <135067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135345#issuecomment-903939121
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135067#issuecomment-903940036
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Will try to bootstrap with 8.10.6-binary.
+Result of `nixpkgs-review pr 135067` at 284802c2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hm, same issue, so it's not worth changing the PR from  8.10.5-binary to 8.10.6-binary and I am keeping as it is.
+  1 package built successfully:
 
-Somebody with better knowledge of GHC + aarch64-darwin and access to M1 needs to takeover this PR ...
+- bitwarden
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/security/bitwarden/default.nix:64:5:
+```
+   |
+64 |     installPhase = ''
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/security/bitwarden/default.nix:30:5:
+```
+   |
+30 |     license = licenses.gpl3;
+   |     ^
+```
