@@ -1,44 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unused: 0.2.2 -> 0.2.3
-Date: Mon, 23 Aug 2021 06:29:36 +0000
-Message-ID: <135389.patch.f28a7c499a41@nixpkgs.nixlore.dev>
-In-Reply-To: <135389@nixpkgs.nixlore.dev>
-References: <135389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 14.1.0 -> 14.2.0
+Date: Mon, 23 Aug 2021 06:32:38 +0000
+Message-ID: <135390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135389/commits/f28a7c499a41a5fb7d438b79b9db02ed8143f110
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135390
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/unused/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/unused/default.nix b/pkgs/development/tools/misc/unused/default.nix
-index ee89df5d8391..4c3872377142 100644
---- a/pkgs/development/tools/misc/unused/default.nix
-+++ b/pkgs/development/tools/misc/unused/default.nix
-@@ -1,18 +1,18 @@
- { lib, fetchFromGitHub, rustPlatform, cmake }:
- rustPlatform.buildRustPackage rec {
-   pname = "unused";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "unused-code";
-     repo = pname;
-     rev = version;
--    sha256 = "0igpf0y45rrdrwq8bznq0d5nnph0vijvn6fw96mqxhbffz0csbi9";
-+    sha256 = "sha256-1R50oCVvk+XJG4EhLusY1aY6RjWNeZvlIDS8PJXIA7o=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
--  cargoSha256 = "1fngn9mmvx7jw8305w465z0nf9acc2cdl7314p77c2rz25z6rlin";
-+  cargoSha256 = "sha256-PjCR+kHlgPWkTkhN0idotGmLSe/FaKkgI9AMEJtoRz8=";
- 
-   meta = with lib; {
-     description = "A tool to identify potentially unused code";
+https://gitlab.com/gitlab-org/gitlab-runner/blob/v14.2.0/CHANGELOG.md
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/cc @bachp @zimbatm @globin @dlouzan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135390
+base-commit: 2689bd2472f25285db834c474344b7a925941f53
