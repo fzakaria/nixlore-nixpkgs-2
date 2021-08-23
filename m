@@ -1,22 +1,27 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "p3psi-boo" <p3psi-boo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otpauth: 0.3.4 -> 0.3.5
-Date: Mon, 23 Aug 2021 18:26:20 +0000
-Message-ID: <135350.r736436360@nixpkgs.nixlore.dev>
-In-Reply-To: <135350@nixpkgs.nixlore.dev>
-References: <135350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clfswm: support custom package
+Date: Mon, 23 Aug 2021 18:29:08 +0000
+Message-ID: <135108.rc694210877@nixpkgs.nixlore.dev>
+In-Reply-To: <135108.rc694001545@nixpkgs.nixlore.dev>
+References: <135108@nixpkgs.nixlore.dev> <135108.rc694001545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135350#pullrequestreview-736436360
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135108#discussion_r694210877
+X-GitHub-Login: p3psi-boo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/x11/window-managers/clfswm.nix b/nixos/modules/services/x11/window-managers/clfswm.nix
+> @@ -8,17 +8,28 @@ in
+> [...]
+> -    services.xserver.windowManager.clfswm.enable = mkEnableOption "clfswm";
+> +    services.xserver.windowManager.clfswm = {
+> +      enable = mkEnableOption "clfswm";
+> +      package = mkOption {
+> +        type        = types.package;
+> +        default     = pkgs.lispPackages.clfswm;
+> +        defaultText = "pkgs.lispPackages.clfswm";
+> +        example     = "pkgs.lispPackages.clfswm";
 
-The resulting binary is working as expected. Built with `nix-build -A otpauth https://github.com/r-ryantm/nixpkgs/archive/e34d1a36a8cece3042c5288b02656d7342ca5266.tar.gz` under:
-
-- OpenSUSE Leap 15.3 - x86_64
-- Mac OS X 11.5.2 - x86_64 (with Rosetta)
-
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+Fixed it, thanks for the reminder. But it doesn't seem necessary, as it can be done with `overlay` (unless someone needs both versions).
