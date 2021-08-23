@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.plaid-python: 8.0.0 -> 8.1.0
-Date: Mon, 23 Aug 2021 22:19:00 +0000
-Message-ID: <135477.patch.98ec450fc88b@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.plotly: 5.2.2 -> 5.3.0
+Date: Mon, 23 Aug 2021 22:19:01 +0000
+Message-ID: <135477.patch.d89e0a4f77b4@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/98ec450fc88b220edf91314c1f061eb0091c44b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/d89e0a4f77b46a8fea435276a5124378c16b788d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plaid-python/default.nix | 4 ++--
+ pkgs/development/python-modules/plotly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
-index 72b507a470b4..b864dedecfe7 100644
---- a/pkgs/development/python-modules/plaid-python/default.nix
-+++ b/pkgs/development/python-modules/plaid-python/default.nix
-@@ -1,12 +1,12 @@
- { lib, buildPythonPackage, fetchPypi, requests, pytest }:
+diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
+index 8db9466e0fb2..4b849dd016b8 100644
+--- a/pkgs/development/python-modules/plotly/default.nix
++++ b/pkgs/development/python-modules/plotly/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
--  version = "8.0.0";
-+  version = "8.1.0";
-   pname = "plaid-python";
+   pname = "plotly";
+-  version = "5.2.2";
++  version = "5.3.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ce11a832e04889972809b257e0351e4cc70fd3b5d31de2b97cc9df732a3dcc9b";
-+    sha256 = "b1f7b5b58ba3c171bb795352119d54797c8c50877bc376d26cd756de2453e9fd";
+-    sha256 = "809f0674a7991daaf4f287964d617d24e9fa44463acd5a5352ebd874cfd98b07";
++    sha256 = "b6dc306c56e7d5fa7d017718894099b27290b427abf4acad8e5b77fdc3bd32ec";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [
