@@ -1,72 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.titlecase: 2.2.0 -> 2.3
-Date: Mon, 23 Aug 2021 17:21:21 +0000
-Message-ID: <135367.c903964909@nixpkgs.nixlore.dev>
-In-Reply-To: <135367@nixpkgs.nixlore.dev>
-References: <135367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynacl: fix cross compilation
+Date: Mon, 23 Aug 2021 17:30:00 +0000
+Message-ID: <135447.c903970621@nixpkgs.nixlore.dev>
+In-Reply-To: <135447@nixpkgs.nixlore.dev>
+References: <135447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135367#issuecomment-903964909
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135447#issuecomment-903970621
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135367` at a40d0232 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.titlecase
-- python39Packages.titlecase
-
-  2 suggestions:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/titlecase/default.nix:18:0:
-```
-   |
-18 |     description = "Python Port of John Gruber's titlecase.pl";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/titlecase/default.nix:16:3:
-```
-   |
-16 |   meta = {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 135367` at a40d0232 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.titlecase
-- python39Packages.titlecase
-
-  2 suggestions:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/titlecase/default.nix:18:0:
-```
-   |
-18 |     description = "Python Port of John Gruber's titlecase.pl";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/titlecase/default.nix:16:3:
-```
-   |
-16 |   meta = {
-   |   ^
-```
+I won't have time this week for doing a larger PR, but what are my options for doing a large scale PR? Find every mention and fix it manually? Find every wrong declaration and open a tracking issue, pinging the maintainers? Or can I fully automate it, including testing?
