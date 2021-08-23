@@ -1,35 +1,36 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Cargo-embed: fix darwin build
-Date: Mon, 23 Aug 2021 12:52:14 +0000
-Message-ID: <135445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-embed: nixpkgs-fmt
+Date: Mon, 23 Aug 2021 12:52:15 +0000
+Message-ID: <135445.patch.7401e26b9883@nixpkgs.nixlore.dev>
+In-Reply-To: <135445@nixpkgs.nixlore.dev>
+References: <135445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135445/commits/7401e26b98837860bc481aa4c516693bf9286a0c
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed this failure on hydra.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135445
-base-commit: 0cc3f644db3eff19a63131f3f360ffa2f42d8709
+ pkgs/development/tools/rust/cargo-embed/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-embed/default.nix b/pkgs/development/tools/rust/cargo-embed/default.nix
+index 72c67c55e4d9..8319da1ef268 100644
+--- a/pkgs/development/tools/rust/cargo-embed/default.nix
++++ b/pkgs/development/tools/rust/cargo-embed/default.nix
+@@ -1,6 +1,11 @@
+ { lib
+-, rustPlatform, fetchFromGitHub
+-, libusb1, libftdi1, pkg-config, rustfmt }:
++, rustPlatform
++, fetchFromGitHub
++, libusb1
++, libftdi1
++, pkg-config
++, rustfmt
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-embed";
