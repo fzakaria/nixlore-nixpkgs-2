@@ -1,34 +1,19 @@
-From: "Marc Seeger" <mseeger@fb.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unixODBC: Add additional URL
-Date: Mon, 23 Aug 2021 19:26:40 +0000
-Message-ID: <135467.patch.811af99f75f5@nixpkgs.nixlore.dev>
-In-Reply-To: <135467@nixpkgs.nixlore.dev>
-References: <135467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sx-go: init at 0.4.0
+Date: Mon, 23 Aug 2021 19:30:50 +0000
+Message-ID: <135465.c904060972@nixpkgs.nixlore.dev>
+In-Reply-To: <135465@nixpkgs.nixlore.dev>
+References: <135465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135467/commits/811af99f75f55097207020678d4dd0ec479040ca
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135465#issuecomment-904060972
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/unixODBC/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 135465` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/unixODBC/default.nix b/pkgs/development/libraries/unixODBC/default.nix
-index ef70f4b2c37f..2ab717782e51 100644
---- a/pkgs/development/libraries/unixODBC/default.nix
-+++ b/pkgs/development/libraries/unixODBC/default.nix
-@@ -5,7 +5,10 @@ stdenv.mkDerivation rec {
-   version = "2.3.9";
- 
-   src = fetchurl {
--    url = "ftp://ftp.unixodbc.org/pub/unixODBC/${pname}-${version}.tar.gz";
-+    urls = [
-+      "ftp://ftp.unixodbc.org/pub/unixODBC/${pname}-${version}.tar.gz"
-+      "http://www.unixodbc.org/${pname}-${version}.tar.gz"
-+    ];
-     sha256 = "sha256-UoM+rD1oHIsMmlpl8uvXRbOpZPII/HSPl35EAVoxsgc=";
-   };
- 
+  1 package built:
+
+- sx-go
