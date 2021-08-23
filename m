@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.google-cloud-bigquery-datatransfer: 3.3.1 -> 3.3.2
-Date: Mon, 23 Aug 2021 22:18:47 +0000
-Message-ID: <135477.patch.c08755eb0e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.google-cloud-testutils: 1.0.0 -> 1.1.0
+Date: Mon, 23 Aug 2021 22:18:48 +0000
+Message-ID: <135477.patch.5ef52dd2ade9@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/c08755eb0e3ba5db6628e8f2e4ff3390715065b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/5ef52dd2ade9c8cc16598df17c389c5478ca2c1f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-bigquery-datatransfer/default.nix            | 4 ++--
+ .../python-modules/google-cloud-testutils/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-index f6a62c544cf4..62956e1e46de 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-testutils/default.nix b/pkgs/development/python-modules/google-cloud-testutils/default.nix
+index 05a66406ce02..2c208511ee3f 100644
+--- a/pkgs/development/python-modules/google-cloud-testutils/default.nix
++++ b/pkgs/development/python-modules/google-cloud-testutils/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-bigquery-datatransfer";
--  version = "3.3.1";
-+  version = "3.3.2";
+   pname = "google-cloud-testutils";
+-  version = "1.0.0";
++  version = "1.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-oCktt8wAYKewz6Ga4mIGVy0IWonXTqQvaO5MT4MkHMY=";
-+    sha256 = "fcb71ebe5c5b232d24fe7d666b65709e4fc8db43263c8182e5ed8e5a52abefec";
+-    sha256 = "sha256-2RaRhRvgnmr/trjAE+RBlVO5AZ54YEFcoRwcPCKCTKs=";
++    sha256 = "3d79051b6ca170c2a4f159bf56ac3f66c1e5360486121e72c06fdaa3911154bf";
    };
  
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+   propagatedBuildInputs = [ click google-auth six ];
