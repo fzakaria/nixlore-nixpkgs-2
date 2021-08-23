@@ -1,60 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python2Packages.decorator: reinit at 4.4.2
-Date: Mon, 23 Aug 2021 22:18:15 +0000
-Message-ID: <135477.patch.c16fb103bae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] home-assistant: relax httpx, requests constraints
+Date: Mon, 23 Aug 2021 22:18:16 +0000
+Message-ID: <135477.patch.7d130e3fbd2a@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/c16fb103bae6f56428d44ff07720472e0bb4fb0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477/commits/7d130e3fbd2a0eb24d7e5bceb16428cf2283e38d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/decorator/4.nix            | 21 +++++++++++++++++++
- pkgs/top-level/python2-packages.nix           |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/decorator/4.nix
+ pkgs/servers/home-assistant/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/decorator/4.nix b/pkgs/development/python-modules/decorator/4.nix
-new file mode 100644
-index 000000000000..8e8fd28f0b54
---- /dev/null
-+++ b/pkgs/development/python-modules/decorator/4.nix
-@@ -0,0 +1,21 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "decorator";
-+  version = "4.4.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1rxzhk5zwiggk45hl53zydvy70lk654kg0nc1p54090p402jz9p3";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://pypi.python.org/pypi/decorator";
-+    description = "Better living through Python with decorators";
-+    license = lib.licenses.mit;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index de4e68c02475..57e6987e6703 100644
---- a/pkgs/top-level/python2-packages.nix
-+++ b/pkgs/top-level/python2-packages.nix
-@@ -82,6 +82,8 @@ with self; with super; {
- 
-   dateparser = callPackage ../development/python-modules/dateparser/0.x.nix { };
- 
-+  decorator = callPackage ../development/python-modules/decorator/4.nix { };
-+
-   deskcon = callPackage ../development/python-modules/deskcon { };
- 
-   django_evolution = callPackage ../development/python-modules/django_evolution { };
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 7bf04b65c723..3a9f7c7480d0 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -172,7 +172,9 @@ in with py.pkgs; buildPythonApplication rec {
+       --replace "awesomeversion==21.4.0" "awesomeversion" \
+       --replace "bcrypt==3.1.7" "bcrypt" \
+       --replace "cryptography==3.3.2" "cryptography" \
++      --replace "httpx==0.18.2" "httpx>=0.18.2" \
+       --replace "pip>=8.0.3,<20.3" "pip" \
++      --replace "requests==2.25.1" "requests>=2.25.1" \
+       --replace "ruamel.yaml==0.15.100" "ruamel.yaml"
+     substituteInPlace tests/test_config.py --replace '"/usr"' '"/build/media"'
+   '';
