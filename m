@@ -1,31 +1,22 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mirrors: get a second mirror for metalab
-Date: Mon, 23 Aug 2021 18:55:45 +0000
-Message-ID: <135464.patch.1825aae2788b@nixpkgs.nixlore.dev>
-In-Reply-To: <135464@nixpkgs.nixlore.dev>
-References: <135464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.envisage: 5.0.0 -> 6.0.1
+Date: Mon, 23 Aug 2021 19:00:50 +0000
+Message-ID: <135159.c904030056@nixpkgs.nixlore.dev>
+In-Reply-To: <135159@nixpkgs.nixlore.dev>
+References: <135159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135464/commits/1825aae2788b49aaecb5a8aa315cdf545433e399
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135159#issuecomment-904030056
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
----
- pkgs/build-support/fetchurl/mirrors.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 135159` at f8853139 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
-index 1e3d9753794a..8dc4f4207b6c 100644
---- a/pkgs/build-support/fetchurl/mirrors.nix
-+++ b/pkgs/build-support/fetchurl/mirrors.nix
-@@ -283,6 +283,7 @@
- 
-   metalab = [
-     "ftp://ftp.gwdg.de/pub/linux/metalab/"
-+    "ftp://ftp.metalab.unc.edu/pub/linux/"
-   ];
- 
-   # Bioconductor mirrors (from http://bioconductor.org/about/mirrors)
+  4 packages built successfully:
+
+- python38Packages.envisage
+- python38Packages.mayavi
+- python39Packages.envisage
+- python39Packages.mayavi
