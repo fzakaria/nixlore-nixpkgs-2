@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canon-cups-ufr2: update url
-Date: Mon, 23 Aug 2021 10:40:56 +0000
-Message-ID: <135142.merged.1629715256@nixpkgs.nixlore.dev>
-In-Reply-To: <135142@nixpkgs.nixlore.dev>
-References: <135142@nixpkgs.nixlore.dev>
+Subject: Re: Package Pantheon Tweaks
+Date: Mon, 23 Aug 2021 10:43:08 +0000
+Message-ID: <135376.c903652776@nixpkgs.nixlore.dev>
+In-Reply-To: <135376@nixpkgs.nixlore.dev>
+References: <135376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135142
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135376#issuecomment-903652776
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54650d8c74db3f34c067caeadf4058654e6eaf9e.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/115222.
