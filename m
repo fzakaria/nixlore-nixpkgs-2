@@ -1,27 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: optimize setAttrByPath and cleaup imports
-Date: Mon, 23 Aug 2021 21:43:07 +0000
-Message-ID: <134969.rc694329663@nixpkgs.nixlore.dev>
-In-Reply-To: <134969.patch.3f4ce46a4702@nixpkgs.nixlore.dev>
-References: <134969@nixpkgs.nixlore.dev> <134969.patch.3f4ce46a4702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.omegaconf: 1.4.1 -> 2.1.0
+Date: Mon, 23 Aug 2021 21:43:45 +0000
+Message-ID: <134745.rc694329988@nixpkgs.nixlore.dev>
+In-Reply-To: <134745.patch.6ae24c90f0b9@nixpkgs.nixlore.dev>
+References: <134745@nixpkgs.nixlore.dev> <134745.patch.6ae24c90f0b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134969#discussion_r694329663
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134745#discussion_r694329988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -5,11 +5,11 @@ let
+> diff --git a/pkgs/development/python-modules/hydra/default.nix b/pkgs/development/python-modules/hydra/default.nix
+> @@ -1,24 +1,30 @@
 > [...]
->    inherit (lib.strings) concatStringsSep sanitizeDerivationName;
-> -  inherit (lib.lists) fold foldr concatMap concatLists;
-> +  inherit (lib.lists) foldr foldl' concatMap concatLists;
->  in
+>    };
 >  
->  rec {
-> -  inherit (builtins) attrNames listToAttrs hasAttr isAttrs getAttr;
-> +  inherit (builtins) attrNames listToAttrs hasAttr isAttrs getAttr elemAt;
+> -  checkInputs = [ pytest ];
+> -  propagatedBuildInputs = [ omegaconf ] ++ lib.optional isPy27 pathlib2;
+> +  nativeBuildInputs = [ jre_headless ];
+> +  checkInputs = [ pytestCheckHook ];
+> +  propagatedBuildInputs = [ omegaconf antlr4-python3-runtime ]
+> +    ++ lib.optional (pythonOlder "3.9") [ importlib-resources ];
 
-This change creates `lib.attrsets.elemAt`, which isn't right. Could you move it to the let bindings above?
+```suggestion
+    ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
+```
