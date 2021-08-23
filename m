@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] podman: 3.2.3 -> 3.3.0
-Date: Mon, 23 Aug 2021 07:57:42 +0000
-Message-ID: <134998.rc693745633@nixpkgs.nixlore.dev>
-In-Reply-To: <134998.patch.47ea90f281a8@nixpkgs.nixlore.dev>
-References: <134998@nixpkgs.nixlore.dev> <134998.patch.47ea90f281a8@nixpkgs.nixlore.dev>
+Date: Mon, 23 Aug 2021 08:02:26 +0000
+Message-ID: <134998.rc693748758@nixpkgs.nixlore.dev>
+In-Reply-To: <134998.rc693745633@nixpkgs.nixlore.dev>
+References: <134998@nixpkgs.nixlore.dev> <134998.rc693745633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134998#discussion_r693745633
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134998#discussion_r693748758
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    runHook postInstall
 > +  '';
 
-I don't think we need to use the upstream makefile. It is just building 3 binaries which buildGoModule can do, too.
+>  It is just building 3 binaries which buildGoModule can do, too.
+
+And `ldflags`. And conditional `CGO` +  `GOOS`.
+
+Staying with the makefile.
