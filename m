@@ -1,56 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.param: 1.10.1 -> 1.11.1
-Date: Mon, 23 Aug 2021 16:46:49 +0000
-Message-ID: <135426.c903940362@nixpkgs.nixlore.dev>
-In-Reply-To: <135426@nixpkgs.nixlore.dev>
-References: <135426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stacks: 2.55 -> 2.59
+Date: Mon, 23 Aug 2021 16:50:03 +0000
+Message-ID: <135212.c903942462@nixpkgs.nixlore.dev>
+In-Reply-To: <135212@nixpkgs.nixlore.dev>
+References: <135212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135426#issuecomment-903940362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135212#issuecomment-903942462
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135426` at e7e8eecf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 135212` at 67c1256d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  1 package built successfully:
 
-- python38Packages.datashader
-- python39Packages.datashader
-
-  20 packages built successfully:
-
-- python38Packages.colorcet
-- python38Packages.holoviews
-- python38Packages.hvplot
-- python38Packages.intake
-- python38Packages.nbsmoke
-- python38Packages.panel
-- python38Packages.param
-- python38Packages.pyct
-- python38Packages.pyviz-comms
-- python38Packages.runway-python
-- python39Packages.colorcet
-- python39Packages.holoviews
-- python39Packages.hvplot
-- python39Packages.intake
-- python39Packages.nbsmoke
-- python39Packages.panel
-- python39Packages.param
-- python39Packages.pyct
-- python39Packages.pyviz-comms
-- python39Packages.runway-python
+- stacks
 
   1 suggestion:
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-Near pkgs/development/python-modules/param/default.nix:23:0:
+Near pkgs/applications/science/biology/stacks/default.nix:17:5:
 ```
    |
-23 |     description = "Declarative Python programming using Parameters";
-   | ^
+17 |     license = lib.licenses.gpl3;
+   |     ^
 ```
