@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.torch:_0.12_=E2=86=92_0.13?=
-Date: Mon, 23 Aug 2021 12:40:17 +0000
-Message-ID: <135346.rc693934262@nixpkgs.nixlore.dev>
+Date: Mon, 23 Aug 2021 12:46:33 +0000
+Message-ID: <135346.rc693938960@nixpkgs.nixlore.dev>
 In-Reply-To: <135346.rc693642201@nixpkgs.nixlore.dev>
 References: <135346@nixpkgs.nixlore.dev> <135346.rc693642201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135346#discussion_r693934262
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135346#discussion_r693938960
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  minimumOCamlVersion = "4.08";
 > +  minimalOCamlVersion = "4.08";
 
-Yes.
+good to know; thanks
