@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tempo: 0.5.0 -> 1.0.1
-Date: Mon, 23 Aug 2021 14:18:34 +0000
-Message-ID: <135372.merged.1629728314@nixpkgs.nixlore.dev>
-In-Reply-To: <135372@nixpkgs.nixlore.dev>
-References: <135372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu: 11.41.23 -> 11.50.19
+Date: Mon, 23 Aug 2021 14:18:59 +0000
+Message-ID: <135446.merged.1629728339@nixpkgs.nixlore.dev>
+In-Reply-To: <135446@nixpkgs.nixlore.dev>
+References: <135446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135372
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135446
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10164b04f545f773bed19dc0deb4ac5841877296.
+Merged into master as 9657c3861feb9b2b61801e0af35a9a9643faa3f4.
