@@ -1,15 +1,17 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-native: 1.3.72
-Date: Mon, 23 Aug 2021 15:33:44 +0000
-Message-ID: <94671.c903879969@nixpkgs.nixlore.dev>
-In-Reply-To: <94671@nixpkgs.nixlore.dev>
-References: <94671@nixpkgs.nixlore.dev>
+Subject: Re: CMake: Set CMAKE_OSX_ only on Darwin?
+Date: Tue, 24 Aug 2021 21:33:36 +0000
+Message-ID: <94952.c904992094@nixpkgs.nixlore.dev>
+In-Reply-To: <94952@nixpkgs.nixlore.dev>
+References: <94952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94671#issuecomment-903879969
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94952#issuecomment-904992094
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New PR here: https://github.com/NixOS/nixpkgs/pull/135454
+Another problem: since https://github.com/libjpeg-turbo/libjpeg-turbo/commit/399aa374bd4778377c7d1b90658ea40da0ef38d6 `libjpeg-turbo` is broken on `i686-linux`.
+
+`cmakeFlags = [ "-DCMAKE_OSX_ARCHITECTURES="` does fix the build, but it would be much better if OSX featues won't leak into Linux at all.
