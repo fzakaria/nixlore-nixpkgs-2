@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shared-mime-info: split outputs
-Date: Tue, 24 Aug 2021 12:23:42 +0000
-Message-ID: <135343.merged.1629807822@nixpkgs.nixlore.dev>
-In-Reply-To: <135343@nixpkgs.nixlore.dev>
-References: <135343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 7.0.2 -> 7.0.3
+Date: Tue, 24 Aug 2021 12:27:19 +0000
+Message-ID: <135186.r737162251@nixpkgs.nixlore.dev>
+In-Reply-To: <135186@nixpkgs.nixlore.dev>
+References: <135186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135343
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135186#pullrequestreview-737162251
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ea1b1cb0844b1da0365531ef2c74a9fba85a846f.
+Approved.
+
+Tested this 👍🏻
+
+Reviewed-by: ymatsiuk <ymatsiuk@users.noreply.github.com>
