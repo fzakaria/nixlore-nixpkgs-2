@@ -1,89 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.python-lsp-server: make some dependencies optional
-Date: Tue, 24 Aug 2021 00:17:27 +0000
-Message-ID: <135489.patch.8f4b5b766ebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] hyprspace: 0.1.5 -> 0.1.6
+Date: Tue, 24 Aug 2021 00:17:28 +0000
+Message-ID: <135489.patch.1a05f9125eb4@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/8f4b5b766ebe1bdf066a8660282400768f691d7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/1a05f9125eb40d816d99bbdb8eb6fb9ecd151edf
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-lsp-server/default.nix             | 41 ++++++++++++++-----
- 1 file changed, 31 insertions(+), 10 deletions(-)
+ pkgs/applications/networking/hyprspace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
-index c1a2de0a079c..5d13a50a11fd 100644
---- a/pkgs/development/python-modules/python-lsp-server/default.nix
-+++ b/pkgs/development/python-modules/python-lsp-server/default.nix
-@@ -22,6 +22,15 @@
- , setuptools
- , ujson
- , yapf
-+, withAutopep8 ? true
-+, withFlake8 ? true
-+, withMccabe ? true
-+, withPycodestyle ? true
-+, withPydocstyle ? true
-+, withPyflakes ? true
-+, withPylint ? true
-+, withRope ? true
-+, withYapf ? true
- }:
+diff --git a/pkgs/applications/networking/hyprspace/default.nix b/pkgs/applications/networking/hyprspace/default.nix
+index 7f792957199c..89c04508b70f 100644
+--- a/pkgs/applications/networking/hyprspace/default.nix
++++ b/pkgs/applications/networking/hyprspace/default.nix
+@@ -2,7 +2,7 @@
  
- buildPythonPackage rec {
-@@ -37,21 +46,20 @@ buildPythonPackage rec {
+ buildGoModule rec {
+   pname = "hyprspace";
+-  version = "0.1.5";
++  version = "0.1.6";
+ 
+   propagatedBuildInputs = lib.optional stdenv.isDarwin iproute2mac;
+ 
+@@ -10,7 +10,7 @@ buildGoModule rec {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-aLODIaDbSLVEog/F0FVx6ykadCggE0Vebzwjw0sqYJ0=";
++    sha256 = "sha256-g0oyI3jnqQADyOrpnK4IvpFQPEwNrpvyDS+DhBDXZGg=";
    };
  
-   propagatedBuildInputs = [
--    autopep8
--    flake8
-     jedi
--    mccabe
-     pluggy
--    pycodestyle
--    pydocstyle
--    pyflakes
--    pylint
-     python-lsp-jsonrpc
--    rope
-     setuptools
-     ujson
--    yapf
--  ];
-+  ] ++ lib.optional withAutopep8 autopep8
-+    ++ lib.optional withFlake8 flake8
-+    ++ lib.optional withMccabe mccabe
-+    ++ lib.optional withPycodestyle pycodestyle
-+    ++ lib.optional withPydocstyle pydocstyle
-+    ++ lib.optional withPyflakes pyflakes
-+    ++ lib.optional withPylint pylint
-+    ++ lib.optional withRope rope
-+    ++ lib.optional withYapf yapf;
- 
-   checkInputs = [
-     flaky
-@@ -62,6 +70,19 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = lib.optional (!withPycodestyle) "test_workspace_loads_pycodestyle_config";
-+
-+  disabledTestPaths = lib.optional (!withAutopep8) "test/plugins/test_autopep8_format.py"
-+    ++ lib.optional (!withRope) "test/plugins/test_completion.py"
-+    ++ lib.optional (!withFlake8) "test/plugins/test_flake8_lint.py"
-+    ++ lib.optional (!withMccabe) "test/plugins/test_mccabe_lint.py"
-+    ++ lib.optional (!withPycodestyle) "test/plugins/test_pycodestyle_lint.py"
-+    ++ lib.optional (!withPydocstyle) "test/plugins/test_pydocstyle_lint.py"
-+    ++ lib.optional (!withPyflakes) "test/plugins/test_pyflakes_lint.py"
-+    ++ lib.optional (!withPylint) "test/plugins/test_pylint_lint.py"
-+    ++ lib.optional (!withRope) "test/plugins/test_rope_rename.py"
-+    ++ lib.optional (!withYapf) "test/plugins/test_yapf_format.py";
-+
-   postPatch = ''
-     substituteInPlace setup.cfg \
-       --replace "--cov-report html --cov-report term --junitxml=pytest.xml" "" \
+   vendorSha256 = "sha256-rw75xNBBV58F+HBVtD/EslPWxZxLbI3/mJVdJF4usKI=";
