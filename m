@@ -1,38 +1,65 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] icinga2: 2.13.0 -> 2.13.1
-Date: Tue, 24 Aug 2021 00:16:49 +0000
-Message-ID: <135489.patch.eec2f83f27cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] filtron: init at 0.2.0
+Date: Tue, 24 Aug 2021 00:16:50 +0000
+Message-ID: <135489.patch.a5ca816a2d52@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/eec2f83f27cc69939d5e886c6ca8c4efa58c0fe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/a5ca816a2d520160e0ebf4705d2a8a102c7cc8ad
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/icinga2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/filtron/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/servers/filtron/default.nix
 
-diff --git a/pkgs/servers/monitoring/icinga2/default.nix b/pkgs/servers/monitoring/icinga2/default.nix
-index 44be5b97e670..7079ae4ff8db 100644
---- a/pkgs/servers/monitoring/icinga2/default.nix
-+++ b/pkgs/servers/monitoring/icinga2/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/servers/filtron/default.nix b/pkgs/servers/filtron/default.nix
+new file mode 100644
+index 000000000000..36d64db4e215
+--- /dev/null
++++ b/pkgs/servers/filtron/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "filtron";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "asciimoo";
++    repo = "filtron";
++    rev = "v${version}";
++    sha256 = "18d3h0i2sfqbc0bjx26jm2n9f37zwp8z9z4wd17sw7nvkfa72a26";
++  };
++
++  vendorSha256 = "05q2g591xl08h387mm6njabvki19yih63dfsafgpc9hyk5ydf2n9";
++
++  # The upstream test checks are obsolete/unmaintained.
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Reverse HTTP proxy to filter requests by different rules.";
++    homepage = "https://github.com/asciimoo/filtron";
++    license = licenses.agpl3;
++    maintainers = [ maintainers.dasj19 ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af9c86898338..d3df7f3f9bf5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15364,6 +15364,8 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "icinga2${nameSuffix}";
--  version = "2.13.0";
-+  version = "2.13.1";
+   filter-audio = callPackage ../development/libraries/filter-audio {};
  
-   src = fetchFromGitHub {
-     owner = "icinga";
-     repo = "icinga2";
-     rev = "v${version}";
--    sha256 = "sha256-ibZruP9/8D3DJSTFkIi84ADPGjwWeyTCHv/tTEcy6ns=";
-+    sha256 = "sha256-cGVUNO3p00bkPd4tPbipevuixHz8ptk6W8y1rl3dge8=";
-   };
++  filtron = callPackage ../servers/filtron {};
++
+   flann = callPackage ../development/libraries/flann { };
  
-   patches = [
+   flatcc = callPackage ../development/libraries/flatcc { };
