@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vultr-cli: 2.7.0 -> 2.8.0
-Date: Tue, 24 Aug 2021 16:47:41 +0000
-Message-ID: <135577.patch.9444cf6b8d24@nixpkgs.nixlore.dev>
-In-Reply-To: <135577@nixpkgs.nixlore.dev>
-References: <135577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ZFS: expand on boot
+Date: Tue, 24 Aug 2021 16:49:48 +0000
+Message-ID: <135568.rc695030108@nixpkgs.nixlore.dev>
+In-Reply-To: <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
+References: <135568@nixpkgs.nixlore.dev> <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135577/commits/9444cf6b8d24be0f72d2c0ce4ec8940218f3bcf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135568#discussion_r695030108
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/vultr-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -633,23 +633,39 @@ in
+> [...]
+> +          # Put our device-highlighter script it to the PATH
+> +          export ZPOOL_SCRIPTS_PATH=${zpoolScripts}/bin
+>  
+> -          for device in $(zpool list -vH "$pool" | awk '($10 = "ONLINE") {print $1;}'); do
+> -            echo "Attempting to expand $device of $pool"
+> -            zpool online -e "$pool" "$device" || true
+> +          # Enable running our precisely specified zpool script as root
+> +          export ZPOOL_SCRIPTS_AS_ROOT=1
 
-diff --git a/pkgs/development/tools/vultr-cli/default.nix b/pkgs/development/tools/vultr-cli/default.nix
-index b953feea2211..3b9cebb6439a 100644
---- a/pkgs/development/tools/vultr-cli/default.nix
-+++ b/pkgs/development/tools/vultr-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "vultr-cli";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "vultr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3q0in41/ZGuZcMiu+5qT8AGttro2it89xp741RCxAYY=";
-+    sha256 = "sha256-BPeOud10cTsZ2flWRMf6F/i9JwnPPDFje3OZIAUa0O8=";
-   };
- 
-   vendorSha256 = null;
+Since I was a bit skeptical of this, I looked up why it's necessary:
+
+```
+Allow a privileged user to run zpool
+status/iostat -c.  Normally, only unprivileged
+users are allowed to run -c.
+```
+
+(basically, we wouldn't be able to run the "marker" script without this)
