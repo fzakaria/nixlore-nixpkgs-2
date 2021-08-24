@@ -1,30 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rehex: 0.3.1 -> 0.3.91
-Date: Tue, 24 Aug 2021 13:13:26 +0000
-Message-ID: <135437.rc694837027@nixpkgs.nixlore.dev>
-In-Reply-To: <135437.patch.cd39a842fd58@nixpkgs.nixlore.dev>
-References: <135437@nixpkgs.nixlore.dev> <135437.patch.cd39a842fd58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/octoprint: allow access to serial devices
+Date: Tue, 24 Aug 2021 13:16:23 +0000
+Message-ID: <135492.rc694839454@nixpkgs.nixlore.dev>
+In-Reply-To: <135492.patch.f8df7606683f@nixpkgs.nixlore.dev>
+References: <135492@nixpkgs.nixlore.dev> <135492.patch.f8df7606683f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135437#discussion_r694837027
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135492#discussion_r694839454
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/rehex/default.nix b/pkgs/applications/editors/rehex/default.nix
-> @@ -1,36 +1,42 @@
-> [...]
-> -    ++ (lib.optionals (!stdenv.isDarwin) [ wxGTK30 ])
-> -    ++ (lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ Carbon Cocoa IOKit wxmac ]));
-> +  buildInputs = [ capstone jansson lua5_3 ]
-> +    ++ lib.optionals (!stdenv.isDarwin) [ wxGTK31 ]
-> +    ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa IOKit wxmac ];
->  
-> -  makeFlags = [ "prefix=$(out)" ] ++ (lib.optionals stdenv.isDarwin [ "-f Makefile.osx" ]);
-> +  makeFlags = [ "prefix=$(out)" ] ++ lib.optionals stdenv.isDarwin [ "-f Makefile.osx" ];
+> diff --git a/nixos/modules/services/misc/octoprint.nix b/nixos/modules/services/misc/octoprint.nix
+> @@ -122,6 +122,9 @@ in
+>          ExecStart = "${pluginsEnv}/bin/octoprint serve -b ${cfg.stateDir}";
+>          User = cfg.user;
+>          Group = cfg.group;
+> +        SupplementaryGroups = [
+> +          "dialout"
 
-```suggestion
-  makeFlags = [ "prefix=$(out)" ]
-    ++ lib.optionals stdenv.isDarwin [ "-f Makefile.osx" ];
-```
+Did you consider adding an option like the one gammu has that defaults to "dialout" to avoid hardcoding? e.g. `services.octoprint.deviceGroup`
