@@ -1,49 +1,29 @@
-From: "Fiona Weber" <git@vidister.de>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ly: change maintainer to vidister
-Date: Tue, 24 Aug 2021 18:13:52 +0000
-Message-ID: <135580.patch.c8ec6204fe53@nixpkgs.nixlore.dev>
-In-Reply-To: <135580@nixpkgs.nixlore.dev>
-References: <135580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ZFS: expand on boot
+Date: Tue, 24 Aug 2021 18:16:29 +0000
+Message-ID: <135568.rc695091144@nixpkgs.nixlore.dev>
+In-Reply-To: <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
+References: <135568@nixpkgs.nixlore.dev> <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135580/commits/c8ec6204fe53cada5c5cc7ba5a210065745e37bd
-X-GitHub-Login: unfokus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135568#discussion_r695091144
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit changes the package maintainer of ly to vidister. The former maintainer (spacekookie) agreed to hand over maintainership.
----
- maintainers/maintainer-list.nix                   | 6 ++++++
- pkgs/applications/display-managers/ly/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -327,6 +327,16 @@ in
+> [...]
+>  
+> +    services.zfs.expandOnBoot = mkOption {
+> +      type = types.either types.bool (types.listOf types.str);
+> +      default = false;
+> +      example = [ "tank" "data" ];
+> +      description = ''
+> +        After importing, expand each device in the specified pools. If `true`, all
+> +        devices of all pools will be expanded.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b3059daca48..9af63ce02e26 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11355,6 +11355,12 @@
-     githubId = 335406;
-     name = "David Asabina";
-   };
-+  vidister = {
-+    email = "v@vidister.de";
-+    github = "vidister";
-+    githubId = 11413574;
-+    name = "Fiona Weber";
-+  };
-   vifino = {
-     email = "vifino@tty.sh";
-     github = "vifino";
-diff --git a/pkgs/applications/display-managers/ly/default.nix b/pkgs/applications/display-managers/ly/default.nix
-index d36c54189326..f7081bba4fcb 100644
---- a/pkgs/applications/display-managers/ly/default.nix
-+++ b/pkgs/applications/display-managers/ly/default.nix
-@@ -24,6 +24,6 @@ stdenv.mkDerivation rec {
-     description = "TUI display manager";
-     license = licenses.wtfpl;
-     homepage = "https://github.com/cylgom/ly";
--    maintainers = [ maintainers.spacekookie ];
-+    maintainers = [ maintainers.vidister ];
-   };
- }
+I'm not a big fan of this type, but the only alternative I can think of is `nullOr (listOf str)`, where `null` indicates all devices, and an empty list is the default for no devices. But that's not much better.
+
+I think this is probably fine like this.
