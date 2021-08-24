@@ -1,32 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: avr-gcc isn't built on Hydra due to exceeding the log limit
-Date: Tue, 24 Aug 2021 21:59:27 +0000
-Message-ID: <135605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-server: init code-server-module
+Date: Tue, 24 Aug 2021 21:59:30 +0000
+Message-ID: <135601.rc695246223@nixpkgs.nixlore.dev>
+In-Reply-To: <135601.r737727786@nixpkgs.nixlore.dev>
+References: <135601@nixpkgs.nixlore.dev> <135601.r737727786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135605
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#discussion_r695246223
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/servers/code-server-bin/default.nix b/pkgs/servers/code-server-bin/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  pname = "code-server-bin";
+> +  version = "3.11.1";
+> +  commit = "1sb5ar3wh3a7c97vj63khdfv0p7inymim5xc8jfxb5i1b1whnjyk";
+> +
+> +  src = pkgs.fetchurl {
+> +    url =
+> +      "https://github.com/cdr/code-server/releases/download/v${version}/code-server-${version}-linux-amd64.tar.gz";
+> +    sha256 = "${commit}";
 
-`pkgsCross.avr.buildPackages.binutils` and `pkgsCross.avr.buildPackages.gcc` fail in this fashion: <https://hydra.nixos.org/build/150135872>. This seems to have started to happen in December of last year (see <https://hydra.nixos.org/job/nixpkgs/cross-trunk/avr.buildPackages.gcc.x86_64-linux/all>).
+```suggestion
 
-This effectively means that using the avr toolchain in nixpkgs means re-compiling gcc on every channel update.
-
-Not sure what is causing the log size, unfortunately there's no special hydra meta attr to change the log limit.
-
-cc @matthewbauer @Ericson2314
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: pkgsCross.avr.buildPackages.binutils pkgsCross.avr.buildPackages.gcc 
-# a list of nixos modules affected by the problem
-module:
+  src = pkgs.fetchurl {
+    url = "https://github.com/cdr/code-server/releases/download/v${version}/code-server-${version}-linux-amd64.tar.gz";
+    sha256 = "1sb5ar3wh3a7c97vj63khdfv0p7inymim5xc8jfxb5i1b1whnjyk";
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/135605
