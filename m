@@ -1,66 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.aiofiles: enable tests
-Date: Tue, 24 Aug 2021 08:01:02 +0000
-Message-ID: <135518.patch.853e3c7d1939@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] platformio: update override
+Date: Tue, 24 Aug 2021 08:01:03 +0000
+Message-ID: <135518.patch.24017b0b1cca@nixpkgs.nixlore.dev>
 In-Reply-To: <135518@nixpkgs.nixlore.dev>
 References: <135518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135518/commits/853e3c7d1939c8428eea5cfe6506f7bc09c0cdb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135518/commits/24017b0b1cca3b8bf1c977b64655a548a0425d20
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiofiles/default.nix       | 28 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ pkgs/development/embedded/platformio/core.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiofiles/default.nix b/pkgs/development/python-modules/aiofiles/default.nix
-index ffa176edc8dc..289da1fb2cc7 100644
---- a/pkgs/development/python-modules/aiofiles/default.nix
-+++ b/pkgs/development/python-modules/aiofiles/default.nix
-@@ -1,22 +1,36 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
-+, poetry-core
-+, pytest-asyncio
-+, pytestCheckHook
- , pythonOlder
- }:
+diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
+index 344835b831b3..a3dcbdd35fdf 100644
+--- a/pkgs/development/embedded/platformio/core.nix
++++ b/pkgs/development/embedded/platformio/core.nix
+@@ -9,11 +9,15 @@ let
+   python = python3.override {
+     packageOverrides = self: super: {
+       aiofiles = super.aiofiles.overridePythonAttrs (oldAttrs: rec {
++        pname = "aiofiles";
+         version = "0.6.0";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "e0281b157d3d5d59d803e3f4557dcc9a3dff28a4dd4829a9ff478adae50ca092";
++        src = fetchFromGitHub {
++          owner = "Tinche";
++          repo = pname;
++          rev = "v${version}";
++          sha256 = "0w23d88q65m06884pfcps661clr11w9wm701ihx6kfxjwga6fkzf";
+         };
++        doCheck = false;
+       });
  
- buildPythonPackage rec {
-   pname = "aiofiles";
-   version = "0.7.0";
-+  format = "pyproject";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "a1c4fc9b2ff81568c83e21392a82f344ea9d23da906e4f6a52662764545e19d4";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "Tinche";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0vvk9j8cfdqvq8hw2qc6ajfzsy8x1afabf83mxafffq92rwknd4y";
-   };
- 
--  disabled = pythonOlder "3.3";
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  checkInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
- 
--  # No tests in archive
--  doCheck = false;
-+  pythonImportsCheck = [ "aiofiles" ];
- 
-   meta = {
-     description = "File support for asyncio";
+       click = super.click.overridePythonAttrs (oldAttrs: rec {
