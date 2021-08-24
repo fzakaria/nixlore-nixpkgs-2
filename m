@@ -1,15 +1,35 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hp2p: init at 3.3
-Date: Tue, 24 Aug 2021 09:34:31 +0000
-Message-ID: <96998.c904483673@nixpkgs.nixlore.dev>
-In-Reply-To: <96998@nixpkgs.nixlore.dev>
-References: <96998@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.git: is not broken
+Date: Tue, 24 Aug 2021 22:54:28 +0000
+Message-ID: <96720.c905028898@nixpkgs.nixlore.dev>
+In-Reply-To: <96720@nixpkgs.nixlore.dev>
+References: <96720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96998#issuecomment-904483673
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96720#issuecomment-905028898
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just forced pushed an updated branch, using python3 and depending on https://github.com/NixOS/nixpkgs/pull/135534
+`git` is broken (again) since it doesn't work since the `MonadFail` proposal has been implemented:
+
+```
+Data/Git/Monad.hs:243:5: error:
+    ‘fail’ is not a (visible) method of class ‘Monad’
+    |
+243 |     fail   = failGitM
+    |     ^^^^
+
+Data/Git/Monad.hs:316:5: error:
+    ‘fail’ is not a (visible) method of class ‘Monad’
+    |
+316 |     fail   = failCommitAccessM
+    |     ^^^^
+
+Data/Git/Monad.hs:477:5: error:
+    ‘fail’ is not a (visible) method of class ‘Monad’
+    |
+477 |     fail   = failCommitM
+    |     ^^^^
+```
