@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioesphomeapi: 6.1.0 -> 7.0.0
-Date: Tue, 24 Aug 2021 08:08:08 +0000
-Message-ID: <135520.patch.ae9044494a3d@nixpkgs.nixlore.dev>
-In-Reply-To: <135520@nixpkgs.nixlore.dev>
-References: <135520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: *attrByPath functions optimizations.
+Date: Tue, 24 Aug 2021 08:11:17 +0000
+Message-ID: <135494.rc694607117@nixpkgs.nixlore.dev>
+In-Reply-To: <135494.rc694595059@nixpkgs.nixlore.dev>
+References: <135494@nixpkgs.nixlore.dev> <135494.rc694595059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135520/commits/ae9044494a3df2e653f0579387a82a14cf7441ca
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135494#discussion_r694607117
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -22,12 +22,14 @@ rec {
+> [...]
+> +    let
+> +      len = length attrPath;
+> +      getDepth = n: attr:
+> +        if n == len then attr
+> +        else if attr ? ${elemAt attrPath n}
+> +        then getDepth (n + 1) attr.${elemAt attrPath n}
+> +        else default;
+> +    in getDepth 0 e;
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index f1033e9e5ba0..b2641cfcbd0b 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "6.1.0";
-+  version = "7.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "esphome";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-C799JoW58mmwHeoXLMJ5pYg8hjaZqVBqrbxBXpmF/mQ=";
-+    sha256 = "sha256-ho/1fpq4yAgmYNERPqs51oqr08ncaN9+GRTUUuGU7ps=";
-   };
- 
-   propagatedBuildInputs = [
+~This function is strict in all of `attrPath`, so you could try `foldl'` without loss of laziness.~
