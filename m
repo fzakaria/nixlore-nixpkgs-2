@@ -1,37 +1,81 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amdvlk: 2021.Q3.4 -> 2021.Q3.6
-Date: Tue, 24 Aug 2021 08:41:09 +0000
-Message-ID: <135526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.dulwich: 0.20.24 -> 0.20.25
+Date: Tue, 24 Aug 2021 08:41:10 +0000
+Message-ID: <135514.c904444859@nixpkgs.nixlore.dev>
+In-Reply-To: <135514@nixpkgs.nixlore.dev>
+References: <135514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135526
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135514#issuecomment-904444859
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-2021.Q3.5 was published, adding navi23 support (Radeon RX 6600): https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2021.Q3.5
-2021.Q3.6 is also out: https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2021.Q3.6
+Result of `nixpkgs-review pr 135514` at 216ade27 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-###### Things done
+  2 packages failed to build:
 
-- [x] Tested vkcube
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- devpi-client <https://gist.github.com/dbcd3f12efeddd97cba5e13775e1e6b1>
+- xandikos <https://gist.github.com/ea538facb89a747663af2ff90dfde66c>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/135526
-base-commit: ee423bde098ff9f28f6ec295ac4fa87f6c31e3cf
+  20 packages built successfully:
+
+- breezy (python39Packages.breezy)
+- cabal2nix
+- dep2nix
+- errbot
+- flatpak-builder
+- haskellPackages.cabal2nix-unstable
+- hydra-unstable
+- klaus (python39Packages.klaus)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- python38Packages.breezy
+- python38Packages.check-manifest
+- python38Packages.dulwich
+- python38Packages.klaus
+- python39Packages.check-manifest
+- python39Packages.dulwich
+- rabbitvcs
+- reno
+- vcstool
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 135514` at 216ade27 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- devpi-client <https://gist.github.com/aba4597299c2c26c1a76cce0bc83cd92>
+- xandikos <https://gist.github.com/acd9297c913e8069cfe91b1882b78f8a>
+
+  20 packages built successfully:
+
+- breezy (python39Packages.breezy)
+- cabal2nix
+- dep2nix
+- errbot
+- flatpak-builder
+- haskellPackages.cabal2nix-unstable
+- hydra-unstable
+- klaus (python39Packages.klaus)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- python38Packages.breezy
+- python38Packages.check-manifest
+- python38Packages.dulwich
+- python38Packages.klaus
+- python39Packages.check-manifest
+- python39Packages.dulwich
+- rabbitvcs
+- reno
+- vcstool
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
