@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ZFS: expand on boot
-Date: Tue, 24 Aug 2021 18:34:51 +0000
-Message-ID: <135568.rc695104343@nixpkgs.nixlore.dev>
-In-Reply-To: <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
-References: <135568@nixpkgs.nixlore.dev> <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
+Date: Tue, 24 Aug 2021 18:35:29 +0000
+Message-ID: <135568.rc695104770@nixpkgs.nixlore.dev>
+In-Reply-To: <135568.rc695104343@nixpkgs.nixlore.dev>
+References: <135568@nixpkgs.nixlore.dev> <135568.rc695104343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135568#discussion_r695104343
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135568#discussion_r695104770
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            # This UUID has been chosen at random and is to provide a
 > +            # collision-proof, predictable token to search for
 
-Nit: Comment should be moved up a bit
+Hmm... I did like having it in the script so it is present on the machine in case someone is spelunking, but I could move it.
