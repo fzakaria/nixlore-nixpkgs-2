@@ -1,37 +1,49 @@
-From: "unfokus" <unfokus@users.noreply.github.com>
+From: "Fiona Weber" <git@vidister.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ly: change maintainer to vidister
-Date: Tue, 24 Aug 2021 18:13:51 +0000
-Message-ID: <135580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ly: change maintainer to vidister
+Date: Tue, 24 Aug 2021 18:13:52 +0000
+Message-ID: <135580.patch.c8ec6204fe53@nixpkgs.nixlore.dev>
+In-Reply-To: <135580@nixpkgs.nixlore.dev>
+References: <135580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135580/commits/c8ec6204fe53cada5c5cc7ba5a210065745e37bd
 X-GitHub-Login: unfokus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit changes the package maintainer of ly to vidister. The former maintainer @spacekookie agreed to hand over maintainership.
-
-###### Motivation for this change
-I plan to update ly to a recent version and build a module for it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit changes the package maintainer of ly to vidister. The former maintainer (spacekookie) agreed to hand over maintainership.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135580
-base-commit: 503209808cd613daed238e21e7a18ffcbeacebe3
+ maintainers/maintainer-list.nix                   | 6 ++++++
+ pkgs/applications/display-managers/ly/default.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b3059daca48..9af63ce02e26 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11355,6 +11355,12 @@
+     githubId = 335406;
+     name = "David Asabina";
+   };
++  vidister = {
++    email = "v@vidister.de";
++    github = "vidister";
++    githubId = 11413574;
++    name = "Fiona Weber";
++  };
+   vifino = {
+     email = "vifino@tty.sh";
+     github = "vifino";
+diff --git a/pkgs/applications/display-managers/ly/default.nix b/pkgs/applications/display-managers/ly/default.nix
+index d36c54189326..f7081bba4fcb 100644
+--- a/pkgs/applications/display-managers/ly/default.nix
++++ b/pkgs/applications/display-managers/ly/default.nix
+@@ -24,6 +24,6 @@ stdenv.mkDerivation rec {
+     description = "TUI display manager";
+     license = licenses.wtfpl;
+     homepage = "https://github.com/cylgom/ly";
+-    maintainers = [ maintainers.spacekookie ];
++    maintainers = [ maintainers.vidister ];
+   };
+ }
