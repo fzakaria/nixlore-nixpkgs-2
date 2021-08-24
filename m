@@ -1,29 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39packages.mpldatacursor: init at 0.7.1
-Date: Tue, 24 Aug 2021 13:09:34 +0000
-Message-ID: <135534.c904627280@nixpkgs.nixlore.dev>
-In-Reply-To: <135534@nixpkgs.nixlore.dev>
-References: <135534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rehex: 0.3.1 -> 0.3.91
+Date: Tue, 24 Aug 2021 13:13:19 +0000
+Message-ID: <135437.rc694836917@nixpkgs.nixlore.dev>
+In-Reply-To: <135437.patch.cd39a842fd58@nixpkgs.nixlore.dev>
+References: <135437@nixpkgs.nixlore.dev> <135437.patch.cd39a842fd58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135534#issuecomment-904627280
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135437#discussion_r694836917
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135534` at 7e6f2ba1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/rehex/default.nix b/pkgs/applications/editors/rehex/default.nix
+> @@ -1,36 +1,42 @@
+> [...]
+> +  postPatch = ''
+>      substituteInPlace Makefile.osx --replace 'iconutil -c icns -o $@ $(ICONSET)' \
+>        'png2icns $@ $(ICONSET)/icon_16x16.png $(ICONSET)/icon_32x32.png $(ICONSET)/icon_128x128.png $(ICONSET)/icon_256x256.png $(ICONSET)/icon_512x512.png'
+>    '';
+>  
+> -  nativeBuildInputs = lib.optionals (stdenv.isDarwin) [ libicns ];
+> +  nativeBuildInputs = [ pkg-config ]
+> +    ++ lib.optionals (stdenv.isDarwin) [ libicns ];
 
-  2 packages built successfully:
-
-- python38Packages.mpldatacursor
-- python39Packages.mpldatacursor
-
---------
-
-Result of `nixpkgs-review pr 135534` at 8349ef50 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.mpldatacursor
-- python39Packages.mpldatacursor
+```suggestion
+    ++ lib.optionals stdenv.isDarwin [ libicns ];
+```
