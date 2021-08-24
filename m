@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ZFS: expand on boot
-Date: Tue, 24 Aug 2021 18:30:01 +0000
-Message-ID: <135568.rc695100772@nixpkgs.nixlore.dev>
+Date: Tue, 24 Aug 2021 18:31:29 +0000
+Message-ID: <135568.rc695101919@nixpkgs.nixlore.dev>
 In-Reply-To: <135568.rc695091144@nixpkgs.nixlore.dev>
 References: <135568@nixpkgs.nixlore.dev> <135568.rc695091144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135568#discussion_r695100772
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135568#discussion_r695101919
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        After importing, expand each device in the specified pools. If `true`, all
 > +        devices of all pools will be expanded.
 
-How about `either (enum [ "all" ]) (listOf str)`
+I actually have a pool named "all".
