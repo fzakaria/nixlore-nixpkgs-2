@@ -1,46 +1,39 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] ungoogled-chromium: 92.0.4515.131 -> 92.0.4515.159
-Date: Tue, 24 Aug 2021 00:17:00 +0000
-Message-ID: <135489.patch.c8eadad7e76b@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] unit: 1.24.0 -> 1.25.0
+Date: Tue, 24 Aug 2021 00:17:01 +0000
+Message-ID: <135489.patch.794bc1467f35@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/c8eadad7e76bf1a4955f30891ec39cbd5730dcbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/794bc1467f354135037e9ae32d4821f4d2e56294
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/http/unit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 8a0dc4eee5cd..3012fdba1f50 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -44,9 +44,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "92.0.4515.131",
--    "sha256": "0fnfyh61w6dmavvfbf2x1zzrby0xpx4jd4ifjsgyc39rsl789b5n",
--    "sha256bin64": "04ykc7vgq47m595j0g0gl28n5rkki6aic7ck8xr08r5cia46gk3g",
-+    "version": "92.0.4515.159",
-+    "sha256": "04gxgimg5ygzx6nvfws5y9dppdfjg1fhyl8zbykmksbh1myk6zfr",
-+    "sha256bin64": "0lxnqsvqr1kw6swvkhhz475j0xvaa58ha8r1gq8zxmk48mp41985",
-     "deps": {
-       "gn": {
-         "version": "2021-05-07",
-@@ -55,8 +55,8 @@
-         "sha256": "0x63jr5hssm9dl6la4q5ahy669k4gxvbapqxi5w32vv107jrj8v4"
-       },
-       "ungoogled-patches": {
--        "rev": "92.0.4515.131-1",
--        "sha256": "1nbgknj5ba116y47sxbp7pbma1bp0lmkyi3vk915x837ysaf6mrd"
-+        "rev": "92.0.4515.159-1",
-+        "sha256": "1mfkpkyj0sd2k07fzmxmqc24ywqqmcv3vpg1yhh96k676q0qkpd0"
-       }
-     }
-   }
+diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
+index f3238cc4bda9..d08161c76b24 100644
+--- a/pkgs/servers/http/unit/default.nix
++++ b/pkgs/servers/http/unit/default.nix
+@@ -30,14 +30,14 @@ let
+   php80-unit = php80.override phpConfig;
+ 
+ in stdenv.mkDerivation rec {
+-  version = "1.24.0";
++  version = "1.25.0";
+   pname = "unit";
+ 
+   src = fetchFromGitHub {
+     owner = "nginx";
+     repo = pname;
+     rev = version;
+-    sha256 = "0214dvwz31hxjxnqk3fkqhn2xznaqdrb96m5s2k8ll8rldmk1gd6";
++    sha256 = "sha256-8Xv7YTvwuI0evBO1Te4oI1IoJ0AnK8OVZoZTYtfYKfw=";
+   };
+ 
+   nativeBuildInputs = [ which ];
