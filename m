@@ -1,22 +1,17 @@
-From: "gmfawcett" <gmfawcett@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] candle: write user settings to ~/.config/candle, not ${candle}/bin
-Date: Tue, 24 Aug 2021 12:36:54 +0000
-Message-ID: <134605.rc694808638@nixpkgs.nixlore.dev>
-In-Reply-To: <134605.rc691146574@nixpkgs.nixlore.dev>
-References: <134605@nixpkgs.nixlore.dev> <134605.rc691146574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luks: automatic tpm unlocking
+Date: Tue, 24 Aug 2021 16:10:20 +0000
+Message-ID: <134577.c904778507@nixpkgs.nixlore.dev>
+In-Reply-To: <134577@nixpkgs.nixlore.dev>
+References: <134577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134605#discussion_r694808638
-X-GitHub-Login: gmfawcett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134577#issuecomment-904778507
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/candle/candle-settings.diff b/pkgs/applications/misc/candle/candle-settings.diff
-> @@ -0,0 +1,7 @@
-> +--- a/frmmain.cpp	1969-12-31 19:00:01.000000000 -0500
-> ++++ b/frmmain.cpp	2021-08-16 22:17:17.502429125 -0400
-> +@@ -88,1 +88,3 @@
-> +-    m_settingsFileName = qApp->applicationDirPath() + "/settings.ini";
+I'm a bit hesitant to add this now.
 
-@lukegb  thanks! I've updated the PR to use that approach.  Works well for me on Linux, I can't test on Darwin unfortunately.
+Are we sure we do use the TPM the same way `systemd-cryptenroll` uses it? So could we switch to `/etc/crypttab` and all the systemd bits if systemd ended up in initrd?
