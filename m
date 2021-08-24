@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] imake: do not skip Linux* vendor definitions
-Date: Tue, 24 Aug 2021 20:56:52 +0000
-Message-ID: <135414.c904968493@nixpkgs.nixlore.dev>
-In-Reply-To: <135414@nixpkgs.nixlore.dev>
-References: <135414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.aiofiles: enable tests
+Date: Tue, 24 Aug 2021 20:58:02 +0000
+Message-ID: <135518.c904969155@nixpkgs.nixlore.dev>
+In-Reply-To: <135518@nixpkgs.nixlore.dev>
+References: <135518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135414#issuecomment-904968493
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135518#issuecomment-904969155
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be good to go. PTAL.
+https://github.com/Tinche/aiofiles/issues/88 I'd suggest just skipping it on darwin.
