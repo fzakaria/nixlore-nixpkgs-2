@@ -1,39 +1,30 @@
 From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] haskellPackages.gitit: Remove obsolete patch
-Date: Tue, 24 Aug 2021 00:16:36 +0000
-Message-ID: <135489.patch.03c17df561bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] haskellPackages.streamly-posix: jailbreak to fix tests
+Date: Tue, 24 Aug 2021 00:16:37 +0000
+Message-ID: <135489.patch.3b85bd96d234@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/03c17df561bc4357fd05b8a346f6aba463a12c36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/3b85bd96d2341b809a79c349d728761fd37e47bb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix           | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b0c08f188d09..e54a745e2df6 100644
+index e54a745e2df6..59e95dcc3d77 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1149,14 +1149,8 @@ self: super: {
-   # $HOME, which we don't have in our build sandbox.
-   cabal-install-parsers = dontCheck super.cabal-install-parsers;
+@@ -1939,4 +1939,7 @@ EOT
+   # ghc-api-compat needlessly requires 8.10.5 exactly, but we have 8.10.6
+   ghc-api-compat = doJailbreak super.ghc-api-compat;
  
--  # jailbreak and patch (for pandoc >= 2.12) ensure compilation with newer dependencies.
--  # can both be removed at the next release (current is 0.13.0.0)
--  gitit = doJailbreak (appendPatch super.gitit
--    (pkgs.fetchpatch {
--      url = "https://github.com/jgm/gitit/commit/e8c9d94be332e2f73de9b0eee222a2a09f191faf.patch";
--      sha256 = "1rl2c3sz8cd2c3qwv9b640853s4bblcknvfv29k472wqhs62mwz1";
--      includes = [ "src/**" ];
--    }));
-+  # 2021-08-18: Erroneously  claims that it needs a newer HStringTemplate (>= 0.8.8) than stackage.
-+  gitit = doJailbreak super.gitit;
- 
-   # Test suite requires database
-   persistent-mysql = dontCheck super.persistent-mysql;
++  # 2021-08-18: streamly-posix was released with hspec 2.8.2, but it works with older versions too.
++  streamly-posix = doJailbreak super.streamly-posix;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
