@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39packages.mpldatacursor: init at 0.7.1
-Date: Tue, 24 Aug 2021 10:01:06 +0000
-Message-ID: <135534.r737037121@nixpkgs.nixlore.dev>
-In-Reply-To: <135534@nixpkgs.nixlore.dev>
-References: <135534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: introduce withCFlags
+Date: Tue, 24 Aug 2021 10:04:32 +0000
+Message-ID: <135533.rc694707269@nixpkgs.nixlore.dev>
+In-Reply-To: <135533.patch.ef335865917f@nixpkgs.nixlore.dev>
+References: <135533@nixpkgs.nixlore.dev> <135533.patch.ef335865917f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135534#pullrequestreview-737037121
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135533#discussion_r694707269
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please update the commit messages? Should looks like `python3Packages: mpldatacursor: init at 0.7.1`. Thanks
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -238,4 +238,23 @@ rec {
+> [...]
+> +       ];
+> +  */
+> +  useTheseFlags = { stdenv, compilerFlags }:
+> +    stdenv.override (old: {
+> +      mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
+> +        NIX_CFLAGS_COMPILE = toString (args.NIX_CFLAGS_COMPILE or "") + " ${lib.concatStringsSep " " compilerFlags}";
+> +      });
+> +    });
+
+Not sure if the name is fitting or if this is already possible. Also some doc should be added.
