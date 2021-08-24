@@ -1,33 +1,34 @@
-From: "hyperfekt" <git@hyperfekt.net>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stage-1: fix copytoram option for loopback.cfg boot
-Date: Tue, 24 Aug 2021 23:36:57 +0000
-Message-ID: <135608.patch.d5b9aefa439a@nixpkgs.nixlore.dev>
-In-Reply-To: <135608@nixpkgs.nixlore.dev>
-References: <135608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastp: 0.20.1 -> 0.22.0
+Date: Tue, 24 Aug 2021 23:56:43 +0000
+Message-ID: <135609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135608/commits/d5b9aefa439a9da2dae7f533202173745ad7b9e0
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135609
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses an alternative method to find the size of the ISO when it is a file and
-not a block device for creating the tmpfs its contents are copied to.
----
- nixos/modules/system/boot/stage-1-init.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index ddaf985878e0..3dfcc010b64e 100644
---- a/nixos/modules/system/boot/stage-1-init.sh
-+++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -542,7 +542,7 @@ while read -u 3 mountPoint; do
-     # If copytoram is enabled: skip mounting the ISO and copy its content to a tmpfs.
-     if [ -n "$copytoram" ] && [ "$device" = /dev/root ] && [ "$mountPoint" = /iso ]; then
-       fsType=$(blkid -o value -s TYPE "$device")
--      fsSize=$(blockdev --getsize64 "$device")
-+      fsSize=$(blockdev --getsize64 "$device" || stat -Lc '%s' "$device")
- 
-       mkdir -p /tmp-iso
-       mount -t "$fsType" /dev/root /tmp-iso
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135609
+base-commit: 29cb3e0729d6f661ea28f9542e8d024c9cbb46b3
