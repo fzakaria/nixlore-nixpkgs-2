@@ -1,15 +1,15 @@
-From: "Prillan" <Prillan@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: Add custom elpa fetcher
-Date: Tue, 24 Aug 2021 08:54:10 +0000
-Message-ID: <132937.c904454580@nixpkgs.nixlore.dev>
-In-Reply-To: <132937@nixpkgs.nixlore.dev>
-References: <132937@nixpkgs.nixlore.dev>
+Subject: Re: darwin: binaries produced by writeHaskell are killed on startup
+Date: Tue, 24 Aug 2021 10:30:44 +0000
+Message-ID: <132660.c904522073@nixpkgs.nixlore.dev>
+In-Reply-To: <132660@nixpkgs.nixlore.dev>
+References: <132660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132937#issuecomment-904454580
-X-GitHub-Login: Prillan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132660#issuecomment-904522073
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I'm not sure how the release process works, but is there any chance that this could be backported to 21.05?
+The problem is that writers use `runCommand`, which uses `buildCommand`, which doesn't use the phases so signing doesn't happen.
