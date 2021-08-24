@@ -1,17 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] binutils: 2.35.1 -> 2.38
-Date: Tue, 24 Aug 2021 13:51:30 +0000
-Message-ID: <134917.c904661420@nixpkgs.nixlore.dev>
-In-Reply-To: <134917@nixpkgs.nixlore.dev>
-References: <134917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.05] c-ares: enable parallel building
+Date: Tue, 24 Aug 2021 14:49:31 +0000
+Message-ID: <134858.merged.1629816571@nixpkgs.nixlore.dev>
+In-Reply-To: <134858@nixpkgs.nixlore.dev>
+References: <134858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-904661420
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134858
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From my experience 8G with `--cores 4` will be risky for some big builds (e.g. Firefox and I suspect gcc as well), even though it's plenty for most cases (e.g. `linux`).
-
-`--cores 1` did the trick.
+Merged into staging-21.05 as 47d1b12472a6bb50cd281711aae3ef8de922d536.
