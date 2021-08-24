@@ -1,31 +1,33 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZFS: expand on boot
-Date: Tue, 24 Aug 2021 15:28:30 +0000
-Message-ID: <135568.rc694963099@nixpkgs.nixlore.dev>
-In-Reply-To: <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
-References: <135568@nixpkgs.nixlore.dev> <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-08-21 -> 2021-08-24
+Date: Tue, 24 Aug 2021 15:43:53 +0000
+Message-ID: <135562.r737395450@nixpkgs.nixlore.dev>
+In-Reply-To: <135562@nixpkgs.nixlore.dev>
+References: <135562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135568#discussion_r694963099
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135562#pullrequestreview-737395450
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -609,6 +620,74 @@ in
-> [...]
-> +        script = ''
-> +          pool=$1
-> +
-> +          echo "Expanding all devices for $pool"
-> +
-> +          for device in $(zpool list -vH "$pool" | awk '($10 = "ONLINE") {print $1;}'); do
-> +            echo "Attempting to expand $device of $pool"
-> +            zpool online -e "$pool" "$device" || true
+Approved.
 
-Is there a way to filter the devices that are collected? Maybe remove anything that matches the name of a pool, as well as the `raidz[1-9]` format? Or, remove anything that doesn't match `(ata|nvme|usb|.....)-.*`?
+LGTM.
 
-Alternatively (instead of `|| true`), print out a message assuaging any concerns that this is a fatal error or will otherwise affect the system's stability?
+Tested on x86_64-linux
+```
+[[...] nixpkgs]$ ./result/bin/searchsploit Online Traffic Offense Management System 1.0
+[...]
 
-Maybe even an additional option specifying the devices to expand instead of manually detecting them...?
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
+ Exploit Title                                                                                                                                                                                                                                                     |  Path
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
+Online Traffic Offense Management System 1.0 - 'id' SQL Injection (Authenticated)                                                                                                                                                                                  | php/webapps/50218.txt
+Online Traffic Offense Management System 1.0 - Remote Code Execution (RCE) (Unauthenticated)                                                                                                                                                                       | php/webapps/50221.py
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
+Shellcodes: No Results
+```
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
