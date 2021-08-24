@@ -1,15 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ledger Live Desktop does not work with Ledger HW devices due to use of fhsUserEnv
-Date: Mon, 23 Aug 2021 04:58:22 +0000
-Message-ID: <116361.c903443618@nixpkgs.nixlore.dev>
-In-Reply-To: <116361@nixpkgs.nixlore.dev>
-References: <116361@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build conferer from github
+Date: Tue, 24 Aug 2021 22:51:45 +0000
+Message-ID: <116456.c905027890@nixpkgs.nixlore.dev>
+In-Reply-To: <116456@nixpkgs.nixlore.dev>
+References: <116456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116361#issuecomment-903443618
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116456#issuecomment-905027890
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cleverca22 how difficult would it be to lift Daedalus's patch and use it for the libudev inside the fhs? I've never worked with FHS before, but also don't want to build ledger live from source...
+`callCabal2nix "conferer" "${../../haskell/conferer/conferer}/packages/conferer"` should also work as it makes nix import the root `conferer` directory into the nix store.
+
+Feel free to reopen if none of these approaches work for you. We can't really support including files that are not part of `src` in a meaningful way.
