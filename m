@@ -1,31 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vpcs: remove myself as maintainer
-Date: Tue, 24 Aug 2021 20:03:40 +0000
-Message-ID: <135590.patch.f9dfb94bd2da@nixpkgs.nixlore.dev>
-In-Reply-To: <135590@nixpkgs.nixlore.dev>
-References: <135590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] acpi_call: 1.2.1 -> 1.2.2
+Date: Tue, 24 Aug 2021 20:03:51 +0000
+Message-ID: <135587.merged.1629835431@nixpkgs.nixlore.dev>
+In-Reply-To: <135587@nixpkgs.nixlore.dev>
+References: <135587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135590/commits/f9dfb94bd2da77266824945ee621769cc97b9088
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135587
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've stopped using GNS3.
----
- pkgs/applications/virtualization/vpcs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/virtualization/vpcs/default.nix b/pkgs/applications/virtualization/vpcs/default.nix
-index 663085bb22fd..7c2424ef0f44 100644
---- a/pkgs/applications/virtualization/vpcs/default.nix
-+++ b/pkgs/applications/virtualization/vpcs/default.nix
-@@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
-     inherit (src.meta) homepage;
-     license = licenses.bsd2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ primeos ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+Merged into release-21.05 as 64fa98757bad3937d6cdf56d7b1c70d42b97f752.
