@@ -1,62 +1,54 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] top-level/release-haskell.nix: fix remaining references to ghc8104
-Date: Tue, 24 Aug 2021 00:16:32 +0000
-Message-ID: <135489.patch.b2723cf4e1a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] haskellPackages.ghc-api-compat: Use correct versions for every ghc
+Date: Tue, 24 Aug 2021 00:16:33 +0000
+Message-ID: <135489.patch.ebe44c4821d3@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/b2723cf4e1a754fa27c4791a69346f9802dab5e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/ebe44c4821d32f3eb56a084b6a92665ee510564b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attribute was removed in cb330ce4f05f5a6e2da3021e9cbf4ea2eb592631.
 ---
- pkgs/top-level/release-haskell.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix   | 1 +
+ .../haskell-modules/configuration-hackage2nix/main.yaml        | 1 +
+ 3 files changed, 5 insertions(+)
 
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index d68b0605dddb..a987dc579dcb 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -278,14 +278,14 @@ let
-       # Test some statically linked packages to catch regressions
-       # and get some cache going for static compilation with GHC.
-       # Use integer-simple to avoid GMP linking problems (LGPL)
--      pkgsStatic.haskell.packages.integer-simple.ghc8104 =
-+      pkgsStatic.haskell.packages.integer-simple.ghc8106 =
-         removePlatforms
-           [
-             "aarch64-linux" # times out on Hydra
-             "x86_64-darwin" # TODO: reenable when static libiconv works on darwin
-           ]
-           {
--            inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.integer-simple.ghc8104)
-+            inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.integer-simple.ghc8106)
-               hello
-               lens
-               random
-@@ -379,7 +379,7 @@ let
-         constituents = accumulateDerivations [
-           jobs.pkgsMusl.haskell.compiler.ghc8102Binary
-           jobs.pkgsMusl.haskell.compiler.ghc884
--          jobs.pkgsMusl.haskell.compiler.ghc8104
-+          jobs.pkgsMusl.haskell.compiler.ghc8106
-           jobs.pkgsMusl.haskell.compiler.ghc901
-         ];
-       };
-@@ -394,9 +394,9 @@ let
-           ];
-         };
-         constituents = accumulateDerivations [
--          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.hello
--          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.lens
--          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8104.random
-+          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8106.hello
-+          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8106.lens
-+          jobs.pkgsStatic.haskell.packages.integer-simple.ghc8106.random
-         ];
-       };
-     }
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index e207413455ec..b0c08f188d09 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1942,4 +1942,7 @@ EOT
+     Cabal = self.Cabal_3_6_0_0;
+   };
+ 
++  # ghc-api-compat needlessly requires 8.10.5 exactly, but we have 8.10.6
++  ghc-api-compat = doJailbreak super.ghc-api-compat;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+index a15a3f404fbe..08431ee0dd39 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+@@ -129,4 +129,5 @@ self: super: {
+   # vector 0.12.2 indroduced doctest checks that don‘t work on older compilers
+   vector = dontCheck super.vector;
+ 
++  ghc-api-compat = super.ghc-api-compat_8_6;
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 67da108858f9..ec51f8c03ae4 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -118,6 +118,7 @@ extra-packages:
+   - sbv == 7.13                         # required for pkgs.petrinizer
+   - crackNum < 3.0                      # 2021-05-21: 3.0 removed the lib which sbv 7.13 uses
+   - ShellCheck == 0.7.1                 # 2021-05-09: haskell-ci 0.12.1 pins this version
++  - ghc-api-compat < 8.10.5             # 2021-08-18: ghc-api-compat 8.10.5 is only compatible with ghc 8.10.5
+ 
+ package-maintainers:
+   abbradar:
