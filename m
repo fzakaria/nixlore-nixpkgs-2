@@ -1,56 +1,32 @@
 From: "Harrison Houghton" <hora.rhino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] zeroc-ice: share meta definition and clarify license
-Date: Tue, 24 Aug 2021 00:17:07 +0000
-Message-ID: <135489.patch.add07c99934e@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] lib: export strings/escapeRegex
+Date: Tue, 24 Aug 2021 00:17:08 +0000
+Message-ID: <135489.patch.816c6093b21d@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/add07c99934e62b61a229f1d54a3097a395b7708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/816c6093b21d5264fa9957156d272449c10d9f8b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I see no reason why I should be disallowed from using it.
 ---
- pkgs/development/libraries/zeroc-ice/3.6.nix     | 8 ++------
- pkgs/development/libraries/zeroc-ice/default.nix | 2 +-
- 2 files changed, 3 insertions(+), 7 deletions(-)
+ lib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/zeroc-ice/3.6.nix b/pkgs/development/libraries/zeroc-ice/3.6.nix
-index b281cf9d43a5..e8082e50447a 100644
---- a/pkgs/development/libraries/zeroc-ice/3.6.nix
-+++ b/pkgs/development/libraries/zeroc-ice/3.6.nix
-@@ -1,6 +1,7 @@
- { stdenv, lib, fetchFromGitHub
- , mcpp, bzip2, expat, openssl, db5
- , darwin, libiconv, Security
-+, zeroc-ice # to share meta
- , cpp11 ? false
- }:
- 
-@@ -54,10 +55,5 @@ stdenv.mkDerivation rec {
-     rm -rf $out/share/slice
-   '';
- 
--  meta = with lib; {
--    homepage = "http://www.zeroc.com/ice.html";
--    description = "The internet communications engine";
--    license = licenses.gpl2;
--    platforms = platforms.unix;
--  };
-+  inherit (zeroc-ice) meta;
- }
-diff --git a/pkgs/development/libraries/zeroc-ice/default.nix b/pkgs/development/libraries/zeroc-ice/default.nix
-index 746aea584e8d..26a2ebf223fd 100644
---- a/pkgs/development/libraries/zeroc-ice/default.nix
-+++ b/pkgs/development/libraries/zeroc-ice/default.nix
-@@ -67,7 +67,7 @@ in stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://www.zeroc.com/ice.html";
-     description = "The internet communications engine";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Only;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ abbradar ];
-   };
+diff --git a/lib/default.nix b/lib/default.nix
+index 56859d85ff4b..bb99a1be8a8c 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -91,7 +91,7 @@ let
+       concatImapStringsSep makeSearchPath makeSearchPathOutput
+       makeLibraryPath makeBinPath optionalString
+       hasInfix hasPrefix hasSuffix stringToCharacters stringAsChars escape
+-      escapeShellArg escapeShellArgs replaceChars lowerChars
++      escapeShellArg escapeShellArgs escapeRegex replaceChars lowerChars
+       upperChars toLower toUpper addContextFrom splitString
+       removePrefix removeSuffix versionOlder versionAtLeast
+       getName getVersion
