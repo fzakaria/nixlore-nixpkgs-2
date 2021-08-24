@@ -1,31 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] boolstuff: fix homepage
-Date: Tue, 24 Aug 2021 00:16:08 +0000
-Message-ID: <135489.patch.09e65541b4d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] bomber: fix homepage
+Date: Tue, 24 Aug 2021 00:16:09 +0000
+Message-ID: <135489.patch.ad18a17a4dbb@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/09e65541b4d17f171afe4e6939fe6353fcbbcefb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/ad18a17a4dbbc3d388491653bd473f690341c37f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boolstuff/default.nix | 2 +-
+ pkgs/applications/kde/bomber.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/boolstuff/default.nix b/pkgs/development/libraries/boolstuff/default.nix
-index 9b1840256ade..c7520ff783e5 100644
---- a/pkgs/development/libraries/boolstuff/default.nix
-+++ b/pkgs/development/libraries/boolstuff/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Library for operations on boolean expression binary trees";
--    homepage = "https://perso.b2b2c.ca/~sarrazip/dev/boolstuff.html";
-+    homepage = "http://perso.b2b2c.ca/~sarrazip/dev/boolstuff.html";
-     license = "GPL";
-     maintainers = [ lib.maintainers.marcweber ];
-     platforms = lib.platforms.all;
+diff --git a/pkgs/applications/kde/bomber.nix b/pkgs/applications/kde/bomber.nix
+index c2a5329ee2a3..d8840e1bfece 100644
+--- a/pkgs/applications/kde/bomber.nix
++++ b/pkgs/applications/kde/bomber.nix
+@@ -6,7 +6,7 @@
+ mkDerivation {
+   pname = "bomber";
+   meta = with lib; {
+-    homepage = "https://kde.org/applications/en/games/org.kde.bomber";
++    homepage = "https://apps.kde.org/bomber/";
+     description = "A single player arcade game";
+     longDescription = ''
+       Bomber is a single player arcade game. The player is invading various
