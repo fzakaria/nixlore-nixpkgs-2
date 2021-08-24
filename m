@@ -1,29 +1,37 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZFS: expand on boot
-Date: Tue, 24 Aug 2021 18:16:29 +0000
-Message-ID: <135568.rc695091144@nixpkgs.nixlore.dev>
-In-Reply-To: <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
-References: <135568@nixpkgs.nixlore.dev> <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dependency-injector: 4.34.0 -> 4.35.3
+Date: Tue, 24 Aug 2021 18:16:34 +0000
+Message-ID: <135581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135568#discussion_r695091144
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135581
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -327,6 +327,16 @@ in
-> [...]
->  
-> +    services.zfs.expandOnBoot = mkOption {
-> +      type = types.either types.bool (types.listOf types.str);
-> +      default = false;
-> +      example = [ "tank" "data" ];
-> +      description = ''
-> +        After importing, expand each device in the specified pools. If `true`, all
-> +        devices of all pools will be expanded.
+###### Motivation for this change
+Update to latest upstream release 4.35.3
 
-I'm not a big fan of this type, but the only alternative I can think of is `nullOr (listOf str)`, where `null` indicates all devices, and an empty list is the default for no devices. But that's not much better.
+Change log: https://github.com/ets-labs/python-dependency-injector/blob/master/docs/main/changelog.rst#4353
 
-I think this is probably fine like this.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135581
+base-commit: 503209808cd613daed238e21e7a18ffcbeacebe3
