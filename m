@@ -1,35 +1,42 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trilium: 0.47.5 -> 0.47.7
-Date: Tue, 24 Aug 2021 07:25:29 +0000
-Message-ID: <135511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trilium: 0.47.5 -> 0.47.7
+Date: Tue, 24 Aug 2021 07:25:30 +0000
+Message-ID: <135511.patch.f6c8fa7da922@nixpkgs.nixlore.dev>
+In-Reply-To: <135511@nixpkgs.nixlore.dev>
+References: <135511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135511/commits/f6c8fa7da922be20d61185daa33d490f19de21f9
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/zadam/trilium/releases/tag/v0.47.6
-https://github.com/zadam/trilium/releases/tag/v0.47.7
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135511
-base-commit: dcc8b48d58ffaab7086f7ee03b3ca0536e5558be
+ pkgs/applications/office/trilium/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
+index a1be66c56f12..3cf7fd1eaebd 100644
+--- a/pkgs/applications/office/trilium/default.nix
++++ b/pkgs/applications/office/trilium/default.nix
+@@ -19,16 +19,16 @@ let
+     maintainers = with maintainers; [ fliegendewurst ];
+   };
+ 
+-  version = "0.47.5";
++  version = "0.47.7";
+ 
+   desktopSource = {
+     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
+-    sha256 = "16sm93vzlsqmrykbzdvgwszbhq79brd74zp9n9q5wrf4s44xizzv";
++    sha256 = "1fcrc01wr8ln1i77q9h89i90wwyijpfp58fa717wbdvyly4860sh";
+   };
+ 
+   serverSource = {
+     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
+-    sha256 = "0jk9pf3ljzfdv7d91wxda8z9qz653qas58wsrx42gnf7zxn1l648";
++    sha256 = "0qp37y3xgbhl6vj2bkwz1lfylkn82kx7n0lcfr58wxwkn00149ry";
+   };
+ 
+ in {
