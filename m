@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yara: 4.1.1 -> 4.1.2
-Date: Tue, 24 Aug 2021 14:08:04 +0000
-Message-ID: <135547.c904675544@nixpkgs.nixlore.dev>
-In-Reply-To: <135547@nixpkgs.nixlore.dev>
-References: <135547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nhentai: init -> 0.4.16
+Date: Tue, 24 Aug 2021 14:09:33 +0000
+Message-ID: <135489.r737272389@nixpkgs.nixlore.dev>
+In-Reply-To: <135489@nixpkgs.nixlore.dev>
+References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135547#issuecomment-904675544
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489#pullrequestreview-737272389
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135547` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- apkid
-- python38Packages.karton-autoit-ripper
-- python38Packages.karton-config-extractor
-- python38Packages.karton-yaramatcher
-- python38Packages.malduck
-- python38Packages.yara-python
-- python39Packages.karton-autoit-ripper
-- python39Packages.karton-config-extractor
-- python39Packages.karton-yaramatcher
-- python39Packages.malduck
-- python39Packages.yara-python
-- yara
+Thanks for your contribution!
