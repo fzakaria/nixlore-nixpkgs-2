@@ -1,61 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "noetarbouriech" <noetarbouriech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hap-python: 4.0.0 -> 4.1.0
-Date: Tue, 24 Aug 2021 21:15:57 +0000
-Message-ID: <135598.patch.d9500ee0b058@nixpkgs.nixlore.dev>
-In-Reply-To: <135598@nixpkgs.nixlore.dev>
-References: <135598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] StarUML: 2.8.1 -> 4.0.1
+Date: Tue, 24 Aug 2021 21:21:49 +0000
+Message-ID: <135599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135598/commits/d9500ee0b058e875e501a437a34d40bcf052c076
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135599
+X-GitHub-Login: noetarbouriech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hap-python/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest version 4.0.1
 
-diff --git a/pkgs/development/python-modules/hap-python/default.nix b/pkgs/development/python-modules/hap-python/default.nix
-index e48826eae9fc..39d7429e8106 100644
---- a/pkgs/development/python-modules/hap-python/default.nix
-+++ b/pkgs/development/python-modules/hap-python/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "hap-python";
--  version = "4.0.0";
-+  version = "4.1.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "ikalchev";
-     repo = "HAP-python";
-     rev = "v${version}";
--    sha256 = "1k4gq23j4f7yppxf8rzrrayn6clj48cdzixjdsmv5awhzsf9n6w4";
-+    sha256 = "sha256-vUbcsG6mKPgH+IF5i/BYSIkfIizSZzMWz0Kq0yfuKxE=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -42,8 +42,8 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  # Disable tests requiring network access
-   disabledTestPaths = [
-+    # Disable tests requiring network access
-     "tests/test_accessory_driver.py"
-     "tests/test_hap_handler.py"
-     "tests/test_hap_protocol.py"
-@@ -56,8 +56,11 @@ buildPythonPackage rec {
-     "test_we_can_start_stop"
-     "test_push_event"
-     "test_bridge_run_stop"
-+    "test_migration_to_include_client_properties"
-   ];
- 
-+  pythonImportsCheck = [ "pyhap" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/ikalchev/HAP-python";
-     description = "HomeKit Accessory Protocol implementation in python";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135599
+base-commit: 4d1f04bb9c168eaa92f7925c0fb5bd6eb062d6b2
