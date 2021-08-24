@@ -1,29 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: introduce withCFlags
-Date: Tue, 24 Aug 2021 13:33:28 +0000
-Message-ID: <135533.rc694854435@nixpkgs.nixlore.dev>
-In-Reply-To: <135533.patch.ef335865917f@nixpkgs.nixlore.dev>
-References: <135533@nixpkgs.nixlore.dev> <135533.patch.ef335865917f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.05] imagemagick: 7.1.0-4 -> 7.1.0-5
+Date: Tue, 24 Aug 2021 13:36:40 +0000
+Message-ID: <135490.r737236595@nixpkgs.nixlore.dev>
+In-Reply-To: <135490@nixpkgs.nixlore.dev>
+References: <135490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135533#discussion_r694854435
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135490#pullrequestreview-737236595
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-> @@ -238,4 +238,23 @@ rec {
-> [...]
-> +     compilerFlags appended and passed to the compiler.
-> +
-> +     This example would recompile every derivation on the system with
-> +     -funroll-loops and -O3 passed to each gcc invocation.
-> +
-> +     Example:
-> +       nixpkgs.overlays = [
-> +         (self: super: { stdenv = super.useTheseFlags { stdenv = super.stdenv; compilerFlags = [ "-funroll-loops" "-O3" ]; }; })
+Approved.
 
-```suggestion
-         (self: super: { stdenv = super.withCFlags { stdenv = super.stdenv; compilerFlags = [ "-funroll-loops" "-O3" ]; }; })
-```
+I rebased this commit to `release-21.05` and it built fine.
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
