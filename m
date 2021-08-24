@@ -1,12 +1,12 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glm: 0.9.8.5 -> 0.9.9.8
-Date: Tue, 24 Aug 2021 03:15:35 +0000
-Message-ID: <134913.rc694458638@nixpkgs.nixlore.dev>
+Date: Tue, 24 Aug 2021 03:23:39 +0000
+Message-ID: <134913.rc694461314@nixpkgs.nixlore.dev>
 In-Reply-To: <134913.rc693842752@nixpkgs.nixlore.dev>
 References: <134913@nixpkgs.nixlore.dev> <134913.rc693842752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134913#discussion_r694458638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134913#discussion_r694461314
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sourceDir = "$NIX_BUILD_TOP/$sourceRoot";
 > +  in ''
 
-I thought about it and just use `..` (because the working directory when using CMake is `build`), but the previous version of the derivation was doing it like that, and I thought that maybe I should not change it. I also checked that several other derivations use the same `NIX_BUILD_TOP` environment variable, that's why I kept it.
-
-```
-$ rg --files-with-matches  NIX_BUILD_TOP pkgs | wc -l
-      68
-```
+Updated, and rebased on top of current HEAD of master.
