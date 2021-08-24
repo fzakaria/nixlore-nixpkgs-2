@@ -1,36 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python38Packages.pycdio: 2.1.0 -> 2.1.1
-Date: Tue, 24 Aug 2021 00:16:59 +0000
-Message-ID: <135489.patch.f834c8d4149f@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] ungoogled-chromium: 92.0.4515.131 -> 92.0.4515.159
+Date: Tue, 24 Aug 2021 00:17:00 +0000
+Message-ID: <135489.patch.c8eadad7e76b@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/f834c8d4149f29ca93733445f18f31701a057582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/c8eadad7e76bf1a4955f30891ec39cbd5730dcbb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycdio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycdio/default.nix b/pkgs/development/python-modules/pycdio/default.nix
-index 7dee3229f77f..fb298e62eff9 100644
---- a/pkgs/development/python-modules/pycdio/default.nix
-+++ b/pkgs/development/python-modules/pycdio/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "pycdio";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "01b7vqqfry071p60sabydym7r3m3rxszyqpdbs1qi5rk2sfyblnn";
-+    sha256 = "61734db8c554b7b1a2cb2da2e2c15d3f9f5973a57cfb06f8854c38029004a9f8";
-   };
- 
-   prePatch = ''
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 8a0dc4eee5cd..3012fdba1f50 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -44,9 +44,9 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "92.0.4515.131",
+-    "sha256": "0fnfyh61w6dmavvfbf2x1zzrby0xpx4jd4ifjsgyc39rsl789b5n",
+-    "sha256bin64": "04ykc7vgq47m595j0g0gl28n5rkki6aic7ck8xr08r5cia46gk3g",
++    "version": "92.0.4515.159",
++    "sha256": "04gxgimg5ygzx6nvfws5y9dppdfjg1fhyl8zbykmksbh1myk6zfr",
++    "sha256bin64": "0lxnqsvqr1kw6swvkhhz475j0xvaa58ha8r1gq8zxmk48mp41985",
+     "deps": {
+       "gn": {
+         "version": "2021-05-07",
+@@ -55,8 +55,8 @@
+         "sha256": "0x63jr5hssm9dl6la4q5ahy669k4gxvbapqxi5w32vv107jrj8v4"
+       },
+       "ungoogled-patches": {
+-        "rev": "92.0.4515.131-1",
+-        "sha256": "1nbgknj5ba116y47sxbp7pbma1bp0lmkyi3vk915x837ysaf6mrd"
++        "rev": "92.0.4515.159-1",
++        "sha256": "1mfkpkyj0sd2k07fzmxmqc24ywqqmcv3vpg1yhh96k676q0qkpd0"
+       }
+     }
+   }
