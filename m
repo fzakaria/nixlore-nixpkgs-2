@@ -1,55 +1,35 @@
-From: "shmish111" <shmish111@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fluxcd 0.16.2 broken
-Date: Tue, 24 Aug 2021 10:10:14 +0000
-Message-ID: <135539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: allow serial access when using deconz
+Date: Tue, 24 Aug 2021 10:11:12 +0000
+Message-ID: <135540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135539
-X-GitHub-Login: shmish111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135540
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Bootstrap does not create the correct versions of imagerepositories. See https://github.com/fluxcd/flux2/issues/759 for more detail.
+###### Motivation for this change
+@Church-
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. run flux bootstrap with `--components-extra=image-reflector-controller,image-automation-controller`
-2. run `kubectl get crd imagerepositories.image.toolkit.fluxcd.io -oyaml`
+###### Things done
 
-### Expected behavior
-`storedVersion` should be `v1beta1` but is `v1alpha2`
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-https://github.com/fluxcd/flux2/issues/759
-
-### Notify maintainers
-@jlesquembre 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.6.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.4pre20210503_6d2553a`
- - channels(davidsmith): `"nixos-20.09.4393.068984c00e0, nixpkgs-20.09.4393.068984c00e0, unstable-21.11pre310022.14b0f20fa1f"`
- - nixpkgs: `/Users/davidsmith/.nix-defexpr/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/135539
+GitHub: https://github.com/NixOS/nixpkgs/pull/135540
+base-commit: 3cd570dfcd3f7be23e816f91dccee0d7637759cd
