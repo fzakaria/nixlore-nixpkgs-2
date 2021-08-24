@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpcs: remove myself as maintainer
-Date: Tue, 24 Aug 2021 20:35:02 +0000
-Message-ID: <135590.merged.1629837302@nixpkgs.nixlore.dev>
-In-Reply-To: <135590@nixpkgs.nixlore.dev>
-References: <135590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] matrix-synapse: 1.40.0 -> 1.41.0
+Date: Tue, 24 Aug 2021 20:36:49 +0000
+Message-ID: <135595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135590
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135595
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 318668d0c1c745e41e24e6de3831e628a1757b4c.
+Bot-based backport to `release-21.05`, triggered by a label in #134671.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135595
+base-commit: 64fa98757bad3937d6cdf56d7b1c70d42b97f752
