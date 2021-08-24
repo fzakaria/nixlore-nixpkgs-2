@@ -1,37 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.censys: 2.0.3 -> 2.0.5
-Date: Tue, 24 Aug 2021 21:58:42 +0000
-Message-ID: <135604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.censys: 2.0.3 -> 2.0.5
+Date: Tue, 24 Aug 2021 21:58:43 +0000
+Message-ID: <135604.patch.4431c8f98e62@nixpkgs.nixlore.dev>
+In-Reply-To: <135604@nixpkgs.nixlore.dev>
+References: <135604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135604/commits/4431c8f98e6270aca2e64cb010d08b0e8ff7f6b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.0.5
-
-Change log: https://github.com/censys/censys-python/releases/tag/v2.0.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135604
-base-commit: 99342b2ef98942a8b61a194c7f357ab5f938420a
+ .../python-modules/censys/default.nix         | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
+index b3d152efab16..47f61242d63f 100644
+--- a/pkgs/development/python-modules/censys/default.nix
++++ b/pkgs/development/python-modules/censys/default.nix
+@@ -2,33 +2,41 @@
+ , backoff
+ , buildPythonPackage
+ , fetchFromGitHub
++, importlib-metadata
+ , parameterized
++, poetry-core
+ , pytestCheckHook
+ , pythonOlder
+ , requests
+ , requests-mock
+ , responses
+ , rich
+-, types-requests
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "censys";
+-  version = "2.0.3";
++  version = "2.0.5";
++  format = "pyproject";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "censys";
+     repo = "censys-python";
+     rev = "v${version}";
+-    sha256 = "0ga5f6xv6rylfvalnl3cflr0w30r771gb05n5cjhxisb8an0qcb6";
++    sha256 = "sha256-/vMDNHNUY3mpK9jSDPVhuA050rwZF8O6IjTCLqQZIWc=";
+   };
+ 
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
+   propagatedBuildInputs = [
+     backoff
+     requests
+     rich
+-    types-requests
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
+   ];
+ 
+   checkInputs = [
+@@ -39,9 +47,10 @@ buildPythonPackage rec {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "rich==10.3.0" "rich" \
+-      --replace "types-requests==0.1.11" "types-requests"
++    substituteInPlace pyproject.toml \
++      --replace 'backoff = "^1.11.1"' 'backoff = "*"' \
++      --replace 'requests = ">=2.26.0"' 'requests = "*"' \
++      --replace 'rich = "^10.6.0"' 'rich = "*"'
+     substituteInPlace pytest.ini --replace \
+       " --cov -rs -p no:warnings" ""
+   '';
