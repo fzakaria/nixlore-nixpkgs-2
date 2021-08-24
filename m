@@ -1,33 +1,41 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] haskellPackages.tophat: remove now unnecessary override
-Date: Tue, 24 Aug 2021 00:16:44 +0000
-Message-ID: <135489.patch.31fd1af3d3f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] haskellPackages.hasura-ekg-core: unbreak by adding overrides
+Date: Tue, 24 Aug 2021 00:16:45 +0000
+Message-ID: <135489.patch.e05214f28214@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/31fd1af3d3f373947c861bb83cb8609964781c94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/e05214f28214ff7faebc21174fb314652586a751
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This also similarly fixes haskellPackages.hasura-ekg-core.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ .../haskell-modules/configuration-common.nix          | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e6104f1e18e7..e39efa48b307 100644
+index e39efa48b307..8f45269c3008 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1888,10 +1888,6 @@ EOT
-   # https://github.com/google/proto-lens/issues/413
-   proto-lens = doJailbreak super.proto-lens;
- 
--  # Too strict bounds on profunctors
--  # https://github.com/jcranch/tophat/issues/1
--  tophat = doJailbreak super.tophat;
--
-   # 2021-06-20: Outdated upper bounds
-   # https://github.com/Porges/email-validate-hs/issues/58
-   email-validate = doJailbreak super.email-validate;
+@@ -1302,6 +1302,17 @@ self: super: {
+     doHaddock = false;
+     version = "2.0.7";
+   });
++  hasura-ekg-core = super.hasura-ekg-core.overrideScope (self: super: {
++    hspec = dontCheck self.hspec_2_8_3;
++    hspec-core = dontCheck self.hspec-core_2_8_3;
++    hspec-discover = dontCheck super.hspec-discover_2_8_3;
++  });
++  hasura-ekg-json = super.hasura-ekg-json.overrideScope (self: super: {
++    ekg-core = self.hasura-ekg-core;
++    hspec = dontCheck self.hspec_2_8_3;
++    hspec-core = dontCheck self.hspec-core_2_8_3;
++    hspec-discover = dontCheck super.hspec-discover_2_8_3;
++  });
+   pg-client = overrideCabal (super.pg-client.override {
+     resource-pool = self.hasura-resource-pool;
+   }) (drv: {
