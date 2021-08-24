@@ -1,21 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.poetry: 1.1.7 -> 1.1.8
-Date: Tue, 24 Aug 2021 21:16:15 +0000
-Message-ID: <135502.r737700914@nixpkgs.nixlore.dev>
-In-Reply-To: <135502@nixpkgs.nixlore.dev>
-References: <135502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] haskellPackages: update stackage and hackage
+Date: Tue, 24 Aug 2021 21:17:32 +0000
+Message-ID: <135453.c904983388@nixpkgs.nixlore.dev>
+In-Reply-To: <135453@nixpkgs.nixlore.dev>
+References: <135453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135502#pullrequestreview-737700914
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135453#issuecomment-904983388
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> The `dhall-nix` bounds failure can be fixed by downgrading `dhall-nix` to version 1.1.21 until Stackage upgrades `dhall` to version 1.40.1
 
-> That said it ends up being a very big rebuild and it leaves me wondering if pylint intentionally was out of date?
-
-It was probably just forgotten because it requires multiple package updates.
-
-Please split each package update into its own commit.
+@Gabriel439, done in 51e99b6e4c516fa0e9838a4abf0ba0f5061e4d12.
