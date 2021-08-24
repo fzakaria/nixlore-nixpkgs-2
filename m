@@ -1,15 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nhentai: init -> 0.4.16
-Date: Tue, 24 Aug 2021 16:30:23 +0000
-Message-ID: <135489.c904794210@nixpkgs.nixlore.dev>
-In-Reply-To: <135489@nixpkgs.nixlore.dev>
-References: <135489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {livesplit-core,redtimer}: init
+Date: Tue, 24 Aug 2021 16:31:07 +0000
+Message-ID: <135479.c904794806@nixpkgs.nixlore.dev>
+In-Reply-To: <135479@nixpkgs.nixlore.dev>
+References: <135479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489#issuecomment-904794210
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135479#issuecomment-904794806
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, i think that everything
+/marvin opt-in
+/status needs_reviewer
