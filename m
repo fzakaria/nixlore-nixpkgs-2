@@ -1,56 +1,68 @@
 From: "Jean-Paul Calderone" <exarkun@twistedmatrix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] pythonPackages.txtorcon: run tests with trial and disable for <py3.5
-Date: Tue, 24 Aug 2021 00:17:20 +0000
-Message-ID: <135489.patch.21cdf1bfd2da@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] pythonPackages.tubes: init at 0.2.0
+Date: Tue, 24 Aug 2021 00:17:21 +0000
+Message-ID: <135489.patch.b1f1def251eb@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/21cdf1bfd2da3722b73a2557146bf4449289b79c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/b1f1def251eb80e391970ca239bb79c8e1de1f8e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/txtorcon/default.nix         | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ .../python-modules/tubes/default.nix          | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tubes/default.nix
 
-diff --git a/pkgs/development/python-modules/txtorcon/default.nix b/pkgs/development/python-modules/txtorcon/default.nix
-index 08a316ece8c9..23fa4735ef70 100644
---- a/pkgs/development/python-modules/txtorcon/default.nix
-+++ b/pkgs/development/python-modules/txtorcon/default.nix
-@@ -1,4 +1,4 @@
--{lib, buildPythonPackage, fetchPypi, isPy3k, incremental, ipaddress, twisted
-+{ lib, python, buildPythonPackage, pythonOlder, fetchPypi, isPy3k, incremental, ipaddress, twisted
- , automat, zope_interface, idna, pyopenssl, service-identity, pytest, mock, lsof
- , GeoIP, isPy27}:
- 
-@@ -18,21 +18,18 @@ buildPythonPackage rec {
-     sha256 = "aebf0b9ec6c69a029f6b61fd534e785692e28fdcd2fd003ce3cc132b9393b7d6";
-   };
- 
--  # zope.interface issue
--  doCheck = isPy3k;
--  # Skip a failing test until fixed upstream:
--  # https://github.com/meejah/txtorcon/issues/250
-+  # Based on what txtorcon tox.ini will automatically test, allow back as far
-+  # as Python 3.5.
-+  disabled = pythonOlder "3.5";
+diff --git a/pkgs/development/python-modules/tubes/default.nix b/pkgs/development/python-modules/tubes/default.nix
+new file mode 100644
+index 000000000000..0dbfe2206570
+--- /dev/null
++++ b/pkgs/development/python-modules/tubes/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, fetchPypi, python
++, characteristic, six, twisted
++}:
 +
-   checkPhase = ''
--    pytest --ignore=test/test_util.py .
-+    ${python.interpreter} -m twisted.trial -j $NIX_BUILD_CORES ./test
-   '';
++buildPythonPackage rec {
++  pname = "tubes";
++  version = "0.2.0";
++
++  src = fetchPypi {
++    pname = "Tubes";
++    inherit version;
++    sha256 = "0sg1gg2002h1xsgxigznr1zk1skwmhss72dzk6iysb9k9kdgymcd";
++  };
++
++  propagatedBuildInputs = [ characteristic six twisted ];
++
++  checkPhase = ''
++    ${python.interpreter} -m twisted.trial -j $NIX_BUILD_CORES tubes
++  '';
++
++  pythonImportsCheck = [ "tubes" ];
++
++  meta = with lib; {
++    description = "a data-processing and flow-control engine for event-driven programs";
++    homepage    = "https://github.com/twisted/tubes";
++    license     = licenses.mit;
++    maintainers = with maintainers; [ exarkun ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f0e7f84350d2..428913333280 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8924,6 +8924,8 @@ in {
  
-   meta = {
-     description = "Twisted-based Tor controller client, with state-tracking and configuration abstractions";
-     homepage = "https://github.com/meejah/txtorcon";
--    maintainers = with lib.maintainers; [ jluttine ];
--    # Currently broken on Python 2.7. See
--    # https://github.com/NixOS/nixpkgs/issues/71826
--    broken = isPy27;
-+    maintainers = with lib.maintainers; [ jluttine exarkun ];
-     license = lib.licenses.mit;
-   };
- }
+   ttp = callPackage ../development/python-modules/ttp { };
+ 
++  tubes = callPackage ../development/python-modules/tubes { };
++
+   tunigo = callPackage ../development/python-modules/tunigo { };
+ 
+   tubeup = callPackage ../development/python-modules/tubeup { };
