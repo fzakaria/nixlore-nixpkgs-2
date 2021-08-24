@@ -1,39 +1,36 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/append-initrd-secrets: fix shebang
-Date: Tue, 24 Aug 2021 13:38:29 +0000
-Message-ID: <135556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/append-initrd-secrets: fix shebang #135556
+Date: Tue, 24 Aug 2021 13:38:30 +0000
+Message-ID: <135556.patch.7771637e9fca@nixpkgs.nixlore.dev>
+In-Reply-To: <135556@nixpkgs.nixlore.dev>
+References: <135556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135556/commits/7771637e9fca0402c388d76fe626dff3933ce516
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+see
+- https://gist.github.com/superherointj/5c2a8574e63366f2c4df4cf3506ee0f3
+- https://github.com/lucasew/playground/blob/master/poc/subprocess_shebang
 
-###### Things done
-
-I've changed one shebang that was causing trouble when called from python's subprocess. I've made a PoC to isolate the problem and it's clearly the wrong shebang. I don't know why the non-standard shebang was being used BTW but I was able to replicate the problem [1]. This problem caused a system generation build to fail [2].
-
-[1] https://github.com/lucasew/playground/blob/master/poc/subprocess_shebang
-[2] https://gist.github.com/superherointj/5c2a8574e63366f2c4df4cf3506ee0f3
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135556
-base-commit: 4ed3374da7216de997078869c695858846f3bc61
+ nixos/modules/system/boot/stage-1.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index 03133fa1bc43..42d98de791c2 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -347,7 +347,7 @@ let
+       compressorExe = initialRamdisk.compressorExecutableFunction pkgs;
+     in pkgs.writeScriptBin "append-initrd-secrets"
+       ''
+-        #!${pkgs.bash}/bin/bash -e
++        #!/usr/bin/env bash
+         function usage {
+           echo "USAGE: $0 INITRD_FILE" >&2
+           echo "Appends this configuration's secrets to INITRD_FILE" >&2
