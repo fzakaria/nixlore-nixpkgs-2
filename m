@@ -1,39 +1,41 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] tintin: fix on darwin
-Date: Tue, 24 Aug 2021 08:34:55 +0000
-Message-ID: <135525.patch.b0f07a1695cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] xfitter: enable WITH_YAML support on darwin
+Date: Tue, 24 Aug 2021 08:34:56 +0000
+Message-ID: <135525.patch.9c8f6efc550a@nixpkgs.nixlore.dev>
 In-Reply-To: <135525@nixpkgs.nixlore.dev>
 References: <135525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135525/commits/b0f07a1695cfe9f0383ecd90acd9250ec0f33e59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135525/commits/9c8f6efc550a04213236c308bc2f88d176527efa
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/tintin/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/science/physics/xfitter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/tintin/default.nix b/pkgs/games/tintin/default.nix
-index 73070db244f0..b813900ca39f 100644
---- a/pkgs/games/tintin/default.nix
-+++ b/pkgs/games/tintin/default.nix
-@@ -1,4 +1,5 @@
- { stdenv, fetchurl, lib, zlib, pcre
+diff --git a/pkgs/applications/science/physics/xfitter/default.nix b/pkgs/applications/science/physics/xfitter/default.nix
+index 230f2f0e0efb..51d6c9d68fe4 100644
+--- a/pkgs/applications/science/physics/xfitter/default.nix
++++ b/pkgs/applications/science/physics/xfitter/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl, apfel, apfelgrid, applgrid, blas, gfortran, lhapdf, lapack, libyaml, lynx
+ , mela, root5, qcdnum, which, libtirpc
 +, memorymappingHook, memstreamHook
- , tlsSupport ? true, gnutls ? null
- # ^ set { tlsSupport = false; } to reduce closure size by ~= 18.6 MB
  }:
-@@ -15,7 +16,9 @@ stdenv.mkDerivation rec {
-   };
  
-   nativeBuildInputs = lib.optional tlsSupport gnutls.dev;
--  buildInputs = [ zlib pcre ] ++ lib.optional tlsSupport gnutls;
-+  buildInputs = [ zlib pcre ]
+ stdenv.mkDerivation rec {
+@@ -36,9 +37,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ gfortran which ];
+   buildInputs =
+-    [ apfel apfelgrid applgrid blas lhapdf lapack mela root5 qcdnum ]
+-    # pdf2yaml requires fmemopen and open_memstream which are not readily available on Darwin
+-    ++ lib.optional (!stdenv.isDarwin) libyaml
++    [ apfel apfelgrid applgrid blas lhapdf libyaml lapack mela root5 qcdnum ]
 +    ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memorymappingHook memstreamHook ]
-+    ++ lib.optional tlsSupport gnutls;
- 
-   preConfigure = ''
-     cd src
+     ++ lib.optional (stdenv.hostPlatform.libc == "glibc") libtirpc
+     ;
+   propagatedBuildInputs = [ lynx ];
