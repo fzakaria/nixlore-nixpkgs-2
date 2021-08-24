@@ -1,15 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 3.4.7 -> 3.4.8
-Date: Tue, 24 Aug 2021 23:08:10 +0000
-Message-ID: <135594.c905034375@nixpkgs.nixlore.dev>
-In-Reply-To: <135594@nixpkgs.nixlore.dev>
-References: <135594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stage-1: fix copytoram option for loopback.cfg boot
+Date: Tue, 24 Aug 2021 23:36:56 +0000
+Message-ID: <135608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135594#issuecomment-905034375
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135608
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-macos 10.15 successfully builds `cryptography` on py3.8, 3.9, as well as `certbot` `paramiko` `pyopenssl` `pysaml2` and `requests` on py3.8.
+###### Motivation for this change
+
+Without this, the tmpfs will be attempted to be created with a missing size argument (because blockdev doesn't work on the ISO file), making the installer fail to continue with the boot.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135608
+base-commit: 0cc67d775fba1af56eea9420c81e524f94376564
