@@ -1,19 +1,33 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean: 3.31.0 -> 3.32.1
-Date: Tue, 24 Aug 2021 22:00:52 +0000
-Message-ID: <135481.r737729972@nixpkgs.nixlore.dev>
-In-Reply-To: <135481@nixpkgs.nixlore.dev>
-References: <135481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add implemetations of open_memstream/fmemopen to be used on BSDs
+Date: Tue, 24 Aug 2021 22:02:56 +0000
+Message-ID: <135525.rc695247999@nixpkgs.nixlore.dev>
+In-Reply-To: <135525.patch.66f3da43f9bf@nixpkgs.nixlore.dev>
+References: <135525@nixpkgs.nixlore.dev> <135525.patch.66f3da43f9bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135481#pullrequestreview-737729972
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135525#discussion_r695247999
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/memstream/default.nix b/pkgs/development/libraries/memstream/default.nix
+> @@ -0,0 +1,43 @@
+> +{ lib, stdenv, fetchurl }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "memstream";
+> +  version = "0.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://piumarta.com/software/memstream/memstream-0.1.tar.gz";
 
-Builds & runs, macos 10.15 & nixos x86_64
+```suggestion
+stdenv.mkDerivation rec {
+  pname = "memstream";
+  version = "0.1";
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+  src = fetchurl {
+    url = "https://piumarta.com/software/memstream/memstream-${version}.tar.gz";
+```
