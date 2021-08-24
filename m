@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pdoc3: 0.9.2 -> 0.10.0
-Date: Tue, 24 Aug 2021 17:49:04 +0000
-Message-ID: <135261.c904850067@nixpkgs.nixlore.dev>
-In-Reply-To: <135261@nixpkgs.nixlore.dev>
-References: <135261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: introduce withCFlags
+Date: Tue, 24 Aug 2021 17:52:15 +0000
+Message-ID: <135533.rc695074633@nixpkgs.nixlore.dev>
+In-Reply-To: <135533.rc694854435@nixpkgs.nixlore.dev>
+References: <135533@nixpkgs.nixlore.dev> <135533.rc694854435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135261#issuecomment-904850067
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135533#discussion_r695074633
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well.. if it can be fixed easily one of us should fix it or explicitly disable it for 3.9. I'm guessing this is just oversight from the test author and imagine upstream have run into this issue too, so they may have a solution. Haven't looked too deep.
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -238,4 +238,23 @@ rec {
+> [...]
+> +     compilerFlags appended and passed to the compiler.
+> +
+> +     This example would recompile every derivation on the system with
+> +     -funroll-loops and -O3 passed to each gcc invocation.
+> +
+> +     Example:
+> +       nixpkgs.overlays = [
+> +         (self: super: { stdenv = super.useTheseFlags { stdenv = super.stdenv; compilerFlags = [ "-funroll-loops" "-O3" ]; }; })
+
+Hold on a sec. I am 99.9999999999% sure such o verlay results in infinite recursion :thinking:
