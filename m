@@ -1,91 +1,99 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] hyx: use memstreamHook
-Date: Tue, 24 Aug 2021 08:34:53 +0000
-Message-ID: <135525.patch.8b2abe429d30@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] memorymapping: init at unstable-2014-02-20
+Date: Tue, 24 Aug 2021 08:34:54 +0000
+Message-ID: <135525.patch.e3ba3411c5c6@nixpkgs.nixlore.dev>
 In-Reply-To: <135525@nixpkgs.nixlore.dev>
 References: <135525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135525/commits/8b2abe429d30a23ffb58a02fd7abddd87e22d154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135525/commits/e3ba3411c5c67453c0e999dbb222b5319691b612
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/hyx/default.nix     | 17 ++++++----------
- pkgs/tools/text/hyx/memstream.patch | 31 -----------------------------
- 2 files changed, 6 insertions(+), 42 deletions(-)
- delete mode 100644 pkgs/tools/text/hyx/memstream.patch
+ .../libraries/memorymapping/default.nix       | 43 +++++++++++++++++++
+ .../libraries/memorymapping/setup-hook.sh     |  6 +++
+ pkgs/top-level/all-packages.nix               |  5 +++
+ 3 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/libraries/memorymapping/default.nix
+ create mode 100644 pkgs/development/libraries/memorymapping/setup-hook.sh
 
-diff --git a/pkgs/tools/text/hyx/default.nix b/pkgs/tools/text/hyx/default.nix
-index c2b055be7df9..c287b37dd1b5 100644
---- a/pkgs/tools/text/hyx/default.nix
-+++ b/pkgs/tools/text/hyx/default.nix
-@@ -1,11 +1,5 @@
--{ lib, stdenv, fetchurl }:
--let
--  # memstream — POSIX memory streams for BSD
--  memstream = fetchurl {
--    url = "https://piumarta.com/software/memstream/memstream-0.1.tar.gz";
--    sha256 = "0kvdb897g7nyviaz72arbqijk2g2wa61cmi3l5yh48rzr49r3a3a";
--  };
--in
-+{ lib, stdenv, fetchurl, memstreamHook }:
+diff --git a/pkgs/development/libraries/memorymapping/default.nix b/pkgs/development/libraries/memorymapping/default.nix
+new file mode 100644
+index 000000000000..ebab23fe471e
+--- /dev/null
++++ b/pkgs/development/libraries/memorymapping/default.nix
+@@ -0,0 +1,43 @@
++{ lib, stdenv, fetchFromGitHub }:
 +
- stdenv.mkDerivation rec {
-   pname = "hyx";
-   version = "2020-06-09";
-@@ -15,11 +9,12 @@ stdenv.mkDerivation rec {
-     sha256 = "1x8dmll93hrnj24kn5knpwj36y6r1v2ygwynpjwrg2hwd4c1a8hi";
-   };
++stdenv.mkDerivation {
++  pname = "memorymapping";
++  version = "unstable-2014-02-20";
++
++  src = fetchFromGitHub {
++    owner = "NimbusKit";
++    repo = "memorymapping";
++    rev = "fc285afe13cb9d56a40c647b8ed6d6bd40636af7";
++    sha256 = "sha256-9u/QvK9TDsKxcubINH2OAbx5fXXkKF0+YT7LoLDaF0M=";
++  };
++
++  dontConfigure = true;
++
++  buildPhase = ''
++    runHook preBuild
++
++    $CC -c src/fmemopen.c
++    $AR rcs libmemorymapping.a fmemopen.o
++    sed -e '1i#include <stdio.h>' -i src/fmemopen.h
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D libmemorymapping.a "$out"/lib/libmemorymapping.a
++    install -D src/fmemopen.h "$out"/include/fmemopen.h
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://nimbuskit.github.io/memorymapping/";
++    description = "fmemopen for Mac OS and iOS";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ veprbl ];
++    platforms = platforms.unix;
++    broken = stdenv.isAarch64;
++  };
++}
+diff --git a/pkgs/development/libraries/memorymapping/setup-hook.sh b/pkgs/development/libraries/memorymapping/setup-hook.sh
+new file mode 100644
+index 000000000000..5ee3470fe370
+--- /dev/null
++++ b/pkgs/development/libraries/memorymapping/setup-hook.sh
+@@ -0,0 +1,6 @@
++useMemorymapping () {
++  export NIX_CFLAGS_COMPILE="${NIX_CFLAGS_COMPILE-}${NIX_CFLAGS_COMPILE:+ }-include fmemopen.h";
++  export NIX_LDFLAGS="${NIX_LDFLAGS-}${NIX_LDFLAGS:+ }-lmemorymapping";
++}
++
++postHooks+=(useMemorymapping)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3941ed856ff6..6e65688702c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17309,6 +17309,11 @@ in
  
--  postUnpack = lib.optionalString stdenv.isDarwin ''
--    tar --strip=1 -C $sourceRoot -xf ${memstream} --wildcards "memstream-0.1/memstream.[hc]"
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace Makefile \
-+      --replace "-Wl,-z,relro,-z,now -fpic -pie" ""
-   '';
+   mediastreamer-openh264 = callPackage ../development/libraries/mediastreamer/msopenh264.nix { };
  
--  patches = lib.optional stdenv.isDarwin ./memstream.patch;
-+  buildInputs = lib.optional (stdenv.system == "x86_64-darwin") memstreamHook;
- 
-   installPhase = ''
-     install -vD hyx $out/bin/hyx
-diff --git a/pkgs/tools/text/hyx/memstream.patch b/pkgs/tools/text/hyx/memstream.patch
-deleted file mode 100644
-index a02509ced762..000000000000
---- a/pkgs/tools/text/hyx/memstream.patch
-+++ /dev/null
-@@ -1,31 +0,0 @@
--diff -Naur hyx-2020.06.09.org/Makefile hyx-2020.06.09/Makefile
----- hyx-2020.06.09.org/Makefile	2020-06-09 15:19:50.000000000 +0300
--+++ hyx-2020.06.09/Makefile	2020-07-22 11:46:40.000000000 +0300
--@@ -1,6 +1,6 @@
-- 
-- all: CFLAGS ?= -O2 -Wl,-s \
---               -Wl,-z,relro,-z,now -fpic -pie -D_FORTIFY_SOURCE=2 -fstack-protector-all
--+               -D_FORTIFY_SOURCE=2 -fstack-protector-all
-- all: CFLAGS += -std=c99 -pedantic -Wall -Wextra -DNDEBUG
-- all: hyx
-- 
--@@ -13,7 +13,7 @@
-- hyx: *.h *.c
-- 	$(CC) \
-- 		$(CFLAGS) \
---		hyx.c common.c blob.c history.c view.c input.c \
--+		hyx.c common.c blob.c history.c view.c input.c memstream.c \
-- 		-o hyx
-- 
-- clean:
--diff -Naur hyx-2020.06.09.org/view.c hyx-2020.06.09/view.c
----- hyx-2020.06.09.org/view.c	2020-06-09 15:19:50.000000000 +0300
--+++ hyx-2020.06.09/view.c	2020-07-22 11:49:09.000000000 +0300
--@@ -4,6 +4,7 @@
-- #include "view.h"
-- #include "input.h"
-- #include "ansi.h"
--+#include "memstream.h"
-- 
-- #include <stdlib.h>
-- #include <stdio.h>
++  memorymapping = callPackage ../development/libraries/memorymapping { };
++  memorymappingHook = makeSetupHook {
++    deps = [ memorymapping ];
++  } ../development/libraries/memorymapping/setup-hook.sh;
++
+   memstream = callPackage ../development/libraries/memstream { };
+   memstreamHook = makeSetupHook {
+     deps = [ memstream ];
