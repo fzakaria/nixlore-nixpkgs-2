@@ -1,15 +1,16 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stacks: 2.55 -> 2.59
-Date: Tue, 24 Aug 2021 16:03:18 +0000
-Message-ID: <135212.merged.1629820998@nixpkgs.nixlore.dev>
-In-Reply-To: <135212@nixpkgs.nixlore.dev>
-References: <135212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: cleanup depedencies, drop steveej from maintainers
+Date: Tue, 24 Aug 2021 16:06:12 +0000
+Message-ID: <135528.c904774902@nixpkgs.nixlore.dev>
+In-Reply-To: <135528@nixpkgs.nixlore.dev>
+References: <135528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135212
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135528#issuecomment-904774902
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c2e2ffe95ca9253990f056083642b440874a1d5.
+Does this version include the fix for the cursor hole-punching?
+![image](https://user-images.githubusercontent.com/1719781/130651096-7bcb9126-ecc3-42ef-99ae-15f9a18d9318.png)
