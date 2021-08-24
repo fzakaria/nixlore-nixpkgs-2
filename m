@@ -1,36 +1,61 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] theme-obsidian2: 2.18 -> 2.19
-Date: Tue, 24 Aug 2021 00:17:24 +0000
-Message-ID: <135489.patch.64db973126ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] buildGo{Module,Package}: warn if buildFlags is used
+Date: Tue, 24 Aug 2021 00:17:25 +0000
+Message-ID: <135489.patch.ead145dbc6f5@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/64db973126ba01bfaa613e93230769bb231b776e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/ead145dbc6f5fdcd722bd2aa48076cf5ec088a13
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/themes/obsidian2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/go-modules/generic/default.nix  | 5 +++++
+ pkgs/development/go-packages/generic/default.nix | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/data/themes/obsidian2/default.nix b/pkgs/data/themes/obsidian2/default.nix
-index a965af53d421..8d431a0d061c 100644
---- a/pkgs/data/themes/obsidian2/default.nix
-+++ b/pkgs/data/themes/obsidian2/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 5ab5818a6c1f..a7852bcc7e5d 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -46,6 +46,9 @@
+ # Not needed with buildGoModule
+ , goPackagePath ? ""
  
- stdenv.mkDerivation rec {
-   pname = "theme-obsidian2";
--  version = "2.18";
-+  version = "2.19";
++# needed for buildFlags warning
++, buildFlags ? ""
++
+ , ... }@args':
  
-   src = fetchurl {
-     url = "https://github.com/madmaxms/theme-obsidian-2/releases/download/v${version}/obsidian-2-theme.tar.xz";
--    sha256 = "1w3grlkws4ih7333hys33z4bgm33jbc78bq2pyp8nzw4q9d2hz2r";
-+    sha256 = "sha256-GGnrix8utJ34pszuoxcMY5Yr0stwL17Y812FIiRZOUk=";
-   };
+ with builtins;
+@@ -268,4 +271,6 @@ let
+     };
+   });
+ in
++lib.warnIf (buildFlags != "")
++  "Use the `ldflags` and/or `tags` attributes instead of `buildFlags`"
+   package
+diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
+index 6700dec082bc..6eaeee2a1230 100644
+--- a/pkgs/development/go-packages/generic/default.nix
++++ b/pkgs/development/go-packages/generic/default.nix
+@@ -43,6 +43,9 @@
  
-   sourceRoot = ".";
+ , CGO_ENABLED ? go.CGO_ENABLED
+ 
++# needed for buildFlags warning
++, buildFlags ? ""
++
+ , meta ? {}, ... } @ args:
+ 
+ 
+@@ -257,4 +260,6 @@ let
+     } // meta;
+   });
+ in
++lib.warnIf (buildFlags != "")
++  "Use the `ldflags` and/or `tags` attributes instead of `buildFlags`"
+   package
