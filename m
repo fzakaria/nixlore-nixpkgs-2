@@ -1,38 +1,38 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] grpc: 1.39.0 -> 1.39.1
-Date: Tue, 24 Aug 2021 00:16:54 +0000
-Message-ID: <135489.patch.208bcac90a2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] git-delete-merged-branches: 6.0.5 -> 6.3.0
+Date: Tue, 24 Aug 2021 00:16:55 +0000
+Message-ID: <135489.patch.b5240f753fbc@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/208bcac90a2f0a9144f5e95e70bb557058edf68c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/b5240f753fbcaabc94c6f58832fd1d2edf9dd6bd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/grpc/default.nix | 4 ++--
+ .../git-and-tools/git-delete-merged-branches/default.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index 640136ec8b08..f015773e2041 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix b/pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix
+index 5193cd2531f4..fca3200dce8b 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "grpc";
--  version = "1.39.0"; # N.B: if you change this, change pythonPackages.grpcio-tools to a matching version too
-+  version = "1.39.1"; # N.B: if you change this, change pythonPackages.grpcio-tools to a matching version too
+ python3Packages.buildPythonApplication rec {
+   pname = "git-delete-merged-branches";
+-  version = "6.0.5";
++  version = "6.3.0";
  
    src = fetchFromGitHub {
-     owner = "grpc";
-     repo = "grpc";
-     rev = "v${version}";
--    sha256 = "1wa7n7mf20fnvxqw093kr7a4c7vilcmx9yl3hicnyfcd663jgqvd";
-+    sha256 = "1yrr04g6faphh4hwzryqrwzgcr0hqqh05x9mc3vhpzmdkrrbz4zn";
-     fetchSubmodules = true;
+     owner = "hartwork";
+     repo = pname;
+     rev = version;
+-    sha256 = "1mlmikcpm94nymid35v9rx9dyprhwidgwbdfd5zhsw502d40v0xp";
++    sha256 = "sha256-mUgSIwU39BT0bCA2UQANe2Yzkgl2xAmXQQ9P2bLoEMc=";
    };
  
+   propagatedBuildInputs = with python3Packages; [
