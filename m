@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yara: 4.1.1 -> 4.1.2
-Date: Tue, 24 Aug 2021 22:07:27 +0000
-Message-ID: <135547.merged.1629842847@nixpkgs.nixlore.dev>
-In-Reply-To: <135547@nixpkgs.nixlore.dev>
-References: <135547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add implemetations of open_memstream/fmemopen to be used on BSDs
+Date: Tue, 24 Aug 2021 22:14:58 +0000
+Message-ID: <135525.rc695253800@nixpkgs.nixlore.dev>
+In-Reply-To: <135525.rc695247999@nixpkgs.nixlore.dev>
+References: <135525@nixpkgs.nixlore.dev> <135525.rc695247999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135547
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135525#discussion_r695253800
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5609e7a6ad0c9816c7c77e67c813b7d0ac16dcc7.
+> diff --git a/pkgs/development/libraries/memstream/default.nix b/pkgs/development/libraries/memstream/default.nix
+> @@ -0,0 +1,43 @@
+> +{ lib, stdenv, fetchurl }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "memstream";
+> +  version = "0.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://piumarta.com/software/memstream/memstream-0.1.tar.gz";
+
+Okay
