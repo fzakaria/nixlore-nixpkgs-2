@@ -1,48 +1,54 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: introduce withCFlags
-Date: Tue, 24 Aug 2021 09:21:42 +0000
-Message-ID: <135533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: introduce withCFlags
+Date: Tue, 24 Aug 2021 09:21:43 +0000
+Message-ID: <135533.patch.ef335865917f@nixpkgs.nixlore.dev>
+In-Reply-To: <135533@nixpkgs.nixlore.dev>
+References: <135533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135533/commits/ef335865917fd8323dbd28d552cb7f921ccef0e4
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Adds an easy method of appending compiler flags to your stdenv via a
+list.
 
-This PR adds an easy method of appending compiler flags to your stdenv via a list.
-
-It adds a new function called `withCFlags` which lets anyone create a new stdenv with a *list* of compiler flags, or anything one might want to add to the CLI of each gcc invocation.
-
-In my own system, I wanted to have everything use `-O3` and `-funroll-loops` so I did that like this.
-```nix
-{
-  nixpkgs.overlays = [
-    (self: super: {
-      stdenv = super.withCFlags [ "-funroll-loops" "-O3" ] super.stdenv;
-    })
-  ];
-}
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: tomberek <tomberek@users.noreply.github.com>
+Co-authored-by: Gytis Ivaskevicius <gytis02.21@gmail.com>
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135533
-base-commit: 0ffa5833d98094cb29534d3b97b5f472688462ff
+ pkgs/stdenv/adapters.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 719f67998266..a323c8a986a2 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -238,4 +238,25 @@ rec {
+         allowSubstitutes = false;
+       });
+     });
++
++
++  /* Modify a stdenv so that it builds binaries with the specified list of
++     compilerFlags appended and passed to the compiler.
++
++     This example would recompile every derivation on the system with
++     -funroll-loops and -O3 passed to each gcc invocation.
++
++     Example:
++       nixpkgs.overlays = [
++         (self: super: {
++           stdenv = super.withCFlags [ "-funroll-loops" "-O3" ] super.stdenv;
++         })
++       ];
++  */
++  withCFlags = compilerFlags: stdenv:
++    stdenv.override (old: {
++      mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
++        NIX_CFLAGS_COMPILE = toString (args.NIX_CFLAGS_COMPILE or "") + " ${toString compilerFlags}";
++      });
++    });
+ }
