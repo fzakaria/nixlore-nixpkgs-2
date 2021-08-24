@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] haskellPackages: update stackage and hackage
-Date: Tue, 24 Aug 2021 21:17:32 +0000
-Message-ID: <135453.c904983388@nixpkgs.nixlore.dev>
-In-Reply-To: <135453@nixpkgs.nixlore.dev>
-References: <135453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.bitarray: 2.3.1 -> 2.3.2
+Date: Tue, 24 Aug 2021 21:17:39 +0000
+Message-ID: <135497.c904983441@nixpkgs.nixlore.dev>
+In-Reply-To: <135497@nixpkgs.nixlore.dev>
+References: <135497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135453#issuecomment-904983388
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135497#issuecomment-904983441
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `dhall-nix` bounds failure can be fixed by downgrading `dhall-nix` to version 1.1.21 until Stackage upgrades `dhall` to version 1.40.1
-
-@Gabriel439, done in 51e99b6e4c516fa0e9838a4abf0ba0f5061e4d12.
+Ugh no quick way of rescuing this, I'll just let it get superseded.
