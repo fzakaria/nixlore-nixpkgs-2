@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.*: make big-parallel
-Date: Tue, 24 Aug 2021 08:58:06 +0000
-Message-ID: <135483.c904457339@nixpkgs.nixlore.dev>
-In-Reply-To: <135483@nixpkgs.nixlore.dev>
-References: <135483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghc: enable build on aarch64-darwin (aka Apple Silicon)
+Date: Tue, 24 Aug 2021 08:58:07 +0000
+Message-ID: <135345.c904457357@nixpkgs.nixlore.dev>
+In-Reply-To: <135345@nixpkgs.nixlore.dev>
+References: <135345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135483#issuecomment-904457339
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135345#issuecomment-904457357
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`--cores 8` gave about 5% longer time, and `--cores 4` additional 26%.  Hydra is now set up that without the big-parallel tag it uses `--cores 2` (in some cases), so I'd expect this PR to cause some speed up typically, even though the build doesn't scale well above `--cores 4`.
+> it'll tell you the precise problem
+
+Correct. This is a code-signing issue and most possibly related to #132660
+
+```
+kernel: ignoring detached code signature on 'ghc' with cdhash '6b0c137429d3d8ff8ff96c9a633485395fe95f25' because it is invalid, or not a simple adhoc signature.
+kernel: CODE SIGNING: process 30727[ghc]: rejecting invalid page at address 0x104344000 from offset 0x0 in file "/nix/store/2zjkgh2c1lp4j10xdlgyrfs4jlj641dv-ghc-8.10.6/lib/ghc-8.10.6/bin/ghc" (cs_mtime:1.0 == mtime:1.0) (signed:1 validated:1 tainted:1 nx:0 wpmapped:0 dirty:0 depth:0)
+```
