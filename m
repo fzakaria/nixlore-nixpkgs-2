@@ -1,15 +1,20 @@
-From: "lobre" <lobre@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim missing libstdc++.so.6
-Date: Tue, 24 Aug 2021 16:00:00 +0000
-Message-ID: <130152.c904769432@nixpkgs.nixlore.dev>
-In-Reply-To: <130152@nixpkgs.nixlore.dev>
-References: <130152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.requests: 2.25.1 -> 2.26.0
+Date: Tue, 24 Aug 2021 21:06:00 +0000
+Message-ID: <130224.r737693041@nixpkgs.nixlore.dev>
+In-Reply-To: <130224@nixpkgs.nixlore.dev>
+References: <130224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130152#issuecomment-904769432
-X-GitHub-Login: lobre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130224#pullrequestreview-737693041
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also facing this issue. Can we please reopen?
+Approved.
+
+Is home-assistant sufficient enough to check for build failures?
+What do you think @mweinelt @jonringer @fabaff ?
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
