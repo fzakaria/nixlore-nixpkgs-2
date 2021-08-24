@@ -1,21 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.*: make big-parallel
-Date: Tue, 24 Aug 2021 00:34:12 +0000
-Message-ID: <135483.c904228920@nixpkgs.nixlore.dev>
-In-Reply-To: <135483@nixpkgs.nixlore.dev>
-References: <135483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] octoprint: 1.5.3 -> 1.6.1
+Date: Tue, 24 Aug 2021 00:50:21 +0000
+Message-ID: <135302.c904233672@nixpkgs.nixlore.dev>
+In-Reply-To: <135302@nixpkgs.nixlore.dev>
+References: <135302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135483#issuecomment-904228920
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135302#issuecomment-904233672
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never really actively used `requiredSystemFeatuers`.  For anyone else looking at this, here's an explanation of `requiredSystemFeatures` from the Nix manual: https://nixos.org/manual/nix/stable/#chap-distributed-builds.
-
-This seems to make sense and LGTM.
-
-------------------------------
-
-_edit_: @sternenseemann One thing I was just thinking about.  `big-parallel` means that it will be built in Hydra on a machine with lots of cores, right?  However, I thought there was a bug in ghc that made it take a long time to compile when building on a machine with a lot of cores.  Will marking this `big-parallel` cause ghc to always take a long time to build on Hydra?
+@mweinelt Well, there's actually one piece of breakage that isn't fixed here, and that's the fact that you have to add the octoprint user to dialout in order to access `/dev/tty*`, which would be better done in the service. Maybe you know of a way to do that? As it stands right now, if someone were to do `services.octoprint.enable = true;` and they were to plug a device into their USB port, Octoprint would see it, but be unable to access and use it.
