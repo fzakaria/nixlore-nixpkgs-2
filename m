@@ -1,77 +1,37 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS's systemd abstraction doesn't work with systemd template units
-Date: Tue, 24 Aug 2021 14:03:45 +0000
-Message-ID: <135557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.haversine: 2.3.1 -> 2.4.0
+Date: Tue, 24 Aug 2021 14:06:18 +0000
+Message-ID: <135558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135557
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135558
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+###### Motivation for this change
+Update to latest upstream release 2.4.0
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+Change log: https://github.com/mapado/haversine/blob/master/CHANGELOG.md#240
 
-Create a template unit, like:
-```nix
-{
-  systemd.services."foo@" = {
-    scriptArgs = "%i";
-    script = ''
-      echo "$1"
-    '';
-  };
+###### Things done
 
-  systemd.services."foo@example" = {};
-}
-```
-### Expected behavior
-
-Starting `foo@example` should run the `foo@example` template service.
-
-### Actual behavior
-
-Starting a template unit which is not defined by NixOS works fine:
-```console
-# systemctl start foo@bar
-# journalctl -fu foo@bar
--- Journal begins at Wed 2021-08-11 22:25:17 EDT. --
-Aug 24 10:01:35 scruffy systemd[1]: Started foo@bar.service.
-Aug 24 10:01:35 scruffy foo_-start[3297689]: bar
-Aug 24 10:01:35 scruffy systemd[1]: foo@bar.service: Succeeded.
-```
-However, starting the `foo@example` service, defined by NixOS fails:
-```console
-# systemctl status foo@example
-● foo@example.service
-     Loaded: bad-setting (Reason: Unit foo@example.service has a bad unit file setting.)
-     Active: inactive (dead)
-
-Aug 24 10:01:41 scruffy systemd[1]: foo@example.service: Service has no ExecStart=, ExecStop=, or SuccessAction=. Refusing.
-```
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.52, NixOS, 21.11.20210810.6f6ade6 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210813_d581129`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/135557
+GitHub: https://github.com/NixOS/nixpkgs/pull/135558
+base-commit: 24ecbeee3cd2737e1be2f46af294d4e5da78d8ce
