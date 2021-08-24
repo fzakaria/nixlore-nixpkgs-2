@@ -1,67 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.immutables: 0.15 -> 0.16
-Date: Tue, 24 Aug 2021 00:17:34 +0000
-Message-ID: <135489.patch.e74f15ff7b46@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.yamale: switch to pytestCheckHook
+Date: Tue, 24 Aug 2021 00:17:35 +0000
+Message-ID: <135489.patch.2185dd6b10ae@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/e74f15ff7b46f352e6f9f904f514d29f859acf29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/2185dd6b10ae010d4e9427a64bddb42a6179b5cc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/immutables/default.nix     | 30 ++++++++++++++-----
- 1 file changed, 23 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/yamale/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/immutables/default.nix b/pkgs/development/python-modules/immutables/default.nix
-index 196ea78bba70..896db29f2c1a 100644
---- a/pkgs/development/python-modules/immutables/default.nix
-+++ b/pkgs/development/python-modules/immutables/default.nix
-@@ -1,21 +1,37 @@
+diff --git a/pkgs/development/python-modules/yamale/default.nix b/pkgs/development/python-modules/yamale/default.nix
+index 5d292644139f..f590e8d896c0 100644
+--- a/pkgs/development/python-modules/yamale/default.nix
++++ b/pkgs/development/python-modules/yamale/default.nix
+@@ -1,8 +1,8 @@
  { lib
  , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pytestCheckHook
- , pythonOlder
-+, mypy
-+, typing-extensions
+ , fetchFromGitHub
+-, isPy3k
+-, pytest
++, pythonOlder
++, pytestCheckHook
+ , pyyaml
+ , ruamel_yaml
  }:
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+   pname = "yamale";
+   version = "3.0.8";
  
- buildPythonPackage rec {
-   pname = "immutables";
--  version = "0.15";
--  disabled = pythonOlder "3.5";
-+  version = "0.16";
+-  disabled = !isPy3k;
 +  disabled = pythonOlder "3.6";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "3713ab1ebbb6946b7ce1387bb9d1d7f5e09c45add58c2a2ee65f963c171e746b";
-+  src = fetchFromGitHub {
-+    owner = "MagicStack";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1f6nlpvrs41cjrnikx48qd0rlf7d89h6dzlr5zcndzsim7fgsmgz";
-   };
+   src = fetchFromGitHub {
+     owner = "23andMe";
+@@ -26,8 +26,9 @@ buildPythonPackage rec {
+   ];
  
--  checkInputs = [ pytestCheckHook ];
-+  propagatedBuildInputs = [
-+    typing-extensions
-+  ];
-+
-+  checkInputs = [
-+    mypy
+   checkInputs = [
+-    pytest
 +    pytestCheckHook
-+  ];
+   ];
 +
-+  disabledTests = [
-+    # Version mismatch
-+    "testMypyImmu"
-+  ];
+   pythonImportsCheck = [ "yamale" ];
  
-   pythonImportsCheck = [ "immutables" ];
- 
+   meta = with lib; {
