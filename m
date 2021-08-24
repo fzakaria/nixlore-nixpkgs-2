@@ -1,65 +1,44 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] filtron: init at 0.2.0
-Date: Tue, 24 Aug 2021 00:16:50 +0000
-Message-ID: <135489.patch.a5ca816a2d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] vale: 2.10.4 -> 2.10.5
+Date: Tue, 24 Aug 2021 00:16:51 +0000
+Message-ID: <135489.patch.296d94950d52@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/a5ca816a2d520160e0ebf4705d2a8a102c7cc8ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/296d94950d52c9fe2ab601927d32f3ea9696c786
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/filtron/default.nix | 26 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/servers/filtron/default.nix
+ pkgs/tools/text/vale/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/filtron/default.nix b/pkgs/servers/filtron/default.nix
-new file mode 100644
-index 000000000000..36d64db4e215
---- /dev/null
-+++ b/pkgs/servers/filtron/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "filtron";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "asciimoo";
-+    repo = "filtron";
-+    rev = "v${version}";
-+    sha256 = "18d3h0i2sfqbc0bjx26jm2n9f37zwp8z9z4wd17sw7nvkfa72a26";
-+  };
-+
-+  vendorSha256 = "05q2g591xl08h387mm6njabvki19yih63dfsafgpc9hyk5ydf2n9";
-+
-+  # The upstream test checks are obsolete/unmaintained.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Reverse HTTP proxy to filter requests by different rules.";
-+    homepage = "https://github.com/asciimoo/filtron";
-+    license = licenses.agpl3;
-+    maintainers = [ maintainers.dasj19 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index af9c86898338..d3df7f3f9bf5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15364,6 +15364,8 @@ with pkgs;
+diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
+index 257b11933b95..a665e35fdd55 100644
+--- a/pkgs/tools/text/vale/default.nix
++++ b/pkgs/tools/text/vale/default.nix
+@@ -2,7 +2,7 @@
  
-   filter-audio = callPackage ../development/libraries/filter-audio {};
+ buildGoModule rec {
+   pname = "vale";
+-  version = "2.10.4";
++  version = "2.10.5";
  
-+  filtron = callPackage ../servers/filtron {};
-+
-   flann = callPackage ../development/libraries/flann { };
+   subPackages = [ "cmd/vale" ];
+   outputs = [ "out" "data" ];
+@@ -11,10 +11,10 @@ buildGoModule rec {
+     owner  = "errata-ai";
+     repo   = "vale";
+     rev    = "v${version}";
+-    sha256 = "0gw7b6gvzp2f7la1mb74bg92nd8zk5fiajsihcqpni2a79js1s6y";
++    sha256 = "sha256-SxNM63MCtsBmjzFbO/leCQwWWew5nN8wTUdmzHkx7dQ=";
+   };
  
-   flatcc = callPackage ../development/libraries/flatcc { };
+-  vendorSha256 = "15r97mpsailsa4ja6mh5wrjcjacppm0vwma9q6znsa2f1x2apc6y";
++  vendorSha256 = "sha256-3rCrRA9OKG2/wUlVvkG9lynJZOYFVqMkUZpGpW89KZc=";
+ 
+   postInstall = ''
+     mkdir -p $data/share/vale
