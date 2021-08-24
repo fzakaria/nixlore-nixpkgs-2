@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] openvswitch: add patch for CVE-2021-36980
-Date: Tue, 24 Aug 2021 17:49:01 +0000
-Message-ID: <134072.merged.1629827341@nixpkgs.nixlore.dev>
-In-Reply-To: <134072@nixpkgs.nixlore.dev>
-References: <134072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: update version + bugfixes
+Date: Tue, 24 Aug 2021 21:26:52 +0000
+Message-ID: <134289.merged.1629840412@nixpkgs.nixlore.dev>
+In-Reply-To: <134289@nixpkgs.nixlore.dev>
+References: <134289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134072
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134289
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as ae2717f11ba3d612d659336746c1170e0fad53e6.
+Merged into staging as f78e699035a33c6821762ef418e788f56833f126.
