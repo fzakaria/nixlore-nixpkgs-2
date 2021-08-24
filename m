@@ -1,15 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.05] c-ares: 1.17.1 -> 1.17.2
-Date: Tue, 24 Aug 2021 13:03:31 +0000
-Message-ID: <134278.merged.1629810211@nixpkgs.nixlore.dev>
-In-Reply-To: <134278@nixpkgs.nixlore.dev>
-References: <134278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] ndpi: add patch for CVE-2021-36082
+Date: Tue, 24 Aug 2021 13:08:31 +0000
+Message-ID: <134260.r737203728@nixpkgs.nixlore.dev>
+In-Reply-To: <134260@nixpkgs.nixlore.dev>
+References: <134260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134260#pullrequestreview-737203728
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as d818c9fd75e5eb264b4135c6531d253cf3c7b9b5.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
