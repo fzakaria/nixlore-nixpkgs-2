@@ -1,17 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/attrsets: *attrByPath functions optimizations.
-Date: Tue, 24 Aug 2021 08:21:32 +0000
-Message-ID: <135494.r736910744@nixpkgs.nixlore.dev>
-In-Reply-To: <135494@nixpkgs.nixlore.dev>
-References: <135494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ng: 1.4.5 -> 1.5.0
+Date: Tue, 24 Aug 2021 08:24:27 +0000
+Message-ID: <135475.rc694623802@nixpkgs.nixlore.dev>
+In-Reply-To: <135475.rc694333853@nixpkgs.nixlore.dev>
+References: <135475@nixpkgs.nixlore.dev> <135475.rc694333853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135494#pullrequestreview-736910744
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135475#discussion_r694623802
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Value allocations went up quite a bit and I don't have a really good explanation for it. I've written down the optimizations I could think of. The other two may not apply if you go with `foldl'` though, which seems like a good opportunity.
+> diff --git a/pkgs/applications/office/paperless-ng/default.nix b/pkgs/applications/office/paperless-ng/default.nix
+> @@ -40,20 +40,18 @@ let
+> [...]
+> +    sha256 = "oVSq0AWksuWC81MF5xiZ6ZbdKKtqqphmL+xIzJLaDMw=";
+>    };
+>  
+>    format = "other";
+>  
+>    # Make bind address configurable
+> -  # Fix tests with Pillow 8.3.1: https://github.com/jonaswinkler/paperless-ng/pull/1183
+>    prePatch = ''
 
-(For the other readers: in the previous PR I've mentioned that cpuTime is not a reliable measure, but allocations are and they can serve as a proxy for time.)
+Thanks for the explanation!
