@@ -1,81 +1,69 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.dulwich: 0.20.24 -> 0.20.25
+Subject: [PATCH 1/1] amdvlk: 2021.Q3.4 -> 2021.Q3.6
 Date: Tue, 24 Aug 2021 08:41:10 +0000
-Message-ID: <135514.c904444859@nixpkgs.nixlore.dev>
-In-Reply-To: <135514@nixpkgs.nixlore.dev>
-References: <135514@nixpkgs.nixlore.dev>
+Message-ID: <135526.patch.b45c5e203c01@nixpkgs.nixlore.dev>
+In-Reply-To: <135526@nixpkgs.nixlore.dev>
+References: <135526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135514#issuecomment-904444859
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135526/commits/b45c5e203c015b783a37bca450686f1b3d4e4c5c
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135514` at 216ade27 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
+ pkgs/development/libraries/amdvlk/default.nix | 21 +++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-  2 packages failed to build:
-
-- devpi-client <https://gist.github.com/dbcd3f12efeddd97cba5e13775e1e6b1>
-- xandikos <https://gist.github.com/ea538facb89a747663af2ff90dfde66c>
-
-  20 packages built successfully:
-
-- breezy (python39Packages.breezy)
-- cabal2nix
-- dep2nix
-- errbot
-- flatpak-builder
-- haskellPackages.cabal2nix-unstable
-- hydra-unstable
-- klaus (python39Packages.klaus)
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python38Packages.breezy
-- python38Packages.check-manifest
-- python38Packages.dulwich
-- python38Packages.klaus
-- python39Packages.check-manifest
-- python39Packages.dulwich
-- rabbitvcs
-- reno
-- vcstool
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 135514` at 216ade27 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- devpi-client <https://gist.github.com/aba4597299c2c26c1a76cce0bc83cd92>
-- xandikos <https://gist.github.com/acd9297c913e8069cfe91b1882b78f8a>
-
-  20 packages built successfully:
-
-- breezy (python39Packages.breezy)
-- cabal2nix
-- dep2nix
-- errbot
-- flatpak-builder
-- haskellPackages.cabal2nix-unstable
-- hydra-unstable
-- klaus (python39Packages.klaus)
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python38Packages.breezy
-- python38Packages.check-manifest
-- python38Packages.dulwich
-- python38Packages.klaus
-- python39Packages.check-manifest
-- python39Packages.dulwich
-- rabbitvcs
-- reno
-- vcstool
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
+index 05174c89f7e3..be7d0087fc5c 100644
+--- a/pkgs/development/libraries/amdvlk/default.nix
++++ b/pkgs/development/libraries/amdvlk/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchRepoProject
++, writeScript
+ , cmake
+ , ninja
+ , patchelf
+@@ -21,13 +22,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "amdvlk";
+-  version = "2021.Q3.4";
++  version = "2021.Q3.6";
+ 
+   src = fetchRepoProject {
+     name = "${pname}-src";
+     manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
+     rev = "refs/tags/v-${version}";
+-    sha256 = "Rmx5vicxKXstI8TdxeFVjEFe71XJOyzp5L6VyDNuXmM=";
++    sha256 = "l/4YBOA8O04eARjIp9KZjzzNaDPKnCwz3/SPKy20JdE=";
+   };
+ 
+   buildInputs = [
+@@ -79,6 +80,22 @@ in stdenv.mkDerivation rec {
+   # Keep the rpath, otherwise vulkaninfo and vkcube segfault
+   dontPatchELF = true;
+ 
++  passthru.updateScript = writeScript "update.sh" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p coreutils curl gnused jq common-updater-scripts
++
++    function setHash() {
++      sed -i "pkgs/development/libraries/amdvlk/default.nix" -e 's,sha256 = "[^.'"'"']*",sha256 = "'"$1"'",'
++    }
++
++    version="$(curl -sL "https://api.github.com/repos/GPUOpen-Drivers/AMDVLK/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
++    sed -i "pkgs/development/libraries/amdvlk/default.nix" -e 's/version = "[^.'"'"']*"/version = "'"$version"'"/'
++
++    setHash "$(nix-instantiate --eval -A lib.fakeSha256 | xargs echo)"
++    hash="$(nix to-base64 $(nix-build -A amdvlk 2>&1 | tail -n3 | grep 'got:' | cut -d: -f2- | xargs echo || true))"
++    setHash "$hash"
++  '';
++
+   meta = with lib; {
+     description = "AMD Open Source Driver For Vulkan";
+     homepage = "https://github.com/GPUOpen-Drivers/AMDVLK";
