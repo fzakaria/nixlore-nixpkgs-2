@@ -1,21 +1,15 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "noetarbouriech" <noetarbouriech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxPython: 4.1.0 -> 4.1.1
-Date: Tue, 24 Aug 2021 22:54:48 +0000
-Message-ID: <135607.c905029031@nixpkgs.nixlore.dev>
-In-Reply-To: <135607@nixpkgs.nixlore.dev>
-References: <135607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] StarUML: 2.8.1 -> 4.0.1
+Date: Tue, 24 Aug 2021 23:02:28 +0000
+Message-ID: <135599.r737761314@nixpkgs.nixlore.dev>
+In-Reply-To: <135599@nixpkgs.nixlore.dev>
+References: <135599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135607#issuecomment-905029031
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135599#pullrequestreview-737761314
+X-GitHub-Login: noetarbouriech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak the only problem with wxPython 4.1.1 is that it doesn't compile with wxWidgets from the system. wxPython only compiles if used the wxWidgets included in the wxPython source code. To do that, you just need to remove `--use_syswx` from buildPhase:
-
-```nix
-  buildPhase = ''
-    ${python.interpreter} build.py -v dox etg --nodoc build_py
-  '';
-```
+Changes pushed
