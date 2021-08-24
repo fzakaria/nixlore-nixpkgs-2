@@ -1,65 +1,76 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "Robert Kovacsics" <robert.kovacsics@cambridgeconsultants.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] poedit: 2.4.3 -> 3.0
-Date: Tue, 24 Aug 2021 00:16:17 +0000
-Message-ID: <135489.patch.87e6c704d399@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nip2: Fix location of builtins by setting VIPSHOME
+Date: Tue, 24 Aug 2021 00:16:18 +0000
+Message-ID: <135489.patch.9dec9d264d39@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/87e6c704d399bbaf8f91c474f6b6bc23b0bf1de1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/9dec9d264d397877718be182f453b52020ceffdf
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The program `nip2` didn't really work without this, as it didn't know
+where to find the bundled scripts.  Though VIPSHOME should really be
+called NIP2HOME. I suppose I should open an issue upstream to also
+consider `datarootdir` from autotools?
 ---
- pkgs/tools/text/poedit/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix    | 4 +++-
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ pkgs/tools/graphics/nip2/default.nix | 39 ++++++++++++++++++++++++----
+ 1 file changed, 34 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/text/poedit/default.nix b/pkgs/tools/text/poedit/default.nix
-index 9a5226d98b27..c53f521fddc4 100644
---- a/pkgs/tools/text/poedit/default.nix
-+++ b/pkgs/tools/text/poedit/default.nix
-@@ -1,22 +1,22 @@
--{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, gettext, pkg-config, wxGTK30-gtk3,
-+{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, gettext, pkg-config, wxGTK31-gtk3,
-   boost, icu, lucenepp, asciidoc, libxslt, xmlto, gtk3, gtkspell3, pugixml,
-   nlohmann_json, hicolor-icon-theme, wrapGAppsHook }:
+diff --git a/pkgs/tools/graphics/nip2/default.nix b/pkgs/tools/graphics/nip2/default.nix
+index 5fa2d2639625..9a281e7dcecf 100644
+--- a/pkgs/tools/graphics/nip2/default.nix
++++ b/pkgs/tools/graphics/nip2/default.nix
+@@ -1,5 +1,19 @@
+-{ lib, stdenv, fetchurl, pkg-config, glib, libxml2, flex, bison, vips, gtk2
+-, fftw, gsl, goffice, libgsf }:
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, glib
++, libxml2
++, flex
++, bison
++, vips
++, gtk2
++, fftw
++, gsl
++, goffice
++, libgsf
++, makeWrapper
++}:
  
  stdenv.mkDerivation rec {
-   pname = "poedit";
--  version = "2.4.3";
-+  version = "3.0";
- 
-   src = fetchFromGitHub {
-     owner = "vslavik";
-     repo = "poedit";
-     rev = "v${version}-oss";
--    sha256 = "02xf2w3d2lnr3vqmil9vvg9pir7d21x4zrj9xwpgb7dhs0gimj0x";
-+    sha256 = "0bxhyxsa641ip6wab9ms9g4w6mb1bv46y5h5b436spl5c70rcn4z";
+   pname = "nip2";
+@@ -11,9 +25,24 @@ stdenv.mkDerivation rec {
    };
  
-   nativeBuildInputs = [ autoconf automake asciidoc wrapGAppsHook
-     libxslt xmlto boost libtool pkg-config ];
+   buildInputs =
+-  [ pkg-config glib libxml2 flex bison vips
+-    gtk2 fftw gsl goffice libgsf
+-  ];
++    [
++      pkg-config
++      glib
++      libxml2
++      flex
++      bison
++      vips
++      gtk2
++      fftw
++      gsl
++      goffice
++      libgsf
++      makeWrapper
++    ];
++
++  postFixup = ''
++    wrapProgram $out/bin/nip2 --set VIPSHOME "$out"
++  '';
  
--  buildInputs = [ lucenepp nlohmann_json wxGTK30-gtk3 icu pugixml gtk3 gtkspell3 hicolor-icon-theme ];
-+  buildInputs = [ lucenepp nlohmann_json wxGTK31-gtk3 icu pugixml gtk3 gtkspell3 hicolor-icon-theme ];
- 
-   propagatedBuildInputs = [ gettext ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f159f39f96c5..9a32c15dcd42 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8173,7 +8173,9 @@ with pkgs;
- 
-   pod2mdoc = callPackage ../tools/misc/pod2mdoc { };
- 
--  poedit = callPackage ../tools/text/poedit { };
-+  poedit = callPackage ../tools/text/poedit {
-+    wxGTK31-gtk3 = wxGTK31-gtk3.override { withWebKit = true; };
-+  };
- 
-   polipo = callPackage ../servers/polipo { };
- 
+   meta = with lib; {
+     homepage = "https://github.com/libvips/nip2";
