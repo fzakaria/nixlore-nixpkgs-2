@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "shmish111" <shmish111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless-ng: fix web file upload
-Date: Tue, 24 Aug 2021 10:35:57 +0000
-Message-ID: <135442.c904524921@nixpkgs.nixlore.dev>
-In-Reply-To: <135442@nixpkgs.nixlore.dev>
-References: <135442@nixpkgs.nixlore.dev>
+Subject: Re: fluxcd 0.16.2 broken
+Date: Tue, 24 Aug 2021 10:38:36 +0000
+Message-ID: <135539.c904526406@nixpkgs.nixlore.dev>
+In-Reply-To: <135539@nixpkgs.nixlore.dev>
+References: <135539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135442#issuecomment-904524921
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135539#issuecomment-904526406
+X-GitHub-Login: shmish111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we also enable `PrivateTmp`, so the uploaded files do not linger in the temp directory everyone has access to?
+One thing I should note is that when I ran into problems I had flux 0.11.0 installed by homebrew in `/usr/local/bin/flux` so I thought perhaps flux is somehow using that old version underneath.
