@@ -1,27 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZFS: expand on boot
-Date: Tue, 24 Aug 2021 14:47:12 +0000
-Message-ID: <135568.rc694924598@nixpkgs.nixlore.dev>
-In-Reply-To: <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
-References: <135568@nixpkgs.nixlore.dev> <135568.patch.4bb4bcc30c7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/59] [21.05] Staging next
+Date: Tue, 24 Aug 2021 14:52:26 +0000
+Message-ID: <135569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135568#discussion_r694924598
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135569
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -609,6 +620,74 @@ in
-> [...]
-> +        #
-> +        # It will also try to `online -e` the pool itself and every
-> +        # vdev. This will print otherwise harmless errors.
-> +        #
-> +        # ZFS has no way of enumerating _just_ devices in a pool in a way
-> +        # that `zpool online -e` supports.
-> +        #
-> +        # See: https://github.com/openzfs/zfs/issues/12505
+https://hydra.nixos.org/jobset/nixpkgs/staging-next-21.05
 
-re https://github.com/openzfs/zfs/issues/12505
+Succeeding #132753
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135569
+base-commit: 110a2c9ebbf5d4a94486854f18a37a938cfacbbb
