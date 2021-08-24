@@ -1,27 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nhentai: init -> 0.4.16
-Date: Tue, 24 Aug 2021 15:59:59 +0000
-Message-ID: <135489.rc694990663@nixpkgs.nixlore.dev>
-In-Reply-To: <135489.rc694884757@nixpkgs.nixlore.dev>
-References: <135489@nixpkgs.nixlore.dev> <135489.rc694884757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyezviz: 0.1.9.1 -> 0.1.9.2
+Date: Tue, 24 Aug 2021 16:01:07 +0000
+Message-ID: <135487.c904770416@nixpkgs.nixlore.dev>
+In-Reply-To: <135487@nixpkgs.nixlore.dev>
+References: <135487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489#discussion_r694990663
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135487#issuecomment-904770416
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nhentai/default.nix b/pkgs/applications/misc/nhentai/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    tabulate
-> +    future
-> +  ];
-> +  meta = with lib; {
-> +    homepage = "https://github.com/RicterZ/nhentai";
-> +    description = "nHentai is a CLI tool for downloading doujinshi from <http://nhentai.net>";
-> +    license = licenses.mit;
-> +    maintainers = with maintaners; [];
+Result of `nixpkgs-review pr 135487` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-np
+  3 packages built:
+
+- home-assistant
+- python38Packages.pyezviz
+- python39Packages.pyezviz
