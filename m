@@ -1,99 +1,39 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] memorymapping: init at unstable-2014-02-20
-Date: Tue, 24 Aug 2021 08:34:54 +0000
-Message-ID: <135525.patch.e3ba3411c5c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] tintin: fix on darwin
+Date: Tue, 24 Aug 2021 08:34:55 +0000
+Message-ID: <135525.patch.b0f07a1695cf@nixpkgs.nixlore.dev>
 In-Reply-To: <135525@nixpkgs.nixlore.dev>
 References: <135525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135525/commits/e3ba3411c5c67453c0e999dbb222b5319691b612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135525/commits/b0f07a1695cfe9f0383ecd90acd9250ec0f33e59
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/memorymapping/default.nix       | 43 +++++++++++++++++++
- .../libraries/memorymapping/setup-hook.sh     |  6 +++
- pkgs/top-level/all-packages.nix               |  5 +++
- 3 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/libraries/memorymapping/default.nix
- create mode 100644 pkgs/development/libraries/memorymapping/setup-hook.sh
+ pkgs/games/tintin/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/memorymapping/default.nix b/pkgs/development/libraries/memorymapping/default.nix
-new file mode 100644
-index 000000000000..ebab23fe471e
---- /dev/null
-+++ b/pkgs/development/libraries/memorymapping/default.nix
-@@ -0,0 +1,43 @@
-+{ lib, stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation {
-+  pname = "memorymapping";
-+  version = "unstable-2014-02-20";
-+
-+  src = fetchFromGitHub {
-+    owner = "NimbusKit";
-+    repo = "memorymapping";
-+    rev = "fc285afe13cb9d56a40c647b8ed6d6bd40636af7";
-+    sha256 = "sha256-9u/QvK9TDsKxcubINH2OAbx5fXXkKF0+YT7LoLDaF0M=";
-+  };
-+
-+  dontConfigure = true;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    $CC -c src/fmemopen.c
-+    $AR rcs libmemorymapping.a fmemopen.o
-+    sed -e '1i#include <stdio.h>' -i src/fmemopen.h
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D libmemorymapping.a "$out"/lib/libmemorymapping.a
-+    install -D src/fmemopen.h "$out"/include/fmemopen.h
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://nimbuskit.github.io/memorymapping/";
-+    description = "fmemopen for Mac OS and iOS";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ veprbl ];
-+    platforms = platforms.unix;
-+    broken = stdenv.isAarch64;
-+  };
-+}
-diff --git a/pkgs/development/libraries/memorymapping/setup-hook.sh b/pkgs/development/libraries/memorymapping/setup-hook.sh
-new file mode 100644
-index 000000000000..5ee3470fe370
---- /dev/null
-+++ b/pkgs/development/libraries/memorymapping/setup-hook.sh
-@@ -0,0 +1,6 @@
-+useMemorymapping () {
-+  export NIX_CFLAGS_COMPILE="${NIX_CFLAGS_COMPILE-}${NIX_CFLAGS_COMPILE:+ }-include fmemopen.h";
-+  export NIX_LDFLAGS="${NIX_LDFLAGS-}${NIX_LDFLAGS:+ }-lmemorymapping";
-+}
-+
-+postHooks+=(useMemorymapping)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3941ed856ff6..6e65688702c5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17309,6 +17309,11 @@ in
+diff --git a/pkgs/games/tintin/default.nix b/pkgs/games/tintin/default.nix
+index 73070db244f0..b813900ca39f 100644
+--- a/pkgs/games/tintin/default.nix
++++ b/pkgs/games/tintin/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv, fetchurl, lib, zlib, pcre
++, memorymappingHook, memstreamHook
+ , tlsSupport ? true, gnutls ? null
+ # ^ set { tlsSupport = false; } to reduce closure size by ~= 18.6 MB
+ }:
+@@ -15,7 +16,9 @@ stdenv.mkDerivation rec {
+   };
  
-   mediastreamer-openh264 = callPackage ../development/libraries/mediastreamer/msopenh264.nix { };
+   nativeBuildInputs = lib.optional tlsSupport gnutls.dev;
+-  buildInputs = [ zlib pcre ] ++ lib.optional tlsSupport gnutls;
++  buildInputs = [ zlib pcre ]
++    ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memorymappingHook memstreamHook ]
++    ++ lib.optional tlsSupport gnutls;
  
-+  memorymapping = callPackage ../development/libraries/memorymapping { };
-+  memorymappingHook = makeSetupHook {
-+    deps = [ memorymapping ];
-+  } ../development/libraries/memorymapping/setup-hook.sh;
-+
-   memstream = callPackage ../development/libraries/memstream { };
-   memstreamHook = makeSetupHook {
-     deps = [ memstream ];
+   preConfigure = ''
+     cd src
