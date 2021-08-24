@@ -1,19 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_17: init at 1.17.1
-Date: Tue, 24 Aug 2021 07:21:32 +0000
-Message-ID: <127519.r736879578@nixpkgs.nixlore.dev>
-In-Reply-To: <127519@nixpkgs.nixlore.dev>
-References: <127519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_workspace: add 21.04.0.11
+Date: Tue, 24 Aug 2021 23:05:51 +0000
+Message-ID: <127254.c905033339@nixpkgs.nixlore.dev>
+In-Reply-To: <127254@nixpkgs.nixlore.dev>
+References: <127254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127519#pullrequestreview-736879578
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127254#issuecomment-905033339
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+For what it's worth, the archlinux package has a wrapper script setting the env var `ICAROOT`.
