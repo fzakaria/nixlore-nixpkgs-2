@@ -1,27 +1,17 @@
-From: "JosephLucas" <JosephLucas@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python develop mode broken
-Date: Tue, 24 Aug 2021 08:10:42 +0000
-Message-ID: <110862.c904421427@nixpkgs.nixlore.dev>
-In-Reply-To: <110862@nixpkgs.nixlore.dev>
-References: <110862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ZTS: init zfs test suite nixos tests (WIP)
+Date: Tue, 24 Aug 2021 13:23:27 +0000
+Message-ID: <110873.c904639000@nixpkgs.nixlore.dev>
+In-Reply-To: <110873@nixpkgs.nixlore.dev>
+References: <110873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110862#issuecomment-904421427
-X-GitHub-Login: JosephLucas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110873#issuecomment-904639000
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if __name__ == "__main__":
-> 
->     from setuptools import setup, find_packages
-> 
->     setup(
->         packages = find_packages(),
->         name = "foobar",
->         version = "0.0.0",
->         author = "John Doe",
->         description = "Minimal Python project",
->     )
+Usually, you can build a set of drvs with nix-build but the tests evaluate to lambdas which nix-build is somehow able to eval to a drv? I don't understand this magic well enough.
 
-I tested with exactly the same fixture and it looks like it's fixed now. No need for any workaround for having `python - c "import foobar"` succeed after `nix-shell`. I am using `nix-shell (Nix) 2.4pre20210707_02dd6bb`.
+An easy way of doing this is to generate a list instead of a set; just `map mkTest tests`.
