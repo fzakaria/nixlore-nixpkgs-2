@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luks: automatic tpm unlocking
-Date: Tue, 24 Aug 2021 16:10:20 +0000
-Message-ID: <134577.c904778507@nixpkgs.nixlore.dev>
-In-Reply-To: <134577@nixpkgs.nixlore.dev>
-References: <134577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.trustme: 0.8.0 -> 0.9.0
+Date: Tue, 24 Aug 2021 21:33:37 +0000
+Message-ID: <134633.c904992105@nixpkgs.nixlore.dev>
+In-Reply-To: <134633@nixpkgs.nixlore.dev>
+References: <134633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134577#issuecomment-904778507
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134633#issuecomment-904992105
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit hesitant to add this now.
+Changelog:
 
-Are we sure we do use the TPM the same way `systemd-cryptenroll` uses it? So could we switch to `/etc/crypttab` and all the systemd bits if systemd ended up in initrd?
+> The package is now type annotated. If you use mypy on code which uses trustme, you should be able to remove any exclusions. (#339)
