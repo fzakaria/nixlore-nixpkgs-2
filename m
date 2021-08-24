@@ -1,19 +1,393 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 0.51.1 -> 0.52.0
-Date: Tue, 24 Aug 2021 13:02:29 +0000
-Message-ID: <135553.c904621016@nixpkgs.nixlore.dev>
-In-Reply-To: <135553@nixpkgs.nixlore.dev>
-References: <135553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.5.1 -> 3.5.2
+Date: Tue, 24 Aug 2021 13:06:37 +0000
+Message-ID: <135521.c904624709@nixpkgs.nixlore.dev>
+In-Reply-To: <135521@nixpkgs.nixlore.dev>
+References: <135521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135553#issuecomment-904621016
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135521#issuecomment-904624709
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 135521` at b8bfe4d7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  289 packages marked as broken and skipped:
 
-- buf
+- Literate
+- OVMF-CSM
+- acl2
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- airtame
+- ams-lv2
+- apfelgrid
+- applgrid
+- artyFX
+- asymptote
+- autotrace
+- avy
+- beignet
+- betaflight-configurator
+- blastem
+- bless
+- bootiso
+- bud
+- cargo-rr
+- cassandra_2_1
+- cassandra_2_2
+- clang-sierraHack
+- clang-sierraHack-stdenv
+- clickhouse
+- clmagma
+- colmapWithCuda
+- cura_stable
+- dcraw
+- deeptools
+- devede
+- displaycal
+- dtools
+- dvd-slideshow
+- easyeffects
+- echidna
+- electron_3
+- electron_4
+- electron_5
+- embree
+- embree2
+- emuflight-configurator
+- eterm
+- evilvte
+- exodus
+- facter
+- ffmpeg_2
+- ffmpeg_2_8
+- ffmpeg_3
+- ffmpeg_3_4
+- forge
+- gb-backup
+- git-dit
+- gitin
+- globalplatform
+- globulation2
+- gmtk
+- gnome_mplayer
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- gogoclient
+- gopro
+- gppcscconnectionplugin
+- gpshell
+- gpu-burn
+- grass
+- green-pdfviewer
+- gtkd
+- gtmess
+- hplipWithPlugin_3_16_11
+- hplip_3_16_11
+- idris2
+- impressive
+- intecture-cli
+- intel-compute-runtime
+- intel-media-driver
+- invoice2data
+- isabelle
+- jboss
+- jfbpdf
+- jfbview
+- julia
+- julia-lts
+- julia_10
+- k2pdfopt
+- k3d
+- keyfinder
+- libav
+- libav_0_8
+- libav_11
+- libav_12
+- libgroove
+- libnats-c
+- librealsenseWithCuda
+- libvirt_5_9_0
+- libvmi
+- linuxKernel.packages.hardkernel_4_14.akvcam
+- linuxKernel.packages.hardkernel_4_14.bcc
+- linuxKernel.packages.hardkernel_4_14.openrazer
+- linuxKernel.packages.hardkernel_4_14.xpadneo
+- linuxKernel.packages.hardkernel_4_14.zfs
+- linuxKernel.packages.hardkernel_4_14.zfsStable
+- linuxKernel.packages.hardkernel_4_14.zfsUnstable
+- linuxKernel.packages.linux_testing_bcachefs.akvcam
+- linuxKernel.packages.linux_testing_bcachefs.bcc
+- linuxKernel.packages.linux_testing_bcachefs.oci-seccomp-bpf-hook
+- linuxKernel.packages.linux_testing_bcachefs.openrazer
+- linuxKernel.packages.linux_testing_bcachefs.xpadneo
+- linuxKernel.packages.linux_testing_bcachefs.zfs
+- linuxKernel.packages.linux_testing_bcachefs.zfsStable
+- linuxKernel.packages.linux_testing_bcachefs.zfsUnstable
+- linuxPackages_hardkernel_latest.akvcam
+- linuxPackages_hardkernel_latest.bcc
+- linuxPackages_hardkernel_latest.openrazer
+- linuxPackages_hardkernel_latest.xpadneo
+- linuxPackages_hardkernel_latest.zfs
+- linuxPackages_hardkernel_latest.zfsStable
+- linuxPackages_hardkernel_latest.zfsUnstable
+- linuxPackages_testing_bcachefs.akvcam
+- linuxPackages_testing_bcachefs.bcc
+- linuxPackages_testing_bcachefs.oci-seccomp-bpf-hook
+- linuxPackages_testing_bcachefs.openrazer
+- linuxPackages_testing_bcachefs.xpadneo
+- linuxPackages_testing_bcachefs.zfs
+- linuxPackages_testing_bcachefs.zfsStable
+- linuxPackages_testing_bcachefs.zfsUnstable
+- loxodo
+- lucenepp
+- luxcorerender
+- magma
+- mame
+- meo
+- metamorphose2
+- microcodeIntel
+- mpich
+- mrxvt
+- mupdf_1_17
+- mvapich
+- natron
+- nixui
+- nrpl
+- nvtop
+- obs-studio-plugins.obs-ndi
+- ocropus
+- odpdown
+- onedrive
+- openems
+- openimagedenoise
+- openimagedenoise_1_2_x
+- openrw
+- openssh_gssapi
+- openssh_hpn
+- opentsdb
+- ovftool
+- pcsxr
+- pdfdiff
+- pgadmin
+- photoflow
+- pig
+- plover.stable
+- poedit
+- polymake
+- pony-stable
+- processing
+- pulp
+- pulseeffects-legacy
+- python38Packages.HTSeq
+- python38Packages.caffe
+- python38Packages.cnvkit
+- python38Packages.dask-gateway
+- python38Packages.dask-jobqueue
+- python38Packages.dask-ml
+- python38Packages.dask-mpi
+- python38Packages.dask-xgboost
+- python38Packages.datashader
+- python38Packages.fipy
+- python38Packages.foundationdb51
+- python38Packages.foundationdb52
+- python38Packages.foundationdb60
+- python38Packages.foundationdb61
+- python38Packages.foxdot
+- python38Packages.ignite
+- python38Packages.mkl-service
+- python38Packages.pycuda
+- python38Packages.pygmt
+- python38Packages.pynvml
+- python38Packages.pyrealsense2WithCuda
+- python38Packages.pyscf
+- python38Packages.python-csxcad
+- python38Packages.python-openems
+- python38Packages.pythonnet
+- python38Packages.pytorchWithCuda
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.streamz
+- python38Packages.stumpy
+- python38Packages.tensorflowWithCuda
+- python38Packages.textacy
+- python38Packages.thinc
+- python39Packages.HTSeq
+- python39Packages.caffe
+- python39Packages.cnvkit
+- python39Packages.dask-gateway
+- python39Packages.dask-jobqueue
+- python39Packages.dask-ml
+- python39Packages.dask-mpi
+- python39Packages.dask-xgboost
+- python39Packages.datashader
+- python39Packages.fipy
+- python39Packages.foundationdb51
+- python39Packages.foundationdb52
+- python39Packages.foundationdb60
+- python39Packages.foundationdb61
+- python39Packages.foxdot
+- python39Packages.ignite
+- python39Packages.mkl-service
+- python39Packages.pycuda
+- python39Packages.pygmt
+- python39Packages.pynvml
+- python39Packages.pyrealsense2WithCuda
+- python39Packages.pyscf
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- python39Packages.pythonnet
+- python39Packages.pytorchWithCuda
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.streamz
+- python39Packages.stumpy
+- python39Packages.tensorflowWithCuda
+- python39Packages.textacy
+- python39Packages.thinc
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- qlandkartegt
+- qubes-core-vchan-xen
+- rainbowstream
+- ring-daemon
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- root5
+- rund
+- scribus
+- secretscanner
+- shellinabox
+- shotgun
+- siril
+- sonic-pi
+- spark
+- split2flac
+- spotifywm
+- spring
+- springLobby
+- stepmania
+- swftools
+- termplay
+- tilix
+- tlaps
+- torchat
+- truecrack-cuda
+- truvari
+- tvheadend
+- twinkle
+- unetbootin
+- unicap
+- vbam
+- vcs
+- volatility
+- vp
+- wimlib
+- winpdb
+- woeusb
+- xfitter
+- xorg.libAppleWM
+- xpdf
+- xsw
+- yosys-bluespec
+- zandronum
+- zgv
+
+  1 package failed to build:
+
+- lean2 <https://gist.github.com/7088d4e45894586471a8f11fb2c30540>
+
+  20303 packages skipped due to time constraints:
+
+- AusweisApp2
+- CHOWTapeModel
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- Fabric (python39Packages.Fabric)
+- LAStools
+- LASzip
+- LASzip2
+- MACS2
+- ...
+
+  62 packages built successfully:
+
+- at-spi2-atk
+- at-spi2-core
+- atk (gnome.atk ,gnome2.atk)
+- avahi
+- brotli
+- cairo (gnome2.cairo)
+- cmake
+- cryptsetup
+- curl
+- dbus
+- dconf (gnome.dconf ,xfce.dconf)
+- eigen
+- elkhound
+- ell
+- fontconfig
+- fontforge (fontforge-fonttools ,python39Packages.fontforge)
+- gd
+- gdk-pixbuf (gnome.gdk-pixbuf)
+- gobject-introspection (gnome.gobject-introspection)
+- libgudev (gnome.libgudev)
+- pango (gnome2.pango)
+- graphite2
+- harfbuzz
+- icinga2
+- ilmbase
+- json-glib
+- json_c
+- lcms2
+- libarchive
+- libdevil-nox
+- libfido2
+- libipt
+- libjpeg (libjpeg_turbo)
+- libmbim
+- libmicrohttpd (libmicrohttpd_0_9_71)
+- libmng
+- libmsym
+- libmysqlclient (libmysqlclient_3_2 ,mariadb-connector-c ,mariadb-connector-c_3_2)
+- libstemmer
+- libtiff
+- libwebp
+- libzip
+- luarocks (luaPackages.luarocks)
+- luajitPackages.luarocks
+- media-player-info
+- metis
+- nlohmann_json
+- openexr (openexr_2)
+- openssh
+- pcmsolver
+- poppler_data
+- python39Packages.pycairo
+- python39Packages.pyudev
+- seatd
+- soxr
+- udev (systemd)
+- vpnc-scripts
+- vulkan-headers
+- woff2
+- xlibsWrapper (xorg.xlibsWrapper)
+- xorg.libXft
+- zeromq (zeromq4)
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
