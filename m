@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blas: fix library id on darwin
-Date: Tue, 24 Aug 2021 22:03:10 +0000
-Message-ID: <135493.c905006762@nixpkgs.nixlore.dev>
-In-Reply-To: <135493@nixpkgs.nixlore.dev>
-References: <135493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yara: 4.1.1 -> 4.1.2
+Date: Tue, 24 Aug 2021 22:07:27 +0000
+Message-ID: <135547.merged.1629842847@nixpkgs.nixlore.dev>
+In-Reply-To: <135547@nixpkgs.nixlore.dev>
+References: <135547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135493#issuecomment-905006762
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135547
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah this successfully builds `scipy` & `numpy` on macos 10.15 for me.
+Merged into master as 5609e7a6ad0c9816c7c77e67c813b7d0ac16dcc7.
