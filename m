@@ -1,37 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.smart-meter-texas: 0.4.4 -> 0.4.6
-Date: Tue, 24 Aug 2021 14:26:13 +0000
-Message-ID: <135564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.asn1: init at 2.4.1
+Date: Tue, 24 Aug 2021 14:26:14 +0000
+Message-ID: <135564.patch.46e76cdf715d@nixpkgs.nixlore.dev>
+In-Reply-To: <135564@nixpkgs.nixlore.dev>
+References: <135564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135564/commits/46e76cdf715db043dcc87bd485cedb8a02ce090a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.4.6
-
-Change log: https://github.com/grahamwetzler/smart-meter-texas/releases/tag/v0.4.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135564
-base-commit: 6f8d57aca775092eb5b3d2257006a6b026236218
+ .../python-modules/asn1/default.nix           | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asn1/default.nix
+
+diff --git a/pkgs/development/python-modules/asn1/default.nix b/pkgs/development/python-modules/asn1/default.nix
+new file mode 100644
+index 000000000000..7a83703f862c
+--- /dev/null
++++ b/pkgs/development/python-modules/asn1/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, future
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "asn1";
++  version = "2.4.1";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "andrivet";
++    repo = "python-asn1";
++    rev = "v${version}";
++    sha256 = "0g2d5cr1pxsm5ackba7padf7gvlgrgv807kh0312s5axjd2cww2l";
++  };
++
++  propagatedBuildInputs = [
++    future
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "enum-compat" ""
++  '';
++
++  pytestFlagsArray = [ "tests/test_asn1.py" ];
++
++  pythonImportsCheck = [ "asn1" ];
++
++  meta = with lib; {
++    description = "Python ASN.1 encoder and decoder";
++    homepage = "https://github.com/andrivet/python-asn1";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a8736b7182a5..6a5028e6aae9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -563,6 +563,8 @@ in {
+ 
+   asgiref = callPackage ../development/python-modules/asgiref { };
+ 
++  asn1 = callPackage ../development/python-modules/asn1 { };
++
+   asn1ate = callPackage ../development/python-modules/asn1ate { };
+ 
+   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
