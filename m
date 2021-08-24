@@ -1,30 +1,30 @@
 From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] haskellPackages.streamly-posix: jailbreak to fix tests
-Date: Tue, 24 Aug 2021 00:16:37 +0000
-Message-ID: <135489.patch.3b85bd96d234@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] haskellPackages.hls-pragmas-plugin: dontCheck on darwin
+Date: Tue, 24 Aug 2021 00:16:38 +0000
+Message-ID: <135489.patch.6e3da31dbc61@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/3b85bd96d2341b809a79c349d728761fd37e47bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/6e3da31dbc61a11a4fb46778d0b3d37005755ee5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/configuration-darwin.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e54a745e2df6..59e95dcc3d77 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1939,4 +1939,7 @@ EOT
-   # ghc-api-compat needlessly requires 8.10.5 exactly, but we have 8.10.6
-   ghc-api-compat = doJailbreak super.ghc-api-compat;
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 754f036b29d2..583ba2648b57 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -194,6 +194,7 @@ self: super: {
+   hls-module-name-plugin = dontCheck super.hls-module-name-plugin;
+   hls-splice-plugin = dontCheck super.hls-splice-plugin;
+   hls-ormolu-plugin = dontCheck super.hls-ormolu-plugin;
++  hls-pragmas-plugin = dontCheck super.hls-pragmas-plugin;
  
-+  # 2021-08-18: streamly-posix was released with hspec 2.8.2, but it works with older versions too.
-+  streamly-posix = doJailbreak super.streamly-posix;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+   # We are lacking pure pgrep at the moment for tests to work
+   tmp-postgres = dontCheck super.tmp-postgres;
