@@ -1,66 +1,40 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.memory-allocator: init at 0.1.0
-Date: Tue, 24 Aug 2021 00:17:10 +0000
-Message-ID: <135489.patch.dcaf47f6b3ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] maxima: 5.44.0 -> 5.45.0
+Date: Tue, 24 Aug 2021 00:17:11 +0000
+Message-ID: <135489.patch.ed4c10baa6e4@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/dcaf47f6b3ef3e60a92432f3a101f7eacd9070d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/ed4c10baa6e4d3b72e76d56d90b5dfe27c1cfb6f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../memory-allocator/default.nix              | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/memory-allocator/default.nix
+ pkgs/applications/science/math/maxima/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/memory-allocator/default.nix b/pkgs/development/python-modules/memory-allocator/default.nix
-new file mode 100644
-index 000000000000..dba1d5677d37
---- /dev/null
-+++ b/pkgs/development/python-modules/memory-allocator/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, cython
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "memory-allocator";
-+  version = "0.1.0";
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "memory_allocator";
-+    sha256 = "sha256-UUcR71e3eAQIQpmWM+AVQxVtgHvrNjaIlHo5pURUln0=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    cython
-+  ];
-+
-+  meta = with lib; {
-+    description = "An extension class to allocate memory easily with cython";
-+    homepage = "https://github.com/sagemath/memory_allocator/";
-+    maintainers = teams.sage.members;
-+    license = licenses.lgpl3Plus;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e1ce09de954..f0e7f84350d2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4471,6 +4471,8 @@ in {
+diff --git a/pkgs/applications/science/math/maxima/default.nix b/pkgs/applications/science/math/maxima/default.nix
+index 7edbeaee085c..2b82a8f81705 100644
+--- a/pkgs/applications/science/math/maxima/default.nix
++++ b/pkgs/applications/science/math/maxima/default.nix
+@@ -4,7 +4,7 @@
  
-   memcached = callPackage ../development/python-modules/memcached { };
+ let
+   name    = "maxima";
+-  version = "5.44.0";
++  version = "5.45.0";
  
-+  memory-allocator = callPackage ../development/python-modules/memory-allocator { };
-+
-   memory_profiler = callPackage ../development/python-modules/memory_profiler { };
+   lisp-compiler = if ecl-fasl then ecl else sbcl;
  
-   mercantile = callPackage ../development/python-modules/mercantile { };
+@@ -18,7 +18,7 @@ stdenv.mkDerivation ({
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${name}/${name}-${version}.tar.gz";
+-    sha256 = "1v6jr5s6hhj6r18gfk6hgxk2qd6z1dxkrjq9ss2z1y6sqi45wgyr";
++    sha256 = "sha256-x2MfMmRIBc67e6/vOrUzHEus0sJ+OE/YgyO1A5pg0Ng=";
+   };
+ 
+   nativeBuildInputs = [
