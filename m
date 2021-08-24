@@ -1,83 +1,112 @@
-From: "Corbin Simpson" <cds@corbinsimpson.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] pythonPackages.datasette-template-sql: init at 1.0.2 (#129072)
-Date: Tue, 24 Aug 2021 00:16:26 +0000
-Message-ID: <135489.patch.46b3cd189499@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] darwin.xattr: init at 61.60.1
+Date: Tue, 24 Aug 2021 00:16:27 +0000
+Message-ID: <135489.patch.8dd7dff11a62@nixpkgs.nixlore.dev>
 In-Reply-To: <135489@nixpkgs.nixlore.dev>
 References: <135489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/46b3cd189499db4213a15b48662bafdab923f706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489/commits/8dd7dff11a62c18dc94c6f98fc759f8969435990
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* pythonPackages.datasette-template-sql: init at 1.0.2
-
-* Address review feedback.
-
-* Apply suggestions from code review
-
-And fix the build.
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../datasette-template-sql/default.nix        | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/datasette-template-sql/default.nix
+ pkgs/os-specific/darwin/xattr/default.nix | 73 +++++++++++++++++++++++
+ pkgs/top-level/darwin-packages.nix        |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/xattr/default.nix
 
-diff --git a/pkgs/development/python-modules/datasette-template-sql/default.nix b/pkgs/development/python-modules/datasette-template-sql/default.nix
+diff --git a/pkgs/os-specific/darwin/xattr/default.nix b/pkgs/os-specific/darwin/xattr/default.nix
 new file mode 100644
-index 000000000000..84c88aea9338
+index 000000000000..1aa8b49e88aa
 --- /dev/null
-+++ b/pkgs/development/python-modules/datasette-template-sql/default.nix
-@@ -0,0 +1,33 @@
-+{ buildPythonPackage
-+, fetchFromGitHub
-+, lib
-+, datasette
-+, pytestCheckHook
-+, pytest-asyncio
-+, sqlite-utils
++++ b/pkgs/os-specific/darwin/xattr/default.nix
+@@ -0,0 +1,73 @@
++{ lib
++, stdenv
++, fetchzip
++, buildPythonPackage
++, python
++, ed
++, unifdef
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "datasette-template-sql";
-+  version = "1.0.2";
++  pname = "xattr";
++  version = "61.60.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "simonw";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1ag5f62y445jscxnklcfd84pjinkknmrpk1kmm2j121p7484hrsn";
++  src = fetchzip rec {
++    url = "https://opensource.apple.com/tarballs/python_modules/python_modules-${version}.tar.gz";
++    sha256 = "19kydl7w4vpdi7zmfd5z9vjkq24jfk2cv4j0pppw69j06czhdwwi";
 +  };
 +
-+  propagatedBuildInputs = [ datasette ];
++  sourceRoot = "${src.name}/Modules/xattr-0.6.4";
++  format = "other";
 +
-+  checkInputs = [ pytestCheckHook pytest-asyncio sqlite-utils ];
++  nativeBuildInputs = [
++    ed
++    unifdef
++  ];
 +
-+  pythonImportsCheck = [ "datasette_template_sql" ];
++  makeFlags = [
++    "OBJROOT=$(PWD)"
++    "DSTROOT=${placeholder "out"}"
++    "OSL=${placeholder "doc"}/share/xattr/OpenSourceLicenses"
++    "OSV=${placeholder "doc"}/share/xattr/OpenSourceVersions"
++  ];
++
++  # need to use `out` instead of `bin` since buildPythonPackage ignores the latter
++  outputs = [ "out" "doc" "python" ];
++
++  # We need to patch a reference to gnutar in an included Makefile
++  postUnpack = ''
++    chmod u+w $sourceRoot/..
++  '';
++
++  postPatch = ''
++    substituteInPlace ../Makefile.inc --replace gnutar tar
++    substituteInPlace Makefile --replace "/usr" ""
++  '';
++
++  preInstall = ''
++    # prevent setup.py from trying to download setuptools
++    sed -i xattr-*/setup.py -e '/ez_setup/d'
++
++    # create our custom target dirs we patch in
++    mkdir -p "$doc/share/xattr/"OpenSource{Licenses,Versions}
++    mkdir -p "$python/lib/${python.libPrefix}"
++  '';
++
++  # move python package to its own output to reduce clutter
++  postInstall = ''
++    mv "$out/lib/python" "$python/${python.sitePackages}"
++    rmdir "$out/lib"
++  '';
++
++  makeWrapperArgs = [
++    "--prefix" "PYTHONPATH" ":" "${placeholder "python"}/${python.sitePackages}"
++  ];
 +
 +  meta = with lib; {
-+    description = "Datasette plugin for executing SQL queries from templates";
-+    homepage = "https://datasette.io/plugins/datasette-template-sql";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.MostAwesomeDude ];
++    description = "Display and manipulate extended attributes";
++    license = [ licenses.psfl licenses.mit ]; # see $doc/share/xattr/OpenSourceLicenses
++    maintainers = [ maintainers.sternenseemann ];
++    homepage = "https://opensource.apple.com/source/python_modules/";
++    platforms = lib.platforms.darwin;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 431d4a9959e3..0e1ce09de954 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1842,6 +1842,8 @@ in {
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index a7f29d672611..2e031e27307a 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -156,6 +156,8 @@ impure-cmds // appleSourcePackages // chooseLibs // {
  
-   datasette = callPackage ../development/python-modules/datasette { };
+   usr-include = callPackage ../os-specific/darwin/usr-include { };
  
-+  datasette-template-sql = callPackage ../development/python-modules/datasette-template-sql { };
++  xattr = pkgs.python3Packages.callPackage ../os-specific/darwin/xattr { };
 +
-   datashader = callPackage ../development/python-modules/datashader {
-     dask = self.dask.override { withExtraComplete = true; };
-   };
+   inherit (pkgs.callPackages ../os-specific/darwin/xcode { })
+     xcode_8_1 xcode_8_2
+     xcode_9_1 xcode_9_2 xcode_9_4 xcode_9_4_1
