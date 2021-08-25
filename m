@@ -1,64 +1,34 @@
-From: "Joachim Breitner" <mail@joachim-breitner.de>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.vlq: init at 0.2.1
-Date: Wed, 25 Aug 2021 18:27:59 +0000
-Message-ID: <135687.patch.91a55816dda6@nixpkgs.nixlore.dev>
-In-Reply-To: <135687@nixpkgs.nixlore.dev>
-References: <135687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] souffle: 2.0.2 -> 2.1
+Date: Wed, 25 Aug 2021 18:37:03 +0000
+Message-ID: <135688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135687/commits/91a55816dda6ac8caef47bfa3ff4bcf832ff4b3b
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135688
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/ocaml-modules/vlq/default.nix | 25 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/vlq/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/vlq/default.nix b/pkgs/development/ocaml-modules/vlq/default.nix
-new file mode 100644
-index 000000000000..41991cbf7486
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/vlq/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildDunePackage, fetchurl
-+, dune-configurator
-+}:
-+
-+buildDunePackage rec {
-+  pname = "vlq";
-+  version = "0.2.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/flowtype/ocaml-vlq/releases/download/v${version}/vlq-v${version}.tbz";
-+    sha256 = "02wr9ph4q0nxmqgbc67ydf165hmrdv9b655krm2glc3ahb6larxi";
-+  };
-+
-+  useDune2 = true;
-+
-+  buildInputs = [ dune-configurator ];
-+
-+  meta = {
-+    description = "encoding variable-length quantities, in particular base64";
-+    license = lib.licenses.mit;
-+    homepage = "https://github.com/flowtype/ocaml-vlq";
-+    maintainers = [ lib.maintainers.nomeata ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 160c810840e7..364aed68e22f 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1304,6 +1304,8 @@ let
- 
-     vg = callPackage ../development/ocaml-modules/vg { };
- 
-+    vlq = callPackage ../development/ocaml-modules/vlq { };
-+
-     visitors = callPackage ../development/ocaml-modules/visitors { };
- 
-     wasm = callPackage ../development/ocaml-modules/wasm { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135688
+base-commit: 3f2c99d8a1c668991f4d92bc1815741e72c34ec4
