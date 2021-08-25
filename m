@@ -1,34 +1,31 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beam_nox: actually disable wxSupport
-Date: Wed, 25 Aug 2021 19:55:45 +0000
-Message-ID: <135698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beam_nox: actually disable wxSupport
+Date: Wed, 25 Aug 2021 19:55:46 +0000
+Message-ID: <135698.patch.a99529335810@nixpkgs.nixlore.dev>
+In-Reply-To: <135698@nixpkgs.nixlore.dev>
+References: <135698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135698/commits/a99529335810a30cd8c9bc5b5fe376600f5ac62e
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135698
-base-commit: 304ed7c4218f8e5bdf68d4de4fef58d2338ffbe9
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afae38acb69b..0a7c1f3e17eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12605,7 +12605,7 @@ with pkgs;
+   };
+ 
+   beam = callPackage ./beam-packages.nix { };
+-  beam_nox = callPackage ./beam-packages.nix { wxSupport = false; };
++  beam_nox = callPackage ./beam-packages.nix { beam = beam_nox; wxSupport = false; };
+ 
+   inherit (beam.interpreters)
+     erlang erlangR24 erlangR23 erlangR22 erlangR21
