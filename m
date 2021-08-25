@@ -1,23 +1,17 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aether: init at 2.0.0-dev.15
-Date: Wed, 25 Aug 2021 18:04:59 +0000
-Message-ID: <130105.c905757277@nixpkgs.nixlore.dev>
-In-Reply-To: <130105@nixpkgs.nixlore.dev>
-References: <130105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.mypy: 0.812 -> 0.910
+Date: Wed, 25 Aug 2021 18:16:08 +0000
+Message-ID: <130173.r738686792@nixpkgs.nixlore.dev>
+In-Reply-To: <130173@nixpkgs.nixlore.dev>
+References: <130173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130105#issuecomment-905757277
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130173#pullrequestreview-738686792
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-url = "https://static.getaether.net/Releases/Aether-${version}/2011262249.19338c93/linux/Aether-${version}%2B2011262249.19338c93.tar.gz";
-```
+Approved.
 
-is the binary release, so this package should be called `aether-bin`
-
-the package `aether` should be built from [source](https://github.com/aethereans/aether-app)
-
-... no?
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
