@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst: init at 5.0.4
-Date: Wed, 25 Aug 2021 23:55:25 +0000
-Message-ID: <135575.merged.1629935725@nixpkgs.nixlore.dev>
-In-Reply-To: <135575@nixpkgs.nixlore.dev>
-References: <135575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] icinga2: 2.12.4 -> 2.12.6
+Date: Wed, 25 Aug 2021 23:56:34 +0000
+Message-ID: <135700.merged.1629935794@nixpkgs.nixlore.dev>
+In-Reply-To: <135700@nixpkgs.nixlore.dev>
+References: <135700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135575
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135700
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1f93e7bc68d9c059bcde6faa1e9928305d0c33f.
+Merged into release-21.05 as 51a53aea36fca0bb3e9aee28f2d47b5f97fb0a55.
