@@ -1,17 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/amazonImageZfs: init
-Date: Wed, 25 Aug 2021 15:27:10 +0000
-Message-ID: <106574.r738505953@nixpkgs.nixlore.dev>
+Date: Wed, 25 Aug 2021 16:08:33 +0000
+Message-ID: <106574.merged.1629907713@nixpkgs.nixlore.dev>
 In-Reply-To: <106574@nixpkgs.nixlore.dev>
 References: <106574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574#pullrequestreview-738505953
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106574
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+Merged into master as 9ea7f443ec3e1c727669a59c62ab73736899b3c7.
