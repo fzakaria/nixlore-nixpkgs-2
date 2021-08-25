@@ -1,38 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyrad: 2.3 -> 2.4
-Date: Wed, 25 Aug 2021 08:39:16 +0000
-Message-ID: <135649.patch.f31fafc3840e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pyrad: add pythonImportsCheck and update license
+Date: Wed, 25 Aug 2021 08:39:17 +0000
+Message-ID: <135649.patch.816fd297403c@nixpkgs.nixlore.dev>
 In-Reply-To: <135649@nixpkgs.nixlore.dev>
 References: <135649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135649/commits/f31fafc3840e1afbdb25115dcfbad1baf54b90d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135649/commits/816fd297403c10f7d57dd30654ad20d95bf9ddf6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyrad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyrad/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pyrad/default.nix b/pkgs/development/python-modules/pyrad/default.nix
-index 31cbf77d94e0..331fc3783728 100644
+index 331fc3783728..67841cab7d9f 100644
 --- a/pkgs/development/python-modules/pyrad/default.nix
 +++ b/pkgs/development/python-modules/pyrad/default.nix
-@@ -2,13 +2,13 @@
+@@ -18,10 +18,12 @@ buildPythonPackage rec {
+     nosetests -e testBind
+   '';
  
- buildPythonPackage rec {
-   pname = "pyrad";
--  version = "2.3";
-+  version = "2.4";
- 
-   src = fetchFromGitHub {
-     owner = "pyradius";
-     repo = pname;
-     rev = version;
--    sha256 = "0hy7999av47s8100afbhxfjb8phbmrqcv530xlvskndby4a8w94k";
-+    sha256 = "sha256-oqgkE0xG/8cmLeRZdGoHkaHbjtByeJwzBJwEdxH8oNY=";
++  pythonImportsCheck = [ "pyrad" ];
++
+   meta = with lib; {
+     description = "Python RADIUS Implementation";
+     homepage = "https://bitbucket.org/zzzeek/sqlsoup";
+-    license = licenses.mit;
++    license = licenses.bsd3;
+     maintainers = [ maintainers.globin ];
    };
- 
-   propagatedBuildInputs = [ netaddr six ];
+ }
