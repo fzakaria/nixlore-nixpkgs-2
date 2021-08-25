@@ -1,17 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: start systemd service after database
-Date: Wed, 25 Aug 2021 10:17:37 +0000
-Message-ID: <135570.c905370647@nixpkgs.nixlore.dev>
-In-Reply-To: <135570@nixpkgs.nixlore.dev>
-References: <135570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.05] spidermonkey_78: fix build on armv7l
+Date: Wed, 25 Aug 2021 10:19:00 +0000
+Message-ID: <135655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135570#issuecomment-905370647
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135655
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to me.
-I'm running grafana on production but never saw the failure because postgres was already started when I enabled grafana.
-I'm leaving it one more day open if anybody wants to check.
+Bot-based backport to `staging-21.05`, triggered by a label in #114942.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135655
+base-commit: 35a048c8bc9be6784608c72ce10e92a34089b051
