@@ -1,107 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylev: 1.3.0 -> 1.4.0
-Date: Wed, 25 Aug 2021 06:21:55 +0000
-Message-ID: <130136.c905218651@nixpkgs.nixlore.dev>
-In-Reply-To: <130136@nixpkgs.nixlore.dev>
-References: <130136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.mypy: 0.812 -> 0.910
+Date: Wed, 25 Aug 2021 13:06:52 +0000
+Message-ID: <130173.c905485148@nixpkgs.nixlore.dev>
+In-Reply-To: <130173@nixpkgs.nixlore.dev>
+References: <130173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130136#issuecomment-905218651
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130173#issuecomment-905485148
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 130136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages marked as broken and skipped:
-
-- python38Packages.teslajsonpy
-- python38Packages.tvdb_api
-- python39Packages.teslajsonpy
-- python39Packages.tvdb_api
-- tvnamer
-
-  81 packages built:
-
-- ansible (ansible_2_11 ,python39Packages.ansible-core)
-- ansible-lint (python39Packages.ansible-lint)
-- ansible_2_10 (python39Packages.ansible-base)
-- appdaemon
-- clevercsv (python39Packages.clevercsv)
-- cmake-language-server
-- cryptop
-- deepdiff (python39Packages.deepdiff)
-- home-assistant
-- jrnl
-- lexicon
-- mnamer
-- python38Packages.aioeafm
-- python38Packages.aiomodernforms
-- python38Packages.ansible-base
-- python38Packages.ansible-core
-- python38Packages.ansible-lint
-- python38Packages.aria2p
-- python38Packages.backoff
-- python38Packages.censys
-- python38Packages.cleo
-- python38Packages.clevercsv
-- python38Packages.clikit
-- python38Packages.deepdiff
-- python38Packages.geocachingapi
-- python38Packages.goobook
-- python38Packages.hypothesis-auto
-- python38Packages.myjwt
-- python38Packages.poetry
-- python38Packages.pyairnow
-- python38Packages.pyatv
-- python38Packages.pylev
-- python38Packages.pyopenuv
-- python38Packages.pyprosegur
-- python38Packages.pysnow
-- python38Packages.pysychonaut
-- python38Packages.python-miio
-- python38Packages.questionary
-- python38Packages.requests-cache
-- python38Packages.runway-python
-- python38Packages.simplisafe-python
-- python38Packages.staticjinja
-- python38Packages.toonapi
-- python38Packages.ttp
-- python38Packages.url-normalize
-- python38Packages.wled
-- python38Packages.xdg
-- python38Packages.yalesmartalarmclient
-- python39Packages.aioeafm
-- python39Packages.aiomodernforms
-- python39Packages.aria2p
-- python39Packages.backoff
-- python39Packages.censys
-- python39Packages.cleo
-- python39Packages.clikit
-- python39Packages.geocachingapi
-- python39Packages.goobook
-- python39Packages.hypothesis-auto
-- python39Packages.myjwt
-- python39Packages.poetry
-- python39Packages.pyairnow
-- python39Packages.pyatv
-- python39Packages.pylev
-- python39Packages.pyopenuv
-- python39Packages.pyprosegur
-- python39Packages.pysnow
-- python39Packages.pysychonaut
-- python39Packages.python-miio
-- python39Packages.questionary
-- python39Packages.requests-cache
-- python39Packages.runway-python
-- python39Packages.simplisafe-python
-- staticjinja (python39Packages.staticjinja)
-- python39Packages.toonapi
-- ttp (python39Packages.ttp)
-- python39Packages.url-normalize
-- python39Packages.wled
-- python39Packages.xdg
-- python39Packages.yalesmartalarmclient
-- sublime-music
-- theharvester
+I disabled `mypyc` for versions newer than `v0.900` unless somebody knows how to make the derivation work with `mypyc` enabled.
