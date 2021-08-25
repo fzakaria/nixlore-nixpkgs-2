@@ -1,41 +1,29 @@
-From: "happysalada" <raphael@megzari.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.lokalise.i18n-ally: init at "2.7.1"
-Date: Wed, 25 Aug 2021 22:12:27 +0000
-Message-ID: <135704.patch.fce59fbdc474@nixpkgs.nixlore.dev>
-In-Reply-To: <135704@nixpkgs.nixlore.dev>
-References: <135704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] souffle: 2.0.2 -> 2.1
+Date: Wed, 25 Aug 2021 22:12:42 +0000
+Message-ID: <135688.rc696149379@nixpkgs.nixlore.dev>
+In-Reply-To: <135688.patch.b128655c6285@nixpkgs.nixlore.dev>
+References: <135688@nixpkgs.nixlore.dev> <135688.patch.b128655c6285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135704/commits/fce59fbdc474316a266ff1440441bd5ec02532b8
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135688#discussion_r696149379
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
+> @@ -10,31 +10,30 @@ let
+> [...]
+> -      --replace '-Werror' '-Werror -Wno-error=deprecated -Wno-error=other'
+> +  patches = [ ./bash-completion-dir.patch ];
+>  
+> -    substituteInPlace configure.ac \
+> -      --replace "m4_esyscmd([git describe --tags --always | tr -d '\n'])" "${version}"
+> +  # sic: The Soufflé CMakeLists.txt really does contain 'UNKOWN'. When bumping
+> +  # this package, check that this is still true.
+> +  prePatch = ''
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 84e727907f3e..94f9f5b6903f 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -917,6 +917,18 @@ let
-         };
-       };
- 
-+      lokalise.i18n-ally = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "i18n-ally";
-+          publisher = "Lokalise";
-+          version = "2.7.1";
-+          sha256 = "sha256-nHBYRSiPQ5ucWPr9VCUgMrosloLnVj40Fh+CEBvWONE=";
-+        };
-+        meta = {
-+          license = lib.licenses.mit;
-+        };
-+      };
-+
-       mads-hartmann.bash-ide-vscode = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           publisher = "mads-hartmann";
+```suggestion
+  postPatch = ''
+```
