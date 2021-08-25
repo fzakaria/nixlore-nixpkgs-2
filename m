@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymemcache: 3.4.4 -> 3.5.0
-Date: Wed, 25 Aug 2021 13:09:31 +0000
-Message-ID: <130431.merged.1629896971@nixpkgs.nixlore.dev>
-In-Reply-To: <130431@nixpkgs.nixlore.dev>
-References: <130431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.mypy: 0.812 -> 0.910
+Date: Wed, 25 Aug 2021 15:30:34 +0000
+Message-ID: <130173.c905613170@nixpkgs.nixlore.dev>
+In-Reply-To: <130173@nixpkgs.nixlore.dev>
+References: <130173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130431
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130173#issuecomment-905613170
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80a20c39d145a2bc307c894e35b4ca2cdaaf92a5.
+Please reorder or squash the last two commits to prevent build breakage.
