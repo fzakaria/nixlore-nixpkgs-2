@@ -1,52 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-native: init at 1.5.21
-Date: Wed, 25 Aug 2021 11:37:41 +0000
-Message-ID: <135454.c905421628@nixpkgs.nixlore.dev>
-In-Reply-To: <135454@nixpkgs.nixlore.dev>
-References: <135454@nixpkgs.nixlore.dev>
+Subject: Re: Keycloak service is broken in recent nixpkgs
+Date: Wed, 25 Aug 2021 11:38:12 +0000
+Message-ID: <135313.c905421903@nixpkgs.nixlore.dev>
+In-Reply-To: <135313@nixpkgs.nixlore.dev>
+References: <135313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135454#issuecomment-905421628
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135313#issuecomment-905421903
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135454` at e121b537 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I've tried to reproduce this issue without any "luck". I started with the first commit you referenced, imported a copy of my production database, upgraded to the second commit and then to the latest master, and everything just worked as expected.
 
-  1 package built successfully:
-
-- kotlin-native
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/compilers/kotlin-native/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/compilers/kotlin-native/default.nix:12:3:
-```
-   |
-12 |   buildInputs = [ makeWrapper ] ;
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 135454` at 411b09c3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- kotlin-native <https://gist.github.com/8c8127513a6932292c98ff4ec3fb9db6>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+The error in your log seems to be due to Keycloak being forced to quit early in its boot process, for some reason. The subsequent start seems to be just fine, though. I can see that you're using PostgreSQL 13.3. If you previously used an older version, did you manually migrate to 13? Just switching to a newer version of PostgreSQL, without migrating the data, would give you an empty database, so that's why I'm asking.
