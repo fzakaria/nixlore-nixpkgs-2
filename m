@@ -1,134 +1,105 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssl: 1.1.1k -> 1.1.1l
-Date: Wed, 25 Aug 2021 00:22:41 +0000
-Message-ID: <135611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl: 1.1.1k -> 1.1.1l
+Date: Wed, 25 Aug 2021 00:22:42 +0000
+Message-ID: <135611.patch.174868d4fa84@nixpkgs.nixlore.dev>
+In-Reply-To: <135611@nixpkgs.nixlore.dev>
+References: <135611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135611/commits/174868d4fa8452c0dc7ebcaf5548376351fa280a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Uncertain about the larger impact, so targeting staging. If anyone thinks this should target staging-next or master, please speak up.
-```
-OpenSSL Security Advisory [24 August 2021]
-==========================================
-
-SM2 Decryption Buffer Overflow (CVE-2021-3711)
-==============================================
-
-Severity: High
-
-In order to decrypt SM2 encrypted data an application is expected to call the
-API function EVP_PKEY_decrypt(). Typically an application will call this
-function twice. The first time, on entry, the "out" parameter can be NULL and,
-on exit, the "outlen" parameter is populated with the buffer size required to
-hold the decrypted plaintext. The application can then allocate a sufficiently
-sized buffer and call EVP_PKEY_decrypt() again, but this time passing a non-NULL
-value for the "out" parameter.
-
-A bug in the implementation of the SM2 decryption code means that the
-calculation of the buffer size required to hold the plaintext returned by the
-first call to EVP_PKEY_decrypt() can be smaller than the actual size required by
-the second call. This can lead to a buffer overflow when EVP_PKEY_decrypt() is
-called by the application a second time with a buffer that is too small.
-
-A malicious attacker who is able present SM2 content for decryption to an
-application could cause attacker chosen data to overflow the buffer by up to a
-maximum of 62 bytes altering the contents of other data held after the
-buffer, possibly changing application behaviour or causing the application to
-crash. The location of the buffer is application dependent but is typically
-heap allocated.
-
-OpenSSL versions 1.1.1k and below are affected by this issue. Users of these
-versions should upgrade to OpenSSL 1.1.1l.
-
-OpenSSL 1.0.2 is not impacted by this issue.
-
-OpenSSL 3.0 alpha/beta releases are also affected but this issue will be
-addressed before the final release.
-
-This issue was reported to OpenSSL on 12th August 2021 by John Ouyang. The fix
-was developed by Matt Caswell.
-```
-```
-Read buffer overruns processing ASN.1 strings (CVE-2021-3712)
-=============================================================
-
-Severity: Moderate
-
-ASN.1 strings are represented internally within OpenSSL as an ASN1_STRING
-structure which contains a buffer holding the string data and a field holding
-the buffer length. This contrasts with normal C strings which are repesented as
-a buffer for the string data which is terminated with a NUL (0) byte.
-
-Although not a strict requirement, ASN.1 strings that are parsed using OpenSSL's
-own "d2i" functions (and other similar parsing functions) as well as any string
-whose value has been set with the ASN1_STRING_set() function will additionally
-NUL terminate the byte array in the ASN1_STRING structure.
-
-However, it is possible for applications to directly construct valid ASN1_STRING
-structures which do not NUL terminate the byte array by directly setting the
-"data" and "length" fields in the ASN1_STRING array. This can also happen by
-using the ASN1_STRING_set0() function.
-
-Numerous OpenSSL functions that print ASN.1 data have been found to assume that
-the ASN1_STRING byte array will be NUL terminated, even though this is not
-guaranteed for strings that have been directly constructed. Where an application
-requests an ASN.1 structure to be printed, and where that ASN.1 structure
-contains ASN1_STRINGs that have been directly constructed by the application
-without NUL terminating the "data" field, then a read buffer overrun can occur.
-
-The same thing can also occur during name constraints processing of certificates
-(for example if a certificate has been directly constructed by the application
-instead of loading it via the OpenSSL parsing functions, and the certificate
-contains non NUL terminated ASN1_STRING structures). It can also occur in the
-X509_get1_email(), X509_REQ_get1_email() and X509_get1_ocsp() functions.
-
-If a malicious actor can cause an application to directly construct an
-ASN1_STRING and then process it through one of the affected OpenSSL functions
-then this issue could be hit. This might result in a crash (causing a Denial of
-Service attack). It could also result in the disclosure of private memory
-contents (such as private keys, or sensitive plaintext).
-
-OpenSSL versions 1.1.1k and below are affected by this issue. Users of these
-versions should upgrade to OpenSSL 1.1.1l.
-
-OpenSSL versions 1.0.2y and below are affected by this issue. However OpenSSL
-1.0.2 is out of support and no longer receiving public updates. Premium support
-customers of OpenSSL 1.0.2 should upgrade to 1.0.2za. Other users should upgrade
-to 1.1.1l.
-
-An initial instance of this issue in the X509_aux_print() function was reported
-to OpenSSL on 18th July 2021 by Ingo Schwarze. The bugfix was developed by Ingo
-Schwarze and first publicly released in OpenBSD-current on 10th July 2021 and
-subsequently in OpenSSL on 20th July 2021 (commit d9d838ddc). Subsequent
-analysis by David Benjamin on 17th August 2021 identified more instances of the
-same bug. Additional analysis was performed by Matt Caswell. Fixes for the
-additional instances of this issue were developed by Matt Caswell.
-```
-https://www.openssl.org/news/secadv/20210824.txt
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135611
-base-commit: c0c88243ee64e4fd5bbedf3c79f411f0b942880c
+ .../openssl/1.1/macos-yosemite-compat.patch   | 56 +++++++++++++++++++
+ .../development/libraries/openssl/default.nix |  6 +-
+ 2 files changed, 60 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/openssl/1.1/macos-yosemite-compat.patch
+
+diff --git a/pkgs/development/libraries/openssl/1.1/macos-yosemite-compat.patch b/pkgs/development/libraries/openssl/1.1/macos-yosemite-compat.patch
+new file mode 100644
+index 000000000000..b0e37e325611
+--- /dev/null
++++ b/pkgs/development/libraries/openssl/1.1/macos-yosemite-compat.patch
+@@ -0,0 +1,56 @@
++From cef404f1e7a598166cbc2fd2e0048f7e2d752ad5 Mon Sep 17 00:00:00 2001
++From: David Carlier <devnexen@gmail.com>
++Date: Tue, 24 Aug 2021 22:40:14 +0100
++Subject: [PATCH] Darwin platform allows to build on releases before
++ Yosemite/ios 8.
++
++issue #16407 #16408
++---
++ crypto/rand/rand_unix.c |  5 +----
++ include/crypto/rand.h   | 10 ++++++++++
++ 2 files changed, 11 insertions(+), 4 deletions(-)
++
++diff --git a/crypto/rand/rand_unix.c b/crypto/rand/rand_unix.c
++index 43f1069d151d..0f4525106af7 100644
++--- a/crypto/rand/rand_unix.c
+++++ b/crypto/rand/rand_unix.c
++@@ -34,9 +34,6 @@
++ #if defined(__OpenBSD__)
++ # include <sys/param.h>
++ #endif
++-#if defined(__APPLE__)
++-# include <CommonCrypto/CommonRandom.h>
++-#endif
++ 
++ #if defined(OPENSSL_SYS_UNIX) || defined(__DJGPP__)
++ # include <sys/types.h>
++@@ -381,7 +378,7 @@ static ssize_t syscall_random(void *buf, size_t buflen)
++         if (errno != ENOSYS)
++             return -1;
++     }
++-#  elif defined(__APPLE__)
+++#  elif defined(OPENSSL_APPLE_CRYPTO_RANDOM)
++     if (CCRandomGenerateBytes(buf, buflen) == kCCSuccess)
++ 	    return (ssize_t)buflen;
++ 
++diff --git a/include/crypto/rand.h b/include/crypto/rand.h
++index 5350d3a93119..674f840fd13c 100644
++--- a/include/crypto/rand.h
+++++ b/include/crypto/rand.h
++@@ -20,6 +20,16 @@
++ 
++ # include <openssl/rand.h>
++ 
+++# if defined(__APPLE__) && !defined(OPENSSL_NO_APPLE_CRYPTO_RANDOM)
+++#  include <Availability.h>
+++#  if (defined(__MAC_OS_X_VERSION_MIN_REQUIRED) && __MAC_OS_X_VERSION_MIN_REQUIRED >= 101000) || \
+++     (defined(__IPHONE_OS_VERSION_MIN_REQUIRED) && __IPHONE_OS_VERSION_MIN_REQUIRED >= 80000)
+++#   define OPENSSL_APPLE_CRYPTO_RANDOM 1
+++#   include <CommonCrypto/CommonCryptoError.h>
+++#   include <CommonCrypto/CommonRandom.h>
+++#  endif
+++# endif
+++
++ /* forward declaration */
++ typedef struct rand_pool_st RAND_POOL;
++ 
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index fc2c2fad1959..2d3f1c313caa 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -192,14 +192,16 @@ in {
+   };
+ 
+   openssl_1_1 = common {
+-    version = "1.1.1k";
+-    sha256 = "1rdfzcrxy9y38wqdw5942vmdax9hjhgrprzxm42csal7p5shhal9";
++    version = "1.1.1l";
++    sha256 = "sha256-C3o+XlnDSCf+DDp0t+yLrvMCuY+oAIjX+RU6oW+na9E=";
+     patches = [
+       ./1.1/nix-ssl-cert-file.patch
+ 
+       (if stdenv.hostPlatform.isDarwin
+        then ./1.1/use-etc-ssl-certs-darwin.patch
+        else ./1.1/use-etc-ssl-certs.patch)
++    ] ++ lib.optionals (stdenv.isDarwin) [
++      ./1.1/macos-yosemite-compat.patch
+     ];
+     withDocs = true;
+   };
