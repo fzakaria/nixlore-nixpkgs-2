@@ -1,45 +1,54 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [staging] {cc,binutils}-wrapper: fixes for PIE hardening
-Date: Wed, 25 Aug 2021 03:15:57 +0000
-Message-ID: <135619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cc-wrapper: ensure PIE flags precede PIC flags
+Date: Wed, 25 Aug 2021 03:15:58 +0000
+Message-ID: <135619.patch.bd8258a389bf@nixpkgs.nixlore.dev>
+In-Reply-To: <135619@nixpkgs.nixlore.dev>
+References: <135619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135619/commits/bd8258a389bf6337b0440cd06006e2e6e7fe097b
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a number of packages which were broken on musl (where PIE hardening is currently enabled). For example:
-* pkgsMusl.python3
-* pkgsMusl.bulletml
-* pkgsMusl.proot
-* pkgsMusl.libfsm
-* pkgsMusl.libiscsi
-* pkgsMusl.nsjail
-* pkgsMusl.pv
+fixes:
+pkgsMusl.bulletml
+pkgsMusl.proot
+pkgsMusl.python3
 
-###### Motivation for this change
+Debian explains this issue well in the dpkg-buildflags manpage:
 
-Fixes https://github.com/NixOS/nixpkgs/issues/124476
+-fPIE
+    Can be linked into any program, but not a shared library (recommended).
+-fPIC
+    Can be linked into any program and shared library.
 
-###### Things done
+On projects that build both programs and shared libraries you might need to
+make sure that when building the shared libraries -fPIC is always passed last
+(so that it overrides any previous -PIE) to compilation flags such as CFLAGS.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(from https://manpages.debian.org/bullseye/dpkg-dev/dpkg-buildflags.1.en.html#hardening)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135619
-base-commit: 97b41604e758bc7b8d1d4f7f227c04281f6edeed
+ pkgs/build-support/cc-wrapper/add-hardening.sh | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
+index 8e2fe6c407ea..dc530bf943d2 100644
+--- a/pkgs/build-support/cc-wrapper/add-hardening.sh
++++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
+@@ -45,11 +45,12 @@ for flag in "${!hardeningEnableMap[@]}"; do
+       hardeningCFlags+=('-fstack-protector-strong' '--param' 'ssp-buffer-size=4')
+       ;;
+     pie)
++      # NB: we do not use `+=` here, because PIE flags must occur before any PIC flags
+       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling CFlags -fPIE >&2; fi
+-      hardeningCFlags+=('-fPIE')
++      hardeningCFlags=('-fPIE' "${hardeningCFlags[@]}")
+       if [[ ! ("$*" =~ " -shared " || "$*" =~ " -static ") ]]; then
+         if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie >&2; fi
+-        hardeningCFlags+=('-pie')
++        hardeningCFlags=('-pie' "${hardeningCFlags[@]}")
+       fi
+       ;;
+     pic)
