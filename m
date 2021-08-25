@@ -1,29 +1,39 @@
-From: "ners" <50560955+ners@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Add missing dependency
-Date: Wed, 25 Aug 2021 16:42:43 +0000
-Message-ID: <135683.patch.57f42bc41a4a@nixpkgs.nixlore.dev>
-In-Reply-To: <135683@nixpkgs.nixlore.dev>
-References: <135683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.url_hint: init at 0.8
+Date: Wed, 25 Aug 2021 16:47:13 +0000
+Message-ID: <135674.c905703026@nixpkgs.nixlore.dev>
+In-Reply-To: <135674@nixpkgs.nixlore.dev>
+References: <135674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135683/commits/57f42bc41a4a72aa24213b6f5cf4f042f56ee654
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135674#issuecomment-905703026
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/neovim/neovim-qt.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 135674` at 5e469a37 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/neovim/neovim-qt.nix b/pkgs/applications/editors/neovim/neovim-qt.nix
-index 5f5c8070b1cc..4d53143ac85c 100644
---- a/pkgs/applications/editors/neovim/neovim-qt.nix
-+++ b/pkgs/applications/editors/neovim/neovim-qt.nix
-@@ -1,5 +1,5 @@
- { lib, mkDerivation, fetchFromGitHub, cmake, doxygen, makeWrapper
--, msgpack, neovim, python3Packages, qtbase }:
-+, msgpack, neovim, python3Packages, qtbase, qtsvg }:
- 
- mkDerivation rec {
-   pname = "neovim-qt-unwrapped";
+  1 package built successfully:
+
+- weechatScripts.url_hint
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/irc/weechat/scripts/url_hint/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 135674` at 104c63a5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- weechatScripts.url_hint
