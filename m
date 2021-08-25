@@ -1,13 +1,13 @@
-From: "inkpot-monkey" <inkpot-monkey@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] perlPackages: init 3 perl packages
-Date: Wed, 25 Aug 2021 13:06:06 +0000
-Message-ID: <135667.rc695732487@nixpkgs.nixlore.dev>
-In-Reply-To: <135667.rc695726549@nixpkgs.nixlore.dev>
-References: <135667@nixpkgs.nixlore.dev> <135667.rc695726549@nixpkgs.nixlore.dev>
+Date: Wed, 25 Aug 2021 13:08:44 +0000
+Message-ID: <135667.rc695734601@nixpkgs.nixlore.dev>
+In-Reply-To: <135667.patch.e21c64bbf139@nixpkgs.nixlore.dev>
+References: <135667@nixpkgs.nixlore.dev> <135667.patch.e21c64bbf139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135667#discussion_r695732487
-X-GitHub-Login: inkpot-monkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135667#discussion_r695734601
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,10 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  BarcodeZBar = buildPerlPackage {
 > +    pname = "Barcode-ZBar";
 > +    version = "0.04";
-> +    src = "${zbar.src}/perl";
+> +    src = "${pkgs.zbar.src}/perl";
 
-The metacpan module was last updated in 2009 and uses a zbar version from that time (before it was forked onto github).
-
-The changes in the github repo are to update the module so that it works with the current version.
-
-Unfortunately it doesn't seem like the cpan maintainer is around anymore, not sure how cpan modules work exactly but could the current maintainer of zbar take ownership of that? Or would it be better to suggest that he makes a new cpan module (similar to graphviz and graphviz2)?
+~Can we use the CPAN source here for the perl package? Are there any drawbacks to doing that?~ Sorry, didn't see @zakame's review above which raised the concerns I was thinking about.
