@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rapidfuzz: 1.4.1 -> 1.5.0
-Date: Wed, 25 Aug 2021 10:15:47 +0000
-Message-ID: <135651.c905369444@nixpkgs.nixlore.dev>
-In-Reply-To: <135651@nixpkgs.nixlore.dev>
-References: <135651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: start systemd service after database
+Date: Wed, 25 Aug 2021 10:17:37 +0000
+Message-ID: <135570.c905370647@nixpkgs.nixlore.dev>
+In-Reply-To: <135570@nixpkgs.nixlore.dev>
+References: <135570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135651#issuecomment-905369444
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135570#issuecomment-905370647
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135651` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python38Packages.rapidfuzz
-- python39Packages.rapidfuzz
-- spotdl
+This looks good to me.
+I'm running grafana on production but never saw the failure because postgres was already started when I enabled grafana.
+I'm leaving it one more day open if anybody wants to check.
