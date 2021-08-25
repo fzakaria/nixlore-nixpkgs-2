@@ -1,15 +1,23 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Graph: 0.9712 -> 0.9722
-Date: Wed, 25 Aug 2021 12:39:23 +0000
-Message-ID: <135666.merged.1629895163@nixpkgs.nixlore.dev>
-In-Reply-To: <135666@nixpkgs.nixlore.dev>
-References: <135666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: start systemd service after database
+Date: Wed, 25 Aug 2021 12:41:24 +0000
+Message-ID: <135570.rc695711959@nixpkgs.nixlore.dev>
+In-Reply-To: <135570.rc695700483@nixpkgs.nixlore.dev>
+References: <135570@nixpkgs.nixlore.dev> <135570.rc695700483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135666
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135570#discussion_r695711959
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fab904ffa44a56e9ab0be99d6f0b8ea1f29973d7.
+> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+> @@ -6,6 +6,8 @@ let
+>    cfg = config.services.grafana;
+>    opt = options.services.grafana;
+>    declarativePlugins = pkgs.linkFarm "grafana-plugins" (builtins.map (pkg: { name = pkg.pname; path = pkg; }) cfg.declarativePlugins);
+> +  useMysql = cfg.database.type == "mysql";
+> +  usePostgresql = cfg.database.type == "postgres";
+
+oh something like `useLocalPostgresql`, that makes sense!
