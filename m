@@ -1,35 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyflume: remove obsolete patch sections
-Date: Wed, 25 Aug 2021 11:54:45 +0000
-Message-ID: <135663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyflume: remove obsolete patch sections
+Date: Wed, 25 Aug 2021 11:54:46 +0000
+Message-ID: <135663.patch.22ca563072bb@nixpkgs.nixlore.dev>
+In-Reply-To: <135663@nixpkgs.nixlore.dev>
+References: <135663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135663/commits/22ca563072bb2e6c387f44f42b6c66e516e99a40
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream removed the pinning.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135663
-base-commit: d79f428ec538bdea036f11f21eb026df394075ce
+ .../python-modules/pyflume/default.nix           | 16 ----------------
+ 1 file changed, 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyflume/default.nix b/pkgs/development/python-modules/pyflume/default.nix
+index 075297794b21..ff4e7189c527 100644
+--- a/pkgs/development/python-modules/pyflume/default.nix
++++ b/pkgs/development/python-modules/pyflume/default.nix
+@@ -22,13 +22,6 @@ buildPythonPackage rec {
+     sha256 = "129sz33a270v120bzl9l98nmvdzn7ns4cf9w2v18lmzlldbyz2vn";
+   };
+ 
+-  prePatch = ''
+-    substituteInPlace setup.py --replace 'pyjwt==2.0.1' 'pyjwt>=2.0.1'
+-    substituteInPlace setup.py --replace 'ratelimit==2.2.1' 'ratelimit>=2.2.1'
+-    substituteInPlace setup.py --replace 'pytz==2019.2' 'pytz>=2019.2'
+-    substituteInPlace setup.py --replace 'requests==2.24.0' 'requests>=2.24.0'
+-  '';
+-
+   propagatedBuildInputs = [
+     pyjwt
+     ratelimit
+@@ -41,15 +34,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    # https://github.com/ChrisMandich/PyFlume/issues/18
+-    substituteInPlace setup.py \
+-      --replace "pyjwt==2.0.1" "pyjwt>=2.0.1" \
+-      --replace "ratelimit==2.2.1" "ratelimit>=2.2.1" \
+-      --replace "pytz==2019.2" "pytz>=2019.2" \
+-      --replace "requests==2.24.0" "requests>=2.24.0"
+-  '';
+-
+   pythonImportsCheck = [ "pyflume" ];
+ 
+   meta = with lib; {
