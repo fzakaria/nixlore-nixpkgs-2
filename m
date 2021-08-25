@@ -1,52 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-pi: wrap sonic-pi-server.rb as standalone executable
-Date: Wed, 25 Aug 2021 21:54:23 +0000
-Message-ID: <135685.c905902380@nixpkgs.nixlore.dev>
-In-Reply-To: <135685@nixpkgs.nixlore.dev>
-References: <135685@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.riscv*.buildPackages.clang_10+ will fail to build due to passing a Clang-specific option to gcc
+Date: Wed, 25 Aug 2021 21:54:46 +0000
+Message-ID: <135628.c905902584@nixpkgs.nixlore.dev>
+In-Reply-To: <135628@nixpkgs.nixlore.dev>
+References: <135628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135685#issuecomment-905902380
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135628#issuecomment-905902584
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135685` at dfb821a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- sonic-pi
-
-  3 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/audio/sonic-pi/default.nix:56:3:
+Yes, you are right. It was something to do with the shell I was using to test the patch:
 ```
-   |
-56 |   buildPhase = ''
-   |   ^
+nix-shell -E 'with import /home/trepetti/workspace/nixpkgs/default.nix {}; runCommand "dummy" { buildInputs = [ pkgsCross.riscv32-embedded.buildPackages.clang_11 ]; } ""'
 ```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+When I set up a proper shell, I got the correct setup. Sorry!
 
-cmake is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/audio/sonic-pi/default.nix:35:3:
-```
-   |
-35 |   buildInputs = [
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/audio/sonic-pi/default.nix:35:3:
-```
-   |
-35 |   buildInputs = [
-   |   ^
-```
+I will make a PR to fix `clang_11` with your patch. Thank you for your help! I will leave this open in case we or anyone else are able to make headway on fixing `clang_10` and `clang_12`.
