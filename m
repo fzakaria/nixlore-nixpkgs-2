@@ -1,35 +1,43 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tokenizers: 0.10.3 -> unstable-2021-08-13
-Date: Wed, 25 Aug 2021 22:21:15 +0000
-Message-ID: <135659.c905915542@nixpkgs.nixlore.dev>
-In-Reply-To: <135659@nixpkgs.nixlore.dev>
-References: <135659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flexoptix-app: 5.9.0 -> 5.11.0 and fixes
+Date: Wed, 25 Aug 2021 22:21:31 +0000
+Message-ID: <135706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135659#issuecomment-905915542
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135706
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm providing `libiconv` gets it a step further but it still fails multiple tests when trying to pickle ... something:
-```_____________ TestTokenizer.test_multiprocessing_with_parallelism ______________
 
-self = <tests.bindings.test_tokenizer.TestTokenizer object at 0x13143fb80>
+###### Motivation for this change
 
-    def test_multiprocessing_with_parallelism(self):   
-        tokenizer = Tokenizer(BPE())
->       multiprocessing_with_parallelism(tokenizer, False)
+This update is required because the autoupdater prevents the app from
+running without being updated (which is not possible because it is a
+store path).
+So this updates the app and patches out the updater (essentially it
+never thinks it needs to update, even though it prints on the command
+line that it should).
 
-tests/bindings/test_tokenizer.py:393:
-...
+Also fix the desktop item.
+###### Things done
 
-...
-obj = <Process name='Process-1' parent=94944 initial>  
-file = <_io.BytesIO object at 0x13171d180>, protocol = None
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-    def dump(obj, file, protocol=None):
-        '''Replacement for pickle.dump() using ForkingPickler.'''
->       ForkingPickler(file, protocol).dump(obj)
-E       AttributeError: Can't pickle local object 'multiprocessing_with_parallelism.<locals>.encode'
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135706
+base-commit: f74b8acfac29c2bff5c8435622ed5b4fae39da20
