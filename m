@@ -1,15 +1,15 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdfresize: init at 1.5
-Date: Tue, 24 Aug 2021 14:15:50 +0000
-Message-ID: <114156.c904682409@nixpkgs.nixlore.dev>
-In-Reply-To: <114156@nixpkgs.nixlore.dev>
-References: <114156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Expose kernel version in toplevel
+Date: Wed, 25 Aug 2021 19:09:33 +0000
+Message-ID: <114351.c905800899@nixpkgs.nixlore.dev>
+In-Reply-To: <114351@nixpkgs.nixlore.dev>
+References: <114351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114156#issuecomment-904682409
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114351#issuecomment-905800899
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't need this anymore, but I also see no reason not to include it in nixpkgs. Yes, it isn't maintained, but it does its job and will likely still work for the next 20 years just like it did during the last 20 years without maintenance. For reference, Ubuntu, Debian, openSUSE and Slackware all have bdfresize in their main repositories.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
