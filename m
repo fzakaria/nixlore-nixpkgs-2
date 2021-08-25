@@ -1,29 +1,30 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/kubernetes-controller-tools/default.nix
-Date: Wed, 25 Aug 2021 01:24:25 +0000
-Message-ID: <135614.patch.dadefa18fe81@nixpkgs.nixlore.dev>
-In-Reply-To: <135614@nixpkgs.nixlore.dev>
-References: <135614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxPython: 4.1.0 -> 4.1.1
+Date: Wed, 25 Aug 2021 01:32:42 +0000
+Message-ID: <135607.c905098728@nixpkgs.nixlore.dev>
+In-Reply-To: <135607@nixpkgs.nixlore.dev>
+References: <135607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135614/commits/dadefa18fe813d77123e9dbdbdfec515ef112c9d
-X-GitHub-Login: michojel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135607#issuecomment-905098728
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kubernetes-controller-tools/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/tools/kubernetes-controller-tools/default.nix b/pkgs/development/tools/kubernetes-controller-tools/default.nix
-index 534f606dc45d..e1aacd306738 100644
---- a/pkgs/development/tools/kubernetes-controller-tools/default.nix
-+++ b/pkgs/development/tools/kubernetes-controller-tools/default.nix
-@@ -26,6 +26,5 @@ buildGoModule rec {
-     homepage = "https://github.com/kubernetes-sigs/controller-tools";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ michojel ];
--    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+It builds, but does not work.
+```
+building '/nix/store/q781h2mz5pwgvcmg4wwhkly43llc85zp-python3-3.9.6-env.drv'...
+created 283 symlinks in user environment
+Python 3.9.6 (default, Jun 28 2021, 08:57:49) 
+[GCC 10.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import wx
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/187bwr9g29405apfm7l6hr3jcsdbcfkm-python3-3.9.6-env/lib/python3.9/site-packages/wx/__init__.py", line 17, in <module>
+    from wx.core import *
+  File "/nix/store/187bwr9g29405apfm7l6hr3jcsdbcfkm-python3-3.9.6-env/lib/python3.9/site-packages/wx/core.py", line 12, in <module>
+    from ._core import *
+ImportError: libwx_gtk3u_core-3.1.so.5: cannot open shared object file: No such file or directory
+```
