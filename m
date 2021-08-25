@@ -1,32 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clight: 4.6 -> 4.7
-Date: Wed, 25 Aug 2021 01:20:48 +0000
-Message-ID: <135312.c905094798@nixpkgs.nixlore.dev>
-In-Reply-To: <135312@nixpkgs.nixlore.dev>
-References: <135312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Wed, 25 Aug 2021 01:41:00 +0000
+Message-ID: <135477.c905101652@nixpkgs.nixlore.dev>
+In-Reply-To: <135477@nixpkgs.nixlore.dev>
+References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135312#issuecomment-905094798
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477#issuecomment-905101652
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135312` at e38e08a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- clight
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/misc/clight/default.nix:56:5:
+After an only 9h local build, I found the inkscape error
 ```
-   |
-56 |     license = licenses.gpl3;
-   |     ^
+> libtool: link: clang -dynamiclib -Wl,-flat_namespace -Wl,-undefined -Wl,suppress -o .libs/liblqr-1.0.dylib  .libs/lqr_gradient.o .libs/lqr_rwindow.o .libs/lqr_energy.o .libs/lqr_cursor.o .libs/lqr_carver.o .libs/lqr_carver_list.o .libs/lqr_carver_bias.o .libs/lqr_carver_rigmask.o .libs/lqr_vmap.o .libs/lqr_vmap_list.o .libs/lqr_progress.o   -L/nix/store/hklsvd1i69hh7piqjg1677wdd5811zyc-glib-2.68.3/lib -lglib-2.0 -lm  -O2   -install_name  /nix/store/jd865s86wrigljc8dz3bsdpn60vvl9xg-liblqr-1-0.4.2/lib/liblqr-1.0.dylib -compatibility_version 4 -current_version 4.2 -Wl,-single_module
+       > ld: file not found: /System/Library/Frameworks/Carbon.framework/Versions/A/Carbon for architecture x86_64
+       > clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+       > make[2]: *** [Makefile:357: liblqr-1.la] Error 1
+       > make[2]: Leaving directory '/private/tmp/nix-build-liblqr-1-0.4.2.drv-0/source/lqr'
+       > make[1]: *** [Makefile:332: all-recursive] Error 1
+       > make[1]: Leaving directory '/private/tmp/nix-build-liblqr-1-0.4.2.drv-0/source'
+       > make: *** [Makefile:242: all] Error 2
+       For full logs, run 'nix log /nix/store/44arhqagymk43czci79lv1l856wb9z26-liblqr-1-0.4.2.drv'.
+error: 1 dependencies of derivation '/nix/store/jmkl2c0w2knjfri1d84aaxwg91cbql4m-imagemagick-7.1.0-4.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/3d213idp2wi06g1gh01jmab4wxdqsngz-inkscape-1.1.drv' failed to build
 ```
+I'm having a look at how to fix that derivation locally.
