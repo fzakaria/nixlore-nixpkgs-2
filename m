@@ -1,15 +1,20 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keycloak service is broken in recent nixpkgs
-Date: Wed, 25 Aug 2021 14:01:24 +0000
-Message-ID: <135313.c905527825@nixpkgs.nixlore.dev>
-In-Reply-To: <135313@nixpkgs.nixlore.dev>
-References: <135313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {livesplit-core,redtimer}: init
+Date: Wed, 25 Aug 2021 14:01:44 +0000
+Message-ID: <135479.c905528111@nixpkgs.nixlore.dev>
+In-Reply-To: <135479@nixpkgs.nixlore.dev>
+References: <135479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135313#issuecomment-905527825
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135479#issuecomment-905528111
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @mohe2015, I'll try one of those suggestions and update this issue accordingly.
+Result of `nixpkgs-review pr 135479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- livesplit-core
+- redtimer
