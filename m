@@ -1,38 +1,61 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dutree: init at 0.2.18
-Date: Wed, 25 Aug 2021 22:13:15 +0000
-Message-ID: <135705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dutree: init at 0.2.18
+Date: Wed, 25 Aug 2021 22:13:16 +0000
+Message-ID: <135705.patch.3b81e5c7c4d7@nixpkgs.nixlore.dev>
+In-Reply-To: <135705@nixpkgs.nixlore.dev>
+References: <135705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135705/commits/3b81e5c7c4d7251aabd5b829a95feeed5cb6b227
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-dutree is a tool to analyze file system usage written in Rust
-
-https://github.com/nachoparker/dutree
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135705
-base-commit: 556d89d2a88c568922729aa7e07b6f750c02910d
+ pkgs/tools/misc/dutree/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/misc/dutree/default.nix
+
+diff --git a/pkgs/tools/misc/dutree/default.nix b/pkgs/tools/misc/dutree/default.nix
+new file mode 100644
+index 000000000000..99ba711b0cd6
+--- /dev/null
++++ b/pkgs/tools/misc/dutree/default.nix
+@@ -0,0 +1,22 @@
++{ fetchFromGitHub, lib, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "dutree";
++  version = "0.2.18";
++
++  src = fetchFromGitHub {
++    owner = "nachoparker";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1720295nxwr6r5yr6zhk2cw5y2l4w862f5wm9v7jjmf3a840yl8p";
++  };
++
++  cargoSha256 = "0gg1w0xx36aswfm0y53nqwwz7zds25ysmklbrc8v2r91j74bhkzw";
++
++  meta = with lib; {
++    description = "A tool to analyze file system usage written in Rust";
++    homepage = "https://github.com/nachoparker/dutree";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afae38acb69b..1be534a03afc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24000,6 +24000,8 @@ with pkgs;
+ 
+   du-dust = callPackage ../tools/misc/dust { };
+ 
++  dutree = callPackage ../tools/misc/dutree { };
++
+   devede = callPackage ../applications/video/devede { };
+ 
+   denemo = callPackage ../applications/audio/denemo { };
