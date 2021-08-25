@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] StarUML: 2.8.1 -> 4.0.1
-Date: Wed, 25 Aug 2021 13:14:45 +0000
-Message-ID: <135599.merged.1629897285@nixpkgs.nixlore.dev>
-In-Reply-To: <135599@nixpkgs.nixlore.dev>
-References: <135599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 1.5.21 -> 1.5.30
+Date: Wed, 25 Aug 2021 13:15:27 +0000
+Message-ID: <135636.merged.1629897327@nixpkgs.nixlore.dev>
+In-Reply-To: <135636@nixpkgs.nixlore.dev>
+References: <135636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135599
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135636
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b35a0c79f5217abbe6044e03167a22dd4ab1aa89.
+Merged into master as 47ca52f2704ef40d075869679be3a466dfe2ef30.
