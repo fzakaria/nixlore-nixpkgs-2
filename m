@@ -1,31 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: start systemd service after database
-Date: Wed, 25 Aug 2021 12:46:09 +0000
-Message-ID: <135570.rc695715758@nixpkgs.nixlore.dev>
-In-Reply-To: <135570.rc695681441@nixpkgs.nixlore.dev>
-References: <135570@nixpkgs.nixlore.dev> <135570.rc695681441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages: init 3 perl packages
+Date: Wed, 25 Aug 2021 12:58:55 +0000
+Message-ID: <135667.rc695726549@nixpkgs.nixlore.dev>
+In-Reply-To: <135667.patch.e21c64bbf139@nixpkgs.nixlore.dev>
+References: <135667@nixpkgs.nixlore.dev> <135667.patch.e21c64bbf139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135570#discussion_r695715758
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135667#discussion_r695726549
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-> @@ -635,7 +637,7 @@ in {
->      systemd.services.grafana = {
->        description = "Grafana Service Daemon";
->        wantedBy = ["multi-user.target"];
-> -      after = ["networking.target"];
-> +      after = ["networking.target"] ++ lib.optional usePostgresql "postgresql.service" ++ lib.optional useMysql "mysql.service";
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -1221,6 +1221,23 @@ let
+>      };
+>    };
+>  
+> +  BarcodeZBar = buildPerlPackage {
+> +    pname = "Barcode-ZBar";
+> +    version = "0.04";
+> +    src = "${zbar.src}/perl";
 
-full reference is here https://www.freedesktop.org/software/systemd/man/systemd.unit.html
+What's the difference with https://metacpan.org/release/SPADIX/Barcode-ZBar-0.04 ? Some glance at https://github.com/mchehab/zbar/commits/master/perl tells me there's substantial changes, but users may be confused as to the provenance of this module.
 
-The interesting part is here
-```
-Note that those settings are independent of and orthogonal to the requirement dependencies as configured by Requires=, Wants=, Requisite=, or BindsTo=. It is a common pattern to include a unit name in both the After= and Wants= options, in which case the unit listed will be started before the unit that is configured with these options.
-```
-As I understand it, we would need to specify it in after but also in either Wants or Requires
-
-if we can determine if it's a local connection then a specification in Requires makes sense. If we can't then a specification in Wants should be more tolerant.
+Might be worth convincing upstream to push a new version to CPAN.
