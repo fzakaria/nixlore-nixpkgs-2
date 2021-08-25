@@ -1,114 +1,40 @@
-From: "Luka Blaskovic" <lblasc@tvbeat.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] luajit: format with nixpkgs-fmt
+Subject: [PATCH 1/1] python3Packages.pysyncthru: 0.7.7 -> 0.7.8
 Date: Wed, 25 Aug 2021 13:50:56 +0000
-Message-ID: <135672.patch.a15ee4845bec@nixpkgs.nixlore.dev>
-In-Reply-To: <135672@nixpkgs.nixlore.dev>
-References: <135672@nixpkgs.nixlore.dev>
+Message-ID: <135673.patch.34f455a86a4d@nixpkgs.nixlore.dev>
+In-Reply-To: <135673@nixpkgs.nixlore.dev>
+References: <135673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135672/commits/a15ee4845bec7dd5dfe74971d23b788cb2d49885
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135673/commits/34f455a86a4d83053869dc1d373f5fc898a17982
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/luajit/default.nix           | 47 ++++++++++---------
- 1 file changed, 26 insertions(+), 21 deletions(-)
+ pkgs/development/python-modules/pysyncthru/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-index 860642b0fd2f..2a94f9f69e7c 100644
---- a/pkgs/development/interpreters/luajit/default.nix
-+++ b/pkgs/development/interpreters/luajit/default.nix
-@@ -1,13 +1,16 @@
--{ lib, stdenv, fetchFromGitHub, buildPackages
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, buildPackages
- , name ? "luajit-${version}"
- , isStable
- , sha256
- , rev
- , version
--, extraMeta ? {}
-+, extraMeta ? { }
- , callPackage
- , self
--, packageOverrides ? (self: super: {})
-+, packageOverrides ? (self: super: { })
- , enableFFI ? true
- , enableJIT ? true
- , enableJITDebugModule ? enableJIT
-@@ -24,25 +27,25 @@ assert enableJITDebugModule -> enableJIT;
- assert enableGDBJITSupport -> enableJIT;
- assert enableValgrindSupport -> valgrind != null;
- let
--  luaPackages = callPackage ../../lua-modules {lua=self; overrides=packageOverrides;};
-+  luaPackages = callPackage ../../lua-modules { lua = self; overrides = packageOverrides; };
+diff --git a/pkgs/development/python-modules/pysyncthru/default.nix b/pkgs/development/python-modules/pysyncthru/default.nix
+index 373cb7c6f2b6..67194d51cb2f 100644
+--- a/pkgs/development/python-modules/pysyncthru/default.nix
++++ b/pkgs/development/python-modules/pysyncthru/default.nix
+@@ -9,7 +9,7 @@
  
-   XCFLAGS = with lib;
--     optional (!enableFFI) "-DLUAJIT_DISABLE_FFI"
--  ++ optional (!enableJIT) "-DLUAJIT_DISABLE_JIT"
--  ++ optional enable52Compat "-DLUAJIT_ENABLE_LUA52COMPAT"
--  ++ optional (!enableGC64) "-DLUAJIT_DISABLE_GC64"
--  ++ optional useSystemMalloc "-DLUAJIT_USE_SYSMALLOC"
--  ++ optional enableValgrindSupport "-DLUAJIT_USE_VALGRIND"
--  ++ optional enableGDBJITSupport "-DLUAJIT_USE_GDBJIT"
--  ++ optional enableAPICheck "-DLUAJIT_USE_APICHECK"
--  ++ optional enableVMAssertions "-DLUAJIT_USE_ASSERT"
-+    optional (!enableFFI) "-DLUAJIT_DISABLE_FFI"
-+    ++ optional (!enableJIT) "-DLUAJIT_DISABLE_JIT"
-+    ++ optional enable52Compat "-DLUAJIT_ENABLE_LUA52COMPAT"
-+    ++ optional (!enableGC64) "-DLUAJIT_DISABLE_GC64"
-+    ++ optional useSystemMalloc "-DLUAJIT_USE_SYSMALLOC"
-+    ++ optional enableValgrindSupport "-DLUAJIT_USE_VALGRIND"
-+    ++ optional enableGDBJITSupport "-DLUAJIT_USE_GDBJIT"
-+    ++ optional enableAPICheck "-DLUAJIT_USE_APICHECK"
-+    ++ optional enableVMAssertions "-DLUAJIT_USE_ASSERT"
-   ;
- in
- stdenv.mkDerivation rec {
-   inherit name version;
-   src = fetchFromGitHub {
--    owner  = "LuaJIT";
--    repo   = "LuaJIT";
-+    owner = "LuaJIT";
-+    repo = "LuaJIT";
-     inherit sha256 rev;
+ buildPythonPackage rec {
+   pname = "pysyncthru";
+-  version = "0.7.7";
++  version = "0.7.8";
+ 
+   disabled = isPy27;
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "nielstron";
+     repo = "pysyncthru";
+     rev = "release-${version}";
+-    sha256 = "1449lbg9dx13p03v6fl2ap0xk5i5wrmy6amx1pl0rgz712p5jmq7";
++    sha256 = "17k9dhnya4304gqmkyvvf94jvikmnkf2lqairl3rfrl7w68jm3vp";
    };
  
-@@ -82,8 +85,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   LuaPathSearchPaths = [
--    "lib/lua/${luaversion}/?.lua" "share/lua/${luaversion}/?.lua"
--    "share/lua/${luaversion}/?/init.lua" "lib/lua/${luaversion}/?/init.lua"
-+    "lib/lua/${luaversion}/?.lua"
-+    "share/lua/${luaversion}/?.lua"
-+    "share/lua/${luaversion}/?/init.lua"
-+    "lib/lua/${luaversion}/?/init.lua"
-     "share/${name}/?.lua"
-   ];
-   LuaCPathSearchPaths = [ "lib/lua/${luaversion}/?.so" "share/lua/${luaversion}/?.so" ];
-@@ -94,16 +99,16 @@ stdenv.mkDerivation rec {
-       lua = self;
-       inherit (luaPackages) requiredLuaModules;
-     };
--    withPackages = import ../lua-5/with-packages.nix { inherit buildEnv luaPackages;};
-+    withPackages = import ../lua-5/with-packages.nix { inherit buildEnv luaPackages; };
-     pkgs = luaPackages;
-     interpreter = "${self}/bin/lua";
-   };
- 
-   meta = with lib; {
-     description = "High-performance JIT compiler for Lua 5.1";
--    homepage    = "http://luajit.org";
--    license     = licenses.mit;
--    platforms   = platforms.linux ++ platforms.darwin;
-+    homepage = "http://luajit.org";
-+    license = licenses.mit;
-+    platforms = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ thoughtpolice smironov vcunat andir lblasc ];
-   } // extraMeta;
- }
+   propagatedBuildInputs = [
