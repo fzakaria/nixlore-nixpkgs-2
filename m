@@ -1,54 +1,108 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marwaita-peppermint: 0.6 -> 10.3
-Date: Wed, 25 Aug 2021 14:34:13 +0000
-Message-ID: <135676.patch.277682bdaef1@nixpkgs.nixlore.dev>
-In-Reply-To: <135676@nixpkgs.nixlore.dev>
-References: <135676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.05] spidermonkey_78: fix build on armv7l
+Date: Wed, 25 Aug 2021 14:39:59 +0000
+Message-ID: <135655.c905560326@nixpkgs.nixlore.dev>
+In-Reply-To: <135655@nixpkgs.nixlore.dev>
+References: <135655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135676/commits/277682bdaef1c40620fa4b9cac8d74eb6c2790b3
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135655#issuecomment-905560326
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/marwaita-peppermint/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 135655` at 9b1ef47a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/themes/marwaita-peppermint/default.nix b/pkgs/data/themes/marwaita-peppermint/default.nix
-index 70e7bdef2d4e..6873cd31f8dd 100644
---- a/pkgs/data/themes/marwaita-peppermint/default.nix
-+++ b/pkgs/data/themes/marwaita-peppermint/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , gdk-pixbuf
- , gtk-engine-murrine
-@@ -8,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "marwaita-peppermint";
--  version = "0.6";
-+  version = "10.3";
- 
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
-     repo = pname;
-     rev = version;
--    sha256 = "0mhkkx2qa66z4b2h5iynhy63flwdf6b2phd21r1j8kp4m08dynms";
-+    sha256 = "09lqp82aymj3silpwmjkkf4mgv3b1xw7181ck89lz2nxb98sr9im";
-   };
- 
-   buildInputs = [
-@@ -39,7 +40,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Marwaita GTK theme with Peppermint Os Linux style";
-     homepage = "https://www.pling.com/p/1399569/";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     platforms = platforms.unix;
-     maintainers = [ maintainers.romildo ];
-   };
+  29 packages marked as broken and skipped:
+
+- airtame
+- cassandra_2_1
+- cassandra_2_2
+- dockbarx
+- electron_3
+- electron_4
+- electron_5
+- globalplatform
+- gnash
+- gnuradio3_7Packages.gsm
+- googleearth-pro
+- gppcscconnectionplugin
+- gpshell
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- impressive
+- jboss
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+- obinskit
+- odpdown
+- opentsdb
+- pig
+- spark
+- staruml
+- xfce.xfce4-dockbarx-plugin
+- xfce.xfce4_dockbarx_plugin
+
+  2132 packages skipped due to time constraints:
+
+- AusweisApp2
+- DisnixWebService
+- R
+- Sylk
+- abcl
+- acsccid
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aeon
+- aerc
+- ...
+
+  31 packages built successfully:
+
+- accountsservice
+- clightd
+- colord
+- gcr (gnome.gcr)
+- geoclue2
+- glib-networking (gnome.glib-networking ,gnome.glib_networking)
+- gnome.gnome-clocks
+- gnome.gnome-settings-daemon (gnome.gnome_settings_daemon)
+- gnome2.GConf
+- gnome2.gnome_vfs
+- gvfs (gnome2.gvfs)
+- gnupg (gnupg22)
+- gpgme
+- jsawk
+- libblockdev
+- libnma
+- libproxy
+- libsForQt5.polkit-qt (libsForQt515.polkit-qt ,plasma5Packages.polkit-qt)
+- libsForQt512.polkit-qt
+- libsForQt514.polkit-qt
+- modemmanager
+- networkmanager
+- pcsclite
+- plowshare
+- polkit
+- python38Packages.xapp
+- python39Packages.xapp
+- spidermonkey_78
+- sysprof
+- udisks (udisks2)
+- volume_key
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/interpreters/spidermonkey/78.nix:121:5:
+```
+    |
+121 |     license = licenses.gpl2; # TODO: MPL/GPL/LGPL tri-license.
+    |     ^
+```
