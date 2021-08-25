@@ -1,23 +1,19 @@
-From: "inkpot-monkey" <inkpot-monkey@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages: init 3 perl packages
-Date: Wed, 25 Aug 2021 12:34:13 +0000
-Message-ID: <135667.c905461745@nixpkgs.nixlore.dev>
-In-Reply-To: <135667@nixpkgs.nixlore.dev>
-References: <135667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Graph: 0.9712 -> 0.9722
+Date: Wed, 25 Aug 2021 12:35:56 +0000
+Message-ID: <135666.r738293328@nixpkgs.nixlore.dev>
+In-Reply-To: <135666@nixpkgs.nixlore.dev>
+References: <135666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135667#issuecomment-905461745
-X-GitHub-Login: inkpot-monkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135666#pullrequestreview-738293328
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The BarcodeZBar module is sourced through the zbar pkg in nixpkgs but when building errors with:
+Approved.
 
-`Warning (mostly harmless): No library found for -lzbar`
+LGTM, thanks!
 
-Contrary to this log it isnt harmless at all.
-
-Not sure why `propagatedBuildInputs` and  `NIX_LDFLAGS` are not working here but modifying the makefile.PL to include zbar.lib directly works
-
-Processor.t requires network access
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
