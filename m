@@ -1,15 +1,35 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.6.1 -> 0.7.0
-Date: Wed, 25 Aug 2021 12:55:31 +0000
-Message-ID: <135508.merged.1629896131@nixpkgs.nixlore.dev>
-In-Reply-To: <135508@nixpkgs.nixlore.dev>
-References: <135508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: introduce withCFlags
+Date: Wed, 25 Aug 2021 12:58:15 +0000
+Message-ID: <135533.c905478523@nixpkgs.nixlore.dev>
+In-Reply-To: <135533@nixpkgs.nixlore.dev>
+References: <135533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135508
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135533#issuecomment-905478523
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c8b5a8b7fcc5db3d9e50c9451ebd44aac124ce9.
+> @sternenseemann I made an attrset on the advice of @cleverca22 who suggested the errors are more appropriate when you don't supply one of the arguments. If I were to do it like you suggested, then it would not be clear in the error message _which_ argument was missing. This way, it will fail and report in the log that "compilerFlags" or "stdenv" is missing, by name.
+
+But then it's much more cumbersome to use currying to make additional adapters out of the adapter:
+
+```nix
+let
+  optimize2Adapter = withCFlags [ "-O2" ];
+  sanitizeAdapter = withCFlags [ "-fsanitize=address" ];
+in
+```
+
+versus
+
+```nix
+let
+  optimize2Adapter = stdenv:  withCFlags { compilerFlags = [ "-O2" ]; inherit stdenv; };
+  sanitizeAdapter = stdenv: withCFlags { compilerFlags = [ "-fsanitize=address" ]; inherit stdenv; };
+in
+```
+
+Since all adapters are made like I suggested, the consistency should make this quite obvious, whereas you need to remember the `compilerFlags` argument in the second case even.
