@@ -1,30 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] StarUML: 2.8.1 -> 4.0.1
-Date: Wed, 25 Aug 2021 12:03:30 +0000
-Message-ID: <135599.rc695684229@nixpkgs.nixlore.dev>
-In-Reply-To: <135599.patch.e7ba48d87d03@nixpkgs.nixlore.dev>
-References: <135599@nixpkgs.nixlore.dev> <135599.patch.e7ba48d87d03@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Filelchown: fix build on Darwin
+Date: Wed, 25 Aug 2021 12:08:51 +0000
+Message-ID: <135664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135599#discussion_r695684229
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135664
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/staruml/default.nix b/pkgs/tools/misc/staruml/default.nix
-> @@ -30,25 +40,23 @@ stdenv.mkDerivation rec {
-> [...]
-> +    wrapProgram $out/bin/staruml \
-> +      --prefix LD_LIBRARY_PATH : $out/lib:${LD_LIBRARY_PATH}
->    '';
->  
->    meta = with lib; {
->      description = "A sophisticated software modeler";
->      homepage = "https://staruml.io/";
->      license = licenses.unfree;
+###### Motivation for this change
 
-```suggestion
-    license = licenses.unfree;
-    maintainers = with maintainers; [ ];
-```
+Derived from #135653 while testing on Darwin.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135664
+base-commit: 83514ae7a9f25023c2bc7bec323e661b7302d61d
