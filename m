@@ -1,44 +1,35 @@
-From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
+From: "MaskedBelgian" <MaskedBelgian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] perlPackages.DataSectionSimple: init at 0.07
-Date: Wed, 25 Aug 2021 12:30:20 +0000
-Message-ID: <135667.patch.e21c64bbf139@nixpkgs.nixlore.dev>
-In-Reply-To: <135667@nixpkgs.nixlore.dev>
-References: <135667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Python3Packages.versiontag: init at 1.2.0
+Date: Wed, 25 Aug 2021 12:32:25 +0000
+Message-ID: <135668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135667/commits/e21c64bbf13975b326ab53361a4b665cd87a2380
-X-GitHub-Login: inkpot-monkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135668
+X-GitHub-Login: MaskedBelgian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+###### Motivation for this change
+library design to make accessing the current version number of your software easy.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e979bb28ae43..736a006269fe 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -5015,6 +5015,21 @@ let
-     buildInputs = [ TestFailWarnings ];
-   };
- 
-+  DataSectionSimple = buildPerlPackage {
-+    pname = "Data-Section-Simple";
-+    version = "0.07";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Data-Section-Simple-0.07.tar.gz";
-+      sha256 = "0b3035ffdb909aa1f7ded6b608fa9d894421c82c097d51e7171170d67579a9cb";
-+    };
-+    buildInputs = [ TestRequires ];
-+    meta = {
-+      homepage = "https://github.com/miyagawa/Data-Section-Simple";
-+      description = "Read data from __DATA__";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   DataSerializer = buildPerlModule {
-     pname = "Data-Serializer";
-     version = "0.65";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135668
+base-commit: 9df8a8489e39cb0b7d43c3c07d413132b31db351
