@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud 21 -> 22 upgrade fails during upgrade of files app on 21.05
-Date: Wed, 25 Aug 2021 15:57:36 +0000
-Message-ID: <133021.closed.1629907056@nixpkgs.nixlore.dev>
-In-Reply-To: <133021@nixpkgs.nixlore.dev>
-References: <133021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users: Populate group members option
+Date: Wed, 25 Aug 2021 18:16:58 +0000
+Message-ID: <132836.c905765319@nixpkgs.nixlore.dev>
+In-Reply-To: <132836@nixpkgs.nixlore.dev>
+References: <132836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133021
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132836#issuecomment-905765319
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'll go ahead and merge this, I tested this in a VM, also making sure that if there's a duplicate entry in `members` it's not a problem.
