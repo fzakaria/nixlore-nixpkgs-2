@@ -1,36 +1,34 @@
-From: "kraem" <ebrin.ronnie@protonmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonic-pi: wrap sonic-pi-server.rb as standalone executable
-Date: Wed, 25 Aug 2021 17:42:28 +0000
-Message-ID: <135685.patch.4f7012bef7c7@nixpkgs.nixlore.dev>
-In-Reply-To: <135685@nixpkgs.nixlore.dev>
-References: <135685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s: 1.21.3+k3s1 -> 1.21.4+k3s1
+Date: Wed, 25 Aug 2021 17:44:07 +0000
+Message-ID: <135686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135685/commits/4f7012bef7c767b46027ef885e6e3c0ad914189d
-X-GitHub-Login: kraem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135686
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sonic-pi/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+k3s: 1.21.3+k3s1 -> 1.21.4+k3s1
 
-diff --git a/pkgs/applications/audio/sonic-pi/default.nix b/pkgs/applications/audio/sonic-pi/default.nix
-index c84aa039c52e..f7a3e2e36744 100644
---- a/pkgs/applications/audio/sonic-pi/default.nix
-+++ b/pkgs/applications/audio/sonic-pi/default.nix
-@@ -102,7 +102,12 @@ mkDerivation rec {
-   dontWrapQtApps = true;
-   preFixup = ''
-     wrapQtApp "$out/bin/sonic-pi" \
--      --prefix PATH : ${ruby}/bin:${bash}/bin:${supercollider}/bin:${jack2}/bin \
-+      --prefix PATH : ${lib.makeBinPath [ bash jack2 ruby supercollider ] } \
-+      --set AUBIO_LIB "${aubio}/lib/libaubio.so"
-+    makeWrapper \
-+      $out/app/server/ruby/bin/sonic-pi-server.rb \
-+      $out/bin/sonic-pi-server \
-+      --prefix PATH : ${lib.makeBinPath [ bash jack2 ruby supercollider ] } \
-       --set AUBIO_LIB "${aubio}/lib/libaubio.so"
-   '';
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135686
+base-commit: 296da7b2f843a385bbc655070c77e28bcf915d61
