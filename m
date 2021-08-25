@@ -1,20 +1,15 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] parsedmarc: Add package and NixOS module
-Date: Wed, 25 Aug 2021 10:28:31 +0000
-Message-ID: <125404.r738176220@nixpkgs.nixlore.dev>
-In-Reply-To: <125404@nixpkgs.nixlore.dev>
-References: <125404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.keras-tuner : init at 1.0.2
+Date: Wed, 25 Aug 2021 11:28:57 +0000
+Message-ID: <125202.c905416172@nixpkgs.nixlore.dev>
+In-Reply-To: <125202@nixpkgs.nixlore.dev>
+References: <125202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125404#pullrequestreview-738176220
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125202#issuecomment-905416172
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The important stuff works.
-Besides a minor documentation issue (see my last comment) like it and would love to see it merged :)
-
-Reviewed-by: fadenb <fadenb@users.noreply.github.com>
+ping @Rakesh4G
