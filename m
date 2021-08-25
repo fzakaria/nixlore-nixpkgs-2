@@ -1,24 +1,18 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Keycloak service is broken in recent nixpkgs
-Date: Wed, 25 Aug 2021 13:38:58 +0000
-Message-ID: <135313.c905510078@nixpkgs.nixlore.dev>
+Date: Wed, 25 Aug 2021 13:47:32 +0000
+Message-ID: <135313.c905516839@nixpkgs.nixlore.dev>
 In-Reply-To: <135313@nixpkgs.nixlore.dev>
 References: <135313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135313#issuecomment-905510078
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135313#issuecomment-905516839
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, my fault. In my defense, I think this sort of thing isn't well explained for people who follow `nixpkgs-unstable` (which is probably an appreciable percentage of `nixpkgs` users), but it's no excuse not to read the docs more carefully.
+@dhess
+If you want to use nixos-unstable somewhat stabley as far as I understand it you should set `stateVersion` to the latest released version (`21.05` currently). This is general advice.
 
-What would you suggest I do in my particular situation? Assuming I want to keep Keycloak updated to the latest version but don't particularly care about the version of PostgreSQL I'm using, should I:
-
-* Explicitly set `system.stateVersion` to `21.05` and downgrade the version of PostgreSQL I'm using? If so, what package name should I use?
-* Explicitly set `system.stateVersion` to `21.11` and do a manual migration of my previous PostgreSQL DBs?
-* Just use this opportunity to perform the Aurora RDS migration I was planning to do anyway?
-* Something else?
-
-Thanks for the help, all!
+This should revert PostgreSQL back to version 11 (https://github.com/NixOS/nixpkgs/blob/6248814b6892af7dc0cf973b49690fd102088e02/nixos/modules/services/databases/postgresql.nix#L292-L299) which **should** have you existing data.
