@@ -1,66 +1,59 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] LuaJIT: bump, fix issue with `pcall` on `aarch64-darwin`
-Date: Wed, 25 Aug 2021 13:50:53 +0000
-Message-ID: <135672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] Revert "neovim: use luajit_openresty on aarch64-darwin"
+Date: Wed, 25 Aug 2021 13:50:54 +0000
+Message-ID: <135672.patch.20b48c37275f@nixpkgs.nixlore.dev>
+In-Reply-To: <135672@nixpkgs.nixlore.dev>
+References: <135672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135672/commits/20b48c37275fe931a46233a7f3f2cb6aa8cf68e2
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-**Make `aarch64-darwin` work with upstream luajit**
-
-Actual issue is that `pcall` doesn't work when unwind external is enabled, for more details see upstream issue: https://github.com/LuaJIT/LuaJIT/issues/698
-* patch Makefile to disable unwind external only on `aarch64-darwin`
-* openresty luajit flavor is not needed (revert #134791 ) - I don't see reason for keeping it
-* make neovim to use plain luajit
-
-I don't have `aarch64-darwin` but I have good friends who have it :) thx @zuigon for testing:
-```
-λ nix-build -A luajit.pkgs.cjson
-/nix/store/i9csarm458qm268qy6hzjy7iqyvqnpq1-luajit-2.1.0-2021-08-12-lua-cjson-2.1.0.6-1
-λ nix-build -A luajit_2_1
-/nix/store/fi6hramx8ajfic5snjn1g54ngxkcgahv-luajit-2.1.0-2021-08-12
-λ ./result/bin/luajit -v
-LuaJIT 2.1.0-beta3 -- Copyright (C) 2005-2021 Mike Pall. https://luajit.org/
-λ echo "pcall(require, 'nope'); print('ok')" | ./result/bin/luajit
-ok
-```
-**Bump luajit 2.0 & 2.1**
-
-*luajit_2_0*
-https://github.com/LuaJIT/LuaJIT/compare/98f95f69180d48ce49289d6428b46a9ccdd67a46...3a654999c6f00de4cb9e61232d23579442e544a0
-
-Nothing dangerous, just some fixes.
-
-*luajit_2_1*
-https://github.com/LuaJIT/LuaJIT/compare/e957737650e060d5bf1c2909b741cc3dffe073ac...8ff09d9f5ad5b037926be2a50dc32b681c5e7597
-
-Fixes and more string buffer changes.
-
-cc @gpanders @rvolosatovs @vcunat
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit fb5156c0e8508d82ac4e750c134cb8f4fc92c9f8.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135672
-base-commit: 612a8fa189dd1a9499d1c12d2b0d0bc3cf5b8969
+ pkgs/top-level/all-packages.nix | 28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 982122bf59ed..b2b6e710314f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28017,11 +28017,31 @@ with pkgs;
+   wrapNeovimUnstable = callPackage ../applications/editors/neovim/wrapper.nix { };
+   wrapNeovim = neovim-unwrapped: lib.makeOverridable (neovimUtils.legacyWrapper neovim-unwrapped);
+   neovim-unwrapped = callPackage ../applications/editors/neovim {
+-    # See:
+-    #   - https://github.com/NixOS/nixpkgs/issues/129099
+-    #   - https://github.com/NixOS/nixpkgs/issues/128959
++    # neovim doesn't build with luajit on aarch64-darwin :
++    # ./luarocks init
++    # PANIC: unprotected error in call to Lua API (module 'luarocks.core.hardcoded' not found:
++    #         no field package.preload['luarocks.core.hardcoded']
++    #         no file '/private/tmp/nix-build-luarocks-3.2.1.drv-0/source/src/luarocks/core/hardcoded.lua'
++    #         no file './luarocks/core/hardcoded.lua'
++    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/share/luajit-2.1.0-beta3/luarocks/core/hardcoded.lua'
++    #         no file '/usr/local/share/lua/5.1/luarocks/core/hardcoded.lua'
++    #         no file '/usr/local/share/lua/5.1/luarocks/core/hardcoded/init.lua'
++    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/share/lua/5.1/luarocks/core/hardcoded.lua'
++    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/share/lua/5.1/luarocks/core/hardcoded/init.lua'
++    #         no file './luarocks/core/hardcoded.so'
++    #         no file '/usr/local/lib/lua/5.1/luarocks/core/hardcoded.so'
++    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/lib/lua/5.1/luarocks/core/hardcoded.so'
++    #         no file '/usr/local/lib/lua/5.1/loadall.so'
++    #         no file './luarocks.so'
++    #         no file '/usr/local/lib/lua/5.1/luarocks.so'
++    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/lib/lua/5.1/luarocks.so'
++    #         no file '/usr/local/lib/lua/5.1/loadall.so')
++    # make: *** [GNUmakefile:57: luarocks] Error 1
++    #
++    # See https://github.com/NixOS/nixpkgs/issues/129099
++    # Possibly related: https://github.com/neovim/neovim/issues/7879
+     lua =
+-      if (stdenv.isDarwin && stdenv.isAarch64) then luajit_openresty else
++      if (stdenv.isDarwin && stdenv.isAarch64) then lua5_1 else
+       luajit;
+   };
+ 
