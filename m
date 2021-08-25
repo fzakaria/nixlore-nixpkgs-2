@@ -1,17 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: introduce withCFlags
-Date: Wed, 25 Aug 2021 12:50:14 +0000
-Message-ID: <135533.c905472804@nixpkgs.nixlore.dev>
-In-Reply-To: <135533@nixpkgs.nixlore.dev>
-References: <135533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.6.1 -> 0.7.0
+Date: Wed, 25 Aug 2021 12:53:45 +0000
+Message-ID: <135508.c905475391@nixpkgs.nixlore.dev>
+In-Reply-To: <135508@nixpkgs.nixlore.dev>
+References: <135508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135533#issuecomment-905472804
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135508#issuecomment-905475391
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah sorry, you are right, I misread your diff. This indeed belongs in there, although I'd suggest the function should not take an attribute set, but instead two arguments: `withCFlags = flags: stdenv:` to be more consistent with the rest of the adapters.
+Result of `nixpkgs-review pr 135508` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The functions suggested in <https://github.com/NixOS/nixpkgs/pull/135533#discussion_r694717057> OTOH belong somewhere else since they interact with packages, not `stdenv`s.
+  1 package built:
+
+- headscale
