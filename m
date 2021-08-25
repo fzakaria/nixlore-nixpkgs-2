@@ -1,36 +1,31 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.Filelchown: fix build on Darwin
-Date: Wed, 25 Aug 2021 12:08:51 +0000
-Message-ID: <135664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.Filelchown: fix build on Darwin
+Date: Wed, 25 Aug 2021 12:08:52 +0000
+Message-ID: <135664.patch.edca4b029f4f@nixpkgs.nixlore.dev>
+In-Reply-To: <135664@nixpkgs.nixlore.dev>
+References: <135664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135664/commits/edca4b029f4f869d77642f3c8d9e8d27ac8473a0
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Derived from #135653 while testing on Darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135664
-base-commit: 83514ae7a9f25023c2bc7bec323e661b7302d61d
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 6728030822eb..dcb6c70b94f4 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -8081,7 +8081,7 @@ let
+       sha256 = "a02fbf285406a8a4d9399284f032f2d55c56975154c2e1674bd109837b8096ec";
+     };
+     buildInputs = [ ExtUtilsCChecker ];
+-    perlPreHook = lib.optionalString stdenv.isi686 "export LD=$CC"; # fix undefined reference to `__stack_chk_fail_local'
++    perlPreHook = lib.optionalString (stdenv.isi686 || stdenv.isDarwin) "export LD=$CC"; # fix undefined reference to `__stack_chk_fail_local'
+     meta = {
+       description = "Modify attributes of symlinks without dereferencing them";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
