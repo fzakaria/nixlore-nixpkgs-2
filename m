@@ -1,37 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "tollb" <tollb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.google-cloud-access-context-manager: remove unused input
-Date: Wed, 25 Aug 2021 23:26:53 +0000
-Message-ID: <135717.patch.7eeb8feab5cc@nixpkgs.nixlore.dev>
-In-Reply-To: <135717@nixpkgs.nixlore.dev>
-References: <135717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fossil: 2.15.1 -> 2.16
+Date: Wed, 25 Aug 2021 23:35:42 +0000
+Message-ID: <135710.c905945006@nixpkgs.nixlore.dev>
+In-Reply-To: <135710@nixpkgs.nixlore.dev>
+References: <135710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135717/commits/7eeb8feab5ccaead0c7aee39407985a3ab3bbb44
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135710#issuecomment-905945006
+X-GitHub-Login: tollb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-access-context-manager/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@SuperSandro2000 I have one other concern where I'd welcome your feedback. The download page for upstream (https://fossil-scm.org/home/uv/download.html) suggests a different source URL:
 
-diff --git a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix b/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-index 71688ec17130..f2e327670586 100644
---- a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, pythonOlder, google-api-core }:
-+{ lib, buildPythonPackage, fetchPypi, google-api-core }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-access-context-manager";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    description = "Protobufs for Google Access Context Manager.";
-+    description = "Protobufs for Google Access Context Manager";
-     homepage = "https://github.com/googleapis/python-access-context-manager";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ austinbutler SuperSandro2000 ];
+Please note corrected URL:
+https://fossil-scm.org/home/tarball/7aedd5675883d4412cf20917d340b6985e3ecb842e88a39f135df034b2d5f4d3/fossil-src-2.16.tar.gz
+
+The source URL that I supplied specifies the release tag and appears to be used by some distributions (e.g. Alpine and Fedora):
+
+https://git.alpinelinux.org/aports/tree/community/fossil/APKBUILD
+
+https://src.fedoraproject.org/rpms/fossil/blob/rawhide/f/fossil.spec
+
+There is this comment from the primary author in a forum post:
+
+https://fossil-scm.org/forum/forumpost/59b6fc60221ddc5b3f36b5dde88626d989c64f2c98be8433fb166e513748173b
+
+In any case, the two URLs currently produce the same output and the nixpkgs sha256 should insure that an upstream change is detected. I can update the URL to the longer form. Please advise.
