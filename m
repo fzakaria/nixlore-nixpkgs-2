@@ -1,54 +1,57 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cc-wrapper: ensure PIE flags precede PIC flags
-Date: Wed, 25 Aug 2021 03:15:58 +0000
-Message-ID: <135619.patch.bd8258a389bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] {cc,binutils}-wrapper: match leading/trailing arguments
+Date: Wed, 25 Aug 2021 03:15:59 +0000
+Message-ID: <135619.patch.37d089c1af9c@nixpkgs.nixlore.dev>
 In-Reply-To: <135619@nixpkgs.nixlore.dev>
 References: <135619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135619/commits/bd8258a389bf6337b0440cd06006e2e6e7fe097b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135619/commits/37d089c1af9c62ca9549fb1eb1c3706f018e626e
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes:
-pkgsMusl.bulletml
-pkgsMusl.proot
-pkgsMusl.python3
+fixes e.g.:
+pkgsMusl.libfsm
+pkgsMusl.libiscsi
+pkgsMusl.nsjail
+pkgsMusl.pv
 
-Debian explains this issue well in the dpkg-buildflags manpage:
-
--fPIE
-    Can be linked into any program, but not a shared library (recommended).
--fPIC
-    Can be linked into any program and shared library.
-
-On projects that build both programs and shared libraries you might need to
-make sure that when building the shared libraries -fPIC is always passed last
-(so that it overrides any previous -PIE) to compilation flags such as CFLAGS.
-
-(from https://manpages.debian.org/bullseye/dpkg-dev/dpkg-buildflags.1.en.html#hardening)
+match strings have whitespace on either side, which wasn't
+matching leading/trailing arguments previously
 ---
- pkgs/build-support/cc-wrapper/add-hardening.sh | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/build-support/bintools-wrapper/add-hardening.sh | 6 +++++-
+ pkgs/build-support/cc-wrapper/add-hardening.sh       | 2 +-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
+diff --git a/pkgs/build-support/bintools-wrapper/add-hardening.sh b/pkgs/build-support/bintools-wrapper/add-hardening.sh
+index 4d289a334b77..0a2b2509a826 100644
+--- a/pkgs/build-support/bintools-wrapper/add-hardening.sh
++++ b/pkgs/build-support/bintools-wrapper/add-hardening.sh
+@@ -37,7 +37,11 @@ fi
+ for flag in "${!hardeningEnableMap[@]}"; do
+   case $flag in
+     pie)
+-      if [[ ! ("$*" =~ " -shared " || "$*" =~ " -static " || "$*" =~ " -r " || "$*" =~ " -Ur " || "$*" =~ " -i ") ]]; then
++      if [[ ! (" $* " =~ " -shared " \
++            || " $* " =~ " -static " \
++            || " $* " =~ " -r " \
++            || " $* " =~ " -Ur " \
++            || " $* " =~ " -i ") ]]; then
+         if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie >&2; fi
+         hardeningLDFlags+=('-pie')
+       fi
 diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
-index 8e2fe6c407ea..dc530bf943d2 100644
+index dc530bf943d2..e5d296f6c9c5 100644
 --- a/pkgs/build-support/cc-wrapper/add-hardening.sh
 +++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
-@@ -45,11 +45,12 @@ for flag in "${!hardeningEnableMap[@]}"; do
-       hardeningCFlags+=('-fstack-protector-strong' '--param' 'ssp-buffer-size=4')
-       ;;
-     pie)
-+      # NB: we do not use `+=` here, because PIE flags must occur before any PIC flags
+@@ -48,7 +48,7 @@ for flag in "${!hardeningEnableMap[@]}"; do
+       # NB: we do not use `+=` here, because PIE flags must occur before any PIC flags
        if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling CFlags -fPIE >&2; fi
--      hardeningCFlags+=('-fPIE')
-+      hardeningCFlags=('-fPIE' "${hardeningCFlags[@]}")
-       if [[ ! ("$*" =~ " -shared " || "$*" =~ " -static ") ]]; then
+       hardeningCFlags=('-fPIE' "${hardeningCFlags[@]}")
+-      if [[ ! ("$*" =~ " -shared " || "$*" =~ " -static ") ]]; then
++      if [[ ! (" $* " =~ " -shared " || " $* " =~ " -static ") ]]; then
          if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie >&2; fi
--        hardeningCFlags+=('-pie')
-+        hardeningCFlags=('-pie' "${hardeningCFlags[@]}")
+         hardeningCFlags=('-pie' "${hardeningCFlags[@]}")
        fi
-       ;;
-     pic)
