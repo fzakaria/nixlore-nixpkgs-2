@@ -1,31 +1,20 @@
-From: "Jack Cummings" <jack@mudshark.org>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] whitespace
-Date: Wed, 25 Aug 2021 22:36:49 +0000
-Message-ID: <135711.patch.ac9c414091cf@nixpkgs.nixlore.dev>
-In-Reply-To: <135711@nixpkgs.nixlore.dev>
-References: <135711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.avr.buildPackages.gcc: workaround log limit on hydra
+Date: Wed, 25 Aug 2021 22:37:21 +0000
+Message-ID: <135692.c905922200@nixpkgs.nixlore.dev>
+In-Reply-To: <135692@nixpkgs.nixlore.dev>
+References: <135692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135711/commits/ac9c414091cf35d039949333eb966a8b739543d0
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135692#issuecomment-905922200
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/bluespec/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Seems you are correct, added the fix for gcc11 as well. Before:
 
-diff --git a/pkgs/development/compilers/bluespec/default.nix b/pkgs/development/compilers/bluespec/default.nix
-index e839ca9b8bb9..d89ed3e0d49f 100644
---- a/pkgs/development/compilers/bluespec/default.nix
-+++ b/pkgs/development/compilers/bluespec/default.nix
-@@ -94,7 +94,7 @@ in stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  checkInputs = [ 
-+  checkInputs = [
-     gmp-static
-     verilog
-   ];
+```
+> nix log /nix/store/2wyx6micdjhmsfcqxf9kg71wp9gw6a0z-avr-stage-final-gcc-debug-11.1.0.drv | wc -c
+159506500
+```
