@@ -1,22 +1,16 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: enable check by default
-Date: Wed, 25 Aug 2021 18:19:49 +0000
-Message-ID: <135610.rc696005551@nixpkgs.nixlore.dev>
-In-Reply-To: <135610.rc695752961@nixpkgs.nixlore.dev>
-References: <135610@nixpkgs.nixlore.dev> <135610.rc695752961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers: drop writeC
+Date: Wed, 25 Aug 2021 18:20:06 +0000
+Message-ID: <135642.c905767351@nixpkgs.nixlore.dev>
+In-Reply-To: <135642@nixpkgs.nixlore.dev>
+References: <135642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135610#discussion_r696005551
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135642#issuecomment-905767351
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-> @@ -17,9 +16,14 @@ rustPlatform.buildRustPackage rec {
->      sha256 = "sha256-6Tbgy77Essi3Hyd5kdJ7JJbx7RuFZQWURfRrpScvPPQ=";
->    };
->  
-> +  patches = [
-
-Fixed.
+Yeah the other `writeCBin` looks like it is feature equivalent since the libraries are hardly usable in the current implementation.
+@ajs124 @dasJ are you up to take over maintenance for this function?
