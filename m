@@ -1,18 +1,15 @@
 From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Keycloak service is broken in recent nixpkgs
-Date: Wed, 25 Aug 2021 13:47:32 +0000
-Message-ID: <135313.c905516839@nixpkgs.nixlore.dev>
+Date: Wed, 25 Aug 2021 13:48:52 +0000
+Message-ID: <135313.c905517831@nixpkgs.nixlore.dev>
 In-Reply-To: <135313@nixpkgs.nixlore.dev>
 References: <135313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135313#issuecomment-905516839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135313#issuecomment-905517831
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dhess
-If you want to use nixos-unstable somewhat stabley as far as I understand it you should set `stateVersion` to the latest released version (`21.05` currently). This is general advice.
-
-This should revert PostgreSQL back to version 11 (https://github.com/NixOS/nixpkgs/blob/6248814b6892af7dc0cf973b49690fd102088e02/nixos/modules/services/databases/postgresql.nix#L292-L299) which **should** have you existing data.
+Alternatively in this specific case you could also manually set `services.postgresql.package = pkgs.postgresql_11` e.g. if you would like to set your `stateVersion` to `21.11` for some reason. As far as I understand this is strongly discouraged for production nixos-unstable systems as it immediately applies breaking changes that are commited to the main branch.
