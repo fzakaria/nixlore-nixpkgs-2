@@ -1,19 +1,15 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "inkpot-monkey" <inkpot-monkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/libreddit: service hardening and test
-Date: Wed, 25 Aug 2021 16:15:30 +0000
-Message-ID: <133771.c905677668@nixpkgs.nixlore.dev>
-In-Reply-To: <133771@nixpkgs.nixlore.dev>
-References: <133771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] Multiple perl packages
+Date: Wed, 25 Aug 2021 19:12:42 +0000
+Message-ID: <133753.c905802983@nixpkgs.nixlore.dev>
+In-Reply-To: <133753@nixpkgs.nixlore.dev>
+References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133771#issuecomment-905677668
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753#issuecomment-905802983
+X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could we remove `cfg.redirect` additionally?
-> 
-> This came up during the first PR.
-
-Done
+Thanks for the suggestion @zakame :) thats what I am doing at the moment, testing out the builds locally for that project and then merging them in when they are working, graphviz2's tests are failing atm which is why i havnt tried to merge it yet.
