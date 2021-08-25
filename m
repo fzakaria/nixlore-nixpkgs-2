@@ -1,15 +1,55 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-ca: 0.16.0 -> 0.16.2
-Date: Wed, 25 Aug 2021 16:53:29 +0000
-Message-ID: <135361.c905707347@nixpkgs.nixlore.dev>
-In-Reply-To: <135361@nixpkgs.nixlore.dev>
-References: <135361@nixpkgs.nixlore.dev>
+Subject: Re: Keycloak service is broken in recent nixpkgs
+Date: Wed, 25 Aug 2021 16:57:33 +0000
+Message-ID: <135313.c905710152@nixpkgs.nixlore.dev>
+In-Reply-To: <135313@nixpkgs.nixlore.dev>
+References: <135313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135361#issuecomment-905707347
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135313#issuecomment-905710152
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reasoning for backporting: https://github.com/smallstep/certificates/commit/a864f0134db9acbf64d5155f7ab3a0dbea58dd5a could be considered a security-fix. As SHA256 is probably still safe this is not super important. I talked back to upstream and they will probably add a note to the release notes.
+Yes, what @mohe2015 said. If you want to upgrade to the latest PostgreSQL version, however, it's not that hard either. Here is the script I use to perform the upgrade:
+```nix
+{
+  environment.systemPackages =
+    let
+      mkPostgresUpgradeScript = oldPackage:
+        (pkgs.writeScriptBin "upgrade-pg-cluster" ''
+          set -eux
+          export OLDDATA="/var/lib/postgresql/${oldPackage.psqlSchema}"
+          export NEWDATA="${config.services.postgresql.dataDir}"
+          export OLDBIN="${oldPackage}/bin"
+          export NEWBIN="${config.services.postgresql.package}/bin"
+
+          # Stop the new postgres server and remove all its
+          # data. Services may already have created fresh users
+          # and databases, which we don't want, since they would
+          # conflict with the existing users and databases we're
+          # migrating.
+          systemctl stop postgresql
+          rm -rf "$NEWDATA"
+
+          # Initialize the new database
+          sudo -u postgres initdb -U postgres -D "$NEWDATA" ${lib.concatStringsSep " " config.services.postgresql.initdbArgs}
+
+          # Perform the upgrade
+          cd $NEWDATA
+          sudo -u postgres $NEWBIN/pg_upgrade \
+            --old-datadir "$OLDDATA" --new-datadir "$NEWDATA" \
+            --old-bindir $OLDBIN --new-bindir $NEWBIN \
+            "$@"
+
+          systemctl start postgresql
+
+          sudo -u postgres "$NEWDATA/analyze_new_cluster.sh"
+        '');
+    in
+      [
+        (mkPostgresUpgradeScript pkgs.postgresql_11)
+      ];
+}
+```
