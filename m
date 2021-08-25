@@ -1,30 +1,35 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxPython: 4.1.0 -> 4.1.1
-Date: Wed, 25 Aug 2021 01:32:42 +0000
-Message-ID: <135607.c905098728@nixpkgs.nixlore.dev>
-In-Reply-To: <135607@nixpkgs.nixlore.dev>
-References: <135607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipes-rs: init at 1.4.4
+Date: Wed, 25 Aug 2021 01:52:20 +0000
+Message-ID: <135615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135607#issuecomment-905098728
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135615
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds, but does not work.
-```
-building '/nix/store/q781h2mz5pwgvcmg4wwhkly43llc85zp-python3-3.9.6-env.drv'...
-created 283 symlinks in user environment
-Python 3.9.6 (default, Jun 28 2021, 08:57:49) 
-[GCC 10.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import wx
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/187bwr9g29405apfm7l6hr3jcsdbcfkm-python3-3.9.6-env/lib/python3.9/site-packages/wx/__init__.py", line 17, in <module>
-    from wx.core import *
-  File "/nix/store/187bwr9g29405apfm7l6hr3jcsdbcfkm-python3-3.9.6-env/lib/python3.9/site-packages/wx/core.py", line 12, in <module>
-    from ._core import *
-ImportError: libwx_gtk3u_core-3.1.so.5: cannot open shared object file: No such file or directory
-```
+###### Motivation for this change
+An over-engineered rewrite of pipes.sh in Rust.
+-- https://github.com/lhvy/pipes-rs
+
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135615
+base-commit: 1392ff98cc1f3e5fcb7c3a6b8c0c1be026f864f9
