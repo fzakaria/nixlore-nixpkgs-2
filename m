@@ -1,23 +1,32 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Erlang package set improvements
-Date: Wed, 25 Aug 2021 01:06:29 +0000
-Message-ID: <135450.c905089514@nixpkgs.nixlore.dev>
-In-Reply-To: <135450@nixpkgs.nixlore.dev>
-References: <135450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clight: 4.6 -> 4.7
+Date: Wed, 25 Aug 2021 01:20:48 +0000
+Message-ID: <135312.c905094798@nixpkgs.nixlore.dev>
+In-Reply-To: <135312@nixpkgs.nixlore.dev>
+References: <135312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135450#issuecomment-905089514
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135312#issuecomment-905094798
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to merge.
-I just have a question that can be answered after merging.
-Regarding your first point. Were you trying to override erlang24 ? I am curious about the use case since I can't figure out the reason.
-I'm not sure I understand that second part
+Result of `nixpkgs-review pr 135312` at e38e08a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- clight
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/misc/clight/default.nix:56:5:
 ```
-Similarly, the package set beam.packages.erlangR24 was completely separate from beam.packages.erlang, sharing no evaluations.
+   |
+56 |     license = licenses.gpl3;
+   |     ^
 ```
-` erlang = packagesWith interpreters.erlang;`
-if `erlang = erlangR24;` would that not evaluate to the same thing ? I'm sure you are right, but I am curious to understand.
