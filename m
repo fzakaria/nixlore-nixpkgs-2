@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.aioitertools: init at 0.7.0
-Date: Mon, 23 Aug 2021 06:46:30 +0000
-Message-ID: <95828.closed.1629701190@nixpkgs.nixlore.dev>
-In-Reply-To: <95828@nixpkgs.nixlore.dev>
-References: <95828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: prefer VMS with 'big-parallel'
+Date: Wed, 25 Aug 2021 14:42:56 +0000
+Message-ID: <95721.c905563493@nixpkgs.nixlore.dev>
+In-Reply-To: <95721@nixpkgs.nixlore.dev>
+References: <95721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95828
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95721#issuecomment-905563493
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+But does `ungoogled-chromium` inherit the same setting?
