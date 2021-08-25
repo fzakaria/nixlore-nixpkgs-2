@@ -1,26 +1,51 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pythondialog: 3.5.1 -> 3.5.2
-Date: Wed, 25 Aug 2021 05:11:30 +0000
-Message-ID: <135388.r737900378@nixpkgs.nixlore.dev>
-In-Reply-To: <135388@nixpkgs.nixlore.dev>
-References: <135388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-ls: 0.20.1 -> 0.21.0
+Date: Wed, 25 Aug 2021 05:34:37 +0000
+Message-ID: <135531.c905197104@nixpkgs.nixlore.dev>
+In-Reply-To: <135531@nixpkgs.nixlore.dev>
+References: <135531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135388#pullrequestreview-737900378
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135531#issuecomment-905197104
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 135531` at 5e053d9d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built successfully:
 
-Result of nixpkgs-review pr 135388 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+- terraform-ls
 
-- protonvpn-cli
-- protonvpn-gui
-- python38Packages.pythondialog
-- python39Packages.pythondialog
+  1 suggestion:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/development/tools/misc/terraform-ls/default.nix:1:40:
+```
+  |
+1 | { lib, buildGoModule, fetchFromGitHub, stdenv }:
+  |                                        ^
+```
+--------
+
+Result of `nixpkgs-review pr 135531` at 5e053d9d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- terraform-ls
+- vscode-extensions.hashicorp.terraform
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/development/tools/misc/terraform-ls/default.nix:1:40:
+```
+  |
+1 | { lib, buildGoModule, fetchFromGitHub, stdenv }:
+  |                                        ^
+```
