@@ -1,17 +1,19 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers: drop writeC
-Date: Wed, 25 Aug 2021 16:23:57 +0000
-Message-ID: <135642.c905685353@nixpkgs.nixlore.dev>
-In-Reply-To: <135642@nixpkgs.nixlore.dev>
-References: <135642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] neovim-qt: add qtsvg depedency
+Date: Wed, 25 Aug 2021 16:42:40 +0000
+Message-ID: <135683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135642#issuecomment-905685353
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135683
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be noted that there is a different `writeCBin` at the top-level. I suppose it's still good to go?
+QtSvg is required by neovim-qt: https://github.com/equalsraf/neovim-qt/blob/master/CMakeLists.txt#L137
 
-https://github.com/NixOS/nixpkgs/blob/3f3e055bcde0a09d039111392fc9d75fec7c3ace/pkgs/build-support/trivial-builders.nix#L252
+However, qtbase does not provide it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135683
+base-commit: b5f2c5f132e05537330f1ba668e57e809a2e1ad6
