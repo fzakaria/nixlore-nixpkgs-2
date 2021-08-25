@@ -1,42 +1,48 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosign: 1.0.1 -> 1.1.0
-Date: Wed, 25 Aug 2021 22:24:51 +0000
-Message-ID: <135708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosign: 1.0.1 -> 1.1.0
+Date: Wed, 25 Aug 2021 22:24:52 +0000
+Message-ID: <135708.patch.df7d41ecb5a6@nixpkgs.nixlore.dev>
+In-Reply-To: <135708@nixpkgs.nixlore.dev>
+References: <135708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135708/commits/df7d41ecb5a679f784e574f3f3ddbf0cb3569d56
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/sigstore/cosign/releases/tag/v1.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cosign
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135708
-base-commit: f74b8acfac29c2bff5c8435622ed5b4fae39da20
+ pkgs/tools/security/cosign/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
+index f5f60f3da2a7..0f81fb4a3d18 100644
+--- a/pkgs/tools/security/cosign/default.nix
++++ b/pkgs/tools/security/cosign/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "cosign";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-j1C4OGyVY41bG+rRr6chbii94H4yeRCum52A8XcnP6g=";
++    sha256 = "sha256-FG6LAaz6n2l77Wr7SYmwzL10G5gyHPCPG05hQlsOQBI=";
+   };
+ 
+   buildInputs =
+@@ -17,7 +17,7 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  vendorSha256 = "sha256-9/KrgokCqSWqC4nOgA1e9H0sOx6O/ZFGFEPxiPEKoNI=";
++  vendorSha256 = "sha256-OKQVgF/pg4cigMkckX/dclieHCoD39ltR+DegaUfSDk=";
+ 
+   excludedPackages = "\\(copasetic\\)";
+ 
