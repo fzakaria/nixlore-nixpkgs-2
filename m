@@ -1,17 +1,22 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxPython: 4.1.0 -> 4.1.1
-Date: Wed, 25 Aug 2021 16:53:50 +0000
-Message-ID: <135607.c905707591@nixpkgs.nixlore.dev>
-In-Reply-To: <135607@nixpkgs.nixlore.dev>
-References: <135607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim-qt: add qtsvg depedency
+Date: Wed, 25 Aug 2021 16:54:13 +0000
+Message-ID: <135683.r738596360@nixpkgs.nixlore.dev>
+In-Reply-To: <135683@nixpkgs.nixlore.dev>
+References: <135683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135607#issuecomment-905707591
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135683#pullrequestreview-738596360
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->build from source which I think is the right choice here.
+Changes requested.
 
-i don't understand where the file comes from. do they distribute binary files? so i'm just happy when the package is updated. others can improve it further
+Do the following change at the top of the file + the other suggestion:
+
+```patch
+- , msgpack, neovim, python3Packages, qtbase }:
++ , msgpack, neovim, python3Packages, qtbase, qtsvg }:
+```
