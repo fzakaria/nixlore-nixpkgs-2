@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pex: 2.1.45 -> 2.1.46
-Date: Wed, 25 Aug 2021 11:55:39 +0000
-Message-ID: <135567.merged.1629892539@nixpkgs.nixlore.dev>
-In-Reply-To: <135567@nixpkgs.nixlore.dev>
-References: <135567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.parse-type: 0.5.2 -> 0.5.6
+Date: Wed, 25 Aug 2021 11:59:23 +0000
+Message-ID: <135646.rc695681256@nixpkgs.nixlore.dev>
+In-Reply-To: <135646.rc695665584@nixpkgs.nixlore.dev>
+References: <135646@nixpkgs.nixlore.dev> <135646.rc695665584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135567
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135646#discussion_r695681256
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8723b6b237ea1566594ead1bcbe6846219e38055.
+> diff --git a/pkgs/development/python-modules/parse-type/default.nix b/pkgs/development/python-modules/parse-type/default.nix
+> @@ -1,28 +1,48 @@
+> [...]
+>  
+> -  checkInputs = [ pytest pytest-runner ];
+> -  propagatedBuildInputs = [ parse six ] ++ lib.optional (pythonOlder "3.4") enum34;
+> +  propagatedBuildInputs = [
+> +    parse
+> +    six
+> +  ] ++ lib.optional (pythonOlder "3.4") [
+> +    enum34
+
+Removed.
