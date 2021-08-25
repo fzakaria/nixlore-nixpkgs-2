@@ -1,16 +1,27 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't recompile xmonad.
-Date: Wed, 25 Aug 2021 07:47:11 +0000
-Message-ID: <133455.c905265158@nixpkgs.nixlore.dev>
-In-Reply-To: <133455@nixpkgs.nixlore.dev>
-References: <133455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hidpi: scale X11 core cursor
+Date: Wed, 25 Aug 2021 07:50:06 +0000
+Message-ID: <133303.rc695494853@nixpkgs.nixlore.dev>
+In-Reply-To: <133303.patch.dd38ae1f2c0a@nixpkgs.nixlore.dev>
+References: <133303@nixpkgs.nixlore.dev> <133303.patch.dd38ae1f2c0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133455#issuecomment-905265158
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133303#discussion_r695494853
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of the options in `services.xserver.windowManager.xmonad` like `enableContribAndExtras` and `extraPackages` are only relevant if you also use `services.xserver.windowManager.xmonad.config` and put your xmonad configuration into the *.nix file like that.
-If you do the old-school recompile xmonad-in-your-home-directory approach (like you would on any other linux distro), then you don't need these options. You will only need `enable = true`.
+> diff --git a/nixos/modules/config/fonts/fonts.nix b/nixos/modules/config/fonts/fonts.nix
+> @@ -2,6 +2,52 @@
+> [...]
+> +  # the default `cursor.pcf` bitmap font. This is 17px wide, so it's very
+> +  # small and almost invisible on 4K displays.
+> +  fontcursormisc_hidpi = pkgs.xorg.fontcursormisc.overrideAttrs (old:
+> +    let
+> +      # The scaling constant is 230/96: the scalable `left_ptr` glyph at
+> +      # about 23 points is rendered as 17px, on a 96dpi display.
+> +      # Note: the XLFD font size is in decipoints.
+> +      size = 2.39583 * config.services.xserver.dpi;
+
+finally a use for nix floats :)
