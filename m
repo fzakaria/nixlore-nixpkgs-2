@@ -1,31 +1,25 @@
-From: "Luka Blaskovic" <lblasc@tvbeat.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] luajit_2_0: make it unsupported on all aarch64 platform variants
-Date: Wed, 25 Aug 2021 13:51:01 +0000
-Message-ID: <135672.patch.13a1ac542178@nixpkgs.nixlore.dev>
-In-Reply-To: <135672@nixpkgs.nixlore.dev>
-References: <135672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages: init 3 perl packages
+Date: Wed, 25 Aug 2021 13:56:04 +0000
+Message-ID: <135667.rc695778363@nixpkgs.nixlore.dev>
+In-Reply-To: <135667.rc695726549@nixpkgs.nixlore.dev>
+References: <135667@nixpkgs.nixlore.dev> <135667.rc695726549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135672/commits/13a1ac5421780914bb35569a72956b8c5bf90c54
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135667#discussion_r695778363
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/luajit/2.0.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -1221,6 +1221,23 @@ let
+>      };
+>    };
+>  
+> +  BarcodeZBar = buildPerlPackage {
+> +    pname = "Barcode-ZBar";
+> +    version = "0.04";
+> +    src = "${zbar.src}/perl";
 
-diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
-index d66f6af5e751..efae91c17bc7 100644
---- a/pkgs/development/interpreters/luajit/2.0.nix
-+++ b/pkgs/development/interpreters/luajit/2.0.nix
-@@ -6,7 +6,7 @@ callPackage ./default.nix {
-   isStable = true;
-   sha256 = "0q187vn6bspn9i33hrvfy59mh83nd8jjmik5qkkkc3vls13jxr6z";
-   extraMeta = { # this isn't precise but it at least stops the useless Hydra build
--    platforms = with lib; filter (p: p != "aarch64-linux")
-+    platforms = with lib; filter (p: !hasPrefix "aarch64-" p)
-       (platforms.linux ++ platforms.darwin);
-   };
- }
+Just a little nitpick: Can you move the comment to i.e. above the src attribute, so it is more clear that it belongs to this derivation? :)
