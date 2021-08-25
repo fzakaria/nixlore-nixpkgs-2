@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-qt: add qtsvg depedency
-Date: Wed, 25 Aug 2021 22:59:47 +0000
-Message-ID: <135683.merged.1629932387@nixpkgs.nixlore.dev>
-In-Reply-To: <135683@nixpkgs.nixlore.dev>
-References: <135683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] flexoptix-app: 5.9.0 -> 5.11.0 and fixes
+Date: Wed, 25 Aug 2021 23:00:23 +0000
+Message-ID: <135713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135683
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135713
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 761c93e4102f9a92632789130e87ac56959a3d3d.
+Bot-based backport to `release-21.05`, triggered by a label in #135706.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135713
+base-commit: 2fcab17583451191bcf2a82bf4f3aced6bca9b05
