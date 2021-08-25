@@ -1,40 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysyncthru: 0.7.7 -> 0.7.8
-Date: Wed, 25 Aug 2021 13:50:56 +0000
-Message-ID: <135673.patch.34f455a86a4d@nixpkgs.nixlore.dev>
-In-Reply-To: <135673@nixpkgs.nixlore.dev>
-References: <135673@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] luajit: disable unwind external on aarch64-darwin
+Date: Wed, 25 Aug 2021 13:50:57 +0000
+Message-ID: <135672.patch.9634784777d4@nixpkgs.nixlore.dev>
+In-Reply-To: <135672@nixpkgs.nixlore.dev>
+References: <135672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135673/commits/34f455a86a4d83053869dc1d373f5fc898a17982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135672/commits/9634784777d48ce6352c0a7cd7ebde5abbd02ef3
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+see: https://github.com/LuaJIT/LuaJIT/issues/698
 ---
- pkgs/development/python-modules/pysyncthru/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../aarch64-darwin-disable-unwind-external.patch   | 14 ++++++++++++++
+ pkgs/development/interpreters/luajit/default.nix   |  4 ++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/interpreters/luajit/aarch64-darwin-disable-unwind-external.patch
 
-diff --git a/pkgs/development/python-modules/pysyncthru/default.nix b/pkgs/development/python-modules/pysyncthru/default.nix
-index 373cb7c6f2b6..67194d51cb2f 100644
---- a/pkgs/development/python-modules/pysyncthru/default.nix
-+++ b/pkgs/development/python-modules/pysyncthru/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/interpreters/luajit/aarch64-darwin-disable-unwind-external.patch b/pkgs/development/interpreters/luajit/aarch64-darwin-disable-unwind-external.patch
+new file mode 100644
+index 000000000000..dcfb1e9d4e7f
+--- /dev/null
++++ b/pkgs/development/interpreters/luajit/aarch64-darwin-disable-unwind-external.patch
+@@ -0,0 +1,14 @@
++diff --git a/src/Makefile b/src/Makefile
++index 2538503f..7e6380da 100644
++--- a/src/Makefile
+++++ b/src/Makefile
++@@ -320,7 +320,9 @@ ifeq (Darwin,$(TARGET_SYS))
++     $(error missing: export MACOSX_DEPLOYMENT_TARGET=XX.YY)
++   endif
++   TARGET_STRIP+= -x
+++  ifneq (arm64,$(shell uname -m))
++   TARGET_XCFLAGS+= -DLUAJIT_UNWIND_EXTERNAL
+++  endif
++   TARGET_XSHLDFLAGS= -dynamiclib -single_module -undefined dynamic_lookup -fPIC
++   TARGET_DYNXLDOPTS=
++   TARGET_XSHLDFLAGS+= -install_name $(TARGET_DYLIBPATH) -compatibility_version $(MAJVER).$(MINVER) -current_version $(MAJVER).$(MINVER).$(RELVER)
+diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+index 2a94f9f69e7c..6a163c4b562f 100644
+--- a/pkgs/development/interpreters/luajit/default.nix
++++ b/pkgs/development/interpreters/luajit/default.nix
+@@ -51,6 +51,10 @@ stdenv.mkDerivation rec {
  
- buildPythonPackage rec {
-   pname = "pysyncthru";
--  version = "0.7.7";
-+  version = "0.7.8";
+   luaversion = "5.1";
  
-   disabled = isPy27;
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "nielstron";
-     repo = "pysyncthru";
-     rev = "release-${version}";
--    sha256 = "1449lbg9dx13p03v6fl2ap0xk5i5wrmy6amx1pl0rgz712p5jmq7";
-+    sha256 = "17k9dhnya4304gqmkyvvf94jvikmnkf2lqairl3rfrl7w68jm3vp";
-   };
- 
-   propagatedBuildInputs = [
++  # Fix for pcall on aarch64-darwin.
++  # Upstream issue: https://github.com/LuaJIT/LuaJIT/issues/698
++  patches = lib.optionals (stdenv.hostPlatform.system == "aarch64-darwin") [ ./aarch64-darwin-disable-unwind-external.patch ];
++
+   postPatch = ''
+     substituteInPlace Makefile --replace ldconfig :
+     if test -n "''${dontStrip-}"; then
