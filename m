@@ -1,27 +1,24 @@
-From: "stackshadow" <stackshadow@users.noreply.github.com>
+From: "yaitskov" <yaitskov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-server: init code-server-module
-Date: Wed, 25 Aug 2021 15:36:51 +0000
-Message-ID: <135601.rc695875125@nixpkgs.nixlore.dev>
-In-Reply-To: <135601.rc695246906@nixpkgs.nixlore.dev>
-References: <135601@nixpkgs.nixlore.dev> <135601.rc695246906@nixpkgs.nixlore.dev>
+Subject: Jekyll sitemap plugin generates lastmod = EPOCH for all files
+Date: Wed, 25 Aug 2021 15:37:08 +0000
+Message-ID: <135682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#discussion_r695875125
-X-GitHub-Login: stackshadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135682
+X-GitHub-Login: yaitskov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/code-server-bin/default.nix b/pkgs/servers/code-server-bin/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    ${rsync}/bin/rsync -av ./ $out
-> +    rm $out/lib/node
-> +    ln -fs ${pkgs.nodejs}/bin/node $out/lib/node
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "Run VS Code on any machine anywhere and access it in the browser.";
+I wrapped jekyll setup into nix and added [sitemap](https://github.com/jekyll/jekyll-sitemap) plugin.
 
-Which formatter do you use ? I use nixfmt to format my *.nix files, i just wondering why nixfmt do an newline here :thinking:
+Behavior is very logic for both nix and sitemap generator,  nix makes timestamps for all files equal to EPOCH, and sitemap generator looks at these timestamps to understand what was changed!
+
+Final output is totally unusable.
+
+I don't know a good solution. 
+
+On jekyll side I will try to enforce lastmod with some option post processing regex ;).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/135682
