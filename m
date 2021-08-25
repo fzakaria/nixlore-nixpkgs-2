@@ -1,22 +1,19 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Multiple perl packages
-Date: Wed, 25 Aug 2021 15:54:23 +0000
-Message-ID: <133753.rc695890470@nixpkgs.nixlore.dev>
-In-Reply-To: <133753.patch.4f1b50734dc8@nixpkgs.nixlore.dev>
-References: <133753@nixpkgs.nixlore.dev> <133753.patch.4f1b50734dc8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/libreddit: service hardening and test
+Date: Wed, 25 Aug 2021 16:15:30 +0000
+Message-ID: <133771.c905677668@nixpkgs.nixlore.dev>
+In-Reply-To: <133771@nixpkgs.nixlore.dev>
+References: <133771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753#discussion_r695890470
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133771#issuecomment-905677668
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -23876,6 +24433,22 @@ let
->      };
->    };
->  
-> +  XMLRules = buildPerlPackage {
+> Could we remove `cfg.redirect` additionally?
+> 
+> This came up during the first PR.
 
-Same `buildPerlModule` suggestion, though probably re-check since we're using `nativeBuildInputs` here instead.
+Done
