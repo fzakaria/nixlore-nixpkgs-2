@@ -1,17 +1,22 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-qt: add qtsvg depedency
-Date: Wed, 25 Aug 2021 17:47:31 +0000
-Message-ID: <135683.c905745428@nixpkgs.nixlore.dev>
-In-Reply-To: <135683@nixpkgs.nixlore.dev>
-References: <135683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: enable check by default
+Date: Wed, 25 Aug 2021 18:19:49 +0000
+Message-ID: <135610.rc696005551@nixpkgs.nixlore.dev>
+In-Reply-To: <135610.rc695752961@nixpkgs.nixlore.dev>
+References: <135610@nixpkgs.nixlore.dev> <135610.rc695752961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135683#issuecomment-905745428
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135610#discussion_r696005551
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In packages called via `libsForQt5*.callPackage` (like `neovim-qt`), `qtbase` etc automatically refer to the correct `qt5*` package set for the selected Qt5 version, i.e. in `libsForQt512.callPackage` `qtbase` == `qt512.qtbase`.
+> diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
+> @@ -17,9 +16,14 @@ rustPlatform.buildRustPackage rec {
+>      sha256 = "sha256-6Tbgy77Essi3Hyd5kdJ7JJbx7RuFZQWURfRrpScvPPQ=";
+>    };
+>  
+> +  patches = [
 
-Please make your commits comply with the [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Fixed.
