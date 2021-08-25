@@ -1,118 +1,37 @@
-From: "Luka Blaskovic" <lblasc@tvbeat.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] Revert "luajit_openresty: init"
+Subject: [PATCH 0/1] python3Packages.pysyncthru: 0.7.7 -> 0.7.8
 Date: Wed, 25 Aug 2021 13:50:55 +0000
-Message-ID: <135672.patch.d5fe0d2b6e21@nixpkgs.nixlore.dev>
-In-Reply-To: <135672@nixpkgs.nixlore.dev>
-References: <135672@nixpkgs.nixlore.dev>
+Message-ID: <135673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135672/commits/d5fe0d2b6e2117b08d5c1adac86a2e42ca93c5c5
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135673
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0b467dfa956485833713374d015bc2a8dcbd9133.
----
- pkgs/development/interpreters/lua-5/default.nix    |  5 -----
- pkgs/development/interpreters/luajit/2.0.nix       |  2 --
- pkgs/development/interpreters/luajit/2.1.nix       |  2 --
- pkgs/development/interpreters/luajit/default.nix   |  6 +++---
- pkgs/development/interpreters/luajit/openresty.nix | 10 ----------
- pkgs/top-level/all-packages.nix                    |  2 +-
- 6 files changed, 4 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/development/interpreters/luajit/openresty.nix
+###### Motivation for this change
+Update to latest upstream release 0.7.8
 
-diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
-index f2b2961c4c77..3e36f77dab43 100644
---- a/pkgs/development/interpreters/lua-5/default.nix
-+++ b/pkgs/development/interpreters/lua-5/default.nix
-@@ -54,9 +54,4 @@ rec {
-     inherit callPackage;
-   };
- 
--  luajit_openresty = import ../luajit/openresty.nix {
--    self = luajit_openresty;
--    inherit callPackage;
--  };
--
- }
-diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
-index ceb796f0433e..153b11aaa5fc 100644
---- a/pkgs/development/interpreters/luajit/2.0.nix
-+++ b/pkgs/development/interpreters/luajit/2.0.nix
-@@ -1,8 +1,6 @@
- { self, callPackage, lib }:
- callPackage ./default.nix {
-   inherit self;
--  owner = "LuaJIT";
--  repo = "LuaJIT";
-   version = "2.0.5-2021-06-08";
-   rev = "98f95f69180d48ce49289d6428b46a9ccdd67a46";
-   isStable = true;
-diff --git a/pkgs/development/interpreters/luajit/2.1.nix b/pkgs/development/interpreters/luajit/2.1.nix
-index 87976a45dfe1..d11514c07c62 100644
---- a/pkgs/development/interpreters/luajit/2.1.nix
-+++ b/pkgs/development/interpreters/luajit/2.1.nix
-@@ -1,8 +1,6 @@
- { self, callPackage }:
- callPackage ./default.nix {
-   inherit self;
--  owner = "LuaJIT";
--  repo = "LuaJIT";
-   version = "2.1.0-2021-06-25";
-   rev = "e957737650e060d5bf1c2909b741cc3dffe073ac";
-   isStable = false;
-diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-index 728161598282..860642b0fd2f 100644
---- a/pkgs/development/interpreters/luajit/default.nix
-+++ b/pkgs/development/interpreters/luajit/default.nix
-@@ -1,8 +1,6 @@
- { lib, stdenv, fetchFromGitHub, buildPackages
- , name ? "luajit-${version}"
- , isStable
--, owner
--, repo
- , sha256
- , rev
- , version
-@@ -43,7 +41,9 @@ in
- stdenv.mkDerivation rec {
-   inherit name version;
-   src = fetchFromGitHub {
--    inherit owner repo sha256 rev;
-+    owner  = "LuaJIT";
-+    repo   = "LuaJIT";
-+    inherit sha256 rev;
-   };
- 
-   luaversion = "5.1";
-diff --git a/pkgs/development/interpreters/luajit/openresty.nix b/pkgs/development/interpreters/luajit/openresty.nix
-deleted file mode 100644
-index 78e06f46f1d0..000000000000
---- a/pkgs/development/interpreters/luajit/openresty.nix
-+++ /dev/null
-@@ -1,10 +0,0 @@
--{ self, callPackage }:
--callPackage ./default.nix rec {
--  inherit self;
--  owner = "openresty";
--  repo = "luajit2";
--  version = "2.1-20210510";
--  rev = "v${version}";
--  isStable = true;
--  sha256 = "1h21w5axwka2j9jb86yc69qrprcavccyr2qihiw4b76r1zxzalvd";
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b2b6e710314f..40d4d549004a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12691,7 +12691,7 @@ with pkgs;
- 
-   ### LUA interpreters
-   luaInterpreters = callPackage ./../development/interpreters/lua-5 {};
--  inherit (luaInterpreters) lua5_1 lua5_2 lua5_2_compat lua5_3 lua5_3_compat lua5_4 lua5_4_compat luajit_openresty luajit_2_1 luajit_2_0;
-+  inherit (luaInterpreters) lua5_1 lua5_2 lua5_2_compat lua5_3 lua5_3_compat lua5_4 lua5_4_compat luajit_2_1 luajit_2_0;
- 
-   lua5 = lua5_2_compat;
-   lua = lua5;
+CHange log: https://github.com/nielstron/pysyncthru/releases/tag/release-0.7.8
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135673
+base-commit: 6248814b6892af7dc0cf973b49690fd102088e02
