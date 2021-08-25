@@ -1,17 +1,15 @@
-From: "kidonng" <kidonng@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsix: 1.7.4 -> 1.8
-Date: Wed, 25 Aug 2021 08:41:03 +0000
-Message-ID: <135197.r738067448@nixpkgs.nixlore.dev>
-In-Reply-To: <135197@nixpkgs.nixlore.dev>
-References: <135197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: add e-mail delivery regression test
+Date: Wed, 25 Aug 2021 09:15:20 +0000
+Message-ID: <135094.c905327198@nixpkgs.nixlore.dev>
+In-Reply-To: <135094@nixpkgs.nixlore.dev>
+References: <135094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135197#pullrequestreview-738067448
-X-GitHub-Login: kidonng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135094#issuecomment-905327198
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kidonng <kidonng@users.noreply.github.com>
+@Ma27 Thanks for the review.
