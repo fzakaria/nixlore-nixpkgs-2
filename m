@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: deprecate phases
-Date: Tue, 24 Aug 2021 22:33:14 +0000
-Message-ID: <134366.merged.1629844394@nixpkgs.nixlore.dev>
-In-Reply-To: <134366@nixpkgs.nixlore.dev>
-References: <134366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] collectd: clean up building with custom plugins
+Date: Wed, 25 Aug 2021 10:05:31 +0000
+Message-ID: <134352.c905362232@nixpkgs.nixlore.dev>
+In-Reply-To: <134352@nixpkgs.nixlore.dev>
+References: <134352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134366
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134352#issuecomment-905362232
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3976a2b27e2f5c8fe247a5507b4be77585497d9f.
+I've just added the new OpenIPMI input, then rebased the PR.
