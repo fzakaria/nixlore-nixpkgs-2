@@ -1,37 +1,114 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pysyncthru: 0.7.7 -> 0.7.8
-Date: Wed, 25 Aug 2021 13:50:55 +0000
-Message-ID: <135673@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] luajit: format with nixpkgs-fmt
+Date: Wed, 25 Aug 2021 13:50:56 +0000
+Message-ID: <135672.patch.a15ee4845bec@nixpkgs.nixlore.dev>
+In-Reply-To: <135672@nixpkgs.nixlore.dev>
+References: <135672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135673
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135672/commits/a15ee4845bec7dd5dfe74971d23b788cb2d49885
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.7.8
-
-CHange log: https://github.com/nielstron/pysyncthru/releases/tag/release-0.7.8
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135673
-base-commit: 6248814b6892af7dc0cf973b49690fd102088e02
+ .../interpreters/luajit/default.nix           | 47 ++++++++++---------
+ 1 file changed, 26 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+index 860642b0fd2f..2a94f9f69e7c 100644
+--- a/pkgs/development/interpreters/luajit/default.nix
++++ b/pkgs/development/interpreters/luajit/default.nix
+@@ -1,13 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub, buildPackages
++{ lib
++, stdenv
++, fetchFromGitHub
++, buildPackages
+ , name ? "luajit-${version}"
+ , isStable
+ , sha256
+ , rev
+ , version
+-, extraMeta ? {}
++, extraMeta ? { }
+ , callPackage
+ , self
+-, packageOverrides ? (self: super: {})
++, packageOverrides ? (self: super: { })
+ , enableFFI ? true
+ , enableJIT ? true
+ , enableJITDebugModule ? enableJIT
+@@ -24,25 +27,25 @@ assert enableJITDebugModule -> enableJIT;
+ assert enableGDBJITSupport -> enableJIT;
+ assert enableValgrindSupport -> valgrind != null;
+ let
+-  luaPackages = callPackage ../../lua-modules {lua=self; overrides=packageOverrides;};
++  luaPackages = callPackage ../../lua-modules { lua = self; overrides = packageOverrides; };
+ 
+   XCFLAGS = with lib;
+-     optional (!enableFFI) "-DLUAJIT_DISABLE_FFI"
+-  ++ optional (!enableJIT) "-DLUAJIT_DISABLE_JIT"
+-  ++ optional enable52Compat "-DLUAJIT_ENABLE_LUA52COMPAT"
+-  ++ optional (!enableGC64) "-DLUAJIT_DISABLE_GC64"
+-  ++ optional useSystemMalloc "-DLUAJIT_USE_SYSMALLOC"
+-  ++ optional enableValgrindSupport "-DLUAJIT_USE_VALGRIND"
+-  ++ optional enableGDBJITSupport "-DLUAJIT_USE_GDBJIT"
+-  ++ optional enableAPICheck "-DLUAJIT_USE_APICHECK"
+-  ++ optional enableVMAssertions "-DLUAJIT_USE_ASSERT"
++    optional (!enableFFI) "-DLUAJIT_DISABLE_FFI"
++    ++ optional (!enableJIT) "-DLUAJIT_DISABLE_JIT"
++    ++ optional enable52Compat "-DLUAJIT_ENABLE_LUA52COMPAT"
++    ++ optional (!enableGC64) "-DLUAJIT_DISABLE_GC64"
++    ++ optional useSystemMalloc "-DLUAJIT_USE_SYSMALLOC"
++    ++ optional enableValgrindSupport "-DLUAJIT_USE_VALGRIND"
++    ++ optional enableGDBJITSupport "-DLUAJIT_USE_GDBJIT"
++    ++ optional enableAPICheck "-DLUAJIT_USE_APICHECK"
++    ++ optional enableVMAssertions "-DLUAJIT_USE_ASSERT"
+   ;
+ in
+ stdenv.mkDerivation rec {
+   inherit name version;
+   src = fetchFromGitHub {
+-    owner  = "LuaJIT";
+-    repo   = "LuaJIT";
++    owner = "LuaJIT";
++    repo = "LuaJIT";
+     inherit sha256 rev;
+   };
+ 
+@@ -82,8 +85,10 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   LuaPathSearchPaths = [
+-    "lib/lua/${luaversion}/?.lua" "share/lua/${luaversion}/?.lua"
+-    "share/lua/${luaversion}/?/init.lua" "lib/lua/${luaversion}/?/init.lua"
++    "lib/lua/${luaversion}/?.lua"
++    "share/lua/${luaversion}/?.lua"
++    "share/lua/${luaversion}/?/init.lua"
++    "lib/lua/${luaversion}/?/init.lua"
+     "share/${name}/?.lua"
+   ];
+   LuaCPathSearchPaths = [ "lib/lua/${luaversion}/?.so" "share/lua/${luaversion}/?.so" ];
+@@ -94,16 +99,16 @@ stdenv.mkDerivation rec {
+       lua = self;
+       inherit (luaPackages) requiredLuaModules;
+     };
+-    withPackages = import ../lua-5/with-packages.nix { inherit buildEnv luaPackages;};
++    withPackages = import ../lua-5/with-packages.nix { inherit buildEnv luaPackages; };
+     pkgs = luaPackages;
+     interpreter = "${self}/bin/lua";
+   };
+ 
+   meta = with lib; {
+     description = "High-performance JIT compiler for Lua 5.1";
+-    homepage    = "http://luajit.org";
+-    license     = licenses.mit;
+-    platforms   = platforms.linux ++ platforms.darwin;
++    homepage = "http://luajit.org";
++    license = licenses.mit;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ thoughtpolice smironov vcunat andir lblasc ];
+   } // extraMeta;
+ }
