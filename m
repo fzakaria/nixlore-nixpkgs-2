@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: earthly: build fails on darwin
+Subject: Re: [PATCH 0/1] earthly: remove extldflags
 Date: Wed, 25 Aug 2021 22:48:25 +0000
-Message-ID: <135693.closed.1629931705@nixpkgs.nixlore.dev>
-In-Reply-To: <135693@nixpkgs.nixlore.dev>
-References: <135693@nixpkgs.nixlore.dev>
+Message-ID: <135697.merged.1629931705@nixpkgs.nixlore.dev>
+In-Reply-To: <135697@nixpkgs.nixlore.dev>
+References: <135697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135697
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as ef66a199f571d78e1ada83da673b0a28b5e40aa1.
