@@ -1,59 +1,46 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantalaimon: 0.9.2 -> 0.10.2
-Date: Wed, 25 Aug 2021 19:04:27 +0000
-Message-ID: <135691.patch.cccfa0e1d9b2@nixpkgs.nixlore.dev>
-In-Reply-To: <135691@nixpkgs.nixlore.dev>
-References: <135691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsCross.avr.buildPackages.gcc: workaround log limit on hydra
+Date: Wed, 25 Aug 2021 19:08:08 +0000
+Message-ID: <135692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135691/commits/cccfa0e1d9b2e368913984c494dd3604ab5501ea
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135692
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/pantalaimon/default.nix     | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+When upgrading from gcc 9 to 10, avr-gcc started to hit the hydra log
+limit, preventing the binary cache from being populated.
 
-diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-index 7cfa889d2803..153819fc8417 100644
---- a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, buildPythonApplication, fetchFromGitHub, pythonOlder,
-   attrs, aiohttp, appdirs, click, keyring, Logbook, peewee, janus,
-   prompt-toolkit, matrix-nio, dbus-python, pydbus, notify2, pygobject3,
--  setuptools, fetchpatch, installShellFiles,
-+  setuptools, installShellFiles,
- 
-   pytest, faker, pytest-aiohttp, aioresponses,
- 
-@@ -10,7 +10,7 @@
- 
- buildPythonApplication rec {
-   pname = "pantalaimon";
--  version = "0.9.2";
-+  version = "0.10.2";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -19,17 +19,9 @@ buildPythonApplication rec {
-     owner = "matrix-org";
-     repo = pname;
-     rev = version;
--    sha256 = "11dfv5b2slqybisq6npmrqxrzslh4bjs4093vrc05s94046d9d9n";
-+    sha256 = "sha256-sjaJomKMKSZqLlKWTG7Oa87dXa5SnGQlVnrdS707A1w=";
-   };
- 
--  patches = [
--    # accept newer matrix-nio versions
--    (fetchpatch {
--      url = "https://github.com/matrix-org/pantalaimon/commit/73f68c76fb05037bd7fe71688ce39eb1f526a385.patch";
--      sha256 = "0wvqcfan8yp67p6khsqkynbkifksp2422b9jy511mvhpy51sqykl";
--    })
--  ];
--
-   propagatedBuildInputs = [
-     aiohttp
-     appdirs
+This commit *tries* to workaround this issue by passing `-s` to make for
+avr-gcc 10.
+
+Reference #135605.
+
+Extra context: <https://matrix.to/#/!RROtHmAaQIkiJzJZZE:nixos.org/$y8pnRQRhizdod9hnD0BHSyP-oL6bxgBpBdMzqI9d7Q8?via=nixos.org&via=matrix.org&via=nixos.dev>
+
+Untested so far.
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135692
+base-commit: 5dae71ea08de782cd178fc45b002ac8fe1767813
