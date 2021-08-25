@@ -1,23 +1,38 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pantheon-tweaks
-Date: Mon, 23 Aug 2021 14:32:33 +0000
-Message-ID: <115222.c903829309@nixpkgs.nixlore.dev>
-In-Reply-To: <115222@nixpkgs.nixlore.dev>
-References: <115222@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client: login not saved
+Date: Wed, 25 Aug 2021 21:40:08 +0000
+Message-ID: <115383.c905895069@nixpkgs.nixlore.dev>
+In-Reply-To: <115383@nixpkgs.nixlore.dev>
+References: <115383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115222#issuecomment-903829309
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115383#issuecomment-905895069
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak @kisik21 Did some initial work for this (https://github.com/bobby285271/nixpkgs/commit/eed53474a2a9b6d7ab4f67edaad98fc850137cb4), would you like to try that?
+@jonringer this doesn't seem to be fixed as per previous comments. I have similar issue with version 3.3.1 currently present in nixos-unstable.  Funnily enough Nextcloud client actually creates the proper entry in the keychain when going through the login flow.
 
-Will need Pantheon 6 (#130380) and following line in your NixOS configuration file:
+The flow currently fails because of some probably unrelated issues (I see `"Error transferring https://my.nextcloud.server/login/v2/poll - server replied: Not Found"` if it is of any consequence here) but during the flow the entry is created in the keychain. When I update the password manually to an existing token, Nextcloud apparently completely igores it and goes directly to the login flow again.
 
-```nix
-services.xserver.desktopManager.pantheon.extraSwitchboardPlugs = [ pkgs.pantheon.pantheon-tweaks ];
+I see this in the log:
+```
+[ info nextcloud.sync.credentials.webflow ]:	Fetch from keychain!
+[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
+[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientCertificatePEM:https://my.nextcloud.server/:0" chunk "0" "Entry not found"
+[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
+[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientKeyPEM:https://my.nextcloud.server/:0" chunk "0" "Entry not found"
+[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
+[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientCaCertificatePEM0:https://my.nextcloud.server/:0" chunk "0" "Entry not found"
+[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
+[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
+[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientCertificatePEM:https://my.nextcloud.server/" chunk "0" "Entry not found"
+[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
+[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientKeyPEM:https://my.nextcloud.server/" chunk "0" "Entry not found"
+[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
+[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientCaCertificatePEM0:https://my.nextcloud.server/" chunk "0" "Entry not found"
+[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
 ```
 
-**Update: I will move this out from the pantheon namespace when creating the PR due to reasons below.**
+Note that it looks for the key `user@nextcloud.server_clientCaCertificatePEM*` but the actual entry in the keychain is called ` user@nextcloud.server_app-password`. Not sure if this is NixOS-related issue or upstream, though.
