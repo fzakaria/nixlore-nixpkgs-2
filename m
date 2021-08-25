@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-access-context-manager: 0.1.6 -> 0.1.7
-Date: Wed, 25 Aug 2021 13:17:09 +0000
-Message-ID: <135503.merged.1629897429@nixpkgs.nixlore.dev>
-In-Reply-To: <135503@nixpkgs.nixlore.dev>
-References: <135503@nixpkgs.nixlore.dev>
+Subject: Re: Keycloak service is broken in recent nixpkgs
+Date: Wed, 25 Aug 2021 13:17:17 +0000
+Message-ID: <135313.c905493337@nixpkgs.nixlore.dev>
+In-Reply-To: <135313@nixpkgs.nixlore.dev>
+References: <135313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135503
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135313#issuecomment-905493337
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f31e2cbcaa14a70c3e08623e954d05c9ea73162.
+This shows that https://github.com/NixOS/nixpkgs/pull/124261 is really needed :-)
