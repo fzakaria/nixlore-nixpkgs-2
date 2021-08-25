@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.afdko: 3.5.1 -> 3.6.2
-Date: Tue, 24 Aug 2021 22:31:03 +0000
-Message-ID: <114833.closed.1629844263@nixpkgs.nixlore.dev>
-In-Reply-To: <114833@nixpkgs.nixlore.dev>
-References: <114833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_78: fix build on armv7l
+Date: Wed, 25 Aug 2021 10:19:02 +0000
+Message-ID: <114942.c905371529@nixpkgs.nixlore.dev>
+In-Reply-To: <114942@nixpkgs.nixlore.dev>
+References: <114942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114833
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114942#issuecomment-905371529
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR #135655 for `staging-21.05`.
