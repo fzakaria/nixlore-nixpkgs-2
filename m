@@ -1,28 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] vscodium: 1.59.0 -> 1.59.1
-Date: Wed, 25 Aug 2021 02:15:25 +0000
-Message-ID: <135409.c905115331@nixpkgs.nixlore.dev>
-In-Reply-To: <135409@nixpkgs.nixlore.dev>
-References: <135409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.playsound: 1.2.2 -> 1.3.0
+Date: Wed, 25 Aug 2021 02:44:17 +0000
+Message-ID: <135377.merged.1629859457@nixpkgs.nixlore.dev>
+In-Reply-To: <135377@nixpkgs.nixlore.dev>
+References: <135377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135409#issuecomment-905115331
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135377
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135409` at 4c0f1f9f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- vscodium
-- vscodium-fhs
-
---------
-
-Result of `nixpkgs-review pr 135409` at 4c0f1f9f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- vscodium
+Merged into master as 12613bf6d91543db59de89e231eafab72f4dc2e8.
