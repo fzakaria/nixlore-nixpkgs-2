@@ -1,12 +1,12 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perlPackages.TestSnapshot: init at 0.06
-Date: Wed, 25 Aug 2021 12:30:19 +0000
-Message-ID: <135667.patch.42c17f734173@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] perlPackages.DataSectionSimple: init at 0.07
+Date: Wed, 25 Aug 2021 12:30:20 +0000
+Message-ID: <135667.patch.e21c64bbf139@nixpkgs.nixlore.dev>
 In-Reply-To: <135667@nixpkgs.nixlore.dev>
 References: <135667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135667/commits/42c17f73417363746331b989c5eac25800a926ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135667/commits/e21c64bbf13975b326ab53361a4b665cd87a2380
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c79ab14d60c9..e979bb28ae43 100644
+index e979bb28ae43..736a006269fe 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -21689,6 +21689,21 @@ let
-     };
+@@ -5015,6 +5015,21 @@ let
+     buildInputs = [ TestFailWarnings ];
    };
  
-+  TestSnapshot = buildPerlPackage {
-+    pname = "Test-Snapshot";
-+    version = "0.06";
++  DataSectionSimple = buildPerlPackage {
++    pname = "Data-Section-Simple";
++    version = "0.07";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/E/ET/ETJ/Test-Snapshot-0.06.tar.gz";
-+      sha256 = "f4dd7a9a55baa2247540ae34210cd05a04f9d1061befec97a1c90eda95bfae45";
++      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Data-Section-Simple-0.07.tar.gz";
++      sha256 = "0b3035ffdb909aa1f7ded6b608fa9d894421c82c097d51e7171170d67579a9cb";
 +    };
-+    buildInputs = [ CaptureTiny ];
-+    propagatedBuildInputs = [ TextDiff ];
++    buildInputs = [ TestRequires ];
 +    meta = {
-+      description = "Test against data stored in automatically-named file";
-+      license = lib.licenses.artistic2;
++      homepage = "https://github.com/miyagawa/Data-Section-Simple";
++      description = "Read data from __DATA__";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   TestSpec = buildPerlPackage {
-     pname = "Test-Spec";
-     version = "0.54";
+   DataSerializer = buildPerlModule {
+     pname = "Data-Serializer";
+     version = "0.65";
