@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.usrBinEnv: add
-Date: Wed, 25 Aug 2021 16:19:45 +0000
-Message-ID: <135670.merged.1629908385@nixpkgs.nixlore.dev>
-In-Reply-To: <135670@nixpkgs.nixlore.dev>
-References: <135670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers: drop writeC
+Date: Wed, 25 Aug 2021 16:23:57 +0000
+Message-ID: <135642.c905685353@nixpkgs.nixlore.dev>
+In-Reply-To: <135642@nixpkgs.nixlore.dev>
+References: <135642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135670
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135642#issuecomment-905685353
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5f2c5f132e05537330f1ba668e57e809a2e1ad6.
+It should be noted that there is a different `writeCBin` at the top-level. I suppose it's still good to go?
+
+https://github.com/NixOS/nixpkgs/blob/3f3e055bcde0a09d039111392fc9d75fec7c3ace/pkgs/build-support/trivial-builders.nix#L252
