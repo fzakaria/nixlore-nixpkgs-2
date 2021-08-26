@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tridactyl-native: 1.20.4 -> 1.21.1
-Date: Thu, 26 Aug 2021 16:54:37 +0000
-Message-ID: <133914.closed.1629996877@nixpkgs.nixlore.dev>
-In-Reply-To: <133914@nixpkgs.nixlore.dev>
-References: <133914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ExtUtilsMakeMaker: 7.56 -> 7.62
+Date: Thu, 26 Aug 2021 20:07:36 +0000
+Message-ID: <133767.c906707729@nixpkgs.nixlore.dev>
+In-Reply-To: <133767@nixpkgs.nixlore.dev>
+References: <133767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133914
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133767#issuecomment-906707729
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Not sure why ofborg build armv7l...
