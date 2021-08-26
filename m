@@ -1,55 +1,38 @@
-From: "workflow" <4farlion@gmail.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Move Security import to top-level
-Date: Thu, 26 Aug 2021 11:29:14 +0000
-Message-ID: <135778.patch.d27aa5d17543@nixpkgs.nixlore.dev>
-In-Reply-To: <135778@nixpkgs.nixlore.dev>
-References: <135778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 91.0.2 -> 91.0.3
+Date: Thu, 26 Aug 2021 11:31:08 +0000
+Message-ID: <135779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135778/commits/d27aa5d1754384715f269af0613e957ecfeedcd0
-X-GitHub-Login: workflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135779
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/rover/default.nix | 3 +--
- pkgs/top-level/all-packages.nix        | 4 +++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+- Bug fixes
 
-diff --git a/pkgs/development/web/rover/default.nix b/pkgs/development/web/rover/default.nix
-index 787027a003f9..f4ceff3d8537 100644
---- a/pkgs/development/web/rover/default.nix
-+++ b/pkgs/development/web/rover/default.nix
-@@ -4,7 +4,7 @@
- , perl
- , openssl
- , pkg-config
--, darwin
-+, Security
- , stdenv
- }:
- 
-@@ -13,7 +13,6 @@ let
-   apolloSchema = builtins.readFile ./schema.graphql;
-   # The build fetches this from the headers of https://graphql.api.apollographql.com/api/schema
-   etagId = "a7252784c3d195f1ffec315fb8b1481cfba06c7943fe9020ab8df2aafd4d479e";
--  inherit (darwin.apple_sdk.frameworks) Security;
- in
- rustPlatform.buildRustPackage rec {
-   pname = "rover";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 810e2963ad3d..a3eafdcdad1b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15059,7 +15059,9 @@ with pkgs;
- 
-   rolespec = callPackage ../development/tools/misc/rolespec { };
- 
--  rover = callPackage ../development/web/rover { };
-+  rover = callPackage ../development/web/rover { 
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   rr = callPackage ../development/tools/analysis/rr { };
-   rr-unstable = callPackage ../development/tools/analysis/rr/unstable.nix { }; # This is a temporary attribute, please see the corresponding file for details.
+https://www.thunderbird.net/en-US/thunderbird/91.0.3/releasenotes/
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135779
+base-commit: eada59b86b4925db45e705a6058eaca92485e939
