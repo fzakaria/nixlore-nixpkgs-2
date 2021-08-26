@@ -1,22 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MaskedBelgian" <MaskedBelgian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.pandas: disable failing test
-Date: Thu, 26 Aug 2021 19:50:33 +0000
-Message-ID: <135814.c906696879@nixpkgs.nixlore.dev>
-In-Reply-To: <135814@nixpkgs.nixlore.dev>
-References: <135814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python3Packages.versiontag: init at 1.2.0
+Date: Thu, 26 Aug 2021 19:54:45 +0000
+Message-ID: <135668.rc696934892@nixpkgs.nixlore.dev>
+In-Reply-To: <135668.rc695740740@nixpkgs.nixlore.dev>
+References: <135668@nixpkgs.nixlore.dev> <135668.rc695740740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135814#issuecomment-906696879
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135668#discussion_r696934892
+X-GitHub-Login: MaskedBelgian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6688,6 +6688,12 @@
+>      githubId = 775189;
+>      name = "Jordi Masip";
+>    };
+> +  MaskedBelgian = {
 
-Result of `nixpkgs-review pr 135814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- python38Packages.pandas
-- python39Packages.pandas
+My apologies, I missed that part in the doc.
