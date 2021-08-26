@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.rdflib: 5.0.0 -> 6.0.0
-Date: Thu, 26 Aug 2021 19:47:02 +0000
-Message-ID: <135832.patch.2f06ac2fb1ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.sphinxcontrib-htmlhelp: 1.0.3 -> 2.0.0
+Date: Thu, 26 Aug 2021 19:47:03 +0000
+Message-ID: <135832.patch.1597a00f2742@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/2f06ac2fb1ef9c6e13d3e79b2ae1532b9f7ae9bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/1597a00f2742a9be5a28989505869183d2525298
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rdflib/default.nix | 4 ++--
+ .../python-modules/sphinxcontrib-htmlhelp/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rdflib/default.nix b/pkgs/development/python-modules/rdflib/default.nix
-index 261ba794e70a..5b16e2f744e2 100644
---- a/pkgs/development/python-modules/rdflib/default.nix
-+++ b/pkgs/development/python-modules/rdflib/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix
+index 8ca631a2b3c9..4efdb2633f28 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix
+@@ -6,12 +6,12 @@
  
  buildPythonPackage rec {
-   pname = "rdflib";
--  version = "5.0.0";
-+  version = "6.0.0";
+   pname = "sphinxcontrib-htmlhelp";
+-  version = "1.0.3";
++  version = "2.0.0";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0mdi7xh4zcr3ngqwlgqdqf0i5bxghwfddyxdng1zwpiqkpa9s53q";
-+    sha256 = "7ce4d757eb26f4dd43205ec340d8c097f29e5adfe45d6ea20238c731dc679879";
+-    sha256 = "e8f5bb7e31b2dbb25b9cc435c8ab7a79787ebf7f906155729338f3156d93659b";
++    sha256 = "f5f8bb2d0d629f398bf47d0d69c07bc13b65f75a81ad9e2f71a63d4b7a2f6db2";
    };
  
-   propagatedBuildInputs = [isodate html5lib SPARQLWrapper ];
+ 
