@@ -1,33 +1,30 @@
-From: "Johannes Rudolph" <jojo.rudolph@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.jnoortheen.nix-ide: 0.1.7 -> 0.1.16
-Date: Thu, 26 Aug 2021 14:58:59 +0000
-Message-ID: <135807.patch.308935c3ef34@nixpkgs.nixlore.dev>
-In-Reply-To: <135807@nixpkgs.nixlore.dev>
-References: <135807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fits-cloudctl: init at 0.9.11
+Date: Thu, 26 Aug 2021 14:59:11 +0000
+Message-ID: <135795.rc696715876@nixpkgs.nixlore.dev>
+In-Reply-To: <135795.patch.6973cdef9530@nixpkgs.nixlore.dev>
+References: <135795@nixpkgs.nixlore.dev> <135795.patch.6973cdef9530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135807/commits/308935c3ef34f50e614a8cafa577b8a17c7be9dd
-X-GitHub-Login: JohannesRudolph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135795#discussion_r696715876
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/admin/fits-cloudctl/default.nix b/pkgs/tools/admin/fits-cloudctl/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  vendorSha256 = "1fs1jqxz36i25vyb0mznkjglz8wwq9a8884052cjpacvsgd3glkf";
+> +
+> +  meta = with lib; {
+> +    description = "Command-line client for FI-TS Finance Cloud Native services";
+> +    homepage = "https://github.com/fi-ts/cloudctl";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ j0xaf ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 94f9f5b6903f..84dc60093d60 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -852,8 +852,8 @@ let
-         mktplcRef = {
-           name = "nix-ide";
-           publisher = "jnoortheen";
--          version = "0.1.7";
--          sha256 = "1bw4wyq9abimxbhl7q9g8grvj2ax9qqq6mmqbiqlbsi2arvk0wrm";
-+          version = "0.1.16";
-+          sha256 = "04ky1mzyjjr1mrwv3sxz4mgjcq5ylh6n01lvhb19h3fmwafkdxbp";
-         };
-       };
- 
+```suggestion
+```
+
+default set by buildGoModule
