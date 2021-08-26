@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.05] tk-8_6: fix hash after tcl-8_6 update
-Date: Thu, 26 Aug 2021 16:56:04 +0000
-Message-ID: <135738.merged.1629996964@nixpkgs.nixlore.dev>
-In-Reply-To: <135738@nixpkgs.nixlore.dev>
-References: <135738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 14.1.2 -> 14.2.1
+Date: Thu, 26 Aug 2021 17:04:31 +0000
+Message-ID: <135811.c906586177@nixpkgs.nixlore.dev>
+In-Reply-To: <135811@nixpkgs.nixlore.dev>
+References: <135811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135738
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135811#issuecomment-906586177
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as 5009ca7bd0be4ae9f259f6e72d1d8f9ebec0c5e5.
+Backups work again and the test passes.
