@@ -1,27 +1,25 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.vlq: init at 0.2.1
-Date: Thu, 26 Aug 2021 09:15:21 +0000
-Message-ID: <135687.rc696447446@nixpkgs.nixlore.dev>
-In-Reply-To: <135687.rc696378715@nixpkgs.nixlore.dev>
-References: <135687@nixpkgs.nixlore.dev> <135687.rc696378715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] LuaJIT: bump, fix issue with `pcall` on `aarch64-darwin`
+Date: Thu, 26 Aug 2021 09:16:25 +0000
+Message-ID: <135672.rc696448298@nixpkgs.nixlore.dev>
+In-Reply-To: <135672.rc695952778@nixpkgs.nixlore.dev>
+References: <135672@nixpkgs.nixlore.dev> <135672.rc695952778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135687#discussion_r696447446
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135672#discussion_r696448298
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/vlq/default.nix b/pkgs/development/ocaml-modules/vlq/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +, dune-configurator
-> +}:
+> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+> @@ -51,6 +51,10 @@ stdenv.mkDerivation rec {
+>  
+>    luaversion = "5.1";
+>  
+> +  # Fix for pcall on aarch64-darwin.
+> +  # Upstream issue: https://github.com/LuaJIT/LuaJIT/issues/698
+> +  patches = lib.optional (stdenv.hostPlatform.system == "aarch64-darwin") [ ./aarch64-darwin-disable-unwind-external.patch ];
 > +
-> +buildDunePackage rec {
-> +  pname = "vlq";
-> +  version = "0.2.1";
-> +
-> +  src = fetchFromGitHub {
 
-Here the issue is not really about how you download but _what_ you download. Indeed, the tarball made by the authors and branded as “this is the source code of my release” should be preferred. In this particular case, it does not match the contents of the git repository; in particular, the `dune-project` file has a line `(version v0.2.1)` that is absent in the repository (and arguably useful in a packaged library).
+fixed
