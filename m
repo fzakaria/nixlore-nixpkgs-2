@@ -1,42 +1,56 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "saidelmark" <saidelmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio: 2021-08-20T18-32-01Z -> 2021-08-25T00-41-18Z
-Date: Thu, 26 Aug 2021 09:42:47 +0000
-Message-ID: <135767.patch.0d92d8e613d8@nixpkgs.nixlore.dev>
-In-Reply-To: <135767@nixpkgs.nixlore.dev>
-References: <135767@nixpkgs.nixlore.dev>
+Subject: Minikube zsh completions are broken upstream
+Date: Thu, 26 Aug 2021 09:42:55 +0000
+Message-ID: <135768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135767/commits/0d92d8e613d8ffa7fc455970c4ce761488b2f436
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135768
+X-GitHub-Login: saidelmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+[Minikube](https://github.com/NixOS/nixpkgs/blob/nixpkgs-unstable/pkgs/applications/networking/cluster/minikube/default.nix) zsh completions are broken. Not sure about bash and fish, not familiar with them enough to properly check.
+On an attempt to trigger completion the following is printed:
+```console
+_minikube_root_command:36: bad math expression: operand expected at `"resume"'
+```
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 56a2850107a4..9293b4c48f01 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -15,16 +15,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2021-08-20T18-32-01Z";
-+  version = "2021-08-25T00-41-18Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-Ij0QExsCtEtVOI1Zd0YC46y2ACp/mdE07VNIBRVi4/8=";
-+    sha256 = "sha256-gwP1q+5vjgCnrnvWTxPC66fugVrilC1WbLk3SP4NXqA=";
-   };
- 
--  vendorSha256 = "sha256-Nr2zpIgqinUvxV9xW8UuZRnrIvCe3pWTe3qE2UtUyzc=";
-+  vendorSha256 = "sha256-JcgMJ6xz3h3YJ1zoSJLCWdWGmd12MPvxcIPX1ZbhpaM=";
- 
-   doCheck = false;
- 
+This happens in minikube v1.22.0 (and probably v1.21.0)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Configure zsh completions
+2. Install minikube via nix (nixpkgs-unstable channel, other channels seem to have older versions where this might not be a problem)
+3. Try triggering completions for minikube from zsh
+
+### Expected behavior
+I expect to see shell completions
+
+### Additional context
+This is a know problem of minikube in general: https://github.com/kubernetes/minikube/issues/11348 (or [this comment](https://github.com/kubernetes/minikube/issues/11348#issuecomment-864180281) and forward).
+The issue both describes the problem and suggests a solution (a simple patch to either `completion.go` before compilation or `_minikube` after generating completions files).
+
+Not sure when this will be addressed upstream, so it would be good to have a patched version in the repositories until it's fixed globally.
+
+### Notify maintainers
+@ebzzry @copumpkin @vdemeester @atkinschang @Chili-Man
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.60-1-MANJARO, Manjaro Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(mark): `"nixpkgs-21.11pre311289.503209808cd"`
+ - nixpkgs: `/home/mark/.nix-defexpr/channels/nixpkgs`
+```
+
+Maintainer information:
+Not sure what to put here and if it's applicable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/135768
