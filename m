@@ -1,21 +1,29 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-server: init code-server-module
-Date: Thu, 26 Aug 2021 21:30:38 +0000
-Message-ID: <135601.c906756909@nixpkgs.nixlore.dev>
-In-Reply-To: <135601@nixpkgs.nixlore.dev>
-References: <135601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-ca: 0.16.2 -> 0.16.4
+Date: Thu, 26 Aug 2021 21:38:27 +0000
+Message-ID: <135801.c906761170@nixpkgs.nixlore.dev>
+In-Reply-To: <135801@nixpkgs.nixlore.dev>
+References: <135801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#issuecomment-906756909
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135801#issuecomment-906761170
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I tested the module already against the pkgs.code-server and it works
+Result of `nixpkgs-review pr 135801` at 4671d847 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Nice!
+  2 packages built successfully:
 
-> So, do you think to create a separate PR for the module or can it stay here with the upgrade of code-server-package ?
+- nixos-install-tools
+- step-ca
 
-Maybe leave this PR to be about the module only, since you already got that working against the existing package.
+--------
+
+Result of `nixpkgs-review pr 135801` at 4671d847 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- nixos-install-tools
+- step-ca
