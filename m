@@ -1,36 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.tern: 2.6.1 -> 2.7.0
-Date: Thu, 26 Aug 2021 19:45:58 +0000
-Message-ID: <135832.patch.c65ffa71379a@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.teslajsonpy: 0.18.3 -> 0.19.0
+Date: Thu, 26 Aug 2021 19:45:59 +0000
+Message-ID: <135832.patch.bb04be075692@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/c65ffa71379a4cb53bdb4c4144b07d10af033e10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/bb04be0756924d2906e5525351e1484431e2eff8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tern/default.nix | 4 ++--
+ pkgs/development/python-modules/teslajsonpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tern/default.nix b/pkgs/development/python-modules/tern/default.nix
-index 0468ee6f84b1..b8aee5ab9315 100644
---- a/pkgs/development/python-modules/tern/default.nix
-+++ b/pkgs/development/python-modules/tern/default.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/development/python-modules/teslajsonpy/default.nix b/pkgs/development/python-modules/teslajsonpy/default.nix
+index 750b070804c3..6fefda407f90 100644
+--- a/pkgs/development/python-modules/teslajsonpy/default.nix
++++ b/pkgs/development/python-modules/teslajsonpy/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "tern";
--  version = "2.6.1";
-+  version = "2.7.0";
+   pname = "teslajsonpy";
+-  version = "0.18.3";
++  version = "0.19.0";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "749c18ef493ebe3ac28624b2b26c6e38f77de2afd6a6579d2c92393d8fbdbd46";
-+    sha256 = "cfd59431cafd6adf05ccb94be964098d9301f83a03bf715def7861811e4a4b74";
+   src = fetchFromGitHub {
+     owner = "zabuldon";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1hdc5gm6dg1vw6qfs3z6mg2m94scrvjphj0lin6pi8n3zqj1h26k";
++    sha256 = "04ihjxysfmppwa7rnz86nd89wrqks2gwvcza8707yddzfp5hh8id";
    };
  
-   preBuild = ''
+   nativeBuildInputs = [
