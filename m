@@ -1,36 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.terminado: 0.10.1 -> 0.11.1
-Date: Thu, 26 Aug 2021 19:45:56 +0000
-Message-ID: <135832.patch.5ff3bc730258@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.termplotlib: 0.3.5 -> 0.3.8
+Date: Thu, 26 Aug 2021 19:45:57 +0000
+Message-ID: <135832.patch.c9a4248e7f9d@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/5ff3bc7302583d72447441aa96a2e1fc496c561c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/c9a4248e7f9d4494dd8db257fa22c9eb629bb0a3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/terminado/default.nix | 4 ++--
+ pkgs/development/python-modules/termplotlib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/terminado/default.nix b/pkgs/development/python-modules/terminado/default.nix
-index 27c159349b0a..aff355d963ce 100644
---- a/pkgs/development/python-modules/terminado/default.nix
-+++ b/pkgs/development/python-modules/terminado/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/termplotlib/default.nix b/pkgs/development/python-modules/termplotlib/default.nix
+index dae40dcb993a..492d51dcb2ca 100644
+--- a/pkgs/development/python-modules/termplotlib/default.nix
++++ b/pkgs/development/python-modules/termplotlib/default.nix
+@@ -9,13 +9,13 @@
  
  buildPythonPackage rec {
-   pname = "terminado";
--  version = "0.10.1";
-+  version = "0.11.1";
+   pname = "termplotlib";
+-  version = "0.3.5";
++  version = "0.3.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "89d5dac2f4e2b39758a0ff9a3b643707c95a020a6df36e70583b88297cd59cbe";
-+    sha256 = "962b402edbb480718054dc37027bada293972ecadfb587b89f01e2b8660a2132";
+   src = fetchFromGitHub {
+     owner = "nschloe";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1z6bw6lkbrgjyq3ndsx20gwpai4scm1q9rjh4rdz0rvja4jdcv3z";
++    sha256 = "10k70pb7554cc2zwkcgxfak8nb7iqqw6njbnaqfdz07l4v9f6smm";
    };
  
-   propagatedBuildInputs = [ ptyprocess tornado ];
+   format = "pyproject";
