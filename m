@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.seaborn: 0.11.1 -> 0.11.2
-Date: Thu, 26 Aug 2021 12:19:14 +0000
-Message-ID: <135275.merged.1629980354@nixpkgs.nixlore.dev>
-In-Reply-To: <135275@nixpkgs.nixlore.dev>
-References: <135275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pdoc3: 0.9.2 -> 0.10.0
+Date: Thu, 26 Aug 2021 12:20:03 +0000
+Message-ID: <135261.c906358288@nixpkgs.nixlore.dev>
+In-Reply-To: <135261@nixpkgs.nixlore.dev>
+References: <135261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135261#issuecomment-906358288
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4b3a7ad001ec53d26c1c8088754fd415aaf18b3.
+> @risicle I'm not too familiar with how python versions are treated. Is building on 3.9 a requirement for merging?
+
+yes, it is as it is the default python version. Darwin though is not required.
