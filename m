@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "HaoZeke" <HaoZeke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.scikit-fmm: 2021.2.2 -> 2021.7.8
-Date: Thu, 26 Aug 2021 12:04:15 +0000
-Message-ID: <134843.merged.1629979455@nixpkgs.nixlore.dev>
-In-Reply-To: <134843@nixpkgs.nixlore.dev>
-References: <134843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arpa2common: init at 2.2.14
+Date: Thu, 26 Aug 2021 13:35:58 +0000
+Message-ID: <134965.rc696636766@nixpkgs.nixlore.dev>
+In-Reply-To: <134965.patch.d4e53dacfa76@nixpkgs.nixlore.dev>
+References: <134965@nixpkgs.nixlore.dev> <134965.patch.d4e53dacfa76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134843
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134965#discussion_r696636766
+X-GitHub-Login: HaoZeke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ce9178dc4816669536884df2bd6f2c1f6243c6e.
+> diff --git a/pkgs/development/libraries/arpa2common/default.nix b/pkgs/development/libraries/arpa2common/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    e2fsprogs
+> +    lmdb
+> +    openssl
+> +    ragel
+> +  ];
+> +
+
+Do the checks run? Consider `doCheck = true;` if they do.
