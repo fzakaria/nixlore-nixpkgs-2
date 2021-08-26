@@ -1,26 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Thu, 26 Aug 2021 16:25:33 +0000
-Message-ID: <135789.rc696790999@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Date: Thu, 26 Aug 2021 16:27:37 +0000
+Message-ID: <135789.rc696792576@nixpkgs.nixlore.dev>
+In-Reply-To: <135789.rc696771823@nixpkgs.nixlore.dev>
+References: <135789@nixpkgs.nixlore.dev> <135789.rc696771823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#discussion_r696790999
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#discussion_r696792576
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cisco-packet-tracer/cisco-packet-tracer7.nix b/pkgs/applications/networking/cisco-packet-tracer/cisco-packet-tracer7.nix
-> @@ -0,0 +1,83 @@
-> +# based on: https://gist.github.com/buckley310/b4e718e71fb1c7403fb4ceb8fabbc1c4
-> +{ lib
-> +, stdenv
-> +, dpkg
-> +, makeWrapper
-> +, buildFHSUserEnvBubblewrap
-> +, makeDesktopItem
-> +}:
+> diff --git a/pkgs/applications/networking/cisco-packet-tracer/cisco-packet-tracer8.nix b/pkgs/applications/networking/cisco-packet-tracer/cisco-packet-tracer8.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +      inherit version;
+> +
+> +      src = fetchurl {
+> +      url = "https://archive.org/download/packet-tracer-800-build-212-mac-notarized/${srcName}";
+> +      sha256 = "c9a78f9d1ee63fa421d3c531e9e1c209e425ba84d78c8e606594e4e59df535c9";
+> +    };
+> +
+> +    nativeBuildInputs = [
 
-I think something is missing from here. Will be great if you can check this locally by testing with nix-build (as I am reviewing this on my phone and cannot do much).
+Seems to work without it. I will send a commit with these deleted.
+
+I expect that I am not breaking anything xD
