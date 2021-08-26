@@ -1,38 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.simple-salesforce: 1.11.2 -> 1.11.3
-Date: Thu, 26 Aug 2021 19:45:43 +0000
-Message-ID: <135832.patch.1b6a1e4563c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.singledispatch: 3.6.2 -> 3.7.0
+Date: Thu, 26 Aug 2021 19:45:44 +0000
+Message-ID: <135832.patch.b4d8d33d923c@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/1b6a1e4563c9cfaf4236b7f72b69541e981a7e99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/b4d8d33d923c1e11238b7b676f5464712f5b5378
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simple-salesforce/default.nix | 4 ++--
+ pkgs/development/python-modules/singledispatch/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simple-salesforce/default.nix b/pkgs/development/python-modules/simple-salesforce/default.nix
-index 592e23578095..7a0cebc44f92 100644
---- a/pkgs/development/python-modules/simple-salesforce/default.nix
-+++ b/pkgs/development/python-modules/simple-salesforce/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/singledispatch/default.nix b/pkgs/development/python-modules/singledispatch/default.nix
+index 8fa62e835f22..837271b4d57c 100644
+--- a/pkgs/development/python-modules/singledispatch/default.nix
++++ b/pkgs/development/python-modules/singledispatch/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "simple-salesforce";
--  version = "1.11.2";
-+  version = "1.11.3";
+   pname = "singledispatch";
+-  version = "3.6.2";
++  version = "3.7.0";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1xysym0b1qnxck4hbj5d0l5wapwfahmkr280f6iskz2hi5j2j1yb";
-+    sha256 = "16bd40n0xy0vmsgi2499vc6mx57ksyjrm6v88bwxp49p9qrm4a23";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d5bb9405a4b8de48e36709238e8b91b4f6f300f81a5132ba2531a9a738eca391";
++    sha256 = "c1a4d5c1da310c3fd8fccfb8d4e1cb7df076148fd5d858a819e37fffe44f3092";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
