@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.msal: 1.12.0 -> 1.13.0
-Date: Thu, 26 Aug 2021 11:39:13 +0000
-Message-ID: <134614.merged.1629977953@nixpkgs.nixlore.dev>
-In-Reply-To: <134614@nixpkgs.nixlore.dev>
-References: <134614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.jq: 1.1.3 -> 1.2.1
+Date: Thu, 26 Aug 2021 11:39:42 +0000
+Message-ID: <134607.merged.1629977982@nixpkgs.nixlore.dev>
+In-Reply-To: <134607@nixpkgs.nixlore.dev>
+References: <134607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134607
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60f89ad74c6c7d72238f26e537e1b5069957e66a.
+Merged into master as 772d00c5b8986c35468000bfad063a514e9a76de.
