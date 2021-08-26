@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.tableaudocumentapi: 0.6 -> 0.7
-Date: Thu, 26 Aug 2021 19:45:53 +0000
-Message-ID: <135832.patch.8ed027232254@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.tempora: 4.0.2 -> 4.1.1
+Date: Thu, 26 Aug 2021 19:45:54 +0000
+Message-ID: <135832.patch.0f72fc790da0@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/8ed0272322545b68691f5694d00a5a272b19d06f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/0f72fc790da0ddb15642ad0ef9717853adcb3ca7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/tableaudocumentapi/default.nix | 4 ++--
+ pkgs/development/python-modules/tempora/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tableaudocumentapi/default.nix b/pkgs/development/python-modules/tableaudocumentapi/default.nix
-index 5260a678e8c7..56a3b27e7b96 100644
---- a/pkgs/development/python-modules/tableaudocumentapi/default.nix
-+++ b/pkgs/development/python-modules/tableaudocumentapi/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
+index 8da8d622a7b3..7bd7605fc3ff 100644
+--- a/pkgs/development/python-modules/tempora/default.nix
++++ b/pkgs/development/python-modules/tempora/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "tableaudocumentapi";
--  version = "0.6";
-+  version = "0.7";
+   pname = "tempora";
+-  version = "4.0.2";
++  version = "4.1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fc6d44b62cf6ea29916c073686e2f9f35c9902eccd57b8493f8d44a59a2f60d9";
-+    sha256 = "5b1d04817a0fba43d58e1ce23c64ad8dfe54dc029ba5ccae3908944555bb13e0";
+-    sha256 = "10fdc29bf85fa0df39a230a225bb6d093982fc0825b648a414bbc06bddd79909";
++    sha256 = "c54da0f05405f04eb67abbb1dff4448fd91428b58cb00f0f645ea36f6a927950";
    };
  
-   # tests not inclued with release
+   disabled = pythonOlder "3.2";
