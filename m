@@ -1,56 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.brotli: convert to pytestCheckHook
-Date: Thu, 26 Aug 2021 19:47:15 +0000
-Message-ID: <135832.patch.635fefca2334@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.requests: restore python2 compatibility
+Date: Thu, 26 Aug 2021 19:47:16 +0000
+Message-ID: <135832.patch.b1e9c9c4e0d9@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/635fefca233471bce0d11b42eee4a38c0331bdb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/b1e9c9c4e0d92df6b5ac87f98fa2af5ac29106cf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/brotli/default.nix         | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/requests/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/brotli/default.nix b/pkgs/development/python-modules/brotli/default.nix
-index 1edc62317a64..0556c5b4e2a2 100644
---- a/pkgs/development/python-modules/brotli/default.nix
-+++ b/pkgs/development/python-modules/brotli/default.nix
-@@ -1,4 +1,7 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pytest }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook }:
+diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
+index 876046066895..4b3442657ff8 100644
+--- a/pkgs/development/python-modules/requests/default.nix
++++ b/pkgs/development/python-modules/requests/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, brotli
+ , brotlicffi
+ , buildPythonPackage
+ , certifi
+@@ -11,6 +12,7 @@
+ , pytestCheckHook
+ , urllib3
+ , isPy27
++, isPy3k
+ , trustme
+ }:
  
- buildPythonPackage rec {
-   pname = "brotli";
-@@ -16,15 +19,18 @@ buildPythonPackage rec {
+@@ -34,12 +36,15 @@ buildPythonPackage rec {
+   '';
  
-   dontConfigure = true;
+   propagatedBuildInputs = [
+-    brotlicffi
+     certifi
+-    charset-normalizer
+     chardet
+     idna
+     urllib3
++  ] ++ lib.optionals (isPy3k) [
++    brotlicffi
++    charset-normalizer
++  ] ++ lib.optionals (isPy27) [
++    brotli
+   ];
  
--  checkInputs = [ pytest ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--  checkPhase = ''
--    pytest python/tests
--  '';
-+  pytestFlagsArray = [
-+    "python/tests"
-+  ];
- 
--  meta = {
-+  meta = with lib; {
-     homepage = "https://github.com/google/brotli";
-     description = "Generic-purpose lossless compression algorithm";
--    license = lib.licenses.mit;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+   checkInputs = [
