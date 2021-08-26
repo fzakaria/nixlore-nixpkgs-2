@@ -1,43 +1,40 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [staging] gnu-efi: 3.0.11 -> 3.0.13 bump broke systemd build
-Date: Thu, 26 Aug 2021 17:38:09 +0000
-Message-ID: <135758.c906608779@nixpkgs.nixlore.dev>
-In-Reply-To: <135758@nixpkgs.nixlore.dev>
-References: <135758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libssh: 0.8.9 -> 0.9.6
+Date: Thu, 26 Aug 2021 17:38:57 +0000
+Message-ID: <135821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135758#issuecomment-906608779
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135821
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO revert the update and feel free to push it I to the systemdv249 PR. I don't want to deal with another Systemd upgrade right now.
+###### Motivation for this change
 
-On 26 August 2021 19:36:45 CEST, davidak ***@***.***> wrote:
->Thanks for reporting and debugging!
->
->This seem to be backported in https://github.com/systemd/systemd-stable/pull/97 (6. April).
->
->We have systemd 247.6 from 24. March (https://github.com/systemd/systemd-stable/releases/tag/v247.6).
->
->https://github.com/NixOS/nixpkgs/blob/b819ebd7f707bf79856604506b46604e0a003d89/pkgs/os-specific/linux/systemd/default.nix#L116
->
->We would have to update at least to systemd 247.7 from May.
->
->https://github.com/systemd/systemd-stable/releases/tag/v247.7
->
->the latest 247 is 247.9
->
->https://github.com/systemd/systemd-stable/releases/tag/v247.9
->
->so, could we update systemd to a later minor version or should we revert the breaking commit?
->
->cc @andir @Mic92 @flokli 
->
->-- 
->You are receiving this because you were mentioned.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/issues/135758#issuecomment-906607746
--- 
-Sent from my Android device with K-9 Mail. Please excuse my brevity.
+https://www.libssh.org/2021/08/26/libssh-0-9-6-security-release/
+
+Unaffected by the CVE issue, because we are on 0.8.9 and the security issue was introduced with 0.9.1 and fixed in 0.9.6.
+
+Therefore does not require a backport either.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135821
+base-commit: e203130b8fbb3d0c770dcd01d2cf620e764771aa
