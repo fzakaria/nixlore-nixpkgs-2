@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fstar: 0.9.6.0 -> 2021.07.31
-Date: Thu, 26 Aug 2021 06:51:00 +0000
-Message-ID: <135707.rc696340926@nixpkgs.nixlore.dev>
-In-Reply-To: <135707.patch.64058921ab4c@nixpkgs.nixlore.dev>
-References: <135707@nixpkgs.nixlore.dev> <135707.patch.64058921ab4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenv-linter: 3.1.0 -> 3.1.1
+Date: Thu, 26 Aug 2021 07:11:34 +0000
+Message-ID: <135748.r739113144@nixpkgs.nixlore.dev>
+In-Reply-To: <135748@nixpkgs.nixlore.dev>
+References: <135748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135707#discussion_r696340926
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135748#pullrequestreview-739113144
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/fstar/default.nix b/pkgs/development/compilers/fstar/default.nix
-> @@ -1,36 +1,63 @@
-> [...]
-> 
->    nativeBuildInputs = [ makeWrapper installShellFiles ];
-> 
->    buildInputs = with ocamlPackages; [
-> -    z3 ocaml findlib batteries menhir menhirLib stdint
-> -    zarith camlp4 yojson pprint
-> -    ulex ocaml-migrate-parsetree process ppx_deriving ppx_deriving_yojson ocamlbuild
-> +    z3
+Approved.
 
-IIRC, this one should be taken outside of `ocamlPackages` (Fstar depends on the Z3 solver, not on the ocaml bindings to the Z3 library).
+Reviewed-by: akshatagarwl <akshatagarwl@users.noreply.github.com>
