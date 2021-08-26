@@ -1,55 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.aioredis: 1.3.1 -> 2.0.0
-Date: Thu, 26 Aug 2021 19:46:24 +0000
-Message-ID: <135832.patch.7252c7a997ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.ansible-runner: 1.4.7 -> 2.0.2
+Date: Thu, 26 Aug 2021 19:46:25 +0000
+Message-ID: <135832.patch.f258e6f671a1@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/7252c7a997addc4965e98f86588d4ccd139da6d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/f258e6f671a1969aa1f707ff9f4171515c20bc50
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioredis/default.nix         | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/ansible-runner/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioredis/default.nix b/pkgs/development/python-modules/aioredis/default.nix
-index fe48ba0e1e18..807b112772cf 100644
---- a/pkgs/development/python-modules/aioredis/default.nix
-+++ b/pkgs/development/python-modules/aioredis/default.nix
-@@ -1,20 +1,27 @@
--{ lib, buildPythonPackage, fetchPypi
--, pkgs, async-timeout, hiredis, isPyPy, isPy27
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, async-timeout
-+, typing-extensions
-+, hiredis
-+, isPyPy
-+, pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
+index ba11ef11e3b8..9dc8eadb7775 100644
+--- a/pkgs/development/python-modules/ansible-runner/default.nix
++++ b/pkgs/development/python-modules/ansible-runner/default.nix
+@@ -14,11 +14,11 @@
  
  buildPythonPackage rec {
-   pname = "aioredis";
--  version = "1.3.1";
-+  version = "2.0.0";
- 
--  disabled = isPy27;
-+  disabled = pythonOlder "3.6";
+   pname = "ansible-runner";
+-  version = "1.4.7";
++  version = "2.0.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0fi7jd5hlx8cnv1m97kv9hc4ih4l8v15wzkqwsp73is4n0qazy0m";
-+    sha256 = "3a2de4b614e6a5f8e104238924294dc4e811aefbe17ddf52c04a93cbf06e67db";
+-    sha256 = "1bb56f9061c3238d89ec8871bc842f5b8d0e868f892347e8455c98d5b6fa58a1";
++    sha256 = "c02b690803ec0be4453411c53743cd3fdca1dfc66dfa075794e14e717c5b61b3";
    };
  
-   propagatedBuildInputs = [
-     async-timeout
-+    typing-extensions
-   ] ++ lib.optional (!isPyPy) hiredis;
- 
-   # Wants to run redis-server, hardcoded FHS paths, too much trouble.
+   checkInputs = [ pytest mock ];
