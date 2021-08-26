@@ -1,75 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.frozendict: 1.2 -> 2.0.5
-Date: Thu, 26 Aug 2021 19:46:39 +0000
-Message-ID: <135832.patch.6692f793113c@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.gcovr: 4.2 -> 5.0
+Date: Thu, 26 Aug 2021 19:46:40 +0000
+Message-ID: <135832.patch.ea4de9ee8c58@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/6692f793113c71068229e2e0e27a9b4464613bf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/ea4de9ee8c58efff8621f82123f2b9e9bb29aa81
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/frozendict/default.nix     | 41 ++++++++++++++++---
- 1 file changed, 36 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/gcovr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/frozendict/default.nix b/pkgs/development/python-modules/frozendict/default.nix
-index e172f3815b7e..4acf53563ded 100644
---- a/pkgs/development/python-modules/frozendict/default.nix
-+++ b/pkgs/development/python-modules/frozendict/default.nix
-@@ -1,16 +1,47 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+, pytestCheckHook
-+, setuptoolsBuildHook
-+, python
-+}:
+diff --git a/pkgs/development/python-modules/gcovr/default.nix b/pkgs/development/python-modules/gcovr/default.nix
+index 1332777189b1..71480ab21131 100644
+--- a/pkgs/development/python-modules/gcovr/default.nix
++++ b/pkgs/development/python-modules/gcovr/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "frozendict";
--  version = "1.2";
-+  version = "2.0.5";  # 2.0.6 breaks canonicaljson
-+  format = "setuptools";
-+
-+  disabled = !isPy3k;
+   pname = "gcovr";
+-  version = "4.2";
++  version = "5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0ibf1wipidz57giy53dh7mh68f2hz38x8f4wdq88mvxj5pr7jhbp";
-+    sha256 = "sha256-wb7hwHDY2fZA4SjluHV2pEAAhgCfeGLRPAv4YA5iE9M=";
+-    sha256 = "0gyady7x3v3l9fm1zan0idaggqqcm31y7g5vxk7h05p5h7f39bjs";
++    sha256 = "1d80264cbaadff356b3dda71b8c62b3aa803e5b3eb6d526a24932cd6660a2576";
    };
  
--  # frozendict does not come with tests
--  doCheck = false;
-+  pythonImportsCheck = [
-+    "frozendict"
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    rm -r frozendict
-+    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
-+  '';
-+
-+  disabledTests = [
-+    # TypeError: unsupported operand type(s) for |=: 'frozendict.frozendict' and 'dict'
-+    "test_union"
-+  ];
-+
-+  disabledTestPaths = [
-+    # unpackaged test dependency: coold
-+    "test/test_coold.py"
-+    "test/test_coold_subclass.py"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/slezica/python-frozendict";
+   propagatedBuildInputs = [
