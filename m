@@ -1,74 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.sqlite-utils: 3.9.1 -> 3.17
-Date: Thu, 26 Aug 2021 19:45:51 +0000
-Message-ID: <135832.patch.b328024ef141@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.ssdp: 1.0.1 -> 1.1.0
+Date: Thu, 26 Aug 2021 19:45:52 +0000
+Message-ID: <135832.patch.14638bc474b0@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/b328024ef141af7737e8250af3bca7d24607ae9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/14638bc474b0be4ed563e1a8e78e439d614c66d0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlite-utils/default.nix     | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/ssdp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
-index 35f7d7c07c98..8f5f7fd619c5 100644
---- a/pkgs/development/python-modules/sqlite-utils/default.nix
-+++ b/pkgs/development/python-modules/sqlite-utils/default.nix
-@@ -4,36 +4,38 @@
- , pythonOlder
- , click
- , click-default-group
-+, dateutils
- , sqlite-fts4
- , tabulate
- , pytestCheckHook
--, pytest-runner
--, black
- , hypothesis
--, sqlite
- }:
+diff --git a/pkgs/development/python-modules/ssdp/default.nix b/pkgs/development/python-modules/ssdp/default.nix
+index ac39cffa393e..810106a656e8 100644
+--- a/pkgs/development/python-modules/ssdp/default.nix
++++ b/pkgs/development/python-modules/ssdp/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "sqlite-utils";
--  version = "3.9.1";
-+  version = "3.17";
-   disabled = pythonOlder "3.6";
+   pname = "ssdp";
+-  version = "1.0.1";
++  version = "1.1.0";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a08ed62eb269e26ae9c35b9be9cd3d395b0522157e6543128a40cc5302d8aa81";
-+    sha256 = "77acd202aa568a1f6888c5d8879f306bb3f8acedc82df0df98eb615caa491abb";
+-    sha256 = "0yhjqs9jyvwmba8fi72xfi9k8pxy11wkz4iywayrg71ka3la49bk";
++    sha256 = "d33575a7360aaead5341cc2ceaf47cc80b2309a7dd167c2ea45d5a5b00851665";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"pytest-runner"' ""
-+  '';
-+
-   propagatedBuildInputs = [
-     click
-     click-default-group
-+    dateutils
-     sqlite-fts4
-     tabulate
-   ];
- 
-   checkInputs = [
-     pytestCheckHook
--    pytest-runner
--    black
-     hypothesis
-   ];
- 
-@@ -43,5 +45,4 @@ buildPythonPackage rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ meatcar ];
-   };
--
- }
+   buildInputs = [ pbr ];
