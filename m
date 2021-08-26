@@ -1,42 +1,40 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vector: 0.16.0 -> 0.16.1
-Date: Thu, 26 Aug 2021 05:02:04 +0000
-Message-ID: <135750.patch.d2be7eaf5e90@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vector: disable flaky tests
+Date: Thu, 26 Aug 2021 05:02:05 +0000
+Message-ID: <135750.patch.2a565d23a167@nixpkgs.nixlore.dev>
 In-Reply-To: <135750@nixpkgs.nixlore.dev>
 References: <135750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135750/commits/d2be7eaf5e907fd9703a9c4fbd2e21c0c8e46c51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135750/commits/2a565d23a167cf65ebf6a86cba18b57f9f35ca5e
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/vector/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/vector/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index 6faaf5506306..4778ecd4fb8e 100644
+index 4778ecd4fb8e..6c559ada9632 100644
 --- a/pkgs/tools/misc/vector/default.nix
 +++ b/pkgs/tools/misc/vector/default.nix
-@@ -28,16 +28,16 @@
+@@ -53,7 +53,16 @@ rustPlatform.buildRustPackage rec {
+   # dev dependency includes httpmock which depends on iashc which depends on curl-sys with http2 feature enabled
+   # compilation fails because of a missing http2 include
+   doCheck = !stdenv.isDarwin;
+-  checkPhase = "TZDIR=${tzdata}/share/zoneinfo cargo test --no-default-features --features ${lib.concatStringsSep "," features} -- --test-threads 1";
++  # healthcheck_grafana_cloud is trying to make a network access
++  # test_stream_errors is flaky on linux-aarch64
++  checkPhase = ''
++    TZDIR=${tzdata}/share/zoneinfo cargo test \
++      --no-default-features \
++      --features ${lib.concatStringsSep "," features} \
++      -- --test-threads 1 \
++      --skip=sinks::loki::tests::healthcheck_grafana_cloud \
++      --skip=kubernetes::api_watcher::tests::test_stream_errors
++  '';
  
- rustPlatform.buildRustPackage rec {
-   pname = "vector";
--  version = "0.16.0";
-+  version = "0.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "timberio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xLlVM4K5yDur2jhrninZL6foFWq935u6mZXUbtQofsE=";
-+    sha256 = "sha256-10e0cWt6XW8msNR/RXbaOpdwTAlRLm6jVvDed905rho=";
-   };
- 
--  cargoSha256 = "sha256-mIUmYDSPCIvuZDK/5HHH3mf5Yc8D5wnhGUvgsuXrAFQ=";
-+  cargoSha256 = "sha256-ezQ/tX/uKzJprLQt2xIUZwGuUOmuRmTO+gPsf3MLEv8=";
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ oniguruma openssl protobuf rdkafka zstd ]
-     ++ lib.optionals stdenv.isDarwin [ Security libiconv coreutils CoreServices ];
+   # recent overhauls of DNS support in 0.9 mean that we try to resolve
+   # vector.dev during the checkPhase, which obviously isn't going to work.
