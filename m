@@ -1,64 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.jupyter_client: 6.2.0 -> 7.0.1
-Date: Thu, 26 Aug 2021 19:46:45 +0000
-Message-ID: <135832.patch.4788d195709a@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.kubernetes: 12.0.1 -> 18.20.0
+Date: Thu, 26 Aug 2021 19:46:46 +0000
+Message-ID: <135832.patch.01dc0712a7b4@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/4788d195709aac25321bddfc85abd08bd97965e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/01dc0712a7b407acc32c8158701fdc41de1aa972
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyter_client/default.nix  | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/kubernetes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter_client/default.nix b/pkgs/development/python-modules/jupyter_client/default.nix
-index 2c0a6c398864..35faf676f378 100644
---- a/pkgs/development/python-modules/jupyter_client/default.nix
-+++ b/pkgs/development/python-modules/jupyter_client/default.nix
-@@ -1,30 +1,34 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, traitlets
-+, entrypoints
- , jupyter_core
--, pyzmq
-+, nest-asyncio
- , python-dateutil
-+, pyzmq
-+, tornado
-+, traitlets
- , isPyPy
- , py
--, tornado
- }:
+diff --git a/pkgs/development/python-modules/kubernetes/default.nix b/pkgs/development/python-modules/kubernetes/default.nix
+index 952527d5cab7..e90f72b0fd25 100644
+--- a/pkgs/development/python-modules/kubernetes/default.nix
++++ b/pkgs/development/python-modules/kubernetes/default.nix
+@@ -4,7 +4,7 @@
  
  buildPythonPackage rec {
-   pname = "jupyter_client";
--  version = "6.2.0";
-+  version = "7.0.1";
+   pname = "kubernetes";
+-  version = "12.0.1";
++  version = "18.20.0";
+ 
+   prePatch = ''
+     sed -e 's/sphinx>=1.2.1,!=1.3b1,<1.4 # BSD/sphinx/' -i test-requirements.txt
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e2ab61d79fbf8b56734a4c2499f19830fbd7f6fefb3e87868ef0545cb3c17eb9";
-+    sha256 = "48822a93d9d75daa5fde235c35cf7a92fc979384735962501d4eb60b197fb43a";
+-    sha256 = "ec52ea01d52e2ec3da255992f7e859f3a76f2bdb51cf65ba8cd71dfc309d8daa";
++    sha256 = "0c72d00e7883375bd39ae99758425f5e6cb86388417cf7cc84305c211b2192cf";
    };
  
-   propagatedBuildInputs = [
--    traitlets
-+    entrypoints
-     jupyter_core
--    pyzmq
-+    nest-asyncio
-     python-dateutil
-+    pyzmq
-     tornado
-+    traitlets
-   ] ++ lib.optional isPyPy py;
- 
-   # Circular dependency with ipykernel
+   checkInputs = [ isort coverage pytest mock sphinx autopep8 pep8 codecov recommonmark nose ];
