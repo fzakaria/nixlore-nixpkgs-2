@@ -1,27 +1,30 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bandwhich: patch dependency to avoid panics
-Date: Thu, 26 Aug 2021 15:20:01 +0000
-Message-ID: <135804.rc696734634@nixpkgs.nixlore.dev>
-In-Reply-To: <135804.rc696731750@nixpkgs.nixlore.dev>
-References: <135804@nixpkgs.nixlore.dev> <135804.rc696731750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-buildx: fix wrong source hash calculated by r-ryantm
+Date: Thu, 26 Aug 2021 15:21:17 +0000
+Message-ID: <135808.c906507594@nixpkgs.nixlore.dev>
+In-Reply-To: <135808@nixpkgs.nixlore.dev>
+References: <135808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135804#discussion_r696734634
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135808#issuecomment-906507594
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/bandwhich/default.nix b/pkgs/tools/networking/bandwhich/default.nix
-> @@ -11,13 +11,21 @@ rustPlatform.buildRustPackage rec {
-> [...]
->  
->    # 10 passed; 47 failed https://hydra.nixos.org/build/148943783/nixlog/1
->    doCheck = !stdenv.isDarwin;
->  
-> +  # FIXME: remove when the linked-hash-map dependency is bumped upstream
-> +  cargoPatches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/imsnif/bandwhich/pull/222.patch";
+Result of `nixpkgs-review pr 135808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done!
+  12 packages built:
+
+- charliecloud
+- docker
+- docker-buildx
+- docker-client
+- docker-gc
+- fn-cli
+- grype
+- nvidia-docker
+- out-of-tree
+- pipework
+- python38Packages.jupyter-repo2docker
+- python39Packages.jupyter-repo2docker
