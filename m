@@ -1,18 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 4.4.7 -> 4.4.8
-Date: Thu, 26 Aug 2021 08:34:22 +0000
-Message-ID: <135759.rc696414586@nixpkgs.nixlore.dev>
-In-Reply-To: <135759.patch.f977e9d42372@nixpkgs.nixlore.dev>
-References: <135759@nixpkgs.nixlore.dev> <135759.patch.f977e9d42372@nixpkgs.nixlore.dev>
+Subject: Re: [staging] gnu-efi: 3.0.11 -> 3.0.13 bump broke systemd build
+Date: Thu, 26 Aug 2021 08:36:22 +0000
+Message-ID: <135758.c906209082@nixpkgs.nixlore.dev>
+In-Reply-To: <135758@nixpkgs.nixlore.dev>
+References: <135758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135759#discussion_r696414586
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135758#issuecomment-906209082
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-> @@ -2,13 +2,13 @@
+There is a current PR to update systemd https://github.com/NixOS/nixpkgs/pull/131618
+Could you try to build the new version of systemd with that gnu-efi update ?
+if it works with systemd 249 then we should probably revert the update until the PR is merged.
 
-Need to bump the default to `1.21.3-k3s1`
+Thank you for reporting, it's great that this was found so fast.
+In the future, if you tag this issue in the PR concerned, the original people making the PR, should be able to test/confirm and revert it.
