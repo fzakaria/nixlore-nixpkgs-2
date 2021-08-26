@@ -1,15 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.sopel: 7.1.2 -> 7.1.3
-Date: Thu, 26 Aug 2021 02:04:12 +0000
-Message-ID: <135240.merged.1629943452@nixpkgs.nixlore.dev>
-In-Reply-To: <135240@nixpkgs.nixlore.dev>
-References: <135240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: 5.0.96.2 -> 5.0.96.3
+Date: Thu, 26 Aug 2021 02:05:07 +0000
+Message-ID: <135123.r738969108@nixpkgs.nixlore.dev>
+In-Reply-To: <135123@nixpkgs.nixlore.dev>
+References: <135123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135240
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135123#pullrequestreview-738969108
+X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7585886024e2ccb3956d68b8d5b4802fe12e7ca4.
+Approved.
+
+Package builds and `/bin/zotero` works fine.
+
+Reviewed-by: i077 <i077@users.noreply.github.com>
