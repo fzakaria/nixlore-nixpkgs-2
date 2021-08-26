@@ -1,35 +1,35 @@
-From: "j0xaf" <j0xaf@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rn_Gersdorf?= <joern.gersdorf@dwpbank.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fits-cloudctl: init at 0.9.11
-Date: Thu, 26 Aug 2021 13:29:13 +0000
-Message-ID: <135795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add j0xaf
+Date: Thu, 26 Aug 2021 13:29:14 +0000
+Message-ID: <135795.patch.3d882e8a88e2@nixpkgs.nixlore.dev>
+In-Reply-To: <135795@nixpkgs.nixlore.dev>
+References: <135795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135795/commits/3d882e8a88e2efc3011dd47c99c70fb8533be833
 X-GitHub-Login: j0xaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add new package for https://github.com/fi-ts/cloudctl.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135795
-base-commit: fd6a69535df3918553eec173ce84abc265f9ec34
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 427314631c67..9afd1eff1757 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4747,6 +4747,12 @@
+     githubId = 26877687;
+     name = "Yurii Izorkin";
+   };
++  j0xaf = {
++    email = "j0xaf@j0xaf.de";
++    name = "Jörn Gersdorf";
++    github = "j0xaf";
++    githubId = 932697;
++  };
+   j0hax = {
+     name = "Johannes Arnold";
+     email = "johannes.arnold@stud.uni-hannover.de";
