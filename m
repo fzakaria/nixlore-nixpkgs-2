@@ -1,38 +1,31 @@
-From: "Paul-Nicolas Madelaine" <pnm@pnm.tf>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] replace dead links
-Date: Thu, 26 Aug 2021 13:34:14 +0000
-Message-ID: <135798.patch.e21b28ab23c5@nixpkgs.nixlore.dev>
-In-Reply-To: <135798@nixpkgs.nixlore.dev>
-References: <135798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fits-cloudctl: init at 0.9.11
+Date: Thu, 26 Aug 2021 13:37:44 +0000
+Message-ID: <135795.rc696638423@nixpkgs.nixlore.dev>
+In-Reply-To: <135795.patch.6973cdef9530@nixpkgs.nixlore.dev>
+References: <135795@nixpkgs.nixlore.dev> <135795.patch.6973cdef9530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135798/commits/e21b28ab23c5e07b0618ff595087f41f3db95344
-X-GitHub-Login: pnmadelaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135795#discussion_r696638423
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/licenses.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/admin/fits-cloudctl/default.nix b/pkgs/tools/admin/fits-cloudctl/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  vendorSha256 = "1fs1jqxz36i25vyb0mznkjglz8wwq9a8884052cjpacvsgd3glkf";
+> +
+> +  meta = with lib; {
+> +    description = "Command-line client for FI-TS Finance Cloud Native services";
+> +    homepage = "https://github.com/fi-ts/cloudctl";
+> +    license = lib.licenses.mit;
+> +    maintainers = with maintainers; [ j0xaf ];
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 57939308c3a3..772985f9509d 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -452,13 +452,13 @@ in mkLicense lset) ({
- 
-   inria-compcert = {
-     fullName  = "INRIA Non-Commercial License Agreement for the CompCert verified compiler";
--    url       = "http://compcert.inria.fr/doc/LICENSE"; # https is broken
-+    url       = "https://compcert.org/doc/LICENSE.txt";
-     free      = false;
-   };
- 
-   inria-icesl = {
-     fullName = "INRIA Non-Commercial License Agreement for IceSL";
--    url      = "http://shapeforge.loria.fr/icesl/EULA_IceSL_binary.pdf"; # https is broken
-+    url      = "https://icesl.loria.fr/assets/pdf/EULA_IceSL_binary.pdf";
-     free     = false;
-   };
- 
+```suggestion
+    license = licenses.mit;
+    maintainers = with maintainers; [ j0xaf ];
+    platforms = platforms.linux ++ platforms.darwin;
+```
