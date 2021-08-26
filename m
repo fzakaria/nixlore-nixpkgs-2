@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: Added checks for new addon behaviour since v91
-Date: Thu, 26 Aug 2021 17:51:08 +0000
-Message-ID: <133504.merged.1630000268@nixpkgs.nixlore.dev>
-In-Reply-To: <133504@nixpkgs.nixlore.dev>
-References: <133504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-efi: 3.0.11 -> 3.0.13
+Date: Thu, 26 Aug 2021 19:04:40 +0000
+Message-ID: <133543.c906667687@nixpkgs.nixlore.dev>
+In-Reply-To: <133543@nixpkgs.nixlore.dev>
+References: <133543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133504
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133543#issuecomment-906667687
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e1cdd2548066035725cb5a9979eccf255b841f7.
+(reverted for now)
