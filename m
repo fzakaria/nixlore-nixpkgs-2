@@ -1,40 +1,43 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_zen: 5.13.12-zen1 -> 5.13.13-zen1
-Date: Thu, 26 Aug 2021 17:37:52 +0000
-Message-ID: <135820.patch.093349c14ef3@nixpkgs.nixlore.dev>
-In-Reply-To: <135820@nixpkgs.nixlore.dev>
-References: <135820@nixpkgs.nixlore.dev>
+Subject: Re: [staging] gnu-efi: 3.0.11 -> 3.0.13 bump broke systemd build
+Date: Thu, 26 Aug 2021 17:38:09 +0000
+Message-ID: <135758.c906608779@nixpkgs.nixlore.dev>
+In-Reply-To: <135758@nixpkgs.nixlore.dev>
+References: <135758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135820/commits/093349c14ef3b8985154d878d793a3b7a7292eff
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135758#issuecomment-906608779
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+IMO revert the update and feel free to push it I to the systemdv249 PR. I don't want to deal with another Systemd upgrade right now.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
-index f35b5ad8e421..7750b776575c 100644
---- a/pkgs/os-specific/linux/kernel/linux-zen.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
-@@ -2,7 +2,7 @@
- 
- let
-   # having the full version string here makes it easier to update
--  modDirVersion = "5.13.12-zen1";
-+  modDirVersion = "5.13.13-zen1";
-   parts = lib.splitString "-" modDirVersion;
-   version = lib.elemAt parts 0;
-   suffix = lib.elemAt parts 1;
-@@ -19,7 +19,7 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${modDirVersion}";
--    sha256 = "sha256-UHcQZlQ164oVMVK/Fqggoi+aTDFrLv9Tngsy/q74+Bc=";
-+    sha256 = "sha256-aTTbhXy0wsDDCSbX1k27l9g3FliqwE6TbRq2zkI3mnw=";
-   };
- 
-   structuredExtraConfig = with lib.kernel; {
+On 26 August 2021 19:36:45 CEST, davidak ***@***.***> wrote:
+>Thanks for reporting and debugging!
+>
+>This seem to be backported in https://github.com/systemd/systemd-stable/pull/97 (6. April).
+>
+>We have systemd 247.6 from 24. March (https://github.com/systemd/systemd-stable/releases/tag/v247.6).
+>
+>https://github.com/NixOS/nixpkgs/blob/b819ebd7f707bf79856604506b46604e0a003d89/pkgs/os-specific/linux/systemd/default.nix#L116
+>
+>We would have to update at least to systemd 247.7 from May.
+>
+>https://github.com/systemd/systemd-stable/releases/tag/v247.7
+>
+>the latest 247 is 247.9
+>
+>https://github.com/systemd/systemd-stable/releases/tag/v247.9
+>
+>so, could we update systemd to a later minor version or should we revert the breaking commit?
+>
+>cc @andir @Mic92 @flokli 
+>
+>-- 
+>You are receiving this because you were mentioned.
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/issues/135758#issuecomment-906607746
+-- 
+Sent from my Android device with K-9 Mail. Please excuse my brevity.
