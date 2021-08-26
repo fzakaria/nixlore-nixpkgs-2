@@ -1,12 +1,12 @@
 From: "ppenguin" <hieronymusv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] ardour: 6.7 -> 6.9
-Date: Thu, 26 Aug 2021 12:40:23 +0000
-Message-ID: <135790.patch.5dfffe1d23dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] ardour: 6.7 -> 6.9
+Date: Thu, 26 Aug 2021 12:40:24 +0000
+Message-ID: <135790.patch.23e9dc9cb28f@nixpkgs.nixlore.dev>
 In-Reply-To: <135790@nixpkgs.nixlore.dev>
 References: <135790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135790/commits/5dfffe1d23dd5f31e6168f4164ed4502219ca577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135790/commits/23e9dc9cb28fdd7060fe3dc8b0c879a7ca7983da
 X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
