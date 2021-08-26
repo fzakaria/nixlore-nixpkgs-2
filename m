@@ -1,38 +1,23 @@
-From: "urlordjames" <urlordjames@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drogon: 1.7.1 -> 1.7.2
-Date: Thu, 26 Aug 2021 04:09:35 +0000
-Message-ID: <135747.patch.cd0fa6156f48@nixpkgs.nixlore.dev>
-In-Reply-To: <135747@nixpkgs.nixlore.dev>
-References: <135747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fstar: 0.9.6.0 -> 2021.07.31
+Date: Thu, 26 Aug 2021 04:12:13 +0000
+Message-ID: <135707.rc696274720@nixpkgs.nixlore.dev>
+In-Reply-To: <135707.patch.64058921ab4c@nixpkgs.nixlore.dev>
+References: <135707@nixpkgs.nixlore.dev> <135707.patch.64058921ab4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135747/commits/cd0fa6156f486c583988d334202946ffa4b9ebe8
-X-GitHub-Login: urlordjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135707#discussion_r696274720
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/drogon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/fstar/default.nix b/pkgs/development/compilers/fstar/default.nix
+> @@ -1,36 +1,63 @@
+>  { lib, stdenv, fetchFromGitHub, z3, ocamlPackages, makeWrapper, installShellFiles }:
+> 
+> +let
+> +  # FStar requires sedlex < 2.4
+> +  sedlex-2_3 = ocamlPackages.sedlex_2.overrideAttrs (_: rec {
 
-diff --git a/pkgs/development/libraries/drogon/default.nix b/pkgs/development/libraries/drogon/default.nix
-index 2b418ee4c6a9..f669d663379e 100644
---- a/pkgs/development/libraries/drogon/default.nix
-+++ b/pkgs/development/libraries/drogon/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drogon";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "drogonframework";
-     repo = "drogon";
-     rev = "v${version}";
--    sha256 = "0rhwbz3m5x3vy5zllfs8r347wqprg29pff5q7i53f25bh8y0n49i";
-+    sha256 = "0g2fm8xb2gi7qaib6mxvg6k6y4g2d0a2jg4k5qvsjbd0n7j8746j";
-     fetchSubmodules = true;
-   };
- 
+would it make sense to make this available in nixpkgs?
