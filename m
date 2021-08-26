@@ -1,26 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tts: 0.2.0 -> 0.2.1
-Date: Thu, 26 Aug 2021 09:46:00 +0000
-Message-ID: <135694.c906256663@nixpkgs.nixlore.dev>
-In-Reply-To: <135694@nixpkgs.nixlore.dev>
-References: <135694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] tor-browser-bundle-bin: 10.5.2 -> 10.5.5
+Date: Thu, 26 Aug 2021 09:47:48 +0000
+Message-ID: <135766.r739266992@nixpkgs.nixlore.dev>
+In-Reply-To: <135766@nixpkgs.nixlore.dev>
+References: <135766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135694#issuecomment-906256663
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135766#pullrequestreview-739266992
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Approved.
 
-Result of `nixpkgs-review pr 135694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Successfully built on nixos-21.05-x86_64-linux and tested execution of the binaries.
 
-  1 package failed to build and already failed to build on hydra master:
-
-- tts: log was empty
-
-2 packages built:
-
-- python38Packages.coqpit
-- python39Packages.coqpit
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
