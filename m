@@ -1,34 +1,30 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lgogdownloader: maintainership
-Date: Thu, 26 Aug 2021 23:48:43 +0000
-Message-ID: <135842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lgogdownloader: add myself as maintainer
+Date: Thu, 26 Aug 2021 23:48:44 +0000
+Message-ID: <135842.patch.212cfed17cd2@nixpkgs.nixlore.dev>
+In-Reply-To: <135842@nixpkgs.nixlore.dev>
+References: <135842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135842/commits/212cfed17cd2016d3d6872c34547b88e475f3eae
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135842
-base-commit: 94db887ac729c16e14df87ad16db89221e840fb1
+ pkgs/games/lgogdownloader/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/games/lgogdownloader/default.nix b/pkgs/games/lgogdownloader/default.nix
+index d92484cfef27..fba3af2b2736 100644
+--- a/pkgs/games/lgogdownloader/default.nix
++++ b/pkgs/games/lgogdownloader/default.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+     description = "Unofficial downloader to GOG.com for Linux users. It uses the same API as the official GOGDownloader";
+     homepage = "https://github.com/Sude-/lgogdownloader";
+     license = licenses.wtfpl;
++    maintainers = with maintainers; [ _0x4A6F ];
+     platforms = platforms.linux;
+   };
+ }
