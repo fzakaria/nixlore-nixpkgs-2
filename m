@@ -1,58 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.towncrier: 19.9.0 -> 21.3.0
-Date: Thu, 26 Aug 2021 19:47:07 +0000
-Message-ID: <135832.patch.6aa82b04a6fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.trytond: 5.8.11 -> 6.0.5
+Date: Thu, 26 Aug 2021 19:47:08 +0000
+Message-ID: <135832.patch.1c339adf926b@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/6aa82b04a6fcb43176ab29cbac2a85e9de1b5868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/1c339adf926bd186881806aa710322cb02b4fd2d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/towncrier/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/trytond/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/towncrier/default.nix b/pkgs/development/python-modules/towncrier/default.nix
-index 6b699a2fbc24..83215f5e0af3 100644
---- a/pkgs/development/python-modules/towncrier/default.nix
-+++ b/pkgs/development/python-modules/towncrier/default.nix
-@@ -3,6 +3,7 @@
- , click-default-group
- , incremental
- , jinja2
-+, mock
- , pytestCheckHook
- , toml
- , twisted
-@@ -11,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
+index ca8485d2f40f..75e1ee68e4b3 100644
+--- a/pkgs/development/python-modules/trytond/default.nix
++++ b/pkgs/development/python-modules/trytond/default.nix
+@@ -23,12 +23,12 @@
  
- buildPythonPackage rec {
-   pname = "towncrier";
--  version = "19.9.0";
-+  version = "21.3.0";
+ buildPythonApplication rec {
+   pname = "trytond";
+-  version = "5.8.11";
++  version = "6.0.5";
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "19916889879353a8863f3de8cb1ef19b305a0b5cfd9d36159d76ca2fef08e9aa";
-+    sha256 = "6eed0bc924d72c98c000cb8a64de3bd566e5cb0d11032b73fcccf8a8f956ddfe";
+-    sha256 = "6e9ad12ea0c6274a047ff925dffd33109b25919d4d40a90482e888077f6f9c71";
++    sha256 = "3ccb98dbf905d99991ed0151e13c91cd9267e4aa104fa40097df4e02580dadfc";
    };
  
-   propagatedBuildInputs = [
-@@ -28,7 +29,12 @@ buildPythonPackage rec {
- 
-   # zope.interface collision
-   doCheck = !isPy27;
--  checkInputs = [ git twisted pytestCheckHook ];
-+  checkInputs = [
-+    git
-+    mock
-+    twisted
-+    pytestCheckHook
-+  ];
-   pythonImportsCheck = [ "towncrier" ];
- 
-   meta = with lib; {
+   # Tells the tests which database to use
