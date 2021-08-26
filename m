@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.trustme: 0.8.0 -> 0.9.0
-Date: Wed, 25 Aug 2021 11:10:40 +0000
-Message-ID: <134633.merged.1629889840@nixpkgs.nixlore.dev>
-In-Reply-To: <134633@nixpkgs.nixlore.dev>
-References: <134633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulumi: added support for aarch64-darwin and added script to help fetch latest plugins version
+Date: Thu, 26 Aug 2021 05:26:47 +0000
+Message-ID: <134624.rc696300863@nixpkgs.nixlore.dev>
+In-Reply-To: <134624.patch.138b67e98fd5@nixpkgs.nixlore.dev>
+References: <134624@nixpkgs.nixlore.dev> <134624.patch.138b67e98fd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134633
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134624#discussion_r696300863
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d5cfd93e10ec5dac77b32b0b135d0de35c1cd3c7.
+> diff --git a/pkgs/tools/admin/pulumi/data.nix b/pkgs/tools/admin/pulumi/data.nix
+> @@ -1,12 +1,12 @@
+>  # DO NOT EDIT! This file is generated automatically by update.sh
+>  { }:
+>  {
+> -  version = "3.10.0";
+> +  version = "3.10.2";
+
+Mind upgrading to the latest Pulumi and plugins?
