@@ -1,37 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.xarray: 0.18.2 -> 0.19.0
-Date: Thu, 26 Aug 2021 19:46:14 +0000
-Message-ID: <135832.patch.08b7c453f237@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.xml2rfc: 3.8.0 -> 3.9.1
+Date: Thu, 26 Aug 2021 19:46:15 +0000
+Message-ID: <135832.patch.96b30f91f710@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/08b7c453f237da663b6e8abbd213d4b429236d6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/96b30f91f710904c5ec0cd5b604a290d679f98bd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xarray/default.nix | 4 ++--
+ pkgs/development/python-modules/xml2rfc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
-index 675461a63cc6..ee07adeb9d5b 100644
---- a/pkgs/development/python-modules/xarray/default.nix
-+++ b/pkgs/development/python-modules/xarray/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
+index c975218e5b1d..b623fc37c224 100644
+--- a/pkgs/development/python-modules/xml2rfc/default.nix
++++ b/pkgs/development/python-modules/xml2rfc/default.nix
+@@ -4,12 +4,12 @@
  
  buildPythonPackage rec {
-   pname = "xarray";
--  version = "0.18.2";
-+  version = "0.19.0";
-   disabled = !isPy3k;
+   pname = "xml2rfc";
+-  version = "3.8.0";
++  version = "3.9.1";
+   disabled = pythonAtLeast "3.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5d2e72a228286fcf60f66e16876bd27629a1a70bf64822c565f16515c4d10284";
-+    sha256 = "3a365ce09127fc841ba88baa63f37ca61376ffe389a6c5e66d52f2c88c23a62b";
+-    sha256 = "8e25a9d73acf57ade798fc67841277dbbdb81ced390e6f84362370305b127426";
++    sha256 = "76cee167e81fc3cc0e0cc696fe58cadd039e19a774c8f4d2e5c0fea724c7aaca";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   propagatedBuildInputs = [
