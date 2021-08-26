@@ -1,104 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.serapi: patch to fix COQPATH issue
-Date: Thu, 26 Aug 2021 18:21:56 +0000
-Message-ID: <135792.c906638243@nixpkgs.nixlore.dev>
-In-Reply-To: <135792@nixpkgs.nixlore.dev>
-References: <135792@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4: Can't mount SD card during boot [new model]
+Date: Thu, 26 Aug 2021 18:24:46 +0000
+Message-ID: <135828.c906639981@nixpkgs.nixlore.dev>
+In-Reply-To: <135828@nixpkgs.nixlore.dev>
+References: <135828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135792#issuecomment-906638243
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-906639981
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135792` at 36f27f24 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`-5` is `EIO 5 Input/output error`.
 
-  1 package built successfully:
+There's not really much "to be done" here, other than investigating whether this is a general mainline regression, or a hardware-specific issue.
 
-- coqPackages.serapi
+One big difference between RaspiOS and our generic AArch64 Linux image is that the generic AArch64 Linux image uses the *mainline* kernel, from kernel.org, while RaspiOS uses the vendor kernel, from the Raspberry Pi foundation. So if there was a regression, or even if your hardware somehow presents marginal differences, it wouldn't be unexpected to see such failures only on mainline-based builds.
 
-  4 suggestions:
-
-- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
-
-URI literals are deprecated.
-Near pkgs/development/coq-modules/serapi/default.nix:58:16:
-```
-   |
-58 |     homepage = https://github.com/ejgallego/coq-serapi;
-   |                ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/coq-modules/serapi/default.nix:83:7:
-```
-   |
-83 |       ./8.12.0+0.12.1.patch
-   |       ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/coq-modules/serapi/default.nix:76:7:
-```
-   |
-76 |       ./8.10.0+0.7.2.patch
-   |       ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/coq-modules/serapi/default.nix:80:7:
-```
-   |
-80 |       ./8.11.0+0.11.1.patch
-   |       ^
-```
---------
-
-Result of `nixpkgs-review pr 135792` at 36f27f24 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- coqPackages.serapi
-
-  4 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/coq-modules/serapi/default.nix:83:7:
-```
-   |
-83 |       ./8.12.0+0.12.1.patch
-   |       ^
-```
-- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
-
-URI literals are deprecated.
-Near pkgs/development/coq-modules/serapi/default.nix:58:16:
-```
-   |
-58 |     homepage = https://github.com/ejgallego/coq-serapi;
-   |                ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/coq-modules/serapi/default.nix:76:7:
-```
-   |
-76 |       ./8.10.0+0.7.2.patch
-   |       ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/coq-modules/serapi/default.nix:80:7:
-```
-   |
-80 |       ./8.11.0+0.11.1.patch
-   |       ^
-```
+If you can try on a different brand/model SD card it could be helpful, but I don't expect it to matter. Though if you have access to another Raspberry Pi 4B, hopefully from the earlier board revisions with less RAM, it would also be helpful to try.
