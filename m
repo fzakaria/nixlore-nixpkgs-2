@@ -1,38 +1,23 @@
-From: "HaoZeke" <HaoZeke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arpa2common: init at 2.2.14
-Date: Thu, 26 Aug 2021 16:21:50 +0000
-Message-ID: <134965.r739688711@nixpkgs.nixlore.dev>
-In-Reply-To: <134965@nixpkgs.nixlore.dev>
-References: <134965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pytest-qt: 3.3.0 -> 4.0.2
+Date: Thu, 26 Aug 2021 16:49:21 +0000
+Message-ID: <134693.c906575847@nixpkgs.nixlore.dev>
+In-Reply-To: <134693@nixpkgs.nixlore.dev>
+References: <134693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134965#pullrequestreview-739688711
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134693#issuecomment-906575847
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-##### Reviewed points
+Result of `nixpkgs-review pr 134693` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [X] package path fits guidelines
-- [X] package name fits guidelines
-- [X] package version fits guidelines
-- [X] package build on ARCHITECTURE
-- [X] executables tested on ARCHITECTURE
-- [X] `meta.description` is set and fits guidelines
-- [X] `meta.license` fits upstream license
-- [X] `meta.platforms` is set
-- [X] `meta.maintainers` is set
-- [X] build time only dependencies are declared in `nativeBuildInputs`
-- [X] source is fetched using the appropriate function
-- [X] phases are respected
-- [X] patches that are remotely available are fetched with `fetchpatch`
+3 packages built:
 
-##### Possible improvements
-N/A
-##### Comments
-N/A
-
-Reviewed-by: HaoZeke <HaoZeke@users.noreply.github.com>
+- python38Packages.pytest-qt
+- python39Packages.pytest-qt
+- vorta
