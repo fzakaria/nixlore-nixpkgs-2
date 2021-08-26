@@ -1,53 +1,32 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lgogdownloader: formatting
-Date: Thu, 26 Aug 2021 23:48:46 +0000
-Message-ID: <135842.patch.43270a5081c0@nixpkgs.nixlore.dev>
-In-Reply-To: <135842@nixpkgs.nixlore.dev>
-References: <135842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.5.9 -> 2.6.0
+Date: Thu, 26 Aug 2021 23:59:27 +0000
+Message-ID: <135617.c906820298@nixpkgs.nixlore.dev>
+In-Reply-To: <135617@nixpkgs.nixlore.dev>
+References: <135617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135842/commits/43270a5081c0fddb5a898a1b4661d3c2561da991
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135617#issuecomment-906820298
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/lgogdownloader/default.nix | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 135617` at 7c37b448 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/lgogdownloader/default.nix b/pkgs/games/lgogdownloader/default.nix
-index 446d2ac86480..93f17dbb8135 100644
---- a/pkgs/games/lgogdownloader/default.nix
-+++ b/pkgs/games/lgogdownloader/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , cmake
- , pkg-config
-@@ -23,9 +24,21 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-LywFJCZevlhthOkAZo7JkXcPT9V6Zh28VD/MVQnMQjo=";
-   };
- 
--  nativeBuildInputs = [ cmake pkg-config help2man ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    help2man
-+  ];
- 
--  buildInputs = [ boost curl htmlcxx jsoncpp liboauth rhash tinyxml-2 ];
-+  buildInputs = [
-+    boost
-+    curl
-+    htmlcxx
-+    jsoncpp
-+    liboauth
-+    rhash
-+    tinyxml-2
-+  ];
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
+  1 package built successfully:
+
+- codeql
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/analysis/codeql/default.nix:42:3:
+```
+   |
+42 |   installPhase = ''
+   |   ^
+```
