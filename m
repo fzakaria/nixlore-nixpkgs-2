@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.ssdp: 1.0.1 -> 1.1.0
-Date: Thu, 26 Aug 2021 19:45:52 +0000
-Message-ID: <135832.patch.14638bc474b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.tableaudocumentapi: 0.6 -> 0.7
+Date: Thu, 26 Aug 2021 19:45:53 +0000
+Message-ID: <135832.patch.8ed027232254@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/14638bc474b0be4ed563e1a8e78e439d614c66d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/8ed0272322545b68691f5694d00a5a272b19d06f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ssdp/default.nix | 4 ++--
+ .../development/python-modules/tableaudocumentapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ssdp/default.nix b/pkgs/development/python-modules/ssdp/default.nix
-index ac39cffa393e..810106a656e8 100644
---- a/pkgs/development/python-modules/ssdp/default.nix
-+++ b/pkgs/development/python-modules/ssdp/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/tableaudocumentapi/default.nix b/pkgs/development/python-modules/tableaudocumentapi/default.nix
+index 5260a678e8c7..56a3b27e7b96 100644
+--- a/pkgs/development/python-modules/tableaudocumentapi/default.nix
++++ b/pkgs/development/python-modules/tableaudocumentapi/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "ssdp";
--  version = "1.0.1";
-+  version = "1.1.0";
-   disabled = !isPy3k;
+   pname = "tableaudocumentapi";
+-  version = "0.6";
++  version = "0.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0yhjqs9jyvwmba8fi72xfi9k8pxy11wkz4iywayrg71ka3la49bk";
-+    sha256 = "d33575a7360aaead5341cc2ceaf47cc80b2309a7dd167c2ea45d5a5b00851665";
+-    sha256 = "fc6d44b62cf6ea29916c073686e2f9f35c9902eccd57b8493f8d44a59a2f60d9";
++    sha256 = "5b1d04817a0fba43d58e1ce23c64ad8dfe54dc029ba5ccae3908944555bb13e0";
    };
  
-   buildInputs = [ pbr ];
+   # tests not inclued with release
