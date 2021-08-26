@@ -1,36 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ring-doorbell: 0.7.0 -> 0.7.1
-Date: Thu, 26 Aug 2021 17:33:25 +0000
-Message-ID: <135818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ring-doorbell: 0.7.0 -> 0.7.1
+Date: Thu, 26 Aug 2021 17:33:26 +0000
+Message-ID: <135818.patch.64c693aebf45@nixpkgs.nixlore.dev>
+In-Reply-To: <135818@nixpkgs.nixlore.dev>
+References: <135818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135818/commits/64c693aebf45d3dfaafc0d429c640758259b7a3c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/tchellomello/python-ring-doorbell/releases/tag/0.7.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135818
-base-commit: 55f48acce624ba446d45264eb5a2525ed0b4a003
+ pkgs/development/python-modules/ring-doorbell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ring-doorbell/default.nix b/pkgs/development/python-modules/ring-doorbell/default.nix
+index f70e4921b9e7..041a959ca5b2 100644
+--- a/pkgs/development/python-modules/ring-doorbell/default.nix
++++ b/pkgs/development/python-modules/ring-doorbell/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "ring-doorbell";
+-  version = "0.7.0";
++  version = "0.7.1";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     pname = "ring_doorbell";
+     inherit version;
+-    sha256 = "1qnx9q9rzxhh0pygl3f9bg21b5zv7csv9h1w4zngdvsphbs0yiwg";
++    sha256 = "sha256-xE3TqXdhiUf9Tzmzc48D65Y5t1ekauacsTwwSG1urz4=";
+   };
+ 
+   propagatedBuildInputs = [
