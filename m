@@ -1,27 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Thu, 26 Aug 2021 16:47:15 +0000
-Message-ID: <135789.rc696807854@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwhich: patch dependency to avoid panics
+Date: Thu, 26 Aug 2021 16:50:14 +0000
+Message-ID: <135804.c906576385@nixpkgs.nixlore.dev>
+In-Reply-To: <135804@nixpkgs.nixlore.dev>
+References: <135804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#discussion_r696807854
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135804#issuecomment-906576385
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cisco-packet-tracer/cisco-packet-tracer8.nix b/pkgs/applications/networking/cisco-packet-tracer/cisco-packet-tracer8.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +, libxkbcommon
-> +, libxml2
-> +, libxslt
-> +, makeDesktopItem
-> +, makeWrapper
-> +, nspr
-> +, nss
-> +, xorg
-
-Some of these are probably unused, would you like to check that?
+Hmm, why did you close the upstream PR?
