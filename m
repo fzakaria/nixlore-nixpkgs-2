@@ -1,17 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghc: enable build on aarch64-darwin (aka Apple Silicon)
-Date: Thu, 26 Aug 2021 14:42:56 +0000
-Message-ID: <135345.c906475214@nixpkgs.nixlore.dev>
-In-Reply-To: <135345@nixpkgs.nixlore.dev>
-References: <135345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-buildx: 0.6.1 -> 0.6.2
+Date: Thu, 26 Aug 2021 14:52:05 +0000
+Message-ID: <135120.c906482782@nixpkgs.nixlore.dev>
+In-Reply-To: <135120@nixpkgs.nixlore.dev>
+References: <135120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135345#issuecomment-906475214
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135120#issuecomment-906482782
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @prusnak are you able to make this change? Otherwise I can help you out.
+> I got exactly the same! Please revert this PR
 
-I ran out of spare time this week. Feel free to take over the PR, please.
+or better we just fix the hash :)
+
+This wouldn't have triggered for me because I have the nix-community cache.
