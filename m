@@ -1,34 +1,46 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.compose{Many,}Extensions: Make compatible with nix flake check
-Date: Thu, 26 Aug 2021 13:12:50 +0000
-Message-ID: <135794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.compose{Many,}Extensions: Make compatible with nix flake check
+Date: Thu, 26 Aug 2021 13:12:51 +0000
+Message-ID: <135794.patch.d09222e48f0a@nixpkgs.nixlore.dev>
+In-Reply-To: <135794@nixpkgs.nixlore.dev>
+References: <135794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135794/commits/d09222e48f0a7124522a4d8c484d27a5125efef3
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135794
-base-commit: bc52ddab2d7abc3bb1d7c884680bfd3a664ec6d6
+ lib/fixed-points.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+index f998bc74e1db..bf1567a22a66 100644
+--- a/lib/fixed-points.nix
++++ b/lib/fixed-points.nix
+@@ -72,10 +72,10 @@ rec {
+   # into one where changes made in the first are available in the
+   # 'super' of the second
+   composeExtensions =
+-    f: g: self: super:
+-      let fApplied = f self super;
+-          super' = super // fApplied;
+-      in fApplied // g self super';
++    f: g: final: prev:
++      let fApplied = f final prev;
++          prev' = prev // fApplied;
++      in fApplied // g final prev';
+ 
+   # Compose several extending functions of the type expected by 'extends' into
+   # one where changes made in preceding functions are made available to
+@@ -84,7 +84,7 @@ rec {
+   # composeManyExtensions : [packageSet -> packageSet -> packageSet] -> packageSet -> packageSet -> packageSet
+   #                          ^final        ^prev         ^overrides     ^final        ^prev         ^overrides
+   composeManyExtensions =
+-    lib.foldr (x: y: composeExtensions x y) (self: super: {});
++    lib.foldr (x: y: composeExtensions x y) (final: prev: {});
+ 
+   # Create an overridable, recursive attribute set. For example:
+   #
