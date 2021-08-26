@@ -1,42 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 0.175.0 -> 0.176.0
-Date: Thu, 26 Aug 2021 05:58:34 +0000
-Message-ID: <135752.patch.d1d6f694677e@nixpkgs.nixlore.dev>
-In-Reply-To: <135752@nixpkgs.nixlore.dev>
-References: <135752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: 2.33-49 -> 2.33-50
+Date: Thu, 26 Aug 2021 06:21:46 +0000
+Message-ID: <135753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135752/commits/d1d6f694677e2b56f223aea37be56d2b51607e42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135753
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goreleaser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-index 35fc8343b5a1..ccc248dea6b5 100644
---- a/pkgs/tools/misc/goreleaser/default.nix
-+++ b/pkgs/tools/misc/goreleaser/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "goreleaser";
--  version = "0.175.0";
-+  version = "0.176.0";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-4mdQTcaIIGNZ0pgVNfy3LBtc1te2dpkMA29nAUzg9aE=";
-+    sha256 = "sha256-7xqzt/QJOkZLVY3MbBf7QYBrEgO500ft6ahvngaw9rs=";
-   };
- 
--  vendorSha256 = "sha256-7I/955dPHV8Rkp6VevkebkZaNtSlbzIsGc8qFjtcMXk=";
-+  vendorSha256 = "sha256-xdK98JWfxvufewcXiMjo6hslFrCbmWrgTAwJM7f00n4=";
- 
-   buildFlagsArray = [
-     "-ldflags="
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135753
+base-commit: 1be90c93746a07b3b5dd5b9f7116fff3f90a9736
