@@ -1,45 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "gcugnet" <gcugnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sensu-go-backend: 6.2.7 -> 6.4.1
+Subject: [PATCH 0/1] exodus: 21.5.25 -> 21.8.19
 Date: Thu, 26 Aug 2021 13:29:21 +0000
-Message-ID: <135796.patch.b0d9437ce506@nixpkgs.nixlore.dev>
-In-Reply-To: <135796@nixpkgs.nixlore.dev>
-References: <135796@nixpkgs.nixlore.dev>
+Message-ID: <135797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135796/commits/b0d9437ce506034946e539a8892d49893b6895c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135797
+X-GitHub-Login: gcugnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/sensu-go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+A new version is available.
 
-diff --git a/pkgs/servers/monitoring/sensu-go/default.nix b/pkgs/servers/monitoring/sensu-go/default.nix
-index 881d677b3e59..f2799385b6f1 100644
---- a/pkgs/servers/monitoring/sensu-go/default.nix
-+++ b/pkgs/servers/monitoring/sensu-go/default.nix
-@@ -4,19 +4,19 @@ let
-   generic = { subPackages, pname, postInstall ? "" }:
-     buildGoModule rec {
-       inherit pname;
--      version = "6.2.7";
-+      version = "6.4.1";
-       shortRev = "3a1ac58"; # for internal version info
- 
-       src = fetchFromGitHub {
-         owner = "sensu";
-         repo = "sensu-go";
-         rev = "v${version}";
--        sha256 = "sha256-JPX7MfxdlI6jLHVybAR4xtd/IiVGDrhrYUSlXohhpGc=";
-+        sha256 = "sha256-tVmjBfRvQQ1+VtARP1lN8Fu06tujZhZj9IpGVF0mKqA=";
-       };
- 
-       inherit subPackages postInstall;
- 
--  vendorSha256 = "sha256-bGQADjT9SMxZnWb3k7wVSsF7VWWuESBL/VDG76vj+Tk=";
-+  vendorSha256 = "sha256-fStGEKAR9fzA6Uom6r59jFGTBUfTTj0TzytoJWuicbU=";
- 
-   doCheck = false;
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135797
+base-commit: 4100f4c283c42a50e745d55129c2aa41f1c2af4e
