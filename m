@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 21.1.4 -> 21.1.5
-Date: Thu, 26 Aug 2021 21:58:10 +0000
-Message-ID: <135780.merged.1630015090@nixpkgs.nixlore.dev>
-In-Reply-To: <135780@nixpkgs.nixlore.dev>
-References: <135780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.circular: unbreak; builds fine
+Date: Thu, 26 Aug 2021 22:01:54 +0000
+Message-ID: <135835.c906772447@nixpkgs.nixlore.dev>
+In-Reply-To: <135835@nixpkgs.nixlore.dev>
+References: <135835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135780
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135835#issuecomment-906772447
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94365104aafa9a9b08f8b011fcd727c5e48c08d4.
+Can you adjust the commit message to fit the [contributing guideline](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md)? I. e. it should start with package's attribute name followed by a colon (`haskellPackages.circular:`).
