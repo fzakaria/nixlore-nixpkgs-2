@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-engineio: 4.0.0 -> 4.2.0
-Date: Wed, 25 Aug 2021 22:41:51 +0000
-Message-ID: <126186.merged.1629931311@nixpkgs.nixlore.dev>
-In-Reply-To: <126186@nixpkgs.nixlore.dev>
-References: <126186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.prometheus-client: enable tests
+Date: Thu, 26 Aug 2021 01:23:59 +0000
+Message-ID: <126463.merged.1629941039@nixpkgs.nixlore.dev>
+In-Reply-To: <126463@nixpkgs.nixlore.dev>
+References: <126463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126186
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126463
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 569311d42a4794f7f336b037d721f10a32c04b94.
+Merged into master as 743eca9b2f021115d64e3fa39b0130b95bc058d6.
