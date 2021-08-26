@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysmappee: 0.2.25 -> 0.2.27
-Date: Thu, 26 Aug 2021 16:15:52 +0000
-Message-ID: <135788.merged.1629994552@nixpkgs.nixlore.dev>
-In-Reply-To: <135788@nixpkgs.nixlore.dev>
-References: <135788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenizers: 0.10.3 -> unstable-2021-08-13
+Date: Thu, 26 Aug 2021 16:16:05 +0000
+Message-ID: <135659.rc696783418@nixpkgs.nixlore.dev>
+In-Reply-To: <135659.rc695664653@nixpkgs.nixlore.dev>
+References: <135659@nixpkgs.nixlore.dev> <135659.rc695664653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135788
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135659#discussion_r696783418
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a5387d3844d78603969f4486fc0a9e34e410689.
+> diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
+> @@ -49,19 +49,20 @@ let
+> [...]
+> +  version = "unstable-2021-08-13";
+>  
+>    src = fetchFromGitHub {
+>      owner = "huggingface";
+>      repo = pname;
+> -    rev = "python-v${version}";
+> -    hash = "sha256-X7aUiJJjB2ZDlE8LbK7Pn/15SLTZbP8kb4l9ED7/xvU=";
+> +    #rev = "python-v${version}";
+
+Removed.
