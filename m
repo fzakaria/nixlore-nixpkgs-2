@@ -1,17 +1,36 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document reverting
-Date: Thu, 26 Aug 2021 18:31:36 +0000
-Message-ID: <135827.c906644445@nixpkgs.nixlore.dev>
-In-Reply-To: <135827@nixpkgs.nixlore.dev>
-References: <135827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dataclasses-json: 0.5.4 -> 0.5.5
+Date: Thu, 26 Aug 2021 18:39:23 +0000
+Message-ID: <135830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135827#issuecomment-906644445
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135830
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just `git revert` seems to be fine to me as it also mentions the reverted commit.
+###### Motivation for this change
 
-Edit: optionally reasoning for reverting could also be added.
+https://github.com/lidatong/dataclasses-json/releases/tag/v0.5.5
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135830
+base-commit: e9188918da98fce154303b1c2d14233c66ae984e
