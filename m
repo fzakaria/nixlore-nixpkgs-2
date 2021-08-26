@@ -1,17 +1,19 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxPython: 4.1.0 -> 4.1.1
-Date: Thu, 26 Aug 2021 01:45:15 +0000
-Message-ID: <135607.c906009067@nixpkgs.nixlore.dev>
-In-Reply-To: <135607@nixpkgs.nixlore.dev>
-References: <135607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyee: 8.1.0 -> 8.2.2
+Date: Thu, 26 Aug 2021 01:47:59 +0000
+Message-ID: <135602.r738962267@nixpkgs.nixlore.dev>
+In-Reply-To: <135602@nixpkgs.nixlore.dev>
+References: <135602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135607#issuecomment-906009067
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135602#pullrequestreview-738962267
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This means we compile the binary but the RPATH is not set correct, right?
+Approved.
 
-Yes.
+Change looks good
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
