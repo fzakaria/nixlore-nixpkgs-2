@@ -1,38 +1,29 @@
-From: "jficz" <jficz@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client: login not saved
-Date: Wed, 25 Aug 2021 21:40:08 +0000
-Message-ID: <115383.c905895069@nixpkgs.nixlore.dev>
-In-Reply-To: <115383@nixpkgs.nixlore.dev>
-References: <115383@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pantheon-tweaks
+Date: Thu, 26 Aug 2021 00:08:43 +0000
+Message-ID: <115222.c905957324@nixpkgs.nixlore.dev>
+In-Reply-To: <115222@nixpkgs.nixlore.dev>
+References: <115222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115383#issuecomment-905895069
-X-GitHub-Login: jficz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115222#issuecomment-905957324
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer this doesn't seem to be fixed as per previous comments. I have similar issue with version 3.3.1 currently present in nixos-unstable.  Funnily enough Nextcloud client actually creates the proper entry in the keychain when going through the login flow.
+>Did some initial work for this
 
-The flow currently fails because of some probably unrelated issues (I see `"Error transferring https://my.nextcloud.server/login/v2/poll - server replied: Not Found"` if it is of any consequence here) but during the flow the entry is created in the keychain. When I update the password manually to an existing token, Nextcloud apparently completely igores it and goes directly to the login flow again.
+@bobby285271 great!
 
-I see this in the log:
-```
-[ info nextcloud.sync.credentials.webflow ]:	Fetch from keychain!
-[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
-[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientCertificatePEM:https://my.nextcloud.server/:0" chunk "0" "Entry not found"
-[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
-[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientKeyPEM:https://my.nextcloud.server/:0" chunk "0" "Entry not found"
-[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
-[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientCaCertificatePEM0:https://my.nextcloud.server/:0" chunk "0" "Entry not found"
-[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
-[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
-[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientCertificatePEM:https://my.nextcloud.server/" chunk "0" "Entry not found"
-[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
-[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientKeyPEM:https://my.nextcloud.server/" chunk "0" "Entry not found"
-[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
-[ warning nextcloud.sync.credentials.keychainchunk ]:	Unable to read "user@nextcloud.server_clientCaCertificatePEM0:https://my.nextcloud.server/" chunk "0" "Entry not found"
-[ debug default ]	[ unknown ]:	static bool LibSecretKeyring::findPassword(const QString&, const QString&, QKeychain::JobPrivate*)
-```
+>would you like to try that?
 
-Note that it looks for the key `user@nextcloud.server_clientCaCertificatePEM*` but the actual entry in the keychain is called ` user@nextcloud.server_app-password`. Not sure if this is NixOS-related issue or upstream, though.
+of course
+
+works great. only the force darkmode did not work in minder program. haven't tested more...
+
+![Screenshot from 2021-08-26 01-55-48](https://user-images.githubusercontent.com/91113/130879737-bf857cb0-4f39-436b-8745-b451d3c7a699.png)
+
+![Screenshot from 2021-08-26 01-56-13](https://user-images.githubusercontent.com/91113/130879741-f2ec680c-1f2f-47da-b3e4-b75e6cddacb5.png)
+
+maybe it could be enabled by an option like `services.pantheon.tweaks.enable = true;`? So it's consistent with other options like `services.pantheon.files.enable`.
