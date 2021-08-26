@@ -1,38 +1,45 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] purescript: 0.14.3 -> 0.14.4
-Date: Thu, 26 Aug 2021 01:25:41 +0000
-Message-ID: <135729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] purescript: 0.14.3 -> 0.14.4
+Date: Thu, 26 Aug 2021 01:25:42 +0000
+Message-ID: <135729.patch.905a62e6c394@nixpkgs.nixlore.dev>
+In-Reply-To: <135729@nixpkgs.nixlore.dev>
+References: <135729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135729/commits/905a62e6c39411452efeaf2e2d9f243f58ed02a8
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bumps PureScript from 0.14.3 to 0.14.4: https://github.com/purescript/purescript/releases/tag/v0.14.4
-
-I've also added an `updateScript` to make these updates easier in the future.  This should hopefully also cause the ryantm bot to do some of these updates if I ever forget.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135729
-base-commit: 743eca9b2f021115d64e3fa39b0130b95bc058d6
+ .../development/compilers/purescript/purescript/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
+index adf9dd13c71f..2d444578db54 100644
+--- a/pkgs/development/compilers/purescript/purescript/default.nix
++++ b/pkgs/development/compilers/purescript/purescript/default.nix
+@@ -18,19 +18,19 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "purescript";
+-  version = "0.14.3";
++  version = "0.14.4";
+ 
+   src =
+     if stdenv.isDarwin
+     then
+     fetchurl {
+       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/macos.tar.gz";
+-      sha256 = "1ipksp6kx3h030xf1y3y30gazrdz893pklanwak27hbqfy3ckssj";
++      sha256 = "0m6zwb5f890d025zpn006qr8cky6zhjycap5az9zh6h47jfbrcf9";
+     }
+     else
+     fetchurl {
+       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/linux64.tar.gz";
+-      sha256 = "158jyjpfgd84gbwpxqj41mvpy0fmb1d1iqq2h42sc7041v2f38p0";
++      sha256 = "0hgsh6l52z873b2zk3llvqik18ifika48lmr71qyhlqf250ng9m0";
+     };
+ 
+ 
