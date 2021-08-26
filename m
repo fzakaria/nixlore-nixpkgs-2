@@ -1,163 +1,110 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.serapi: patch to fix COQPATH issue
+Subject: [PATCH 1/1] nordic: unstable-2021-06-04 -> unstable-2021-08-13
 Date: Thu, 26 Aug 2021 12:56:57 +0000
-Message-ID: <135792.patch.c68819eed413@nixpkgs.nixlore.dev>
-In-Reply-To: <135792@nixpkgs.nixlore.dev>
-References: <135792@nixpkgs.nixlore.dev>
+Message-ID: <135793.patch.2e453be78396@nixpkgs.nixlore.dev>
+In-Reply-To: <135793@nixpkgs.nixlore.dev>
+References: <135793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135792/commits/c68819eed413868a69c277cfc7cc99ef3f4d0c5a
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135793/commits/2e453be783966ee4dcd6c0a9394ce421f0804c1e
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SerAPI was interpreting paths as relative to the Coq root.
 ---
- .../coq-modules/serapi/8.10.0+0.7.2.patch     | 34 +++++++++++++++++++
- .../coq-modules/serapi/8.11.0+0.11.1.patch    | 33 ++++++++++++++++++
- .../coq-modules/serapi/8.12.0+0.12.1.patch    | 29 ++++++++++++++++
- .../coq-modules/serapi/default.nix            | 15 ++++++++
- 4 files changed, 111 insertions(+)
- create mode 100644 pkgs/development/coq-modules/serapi/8.10.0+0.7.2.patch
- create mode 100644 pkgs/development/coq-modules/serapi/8.11.0+0.11.1.patch
- create mode 100644 pkgs/development/coq-modules/serapi/8.12.0+0.12.1.patch
+ pkgs/data/themes/nordic/default.nix | 34 ++++++++++++++---------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/serapi/8.10.0+0.7.2.patch b/pkgs/development/coq-modules/serapi/8.10.0+0.7.2.patch
-new file mode 100644
-index 000000000000..c3434f697ff4
---- /dev/null
-+++ b/pkgs/development/coq-modules/serapi/8.10.0+0.7.2.patch
-@@ -0,0 +1,34 @@
-+diff --git a/serapi/serapi_paths.ml b/serapi/serapi_paths.ml
-+index 17cbb98..1fd85a0 100644
-+--- a/serapi/serapi_paths.ml
-++++ b/serapi/serapi_paths.ml
-+@@ -23,10 +23,10 @@
-+ let coq_loadpath_default ~implicit ~coq_path =
-+   let open Mltop in
-+   let mk_path prefix = coq_path ^ "/" ^ prefix in
-+-  let mk_lp ~ml ~root ~dir ~implicit =
-++  let mk_lp ~ml ~root ~dir ~implicit ~absolute =
-+     { recursive = true;
-+       path_spec = VoPath {
-+-          unix_path = mk_path dir;
-++          unix_path = if absolute then dir else mk_path dir;
-+           coq_path  = root;
-+           has_ml    = ml;
-+           implicit;
-+@@ -35,10 +35,12 @@ let coq_loadpath_default ~implicit ~coq_path =
-+   (* in 8.8 we can use Libnames.default_* *)
-+   let coq_root     = Names.DirPath.make [Libnames.coq_root] in
-+   let default_root = Libnames.default_root_prefix in
-+-  [mk_lp ~ml:AddRecML ~root:coq_root     ~implicit       ~dir:"plugins";
-+-   mk_lp ~ml:AddNoML  ~root:coq_root     ~implicit       ~dir:"theories";
-+-   mk_lp ~ml:AddRecML ~root:default_root ~implicit:false ~dir:"user-contrib";
-+-  ]
-++  [mk_lp ~ml:AddRecML ~root:coq_root     ~implicit       ~dir:"plugins" ~absolute:false;
-++   mk_lp ~ml:AddNoML  ~root:coq_root     ~implicit       ~dir:"theories" ~absolute:false;
-++   mk_lp ~ml:AddRecML ~root:default_root ~implicit:false ~dir:"user-contrib" ~absolute:false;
-++  ] @
-++  List.map (fun dir -> mk_lp ~ml:AddRecML ~root:default_root ~implicit:false ~dir ~absolute:true)
-++    Envars.coqpath
-+ 
-+ (******************************************************************************)
-+ (* Generate a module name given a file                                        *)
-diff --git a/pkgs/development/coq-modules/serapi/8.11.0+0.11.1.patch b/pkgs/development/coq-modules/serapi/8.11.0+0.11.1.patch
-new file mode 100644
-index 000000000000..c10bf5c3142a
---- /dev/null
-+++ b/pkgs/development/coq-modules/serapi/8.11.0+0.11.1.patch
-@@ -0,0 +1,33 @@
-+diff --git a/serapi/serapi_paths.ml b/serapi/serapi_paths.ml
-+index a9c5074..eed92e3 100644
-+--- a/serapi/serapi_paths.ml
-++++ b/serapi/serapi_paths.ml
-+@@ -23,10 +23,10 @@
-+ let coq_loadpath_default ~implicit ~coq_path =
-+   let open Loadpath in
-+   let mk_path prefix = coq_path ^ "/" ^ prefix in
-+-  let mk_lp ~ml ~root ~dir ~implicit =
-++  let mk_lp ~ml ~root ~dir ~implicit ~absolute =
-+     { recursive = true;
-+       path_spec = VoPath {
-+-          unix_path = mk_path dir;
-++          unix_path = if absolute then dir else mk_path dir;
-+           coq_path  = root;
-+           has_ml    = ml;
-+           implicit;
-+@@ -35,11 +35,11 @@ let coq_loadpath_default ~implicit ~coq_path =
-+   (* in 8.8 we can use Libnames.default_* *)
-+   let coq_root     = Names.DirPath.make [Libnames.coq_root] in
-+   let default_root = Libnames.default_root_prefix in
-+-  [mk_lp ~ml:AddRecML ~root:coq_root     ~implicit       ~dir:"plugins";
-+-   mk_lp ~ml:AddNoML  ~root:coq_root     ~implicit       ~dir:"theories";
-+-   mk_lp ~ml:AddRecML ~root:default_root ~implicit:false ~dir:"user-contrib";
-++  [mk_lp ~ml:AddRecML ~root:coq_root     ~implicit       ~dir:"plugins" ~absolute:false;
-++   mk_lp ~ml:AddNoML  ~root:coq_root     ~implicit       ~dir:"theories" ~absolute:false;
-++   mk_lp ~ml:AddRecML ~root:default_root ~implicit:false ~dir:"user-contrib" ~absolute:false;
-+   ] @
-+-  List.map (fun dir -> mk_lp ~ml:AddRecML ~root:default_root ~implicit:false ~dir)
-++  List.map (fun dir -> mk_lp ~ml:AddRecML ~root:default_root ~implicit:false ~dir ~absolute:true)
-+     Envars.coqpath
-+ 
-+ (******************************************************************************)
-diff --git a/pkgs/development/coq-modules/serapi/8.12.0+0.12.1.patch b/pkgs/development/coq-modules/serapi/8.12.0+0.12.1.patch
-new file mode 100644
-index 000000000000..9eb70b670a18
---- /dev/null
-+++ b/pkgs/development/coq-modules/serapi/8.12.0+0.12.1.patch
-@@ -0,0 +1,29 @@
-+diff --git a/serapi/serapi_paths.ml b/serapi/serapi_paths.ml
-+index b71fa60..0bec8c2 100644
-+--- a/serapi/serapi_paths.ml
-++++ b/serapi/serapi_paths.ml
-+@@ -24,8 +24,8 @@ let coq_loadpath_default ~implicit ~coq_path =
-+   let open Loadpath in
-+   let mk_path prefix = coq_path ^ "/" ^ prefix in
-+   (* let mk_ml = () in *)
-+-  let mk_vo ~has_ml ~coq_path ~dir ~implicit =
-+-    { unix_path = mk_path dir
-++  let mk_vo ~has_ml ~coq_path ~dir ~implicit ~absolute =
-++    { unix_path = if absolute then dir else mk_path dir
-+     ; coq_path
-+     ; has_ml
-+     ; recursive = true
-+@@ -40,10 +40,10 @@ let coq_loadpath_default ~implicit ~coq_path =
-+     List.map fst plugins_dirs
-+   in
-+   ml_paths ,
-+-  [ mk_vo ~has_ml:false ~coq_path:coq_root     ~implicit       ~dir:"theories"
-+-  ; mk_vo ~has_ml:true  ~coq_path:default_root ~implicit:false ~dir:"user-contrib";
-++  [ mk_vo ~has_ml:false ~coq_path:coq_root     ~implicit       ~dir:"theories" ~absolute:false
-++  ; mk_vo ~has_ml:true  ~coq_path:default_root ~implicit:false ~dir:"user-contrib" ~absolute:false;
-+   ] @
-+-  List.map (fun dir -> mk_vo ~has_ml:true ~coq_path:default_root ~implicit:false ~dir)
-++  List.map (fun dir -> mk_vo ~has_ml:true ~coq_path:default_root ~implicit:false ~dir ~absolute:true)
-+     Envars.coqpath
-+ 
-+ (******************************************************************************)
-diff --git a/pkgs/development/coq-modules/serapi/default.nix b/pkgs/development/coq-modules/serapi/default.nix
-index 1f6e995703cb..01954dff6554 100644
---- a/pkgs/development/coq-modules/serapi/default.nix
-+++ b/pkgs/development/coq-modules/serapi/default.nix
-@@ -75,4 +75,19 @@ in
-         }.tbz";
-     sha256 = release."${version}".sha256;
-   };
-+
-+  patches =
-+    if version == "8.10.0+0.7.2"
-+    then [
-+      ./8.10.0+0.7.2.patch
-+    ]
-+    else if version == "8.11.0+0.11.1"
-+    then [
-+      ./8.11.0+0.11.1.patch
-+    ]
-+    else if version == "8.12.0+0.12.1" || version == "8.13.0+0.13.0"
-+    then [
-+      ./8.12.0+0.12.1.patch
-+    ]
-+    else [];
- })
+diff --git a/pkgs/data/themes/nordic/default.nix b/pkgs/data/themes/nordic/default.nix
+index 1014d483440c..3fb2ae45f501 100644
+--- a/pkgs/data/themes/nordic/default.nix
++++ b/pkgs/data/themes/nordic/default.nix
+@@ -2,70 +2,70 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nordic";
+-  version = "unstable-2021-06-04";
++  version = "unstable-2021-08-13";
+ 
+   srcs = [
+     (fetchFromGitHub {
+       owner = "EliverLara";
+       repo = pname;
+-      rev = "9a98c05f4d4f6c9e701ac20b0bf5c18284ad0015";
+-      sha256 = "0ghgr7fr7anm8hdq6n46xhkjxydqkr0qlk1q7mdg08j43f0yra7b";
++      rev = "937ca200e8148a61c73228030ec260abecc27fb2";
++      sha256 = "0h7z7jh5p0916i9lx4n94r6vbydafnikdi6d9p4djvpyhn5nizgy";
+       name = "Nordic";
+     })
+ 
+     (fetchFromGitHub {
+       owner = "EliverLara";
+       repo = pname;
+-      rev = "90ce6f539735af1f231c4fa07708cef602e1c8a2";
+-      sha256 = "1g6sz7ifpc8jf4iplcsmihqhjdc7yp5xygw8584n122jmh8mak47";
++      rev = "e736846a130be7907e977b16d0b3a0ab19631015";
++      sha256 = "0dv7z31zw1r3iac5bvwapf9lm99y5l0xfzaw93hn8msh10w5crx8";
+       name = "Nordic-standard-buttons";
+     })
+ 
+     (fetchFromGitHub {
+       owner = "EliverLara";
+       repo = pname;
+-      rev = "529cdb86b4d4474a67a56eb9377e3c7907b452db";
+-      sha256 = "06li44i5wh4h06fbhvjf5cjma5czjdgnwvm79d8hg6vmi2101b0a";
++      rev = "8ff12077f28e25f4e57f055a51e5e3b9b1bf53fd";
++      sha256 = "082k0na39qb97kbvc15g3mdfh8d8ricql84i4wdjy3rjfbfwq0pl";
+       name = "Nordic-darker";
+     })
+ 
+     (fetchFromGitHub {
+       owner = "EliverLara";
+       repo = pname;
+-      rev = "1d16f37de315c298a6c3d79a552ed6f18cbb7fb4";
+-      sha256 = "0nxzygnysg4ciib337vay0qcc80hpryjnclwjwjzj51i95366k25";
++      rev = "8c422e4bfdf5680ff323938f49f411680154d3d6";
++      sha256 = "1w540zlmsxpwa455wpxy1dpgv2fjr36xwjqbyc8x4y0ya0qfify0";
+       name = "Nordic-darker-standard-buttons";
+     })
+ 
+     (fetchFromGitHub {
+       owner = "EliverLara";
+       repo = pname;
+-      rev = "78a30080bc50ee88c23d393049306ef1925bcdb8";
+-      sha256 = "10w4815fcf3pd24ar7jp0wcdiwn3zzrdj2p6fqlgx26biz7kf3iv";
++      rev = "ce31d794fe1c6b72d3cff2e9513e08ddce014118";
++      sha256 = "09d41wllr9hgxshgvpgngx9rlg8pvx5aqgkk5q8jra4jz2a92fhq";
+       name = "Nordic-bluish-accent";
+     })
+ 
+     (fetchFromGitHub {
+       owner = "EliverLara";
+       repo = pname;
+-      rev = "e4363da8d457e8b14f6e4340979225db92d34aa9";
+-      sha256 = "1sjw2hvg4jgxqzgqhqixq216a7vv5licbc8ii1rsz88ycafsbr7j";
++      rev = "8ca4fe244c31775effacc77f0a25ae10c6bee60c";
++      sha256 = "1cby8wmaqdqpd9c40wiy7i9wmrazwfhb3h818hg0ni7yfcm2fr58";
+       name = "Nordic-bluish-accent-standard-buttons";
+     })
+ 
+     (fetchFromGitHub {
+       owner = "EliverLara";
+       repo = "${pname}-polar";
+-      rev = "a38fd7d440309573947d3e53ea3ed295cf027ce7";
+-      sha256 = "1r6hz0m0y7c1d0ka1x9cd47r0jvpgkld6x3gf2b7w7yvqpmh6a44";
++      rev = "a2d1c633ac2bfe261e8f612c8af14af0311c7f67";
++      sha256 = "05llvix671i6128vbr3jiik8mipaab7bn0v9i89ydwyfhw822n7v";
+       name = "Nordic-Polar";
+     })
+ 
+     (fetchFromGitHub {
+       owner = "EliverLara";
+       repo = "${pname}-polar";
+-      rev = "b86d43c48bcac57c49d891b967311fd90f6d4bcd";
+-      sha256 = "0c725kf5ql42zrqk6dwk6i7wyrhr3gddipvhy6692nv0dszqm0ml";
++      rev = "62a1702a17e7ea96e9b692832d68a0a7f26aabb6";
++      sha256 = "0r1qn1rj322b44h15hcfbx79hhmb1m4pkv2fpdsn3s2klcxwr1ql";
+       name = "Nordic-Polar-standard-buttons";
+     })
+   ];
