@@ -1,23 +1,36 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "FabianGD" <FabianGD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [staging] gnu-efi: 3.0.11 -> 3.0.13 bump broke systemd build
-Date: Thu, 26 Aug 2021 09:24:48 +0000
-Message-ID: <135758.c906242807@nixpkgs.nixlore.dev>
-In-Reply-To: <135758@nixpkgs.nixlore.dev>
-References: <135758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.anybadge: init at 1.7.0
+Date: Thu, 26 Aug 2021 09:29:41 +0000
+Message-ID: <135764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135758#issuecomment-906242807
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135764
+X-GitHub-Login: FabianGD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is a current PR to update systemd #131618
-> Could you try to build the new version of systemd with that gnu-efi update ?
-> if it works with systemd 249 then we should probably revert the update until the PR is merged.
+###### Motivation for this change
 
-Looks like `systemd-249` does work as is against `gnu-efi-3.0.13`. Tested by applying both PRs against master.
+Addition of `anybadge` as a Python package and Python application. This tool is neat in the context of custom CI/CD where you want to generate a badge based on the results of i.e. lint or coverage runs.
 
-> In the future, if you tag this issue in the PR concerned, the original people making the PR, should be able to test/confirm and revert it.
+###### Things done
 
-Aha, thank you!
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135764
+base-commit: 755b77f858a81a5e6c7250a5ac3f18c6c68a6dbe
