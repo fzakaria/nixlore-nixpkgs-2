@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python38Packages.websockify: 0.9.0 -> 0.10.0
-Date: Thu, 26 Aug 2021 16:50:44 +0000
-Message-ID: <134750.c906576724@nixpkgs.nixlore.dev>
+Date: Thu, 26 Aug 2021 16:50:47 +0000
+Message-ID: <134750.merged.1629996647@nixpkgs.nixlore.dev>
 In-Reply-To: <134750@nixpkgs.nixlore.dev>
 References: <134750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134750#issuecomment-906576724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134750
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-
-Result of `nixpkgs-review pr 134750` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- python38Packages.websockify
-- python39Packages.websockify
+Merged into master as f0f9d1f7da4c45a5d282a6a518e487dffe05dec8.
