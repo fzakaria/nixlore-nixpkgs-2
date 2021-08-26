@@ -1,15 +1,27 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/airsonic: make path to war file and jre configurable
-Date: Thu, 26 Aug 2021 17:24:34 +0000
-Message-ID: <135709.r739748755@nixpkgs.nixlore.dev>
-In-Reply-To: <135709@nixpkgs.nixlore.dev>
-References: <135709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
+Date: Thu, 26 Aug 2021 17:32:46 +0000
+Message-ID: <135789.rc696840645@nixpkgs.nixlore.dev>
+In-Reply-To: <135789.rc696807854@nixpkgs.nixlore.dev>
+References: <135789@nixpkgs.nixlore.dev> <135789.rc696807854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135709#pullrequestreview-739748755
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#discussion_r696840645
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM besides the nits
+> diff --git a/pkgs/applications/networking/cisco-packet-tracer/cisco-packet-tracer8.nix b/pkgs/applications/networking/cisco-packet-tracer/cisco-packet-tracer8.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +, libxkbcommon
+> +, libxml2
+> +, libxslt
+> +, makeDesktopItem
+> +, makeWrapper
+> +, nspr
+> +, nss
+> +, xorg
+
+thank you
