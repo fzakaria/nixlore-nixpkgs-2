@@ -1,32 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2pd: 2.38.0 -> 2.39.0
-Date: Thu, 26 Aug 2021 09:13:13 +0000
-Message-ID: <135509.c906234824@nixpkgs.nixlore.dev>
-In-Reply-To: <135509@nixpkgs.nixlore.dev>
-References: <135509@nixpkgs.nixlore.dev>
+Subject: Re: failing upgrade from 22.0.0.11 to 22.1.0.1: Updates between multiple major versions and downgrades are unsupported
+Date: Thu, 26 Aug 2021 09:37:23 +0000
+Message-ID: <135544.c906251032@nixpkgs.nixlore.dev>
+In-Reply-To: <135544@nixpkgs.nixlore.dev>
+References: <135544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135509#issuecomment-906234824
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135544#issuecomment-906251032
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135509` at 6def1716 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Meanwhile, I'd like to try to install the 22.0.0 version I was using in the container before the upgrade of the nextcloud22 nixpkg in NixOS 21.05; I guess this should work since the database has not been upgraded and the service should start as before the package upgrade from 22.0.0 to 22.1.0 AFAIU.
 
-  1 package built successfully:
+It should, but I'm not 100% sure either. In case you haven't done it already (or doing it automatically), this is the friendly reminder to make some backups now :) 
 
-- i2pd
+> Is it possible to do this using a pkgs.nextcloud22.overrideAttrs variable in my container config?
 
-  1 suggestion:
+The following approaches should be possible:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+* `git revert 8d3bc3ae55f70ac9eb0e905d1e54ab6200166dc5` in your local checkout of `release-21.05` and deploy using this checkout
+* `pkgs.nextcloud22.overrideAttrs (old: rec { name = "nextcloud-${version}"; version = "22.0.0"; src = { pkgs.fetchurl { url = "..."; sha256 = "..."; }; })`
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/networking/i2pd/default.nix:33:3:
-```
-   |
-33 |   installPhase = ''
-   |   ^
-```
+As hash, just use the one from f8b79de69efe236496f4f7ce29517e98255a0078 :)
