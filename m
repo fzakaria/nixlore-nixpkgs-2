@@ -1,37 +1,54 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python39Packages.jupyter-repo2docker: simplify disabled
-Date: Thu, 26 Aug 2021 22:33:25 +0000
-Message-ID: <135837.patch.75c8841f75dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python39Packages.inform: remove pytest-runner, use pytestCheckHook phase
+Date: Thu, 26 Aug 2021 22:33:26 +0000
+Message-ID: <135837.patch.4ba7ccf5015b@nixpkgs.nixlore.dev>
 In-Reply-To: <135837@nixpkgs.nixlore.dev>
 References: <135837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135837/commits/75c8841f75dd201e3b05b76d7bac37ac0f2bbf5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135837/commits/4ba7ccf5015b5aea35c6201e26570adafdd36418
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyter-repo2docker/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/inform/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-repo2docker/default.nix b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
-index 7597df0d76aa..1b352f1e24c9 100644
---- a/pkgs/development/python-modules/jupyter-repo2docker/default.nix
-+++ b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, pythonAtLeast
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder
- , docker
- , escapism
- , jinja2
-@@ -14,7 +14,7 @@
- buildPythonPackage rec {
-   version = "2021.3.0";
-   pname = "jupyter-repo2docker";
--  disabled = !(pythonAtLeast "3.4");
-+  disabled = pythonOlder "3.4";
+diff --git a/pkgs/development/python-modules/inform/default.nix b/pkgs/development/python-modules/inform/default.nix
+index 9f78d86a2be6..2397c0bc4db6 100644
+--- a/pkgs/development/python-modules/inform/default.nix
++++ b/pkgs/development/python-modules/inform/default.nix
+@@ -2,8 +2,6 @@
+ , arrow
+ , six
+ , hypothesis
+-, pytest
+-, pytest-runner
+ , pytestCheckHook
+ }:
  
-   src = fetchPypi {
-     inherit pname version;
+@@ -18,13 +16,18 @@ buildPythonPackage rec {
+     sha256 = "114cyff00j9r7qm2ld4w1a4kklr5gx570vk67p56gpr2553dkmly";
+   };
+ 
+-  nativeBuildInputs = [ pytest-runner ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "pytest-runner>=2.0" ""
++  '';
++
+   propagatedBuildInputs = [ arrow six ];
+ 
+-  checkInputs = [ pytest hypothesis ];
+-  checkPhase = ''
++  checkInputs = [ pytestCheckHook hypothesis ];
++  preCheck = ''
+     patchShebangs test.doctests.py test.inform.py
+-    ./test.doctests.py && ./test.inform.py && pytest
++    ./test.doctests.py
++    ./test.inform.py
+   '';
+ 
+   meta = with lib; {
