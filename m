@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: 4.2.0 -> 4.2.1
-Date: Thu, 26 Aug 2021 16:43:01 +0000
-Message-ID: <135775.merged.1629996181@nixpkgs.nixlore.dev>
-In-Reply-To: <135775@nixpkgs.nixlore.dev>
-References: <135775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
+Date: Thu, 26 Aug 2021 16:47:15 +0000
+Message-ID: <135789.rc696807854@nixpkgs.nixlore.dev>
+In-Reply-To: <135789@nixpkgs.nixlore.dev>
+References: <135789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135775
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#discussion_r696807854
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14166c47a755f7ddd7039245a2680a3d5edb0f06.
+> diff --git a/pkgs/applications/networking/cisco-packet-tracer/cisco-packet-tracer8.nix b/pkgs/applications/networking/cisco-packet-tracer/cisco-packet-tracer8.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +, libxkbcommon
+> +, libxml2
+> +, libxslt
+> +, makeDesktopItem
+> +, makeWrapper
+> +, nspr
+> +, nss
+> +, xorg
+
+Some of these are probably unused, would you like to check that?
