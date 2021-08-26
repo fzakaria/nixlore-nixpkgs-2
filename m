@@ -1,25 +1,23 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.serapi: patch to fix COQPATH issue
+Subject: [PATCH 0/1] nordic: unstable-2021-06-04 -> unstable-2021-08-13
 Date: Thu, 26 Aug 2021 12:56:56 +0000
-Message-ID: <135792@nixpkgs.nixlore.dev>
+Message-ID: <135793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135792
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135793
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Motivation for this change
-SerAPI was interpreting paths as relative to the Coq root.
-The patch has been accepted by the maintainer (see https://github.com/ejgallego/coq-serapi/pull/249).
+
+Update to unstable-2021-08-13
 
 ###### Things done
 
-Largely tested in https://github.com/coq-community/hydra-battles.
-
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -31,8 +29,8 @@ Largely tested in https://github.com/coq-community/hydra-battles.
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135792
-base-commit: 329f38c54f59aa9fb065e8dfa40231432fb2e660
+GitHub: https://github.com/NixOS/nixpkgs/pull/135793
+base-commit: bc52ddab2d7abc3bb1d7c884680bfd3a664ec6d6
