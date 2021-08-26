@@ -1,19 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 0.21 -> 1.0
-Date: Thu, 26 Aug 2021 07:43:50 +0000
-Message-ID: <135722.r739142418@nixpkgs.nixlore.dev>
-In-Reply-To: <135722@nixpkgs.nixlore.dev>
-References: <135722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o: 1.21.2 -> 1.22.0
+Date: Thu, 26 Aug 2021 07:47:16 +0000
+Message-ID: <135721.merged.1629964036@nixpkgs.nixlore.dev>
+In-Reply-To: <135721@nixpkgs.nixlore.dev>
+References: <135721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135722#pullrequestreview-739142418
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135721
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Merged into master as 6ad7483734f71aa3706e87ed28ec8bfbc36c3e8f.
