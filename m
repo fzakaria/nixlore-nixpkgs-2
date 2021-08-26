@@ -1,37 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.trytond: 5.8.9 -> 5.8.11
-Date: Thu, 26 Aug 2021 19:46:05 +0000
-Message-ID: <135832.patch.7adf02c6475e@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.twine: 3.4.1 -> 3.4.2
+Date: Thu, 26 Aug 2021 19:46:06 +0000
+Message-ID: <135832.patch.d9047c52a993@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/7adf02c6475efd4e4edbc34687b329228eaf76c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/d9047c52a99346b28bd6aef48efedd9569f44536
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/trytond/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/twine/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
-index d5ddf8f58802..ca8485d2f40f 100644
---- a/pkgs/development/python-modules/trytond/default.nix
-+++ b/pkgs/development/python-modules/trytond/default.nix
-@@ -23,12 +23,12 @@
+diff --git a/pkgs/development/python-modules/twine/default.nix b/pkgs/development/python-modules/twine/default.nix
+index da5c4a9c3f51..f5809b0a9b90 100644
+--- a/pkgs/development/python-modules/twine/default.nix
++++ b/pkgs/development/python-modules/twine/default.nix
+@@ -14,12 +14,13 @@
  
- buildPythonApplication rec {
-   pname = "trytond";
--  version = "5.8.9";
-+  version = "5.8.11";
-   disabled = pythonOlder "3.5";
+ buildPythonPackage rec {
+   pname = "twine";
+-  version = "3.4.1";
++  version = "3.4.2";
++  format = "pyproject";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5f14e9615ff91e18c146c74eb4c1cd56112662361a52c73389f15baced0bef18";
-+    sha256 = "6e9ad12ea0c6274a047ff925dffd33109b25919d4d40a90482e888077f6f9c71";
+-    sha256 = "a56c985264b991dc8a8f4234eb80c5af87fa8080d0c224ad8f2cd05a2c22e83b";
++    sha256 = "4caec0f1ed78dc4c9b83ad537e453d03ce485725f2aea57f1bb3fdde78dae936";
    };
  
-   # Tells the tests which database to use
+   nativeBuildInputs = [ setuptools-scm ];
