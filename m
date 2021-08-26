@@ -1,36 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.block-io: 1.1.15 -> 2.0.4
-Date: Thu, 26 Aug 2021 19:46:30 +0000
-Message-ID: <135832.patch.d933ad1415ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python3Packages.casbin: 0.20.0 -> 1.5.0
+Date: Thu, 26 Aug 2021 19:46:31 +0000
+Message-ID: <135832.patch.00f9e617c90c@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/d933ad1415ad141dda8cd38b91befb379585e604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832/commits/00f9e617c90cd23c779167db00d7d80c8c3b558d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/block-io/default.nix | 4 ++--
+ pkgs/development/python-modules/casbin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/block-io/default.nix b/pkgs/development/python-modules/block-io/default.nix
-index b823b8711a53..a76132e3e211 100644
---- a/pkgs/development/python-modules/block-io/default.nix
-+++ b/pkgs/development/python-modules/block-io/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/casbin/default.nix b/pkgs/development/python-modules/casbin/default.nix
+index 3f2b26e9c5f9..0cadf449ea88 100644
+--- a/pkgs/development/python-modules/casbin/default.nix
++++ b/pkgs/development/python-modules/casbin/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "block-io";
--  version = "1.1.15";
-+  version = "2.0.4";
+   pname = "casbin";
+-  version = "0.20.0";
++  version = "1.5.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "97ea037a67af72037cb08cec7e0a9f7866ecdfaa1a8c8ebcc0f4b9359a1516d7";
-+    sha256 = "817c9cd2ff76659caca4bb3d6758d5782a85f8c0ea13b08c4e14f0c2a8b7586d";
+   disabled = isPy27;
+ 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = "pycasbin";
+     rev = "v${version}";
+-    sha256 = "1j7kd4rvf4myg4x4sm4njlhzkxm2m3cva9wmp9vx0nnpfdlyb67f";
++    sha256 = "0sxv9kyzi7kzpljv1mrglz5szfxmqjmmnbcdn8mr0vwx3xibjb9j";
    };
  
    propagatedBuildInputs = [
