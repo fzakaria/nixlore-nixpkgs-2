@@ -1,15 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Thu, 26 Aug 2021 17:05:30 +0000
-Message-ID: <135789.c906586919@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 2.9.0 -> 2.9.3
+Date: Thu, 26 Aug 2021 17:09:43 +0000
+Message-ID: <135716.c906589935@nixpkgs.nixlore.dev>
+In-Reply-To: <135716@nixpkgs.nixlore.dev>
+References: <135716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-906586919
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135716#issuecomment-906589935
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything is green now :heart_eyes:
+Result of `nixpkgs-review pr 135716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tdesktop
