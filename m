@@ -1,38 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube3d: 4.4.7 -> 4.4.8
-Date: Thu, 26 Aug 2021 08:13:46 +0000
-Message-ID: <135759.patch.f977e9d42372@nixpkgs.nixlore.dev>
-In-Reply-To: <135759@nixpkgs.nixlore.dev>
-References: <135759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjson: 1.7.14 -> 1.7.15
+Date: Thu, 26 Aug 2021 08:14:29 +0000
+Message-ID: <135736.c906194185@nixpkgs.nixlore.dev>
+In-Reply-To: <135736@nixpkgs.nixlore.dev>
+References: <135736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135759/commits/f977e9d4237223cd36e840684082b88509166be4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135736#issuecomment-906194185
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kube3d/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 135736` at d90ad10b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-index 3652405194f5..9493573de911 100644
---- a/pkgs/applications/networking/cluster/kube3d/default.nix
-+++ b/pkgs/applications/networking/cluster/kube3d/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kube3d";
--  version = "4.4.7";
-+  version = "4.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "rancher";
-     repo = "k3d";
-     rev = "v${version}";
--    sha256 = "sha256-S1vHmXUCP1ayPo3vvHAbNCqNm1ueJ0jE4NUBvg5P3MU=";
-+    sha256 = "sha256-PdbAkiua9AdcNDCpu4UILsmAz0nb4nLjahYomGSHqnc=";
-   };
- 
-   vendorSha256 = null;
+  1 package failed to build:
+
+- domoticz <https://gist.github.com/8a55192f9b9a25c51c5ed3dc70e77df4>
+
+  4 packages built successfully:
+
+- cjson
+- collectd
+- collectd-data
+- mosquitto
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 135736` at d90ad10b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- collectd
+- collectd-data
+
+  1 package failed to build:
+
+- domoticz <https://gist.github.com/8d2c6eb0a7aa53676188354606a94059>
+
+  2 packages built successfully:
+
+- cjson
+- mosquitto
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
