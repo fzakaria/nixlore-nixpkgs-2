@@ -1,19 +1,74 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Fri, 27 Aug 2021 14:35:48 +0000
-Message-ID: <135789.c907250309@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.libiscsi: fix build
+Date: Fri, 27 Aug 2021 14:40:36 +0000
+Message-ID: <135903.c907253519@nixpkgs.nixlore.dev>
+In-Reply-To: <135903@nixpkgs.nixlore.dev>
+References: <135903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-907250309
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135903#issuecomment-907253519
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've redone the alterations based on my dotfiles version. 
+Result of `nixpkgs-review pr 135903` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Some alterations broke everything.
+  4 packages marked as broken and skipped:
 
-Now both ciscos are launching.
+- aqemu
+- linuxPackages-libre.virtualbox
+- linuxPackages_latest-libre.virtualbox
+- multibootusb
+
+  49 packages built:
+
+- alpine-make-vm-image
+- cloud-init
+- cloud-utils
+- cot (python39Packages.cot)
+- diffoscope
+- gnome.gnome-boxes
+- kvm (qemu_kvm)
+- libguestfs
+- libguestfs-with-appliance
+- libiscsi
+- lima
+- linuxPackages.virtualbox
+- linuxPackages_4_14.virtualbox
+- linuxPackages_4_14_hardened.virtualbox
+- linuxPackages_4_19.virtualbox
+- linuxPackages_4_19_hardened.virtualbox
+- linuxPackages_4_4.virtualbox
+- linuxPackages_4_9.virtualbox
+- linuxPackages_hardened.virtualbox (linuxPackages_5_10_hardened.virtualbox)
+- linuxPackages_5_13.virtualbox
+- linuxPackages_5_4.virtualbox
+- linuxPackages_5_4_hardened.virtualbox
+- linuxPackages_lqx.virtualbox
+- linuxPackages_testing_bcachefs.virtualbox
+- linuxPackages_xanmod.virtualbox
+- linuxPackages_zen.virtualbox
+- ocamlPackages.mirage-bootvar-xen
+- ocamlPackages.mirage-net-xen
+- ocamlPackages.mirage-xen
+- ocamlPackages.netchannel
+- ocamlPackages.ocaml-freestanding
+- open-watcom-bin
+- out-of-tree
+- python38Packages.cot
+- python38Packages.guestfs
+- python39Packages.guestfs
+- qemu
+- qemu-utils
+- qemu_full
+- qemu_test
+- qemu_xen (qemu_xen_4_10)
+- qemu_xen-light (qemu_xen_4_10-light)
+- qtemu
+- solo5
+- vagrant
+- virtualbox
+- virtualboxHardened
+- virtualboxHeadless
+- virtualboxWithExtpack
