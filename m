@@ -1,15 +1,36 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "abdelq" <abdelq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.circular: unbreak; builds fine
-Date: Fri, 27 Aug 2021 07:21:40 +0000
-Message-ID: <135835.c906986369@nixpkgs.nixlore.dev>
-In-Reply-To: <135835@nixpkgs.nixlore.dev>
-References: <135835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] kmod: 27 -> 29
+Date: Fri, 27 Aug 2021 07:27:38 +0000
+Message-ID: <135871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135835#issuecomment-906986369
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135871
+X-GitHub-Login: abdelq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course, I am sorry, I forgot about that.
+###### Motivation for this change
+
+Updating `kmod` to 29. Version 28 introduces `zstd` support and kmod is now built with it. One of the patches was removed, because a similar change is upstream.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135871
+base-commit: 90b46096b2deb749c4d6431c955c180918f92710
