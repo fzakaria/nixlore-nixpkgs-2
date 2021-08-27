@@ -1,17 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.126 -> 0.0.128
-Date: Fri, 27 Aug 2021 12:36:23 +0000
-Message-ID: <135870.r740473444@nixpkgs.nixlore.dev>
-In-Reply-To: <135870@nixpkgs.nixlore.dev>
-References: <135870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vector: 0.15.2 -> 0.16.1
+Date: Fri, 27 Aug 2021 12:36:36 +0000
+Message-ID: <135750.c907170598@nixpkgs.nixlore.dev>
+In-Reply-To: <135750@nixpkgs.nixlore.dev>
+References: <135750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135870#pullrequestreview-740473444
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135750#issuecomment-907170598
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>
+I'm replacing the `#[tokio::test]` with an `#[ignore]`
