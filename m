@@ -1,17 +1,17 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird cannot install any extension
-Date: Thu, 26 Aug 2021 22:02:39 +0000
-Message-ID: <134433.c906772846@nixpkgs.nixlore.dev>
-In-Reply-To: <134433@nixpkgs.nixlore.dev>
-References: <134433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] listadmin: init at 2.73
+Date: Fri, 27 Aug 2021 11:54:41 +0000
+Message-ID: <134534.c907146269@nixpkgs.nixlore.dev>
+In-Reply-To: <134534@nixpkgs.nixlore.dev>
+References: <134534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134433#issuecomment-906772846
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134534#issuecomment-907146269
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok so why thunderbird does not trusts addons.thunderbird.net ?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Well, it does if the thunderbird binary is from www.thunderbird.net. So probably some changes to how things are built.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/580
