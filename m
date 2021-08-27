@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-ls: 0.20.1 -> 0.21.0
-Date: Fri, 27 Aug 2021 12:30:38 +0000
-Message-ID: <135531.merged.1630067438@nixpkgs.nixlore.dev>
-In-Reply-To: <135531@nixpkgs.nixlore.dev>
-References: <135531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.31.5 -> 0.31.6
+Date: Fri, 27 Aug 2021 12:39:44 +0000
+Message-ID: <135550.c907172340@nixpkgs.nixlore.dev>
+In-Reply-To: <135550@nixpkgs.nixlore.dev>
+References: <135550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135550#issuecomment-907172340
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae88f7e368c2b06e7cbd783925618f8540d8c4f1.
+addressed by https://github.com/NixOS/nixpkgs/pull/135675
