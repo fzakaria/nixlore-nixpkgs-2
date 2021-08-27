@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python38Packages.aioprocessing: 1.1.0 -> 2.0.0
-Date: Fri, 27 Aug 2021 03:43:28 +0000
-Message-ID: <133714.merged.1630035808@nixpkgs.nixlore.dev>
-In-Reply-To: <133714@nixpkgs.nixlore.dev>
-References: <133714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.azure-mgmt-loganalytics: 10.0.0 -> 11.0.0
+Date: Fri, 27 Aug 2021 04:18:36 +0000
+Message-ID: <133736.c906913487@nixpkgs.nixlore.dev>
+In-Reply-To: <133736@nixpkgs.nixlore.dev>
+References: <133736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133736#issuecomment-906913487
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 558e5bfa449a724136b3fca02657d3661a6644b7.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 133736` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- azure-cli
+- python38Packages.azure-mgmt-loganalytics
+- python39Packages.azure-mgmt-loganalytics
