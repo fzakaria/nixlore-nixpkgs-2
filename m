@@ -1,36 +1,60 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] xoscope: 2.0 -> 2.3
-Date: Fri, 27 Aug 2021 13:02:32 +0000
-Message-ID: <135906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gtkdatabox: 0.9.3.1 -> 1.0.0
+Date: Fri, 27 Aug 2021 13:02:33 +0000
+Message-ID: <135906.patch.68daf3df1f64@nixpkgs.nixlore.dev>
+In-Reply-To: <135906@nixpkgs.nixlore.dev>
+References: <135906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135906/commits/68daf3df1f64cf91cb823c432e71975b7d006da1
 X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Newer version supports ALSA (2.0 didn't work for me even through `padsp`) and COMEDI properly. Also updated `gtkdatabox` dependency and assigned it to myself since it had been an orphan.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135906
-base-commit: bc2cd8712855d57df39a271d4e2fc32c19a9ad03
+ .../libraries/gtkdatabox/default.nix          | 22 +++++++++++++------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtkdatabox/default.nix b/pkgs/development/libraries/gtkdatabox/default.nix
+index ddab0046b660..547753e88fa6 100644
+--- a/pkgs/development/libraries/gtkdatabox/default.nix
++++ b/pkgs/development/libraries/gtkdatabox/default.nix
+@@ -1,22 +1,30 @@
+-{ lib, stdenv, fetchurl, pkg-config, gtk2 }:
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, gtk3
++, pango
++, cairo
++}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gtkdatabox-0.9.3.1";
++  pname = "gtkdatabox";
++  version = "1.0.0";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/gtkdatabox/${name}.tar.gz";
+-    sha256 = "1rdxnjgh6v3yjqgsfmamyzpfxckzchps4kqvvz88nifmd7ckhjfh";
++    url = "mirror://sourceforge/gtkdatabox/${pname}-${version}.tar.gz";
++    sha256 = "1qykm551bx8j8pfgxs60l2vhpi8lv4r8va69zvn2594lchh71vlb";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  propagatedBuildInputs = [ gtk2 ];
++  propagatedBuildInputs = [ gtk3 pango cairo ];
+ 
+   meta = {
+     description = "GTK widget for displaying large amounts of numerical data";
+-
++    homepage = "https://gtkdatabox.sourceforge.io/";
+     license = lib.licenses.lgpl2;
+-
+     platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ yl3dy ];
+   };
+ }
