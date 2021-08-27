@@ -1,27 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ricochet-refresh: init at 3.0.10
-Date: Tue, 24 Aug 2021 15:39:23 +0000
-Message-ID: <128440.rc694972974@nixpkgs.nixlore.dev>
-In-Reply-To: <128440.rc661050205@nixpkgs.nixlore.dev>
-References: <128440@nixpkgs.nixlore.dev> <128440.rc661050205@nixpkgs.nixlore.dev>
+Subject: Re: tdesktop takes 30s to show the main window with pipewire
+Date: Fri, 27 Aug 2021 13:32:35 +0000
+Message-ID: <128514.c907206200@nixpkgs.nixlore.dev>
+In-Reply-To: <128514@nixpkgs.nixlore.dev>
+References: <128514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128440#discussion_r694972974
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128514#issuecomment-907206200
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/ricochet-refresh/default.nix b/pkgs/applications/networking/instant-messengers/ricochet-refresh/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  # nix by default strips binaries (to save space?) but there is
-> +  # an outstanding issue where this breaks if rpath is set to a longer value
-> +  # using patchelf prior
-> +  # see: https://github.com/NixOS/patchelf/issues/10
-> +  dontStrip = true;
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/blueprint-freespeech/ricochet-refresh/releases/download/v${version}-release/ricochet-refresh-${version}-linux-x86_64.tar.gz";
-
-@pospeselr fixed : )
+is this still a thing? I don't see any notable delay and the pulse emulation in pipewire has come a long way.
