@@ -1,25 +1,22 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] haxe: update, add tests; hxcpp: build static executables
-Date: Fri, 27 Aug 2021 20:10:16 +0000
-Message-ID: <135894.rc697693057@nixpkgs.nixlore.dev>
-In-Reply-To: <135894.patch.a16b87413311@nixpkgs.nixlore.dev>
-References: <135894@nixpkgs.nixlore.dev> <135894.patch.a16b87413311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] WIP: bluespec: unstable-2021.03.29 -> 2021.07
+Date: Fri, 27 Aug 2021 20:10:17 +0000
+Message-ID: <135711.c907449370@nixpkgs.nixlore.dev>
+In-Reply-To: <135711@nixpkgs.nixlore.dev>
+References: <135711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135894#discussion_r697693057
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135711#issuecomment-907449370
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -237,7 +237,8 @@ let
->        })] ++ overlays;
->        crossOverlays = [ (import ./static.nix) ];
->      } // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-> -      crossSystem = {
-> +      ${if stdenv.hostPlatform == stdenv.buildPlatform
-> +        then "localSystem" else "crossSystem"} = {
-
-1. it prevented `${haxe}/nix-support/setup-hook` from running when `pkgsStatic.stdenv` is used
-2. make `pkgsStatic` consistent with `pkgsMusl` and `pkgsi686Linux`.
+By the way, `nix-shell` does work just fine if you want to hack on Bluespec locally. This will greatly increase your turnaround time:
+```
+$ cd $HOME/src/bsc
+$ nix-shell '<nixpkgs>' -A bluespec
+[nix-shell:~/src/bsc]$ patchPhase && eval "$preBuild"
+[nix-shell:~/src/bsc]$ buildPhase # do this as needed
+```
+You'll need to be careful of the modified files from `patchPhase`, but otherwise this should let you iterate much faster. Then you could generate `.patch` files for usage in `default.nix`, for example. This is how I often do it.
