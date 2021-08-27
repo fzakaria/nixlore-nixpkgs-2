@@ -1,15 +1,15 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Kernels 2021-08-26
-Date: Fri, 27 Aug 2021 16:24:09 +0000
-Message-ID: <135844.merged.1630081449@nixpkgs.nixlore.dev>
-In-Reply-To: <135844@nixpkgs.nixlore.dev>
-References: <135844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-hardened: Fix update script
+Date: Fri, 27 Aug 2021 16:24:49 +0000
+Message-ID: <135824.merged.1630081489@nixpkgs.nixlore.dev>
+In-Reply-To: <135824@nixpkgs.nixlore.dev>
+References: <135824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135824
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d8a8abb33a5872c009246f86e3d8cbbdd8a9801.
+Merged into master as d90b2fc264e4238eac6b8f2fe1e62c9f0759445e.
