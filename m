@@ -1,70 +1,19 @@
-From: "figsoda" <figsoda@pm.me>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inferno: init at 0.10.6
-Date: Fri, 27 Aug 2021 14:17:02 +0000
-Message-ID: <135913.patch.d8724fd56acf@nixpkgs.nixlore.dev>
-In-Reply-To: <135913@nixpkgs.nixlore.dev>
-References: <135913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-capacity: 0.6.0 -> 0.6.1
+Date: Fri, 27 Aug 2021 14:20:09 +0000
+Message-ID: <135869.r740576449@nixpkgs.nixlore.dev>
+In-Reply-To: <135869@nixpkgs.nixlore.dev>
+References: <135869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135913/commits/d8724fd56acffcf70c39c3de5a8c7e2c530b7408
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135869#pullrequestreview-740576449
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/inferno/default.nix | 31 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/tools/inferno/default.nix
+Approved.
 
-diff --git a/pkgs/development/tools/inferno/default.nix b/pkgs/development/tools/inferno/default.nix
-new file mode 100644
-index 000000000000..ce12a72dc979
---- /dev/null
-+++ b/pkgs/development/tools/inferno/default.nix
-@@ -0,0 +1,31 @@
-+{ fetchCrate, lib, rustPlatform }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "inferno";
-+  version = "0.10.6";
-+
-+  # github version doesn't have a Cargo.lock
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "1pn3ask36mv8byd62xhm8bjv59k12i1s533jgb5syml64w1cnn12";
-+  };
-+
-+  cargoSha256 = "0w5w9pyv34x0iy9knr79491kb9bgbcagh6251pq72mv4pvx0axip";
-+
-+  # these tests depend on a patched version of flamegraph which is included in
-+  # the github repository as a submodule, but absent from the crates version
-+  checkFlags = [
-+    "--skip=collapse::dtrace::tests::test_collapse_multi_dtrace"
-+    "--skip=collapse::dtrace::tests::test_collapse_multi_dtrace_simple"
-+    "--skip=collapse::perf::tests::test_collapse_multi_perf"
-+    "--skip=collapse::perf::tests::test_collapse_multi_perf_simple"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A port of parts of the flamegraph toolkit to Rust";
-+    homepage = "https://github.com/jonhoo/inferno";
-+    changelog = "https://github.com/jonhoo/inferno/blob/v${version}/CHANGELOG.md";
-+    license = licenses.cddl;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fe141fb6b49c..3b41e1379ad3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6082,6 +6082,8 @@ with pkgs;
- 
-   inetutils = callPackage ../tools/networking/inetutils { };
- 
-+  inferno = callPackage ../development/tools/inferno { };
-+
-   inform6 = callPackage ../development/compilers/inform6 { };
- 
-   inform7 = callPackage ../development/compilers/inform7 { };
+LGTM, thanks bot :)
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
