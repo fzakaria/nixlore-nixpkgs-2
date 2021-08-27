@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stm32flash: 0.5 -> 0.6
-Date: Fri, 27 Aug 2021 22:19:42 +0000
-Message-ID: <135967.patch.6642509bac4c@nixpkgs.nixlore.dev>
-In-Reply-To: <135967@nixpkgs.nixlore.dev>
-References: <135967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.8.1 -> 1.8.2
+Date: Fri, 27 Aug 2021 22:20:04 +0000
+Message-ID: <135964.merged.1630102804@nixpkgs.nixlore.dev>
+In-Reply-To: <135964@nixpkgs.nixlore.dev>
+References: <135964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135967/commits/6642509bac4ca9d85f9c6a9fe0f41379e2dbc24b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135964
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/embedded/stm32/stm32flash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/embedded/stm32/stm32flash/default.nix b/pkgs/development/embedded/stm32/stm32flash/default.nix
-index bc33d417f885..52b301154993 100644
---- a/pkgs/development/embedded/stm32/stm32flash/default.nix
-+++ b/pkgs/development/embedded/stm32/stm32flash/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stm32flash";
--  version = "0.5";
-+  version = "0.6";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "01p396daqw3zh6nijffbfbwyqza33bi2k4q3m5yjzs02xwi99alp";
-+    sha256 = "sha256-7ptA1NPlzSi5k+CK4qLDxVm2vqhzDNfh1Acn3tsd2gk=";
-   };
- 
-   buildFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+Merged into master as d503f6ea20368691b7e44fec521b901badac3130.
