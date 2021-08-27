@@ -1,19 +1,19 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux_testing: 5.13-rc6 -> 5.14-rc1
-Date: Thu, 26 Aug 2021 18:53:12 +0000
-Message-ID: <130572.c906660029@nixpkgs.nixlore.dev>
+Date: Fri, 27 Aug 2021 07:06:03 +0000
+Message-ID: <130572.r740203975@nixpkgs.nixlore.dev>
 In-Reply-To: <130572@nixpkgs.nixlore.dev>
 References: <130572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130572#issuecomment-906660029
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130572#pullrequestreview-740203975
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied the suggestion and squashed, thanks!
+Approved.
 
-> though this PR could potentially hit nixpkgs much sooner
+Runs smooth for me 👍🏻 Thanks.
 
-I still have hope..!
+Reviewed-by: ymatsiuk <ymatsiuk@users.noreply.github.com>
