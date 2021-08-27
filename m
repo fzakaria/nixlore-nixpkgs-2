@@ -1,27 +1,19 @@
 From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yarn-bash-completion: init at 0.17.0
-Date: Fri, 27 Aug 2021 14:20:47 +0000
-Message-ID: <133721.rc697480984@nixpkgs.nixlore.dev>
-In-Reply-To: <133721.rc693347993@nixpkgs.nixlore.dev>
-References: <133721@nixpkgs.nixlore.dev> <133721.rc693347993@nixpkgs.nixlore.dev>
+Date: Fri, 27 Aug 2021 14:23:22 +0000
+Message-ID: <133721.c907242160@nixpkgs.nixlore.dev>
+In-Reply-To: <133721@nixpkgs.nixlore.dev>
+References: <133721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133721#discussion_r697480984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133721#issuecomment-907242160
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/yarn-completion/default.nix b/pkgs/shells/bash/yarn-completion/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +, installShellFiles
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "yarn-bash-completion";
-> +  version = "0.17.0";
-> +
-> +  src = fetchurl {
+Result of `nixpkgs-review pr 133721` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-fixed
+  1 package built:
+
+- yarn-bash-completion
