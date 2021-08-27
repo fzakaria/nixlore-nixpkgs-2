@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-resumable-media: 1.3.3 -> 2.0.0
-Date: Fri, 27 Aug 2021 01:20:18 +0000
-Message-ID: <135141.closed.1630027218@nixpkgs.nixlore.dev>
-In-Reply-To: <135141@nixpkgs.nixlore.dev>
-References: <135141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.poetry: 1.1.7 -> 1.1.8
+Date: Fri, 27 Aug 2021 01:21:51 +0000
+Message-ID: <135502.c906850264@nixpkgs.nixlore.dev>
+In-Reply-To: <135502@nixpkgs.nixlore.dev>
+References: <135502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135141
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135502#issuecomment-906850264
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@SuperSandro2000 `nix-build -A python38Packages.pylint` builds without issue for me on macOS and NixOS. Where do you get or see this failure?
