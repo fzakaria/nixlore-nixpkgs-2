@@ -1,15 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.queuelib: 1.6.1 -> 1.6.2
-Date: Fri, 27 Aug 2021 16:26:29 +0000
-Message-ID: <135883.c907323865@nixpkgs.nixlore.dev>
-In-Reply-To: <135883@nixpkgs.nixlore.dev>
-References: <135883@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] [Backport release-21.05] Kernels 2021-08-26
+Date: Fri, 27 Aug 2021 16:28:45 +0000
+Message-ID: <135933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135883#issuecomment-907323865
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135933
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-included in #135832
+Bot-based backport to `release-21.05`, triggered by a label in #135844.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135933
+base-commit: 74d017edb6717ad76d38edc02ad3210d4ad66b96
