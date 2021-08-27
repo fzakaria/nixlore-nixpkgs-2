@@ -1,37 +1,37 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] chia: 1.2.3 -> 1.2.6
-Date: Fri, 27 Aug 2021 09:48:54 +0000
-Message-ID: <135892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pythonPackages.chiavdf: 1.0.2 -> 1.0.3
+Date: Fri, 27 Aug 2021 09:48:55 +0000
+Message-ID: <135892.patch.c54eb6492aba@nixpkgs.nixlore.dev>
+In-Reply-To: <135892@nixpkgs.nixlore.dev>
+References: <135892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135892/commits/c54eb6492aba0a04b5075259e236d32095e1f687
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/Chia-Network/chia-blockchain/releases/tag/1.2.4
-https://github.com/Chia-Network/chia-blockchain/releases/tag/1.2.5
-https://github.com/Chia-Network/chia-blockchain/releases/tag/1.2.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135892
-base-commit: ded7b6cb1bf3d6d03328b3f592069f2c4956a97f
+ pkgs/development/python-modules/chiavdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/chiavdf/default.nix b/pkgs/development/python-modules/chiavdf/default.nix
+index 1b32a1d5f7cc..012a4055a01c 100644
+--- a/pkgs/development/python-modules/chiavdf/default.nix
++++ b/pkgs/development/python-modules/chiavdf/default.nix
+@@ -14,12 +14,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "chiavdf";
+-  version = "1.0.2";
++  version = "1.0.3";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-YSG4Aj9gd72NOgDSYU0kPn/nZz9Pza9FE9WoG/H4PWw=";
++    hash = "sha256-XbmK7ZJnUy3Zg9XWt0t/Qb2k5qIlu4vIbxdDFYFjFPI=";
+   };
+ 
+   patches = [
