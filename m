@@ -1,527 +1,217 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shepherd: init at 1.14.1
-Date: Fri, 27 Aug 2021 06:16:17 +0000
-Message-ID: <135833.c906954343@nixpkgs.nixlore.dev>
-In-Reply-To: <135833@nixpkgs.nixlore.dev>
-References: <135833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bleach: 4.0.0 -> 4.1.0
+Date: Fri, 27 Aug 2021 06:30:15 +0000
+Message-ID: <135771.c906959809@nixpkgs.nixlore.dev>
+In-Reply-To: <135771@nixpkgs.nixlore.dev>
+References: <135771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135833#issuecomment-906954343
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135771#issuecomment-906959809
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135833` at 3bce5c2f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- mirakurun <https://gist.github.com/2ac7dc8d063d4071ddc00a9a45e09da4>
-
-  2 packages skipped due to time constraints:
-
-- lumo
-- timedoctor
-
-  29 packages built successfully:
-
-- balanceofsatoshis
-- castnow
-- create-cycle-app
-- deltachat-desktop
-- epgstation
-- fast-cli
-- flexoptix-app
-- gtop
-- hyperspace-cli
-- joplin
-- lessc
-- netlify-cli
-- parity-ui
-- pm2
-- postcss-cli
-- redoc-cli
-- shepherd
-- slack
-- styx
-- teams
-- teleprompter
-- thelounge
-- vimPlugins.coc-explorer
-- vimPlugins.coc-metals
-- vimPlugins.coc-prettier
-- vimPlugins.coc-stylelint
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.vadimcn.vscode-lldb
-- zx
-
-  28 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall`.
-
-Near pkgs/development/node-packages/node-env.nix:417:7:
-```
-    |
-417 |       installPhase = ''
-    |       ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:71009:5:
-```
-      |
-71009 |     version = "10.9.2";
-      |     ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:72813:5:
-```
-      |
-72813 |     version = "0.6.0";
-      |     ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/node-packages/node-env.nix:451:7:
-```
-    |
-451 |       meta = {
-    |       ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:85873:5:
-```
-      |
-85873 |     version = "3.0.1";
-      |     ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:124442:5:
-```
-       |
-124442 |     version = "3.1.0";
-       |     ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-nodePackages.node-gyp-build is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/node-packages/node-env.nix:402:7:
-```
-    |
-402 |       buildInputs = [ tarWrapper python nodejs ]
-    |       ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:93361:5:
-```
-      |
-93361 |     version = "2.3.2";
-      |     ^
-```
-- warning: unused-argument
-
-Unused argument: `stdenv`.
-Near pkgs/development/node-packages/node-packages.nix:3:46:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                                              ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:100692:5:
-```
-       |
-100692 |     version = "6.7.6";
-       |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:91024:5:
-```
-      |
-91024 |     version = "1.1.1";
-      |     ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:78378:5:
-```
-      |
-78378 |     version = "5.0.0";
-      |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/development/node-packages/node-env.nix:410:14:
-```
-    |
-410 |       inherit dontNpmInstall preRebuild unpackPhase buildPhase;
-    |              ^
-```
-- warning: unused-argument
-
-Unused argument: `lib`.
-Near pkgs/development/node-packages/node-packages.nix:3:54:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                                                      ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-nodePackages.node-pre-gyp is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/node-packages/node-env.nix:402:7:
-```
-    |
-402 |       buildInputs = [ tarWrapper python nodejs ]
-    |       ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:107606:5:
-```
-       |
-107606 |     version = "8.3.1";
-       |     ^
-```
-- warning: unused-argument
-
-Unused argument: `nix-gitignore`.
-Near pkgs/development/node-packages/node-packages.nix:3:31:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                               ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:97287:5:
-```
-      |
-97287 |     version = "4.1.1";
-      |     ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/node-packages/node-env.nix:402:7:
-```
-    |
-402 |       buildInputs = [ tarWrapper python nodejs ]
-    |       ^
-```
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/development/node-packages/node-env.nix:451:7:
-```
-    |
-451 |       meta = {
-    |       ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:117831:5:
-```
-       |
-117831 |     version = "4.2.0";
-       |     ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:100015:5:
-```
-       |
-100015 |     version = "3.9.0-beta.2";
-       |     ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:110473:5:
-```
-       |
-110473 |     version = "0.12.3";
-       |     ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:107305:5:
-```
-       |
-107305 |     version = "5.1.1";
-       |     ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:68669:5:
-```
-      |
-68669 |     version = "1.14.1";
-      |     ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       name = "${name}-${version}";
-    |       ^
-```
-Near pkgs/development/node-packages/node-packages.nix:68160:5:
-```
-      |
-68160 |     version = "2.0.0";
-      |     ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 135833` at 3bce5c2f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- joplin <https://gist.github.com/769e1603d9d975a7626b61e140208ec1>
-- mirakurun <https://gist.github.com/fcbc833c09fbc77b3b331baef6d90ad8>
-
-  1 package skipped due to time constraints:
-
-- lumo
-
-  25 packages built successfully:
-
-- balanceofsatoshis
-- castnow
-- create-cycle-app
-- deltachat-desktop
-- epgstation
-- fast-cli
-- gtop
-- hyperspace-cli
-- lessc
-- netlify-cli
-- parity-ui
-- pm2
-- postcss-cli
-- redoc-cli
-- shepherd
-- styx
-- teleprompter
-- thelounge
-- vimPlugins.coc-explorer
-- vimPlugins.coc-metals
-- vimPlugins.coc-prettier
-- vimPlugins.coc-stylelint
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.vadimcn.vscode-lldb
-- zx
-
-  5 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: unused-argument
-
-Unused argument: `lib`.
-Near pkgs/development/node-packages/node-packages.nix:3:54:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                                                      ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: unused-argument
-
-Unused argument: `nix-gitignore`.
-Near pkgs/development/node-packages/node-packages.nix:3:31:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                               ^
-```
-- warning: unused-argument
-
-Unused argument: `stdenv`.
-Near pkgs/development/node-packages/node-packages.nix:3:46:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                                              ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 135771` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- python38Packages.skein
+- python39Packages.skein
+
+  15 packages failed to build and already failed to build on hydra master:
+
+- apache-airflow: log was empty
+- cq-editor: log was empty
+- python38Packages.apache-airflow: log was empty
+- python38Packages.ipydatawidgets: log was empty
+- python38Packages.jupyterlab-git: log was empty
+- python38Packages.nbdime: log was empty
+- python38Packages.robotframework-tools: log was empty
+- python38Packages.toggl-cli: log was empty
+- python39Packages.apache-airflow: log was empty
+- python39Packages.ipydatawidgets: log was empty
+- python39Packages.jupyterlab-git: log was empty
+- python39Packages.nbdime: log was empty
+- python39Packages.robotframework-tools: log was empty
+- python39Packages.toggl-cli: log was empty
+- zerobin: log was empty
+
+  1 package failed to build and are new build failure:
+
+- home-assistant: log was empty
+
+170 packages built:
+
+- banking
+- check_systemd
+- evdevremapkeys
+- ihaskell
+- isso
+- jupyter
+- keepkey_agent (python39Packages.keepkey_agent)
+- ledger_agent (python39Packages.ledger_agent)
+- luigi
+- mailman-web (python39Packages.mailman-web)
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- mnemosyne
+- onlykey-agent
+- opsdroid
+- python38Packages.Nikola
+- python38Packages.Pweave
+- python38Packages.ansible-kernel
+- python38Packages.ansible-runner
+- python38Packages.batchspawner
+- python38Packages.bleach
+- python38Packages.cufflinks
+- python38Packages.datashader
+- python38Packages.dockerspawner
+- python38Packages.fints
+- python38Packages.gtts
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.intake
+- python38Packages.ipympl
+- python38Packages.ipyvue
+- python38Packages.ipyvuetify
+- python38Packages.ipywidgets
+- python38Packages.jupyter
+- python38Packages.jupyter-sphinx
+- python38Packages.jupyter_server
+- python38Packages.jupyterhub
+- python38Packages.jupyterhub-ldapauthenticator
+- python38Packages.jupyterhub-systemdspawner
+- python38Packages.jupyterhub-tmpauthenticator
+- python38Packages.jupyterlab
+- python38Packages.jupyterlab_launcher
+- python38Packages.jupyterlab_server
+- python38Packages.jupytext
+- python38Packages.keepkey_agent
+- python38Packages.kmapper
+- python38Packages.ledger_agent
+- python38Packages.libagent
+- python38Packages.lightparam
+- python38Packages.livelossplot
+- python38Packages.mailman-web
+- python38Packages.modeled
+- python38Packages.moretools
+- python38Packages.nagiosplugin
+- python38Packages.nbclassic
+- python38Packages.nbclient
+- python38Packages.nbconflux
+- python38Packages.nbconvert
+- python38Packages.nbsmoke
+- python38Packages.nbsphinx
+- python38Packages.ndjson
+- python38Packages.nix-kernel
+- python38Packages.notebook
+- python38Packages.notedown
+- python38Packages.oauthenticator
+- python38Packages.papermill
+- python38Packages.phik
+- python38Packages.postorius
+- python38Packages.pypiserver
+- python38Packages.python-daemon
+- python38Packages.qiskit
+- python38Packages.qiskit-aer
+- python38Packages.qiskit-aqua
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.qiskit-ignis
+- python38Packages.qiskit-terra
+- python38Packages.readme
+- python38Packages.readme_renderer
+- python38Packages.restview
+- python38Packages.salmon-mail
+- python38Packages.scikit-tda
+- python38Packages.spyder
+- python38Packages.stytra
+- python38Packages.trezor_agent
+- python38Packages.twine
+- python38Packages.vega
+- python38Packages.widgetsnbextension
+- python38Packages.zetup
+- python39Packages.Nikola
+- python39Packages.Pweave
+- python39Packages.ansible-kernel
+- python39Packages.ansible-runner
+- python39Packages.batchspawner
+- python39Packages.bleach
+- python39Packages.cufflinks
+- python39Packages.datashader
+- python39Packages.dockerspawner
+- python39Packages.fints
+- python39Packages.gtts
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.intake
+- python39Packages.ipympl
+- python39Packages.ipyvue
+- python39Packages.ipyvuetify
+- python39Packages.ipywidgets
+- python39Packages.jupyter
+- python39Packages.jupyter-sphinx
+- python39Packages.jupyter_server
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab_launcher
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.kmapper
+- python39Packages.libagent
+- python39Packages.lightparam
+- python39Packages.livelossplot
+- python39Packages.modeled
+- python39Packages.moretools
+- python39Packages.nagiosplugin
+- python39Packages.nbclassic
+- python39Packages.nbclient
+- python39Packages.nbconflux
+- python39Packages.nbconvert
+- python39Packages.nbsmoke
+- python39Packages.nbsphinx
+- python39Packages.ndjson
+- python39Packages.nix-kernel
+- python39Packages.notebook
+- python39Packages.notedown
+- python39Packages.oauthenticator
+- python39Packages.papermill
+- python39Packages.phik
+- python39Packages.postorius
+- python39Packages.pypiserver
+- python39Packages.python-daemon
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-aqua
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-terra
+- python39Packages.readme
+- python39Packages.readme_renderer
+- python39Packages.restview
+- python39Packages.salmon-mail
+- python39Packages.scikit-tda
+- python39Packages.stytra
+- trezor_agent (python39Packages.trezor_agent)
+- twine (python39Packages.twine)
+- python39Packages.vega
+- python39Packages.widgetsnbextension
+- python39Packages.zetup
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- sublime-music
+- wlc
