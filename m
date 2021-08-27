@@ -1,27 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnping: init at 2021-04-04
-Date: Fri, 27 Aug 2021 05:40:35 +0000
-Message-ID: <135026.rc697166305@nixpkgs.nixlore.dev>
-In-Reply-To: <135026.rc696203543@nixpkgs.nixlore.dev>
-References: <135026@nixpkgs.nixlore.dev> <135026.rc696203543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add OCaml packages
+Date: Fri, 27 Aug 2021 07:05:25 +0000
+Message-ID: <134657.c906977113@nixpkgs.nixlore.dev>
+In-Reply-To: <134657@nixpkgs.nixlore.dev>
+References: <134657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135026#discussion_r697166305
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134657#issuecomment-906977113
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/cnping/default.nix b/pkgs/tools/networking/cnping/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    cp cnping $out/bin/cnping
-> +    cp cnping.1 $out/share/man/man1/cnping.1
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Minimal Graphical IPV4 Ping Tool";
-> +    homepage = "https://github.com/cntools/cnping";
-> +    license = licenses.mit; # dual licensed, MIT-x11 & BSD-3-Clause
-
-Done, thanks
+The last commit is a bit noisy: it features changes that belong to the previous commits in this PR.
