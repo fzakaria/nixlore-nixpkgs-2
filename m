@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soupault: init at 3.1.0
-Date: Fri, 27 Aug 2021 05:43:09 +0000
-Message-ID: <134306.merged.1630042989@nixpkgs.nixlore.dev>
-In-Reply-To: <134306@nixpkgs.nixlore.dev>
-References: <134306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SPAdes: 3.15.2 -> 3.15.3
+Date: Fri, 27 Aug 2021 06:52:10 +0000
+Message-ID: <134133.r740194590@nixpkgs.nixlore.dev>
+In-Reply-To: <134133@nixpkgs.nixlore.dev>
+References: <134133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134306
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134133#pullrequestreview-740194590
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 755b77f858a81a5e6c7250a5ac3f18c6c68a6dbe.
+Approved.
+
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>
