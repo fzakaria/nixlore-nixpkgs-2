@@ -1,20 +1,44 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xoscope: 2.0 -> 2.3
-Date: Fri, 27 Aug 2021 13:10:43 +0000
-Message-ID: <135906.c907191620@nixpkgs.nixlore.dev>
-In-Reply-To: <135906@nixpkgs.nixlore.dev>
-References: <135906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-loves-dafny: init at 2018-09-25
+Date: Fri, 27 Aug 2021 13:15:13 +0000
+Message-ID: <135641.c907194710@nixpkgs.nixlore.dev>
+In-Reply-To: <135641@nixpkgs.nixlore.dev>
+References: <135641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135906#issuecomment-907191620
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135641#issuecomment-907194710
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135906` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 135641` at 18f22d8d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  3 packages built successfully:
 
-- gtkdatabox
-- xoscope
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.vim-loves-dafny
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
