@@ -1,15 +1,28 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squeezelite: 1.9.6.1196 -> 1.9.8.1344
-Date: Fri, 13 Aug 2021 22:55:55 +0000
-Message-ID: <112517.c898758846@nixpkgs.nixlore.dev>
-In-Reply-To: <112517@nixpkgs.nixlore.dev>
-References: <112517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: add support for debuginfod
+Date: Fri, 27 Aug 2021 02:27:52 +0000
+Message-ID: <112455.rc697107945@nixpkgs.nixlore.dev>
+In-Reply-To: <112455.patch.581cff21364a@nixpkgs.nixlore.dev>
+References: <112455@nixpkgs.nixlore.dev> <112455.patch.581cff21364a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112517#issuecomment-898758846
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112455#discussion_r697107945
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+> @@ -48,7 +49,8 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ ncurses readline gmp mpfr expat libipt zlib guile ]
+>      ++ lib.optional pythonSupport python3
+> -    ++ lib.optional doCheck dejagnu;
+> +    ++ lib.optional doCheck dejagnu
+> +    ++ lib.optional debuginfodSupport (elfutils.override { debuginfodSupport = true; });
+
+```suggestion
+    ++ lib.optional debuginfodSupport (elfutils.override { enableDebuginfod = true; });
+```
+
+maybe consider naming gdb's option `enableDebuginfod` as well for consistency
