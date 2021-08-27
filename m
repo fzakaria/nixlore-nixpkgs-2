@@ -1,31 +1,19 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mu: add chvp as maintainer
-Date: Fri, 27 Aug 2021 07:47:33 +0000
-Message-ID: <135872.patch.e4591b391783@nixpkgs.nixlore.dev>
-In-Reply-To: <135872@nixpkgs.nixlore.dev>
-References: <135872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttyper: init at 0.2.5
+Date: Fri, 27 Aug 2021 07:51:21 +0000
+Message-ID: <135715.c907003040@nixpkgs.nixlore.dev>
+In-Reply-To: <135715@nixpkgs.nixlore.dev>
+References: <135715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135872/commits/e4591b39178324c7881239904bb45b99ee3536c2
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135715#issuecomment-907003040
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 135715` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
-index fe1e8e7da736..db8f9bdb9d1a 100644
---- a/pkgs/tools/networking/mu/default.nix
-+++ b/pkgs/tools/networking/mu/default.nix
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     homepage = "https://www.djcbsoftware.nl/code/mu/";
-     changelog = "https://github.com/djcb/mu/releases/tag/${version}";
--    maintainers = with maintainers; [ antono peterhoeg ];
-+    maintainers = with maintainers; [ antono chvp peterhoeg ];
-     platforms = platforms.mesaPlatforms;
-   };
- }
+  1 package built:
+
+- ttyper
