@@ -1,23 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python Package set updates
-Date: Fri, 27 Aug 2021 02:11:36 +0000
-Message-ID: <135832.rc697102501@nixpkgs.nixlore.dev>
-In-Reply-To: <135832.rc696998198@nixpkgs.nixlore.dev>
-References: <135832@nixpkgs.nixlore.dev> <135832.rc696998198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang_11: Fix RISC-V builds for compiler-rt.
+Date: Fri, 27 Aug 2021 02:13:42 +0000
+Message-ID: <135718.r740084974@nixpkgs.nixlore.dev>
+In-Reply-To: <135718@nixpkgs.nixlore.dev>
+References: <135718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832#discussion_r697102501
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135718#pullrequestreview-740084974
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/slackclient/default.nix b/pkgs/development/python-modules/slackclient/default.nix
-> @@ -19,15 +19,15 @@
->  
->  buildPythonPackage rec {
->    pname = "slackclient";
-> -  version = "2.9.3";
-> +  version = "3.10.1";
+Approved.
 
-Dropped the slackclient update.
+Looks good, thanks!
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
