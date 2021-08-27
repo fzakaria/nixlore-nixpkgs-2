@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-resource: 18.0.0 -> 19.0.0
-Date: Fri, 27 Aug 2021 04:23:12 +0000
-Message-ID: <133740.merged.1630038192@nixpkgs.nixlore.dev>
-In-Reply-To: <133740@nixpkgs.nixlore.dev>
-References: <133740@nixpkgs.nixlore.dev>
+Subject: Re: unable to install jdk in nixos/nix docker, selector 'jdk*' matches not derivations
+Date: Fri, 27 Aug 2021 06:45:53 +0000
+Message-ID: <133786.c906966404@nixpkgs.nixlore.dev>
+In-Reply-To: <133786@nixpkgs.nixlore.dev>
+References: <133786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133740
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133786#issuecomment-906966404
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70a7b3a29de059becd4a74f43633d811a4768221.
+You can also use `nix-env --install openjdk`.
