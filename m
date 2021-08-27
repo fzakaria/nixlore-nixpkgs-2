@@ -1,17 +1,25 @@
-From: "benshaw" <benshaw@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn3: init at 13_beta
-Date: Sun, 22 Aug 2021 17:14:12 +0000
-Message-ID: <120352.c903300918@nixpkgs.nixlore.dev>
-In-Reply-To: <120352@nixpkgs.nixlore.dev>
-References: <120352@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: dont set headers in static web-app nix file or make them replaceable
+Date: Fri, 27 Aug 2021 18:04:42 +0000
+Message-ID: <120223.c907378934@nixpkgs.nixlore.dev>
+In-Reply-To: <120223@nixpkgs.nixlore.dev>
+References: <120223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120352#issuecomment-903300918
-X-GitHub-Login: benshaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120223#issuecomment-907378934
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This works for me, after creating the necessary user and group and adding it to dbus.packages.
+Perhaps we can set headers in an RFC42-style way such as:
 
-@agarden can you link the config you used for setting this up ?
+``` nix
+{
+  headers = {
+    "Referrer-Policy" = "no-referrer";
+  };
+}
+```
+
+This would be an addition that should be in the `nginx`-module itself though. Unfortunately I already have way too much other todos right now, so I don't really want to start another (IMHO) non-trivial task here, so feel free to take over @nivadis @aanderse :)
