@@ -1,39 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tempo: 1.0.1 -> 1.1.0
-Date: Fri, 27 Aug 2021 14:29:09 +0000
-Message-ID: <135918.patch.477dc156477e@nixpkgs.nixlore.dev>
-In-Reply-To: <135918@nixpkgs.nixlore.dev>
-References: <135918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.circular: unbreak; builds fine
+Date: Fri, 27 Aug 2021 14:34:46 +0000
+Message-ID: <135835.c907249647@nixpkgs.nixlore.dev>
+In-Reply-To: <135835@nixpkgs.nixlore.dev>
+References: <135835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135918/commits/477dc156477ef10650ca3a5a5e41be61ade6e3f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135835#issuecomment-907249647
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tracing/tempo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks!
 
-diff --git a/pkgs/servers/tracing/tempo/default.nix b/pkgs/servers/tracing/tempo/default.nix
-index b22e8c29b9ab..3380a0e99d12 100644
---- a/pkgs/servers/tracing/tempo/default.nix
-+++ b/pkgs/servers/tracing/tempo/default.nix
-@@ -1,14 +1,14 @@
- { lib, buildGoModule, fetchFromGitHub }:
- 
- buildGoModule rec {
--  version = "1.0.1";
-+  version = "1.1.0";
-   pname = "tempo";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "tempo";
--    sha256 = "sha256-4QrCoz4taNXV13g+Pi0j7pTWy0hLY/qAdTOIMMuDWIA=";
-+    sha256 = "sha256-qKsgcc62HTwl7Usmp8zk4vKDo4XEJnwL+A3hoLhgBkk=";
-   };
- 
-   vendorSha256 = null;
+On Fri, 27 Aug 2021, 5:42 pm Dennis Gosnell, ***@***.***>
+wrote:
+
+> Thanks, builds for me!
+>
+> —
+> You are receiving this because your review was requested.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/135835#issuecomment-907071510>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAGRJXCMBRM6KC3BXKSRZLDT65MXFANCNFSM5C4IFEYA>
+> .
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>.
+>
+>
