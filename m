@@ -1,15 +1,15 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: fix JACK output
-Date: Fri, 27 Aug 2021 19:17:33 +0000
-Message-ID: <135740.merged.1630091853@nixpkgs.nixlore.dev>
-In-Reply-To: <135740@nixpkgs.nixlore.dev>
-References: <135740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.scikit-hep-testdata: 0.4.6 -> 0.4.7
+Date: Fri, 27 Aug 2021 19:21:00 +0000
+Message-ID: <135920.merged.1630092060@nixpkgs.nixlore.dev>
+In-Reply-To: <135920@nixpkgs.nixlore.dev>
+References: <135920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135740
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135920
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8ec48a4c7d330ce57b5d0de3ad23876aa16369e.
+Merged into master as 73164006951cea087c822e02760d9a1473216110.
