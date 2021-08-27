@@ -1,40 +1,29 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_lqx: 5.13.9 -> 5.13.15
-Date: Fri, 27 Aug 2021 17:58:25 +0000
-Message-ID: <135939.patch.2938a58f2d3a@nixpkgs.nixlore.dev>
-In-Reply-To: <135939@nixpkgs.nixlore.dev>
-References: <135939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Urgent] [Backport release-21.05] go-ethereum: 1.10.6 -> 1.10.8
+Date: Fri, 27 Aug 2021 17:59:04 +0000
+Message-ID: <135940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135939/commits/2938a58f2d3a9946772c56b1927aea04759b16d2
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135940
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-lqx.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://www.coindesk.com/tech/2021/08/27/ethereum-faces-chain-split-as-node-operators-fail-to-update-geth-hotfix/
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-lqx.nix b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-index dae6072aa780..118f0e632e65 100644
---- a/pkgs/os-specific/linux/kernel/linux-lqx.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-@@ -1,7 +1,7 @@
- { lib, fetchFromGitHub, buildLinux, linux_zen, ... } @ args:
- 
- let
--  version = "5.13.9";
-+  version = "5.13.15";
-   suffix = "lqx1";
- in
- 
-@@ -14,7 +14,7 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${version}-${suffix}";
--    sha256 = "sha256-aAnwPw1qoGhUdWN/uaQa+5bi0DFZB/wDfNow7FgMMFE=";
-+    sha256 = "sha256-YDdBOB49NkX2V+lA7JeKRXfpo81/MSoLDOsPjphhBJA=";
-   };
- 
-   extraMeta = {
+Backport of:
+https://github.com/NixOS/nixpkgs/pull/127060
+https://github.com/NixOS/nixpkgs/pull/133745
+https://github.com/NixOS/nixpkgs/pull/135065
+https://github.com/NixOS/nixpkgs/pull/135629
+
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135940
+base-commit: 74d017edb6717ad76d38edc02ad3210d4ad66b96
