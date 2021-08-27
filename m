@@ -1,40 +1,60 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.14.0 -> 5.15.0
-Date: Fri, 27 Aug 2021 13:46:19 +0000
-Message-ID: <135910.patch.b49afb3fe609@nixpkgs.nixlore.dev>
-In-Reply-To: <135910@nixpkgs.nixlore.dev>
-References: <135910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foot: 1.8.2 -> 1.9.0
+Date: Fri, 27 Aug 2021 13:59:09 +0000
+Message-ID: <135911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135910/commits/b49afb3fe6096f6b2047dba6730c6f6b6d4c3473
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135911
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://codeberg.org/dnkl/foot/releases/tag/1.9.0
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 3f4ba56f5ded..b73b87fc897f 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -25,7 +25,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.14.0"; # Please backport all updates to the stable channel.
-+  version = "5.15.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "0rb7ixha07v0l3bm9jbgnlf78l9hhjc9acyd1aji9l4fpq3azbq1";
-+    sha256 = "0cbz2l31cg87n6qlbvwdjy92q9qgmmkrsvaj37cc34ajh7asd833";
-   };
- 
-   nativeBuildInputs = [
+Main change requiring intervention from our side is the new alternative
+terminfo install location used by foot in order to coexist with ncurses'
+install location.
+
+We want to keep using the normal terminfo install location:
+
+* ncurses and foot have separate store paths so there won't be an
+  actual conflict
+
+* buildEnv etc. can deal with file conflicts when building the
+  system path
+
+Since foot now sets the TERMINFO environment variable to its terminfo
+directory, we can stop installing foot's terminfo globally always (via
+propagated-user-env-package) instead `foot.terminfo` now only needs to
+be installed on remote systems were you want to have the proper terminfo
+for foot.
+
+We'll need to see if this works reliably in the future. NixOS sets
+TERMINFO_DIRS, so there may be packages that have been patched to
+respect that, but not TERMINFO.
+
+I would appreciate testing for this, I'll probably try to run my system with these changes for a week or so.
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135911
+base-commit: a0eae3b8777f1d0d9e865a50fec1728bf279b009
