@@ -1,56 +1,27 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "FabianGD" <FabianGD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ocsigen-toolkit:_2.7.0_=E2=86=92_2.12?= =?utf-8?q?.2?=
-Date: Fri, 27 Aug 2021 05:46:40 +0000
-Message-ID: <135865.patch.8b4fb79d84b2@nixpkgs.nixlore.dev>
-In-Reply-To: <135865@nixpkgs.nixlore.dev>
-References: <135865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.anybadge: init at 1.7.0
+Date: Fri, 27 Aug 2021 05:51:04 +0000
+Message-ID: <135764.rc697169958@nixpkgs.nixlore.dev>
+In-Reply-To: <135764.rc696793698@nixpkgs.nixlore.dev>
+References: <135764@nixpkgs.nixlore.dev> <135764.rc696793698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135865/commits/8b4fb79d84b2f87054f6b098a34884fee788ec3f
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135764#discussion_r697169958
+X-GitHub-Login: FabianGD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/ocsigen-toolkit/default.nix        | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/python-modules/anybadge/default.nix b/pkgs/development/python-modules/anybadge/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  # setup.py reads its version from the TRAVIS_TAG environment variable
+> +  TRAVIS_TAG = "v${version}";
+> +
+> +  # Standard checkPhase fails due to "ERROR: Could not find a version that
+> +  # satisfies the requirement unittest (from versions: none)" after trying to
+> +  # get an HTTPSConnection to /simple/unittest/
+> +  checkPhase = ''
+> +    python3 -m unittest tests/test_anybadge.py
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix b/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
-index eccdcf80d7cc..0e430e2ba291 100644
---- a/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
-@@ -5,27 +5,27 @@
- stdenv.mkDerivation rec {
-  pname = "ocsigen-toolkit";
-  name = "ocaml${ocaml.version}-${pname}-${version}";
-- version = "2.7.0";
-+ version = "2.12.2";
- 
-  propagatedBuildInputs = [ calendar js_of_ocaml-ppx_deriving_json eliom ];
-  buildInputs = [ ocaml findlib opaline ];
- 
-- installPhase =
--  ''
-+ installPhase = ''
-+    runHook preInstall
-+    mkdir -p $OCAMLFIND_DESTDIR
-     export OCAMLPATH=$out/lib/ocaml/${ocaml.version}/site-lib/:$OCAMLPATH
-     make install
-     opaline -prefix $out
-+    runHook postInstall
-   '';
- 
-   src = fetchFromGitHub {
-     owner = "ocsigen";
-     repo = pname;
-     rev = version;
--    sha256 = "0jan5779nc0jf993hmvfii15ralcs20sm4mcnqwqrnhjbq6f6zpk";
-+    sha256 = "1fqrh7wrzs76qj3nvmxqy76pzqvsja2dwzqxyl8rkh5jg676vmqy";
-   };
- 
--  createFindlibDestdir = true;
--
-   meta = {
-     homepage = "http://ocsigen.org/ocsigen-toolkit/";
-     description = " User interface widgets for Ocsigen applications";
+Oh, great spot. That works just fine.
