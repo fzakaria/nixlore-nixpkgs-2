@@ -1,40 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vorta: 0.7.7 -> 0.7.8
-Date: Fri, 27 Aug 2021 11:13:46 +0000
-Message-ID: <135896.patch.9541ff65ae28@nixpkgs.nixlore.dev>
-In-Reply-To: <135896@nixpkgs.nixlore.dev>
-References: <135896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] remarshal: use toPythonApplication
+Date: Fri, 27 Aug 2021 11:17:12 +0000
+Message-ID: <135897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135896/commits/9541ff65ae280ca8dea1bb6f76089ffaef45cfe3
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135897
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/borgbase/vorta/releases/tag/v0.7.8
-(cherry picked from commit 5ab6a61ada45e9d2299869cbef15a7416de46a06)
----
- pkgs/applications/backup/vorta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This fixes python issues in `nix-shell` when using non-default python version.
 
-diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
-index 347a0de0503f..2313c1e45213 100644
---- a/pkgs/applications/backup/vorta/default.nix
-+++ b/pkgs/applications/backup/vorta/default.nix
-@@ -7,13 +7,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "vorta";
--  version = "0.7.7";
-+  version = "0.7.8";
- 
-   src = fetchFromGitHub {
-     owner = "borgbase";
-     repo = "vorta";
-     rev = "v${version}";
--    sha256 = "sha256-AH9CvoWAaNLPLC+NL+VXtYq9CNCMt0AFtC1ZGXSlcHQ=";
-+    sha256 = "sha256-qNBswy1dsCE6TEQLr/r7nnZWegDD8BD9pMkcpcuT7Q0=";
-   };
- 
-   postPatch = ''
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135897
+base-commit: 40f337454d6c76bc12500564f4553d6853e83aeb
