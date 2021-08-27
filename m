@@ -1,65 +1,95 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fetchgit: Support sparse checkout
-Date: Fri, 27 Aug 2021 08:47:00 +0000
-Message-ID: <135881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fetchgit: Support sparse checkout
+Date: Fri, 27 Aug 2021 08:47:01 +0000
+Message-ID: <135881.patch.d03a07d5a74e@nixpkgs.nixlore.dev>
+In-Reply-To: <135881@nixpkgs.nixlore.dev>
+References: <135881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135881/commits/d03a07d5a74ef780b9de78225a7d7d59db8f9169
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This allow git checkout small parts of a large repo, and avoid fetching
 unnecessary blobs from server.
-
-For example, the nerd-fonts git repo, even with `--depth=1`, need network transfer > 2G. Using sparse checkout and `partialclonefilter "blob:none"`, we can fetch a subdir for < 20M:
-```
-{ lib, stdenvNoCC, fetchgit }:
-
-stdenvNoCC.mkDerivation rec {
-  name = "jetbrains-mono-nerdfonts";
-
-  src = fetchgit {
-    url = "https://github.com/ryanoasis/nerd-fonts.git";
-    rev = "bc4416e176d4ac2092345efd7bcb4abef9d6411e";
-    sparseCheckout = ''
-      patched-fonts/JetBrainsMono/Ligatures
-    '';
-    sha256 = "04ag7p8jvs6628qfhkyh7w5584xc2d27iskwl7sq8anzjv5xmrlg";
-  };
-
-  installPhase = ''
-    mkdir -p $out/share/fonts/truetype
-    cp patched-fonts/JetBrainsMono/Ligatures/*/complete/*Complete.ttf $out/share/fonts/truetype
-  '';
-
-  meta = with lib; {
-    description = "Iconic font aggregator, collection, & patcher. 3,600+ icons, 50+ patched fonts";
-    homepage = "https://nerdfonts.com/";
-    license = licenses.mit;
-  };
-}
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135881
-base-commit: 01639cc120b1699eb9c346f533f2b3fb6f796395
+ pkgs/build-support/fetchgit/builder.sh       | 1 +
+ pkgs/build-support/fetchgit/default.nix      | 3 ++-
+ pkgs/build-support/fetchgit/nix-prefetch-git | 8 +++++++-
+ 3 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/fetchgit/builder.sh b/pkgs/build-support/fetchgit/builder.sh
+index 0047a335c76c..c7c7d21709a1 100644
+--- a/pkgs/build-support/fetchgit/builder.sh
++++ b/pkgs/build-support/fetchgit/builder.sh
+@@ -11,6 +11,7 @@ $SHELL $fetcher --builder --url "$url" --out "$out" --rev "$rev" \
+   ${fetchLFS:+--fetch-lfs} \
+   ${deepClone:+--deepClone} \
+   ${fetchSubmodules:+--fetch-submodules} \
++  ${sparseCheckout:+--sparse-checkout "$sparseCheckout"} \
+   ${branchName:+--branch-name "$branchName"}
+ 
+ runHook postFetch
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index 3a05008dacb5..1b59668ce4bc 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -15,6 +15,7 @@ in
+ { url, rev ? "HEAD", md5 ? "", sha256 ? "", hash ? "", leaveDotGit ? deepClone
+ , fetchSubmodules ? true, deepClone ? false
+ , branchName ? null
++, sparseCheckout ? ""
+ , name ? urlToName url rev
+ , # Shell code executed after the file has been fetched
+   # successfully. This can do things like check or transform the file.
+@@ -74,7 +75,7 @@ stdenvNoCC.mkDerivation {
+   else
+     lib.fakeSha256;
+ 
+-  inherit url rev leaveDotGit fetchLFS fetchSubmodules deepClone branchName postFetch;
++  inherit url rev leaveDotGit fetchLFS fetchSubmodules deepClone branchName sparseCheckout postFetch;
+ 
+   postHook = if netrcPhase == null then null else ''
+     ${netrcPhase}
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index be5068c7ad31..4e6f25b8dd7d 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -48,6 +48,7 @@ Options:
+       --rev ref       Any sha1 or references (such as refs/heads/master)
+       --hash h        Expected hash.
+       --branch-name   Branch name to check out into
++      --sparse-checkout Only fetch and checkout part of the repository.
+       --deepClone     Clone the entire repository.
+       --no-deepClone  Make a shallow clone of just the required ref.
+       --leave-dotGit  Keep the .git directories.
+@@ -75,6 +76,7 @@ for arg; do
+             --hash) argfun=set_hashType;;
+             --branch-name) argfun=set_branchName;;
+             --deepClone) deepClone=true;;
++            --sparse-checkout) argfun=set_sparseCheckout;;
+             --quiet) QUIET=true;;
+             --no-deepClone) deepClone=;;
+             --leave-dotGit) leaveDotGit=true;;
+@@ -96,7 +98,7 @@ for arg; do
+         case $argfun in
+             set_*)
+                 var=${argfun#set_}
+-                eval $var=$arg
++                eval "$var=$(printf %q "$arg")"
+                 ;;
+         esac
+         argfun=""
+@@ -112,6 +114,10 @@ init_remote(){
+     local url=$1
+     clean_git init --initial-branch=master
+     clean_git remote add origin "$url"
++    if [ -n "$sparseCheckout" ]; then
++        git config remote.origin.partialclonefilter "blob:none"
++        echo "$sparseCheckout" | git sparse-checkout set --stdin
++    fi
+     ( [ -n "$http_proxy" ] && clean_git config http.proxy "$http_proxy" ) || true
+ }
+ 
