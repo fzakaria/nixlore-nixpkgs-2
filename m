@@ -1,38 +1,31 @@
 From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mu: 1.6.4 -> 1.6.5
-Date: Fri, 27 Aug 2021 07:47:32 +0000
-Message-ID: <135872.patch.6e3451a6a821@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mu: add chvp as maintainer
+Date: Fri, 27 Aug 2021 07:47:33 +0000
+Message-ID: <135872.patch.e4591b391783@nixpkgs.nixlore.dev>
 In-Reply-To: <135872@nixpkgs.nixlore.dev>
 References: <135872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135872/commits/6e3451a6a8219ded3f124fc1a7d9e63cdc70d28e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135872/commits/e4591b39178324c7881239904bb45b99ee3536c2
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/mu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/mu/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
-index 694c1f5e721f..fe1e8e7da736 100644
+index fe1e8e7da736..db8f9bdb9d1a 100644
 --- a/pkgs/tools/networking/mu/default.nix
 +++ b/pkgs/tools/networking/mu/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mu";
--  version = "1.6.4";
-+  version = "1.6.5";
- 
-   src = fetchFromGitHub {
-     owner  = "djcb";
-     repo   = "mu";
-     rev    = version;
--    sha256 = "rRBi6bgxkVQ94wLBqVQikIE0jVkvm1fjtEzFMsQTJz8=";
-+    sha256 = "ZHEUJiEJzQzSwWgY07dDflY5GRiD1We435htY/7IOdQ=";
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     homepage = "https://www.djcbsoftware.nl/code/mu/";
+     changelog = "https://github.com/djcb/mu/releases/tag/${version}";
+-    maintainers = with maintainers; [ antono peterhoeg ];
++    maintainers = with maintainers; [ antono chvp peterhoeg ];
+     platforms = platforms.mesaPlatforms;
    };
- 
-   postPatch = lib.optionalString (batchSize != null) ''
+ }
