@@ -1,19 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.wurlitzer: 2.1.1 -> 3.0.2
-Date: Fri, 27 Aug 2021 22:24:16 +0000
-Message-ID: <135889.r740927779@nixpkgs.nixlore.dev>
-In-Reply-To: <135889@nixpkgs.nixlore.dev>
-References: <135889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] gitlab: 14.1.2 -> 14.2.1
+Date: Fri, 27 Aug 2021 22:25:03 +0000
+Message-ID: <135969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135889#pullrequestreview-740927779
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135969
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.05`, triggered by a label in #135811.
 
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135969
+base-commit: 15be51fdaabba5ed90a61b8601cd776c14387eee
