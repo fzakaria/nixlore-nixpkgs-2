@@ -1,28 +1,48 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/remarshal/default.nix
-Date: Fri, 27 Aug 2021 11:17:14 +0000
-Message-ID: <135897.patch.a42f5a0a9f6c@nixpkgs.nixlore.dev>
-In-Reply-To: <135897@nixpkgs.nixlore.dev>
-References: <135897@nixpkgs.nixlore.dev>
+Subject: Setting xdg.portal.gtkUsePortal=true causes a significant delay when starting a GNOME session
+Date: Fri, 27 Aug 2021 11:20:48 +0000
+Message-ID: <135898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135897/commits/a42f5a0a9f6cc2dc493d7e611bc4234add92d467
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135898
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/remarshal/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+### Describe the bug
+After setting `xdg.portal.gtkUsePortal = true`, logging into a GNOME session (with GDM) until the desktop is shown takes about 70 seconds on my system, while with `xdg.portal.gtkUsePortal = false` it takes about 20 seconds.
 
-diff --git a/pkgs/development/python-modules/remarshal/default.nix b/pkgs/development/python-modules/remarshal/default.nix
-index 3a3580488957..90024e732576 100644
---- a/pkgs/development/python-modules/remarshal/default.nix
-+++ b/pkgs/development/python-modules/remarshal/default.nix
-@@ -1,5 +1,4 @@
- { lib, buildPythonApplication, fetchPypi
--
- , cbor2
- , python-dateutil
- , pyyaml
+### Steps To Reproduce
+1. Try logging in when `xdg.portal.gtkUsePortal = false`.
+2. Try logging in when `xdg.portal.gtkUsePortal = true`.
+
+### Expected behavior
+I would not expect a 3x slowdown.
+
+### Additional context
+
+### Notify maintainers
+
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.60-hardened1, NixOS, 21.05.2729.9d6766c0f0b (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(alexey): `""`
+ - channels(root): `"nixos-21.05.2729.9d6766c0f0b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/135898
