@@ -1,43 +1,71 @@
-From: "polykernel" <81340136+polykernel@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/strings: fix infinite recursion on concatStringsSep fallback
-Date: Fri, 27 Aug 2021 00:04:52 +0000
-Message-ID: <135843.patch.de81edf6ef02@nixpkgs.nixlore.dev>
-In-Reply-To: <135843@nixpkgs.nixlore.dev>
-References: <135843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fossil: 2.15.1 -> 2.16
+Date: Fri, 27 Aug 2021 00:36:03 +0000
+Message-ID: <135710.c906834987@nixpkgs.nixlore.dev>
+In-Reply-To: <135710@nixpkgs.nixlore.dev>
+References: <135710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135843/commits/de81edf6ef023d45d32c024d8be272d0d2eb343b
-X-GitHub-Login: polykernel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135710#issuecomment-906834987
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current implementation of the concatStringsSep fallback references
-concatStrings whcih is just a partial application of concatStringsSep,
-forming a circular dependency. Although this will almost never be
-encountered as (assuming the user does not explicitly trigger it):
-  1. the or operator will short circuit both in lazy and strict
-     evaluation
-  2. this can only occur in Nix versions prior to 1.10
-     which is not compatible with various nix operations as of 2.3.15
+@tollb thanks for taking this on :)
 
-However it is still important if scopedImport is used or the builtins
-have been overwritten. lib.foldl' is used instead of builtins.foldl'
-as the foldl' primops was introduced in the same release as concatStringsSep.
----
- lib/strings.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I would say it's not a big deal which download url we use as long as it's an official one. So let's just go with whatever's easiest to update.
 
-diff --git a/lib/strings.nix b/lib/strings.nix
-index 86c92bdaa15b..a111e1e2597b 100644
---- a/lib/strings.nix
-+++ b/lib/strings.nix
-@@ -89,7 +89,7 @@ rec {
-         => "usr/local/bin"
-   */
-   concatStringsSep = builtins.concatStringsSep or (separator: list:
--    concatStrings (intersperse separator list));
-+    lib.foldl' (x: y: x + y) "" (intersperse separator list));
+As for the sqlite deserialization requirement, we can add an option to sqlite like this:
+
+```diff
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl, zlib, interactive ? false, readline ? null, ncurses ? null
+ , python3Packages
++, enableDeserialize ? false
+ }:
  
-   /* Maps a function over a list of strings and then concatenates the
-      result with the specified separator interspersed between
+ assert interactive -> readline != null && ncurses != null;
+@@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [ "--enable-threadsafe" ] ++ optional interactive "--enable-readline";
+ 
+-  NIX_CFLAGS_COMPILE = toString [
++  NIX_CFLAGS_COMPILE = toString ([
+     "-DSQLITE_ENABLE_COLUMN_METADATA"
+     "-DSQLITE_ENABLE_DBSTAT_VTAB"
+     "-DSQLITE_ENABLE_JSON1"
+@@ -48,7 +49,10 @@ stdenv.mkDerivation rec {
+     "-DSQLITE_SECURE_DELETE"
+     "-DSQLITE_MAX_VARIABLE_NUMBER=250000"
+     "-DSQLITE_MAX_EXPR_DEPTH=10000"
+-  ];
++  ] ++ lib.optionals enableDeserialize [
++    # Remove in v3.36, as this will become the default
++    "-DSQLITE_ENABLE_DESERIALIZE"
++  ]);
+ 
+   # Test for features which may not be available at compile time
+   preBuild = ''
+```
+
+and enable it only for fossil so that other packages won't get rebuilt:
+```diff
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24265,7 +24265,9 @@ with pkgs;
+ 
+   foo-yc20 = callPackage ../applications/audio/foo-yc20 { };
+ 
+-  fossil = callPackage ../applications/version-management/fossil { };
++  fossil = callPackage ../applications/version-management/fossil {
++    sqlite = sqlite.override { enableDeserialize = true; };
++  };
+ 
+   freebayes = callPackage ../applications/science/biology/freebayes { };
+ 
+```
+
+This way we'll only have a few rebuilds and can send this security update straight into master
