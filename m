@@ -1,15 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma system monitor bot showing any measurements
-Date: Fri, 27 Aug 2021 13:36:43 +0000
-Message-ID: <133782.c907208947@nixpkgs.nixlore.dev>
-In-Reply-To: <133782@nixpkgs.nixlore.dev>
-References: <133782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-bash-completion: init at 0.17.0
+Date: Fri, 27 Aug 2021 14:20:47 +0000
+Message-ID: <133721.rc697480984@nixpkgs.nixlore.dev>
+In-Reply-To: <133721.rc693347993@nixpkgs.nixlore.dev>
+References: <133721@nixpkgs.nixlore.dev> <133721.rc693347993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133782#issuecomment-907208947
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133721#discussion_r697480984
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be working now (nixos-unstable)
+> diff --git a/pkgs/shells/bash/yarn-completion/default.nix b/pkgs/shells/bash/yarn-completion/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +, installShellFiles
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "yarn-bash-completion";
+> +  version = "0.17.0";
+> +
+> +  src = fetchurl {
+
+fixed
