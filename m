@@ -1,34 +1,42 @@
-From: "sayanarijit" <sayanarijit@users.noreply.github.com>
+From: "Arijit Basu" <sayanarijit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xplr: 0.14.5 -> 0.14.6
-Date: Fri, 27 Aug 2021 04:28:09 +0000
-Message-ID: <135861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xplr: 0.14.5 -> 0.14.6
+Date: Fri, 27 Aug 2021 04:28:10 +0000
+Message-ID: <135861.patch.98e397efaaa9@nixpkgs.nixlore.dev>
+In-Reply-To: <135861@nixpkgs.nixlore.dev>
+References: <135861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135861/commits/98e397efaaa901fef5a7abaee942864e6336f2e5
 X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/135861
-base-commit: 70a7b3a29de059becd4a74f43633d811a4768221
+ pkgs/applications/misc/xplr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/xplr/default.nix b/pkgs/applications/misc/xplr/default.nix
+index b84da33df40d..d7f21527b1d8 100644
+--- a/pkgs/applications/misc/xplr/default.nix
++++ b/pkgs/applications/misc/xplr/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "xplr";
+-  version = "0.14.5";
++  version = "0.14.6";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "00kgxc4pn07p335dl3d53shiyw4f4anw64qc8axz9nspdq734nj5";
++    sha256 = "1i601db28zvxrsvjbsx0p257pcyxm0px82cx3hq49xxgwidk2m6b";
+   };
+ 
+   buildInputs = lib.optional stdenv.isDarwin libiconv;
+ 
+-  cargoSha256 = "1wmc4frjllj8dgcg4yw4cigm4mhq807pmp3l3ysi70q490g24gwh";
++  cargoSha256 = "0vsd6nq0rkn85ynn6wxf5hnjijfr64gh7pxyxbmk14v8y5vyg0kc";
+ 
+   meta = with lib; {
+     description = "A hackable, minimal, fast TUI file explorer";
