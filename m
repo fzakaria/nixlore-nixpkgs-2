@@ -1,48 +1,44 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "sovereigndigitool" <sovereigndigitool@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Setting xdg.portal.gtkUsePortal=true causes a significant delay when starting a GNOME session
-Date: Fri, 27 Aug 2021 11:20:48 +0000
-Message-ID: <135898@nixpkgs.nixlore.dev>
+Subject: Nextcloud Theming Favicon Resets when nextcloud-update-plugins
+Date: Fri, 27 Aug 2021 11:25:38 +0000
+Message-ID: <135899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135898
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135899
+X-GitHub-Login: sovereigndigitool
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-After setting `xdg.portal.gtkUsePortal = true`, logging into a GNOME session (with GDM) until the desktop is shown takes about 70 seconds on my system, while with `xdg.portal.gtkUsePortal = false` it takes about 20 seconds.
+A custom favicon set in `Nextcloud Admin > Settings > Administration > Theming` resets itself regularly. My theory is that this occurs every time a plugin is updated through the `nextcloud-update-plugins.service`. Interestingly, the favicon is only reset to the default favicon on the landing page, as soon as you log in the custom favicon is displayed.
 
 ### Steps To Reproduce
-1. Try logging in when `xdg.portal.gtkUsePortal = false`.
-2. Try logging in when `xdg.portal.gtkUsePortal = true`.
+Steps to reproduce the behavior:
+1. Install Nextcloud Module
+2. Set up custom favicon in theming
+3. Wait until it is reset to the default favicon automatically
 
 ### Expected behavior
-I would not expect a 3x slowdown.
+A custom favicon should stay the favicon on all pages constantly.
 
 ### Additional context
 
+When the problem occurs, on the landing page the browser developer tools shows this HTML
+```
+<link rel="icon" href="/core/img/favicon.ico">
+```
+When logging in it shows this HTML
+```
+<link rel="icon" href="/apps/theming/favicon/settings?v=28">
+```
+When again setting up the favicon in Settings, on the landing page it shows this HTML
+```
+<link rel="icon" href="/apps/theming/favicon?v=30">
+```
+Until it resets automatically again. This cycle continues...
+
 ### Notify maintainers
 
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.60-hardened1, NixOS, 21.05.2729.9d6766c0f0b (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(alexey): `""`
- - channels(root): `"nixos-21.05.2729.9d6766c0f0b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/135898
+GitHub: https://github.com/NixOS/nixpkgs/issues/135899
