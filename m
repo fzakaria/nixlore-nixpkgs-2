@@ -1,19 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.libiscsi: fix build
-Date: Fri, 27 Aug 2021 21:59:54 +0000
-Message-ID: <135903.r740918993@nixpkgs.nixlore.dev>
-In-Reply-To: <135903@nixpkgs.nixlore.dev>
-References: <135903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.prisma: init at 2.30.0
+Date: Fri, 27 Aug 2021 22:00:51 +0000
+Message-ID: <135934.r740919339@nixpkgs.nixlore.dev>
+In-Reply-To: <135934@nixpkgs.nixlore.dev>
+References: <135934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135903#pullrequestreview-740918993
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135934#pullrequestreview-740919339
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Encountered in https://github.com/NixOS/nixpkgs/pull/135619
+LGTM! Roughly tested prisma and prisma-engines and also had similar changes in my own project.
 
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
