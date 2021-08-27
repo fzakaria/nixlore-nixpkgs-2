@@ -1,77 +1,36 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "arezvov" <arezvov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 6.0.0 -> 6.1.0
-Date: Fri, 27 Aug 2021 10:30:42 +0000
-Message-ID: <135877.c907101552@nixpkgs.nixlore.dev>
-In-Reply-To: <135877@nixpkgs.nixlore.dev>
-References: <135877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prometheus-junos-exporter: init at 0.9.10
+Date: Fri, 27 Aug 2021 10:37:48 +0000
+Message-ID: <135893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135877#issuecomment-907101552
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135893
+X-GitHub-Login: arezvov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+What about tests... I can't add tests because I need some JunOS device for gathering metrics.
 
-  4 packages marked as broken and skipped:
+###### Motivation for this change
 
-- aqemu
-- linuxPackages-libre.virtualbox
-- linuxPackages_latest-libre.virtualbox
-- multibootusb
+###### Things done
 
-  7 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- diffoscope
-- libguestfs
-- libguestfs-with-appliance
-- nixos-install-tools
-- python38Packages.guestfs
-- python39Packages.guestfs
-- vagrant
-
-  42 packages built:
-
-- alpine-make-vm-image
-- cloud-init
-- cloud-utils
-- cot (python39Packages.cot)
-- gnome.gnome-boxes
-- kvm (qemu_kvm)
-- lima
-- linuxPackages.virtualbox
-- linuxPackages_4_14.virtualbox
-- linuxPackages_4_14_hardened.virtualbox
-- linuxPackages_4_19.virtualbox
-- linuxPackages_4_19_hardened.virtualbox
-- linuxPackages_4_4.virtualbox
-- linuxPackages_4_9.virtualbox
-- linuxPackages_hardened.virtualbox (linuxPackages_5_10_hardened.virtualbox)
-- linuxPackages_5_13.virtualbox
-- linuxPackages_5_4.virtualbox
-- linuxPackages_5_4_hardened.virtualbox
-- linuxPackages_lqx.virtualbox
-- linuxPackages_testing_bcachefs.virtualbox
-- linuxPackages_xanmod.virtualbox
-- linuxPackages_zen.virtualbox
-- ocamlPackages.mirage-bootvar-xen
-- ocamlPackages.mirage-net-xen
-- ocamlPackages.mirage-xen
-- ocamlPackages.netchannel
-- ocamlPackages.ocaml-freestanding
-- open-watcom-bin
-- out-of-tree
-- python38Packages.cot
-- qemu
-- qemu-utils
-- qemu_full
-- qemu_test
-- qemu_xen (qemu_xen_4_10)
-- qemu_xen-light (qemu_xen_4_10-light)
-- qtemu
-- solo5
-- virtualbox
-- virtualboxHardened
-- virtualboxHeadless
-- virtualboxWithExtpack
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135893
+base-commit: 61ea3fe636a7ceaf0356e2b78a41f6587a46bf4d
