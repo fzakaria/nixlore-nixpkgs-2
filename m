@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "comrade-meowski" <comrade-meowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] listadmin: init at 2.73
-Date: Fri, 27 Aug 2021 11:54:41 +0000
-Message-ID: <134534.c907146269@nixpkgs.nixlore.dev>
-In-Reply-To: <134534@nixpkgs.nixlore.dev>
-References: <134534@nixpkgs.nixlore.dev>
+Subject: Re: Thunderbird cannot install any extension
+Date: Fri, 27 Aug 2021 22:03:43 +0000
+Message-ID: <134433.c907499149@nixpkgs.nixlore.dev>
+In-Reply-To: <134433@nixpkgs.nixlore.dev>
+References: <134433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134534#issuecomment-907146269
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134433#issuecomment-907499149
+X-GitHub-Login: comrade-meowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+After rebuilding thunderbird with MOZ_REQUIRE_SIGNING= normal behaviour is only restored for _new_ profiles I create - annoyingly my existing profile (the one I care about, obviously) is still unable to install or activate addons/themes. 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/580
+It's not a Mozilla issue as the tar ball of 91 direct from them works fine. It seems to be a common artefact introduced into the distro release by - that I know of so far - NixOS, Slackware, Fedora and Ubuntu. Which is pretty weird.
