@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.anybadge: init at 1.7.0
-Date: Fri, 27 Aug 2021 14:08:04 +0000
-Message-ID: <135764.c907230975@nixpkgs.nixlore.dev>
-In-Reply-To: <135764@nixpkgs.nixlore.dev>
-References: <135764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-audit: 2.4.0 -> 2.5.0
+Date: Fri, 27 Aug 2021 14:08:19 +0000
+Message-ID: <135909.c907231183@nixpkgs.nixlore.dev>
+In-Reply-To: <135909@nixpkgs.nixlore.dev>
+References: <135909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135764#issuecomment-907230975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135909#issuecomment-907231183
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 135909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  1 package built:
 
-- anybadge (python39Packages.anybadge)
-- python38Packages.anybadge
+- ssh-audit
