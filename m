@@ -1,44 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-loves-dafny: init at 2018-09-25
-Date: Fri, 27 Aug 2021 13:15:13 +0000
-Message-ID: <135641.c907194710@nixpkgs.nixlore.dev>
-In-Reply-To: <135641@nixpkgs.nixlore.dev>
-References: <135641@nixpkgs.nixlore.dev>
+Subject: Re: Setting xdg.portal.gtkUsePortal=true causes a significant delay when starting a GNOME session
+Date: Fri, 27 Aug 2021 13:16:44 +0000
+Message-ID: <135898.c907195769@nixpkgs.nixlore.dev>
+In-Reply-To: <135898@nixpkgs.nixlore.dev>
+References: <135898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135641#issuecomment-907194710
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135898#issuecomment-907195769
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135641` at 18f22d8d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- spacevim
-- tests.vim.test_vim_with_vim_nix
-- vimPlugins.vim-loves-dafny
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
+Ah, the OBS vs discord thing seems to be because discord is running in XWayland, using Xcomposite capture rather than the desktop portal (and does indeed only see other XWayland windows). Forcing OBS to run in XWayland with `QT_QPA_PLATFORM=xcb obs` confirms this.
