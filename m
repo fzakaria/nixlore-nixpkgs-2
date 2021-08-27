@@ -1,12 +1,12 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terminal-colors: init at 3.0.1
-Date: Fri, 27 Aug 2021 15:11:34 +0000
-Message-ID: <129972.rc697519375@nixpkgs.nixlore.dev>
+Date: Fri, 27 Aug 2021 21:32:10 +0000
+Message-ID: <129972.rc697729878@nixpkgs.nixlore.dev>
 In-Reply-To: <129972.rc669209836@nixpkgs.nixlore.dev>
 References: <129972@nixpkgs.nixlore.dev> <129972.rc669209836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129972#discussion_r697519375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129972#discussion_r697729878
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    + ''
 > +      patchShebangs .
 
-Ok, got it. Will do a bit later.
+Done. Now patching only single file.
