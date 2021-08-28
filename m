@@ -1,27 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnum4: 1.4.18 -> 1.4.19
-Date: Sat, 28 Aug 2021 15:17:17 +0000
-Message-ID: <136037.rc697882266@nixpkgs.nixlore.dev>
-In-Reply-To: <136037.patch.1c66a95877f6@nixpkgs.nixlore.dev>
-References: <136037@nixpkgs.nixlore.dev> <136037.patch.1c66a95877f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dupd: 1.7 -> 1.7.1
+Date: Sat, 28 Aug 2021 15:17:22 +0000
+Message-ID: <135855.c907640546@nixpkgs.nixlore.dev>
+In-Reply-To: <135855@nixpkgs.nixlore.dev>
+References: <135855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136037#discussion_r697882266
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135855#issuecomment-907640546
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gnum4/default.nix b/pkgs/development/tools/misc/gnum4/default.nix
-> @@ -7,27 +7,19 @@
-> [...]
-> +    sha256 = "sha256-swapHA/ZO8QoDPwumMt6s5gf91oYe+oyk4EfRSyJqMg=";
->    };
->  
->    doCheck = false;
->  
->    configureFlags = [ "--with-syscmd-shell=${stdenv.shell}" ];
->  
->    # Upstream is aware of it; it may be in the next release.
+Result of `nixpkgs-review pr 135855` at 2bb78c06 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Presumably this comment was referring to the patch that you removed?
+  1 package built successfully:
+
+- dupd
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/misc/dupd/default.nix:46:5:
+```
+   |
+46 |     license = licenses.gpl3;
+   |     ^
+```
