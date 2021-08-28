@@ -1,67 +1,34 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf: 3.9 -> 3.10.1
-Date: Sat, 28 Aug 2021 11:17:23 +0000
-Message-ID: <136027.c907611907@nixpkgs.nixlore.dev>
-In-Reply-To: <136027@nixpkgs.nixlore.dev>
-References: <136027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] telescope:0.4.1 -> 0.5.1
+Date: Sat, 28 Aug 2021 11:18:35 +0000
+Message-ID: <136028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136027#issuecomment-907611907
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136028
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  6 packages marked as broken and skipped:
+###### Things done
 
-- linuxPackages-libre.bcc
-- linuxPackages-libre.bpftrace
-- linuxPackages-libre.oci-seccomp-bpf-hook
-- linuxPackages_latest-libre.bcc
-- linuxPackages_latest-libre.bpftrace
-- linuxPackages_latest-libre.oci-seccomp-bpf-hook
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  40 packages built:
-
-- iperf
-- linuxPackages.bcc
-- linuxPackages.bpftrace
-- linuxPackages.oci-seccomp-bpf-hook
-- linuxPackages_4_14.bcc
-- linuxPackages_4_14.bpftrace
-- linuxPackages_4_14_hardened.bcc
-- linuxPackages_4_14_hardened.bpftrace
-- linuxPackages_4_19.bcc
-- linuxPackages_4_19.bpftrace
-- linuxPackages_4_19_hardened.bcc
-- linuxPackages_4_19_hardened.bpftrace
-- linuxPackages_4_4.bcc
-- linuxPackages_4_4.bpftrace
-- linuxPackages_4_9.bcc
-- linuxPackages_4_9.bpftrace
-- linuxPackages_hardened.bcc (linuxPackages_5_10_hardened.bcc)
-- linuxPackages_hardened.bpftrace (linuxPackages_5_10_hardened.bpftrace)
-- linuxPackages_hardened.oci-seccomp-bpf-hook (linuxPackages_5_10_hardened.oci-seccomp-bpf-hook)
-- linuxPackages_5_13.bcc
-- linuxPackages_5_13.bpftrace
-- linuxPackages_5_13.oci-seccomp-bpf-hook
-- linuxPackages_5_4.bcc
-- linuxPackages_5_4.bpftrace
-- linuxPackages_5_4.oci-seccomp-bpf-hook
-- linuxPackages_5_4_hardened.bcc
-- linuxPackages_5_4_hardened.bpftrace
-- linuxPackages_5_4_hardened.oci-seccomp-bpf-hook
-- linuxPackages_lqx.bcc
-- linuxPackages_lqx.bpftrace
-- linuxPackages_lqx.oci-seccomp-bpf-hook
-- linuxPackages_testing_bcachefs.bcc
-- linuxPackages_testing_bcachefs.bpftrace
-- linuxPackages_testing_bcachefs.oci-seccomp-bpf-hook
-- linuxPackages_xanmod.bcc
-- linuxPackages_xanmod.bpftrace
-- linuxPackages_xanmod.oci-seccomp-bpf-hook
-- linuxPackages_zen.bcc
-- linuxPackages_zen.bpftrace
-- linuxPackages_zen.oci-seccomp-bpf-hook
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136028
+base-commit: d431839ab4494499714f2b6f001413fe380607eb
