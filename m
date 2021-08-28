@@ -1,56 +1,70 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] deltachat-cursed: 0.2.0 -> 0.3.0
-Date: Sat, 28 Aug 2021 19:14:15 +0000
-Message-ID: <136050.patch.b6ea4c478b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] kdeltachat: unstable-2021-08-02 -> unstable-2021-08-28
+Date: Sat, 28 Aug 2021 19:14:16 +0000
+Message-ID: <136050.patch.ea4364b2f7d3@nixpkgs.nixlore.dev>
 In-Reply-To: <136050@nixpkgs.nixlore.dev>
 References: <136050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136050/commits/b6ea4c478b163cda1dfefc420cb2cb51d74ed2dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136050/commits/ea4364b2f7d3d92e200b1b5b7b831e2be8f1b896
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/adbenitez/deltachat-cursed/blob/v0.3.0/CHANGELOG.md
 ---
- .../instant-messengers/deltachat-cursed/default.nix       | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../instant-messengers/kdeltachat/default.nix | 27 ++++---------------
+ 1 file changed, 5 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
-index e7263b1d1617..8a04d75f5a63 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
-@@ -8,19 +8,22 @@
+diff --git a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
+index dabec65b3cd4..eda47b56b796 100644
+--- a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
+@@ -11,34 +11,17 @@
+ , qtimageformats
+ , qtmultimedia
+ , qtwebengine
+-, rustPlatform
+ }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "deltachat-cursed";
--  version = "0.2.0";
-+  version = "0.3.0";
+-let
+-  libdeltachat' = libdeltachat.overrideAttrs (old: rec {
+-    inherit (old) pname;
+-    version = "1.58.0";
+-    src = fetchFromGitHub {
+-      owner = "deltachat";
+-      repo = "deltachat-core-rust";
+-      rev = version;
+-      sha256 = "03xc0jlfmvmdcipmzavbzkq010qlxzf3mj1zi7wcix7kpl8gwmy7";
+-    };
+-    cargoDeps = rustPlatform.fetchCargoTarball {
+-      inherit src;
+-      name = "${pname}-${version}";
+-      sha256 = "1zijxyc1xjlbyh1gh2lyw44xjcrhz1msykrlqgfkw5w1w0yh78hd";
+-    };
+-  });
+-in mkDerivation rec {
++mkDerivation rec {
+   pname = "kdeltachat";
+-  version = "unstable-2021-08-02";
++  version = "unstable-2021-08-28";
  
-   src = fetchFromGitHub {
-     owner = "adbenitez";
-     repo = "deltachat-cursed";
-     rev = "v${version}";
--    sha256 = "0kbb7lh17dbkd85mcqf438qwk5masz2fxsy8ljdh23kis55nksh8";
-+    sha256 = "0zzzrzc8yxw6ffwfirbrr5ahbidbvlwdvgdg82zjsdjjbarxph8c";
+   src = fetchFromSourcehut {
+     owner = "~link2xt";
+     repo = "kdeltachat";
+-    rev = "950f4f22c01ab75f613479ef831bdf38f395d1dd";
+-    sha256 = "007gazqkzcc0w0rq2i8ysa9f50ldj7n9f5gp1mh8bi86bdvdkzsy";
++    rev = "4d051bc35611fa5b75865769df7a512d90a13c65";
++    sha256 = "1p8pb3pwgvxy5bvr6by54f1f62imdlddy2mk52qxcvrx8f833bml";
    };
  
    nativeBuildInputs = [
-+    python3.pkgs.setuptools-scm
-     wrapGAppsHook
-   ];
+@@ -49,7 +32,7 @@ in mkDerivation rec {
  
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
    buildInputs = [
-     gobject-introspection
-     libnotify
-@@ -28,6 +31,7 @@ python3.pkgs.buildPythonApplication rec {
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     deltachat
-+    notify-py
-     pygobject3
-     urwid-readline
-   ];
+     kirigami2
+-    libdeltachat'
++    libdeltachat
+     qtimageformats
+     qtmultimedia
+     qtwebengine
