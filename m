@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] srtp: 2.3.0 -> 2.4.0, switch to meson
-Date: Sat, 28 Aug 2021 18:45:36 +0000
-Message-ID: <136012.c907671698@nixpkgs.nixlore.dev>
-In-Reply-To: <136012@nixpkgs.nixlore.dev>
-References: <136012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc: support Apple Silicon on head/9.2.1
+Date: Sat, 28 Aug 2021 19:05:23 +0000
+Message-ID: <136049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136012#issuecomment-907671698
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136049
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Srtp builds properly (both native and cross aarch64-multiplatform) and indeed creates a pkg-config file, so this looks good to me.
+Untested.
+
+According to https://www.haskell.org/ghc/blog/20210309-apple-m1-story.html, we're waiting on GHC 9.0.2 release.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136049
+base-commit: a008c419ddc08a5b07dc56cb4f23236e0916cf65
