@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stm32flash: 0.5 -> 0.6
-Date: Sat, 28 Aug 2021 18:35:37 +0000
-Message-ID: <135967.merged.1630175737@nixpkgs.nixlore.dev>
-In-Reply-To: <135967@nixpkgs.nixlore.dev>
-References: <135967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] srtp: 2.3.0 -> 2.4.0, switch to meson
+Date: Sat, 28 Aug 2021 18:45:36 +0000
+Message-ID: <136012.c907671698@nixpkgs.nixlore.dev>
+In-Reply-To: <136012@nixpkgs.nixlore.dev>
+References: <136012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135967
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136012#issuecomment-907671698
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f157df1a38b862ff52340f61a96c0aa0a5ea461.
+Srtp builds properly (both native and cross aarch64-multiplatform) and indeed creates a pkg-config file, so this looks good to me.
