@@ -1,15 +1,15 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `musl`'s `fontforge` produce different fonts than `glibc`'s
-Date: Sat, 28 Aug 2021 13:20:09 +0000
-Message-ID: <135975.c907625573@nixpkgs.nixlore.dev>
-In-Reply-To: <135975@nixpkgs.nixlore.dev>
-References: <135975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: use PyPI tarball
+Date: Sat, 28 Aug 2021 13:20:41 +0000
+Message-ID: <136010.merged.1630156841@nixpkgs.nixlore.dev>
+In-Reply-To: <136010@nixpkgs.nixlore.dev>
+References: <136010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135975#issuecomment-907625573
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136010
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even not reproducible on current `master`, there is an upstream bug: https://github.com/fontforge/fontforge/pull/4796
+Merged into master as a75378d3962b898501296b81eede9e0644696599.
