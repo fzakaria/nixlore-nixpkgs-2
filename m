@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srtp: support cross, switch to cmake, enable tests
-Date: Sat, 28 Aug 2021 06:07:23 +0000
-Message-ID: <131986.c907577705@nixpkgs.nixlore.dev>
-In-Reply-To: <131986@nixpkgs.nixlore.dev>
-References: <131986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.python*: disable LTO
+Date: Sat, 28 Aug 2021 12:28:12 +0000
+Message-ID: <131951.merged.1630153692@nixpkgs.nixlore.dev>
+In-Reply-To: <131951@nixpkgs.nixlore.dev>
+References: <131951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131986#issuecomment-907577705
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131951
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-take two: https://github.com/NixOS/nixpkgs/pull/136012
+Merged into master as 2784f1bd6908b37ed0d686778f347e63692c0f84.
