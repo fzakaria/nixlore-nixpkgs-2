@@ -1,17 +1,15 @@
-From: "jdreaver" <jdreaver@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Prowlarr
-Date: Sat, 28 Aug 2021 15:36:17 +0000
-Message-ID: <135887.c907643075@nixpkgs.nixlore.dev>
-In-Reply-To: <135887@nixpkgs.nixlore.dev>
-References: <135887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "openssl: 1.1.1k -> 1.1.1l"
+Date: Sat, 28 Aug 2021 15:38:51 +0000
+Message-ID: <135999.c907643449@nixpkgs.nixlore.dev>
+In-Reply-To: <135999@nixpkgs.nixlore.dev>
+References: <135999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135887#issuecomment-907643075
-X-GitHub-Login: jdreaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135999#issuecomment-907643449
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a WIP PR for this against my `nixpkgs` fork https://github.com/jdreaver/nixpkgs/pull/1
-
-The package builds fine, but I am still trying to figure out how to test the NixOS module in my dotfiles repo using flakes and overlays :sweat_smile:
+fwiw patches like openssl bug fixes with HIGH security impact should go to master directly.
