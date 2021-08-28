@@ -1,21 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Sat, 28 Aug 2021 09:14:57 +0000
-Message-ID: <128749.c907598730@nixpkgs.nixlore.dev>
+Date: Sat, 28 Aug 2021 10:30:22 +0000
+Message-ID: <128749.c907606892@nixpkgs.nixlore.dev>
 In-Reply-To: <128749@nixpkgs.nixlore.dev>
 References: <128749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-907598730
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-907606892
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/136022 is a promising technique for testing fetchers.
+To add my 2 cents: I'm currently maintaining https://github.com/mkg20001/nix-node-package which uses the lockfile directly, as in parses it at eval time using builtins.fromJSON and replaces all the http paths in package-lock.json with file:// paths pointing to the nix store
 
-> Enforcement in Nix happens, but in a very narrow way. If you forget to update the hash, you will be using stale dependencies, unknowingly, until "hopefully" someone else tries to build it without your store or binary cache failing the fetcher, detecting the problem.
+This works great for smaller projects. Not sure about the usability in nixpkgs, as evaluation this way consumes a lot of resources because the lockfile has to be parsed and transformed during eval. It might be interesting with recursive nix.
 
-I don't think we should use it to solve this problem though, because all these dependencies will be re-fetched and stored at distinct paths, polluting the binary cache. This would happen even when the actual output is unchanged.
-
-It is suitable for writing a few test cases for this fetcher though, which can be run reliably via `nix-build` and ofborg without having to worry about bad cache hits.
+The approach is quite different but it might be a good inspiration.
