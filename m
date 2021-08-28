@@ -1,43 +1,33 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nix-prefetch-git: add git-lfs dependency
-Date: Sat, 28 Aug 2021 08:18:55 +0000
-Message-ID: <136020.patch.c1242da7752a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nix-prefetch-git: add fetchLFS flag to the JSON output
+Date: Sat, 28 Aug 2021 08:18:56 +0000
+Message-ID: <136020.patch.4f07db870498@nixpkgs.nixlore.dev>
 In-Reply-To: <136020@nixpkgs.nixlore.dev>
 References: <136020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136020/commits/c1242da7752af95d65a7c785392c2fb1af8495e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136020/commits/4f07db87049879f4f9b6e720b62afb503b587b16
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or else using `nix-prefetch-git --fetch-lfs` results in failure, unless
-the user manually extends $PATH before calling nix-prefetch-git (which
-is bad UX).
+Similarly to the other flags (e.g. fetchSubmodules).
 
-(cherry picked from commit 147c3e602b59c24a63974e2a7d7ccc4d4b3301ab)
+(cherry picked from commit fcc16ac4655891cb7eaa5b6a6298c8bc46331ccf)
 ---
- .../tools/package-management/nix-prefetch-scripts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/fetchgit/nix-prefetch-git | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-index a77d0961c843..aca8c2fbb4de 100644
---- a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-+++ b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, makeWrapper, buildEnv
--, breezy, coreutils, cvs, findutils, gawk, git, gnused, mercurial, nix, subversion
-+, breezy, coreutils, cvs, findutils, gawk, git, git-lfs, gnused, mercurial, nix, subversion
- }:
- 
- let mkPrefetchScript = tool: src: deps:
-@@ -28,7 +28,7 @@ let mkPrefetchScript = tool: src: deps:
- in rec {
-   nix-prefetch-bzr = mkPrefetchScript "bzr" ../../../build-support/fetchbzr/nix-prefetch-bzr [ breezy ];
-   nix-prefetch-cvs = mkPrefetchScript "cvs" ../../../build-support/fetchcvs/nix-prefetch-cvs [ cvs ];
--  nix-prefetch-git = mkPrefetchScript "git" ../../../build-support/fetchgit/nix-prefetch-git [ coreutils findutils gawk git ];
-+  nix-prefetch-git = mkPrefetchScript "git" ../../../build-support/fetchgit/nix-prefetch-git [ coreutils findutils gawk git git-lfs ];
-   nix-prefetch-hg  = mkPrefetchScript "hg"  ../../../build-support/fetchhg/nix-prefetch-hg   [ mercurial ];
-   nix-prefetch-svn = mkPrefetchScript "svn" ../../../build-support/fetchsvn/nix-prefetch-svn [ subversion ];
- 
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index 7c8fb0f6a7e1..697a739e6a60 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -397,6 +397,7 @@ print_results() {
+   "date": "$(json_escape "$commitDateStrict8601")",
+   "path": "$(json_escape "$finalPath")",
+   "$(json_escape "$hashType")": "$(json_escape "$hash")",
++  "fetchLFS": $([[ -n "$fetchLFS" ]] && echo true || echo false),
+   "fetchSubmodules": $([[ -n "$fetchSubmodules" ]] && echo true || echo false),
+   "deepClone": $([[ -n "$deepClone" ]] && echo true || echo false),
+   "leaveDotGit": $([[ -n "$leaveDotGit" ]] && echo true || echo false)
