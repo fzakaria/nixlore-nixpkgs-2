@@ -1,41 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Run passthru.tests on hydra
-Date: Sat, 28 Aug 2021 10:18:22 +0000
-Message-ID: <136026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-08-24 -> 2021-08-28
+Date: Sat, 28 Aug 2021 10:19:45 +0000
+Message-ID: <136023.r741012409@nixpkgs.nixlore.dev>
+In-Reply-To: <136023@nixpkgs.nixlore.dev>
+References: <136023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136026
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136023#pullrequestreview-741012409
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Run passthru.tests on hydra, so we can spot failures there and make the [fetchgit tests](#136022) a channel blocker.
+Approved.
 
-This adds approximately 400 derivations for `x86_64-linux` and presumably slightly smaller amounts for other `systems`. The tests are usually sanity checks written by us, so they are generally quick. Their outputs are virtually empty.
+LGTM
 
-This could work like `packageTests` in #136022 but with special handling of
- - license, to avoid uploading illegal deps
- - hydraPlatforms, to avoid attempts to build on unsupported `system`s
- - more?
+Tested on x86_64-linux
+```
+[[...] nixpkgs]$ ./results/bin/searchsploit CyberPanel 2.1
+[...]
 
-Possible solutions:
- a. copy the relevant meta stuff while constructing `pkgs.packageTests`. Add `recurseIntoAttrs`.
- b. use the same traversal but apply it to all of `release.nix` instead of using `recurseIntoAttrs`.
-
-The latter seems more elegant, as it reuses existing hydra-adjacent logic.
-
-### Notify maintainers
-
-@edolstra @grahamc
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: packageTests
-# a list of nixos modules affected by the problem
-module:
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
+ Exploit Title                                                                                                                                                                                                                                                     |  Path
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
+CyberPanel 2.1 - Remote Code Execution (RCE) (Authenticated)                                                                                                                                                                                                       | multiple/webapps/50230.py
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
+Shellcodes: No Results
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/136026
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
