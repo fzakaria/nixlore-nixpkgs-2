@@ -1,34 +1,22 @@
-From: "Matthew Leach" <dev@mattleach.net>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] portaudio: remove -Wno-error=* by disabling -Werror
-Date: Sat, 28 Aug 2021 20:50:08 +0000
-Message-ID: <136060.patch.aa8786158116@nixpkgs.nixlore.dev>
-In-Reply-To: <136060@nixpkgs.nixlore.dev>
-References: <136060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.baobab: use strictDeps
+Date: Sat, 28 Aug 2021 20:51:34 +0000
+Message-ID: <136058.rc697916775@nixpkgs.nixlore.dev>
+In-Reply-To: <136058.patch.832e3f971ebf@nixpkgs.nixlore.dev>
+References: <136058@nixpkgs.nixlore.dev> <136058.patch.832e3f971ebf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136060/commits/aa8786158116ab573b235242cff0b54eb70d9208
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136058#discussion_r697916775
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/portaudio/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/gnome/core/baobab/default.nix b/pkgs/desktops/gnome/core/baobab/default.nix
+> @@ -26,24 +26,26 @@ stdenv.mkDerivation rec {
+>      sha256 = "19yii3bdgivxrcka1c4g6dpbmql5nyawwhzlsph7z6bs68nambm6";
+>    };
+>  
+> +  strictDeps = true;
 
-diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
-index a178cc092ea6..9a43d5a921e5 100644
---- a/pkgs/development/libraries/portaudio/default.nix
-+++ b/pkgs/development/libraries/portaudio/default.nix
-@@ -23,8 +23,9 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--disable-mac-universal" "--enable-cxx" ];
- 
--  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang ("-Wno-error=deprecated-declarations -Wno-error=nullability-completeness-on-arrays"
--    + lib.optionalString (lib.versionAtLeast stdenv.cc.version "11") " -Wno-error=implicit-const-int-float-conversion");
-+  postConfigure = ''
-+    substituteInPlace Makefile --replace "-Werror" ""
-+  '';
- 
-   propagatedBuildInputs = lib.optionals stdenv.isDarwin [ AudioUnit AudioToolbox CoreAudio CoreServices Carbon ];
- 
+It might be nice to move this next to the other boolean switches.
