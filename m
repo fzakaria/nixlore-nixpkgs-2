@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charge-lnd: 0.2.2 -> 0.2.3
-Date: Sat, 28 Aug 2021 16:52:35 +0000
-Message-ID: <136045.patch.e2551a696b32@nixpkgs.nixlore.dev>
-In-Reply-To: <136045@nixpkgs.nixlore.dev>
-References: <136045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnum4: build html and plain text documentation
+Date: Sat, 28 Aug 2021 17:04:37 +0000
+Message-ID: <136042.c907654966@nixpkgs.nixlore.dev>
+In-Reply-To: <136042@nixpkgs.nixlore.dev>
+References: <136042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136045/commits/e2551a696b32560164388d9e6b4a5b828cd25575
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136042#issuecomment-907654966
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/charge-lnd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/blockchains/charge-lnd/default.nix b/pkgs/applications/blockchains/charge-lnd/default.nix
-index b2d28ed8942b..c76da7ae7464 100644
---- a/pkgs/applications/blockchains/charge-lnd/default.nix
-+++ b/pkgs/applications/blockchains/charge-lnd/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "charge-lnd";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "accumulator";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "087y60hpld17bg2ya5nlh4m4sam4s6mx8vrqhm48idj1rmlcpfws";
-+    sha256 = "1cj8ggahnbn55wlkxzf5b9n8rvm30mc95vgcw8b60pzs47q6vncp";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+I built html and plaintext because I want these formats myself. Probably we need more principled solution that would include all formats supported by texinfo.
