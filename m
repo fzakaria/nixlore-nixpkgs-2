@@ -1,16 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vector: 0.15.2 -> 0.16.1
-Date: Sat, 28 Aug 2021 12:21:18 +0000
-Message-ID: <135750.c907619176@nixpkgs.nixlore.dev>
-In-Reply-To: <135750@nixpkgs.nixlore.dev>
-References: <135750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.12.23 -> 0.12.24
+Date: Sat, 28 Aug 2021 12:22:12 +0000
+Message-ID: <136003.merged.1630153332@nixpkgs.nixlore.dev>
+In-Reply-To: <136003@nixpkgs.nixlore.dev>
+References: <136003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135750#issuecomment-907619176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136003
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather than doing a patch, I just discovered that there is a `--skip` flag on cargo test.
-I'm trying that.
+Merged into master as 33359f518b3e9254889fdbebca3be5509541f140.
