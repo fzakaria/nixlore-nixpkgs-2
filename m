@@ -1,56 +1,44 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goimapnotify: 2.0 -> 2.3.2
-Date: Sat, 28 Aug 2021 08:19:44 +0000
-Message-ID: <136021.patch.a2c3219778ff@nixpkgs.nixlore.dev>
-In-Reply-To: <136021@nixpkgs.nixlore.dev>
-References: <136021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Fetcher testing
+Date: Sat, 28 Aug 2021 08:34:27 +0000
+Message-ID: <136022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136021/commits/a2c3219778ff8f63c73c60b651bfde30e97ce2e2
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136022
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/goimapnotify/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/goimapnotify/default.nix b/pkgs/tools/networking/goimapnotify/default.nix
-index 619e364c884f..968d5774b5b5 100644
---- a/pkgs/tools/networking/goimapnotify/default.nix
-+++ b/pkgs/tools/networking/goimapnotify/default.nix
-@@ -1,24 +1,24 @@
--{ buildGoPackage, fetchFromGitLab, lib, runtimeShell }:
-+{ buildGoModule, fetchFromGitLab, lib, runtimeShell }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "goimapnotify";
--  version = "2.0";
--
--  goPackagePath = "gitlab.com/shackra/goimapnotify";
-+  version = "2.3.2";
- 
-   src = fetchFromGitLab {
-     owner = "shackra";
-     repo = "goimapnotify";
-     rev = version;
--    sha256 = "1d42gd3m2rkvy985d181dbcm5i3f7xsg2z8z6s4bpvw24pfnzs42";
-+    sha256 = "sha256-pkpdIkabxz9bu0LnyU1/wu1qqPc/pQqCn8tePc2fIfg=";
-   };
- 
-+  vendorSha256 = "sha256-4+2p/7BAEk+1V0TII9Q2O2YNX0rvBiw2Ss7k1dsvUbk=";
-+
-   postPatch = ''
--    substituteInPlace command.go --replace '"sh"' '"${runtimeShell}"'
-+    for f in command.go command_test.go; do
-+      substituteInPlace $f --replace '"sh"' '"${runtimeShell}"'
-+    done
-   '';
- 
--  goDeps = ./deps.nix;
--
-   meta = with lib; {
-     description =
-       "Execute scripts on IMAP mailbox changes (new/deleted/updated messages) using IDLE";
+Make maintenance easier on the fetchers and avoid problems.
+
+The `packageTests` attribute will serve two purposes:
+ - for ofborg: allow it to build tests in a __functor attrset like `fetchgit`
+ - for hydra, potentially, build the package tests. Enabling these is not part of this PR.
+
+Closes #133739
+
+Refs #128749 #135881 or really all of [topic: fetch](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen++label%3A%226.topic%3A+fetch%22+)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136022
+base-commit: a66236713c63c1928543efa99cb7455ff85aab9b
