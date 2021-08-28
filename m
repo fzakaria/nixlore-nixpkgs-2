@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tzlocal: 2.1 -> 3.0
-Date: Sat, 28 Aug 2021 07:44:31 +0000
-Message-ID: <134052.closed.1630136671@nixpkgs.nixlore.dev>
-In-Reply-To: <134052@nixpkgs.nixlore.dev>
-References: <134052@nixpkgs.nixlore.dev>
+Subject: Re: Repeatable fetcher tests
+Date: Sat, 28 Aug 2021 08:37:42 +0000
+Message-ID: <133739.c907594464@nixpkgs.nixlore.dev>
+In-Reply-To: <133739@nixpkgs.nixlore.dev>
+References: <133739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134052
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133739#issuecomment-907594464
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+And the salt can be derived from the unsalted drv path, which is exactly what we want. See #136022
