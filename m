@@ -1,31 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] howard-hinnant-date: unstable-2020-03-09 -> 3.0.1
-Date: Sat, 28 Aug 2021 06:04:54 +0000
-Message-ID: <135994.rc697815594@nixpkgs.nixlore.dev>
-In-Reply-To: <135994.patch.1d7311d36fba@nixpkgs.nixlore.dev>
-References: <135994@nixpkgs.nixlore.dev> <135994.patch.1d7311d36fba@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] srtp: 2.3.0 -> 2.4.0, switch to meson
+Date: Sat, 28 Aug 2021 06:07:02 +0000
+Message-ID: <136012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135994#discussion_r697815594
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136012
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/howard-hinnant-date/default.nix b/pkgs/development/libraries/howard-hinnant-date/default.nix
-> @@ -1,20 +1,21 @@
-> [...]
-> -    rev = "4c1968b8f038483037cadfdbad3215ce21d934bb";
-> -    sha256 = "0dywrf18v1znfnz0gdxgi2ydax466zq34gc1vvg2k7vq17a30wq3";
-> +    rev = "v${version}";
-> +    sha256 = "1qk7pgnk0bpinja28104qha6f7r1xwh5dy3gra7vjkqwl0jdwa35";
->    };
->  
->    patches = [
->      (fetchpatch {
+Fix cross-compilation & enable tests
 
-```suggestion
-    # Add pkg-config file
-    # https://github.com/HowardHinnant/date/pull/538
-    (fetchpatch {
-```
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136012
+base-commit: 3b2a731f12303210336af55172078d9081058c28
