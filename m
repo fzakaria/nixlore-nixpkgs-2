@@ -1,21 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "matthias-t" <matthias-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden: 1.22.1 -> 1.22.2
-Date: Sat, 28 Aug 2021 20:49:43 +0000
-Message-ID: <134841.r741055862@nixpkgs.nixlore.dev>
-In-Reply-To: <134841@nixpkgs.nixlore.dev>
-References: <134841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] psst: init at 318e069
+Date: Sat, 28 Aug 2021 20:50:52 +0000
+Message-ID: <134921.c907687970@nixpkgs.nixlore.dev>
+In-Reply-To: <134921@nixpkgs.nixlore.dev>
+References: <134921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134841#pullrequestreview-741055862
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134921#issuecomment-907687970
+X-GitHub-Login: matthias-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Test is still broken
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+I do, according to `nix-info -m`.
