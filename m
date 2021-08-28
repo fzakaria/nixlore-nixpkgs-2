@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.python*: disable LTO
-Date: Sat, 28 Aug 2021 12:28:12 +0000
-Message-ID: <131951.merged.1630153692@nixpkgs.nixlore.dev>
-In-Reply-To: <131951@nixpkgs.nixlore.dev>
-References: <131951@nixpkgs.nixlore.dev>
+Subject: Re: Python3 fails to build with musl
+Date: Sat, 28 Aug 2021 17:19:48 +0000
+Message-ID: <131557.closed.1630171188@nixpkgs.nixlore.dev>
+In-Reply-To: <131557@nixpkgs.nixlore.dev>
+References: <131557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131951
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131557
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2784f1bd6908b37ed0d686778f347e63692c0f84.
+Closed.
