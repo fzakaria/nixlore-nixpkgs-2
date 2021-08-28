@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.aiolifx: 0.6.9 -> 0.6.10
-Date: Sat, 28 Aug 2021 01:18:30 +0000
-Message-ID: <135993.patch.f58cfd33c2e6@nixpkgs.nixlore.dev>
-In-Reply-To: <135993@nixpkgs.nixlore.dev>
-References: <135993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] howard-hinnant-date: unstable-2020-03-09 -> 3.0.1
+Date: Sat, 28 Aug 2021 01:20:17 +0000
+Message-ID: <135994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135993/commits/f58cfd33c2e6ba5ccc5fd53ce5f53ee19c73faae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135994
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiolifx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* use updated pkg-config patch from alpine ports
+* remove unused curl build input
 
-diff --git a/pkgs/development/python-modules/aiolifx/default.nix b/pkgs/development/python-modules/aiolifx/default.nix
-index 748ed242ae9a..23fb3ef3fc99 100644
---- a/pkgs/development/python-modules/aiolifx/default.nix
-+++ b/pkgs/development/python-modules/aiolifx/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "aiolifx";
--  version = "0.6.9";
-+  version = "0.6.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0c28e9c058ee504a07eec11cb333bc6496d233da100dcab9c33549e9eb4985c0";
-+    sha256 = "b3aaf814dbc03666b22b08103990f260e58616ea64f2a28396653ef3b5fad4f9";
-   };
- 
-   # tests are not implemented
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/135994
+base-commit: ac0b44b1eea909a45e332aa3ed266dea0bd0a125
