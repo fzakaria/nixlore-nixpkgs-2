@@ -1,48 +1,34 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] root: 6.24.02 -> 6.24.06
-Date: Sat, 28 Aug 2021 14:25:11 +0000
-Message-ID: <136016.c907633582@nixpkgs.nixlore.dev>
-In-Reply-To: <136016@nixpkgs.nixlore.dev>
-References: <136016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.qcelemental: 0.21.0 -> 0.22.0
+Date: Sat, 28 Aug 2021 14:26:22 +0000
+Message-ID: <136034.c907633746@nixpkgs.nixlore.dev>
+In-Reply-To: <136034@nixpkgs.nixlore.dev>
+References: <136034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136016#issuecomment-907633582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136034#issuecomment-907633746
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136016` at 5ef09705 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 136034` at b0d63741 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages skipped due to time constraints:
+  2 packages failed to build:
 
-- hepmc3
-- python38Packages.hepmc3
-- python39Packages.hepmc3
-- yoda-with-root
+- python38Packages.qcelemental <https://gist.github.com/3cc5a955458a485d65715061db0f24cd>
+- python39Packages.qcelemental <https://gist.github.com/8d85e02daf3e7532813b4cd96fc49665>
 
-  1 package built successfully:
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
-- root
+--------
 
-  2 suggestions:
+Result of `nixpkgs-review pr 136034` at b0d63741 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+  4 packages built successfully:
 
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/science/misc/root/default.nix:182:5:
-```
-    |
-182 |     license = licenses.lgpl21;
-    |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/science/misc/root/default.nix:76:5:
-```
-   |
-76 |     ./sw_vers.patch
-   |     ^
-```
+- python38Packages.qcelemental
+- python38Packages.qcengine
+- python39Packages.qcelemental
+- python39Packages.qcengine
