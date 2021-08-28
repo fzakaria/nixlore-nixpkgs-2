@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cwyc" <cwyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.39.2 -> 0.39.4
-Date: Sat, 28 Aug 2021 03:11:40 +0000
-Message-ID: <136000.patch.4f9e77d17cfb@nixpkgs.nixlore.dev>
-In-Reply-To: <136000@nixpkgs.nixlore.dev>
-References: <136000@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4: Can't mount SD card during boot [new model]
+Date: Sat, 28 Aug 2021 03:26:49 +0000
+Message-ID: <135828.c907559504@nixpkgs.nixlore.dev>
+In-Reply-To: <135828@nixpkgs.nixlore.dev>
+References: <135828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136000/commits/4f9e77d17cfb4fb9f93bdc7db92763771c3ededb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-907559504
+X-GitHub-Login: cwyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnsproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-index 3debf67f81a9..77f1bf694459 100644
---- a/pkgs/tools/networking/dnsproxy/default.nix
-+++ b/pkgs/tools/networking/dnsproxy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dnsproxy";
--  version = "0.39.2";
-+  version = "0.39.4";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-FuPNWoLsqPvz4J+ymfEKBjPmLlxwDUp/196REDnGPmQ=";
-+    sha256 = "sha256-dF3xyyOqWzjHW8cFdGlb3BCCGVy+eWW5OesKEK7pEjw=";
-   };
- 
-   vendorSha256 = null;
+Unfortunately, my Raspberry Pi just died (the hw is terribly unreliable!), so I won't be able to test any fixes.
