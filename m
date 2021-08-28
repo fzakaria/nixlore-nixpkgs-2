@@ -1,24 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.libiscsi: fix build
-Date: Sat, 28 Aug 2021 00:43:12 +0000
-Message-ID: <135903.rc697778150@nixpkgs.nixlore.dev>
-In-Reply-To: <135903.rc697759424@nixpkgs.nixlore.dev>
-References: <135903@nixpkgs.nixlore.dev> <135903.rc697759424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Aws sdk cpp disable flaky test
+Date: Sat, 28 Aug 2021 00:44:07 +0000
+Message-ID: <135928.c907539645@nixpkgs.nixlore.dev>
+In-Reply-To: <135928@nixpkgs.nixlore.dev>
+References: <135928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135903#discussion_r697778150
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135928#issuecomment-907539645
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libiscsi/default.nix b/pkgs/development/libraries/libiscsi/default.nix
-> @@ -13,8 +13,13 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ autoreconfHook ];
->  
-> +  # This can be removed after >=1.20.0, or if the build suceeds with
-> +  # pie enabled (default on Musl).
-> +  hardeningDisable = [ "pie" ];
-
-Yep, for instance it needs to be disabled unconditionally in https://github.com/NixOS/nixpkgs/pull/104091
+cool, I did it in a separate commit, let me revert.
