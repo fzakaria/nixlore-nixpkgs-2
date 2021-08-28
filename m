@@ -1,32 +1,23 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/adb: switch to android-tools built from source
-Date: Sat, 28 Aug 2021 15:29:29 +0000
-Message-ID: <136040.patch.146961e814c2@nixpkgs.nixlore.dev>
-In-Reply-To: <136040@nixpkgs.nixlore.dev>
-References: <136040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: Add patch that fixes enableDebugging gnucash
+Date: Sat, 28 Aug 2021 15:30:00 +0000
+Message-ID: <135957.rc697883674@nixpkgs.nixlore.dev>
+In-Reply-To: <135957.patch.c963ea14aad8@nixpkgs.nixlore.dev>
+References: <135957@nixpkgs.nixlore.dev> <135957.patch.c963ea14aad8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136040/commits/146961e814c22e9cbfaaa6a75c278efb90e664f0
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135957#discussion_r697883674
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/adb.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+> @@ -33,6 +33,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "0csp8iddhc901vv09gl5lj970g6ili696vwj4vdpkiprp7gh26r5";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
 
-diff --git a/nixos/modules/programs/adb.nix b/nixos/modules/programs/adb.nix
-index 83bcfe886aa1..9e9e37f92a87 100644
---- a/nixos/modules/programs/adb.nix
-+++ b/nixos/modules/programs/adb.nix
-@@ -23,8 +23,7 @@ with lib;
-   ###### implementation
-   config = mkIf config.programs.adb.enable {
-     services.udev.packages = [ pkgs.android-udev-rules ];
--    # Give platform-tools lower priority so mke2fs+friends are taken from other packages first
--    environment.systemPackages = [ (lowPrio pkgs.androidenv.androidPkgs_9_0.platform-tools) ];
-+    environment.systemPackages = [ pkgs.android-tools ];
-     users.groups.adbusers = {};
-   };
- }
+Please add a comment about the patch (above fetchpatch). What does it do / why is it needed? Can we remove it on the next version bump?
