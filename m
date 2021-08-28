@@ -1,30 +1,29 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libguestfs: 1.40.2 -> 1.44.1
-Date: Sat, 28 Aug 2021 09:41:33 +0000
-Message-ID: <135900.r741009327@nixpkgs.nixlore.dev>
-In-Reply-To: <135900@nixpkgs.nixlore.dev>
-References: <135900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: use PyPI tarball
+Date: Sat, 28 Aug 2021 09:49:29 +0000
+Message-ID: <136010.rc697845900@nixpkgs.nixlore.dev>
+In-Reply-To: <136010.patch.0a7137a2dfe0@nixpkgs.nixlore.dev>
+References: <136010@nixpkgs.nixlore.dev> <136010.patch.0a7137a2dfe0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135900#pullrequestreview-741009327
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136010#discussion_r697845900
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
+> @@ -38,16 +34,13 @@ buildPythonPackage rec {
+>          ++ lib.optional phantomjsSupport phantomjs2;
+>      in [ ''--prefix PATH : "${lib.makeBinPath packagesToBinPath}"'' ];
 
-Big kudos for upstreaming the patch :)
+```suggestion
 
-Result of `nixpkgs-review pr 135900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  # build_lazy_extractors assumes this directory exists
+  # but it is not present in the pypi package
+  postPatch = ''
+    mkdir -p ytdlp_plugins/extractor
+  '';
+```
 
-  6 packages built:
-
-- diffoscope
-- libguestfs
-- libguestfs-with-appliance
-- python38Packages.guestfs
-- python39Packages.guestfs
-- vagrant
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+this should fix lazy extractors, taken from #133762
