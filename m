@@ -1,15 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] openssl: 1.1.1k -> 1.1.1l
-Date: Sat, 28 Aug 2021 00:42:54 +0000
-Message-ID: <135990.c907539431@nixpkgs.nixlore.dev>
-In-Reply-To: <135990@nixpkgs.nixlore.dev>
-References: <135990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.libiscsi: fix build
+Date: Sat, 28 Aug 2021 00:43:12 +0000
+Message-ID: <135903.rc697778150@nixpkgs.nixlore.dev>
+In-Reply-To: <135903.rc697759424@nixpkgs.nixlore.dev>
+References: <135903@nixpkgs.nixlore.dev> <135903.rc697759424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135990#issuecomment-907539431
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135903#discussion_r697778150
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should probably at least wait long enough for problems to show up on master before thinking of merging this.
+> diff --git a/pkgs/development/libraries/libiscsi/default.nix b/pkgs/development/libraries/libiscsi/default.nix
+> @@ -13,8 +13,13 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ autoreconfHook ];
+>  
+> +  # This can be removed after >=1.20.0, or if the build suceeds with
+> +  # pie enabled (default on Musl).
+> +  hardeningDisable = [ "pie" ];
+
+Yep, for instance it needs to be disabled unconditionally in https://github.com/NixOS/nixpkgs/pull/104091
