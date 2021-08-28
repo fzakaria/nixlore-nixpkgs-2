@@ -1,37 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tfsec: 0.58.4 -> 0.58.5
-Date: Sat, 28 Aug 2021 07:50:27 +0000
-Message-ID: <136019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tfsec: 0.58.4 -> 0.58.5
+Date: Sat, 28 Aug 2021 07:50:28 +0000
+Message-ID: <136019.patch.4e04f84aacea@nixpkgs.nixlore.dev>
+In-Reply-To: <136019@nixpkgs.nixlore.dev>
+References: <136019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136019/commits/4e04f84aacea7760d97a244a03c999d379081875
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.58.5
-
-Change log: https://github.com/aquasecurity/tfsec/releases/tag/v0.58.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136019
-base-commit: b769bd2b01bce5afe0af703218593355c6f52337
+ pkgs/development/tools/analysis/tfsec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
+index 2ea5ce3090e5..5c4f07482c90 100644
+--- a/pkgs/development/tools/analysis/tfsec/default.nix
++++ b/pkgs/development/tools/analysis/tfsec/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoPackage rec {
+   pname = "tfsec";
+-  version = "0.58.4";
++  version = "0.58.5";
+ 
+   src = fetchFromGitHub {
+     owner = "aquasecurity";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-gnipQyjisi1iY1SSmESrwNvxyacq9fsva8IY3W6Gpd8=";
++    sha256 = "sha256-awTRECHHNGebzV08Qy2I6rX4eS2z07NZLsQFPoA0UXA=";
+   };
+ 
+   goPackagePath = "github.com/aquasecurity/tfsec";
