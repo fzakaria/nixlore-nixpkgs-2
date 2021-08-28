@@ -1,40 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simgear: 2020.3.8 -> 2020.3.11
-Date: Sat, 28 Aug 2021 01:07:44 +0000
-Message-ID: <135992.patch.ff3aa121fdcb@nixpkgs.nixlore.dev>
-In-Reply-To: <135992@nixpkgs.nixlore.dev>
-References: <135992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses: 2021-03 -> 2021-06
+Date: Sat, 28 Aug 2021 01:11:24 +0000
+Message-ID: <135919.rc697782581@nixpkgs.nixlore.dev>
+In-Reply-To: <135919.rc697772233@nixpkgs.nixlore.dev>
+References: <135919@nixpkgs.nixlore.dev> <135919.rc697772233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135992/commits/ff3aa121fdcb16c29374a924714f03e32f56181d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135919#discussion_r697782581
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/simgear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+> @@ -248,12 +248,12 @@ rec {
+> [...]
+> -    version = "10.2.0";
+> +    version = "10.3.2";
+>  
+>      src = fetchzip {
+>        stripRoot = false;
+> -      url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/tools/cdt/releases/10.2/${name}/${name}.zip";
+> -      sha256 = "1r30cbpbzw3dfcsn54p6sqip86dqhydhsppjgaz60b6z138vzx49";
+> +      url = "https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/tools/cdt/releases/10.3/${name}/${name}.zip";
 
-diff --git a/pkgs/development/libraries/simgear/default.nix b/pkgs/development/libraries/simgear/default.nix
-index b5df83a0b90c..6167d63544f4 100644
---- a/pkgs/development/libraries/simgear/default.nix
-+++ b/pkgs/development/libraries/simgear/default.nix
-@@ -4,7 +4,7 @@
- , curl
- }:
- let
--  version = "2020.3.8";
-+  version = "2020.3.11";
-   shortVersion = builtins.substring 0 6 version;
- in
- stdenv.mkDerivation rec {
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/flightgear/release-${shortVersion}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-UXcWV9MPu7c+QlFjrhxtQ6ruAcxuKtewwphu4tt5dWc=";
-+    sha256 = "sha256-u438vCo7AUPR/88B0alh5WbvId0z2cx2jW2apYcdTzw=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+didn't know about that function, thanks!  fixed.
