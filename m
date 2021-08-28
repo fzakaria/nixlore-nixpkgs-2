@@ -1,15 +1,15 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pytorch: RuntimeError: fft: ATen not compiled with MKL support
-Date: Sat, 28 Aug 2021 15:07:18 +0000
-Message-ID: <135488.closed.1630163238@nixpkgs.nixlore.dev>
+Date: Sat, 28 Aug 2021 18:47:26 +0000
+Message-ID: <135488.c907671932@nixpkgs.nixlore.dev>
 In-Reply-To: <135488@nixpkgs.nixlore.dev>
 References: <135488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135488
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135488#issuecomment-907671932
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks @yl3dy ! Dealing with overlays is kind of a pain. Is there any way we could get a feature flag on pytorch for this? I'm not familiar with the details but it seems like it could be done similar to the cuda/non-cuda situation.
