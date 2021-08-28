@@ -1,22 +1,37 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: 1.1.1k -> 1.1.1l
-Date: Sat, 28 Aug 2021 10:12:04 +0000
-Message-ID: <135611.c907605088@nixpkgs.nixlore.dev>
-In-Reply-To: <135611@nixpkgs.nixlore.dev>
-References: <135611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssldump: 1.1 -> 1.4
+Date: Sat, 28 Aug 2021 10:12:41 +0000
+Message-ID: <136024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135611#issuecomment-907605088
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136024
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Because we agreed it was bad enough that we didn't want to wait through a staging cycle, master was chosen deliberately.
-> 
-> Is this something new? I can't see a precedent for this procedure
-> https://github.com/NixOS/nixpkgs/pulls?page=1&q=is%3Apr+base%3Amaster+is%3Aclosed+label%3A%2210.rebuild-linux%3A+5001%2B%22
->  stdenv rebuilds are slow, so putting them onto master should be justified
+###### Motivation for this change
+Update to latest upstream release 1.4
 
-https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+base%3Amaster+is%3Aclosed+label%3A%2210.rebuild-linux%3A+5001%2B%22+label%3A%221.severity%3A+security%22
-Your link with more filtering shows a few previous cases, the systemd one is probably the most recent.
+Change log: https://github.com/adulau/ssldump/blob/master/ChangeLog
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136024
+base-commit: b9e35f1c8681de3d225ec36fae720011d4c51f94
