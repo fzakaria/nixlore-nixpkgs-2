@@ -1,36 +1,88 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pygame: 2.0.1 -> 2.1.0
-Date: Sat, 28 Aug 2021 05:07:03 +0000
-Message-ID: <136009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] timidity: enable darwin support
+Date: Sat, 28 Aug 2021 05:07:04 +0000
+Message-ID: <136009.patch.55b68d31884a@nixpkgs.nixlore.dev>
+In-Reply-To: <136009@nixpkgs.nixlore.dev>
+References: <136009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136009/commits/55b68d31884a7ab75eb8d48c8a3a20920113bfa3
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bumps pygame from 2.0.1 to the first 2.0.2 pre-release. This is the first release in over a year and contains significant improvements.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136009
-base-commit: 5d7cfc43bba88505c5bba0650dc9f1f4bf69c1b6
+ pkgs/tools/misc/timidity/default.nix | 27 ++++++++++++++++++++++-----
+ pkgs/top-level/all-packages.nix      |  4 +++-
+ 2 files changed, 25 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/timidity/default.nix b/pkgs/tools/misc/timidity/default.nix
+index 368efcf9de30..42d6d5da4e08 100644
+--- a/pkgs/tools/misc/timidity/default.nix
++++ b/pkgs/tools/misc/timidity/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, alsa-lib, libjack2, ncurses, pkg-config }:
++{ lib, stdenv, fetchurl, alsa-lib, libjack2, CoreAudio, ncurses, pkg-config }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "timidity";
+@@ -12,9 +12,24 @@ stdenv.mkDerivation rec {
+   patches = [ ./timidity-iA-Oj.patch ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ alsa-lib libjack2 ncurses ];
+-
+-  configureFlags = [ "--enable-audio=oss,alsa,jack" "--enable-alsaseq" "--with-default-output=alsa" "--enable-ncurses" ];
++  buildInputs = [
++    libjack2
++    ncurses
++  ] ++ lib.optionals stdenv.isLinux [
++    alsa-lib
++  ] ++ lib.optionals stdenv.isDarwin [
++    CoreAudio
++  ];
++
++  configureFlags = [
++    "--enable-ncurses"
++  ] ++ lib.optionals stdenv.isLinux [
++    "--enable-audio=oss,alsa,jack"
++    "--enable-alsaseq"
++    "--with-default-output=alsa"
++  ] ++ lib.optionals stdenv.isDarwin [
++    "--enable-audio=darwin,jack"
++  ];
+ 
+   NIX_LDFLAGS = "-ljack -L${libjack2}/lib";
+ 
+@@ -29,12 +44,14 @@ stdenv.mkDerivation rec {
+     cp ${./timidity.cfg} $out/share/timidity/timidity.cfg
+     tar --strip-components=1 -xf $instruments -C $out/share/timidity/
+   '';
++  # This fixup step is unnecessary and fails on Darwin
++  dontRewriteSymlinks = stdenv.isDarwin;
+ 
+   meta = with lib; {
+     homepage = "https://sourceforge.net/projects/timidity/";
+     license = licenses.gpl2;
+     description = "A software MIDI renderer";
+     maintainers = [ maintainers.marcweber ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d97f407163d7..ac9633558792 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28333,7 +28333,9 @@ with pkgs;
+ 
+   timg = callPackage ../tools/graphics/timg { };
+ 
+-  timidity = callPackage ../tools/misc/timidity { };
++  timidity = callPackage ../tools/misc/timidity {
++    inherit (darwin.apple_sdk.frameworks) CoreAudio;
++  };
+ 
+   tint2 = callPackage ../applications/misc/tint2 { };
+ 
