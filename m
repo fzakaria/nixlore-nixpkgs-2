@@ -1,37 +1,34 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm/update-git.py: Automatically commit the changes
-Date: Sat, 28 Aug 2021 20:56:23 +0000
-Message-ID: <136061.patch.680c2e60c9cf@nixpkgs.nixlore.dev>
-In-Reply-To: <136061@nixpkgs.nixlore.dev>
-References: <136061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages/update.sh: Support LLVM 13+
+Date: Sat, 28 Aug 2021 20:56:47 +0000
+Message-ID: <136062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136061/commits/680c2e60c9cf5d0bbeb81a31cfec2ca0c77b903a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136062
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/update-git.py | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/llvm/update-git.py b/pkgs/development/compilers/llvm/update-git.py
-index 880cad1c72b1..488f415f4394 100755
---- a/pkgs/development/compilers/llvm/update-git.py
-+++ b/pkgs/development/compilers/llvm/update-git.py
-@@ -79,8 +79,14 @@ hash = nix_prefetch_url(f'https://github.com/llvm/llvm-project/archive/{commit["
- print('Updating default.nix...')
- with fileinput.FileInput(DEFAULT_NIX, inplace=True) as f:
-     for line in f:
-+        if match := re.search(r'^  rev-version = "unstable-(.+)";', line):
-+                old_date = match.group(1)
-         result = re.sub(r'^  release_version = ".+";', f'  release_version = "{release_version}";', line)
-         result = re.sub(r'^  rev = ".*";', f'  rev = "{commit["sha"]}";', result)
-         result = re.sub(r'^  rev-version = ".+";', f'  rev-version = "{version}";', result)
-         result = re.sub(r'^    sha256 = ".+";', f'    sha256 = "{hash}";', result)
-         print(result, end='')
-+# Commit the result:
-+commit_message = f"llvmPackages_git: {old_date} -> {date}"
-+subprocess.run(['git', 'add', DEFAULT_NIX], check=True)
-+subprocess.run(['git', 'commit', '--file=-'], input=commit_message.encode(), check=True)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136062
+base-commit: 0f157df1a38b862ff52340f61a96c0aa0a5ea461
