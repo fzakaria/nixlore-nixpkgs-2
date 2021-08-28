@@ -1,38 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfsec: 0.58.4 -> 0.58.5
-Date: Sat, 28 Aug 2021 07:50:28 +0000
-Message-ID: <136019.patch.4e04f84aacea@nixpkgs.nixlore.dev>
-In-Reply-To: <136019@nixpkgs.nixlore.dev>
-References: <136019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: 1.1.1k -> 1.1.1l
+Date: Sat, 28 Aug 2021 07:52:41 +0000
+Message-ID: <135611.c907589561@nixpkgs.nixlore.dev>
+In-Reply-To: <135611@nixpkgs.nixlore.dev>
+References: <135611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136019/commits/4e04f84aacea7760d97a244a03c999d379081875
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135611#issuecomment-907589561
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tfsec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Because we agreed it was bad enough that we didn't want to wait through a staging cycle, master was chosen deliberately.
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index 2ea5ce3090e5..5c4f07482c90 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoPackage rec {
-   pname = "tfsec";
--  version = "0.58.4";
-+  version = "0.58.5";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-gnipQyjisi1iY1SSmESrwNvxyacq9fsva8IY3W6Gpd8=";
-+    sha256 = "sha256-awTRECHHNGebzV08Qy2I6rX4eS2z07NZLsQFPoA0UXA=";
-   };
- 
-   goPackagePath = "github.com/aquasecurity/tfsec";
+Is this something new? I can't see a precedent for this procedure
+https://github.com/NixOS/nixpkgs/pulls?page=1&q=is%3Apr+base%3Amaster+is%3Aclosed+label%3A%2210.rebuild-linux%3A+5001%2B%22
+ stdenv rebuilds are slow, so putting them onto master should be justified
