@@ -1,45 +1,35 @@
-From: "Guillaume Cugnet" <82266037+legrec14@users.noreply.github.com>
+From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] exodus: 21.1.18 -> 21.8.19
-Date: Sat, 28 Aug 2021 15:21:07 +0000
-Message-ID: <136038.patch.0f661bdef218@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] exodus: fix the desktop file patch
+Date: Sat, 28 Aug 2021 15:21:08 +0000
+Message-ID: <136038.patch.b6ff8e22aebe@nixpkgs.nixlore.dev>
 In-Reply-To: <136038@nixpkgs.nixlore.dev>
 References: <136038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136038/commits/0f661bdef2186725f98e93d7c05ea54f25c97f3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136038/commits/b6ff8e22aebeac2923850fc38fce408a9850f4cc
 X-GitHub-Login: gcugnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a1d57f6d798331074ad39dfe568fd3472543214)
+Escapes for ` and a %u have been added in upstream .desktop file, breaking the
+patch in the derivation.
+
+(cherry picked from commit 8ad3441f2d1c50f02f4d1326502a64d8f2bd5fb8)
 ---
- pkgs/applications/blockchains/exodus/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/exodus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
-index 72af1af9536d..177d2a3323f9 100644
+index 177d2a3323f9..5d8beeb20edd 100644
 --- a/pkgs/applications/blockchains/exodus/default.nix
 +++ b/pkgs/applications/blockchains/exodus/default.nix
-@@ -4,11 +4,11 @@ cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core, libxkbcommon, mesa }:
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     ln -s $out/bin/Exodus $out/bin/exodus
+     ln -s $out/exodus.desktop $out/share/applications
+     substituteInPlace $out/share/applications/exodus.desktop \
+-          --replace 'Exec=bash -c "cd `dirname %k` && ./Exodus"' "Exec=Exodus"
++          --replace 'Exec=bash -c "cd \`dirname %k\` && ./Exodus %u"' "Exec=Exodus %u"
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "exodus";
--  version = "21.1.18";
-+  version = "21.8.19";
- 
-   src = fetchurl {
-     url = "https://downloads.exodus.io/releases/${pname}-linux-x64-${version}.zip";
--    sha256 = "sha256-cc0m1gOwIY4M0ljSSdj8WaQfU/ikGI1Zlf8gGDdht4Q=";
-+    sha256 = "1ssacadx5hdxq0cljb869ds3d11i4fyy3qd5hzh8wk5mlpdnba6k";
-   };
- 
-   sourceRoot = ".";
-@@ -49,6 +49,7 @@ stdenv.mkDerivation rec {
-       xorg.libXfixes
-       xorg.libXi
-       xorg.libXrender
-+      xorg.libxshmfence
-       xorg.libXtst
-       xorg_sys_opengl
-       util-linux
+   dontPatchELF = true;
