@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scid-vs-pc: 4.21 -> 4.22
-Date: Sat, 28 Aug 2021 15:46:00 +0000
-Message-ID: <135988.merged.1630165560@nixpkgs.nixlore.dev>
-In-Reply-To: <135988@nixpkgs.nixlore.dev>
-References: <135988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnum4: 1.4.18 -> 1.4.19
+Date: Sat, 28 Aug 2021 15:46:27 +0000
+Message-ID: <136037.rc697885398@nixpkgs.nixlore.dev>
+In-Reply-To: <136037.rc697882266@nixpkgs.nixlore.dev>
+References: <136037@nixpkgs.nixlore.dev> <136037.rc697882266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135988
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136037#discussion_r697885398
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc2d883d5c3402b554a267115c9c627d1aed1894.
+> diff --git a/pkgs/development/tools/misc/gnum4/default.nix b/pkgs/development/tools/misc/gnum4/default.nix
+> @@ -7,27 +7,19 @@
+> [...]
+> +    sha256 = "sha256-swapHA/ZO8QoDPwumMt6s5gf91oYe+oyk4EfRSyJqMg=";
+>    };
+>  
+>    doCheck = false;
+>  
+>    configureFlags = [ "--with-syscmd-shell=${stdenv.shell}" ];
+>  
+>    # Upstream is aware of it; it may be in the next release.
+
+That is right. Fixed.
