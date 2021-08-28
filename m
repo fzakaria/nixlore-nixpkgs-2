@@ -1,124 +1,63 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] invalidateFetcherByDrvHash move docs to manual
-Date: Sat, 28 Aug 2021 08:34:33 +0000
-Message-ID: <136022.patch.ac78ae80a43c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] Revert "Add packageTests"
+Date: Sat, 28 Aug 2021 08:34:34 +0000
+Message-ID: <136022.patch.8651143b791b@nixpkgs.nixlore.dev>
 In-Reply-To: <136022@nixpkgs.nixlore.dev>
 References: <136022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136022/commits/ac78ae80a43c9ab27a434c3d1c62176cf93b5296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136022/commits/8651143b791b611ec185fcfed626dff085f7e032
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/builders/fetchers.chapter.md              |  2 +-
- doc/builders/special.xml                      |  1 +
- .../invalidateFetcherByDrvHash.section.md     | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 31 ++-----------------
- 4 files changed, 35 insertions(+), 30 deletions(-)
- create mode 100644 doc/builders/special/invalidateFetcherByDrvHash.section.md
+This reverts commit 87b3740d66b369e4e447f3fcb58a657a268f213d.
 
-diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
-index 2e2786c98792..b1b00106b6c9 100644
---- a/doc/builders/fetchers.chapter.md
-+++ b/doc/builders/fetchers.chapter.md
-@@ -6,7 +6,7 @@ When using Nix, you will frequently need to download source code and other files
- 
- Because fixed output derivations are _identified_ by their hash, a common mistake is to update a fetcher's URL or a version parameter, without updating the hash. **This will cause the old contents to be used.** So remember to always invalidate the hash argument.
- 
--For those who develop and maintain fetcheres, a similar problem arises with changes to the implementation of a fetcher. These may cause a fixed output derivation to fail, but won't normally be caught by tests because the supposed output is already in the store or cache. For the purpose of testing, you can use a trick that is embodied by the `invalidateFetcherByDrvHash` function. It uses the derivation `name` to create a unique output path per fetcher implementation, defeating the caching precisely where it would be harmful.
-+For those who develop and maintain fetcheres, a similar problem arises with changes to the implementation of a fetcher. These may cause a fixed output derivation to fail, but won't normally be caught by tests because the supposed output is already in the store or cache. For the purpose of testing, you can use a trick that is embodied by the [`invalidateFetcherByDrvHash`](#sec-pkgs-invalidateFetcherByDrvHash) function. It uses the derivation `name` to create a unique output path per fetcher implementation, defeating the caching precisely where it would be harmful.
- 
- ## `fetchurl` and `fetchzip` {#fetchurl}
- 
-diff --git a/doc/builders/special.xml b/doc/builders/special.xml
-index 8902ce5c8132..2f84599cdd4f 100644
---- a/doc/builders/special.xml
-+++ b/doc/builders/special.xml
-@@ -7,4 +7,5 @@
-  </para>
-  <xi:include href="special/fhs-environments.section.xml" />
-  <xi:include href="special/mkshell.section.xml" />
-+ <xi:include href="special/invalidateFetcherByDrvHash.section.xml" />
- </chapter>
-diff --git a/doc/builders/special/invalidateFetcherByDrvHash.section.md b/doc/builders/special/invalidateFetcherByDrvHash.section.md
-new file mode 100644
-index 000000000000..7c2f03a64b7b
---- /dev/null
-+++ b/doc/builders/special/invalidateFetcherByDrvHash.section.md
-@@ -0,0 +1,31 @@
-+
-+## `invalidateFetcherByDrvHash` {#sec-pkgs-invalidateFetcherByDrvHash}
-+
-+Use the derivation hash to invalidate the output via name, for testing.
-+
-+Type: `(a@{ name, ... } -> Derivation) -> a -> Derivation`
-+
-+Normally, fixed output derivations can and should be cached by their output
-+hash only, but for testing we want to re-fetch everytime the fetcher changes.
-+
-+Changes to the fetcher become apparent in the drvPath, which is a hash of
-+how to fetch, rather than a fixed store path.
-+By inserting this hash into the name, we can make sure to re-run the fetcher
-+every time the fetcher changes.
-+
-+This relies on the assumption that Nix isn't clever enough to reuse its
-+database of local store contents to optimize fetching.
-+
-+You might notice that the "salted" name derives from the normal invocation,
-+not the final derivation. `invalidateFetcherByDrvHash` has to invoke the fetcher
-+function twice: once to get a derivation hash, and again to produce the final
-+fixed output derivation.
-+
-+Example:
-+
-+    tests.fetchgit = invalidateFetcherByDrvHash fetchgit {
-+      name = "nix-source";
-+      url = "https://github.com/NixOS/nix";
-+      rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
-+      sha256 = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
-+    };
+packageTests wasn't inherently wrong, but I am not fully convinced
+that it is necessary. Specifically, it would only be used by:
+
+ - `nix-build`, which is going to be a legacy command in the mid term
+ - ofborg, perhaps, not even implemented
+
+whereas the following use cases do not need it:
+
+ - `nix build` (experimental command with a future, unlike `nix-build`)
+ - `release.nix` (Hydra), might use similar logic but not reuse this
+
+Further, considering that this is only necessary for tests of
+functions, I am hesitant to introduce it.
+Meanwhile, it should not hinder the rest of the PR.
+---
+ pkgs/top-level/all-packages.nix | 18 ------------------
+ 1 file changed, 18 deletions(-)
+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b34e7e18541..13027f2104b0 100644
+index 13027f2104b0..de79cc3014c2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -614,35 +614,8 @@ with pkgs;
+@@ -119,24 +119,6 @@ with pkgs;
+     callTest = t: t.test;
+   };
  
-   installShellFiles = callPackage ../build-support/install-shell-files {};
+-  ### Traversal for package tests
+-
+-  # Whereas most tests can be run with `nix-build -A my-package.tests`, this
+-  # does not work for tests on a __functor attrset.
+-  # TODO: enable these on hydra.nixos.org?
+-  packageTests = let
+-    getTests = attrs:
+-      if builtins.typeOf attrs != "set"
+-      then {}
+-      else if lib.isDerivation attrs
+-        then lib.recurseIntoAttrs attrs.tests or {}
+-        else if attrs?__functor
+-        then lib.recurseIntoAttrs attrs.tests or {}
+-        else lib.mapAttrs (k: if k == "recurseForDerivations" then v: v else getTests) attrs;
+-    in
+-      getTests pkgs;
+-
+-
+   ### BUILD SUPPORT
  
--  /*
--    Use the derivation hash to invalidate the output via name, for testing
--    purposes.
--
--    Type: (a@{ name, ... } -> Derivation) -> a -> Derivation
--
--    Normally, fixed output derivations can and should be cached by their output
--    hash only, but for testing we want to re-fetch everytime the fetcher changes.
--
--    Changes to the fetcher become apparent in the drvPath, which is a hash of
--    how to fetch, rather than a fixed store path.
--    By inserting this hash into the name, we can make sure to re-run the fetcher
--    every time the fetcher changes.
--
--    This relies on the assumption that Nix isn't clever enough to reuse its
--    database of local store contents to optimize fetching.
--
--    Note that the "salt" derives from a different drv than the final fetcher
--    drv. This is necessary, because it can not be defined recursively.
--
--    Example:
--
--      tests.fetchgit = invalidateFetcherByDrvHash fetchgit {
--        name = "nix-source";
--        url = "https://github.com/NixOS/nix";
--        rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
--        sha256 = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
--      };
--  */
-+  # See doc/builders/special/invalidateFetcherByDrvHash.section.md or
-+  # https://nixos.org/manual/nixpkgs/unstable/#sec-pkgs-invalidateFetcherByDrvHash
-   invalidateFetcherByDrvHash = f: args:
-     let
-       drvPath = (f args).drvPath;
+   auditBlasHook = makeSetupHook
