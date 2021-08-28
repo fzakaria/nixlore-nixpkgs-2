@@ -1,36 +1,31 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pax-utils: 1.2.8 -> 1.3.3
-Date: Sat, 28 Aug 2021 19:57:43 +0000
-Message-ID: <136055.patch.a693aca24d35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pax-utils: clarify license
+Date: Sat, 28 Aug 2021 19:57:44 +0000
+Message-ID: <136055.patch.4dd783a187f7@nixpkgs.nixlore.dev>
 In-Reply-To: <136055@nixpkgs.nixlore.dev>
 References: <136055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136055/commits/a693aca24d35d1f560b47c74820ac4a779b024ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136055/commits/4dd783a187f71a6735867820233cd50e62f610b3
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/pax-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/pax-utils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/pax-utils/default.nix b/pkgs/os-specific/linux/pax-utils/default.nix
-index 40159cd2acd8..2e757b8d2a1d 100644
+index 2e757b8d2a1d..db5763029977 100644
 --- a/pkgs/os-specific/linux/pax-utils/default.nix
 +++ b/pkgs/os-specific/linux/pax-utils/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pax-utils";
--  version = "1.2.8";
-+  version = "1.3.3";
- 
-   src = fetchurl {
-     url = "http://distfiles.gentoo.org/distfiles/${pname}-${version}.tar.xz";
--    sha256 = "sha256-urTIhG4dLMNmnPqSMdIdszWEHX1Y+eGc0Jn+bOYmsVc=";
-+    sha256 = "sha256-7sp/vZi8Zr6tSncADCAl2fF+qCAbhCRYgkBs4AubaxQ=";
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+       binary files.
+     '';
+     homepage = "https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ thoughtpolice joachifm ];
    };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
