@@ -1,48 +1,56 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libdeltachat: 1.56.0 -> 1.59.0
-Date: Sat, 28 Aug 2021 19:14:14 +0000
-Message-ID: <136050.patch.50968f23415a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] deltachat-cursed: 0.2.0 -> 0.3.0
+Date: Sat, 28 Aug 2021 19:14:15 +0000
+Message-ID: <136050.patch.b6ea4c478b16@nixpkgs.nixlore.dev>
 In-Reply-To: <136050@nixpkgs.nixlore.dev>
 References: <136050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136050/commits/50968f23415a656a127502a55aaa732ed585f99a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136050/commits/b6ea4c478b163cda1dfefc420cb2cb51d74ed2dc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/deltachat/deltachat-core-rust/blob/1.59.0/CHANGELOG.md
+https://github.com/adbenitez/deltachat-cursed/blob/v0.3.0/CHANGELOG.md
 ---
- pkgs/development/libraries/libdeltachat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../instant-messengers/deltachat-cursed/default.nix       | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
-index 6a0a6ae5c874..c61636bfb95f 100644
---- a/pkgs/development/libraries/libdeltachat/default.nix
-+++ b/pkgs/development/libraries/libdeltachat/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
+index e7263b1d1617..8a04d75f5a63 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
+@@ -8,19 +8,22 @@
  
- stdenv.mkDerivation rec {
-   pname = "libdeltachat";
--  version = "1.56.0";
-+  version = "1.59.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "deltachat-cursed";
+-  version = "0.2.0";
++  version = "0.3.0";
  
    src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-core-rust";
-     rev = version;
--    sha256 = "sha256-ZyVEI6q+GzHLEFH01TxS7NqwT7zqVgg0vduyf/fibB8=";
-+    sha256 = "1lwck5gb2kys7wxg08q3pnb8cqhzwwqy6nxcf2yc030gmnwm4sya";
-   };
- 
-   patches = [
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    sha256 = "0pb1rcv45xa95ziqap94yy52fy02vh401iqsgi18nm1j6iyyngc8";
-+    sha256 = "13zzc8c50cy6fknrxzw5gf6rcclsn5bcb2bi3z9mmzsl29ga32gx";
+     owner = "adbenitez";
+     repo = "deltachat-cursed";
+     rev = "v${version}";
+-    sha256 = "0kbb7lh17dbkd85mcqf438qwk5masz2fxsy8ljdh23kis55nksh8";
++    sha256 = "0zzzrzc8yxw6ffwfirbrr5ahbidbvlwdvgdg82zjsdjjbarxph8c";
    };
  
    nativeBuildInputs = [
++    python3.pkgs.setuptools-scm
+     wrapGAppsHook
+   ];
+ 
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
+   buildInputs = [
+     gobject-introspection
+     libnotify
+@@ -28,6 +31,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+     deltachat
++    notify-py
+     pygobject3
+     urwid-readline
+   ];
