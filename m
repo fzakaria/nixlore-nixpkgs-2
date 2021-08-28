@@ -1,27 +1,15 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Allow customizing config.gateway.json for Unifi
-Date: Thu, 26 Aug 2021 11:14:58 +0000
-Message-ID: <107296.rc696531535@nixpkgs.nixlore.dev>
-In-Reply-To: <107296.rc549324923@nixpkgs.nixlore.dev>
-References: <107296@nixpkgs.nixlore.dev> <107296.rc549324923@nixpkgs.nixlore.dev>
+Subject: Re: cargo-tarpaulin 0.17.0 has been yanked.
+Date: Sat, 28 Aug 2021 08:18:09 +0000
+Message-ID: <107158.c907592499@nixpkgs.nixlore.dev>
+In-Reply-To: <107158@nixpkgs.nixlore.dev>
+References: <107158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107296#discussion_r696531535
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107158#issuecomment-907592499
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-> @@ -28,10 +28,36 @@ let
-> [...]
-> +  ) cfg.sites);
->  in
->  {
->  
->    options = {
-> +    services.unifi.sites = mkOption {
-> +      description = "Site configuration";
-> +      default = {};
-
-Sounds good!
+This is no longer needed, `tarpaulin` has been updated to 0.18 in e8d3c65b361bcdbeb445433660fbdde8c738434e :)
