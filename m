@@ -1,37 +1,61 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell.compiler.ghc{921,HEAD}: provide xattr on darwin
-Date: Sat, 28 Aug 2021 12:48:05 +0000
-Message-ID: <136031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell.compiler.ghcHEAD: provide xattr on darwin
+Date: Sat, 28 Aug 2021 12:48:06 +0000
+Message-ID: <136031.patch.d9c30b7fff62@nixpkgs.nixlore.dev>
+In-Reply-To: <136031@nixpkgs.nixlore.dev>
+References: <136031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136031/commits/d9c30b7fff6219e8561f61a6960f5ea9b7df77a9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Sanity checked this, but didn't try building. I expect GHC 9.2.1 will still be broken due to an unrelated problem.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This darwin specific tool is required for GHC on master
+nowadays. Unfortunately the XATTR environment variable only works in the
+GHC 8.10 series.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136031
-base-commit: a0142cc3cc7585c82c9f38eb469d18456bbeb0ab
+ pkgs/development/compilers/ghc/head.nix | 6 +++++-
+ pkgs/top-level/haskell-packages.nix     | 4 ++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 6eefc067d6e8..d39adcaab540 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -2,7 +2,7 @@
+ 
+ # build-tools
+ , bootPkgs
+-, autoconf, autoreconfHook, automake, coreutils, fetchgit, perl, python3, m4, sphinx
++, autoconf, autoreconfHook, automake, coreutils, fetchgit, perl, python3, m4, sphinx, xattr
+ , bash
+ 
+ , libiconv ? null, ncurses
+@@ -255,6 +255,10 @@ stdenv.mkDerivation (rec {
+     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
+   ] ++ lib.optionals enableDocs [
+     sphinx
++  ] ++ lib.optionals stdenv.isDarwin [
++    # TODO(@sternenseemann): use XATTR env var once we have
++    # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/6447
++    xattr
+   ];
+ 
+   # For building runtime libs
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 189f50305171..f8a6ef6d327f 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -106,6 +106,10 @@ in {
+     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
+       bootPkgs = packages.ghc901; # no binary yet
+       inherit (buildPackages.python3Packages) sphinx;
++      # Need to use apple's patched xattr until
++      # https://github.com/xattr/xattr/issues/44 and
++      # https://github.com/xattr/xattr/issues/55 are solved.
++      inherit (buildPackages.darwin) xattr;
+       buildLlvmPackages = buildPackages.llvmPackages_10;
+       llvmPackages = pkgs.llvmPackages_10;
+       libffi = pkgs.libffi;
