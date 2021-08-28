@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfsec: 0.58.4 -> 0.58.5
-Date: Sat, 28 Aug 2021 12:57:06 +0000
-Message-ID: <136019.merged.1630155426@nixpkgs.nixlore.dev>
-In-Reply-To: <136019@nixpkgs.nixlore.dev>
-References: <136019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam-acf: init at 0.1.0
+Date: Sat, 28 Aug 2021 13:01:03 +0000
+Message-ID: <135839.r741024374@nixpkgs.nixlore.dev>
+In-Reply-To: <135839@nixpkgs.nixlore.dev>
+References: <135839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136019
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135839#pullrequestreview-741024374
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e995e77f36aafae1eda9f12bd84834248d9f05a6.
+Approved.
+
+LGTM
+
+Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
