@@ -2,14 +2,14 @@ From: "tollb" <tollb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fossil: 2.15.1 -> 2.16
 Date: Sat, 28 Aug 2021 10:19:52 +0000
-Message-ID: <135710.c907605852@nixpkgs.nixlore.dev>
+Message-ID: <135710.closed.1630145992@nixpkgs.nixlore.dev>
 In-Reply-To: <135710@nixpkgs.nixlore.dev>
 References: <135710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135710#issuecomment-907605852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135710
 X-GitHub-Login: tollb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing, as per discussion. Thanks, @r-burns.
+Closed without merging.
