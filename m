@@ -1,26 +1,17 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/desktop-manager/none: add option to run XDG autostart files
-Date: Sat, 28 Aug 2021 11:40:45 +0000
-Message-ID: <127367.c907614437@nixpkgs.nixlore.dev>
+Date: Sat, 28 Aug 2021 12:32:51 +0000
+Message-ID: <127367.c907620406@nixpkgs.nixlore.dev>
 In-Reply-To: <127367@nixpkgs.nixlore.dev>
 References: <127367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127367#issuecomment-907614437
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127367#issuecomment-907620406
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Generally you should not rely on external variables inside systemd unit 
+The purpose of this PR is to provide a sane *default* for WM-only users. Currently no autostart files is executed by default. After this PR, they *are* executed by systemd if systemd support them. IMO, there is no "behavior change". If user already uses other program like [dex](https://github.com/jceb/dex) to run their autostart files, they are not affected.
 
-Yeah, but since in `xdg-user-dirs` case the actual configuration is done by placing files using `environment.etc`, you never set variables yourself, it is not _that_ obvious that you rely on env variable to be set, so the option description should note this.
-
-Also users won't even know that this has something to do with systemd units without looking at the source code. So something along the lines of "This uses systemd-xdg-autostart-generator, which creates user service for each desktop entry. Each service name begins with `app-`" 
-
-> The startup phase is not supported by systemd yet. So explicitly setting it would make the desktop file be skipped.
-
-This one should def be noted, _silently_ skipping files is big a problem.
-
-So, basically mention all of this in the description. 
-Other than that, this PR is great, i didn't even know that systemd could do this before. (c)
+Well, yes, the behavior of systemd *should* be noted somewhere. I'm not sure if it's the best place to put them in the description of `services.xserver.desktopManager.runXdgAutostartIfNone`.
