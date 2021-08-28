@@ -1,23 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nhentai: init -> 0.4.16
-Date: Sat, 28 Aug 2021 05:23:52 +0000
-Message-ID: <135489.c907572933@nixpkgs.nixlore.dev>
-In-Reply-To: <135489@nixpkgs.nixlore.dev>
-References: <135489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 5.13.10-zen1 -> 5.13.12-zen1
+Date: Sat, 28 Aug 2021 06:58:46 +0000
+Message-ID: <135294.c907583900@nixpkgs.nixlore.dev>
+In-Reply-To: <135294@nixpkgs.nixlore.dev>
+References: <135294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135489#issuecomment-907572933
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135294#issuecomment-907583900
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i do still want this packaged just trying to learn how to rebase, i haven't quite got the hang of it, also i will probably end up making a new pr things have gotten a little broken
-> […](#)
-> On Fri, Aug 27, 2021 at 9:35 AM Moritz Hedtke ***@***.***> wrote: Also maybe use a separate branch then as it's not recommended to create pull requests from the main branch. — You are receiving this because you authored the thread. Reply to this email directly, view it on GitHub <[#135489 (comment)](https://github.com/NixOS/nixpkgs/pull/135489#issuecomment-907249809)>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AMM2DGTRFIHYWOXUKYIIHYDT66PCBANCNFSM5CVWHLUQ> .
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-Here's some help:
-
-Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
-
- `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-135294-to-release-21.05 origin/release-21.05
+cd .worktree/backport-135294-to-release-21.05
+git checkout -b backport-135294-to-release-21.05
+ancref=$(git merge-base f9736306b9e7f4a59bb75c3823bcdf4492f5c14a 5e6958fa75696085384f60f7d10f9b4c03822565)
+git cherry-pick -x $ancref..5e6958fa75696085384f60f7d10f9b4c03822565
+```
