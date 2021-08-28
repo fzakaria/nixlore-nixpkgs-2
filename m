@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dbirks" <dbirks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] srtp: 2.3.0 -> 2.4.0, switch to meson
-Date: Sat, 28 Aug 2021 12:30:30 +0000
-Message-ID: <136012.c907620149@nixpkgs.nixlore.dev>
-In-Reply-To: <136012@nixpkgs.nixlore.dev>
-References: <136012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shepherd: init at 1.14.1
+Date: Sat, 28 Aug 2021 12:31:27 +0000
+Message-ID: <135833.c907620235@nixpkgs.nixlore.dev>
+In-Reply-To: <135833@nixpkgs.nixlore.dev>
+References: <135833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136012#issuecomment-907620149
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135833#issuecomment-907620235
+X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds `gst_all_1.gst-plugins-bad` successfully, macos 10.15 & nixos x86_64.
-
-@ofborg build gst_all_1.gst-plugins-bad
+Ok thanks, in the future I'll just commit the appropriate part out of that generated file.
