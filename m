@@ -1,15 +1,15 @@
 From: "jdreaver" <jdreaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
-Date: Sat, 28 Aug 2021 16:33:24 +0000
-Message-ID: <136039.reopened.1630168404@nixpkgs.nixlore.dev>
-In-Reply-To: <136039@nixpkgs.nixlore.dev>
-References: <136039@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Prowlarr
+Date: Sat, 28 Aug 2021 16:34:01 +0000
+Message-ID: <135887.c907650817@nixpkgs.nixlore.dev>
+In-Reply-To: <135887@nixpkgs.nixlore.dev>
+References: <135887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135887#issuecomment-907650817
 X-GitHub-Login: jdreaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I actually got this working much quicker than expected. Here is my PR to this repo https://github.com/NixOS/nixpkgs/pull/136039
