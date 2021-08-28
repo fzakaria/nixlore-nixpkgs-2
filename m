@@ -1,31 +1,27 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aether: init at 2.0.0-dev.15
-Date: Fri, 27 Aug 2021 19:57:33 +0000
-Message-ID: <130105.c907442500@nixpkgs.nixlore.dev>
-In-Reply-To: <130105@nixpkgs.nixlore.dev>
-References: <130105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Pantheon 6.0.2
+Date: Sat, 28 Aug 2021 12:16:49 +0000
+Message-ID: <130380.rc697862715@nixpkgs.nixlore.dev>
+In-Reply-To: <130380.patch.0f4d3a87b46e@nixpkgs.nixlore.dev>
+References: <130380@nixpkgs.nixlore.dev> <130380.patch.0f4d3a87b46e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130105#issuecomment-907442500
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#discussion_r697862715
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for your comment
+> diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/fix-paths.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/fix-paths.patch
+> @@ -1,26 +1,33 @@
+> [...]
+> +             update_button.clicked.connect (() => {
+> +@@ -147,7 +147,7 @@ public class About.OperatingSystemView : Gtk.Grid {
+> +         settings_restore_button.clicked.connect (settings_restore_clicked);
+> 
+> -         var bug_button = new Gtk.Button.with_label (_("Report a Problem"));
+>           bug_button.clicked.connect (() => {
+>  -            var appinfo = new GLib.DesktopAppInfo ("io.elementary.feedback.desktop");
+>  +            var appinfo = new GLib.DesktopAppInfo ("@elementary_feedback@/bin/io.elementary.feedback.desktop");
 
-> Last commit is from July 21, 2021, I doubt that counts as abandonware, it's clearly being tended to.
-
-you mean [d054809](https://github.com/aethereans/aether-app/commits/master) from 2021-07-20?
-
-as i said
-
-> the last SERIOUS commit was two years ago (53b6c8b from 2019-09-20)
-
-serious as in, the actual code was changed
-
-or is there a more active repo?
-
-> If you are going to build it from source, I would recommend you to wait until we cut the dev16, which should happen in a week or two.
-
-you have four weeks ; )
+I am not sure if this diff is good (as it has been here before this PR), I will look into this.
