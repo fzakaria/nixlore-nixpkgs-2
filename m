@@ -1,60 +1,72 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: use PyPI tarball
-Date: Sat, 28 Aug 2021 05:42:41 +0000
-Message-ID: <136010.c907574680@nixpkgs.nixlore.dev>
-In-Reply-To: <136010@nixpkgs.nixlore.dev>
-References: <136010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32flash: 0.5 -> 0.6
+Date: Sat, 28 Aug 2021 05:49:34 +0000
+Message-ID: <135967.c907575620@nixpkgs.nixlore.dev>
+In-Reply-To: <135967@nixpkgs.nixlore.dev>
+References: <135967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136010#issuecomment-907574680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135967#issuecomment-907575620
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136010` at f9d989c1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 135967` at 6642509b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built successfully:
+  1 package built successfully:
 
-- python38Packages.yt-dlp
-- python38Packages.yt-dlp-light
-- yt-dlp (python39Packages.yt-dlp)
-- yt-dlp-light (python39Packages.yt-dlp-light)
-- tartube-yt-dlp
+- stm32flash
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-Near pkgs/tools/misc/yt-dlp/default.nix:42:0:
+Near pkgs/development/embedded/stm32/stm32flash/default.nix:23:5:
 ```
    |
-42 |     description = "Command-line tool to download videos from YouTube.com and other sites (youtube-dl fork)";
-   | ^
+23 |     license = lib.licenses.gpl2;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/embedded/stm32/stm32flash/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
 ```
 --------
 
-Result of `nixpkgs-review pr 136010` at f9d989c1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 135967` at 6642509b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built successfully:
+  1 package built successfully:
 
-- python38Packages.yt-dlp
-- python38Packages.yt-dlp-light
-- yt-dlp (python39Packages.yt-dlp)
-- yt-dlp-light (python39Packages.yt-dlp-light)
-- tartube-yt-dlp
+- stm32flash
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/tools/misc/yt-dlp/default.nix:42:0:
+Near pkgs/development/embedded/stm32/stm32flash/default.nix:14:3:
 ```
    |
-42 |     description = "Command-line tool to download videos from YouTube.com and other sites (youtube-dl fork)";
-   | ^
+14 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/embedded/stm32/stm32flash/default.nix:23:5:
+```
+   |
+23 |     license = lib.licenses.gpl2;
+   |     ^
 ```
