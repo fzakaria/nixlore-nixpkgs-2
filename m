@@ -1,70 +1,39 @@
-From: "zseri" <zseri.devel@ytrizja.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dropbear: expose optional scp support (fixes #135849)
-Date: Sat, 28 Aug 2021 04:12:09 +0000
-Message-ID: <136006.patch.cb49b9265913@nixpkgs.nixlore.dev>
-In-Reply-To: <136006@nixpkgs.nixlore.dev>
-References: <136006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smemstat: 0.02.08 -> 0.02.10
+Date: Sat, 28 Aug 2021 04:15:40 +0000
+Message-ID: <135996.c907564643@nixpkgs.nixlore.dev>
+In-Reply-To: <135996@nixpkgs.nixlore.dev>
+References: <135996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136006/commits/cb49b9265913deda398cde5c439517360ba93d93
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135996#issuecomment-907564643
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dropbear/default.nix | 28 ++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 135996` at 02cdfa5d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/dropbear/default.nix b/pkgs/tools/networking/dropbear/default.nix
-index 1fd686735b7e..30efbcc508d0 100644
---- a/pkgs/tools/networking/dropbear/default.nix
-+++ b/pkgs/tools/networking/dropbear/default.nix
-@@ -1,8 +1,19 @@
--{ stdenv, lib, fetchurl, glibc, zlib
-+{ lib, stdenv, fetchurl, glibc, zlib
- , enableStatic ? stdenv.hostPlatform.isStatic
-+, enableSCP ? false
- , sftpPath ? "/run/current-system/sw/libexec/sftp-server"
- }:
- 
-+let
-+  # NOTE: DROPBEAR_PATH_SSH_PROGRAM is only necessary when enableSCP is true,
-+  # but it is enabled here always anyways for consistency
-+  dflags = {
-+    SFTPSERVER_PATH = sftpPath;
-+    DROPBEAR_PATH_SSH_PROGRAM = "${placeholder "out"}/bin/dbclient";
-+  };
-+
-+in
-+
- stdenv.mkDerivation rec {
-   pname = "dropbear";
-   version = "2020.81";
-@@ -13,14 +24,23 @@ stdenv.mkDerivation rec {
-   };
- 
-   dontDisableStatic = enableStatic;
--
-   configureFlags = lib.optional enableStatic "LDFLAGS=-static";
- 
--  CFLAGS = "-DSFTPSERVER_PATH=\\\"${sftpPath}\\\"";
-+  CFLAGS = lib.pipe (lib.attrNames dflags) [
-+    (builtins.map (name: "-D${name}=\\\"${dflags.${name}}\\\""))
-+    (lib.concatStringsSep " ")
-+  ];
- 
-   # https://www.gnu.org/software/make/manual/html_node/Libraries_002fSearch.html
-   preConfigure = ''
--    makeFlags=VPATH=`cat $NIX_CC/nix-support/orig-libc`/lib
-+    makeFlagsArray=(
-+      VPATH=$(cat $NIX_CC/nix-support/orig-libc)/lib
-+      PROGRAMS="${lib.concatStringsSep " " ([ "dropbear" "dbclient" "dropbearkey" "dropbearconvert" ] ++ lib.optionals enableSCP ["scp"])}"
-+    )
-+  '';
-+
-+  postInstall = lib.optionalString enableSCP ''
-+    ln -rs $out/bin/scp $out/bin/dbscp
-   '';
- 
-   patches = [
+  1 package built successfully:
+
+- smemstat
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/os-specific/linux/smemstat/default.nix:19:5:
+```
+   |
+19 |     license = licenses.gpl2;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 135996` at 02cdfa5d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- smemstat
