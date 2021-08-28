@@ -1,31 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.12.7 -> 1.12.8
-Date: Sat, 28 Aug 2021 20:31:18 +0000
-Message-ID: <136059.c907685795@nixpkgs.nixlore.dev>
-In-Reply-To: <136059@nixpkgs.nixlore.dev>
-References: <136059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.baobab: use strictDeps
+Date: Sat, 28 Aug 2021 20:34:51 +0000
+Message-ID: <136058.rc697915127@nixpkgs.nixlore.dev>
+In-Reply-To: <136058.patch.832e3f971ebf@nixpkgs.nixlore.dev>
+References: <136058@nixpkgs.nixlore.dev> <136058.patch.832e3f971ebf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136059#issuecomment-907685795
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136058#discussion_r697915127
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136059` at a54208d9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/desktops/gnome/core/baobab/default.nix b/pkgs/desktops/gnome/core/baobab/default.nix
+> @@ -26,24 +26,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +  strictDeps = true;
+> +
+>    nativeBuildInputs = [
+> +    desktop-file-utils
+> +    gettext
+> +    glib
+> +    itstool
+> +    libhandy
 
-  3 packages built successfully:
-
-- git-credential-gopass
-- gopass
-- gopass-jsonapi
-
---------
-
-Result of `nixpkgs-review pr 136059` at a54208d9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- git-credential-gopass
-- gopass
-- gopass-jsonapi
+Could you add a comment why libhandy is here to the expression?
