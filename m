@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: use PyPI tarball
-Date: Sat, 28 Aug 2021 13:20:41 +0000
-Message-ID: <136010.merged.1630156841@nixpkgs.nixlore.dev>
-In-Reply-To: <136010@nixpkgs.nixlore.dev>
-References: <136010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: 1.1.1k -> 1.1.1l
+Date: Sat, 28 Aug 2021 13:23:28 +0000
+Message-ID: <135611.c907625911@nixpkgs.nixlore.dev>
+In-Reply-To: <135611@nixpkgs.nixlore.dev>
+References: <135611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136010
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135611#issuecomment-907625911
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a75378d3962b898501296b81eede9e0644696599.
+Now the revert of the revert was pushed to staging-next, but all staging builds had been canceled. We should probably get this back on track on master. Does it make sense to wait for last nights eval to finish building though?
