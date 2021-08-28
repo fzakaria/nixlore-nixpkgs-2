@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud fresh install - Error: Command "upgrade" is not defined.
-Date: Fri, 27 Aug 2021 18:10:57 +0000
-Message-ID: <111175.c907382861@nixpkgs.nixlore.dev>
-In-Reply-To: <111175@nixpkgs.nixlore.dev>
-References: <111175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release-cross: remove android
+Date: Sat, 28 Aug 2021 15:26:16 +0000
+Message-ID: <111255.c907641772@nixpkgs.nixlore.dev>
+In-Reply-To: <111255@nixpkgs.nixlore.dev>
+References: <111255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111175#issuecomment-907382861
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111255#issuecomment-907641772
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To me it seems as if most of the issues here are because the initial install failed and then the app wasn't properly installed, correct?
-
-Rather than letting this stall here even more, I'd write a few more notes in the documentation.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
