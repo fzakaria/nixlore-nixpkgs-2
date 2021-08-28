@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 6.0.0 -> 6.1.0
-Date: Sat, 28 Aug 2021 12:19:11 +0000
-Message-ID: <135877.c907618905@nixpkgs.nixlore.dev>
-In-Reply-To: <135877@nixpkgs.nixlore.dev>
-References: <135877@nixpkgs.nixlore.dev>
+Subject: Re: transmission: systemctl reload transmission fails with Permissioned denied
+Date: Sat, 28 Aug 2021 12:20:00 +0000
+Message-ID: <135695.c907619030@nixpkgs.nixlore.dev>
+In-Reply-To: <135695@nixpkgs.nixlore.dev>
+References: <135695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135877#issuecomment-907618905
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135695#issuecomment-907619030
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erdnaxe would `fetchpatch` with `revert = true;` have worked and saved us some repo/diff size?
+@bcc32, I've added a commit in https://github.com/NixOS/nixpkgs/pull/96655 proposing to rather remove `InaccessiblePaths=/run/transmission` which was only cosmetic since it's already accessible at `/` due to `RootDirectory=/run/transmission`.
