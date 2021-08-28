@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: remove invalid `--database-table-prefix` option
-Date: Sat, 28 Aug 2021 12:47:34 +0000
-Message-ID: <135946.c907621923@nixpkgs.nixlore.dev>
-In-Reply-To: <135946@nixpkgs.nixlore.dev>
-References: <135946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python3Packages.versiontag: init at 1.2.0
+Date: Sat, 28 Aug 2021 12:47:49 +0000
+Message-ID: <135668.c907621949@nixpkgs.nixlore.dev>
+In-Reply-To: <135668@nixpkgs.nixlore.dev>
+References: <135668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135946#issuecomment-907621923
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135668#issuecomment-907621949
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry. I misunderstood the motivation. Read again after your comment and I think I get it now. In that case 👍 from me!
+Builds happily, macos 10.15 & nixos x86_64
