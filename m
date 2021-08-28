@@ -1,15 +1,15 @@
-From: "lionello" <lionello@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] D compiler update
-Date: Sat, 28 Aug 2021 01:53:21 +0000
-Message-ID: <135905.r740966898@nixpkgs.nixlore.dev>
-In-Reply-To: <135905@nixpkgs.nixlore.dev>
-References: <135905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fossil: 2.15.1 -> 2.16
+Date: Sat, 28 Aug 2021 01:53:34 +0000
+Message-ID: <135710.c907548869@nixpkgs.nixlore.dev>
+In-Reply-To: <135710@nixpkgs.nixlore.dev>
+References: <135710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135905#pullrequestreview-740966898
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135710#issuecomment-907548869
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good! I'll try it on my machine when I get home.
+Yeah absolutely. Feel free to close and I'll open a new one.
