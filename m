@@ -1,15 +1,27 @@
-From: "dbirks" <dbirks@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shepherd: init at 1.14.1
-Date: Sat, 28 Aug 2021 12:31:27 +0000
-Message-ID: <135833.c907620235@nixpkgs.nixlore.dev>
-In-Reply-To: <135833@nixpkgs.nixlore.dev>
-References: <135833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python3Packages.versiontag: init at 1.2.0
+Date: Sat, 28 Aug 2021 12:33:17 +0000
+Message-ID: <135668.rc697864313@nixpkgs.nixlore.dev>
+In-Reply-To: <135668.patch.d60f63ec966a@nixpkgs.nixlore.dev>
+References: <135668@nixpkgs.nixlore.dev> <135668.patch.d60f63ec966a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135833#issuecomment-907620235
-X-GitHub-Login: dbirks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135668#discussion_r697864313
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok thanks, in the future I'll just commit the appropriate part out of that generated file.
+> diff --git a/pkgs/development/python-modules/versiontag/default.nix b/pkgs/development/python-modules/versiontag/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    owner = "thelabnyc";
+> +    repo = "python-versiontag";
+> +    rev = "r1.2.0";
+> +    sha256 = "1axv2214ykgv5adajv10v2zy5fr9v77db54rkik6ja29p66zl90n";
+> +  };
+> +
+> +  checkInputs = [ git ];
+> +  buildInputs = [ setuptools];
+
+Please fix the formatting here or it will forever irk the obsessives.
