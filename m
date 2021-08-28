@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
-Date: Sat, 28 Aug 2021 07:20:26 +0000
-Message-ID: <133431.c907586333@nixpkgs.nixlore.dev>
-In-Reply-To: <133431@nixpkgs.nixlore.dev>
-References: <133431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-pytz: 2021.1.0 -> 2021.1.2
+Date: Sat, 28 Aug 2021 07:38:52 +0000
+Message-ID: <133299.c907588098@nixpkgs.nixlore.dev>
+In-Reply-To: <133299@nixpkgs.nixlore.dev>
+References: <133299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-907586333
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133299#issuecomment-907588098
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cancelled these builds for now, as too much work is piling up.  (also PR #135611)
+Part of #135832
