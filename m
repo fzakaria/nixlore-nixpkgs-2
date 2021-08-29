@@ -1,17 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: 1.1.1k -> 1.1.1l
-Date: Sun, 29 Aug 2021 02:03:03 +0000
-Message-ID: <135611.c907716279@nixpkgs.nixlore.dev>
-In-Reply-To: <135611@nixpkgs.nixlore.dev>
-References: <135611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: Add patch that fixes enableDebugging gnucash
+Date: Sun, 29 Aug 2021 02:42:18 +0000
+Message-ID: <135957.rc697945569@nixpkgs.nixlore.dev>
+In-Reply-To: <135957.rc697883674@nixpkgs.nixlore.dev>
+References: <135957@nixpkgs.nixlore.dev> <135957.rc697883674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135611#issuecomment-907716279
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135957#discussion_r697945569
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Critical security updates take precedence over most everything else, that's why we pause most other jobs on hydra for them.
+> diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+> @@ -33,6 +33,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "0csp8iddhc901vv09gl5lj970g6ili696vwj4vdpkiprp7gh26r5";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
 
-OpenSSL is at the core of every distro and very often exposed to the internet, which is why it is so crucial to get these updates out to users quickly.
+done, the comment should address those questions. let me knpow if I should write anything else or clarify something
