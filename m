@@ -1,15 +1,23 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
-Date: Sun, 29 Aug 2021 15:44:06 +0000
-Message-ID: <136095.c907814112@nixpkgs.nixlore.dev>
-In-Reply-To: <136095@nixpkgs.nixlore.dev>
-References: <136095@nixpkgs.nixlore.dev>
+Subject: Re: system-wide `localSystem.gcc.arch` and nondeterminism
+Date: Sun, 29 Aug 2021 15:46:46 +0000
+Message-ID: <136072.c907814498@nixpkgs.nixlore.dev>
+In-Reply-To: <136072@nixpkgs.nixlore.dev>
+References: <136072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#issuecomment-907814112
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136072#issuecomment-907814498
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work now, took a few minutes to realize that I was putting the co-authored-by block in the middle of the commit msg. We should be good to go now, @bobby285271!
+My proposal is not to hack with gcc flags to fix the issue: The `fontforge` bug is not so important to fix: it is just a few dots are misplaced by ~0.1% of character height.
+
+Please, do not mark this ticket as resolved as soon as `fontforge` bug will be fixed.
+
+What makes me worry is what programs like `octave` might produce different computation results depending on `localSystem.gcc.arch` too. And it is not what `nixpkgs` team can see, track down and fix. 
+
+My proposal is to **stop** hacking with gcc flags when upstream software is not designed for that.
+
+At least, there are FPU-wide global registers for rounding modes which can get out of sync if we compile old program with `-march=skylake`
