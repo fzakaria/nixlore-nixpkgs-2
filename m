@@ -1,76 +1,54 @@
 From: "John Soo" <john@consumable.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] datadog-agent: Don't use invoke during build.
-Date: Sun, 29 Aug 2021 18:10:45 +0000
-Message-ID: <136109.patch.818cabf53bc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] datadog-agent: Add release note entry.
+Date: Sun, 29 Aug 2021 18:10:46 +0000
+Message-ID: <136109.patch.e131d6bf5136@nixpkgs.nixlore.dev>
 In-Reply-To: <136109@nixpkgs.nixlore.dev>
 References: <136109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136109/commits/818cabf53bc327d43fefe5552261cce6c70b931d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136109/commits/e131d6bf5136b72eb4f2019dcedb64a80214c0ee
 X-GitHub-Login: john-consumable
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/dd-agent/datadog-agent.nix | 14 +++++++-------
- pkgs/top-level/all-packages.nix                  |  2 --
- 2 files changed, 7 insertions(+), 9 deletions(-)
+ .../manual/from_md/release-notes/rl-2111.section.xml  | 11 +++++++++++
+ nixos/doc/manual/release-notes/rl-2111.section.md     |  2 ++
+ 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-index 55580cdd34f4..7f500b2c09fc 100644
---- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
-+++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, makeWrapper, fetchgit, git, invoke, pyaml, pythonPackages, pkg-config, systemd, hostname, extraTags ? [] }:
-+{ lib, buildGoModule, makeWrapper, fetchFromGitHub, pythonPackages, pkg-config, systemd, hostname, extraTags ? [] }:
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 1b0371a0179a..70ff9ec4359f 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -909,6 +909,17 @@ Superuser created successfully.
+           file</link> format.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>datadog-agent</literal>,
++          <literal>datadog-integrations-core</literal> and
++          <literal>datadog-process-agent</literal> packages were
++          upgraded from 6.11.2 to 7.30.2, git-2018-09-18 to 7.30.1 and
++          6.11.1 to 7.30.2, respectively. For details, see the
++          <link xlink:href="https://github.com/DataDog/datadog-agent/blob/main/CHANGELOG.rst">upstream
++          changelog</link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-notable-changes">
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 3df77d21d827..e9f9f37da292 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -265,6 +265,8 @@ To be able to access the web UI this port needs to be opened in the firewall.
  
- let
-   # keep this in sync with github.com/DataDog/agent-payload dependency
-@@ -12,11 +12,10 @@ in buildGoModule rec {
-   pname = "datadog-agent";
-   version = "7.30.2";
+ - The `todoman` package was upgraded from 3.9.0 to 4.0.0. This introduces breaking changes in the [configuration file](https://todoman.readthedocs.io/en/stable/configure.html#configuration-file) format.
  
--  src = fetchgit {
--    url = "https://${goPackagePath}.git";
-+  src = fetchFromGitHub {
-+    inherit owner repo;
-     rev = version;
--    leaveDotGit = true;
--    sha256 = "1cpybjwnby265w307p3hdg06448xrmapjbvd6zp46d7rsi4lj6vn";
-+    sha256 = "17ahrxhb87sj7f04wg44xv4k9wrlvf04j92ac5936a6maygp01rd";
-   };
++- The `datadog-agent`, `datadog-integrations-core` and `datadog-process-agent` packages were upgraded from 6.11.2 to 7.30.2, git-2018-09-18 to 7.30.1 and 6.11.1 to 7.30.2, respectively. For details, see the [upstream changelog](https://github.com/DataDog/datadog-agent/blob/main/CHANGELOG.rst).
++
+ ## Other Notable Changes {#sec-release-21.11-notable-changes}
  
-   vendorSha256 = "06ryy501vibc6n14qwg94394c76l060525y6qg261qb748mbi8qi";
-@@ -30,7 +29,7 @@ in buildGoModule rec {
-   ];
- 
- 
--  nativeBuildInputs = [ git pyaml invoke pkg-config makeWrapper ];
-+  nativeBuildInputs = [ pkg-config makeWrapper ];
-   buildInputs = [ systemd ];
-   PKG_CONFIG_PATH = "${python}/lib/pkgconfig";
- 
-@@ -44,7 +43,8 @@ in buildGoModule rec {
-     ];
-   in ''
-     buildFlagsArray=( "-tags" "ec2 systemd cpython process log secrets ${lib.concatStringsSep " " extraTags}" "-ldflags" "${ldFlags}")
--    invoke generate --mod=vendor
-+    # Keep directories to generate in sync with tasks/go.py
-+    go generate ./pkg/status ./cmd/agent/gui
-   '';
- 
-   # DataDog use paths relative to the agent binary, so fix these.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e211265b0073..b21a4909fb49 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23983,8 +23983,6 @@ with pkgs;
-   dd-agent = callPackage ../tools/networking/dd-agent/5.nix { };
-   datadog-agent = callPackage ../tools/networking/dd-agent/datadog-agent.nix {
-     pythonPackages = datadog-integrations-core {};
--    invoke = python3Packages.invoke;
--    pyaml = python3Packages.pyaml;
-   };
-   datadog-process-agent = callPackage ../tools/networking/dd-agent/datadog-process-agent.nix { };
-   datadog-integrations-core = extras: callPackage ../tools/networking/dd-agent/integrations-core.nix {
+ - The setting [`services.openssh.logLevel`](options.html#opt-services.openssh.logLevel) `"VERBOSE"` `"INFO"`. This brings NixOS in line with upstream and other Linux distributions, and reduces log spam on servers due to bruteforcing botnets.
