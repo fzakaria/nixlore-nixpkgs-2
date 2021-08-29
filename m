@@ -1,20 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 6.0.0 -> 6.1.0
-Date: Sun, 29 Aug 2021 21:29:15 +0000
-Message-ID: <135877.c907877076@nixpkgs.nixlore.dev>
-In-Reply-To: <135877@nixpkgs.nixlore.dev>
-References: <135877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/trivial: Optimize pipe, showWarnings and toHexString
+Date: Sun, 29 Aug 2021 21:30:47 +0000
+Message-ID: <135840.rc698073624@nixpkgs.nixlore.dev>
+In-Reply-To: <135840.patch.d8b41b91cbe6@nixpkgs.nixlore.dev>
+References: <135840@nixpkgs.nixlore.dev> <135840.patch.d8b41b91cbe6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135877#issuecomment-907877076
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135840#discussion_r698073624
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macos 10.15:
+> diff --git a/lib/trivial.nix b/lib/trivial.nix
+> @@ -308,7 +306,7 @@ rec {
+>  
+>    info = msg: builtins.trace "INFO: ${msg}";
+>  
+> -  showWarnings = warnings: res: lib.foldr (w: x: warn w x) res warnings;
+> +  showWarnings = warnings: res: builtins.foldl' warn res warnings;
 
-```
-  /private/tmp/nix-build-qemu-host-cpu-only-6.1.0.drv-0/qemu-6.1.0/scripts/entitlement.sh qemu-system-x86_64 qemu-system-x86_64-unsigned ../pc-bios/qemu.rsrc ../accel/hvf/entitlements.plist
-  /private/tmp/nix-build-qemu-host-cpu-only-6.1.0.drv-0/qemu-6.1.0/scripts/entitlement.sh: line 25: codesign: command not found
-```
+This breaks.
