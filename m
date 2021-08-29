@@ -1,35 +1,43 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pipe-viewer: init at 0.1.4
-Date: Sun, 29 Aug 2021 19:21:21 +0000
-Message-ID: <136119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] perlPackages.LWPUserAgentCached: init at 0.08
+Date: Sun, 29 Aug 2021 19:21:22 +0000
+Message-ID: <136119.patch.58a963ac87e6@nixpkgs.nixlore.dev>
+In-Reply-To: <136119@nixpkgs.nixlore.dev>
+References: <136119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136119/commits/58a963ac87e691790c4c0abbd61079585dd269cd
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Use [`pipe-viewer` and `gtk-pipe-viewer`](https://github.com/trizen/pipe-viewer) to watch Youtube.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136119
-base-commit: 023239912cb60ffa5d8754ccaa867f2b0bce5c0a
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 4361f2eccdaa..2968ae367679 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12188,6 +12188,20 @@ let
+      };
+   };
+ 
++  LWPUserAgentCached = buildPerlPackage {
++    pname = "LWP-UserAgent-Cached";
++    version = "0.08";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/O/OL/OLEG/LWP-UserAgent-Cached-0.08.tar.gz";
++      hash = "sha256-Pc5atMeAQWVs54Vk92Az5b0ew4b1TS57MHQK5I7nh8M=";
++    };
++    propagatedBuildInputs = [ LWP ];
++    meta = {
++      description = "LWP::UserAgent with simple caching mechanism";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   LWPUserAgentDNSHosts = buildPerlModule {
+     pname = "LWP-UserAgent-DNS-Hosts";
+     version = "0.14";
