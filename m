@@ -1,19 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pytorch: RuntimeError: fft: ATen not compiled with MKL support
-Date: Sun, 29 Aug 2021 13:44:41 +0000
-Message-ID: <135488.c907794097@nixpkgs.nixlore.dev>
-In-Reply-To: <135488@nixpkgs.nixlore.dev>
-References: <135488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weylus: init at 0.11.2 & nixos/weylus: init
+Date: Sun, 29 Aug 2021 15:48:46 +0000
+Message-ID: <135284.rc698034768@nixpkgs.nixlore.dev>
+In-Reply-To: <135284.patch.525846372100@nixpkgs.nixlore.dev>
+References: <135284@nixpkgs.nixlore.dev> <135284.patch.525846372100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135488#issuecomment-907794097
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135284#discussion_r698034768
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As an example, I have a pypi package that I'd like to nix-ify but it and its test suite rely extensively in torch.fft. My understanding is that overlays would not be appropriate for a derivation inside nixpkgs.
+> diff --git a/nixos/modules/programs/weylus.nix b/nixos/modules/programs/weylus.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +      type = listOf str;
+> +      default = [ ];
+> +      description = ''
+> +        Weylus uses the uinput interface to simulate input events on Linux. To enable stylus and multi-touch support the user you're going to use must be added to this list. This allows them to synthesize input events system-wide, even when another user is logged in. Therefore, untrusted users should not be added to this list.
+> +      '';
+> +    };
+> +
+> +    package = mkOption {
 
-The `pytorch-bin` derivation provides upstream PyTorch rewrapped for Nix and includes MKL.
-
-There are other good reasons to use PyTorch with MKL (e.g. supported for batched GEMM).
+Are there any other options here?
