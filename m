@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.12.7 -> 1.12.8
-Date: Sun, 29 Aug 2021 21:17:10 +0000
-Message-ID: <136059.merged.1630271830@nixpkgs.nixlore.dev>
-In-Reply-To: <136059@nixpkgs.nixlore.dev>
-References: <136059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless-ng: Fix /proc access for service
+Date: Sun, 29 Aug 2021 21:17:21 +0000
+Message-ID: <136092.c907874579@nixpkgs.nixlore.dev>
+In-Reply-To: <136092@nixpkgs.nixlore.dev>
+References: <136092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136059
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136092#issuecomment-907874579
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17d89f950c55b7c5a319706d4a514345bd3ceb8b.
+@ofborg test paperless-ng
