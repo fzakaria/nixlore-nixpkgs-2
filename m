@@ -1,34 +1,19 @@
-From: "Chuang Zhu" <genelocated@yandex.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxychains: revert commit e6b5d5401e42346a0a2190a
-Date: Sun, 29 Aug 2021 11:32:24 +0000
-Message-ID: <136094.patch.66fb849432be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxychains: revert commit e6b5d5401e42346a0a2190a
+Date: Sun, 29 Aug 2021 11:42:15 +0000
+Message-ID: <136094.r741104852@nixpkgs.nixlore.dev>
 In-Reply-To: <136094@nixpkgs.nixlore.dev>
 References: <136094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136094/commits/66fb849432beb8cae0c150445496803424f34402
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136094#pullrequestreview-741104852
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #136093.
----
- pkgs/tools/networking/proxychains/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/proxychains/default.nix b/pkgs/tools/networking/proxychains/default.nix
-index 56a553c0c803..b93c6ae12cfb 100644
---- a/pkgs/tools/networking/proxychains/default.nix
-+++ b/pkgs/tools/networking/proxychains/default.nix
-@@ -19,10 +19,6 @@ stdenv.mkDerivation rec {
-     substituteInPlace Makefile --replace "-Werror" "-Werror -Wno-stringop-truncation"
-   '';
- 
--  postInstall = ''
--    cp src/proxychains.conf $out/etc
--  '';
--
-   meta = with lib; {
-     description = "Proxifier for SOCKS proxies";
-     homepage = "http://proxychains.sourceforge.net";
+LGTM!
+
+Reviewed-by: sorki <sorki@users.noreply.github.com>
