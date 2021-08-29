@@ -1,31 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semantik: 1.2.5 -> 1.2.7
-Date: Sun, 29 Aug 2021 05:13:59 +0000
-Message-ID: <135982.c907730865@nixpkgs.nixlore.dev>
-In-Reply-To: <135982@nixpkgs.nixlore.dev>
-References: <135982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: support Apple Silicon on head/9.2.1
+Date: Sun, 29 Aug 2021 05:21:44 +0000
+Message-ID: <136049.c907731460@nixpkgs.nixlore.dev>
+In-Reply-To: <136049@nixpkgs.nixlore.dev>
+References: <136049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135982#issuecomment-907730865
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136049#issuecomment-907731460
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 135982` at 778b89ac run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- semantik
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/office/semantik/default.nix:36:15:
-```
-   |
-36 |   patches = [ ./qt5.patch ];
-   |               ^
-```
+`pkgsMusl.ghc` builds fine on this branch!
