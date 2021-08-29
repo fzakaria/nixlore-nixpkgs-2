@@ -1,58 +1,90 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.python-gitlab: 2.10.0 -> 2.10.1
-Date: Sun, 29 Aug 2021 05:19:00 +0000
-Message-ID: <136074.c907731253@nixpkgs.nixlore.dev>
-In-Reply-To: <136074@nixpkgs.nixlore.dev>
-References: <136074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dwz: init at 0.14
+Date: Sun, 29 Aug 2021 05:19:27 +0000
+Message-ID: <136078.c907731298@nixpkgs.nixlore.dev>
+In-Reply-To: <136078@nixpkgs.nixlore.dev>
+References: <136078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136074#issuecomment-907731253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136078#issuecomment-907731298
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136074` at 58ec130d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 136078` at 9a6bc12d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built successfully:
+  1 package built successfully:
 
-- python38Packages.criticality-score
-- python38Packages.python-gitlab
-- python39Packages.criticality-score
-- python39Packages.python-gitlab
+- dwz
 
-  1 suggestion:
+  3 suggestions:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: unused-argument
 
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+Unused argument: `cmake`.
+Near pkgs/development/tools/misc/dwz/default.nix:1:26:
+```
+  |
+1 | { lib, stdenv, fetchurl, cmake, elfutils }:
+  |                          ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Near pkgs/development/python-modules/python-gitlab/default.nix:38:5:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/misc/dwz/default.nix:14:3:
 ```
    |
-38 |     license = licenses.lgpl3;
+14 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/tools/misc/dwz/default.nix:22:5:
+```
+   |
+22 |     license = licenses.gpl3;
    |     ^
 ```
 --------
 
-Result of `nixpkgs-review pr 136074` at 58ec130d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 136078` at 9a6bc12d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built successfully:
+  1 package built successfully:
 
-- python38Packages.criticality-score
-- python38Packages.python-gitlab
-- python39Packages.criticality-score
-- python39Packages.python-gitlab
+- dwz
 
-  1 suggestion:
+  3 suggestions:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/development/python-modules/python-gitlab/default.nix:38:5:
+Near pkgs/development/tools/misc/dwz/default.nix:14:3:
 ```
    |
-38 |     license = licenses.lgpl3;
+14 |   installPhase = ''
+   |   ^
+```
+- warning: unused-argument
+
+Unused argument: `cmake`.
+Near pkgs/development/tools/misc/dwz/default.nix:1:26:
+```
+  |
+1 | { lib, stdenv, fetchurl, cmake, elfutils }:
+  |                          ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/tools/misc/dwz/default.nix:22:5:
+```
+   |
+22 |     license = licenses.gpl3;
    |     ^
 ```
