@@ -1,38 +1,41 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages.tuxedo-keyboard: 3.0.7 -> 3.0.8
-Date: Sun, 29 Aug 2021 18:01:30 +0000
-Message-ID: <136108.patch.f7286acdae63@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.tuxedo-keyboard: expose all kernel modules
+Date: Sun, 29 Aug 2021 18:01:31 +0000
+Message-ID: <136108.patch.2e6d563067c6@nixpkgs.nixlore.dev>
 In-Reply-To: <136108@nixpkgs.nixlore.dev>
 References: <136108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136108/commits/f7286acdae6382fc868c7764943ac9b1c4799090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136108/commits/2e6d563067c620d42c9d63911a637793698273eb
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit exposes in addition to the tuxedo-keyboard module:
+
+- clevo_acpi
+- clevo_wmi
+- tuxedo_io
+
+These modules are required to run the Tuxedo Control Center.
 ---
- pkgs/os-specific/linux/tuxedo-keyboard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/tuxedo-keyboard/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
-index 17f8b3a28c4e..57098d1576ad 100644
+index 57098d1576ad..563e1333b87f 100644
 --- a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
 +++ b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
-@@ -2,13 +2,13 @@
+@@ -17,7 +17,10 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "tuxedo-keyboard-${kernel.version}";
--  version = "3.0.7";
-+  version = "3.0.8";
+   installPhase = ''
+     mkdir -p "$out/lib/modules/${kernel.modDirVersion}"
+-    mv src/tuxedo_keyboard.ko $out/lib/modules/${kernel.modDirVersion}
++
++    for module in clevo_acpi.ko clevo_wmi.ko tuxedo_keyboard.ko tuxedo_io/tuxedo_io.ko; do
++        mv src/$module $out/lib/modules/${kernel.modDirVersion}
++    done
+   '';
  
-   src = fetchFromGitHub {
-     owner = "tuxedocomputers";
-     repo = "tuxedo-keyboard";
-     rev = "v${version}";
--    sha256 = "sha256-JloLwfJfDdVowx1hOehjxPbnaKBCAMn7SZe09SE03HU=";
-+    sha256 = "1rv3ns4n61v18cpnp36zi47jpnqhj410yzi8b307ghiyriapbijv";
-   };
- 
-   buildInputs = [ linuxHeaders ];
+   meta = with lib; {
