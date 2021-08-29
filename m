@@ -1,27 +1,25 @@
 From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
-Date: Sun, 29 Aug 2021 13:03:20 +0000
-Message-ID: <136095.rc698012774@nixpkgs.nixlore.dev>
-In-Reply-To: <136095.rc698009562@nixpkgs.nixlore.dev>
-References: <136095@nixpkgs.nixlore.dev> <136095.rc698009562@nixpkgs.nixlore.dev>
+Date: Sun, 29 Aug 2021 13:03:55 +0000
+Message-ID: <136095.c907788157@nixpkgs.nixlore.dev>
+In-Reply-To: <136095@nixpkgs.nixlore.dev>
+References: <136095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#discussion_r698012774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#issuecomment-907788157
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/lite-xl/default.nix b/pkgs/applications/editors/lite-xl/default.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +    install -D lite-xl/bin/lite-xl $out/bin/lite-xl
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A lightweight text editor written in Lua";
-> +    homepage = "https://github.com/lite-xl/lite-xl";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ boppy ];
+> I was not able to build this due to hash mismatch, do you have any ideas?
+> 
+> ```
+> hash mismatch in fixed-output derivation '/nix/store/c42qs1hhrfpfkmghdmi2j9pzj21nwql9-source':
+>   wanted: sha256:0l8ikalkqgz3p0s96a6i396s1cm59prwxk8axjs99vvjipi6gh5n
+>   got:    sha256:1an5hima94ldirj6p42vwwr8c94c9if0m3kspxhvgr7zl57yc5pr
+> ```
+> 
+> So things probably should be `sha256 = "sha256-+RbmT6H/5Ldhv3qOClxMjCSGMudbkGtkjo2SpGqExao=";`
 
-oops!
+weird, I was able to build with the current hash.
