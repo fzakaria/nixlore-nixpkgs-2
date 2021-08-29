@@ -1,16 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
-Date: Sun, 29 Aug 2021 15:18:44 +0000
-Message-ID: <136095.c907809857@nixpkgs.nixlore.dev>
-In-Reply-To: <136095@nixpkgs.nixlore.dev>
-References: <136095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [21.05] thunderbird: 91.0 -> 91.0.3, thunderbird-bin: 78.13.0 -> 91.0.3
+Date: Sun, 29 Aug 2021 15:25:05 +0000
+Message-ID: <136076.c907810948@nixpkgs.nixlore.dev>
+In-Reply-To: <136076@nixpkgs.nixlore.dev>
+References: <136076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#issuecomment-907809857
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136076#issuecomment-907810948
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be great to squash the last 3 commits into one `lite-xl: init at 2.0.1`.
-(maybe also list OPNA2608 as a co-author by using `Co-authored-by`).
+> Should we keep `thunderbird-bin` 78?
+
+I think we can keep this without that variant.
