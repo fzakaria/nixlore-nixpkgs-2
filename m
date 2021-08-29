@@ -1,27 +1,48 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
-Date: Sun, 29 Aug 2021 14:32:07 +0000
-Message-ID: <136095.rc698025175@nixpkgs.nixlore.dev>
-In-Reply-To: <136095.rc698024649@nixpkgs.nixlore.dev>
-References: <136095@nixpkgs.nixlore.dev> <136095.rc698024649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] New hook: sphinxHook to build documentation into different formats/outputs
+Date: Sun, 29 Aug 2021 14:36:14 +0000
+Message-ID: <136100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#discussion_r698025175
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136100
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/lite-xl/default.nix b/pkgs/applications/editors/lite-xl/default.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +      # Clean up previous package and directory
-> +      [[ -d "$dest_dir" ]] && rm -rf "$dest_dir"
-> +      [[ -f "$dest_dir.tar.gz" ]] && rm "$dest_dir".tar.gz
-> +      [[ -f "$dest_dir.zip" ]] && rm "$dest_dir".zip
-> +      mkdir -p "$data_dir"
-> +
-> +      # Copy third party modules
-> +      cp ${builtins.fetchurl {
+- New hook: sphinxHook
+- python3.pkgs.dropbox: use git source, not pypi tarball
+- python3.pkgs.dropbox: build sphinx documentation
 
-yeah, just checked ofborg's error. Is there any way that I can locally evaluate default.nix in restricted mode?
+###### Motivation for this change
+
+Personally, I have big overlay with offline documentation built separately,
+since nixpkgs does not provide it for many packages. With this patch, we can
+get proper offline upstream with little work on the side of individual
+derivation author.
+
+Price is build time, especially of pdf, and, to lesser extend, size of
+build closure (texlive is quite big).
+
+Alternative approach is to build separate
+derivations with documentations. As pointed in
+https://github.com/NixOS/nixpkgs/pull/136042, this has discoverity
+issues, which can be solved with faking outputs in following way:
+
+````
+let
+  withSphinx = opts: drv:
+    let html = builtHtml (opts.sphinxRoot ? "doc/source") drv.src;
+        text = builtText (opts.sphinxRoot ? "doc/source") drv.src;
+        singlehtml = builtSingleHtml (opts.sphinxRoot ? "doc/source") drv.src;
+    in drv // { Documentation = { inherit html text singlehtml;}; };
+in
+  withSphinx python3.pkgs.dropbox;
+```
+
+Extra thoughts on these approaches? Other ideas how to build offline
+documentation?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136100
+base-commit: 70815fd69132a547631bb651d485f20ee04e222d
