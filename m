@@ -1,15 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-21.05] linux_zen
-Date: Sun, 29 Aug 2021 07:30:14 +0000
-Message-ID: <136017.merged.1630222214@nixpkgs.nixlore.dev>
-In-Reply-To: <136017@nixpkgs.nixlore.dev>
-References: <136017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] exodus: 21.1.18 -> 21.8.19
+Date: Sun, 29 Aug 2021 07:42:08 +0000
+Message-ID: <136038.c907745952@nixpkgs.nixlore.dev>
+In-Reply-To: <136038@nixpkgs.nixlore.dev>
+References: <136038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136017
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136038#issuecomment-907745952
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 5faf4632f7990b31092ddcc760e20702fb0039c0.
+Result of `nixpkgs-review pr 136038` at b6ff8e22 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- exodus
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/blockchains/exodus/default.nix:19:3:
+```
+   |
+19 |   installPhase = ''
+   |   ^
+```
