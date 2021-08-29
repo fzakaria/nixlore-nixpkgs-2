@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnum4: build html and plain text documentation
-Date: Sun, 29 Aug 2021 01:18:09 +0000
-Message-ID: <136042.r741066985@nixpkgs.nixlore.dev>
-In-Reply-To: <136042@nixpkgs.nixlore.dev>
-References: <136042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ipfs: increase UDP buffer size
+Date: Sun, 29 Aug 2021 01:21:35 +0000
+Message-ID: <135850.c907712745@nixpkgs.nixlore.dev>
+In-Reply-To: <135850@nixpkgs.nixlore.dev>
+References: <135850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136042#pullrequestreview-741066985
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135850#issuecomment-907712745
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When implemented as a separate `m4-doc` package, this is not easily discoverable. It should be possible to add an optional argument (`isBootstrap ? false` or `withManual ? true`) to `gnum4` to build without documentation in bootstrap and with documentation in the final package set.
+I've got a "hack" with the mkOverride function, I'm creating an `mkAtLeast` function.
+I'm not sure what I'm doing is working, but when you have a moment, @Luflosi I'm curious to know what you think.
