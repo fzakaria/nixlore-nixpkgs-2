@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] exodus: 21.1.18 -> 21.8.19
-Date: Sun, 29 Aug 2021 07:42:08 +0000
-Message-ID: <136038.c907745952@nixpkgs.nixlore.dev>
-In-Reply-To: <136038@nixpkgs.nixlore.dev>
-References: <136038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] chia: 1.2.3 -> 1.2.6
+Date: Sun, 29 Aug 2021 08:21:17 +0000
+Message-ID: <135892.rc697977471@nixpkgs.nixlore.dev>
+In-Reply-To: <135892.rc697878814@nixpkgs.nixlore.dev>
+References: <135892@nixpkgs.nixlore.dev> <135892.rc697878814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136038#issuecomment-907745952
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135892#discussion_r697977471
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136038` at b6ff8e22 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+> @@ -45,25 +45,32 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>      websockets
+>    ];
+>  
+>    checkInputs = with python3Packages; [
+>      pytestCheckHook
+>    ];
+>  
+> +  doCheck = false;
 
-  1 package built successfully:
-
-- exodus
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/blockchains/exodus/default.nix:19:3:
-```
-   |
-19 |   installPhase = ''
-   |   ^
-```
+Please add that blurb as a comment right here.
