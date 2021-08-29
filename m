@@ -1,60 +1,20 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zncModules.clientbuffer: 2020-04-24 -> 2021-05-30
-Date: Sun, 29 Aug 2021 17:45:35 +0000
-Message-ID: <136106.c907836916@nixpkgs.nixlore.dev>
-In-Reply-To: <136106@nixpkgs.nixlore.dev>
-References: <136106@nixpkgs.nixlore.dev>
+Subject: Re: Password hashes from mkpasswd result in unusable passwords
+Date: Sun, 29 Aug 2021 17:49:15 +0000
+Message-ID: <136104.c907837598@nixpkgs.nixlore.dev>
+In-Reply-To: <136104@nixpkgs.nixlore.dev>
+References: <136104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136106#issuecomment-907836916
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136104#issuecomment-907837598
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136106` at a5c744a6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+works for me
+`nixos-21.11pre311431.88226ea038e`
 
-  1 package built successfully:
+`uuW5gV3WqFcLBL6hAQvGawaqGCn`
 
-- zncModules.clientbuffer
-
-  4 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/znc/modules.nix:10:12:
-```
-   |
-10 |     inherit installPhase;
-   |            ^
-```
-- warning: unused-argument
-
-Unused argument: `pname`.
-Near pkgs/applications/networking/znc/modules.nix:5:5:
-```
-  |
-5 |     pname, src, module_name,
-  |     ^
-```
-- warning: unused-argument
-
-Unused argument: `src`.
-Near pkgs/applications/networking/znc/modules.nix:5:12:
-```
-  |
-5 |     pname, src, module_name,
-  |            ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/networking/znc/modules.nix:9:12:
-```
-  |
-9 |     inherit buildPhase;
-  |            ^
-```
+`$6$zKKK62lCr5pxmowD$QgVJrmyH9RSLpaHOT340kHih5HQJJckpQtc4Dxrys3o7un/N7DhuDoeyUwoyL/siuVoWwY2oZnIeYaMjjGmyR.`
