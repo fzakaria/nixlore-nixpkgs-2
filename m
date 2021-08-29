@@ -1,15 +1,19 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/paperless-ng: Fix /proc access for service
-Date: Sun, 29 Aug 2021 21:17:21 +0000
-Message-ID: <136092.c907874579@nixpkgs.nixlore.dev>
+Date: Sun, 29 Aug 2021 21:26:17 +0000
+Message-ID: <136092.r741153039@nixpkgs.nixlore.dev>
 In-Reply-To: <136092@nixpkgs.nixlore.dev>
 References: <136092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136092#issuecomment-907874579
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136092#pullrequestreview-741153039
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test paperless-ng
+Approved.
+
+Looks good to me, thank you!
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
