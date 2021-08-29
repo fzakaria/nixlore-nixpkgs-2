@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [21.05] thunderbird: 91.0 -> 91.0.3, thunderbird-bin: 78.13.0 -> 91.0.3
-Date: Sun, 29 Aug 2021 15:25:29 +0000
-Message-ID: <136076.r741126540@nixpkgs.nixlore.dev>
-In-Reply-To: <136076@nixpkgs.nixlore.dev>
-References: <136076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
+Date: Sun, 29 Aug 2021 15:26:44 +0000
+Message-ID: <136095.c907811206@nixpkgs.nixlore.dev>
+In-Reply-To: <136095@nixpkgs.nixlore.dev>
+References: <136095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136076#pullrequestreview-741126540
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#issuecomment-907811206
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've been using them for most of today.  Thanks.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+hmm seems like OPNA2608 isn't popping up as a co-author.
