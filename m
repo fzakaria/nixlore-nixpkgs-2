@@ -1,70 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.vyper: 0.2.15 -> 0.2.16
-Date: Sun, 29 Aug 2021 09:03:02 +0000
-Message-ID: <136086.c907756352@nixpkgs.nixlore.dev>
-In-Reply-To: <136086@nixpkgs.nixlore.dev>
-References: <136086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.baobab: use strictDeps
+Date: Sun, 29 Aug 2021 09:08:42 +0000
+Message-ID: <136058.rc697983320@nixpkgs.nixlore.dev>
+In-Reply-To: <136058.rc697915127@nixpkgs.nixlore.dev>
+References: <136058@nixpkgs.nixlore.dev> <136058.rc697915127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136086#issuecomment-907756352
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136058#discussion_r697983320
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136086` at 1025f271 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/desktops/gnome/core/baobab/default.nix b/pkgs/desktops/gnome/core/baobab/default.nix
+> @@ -26,24 +26,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +  strictDeps = true;
+> +
+>    nativeBuildInputs = [
+> +    desktop-file-utils
+> +    gettext
+> +    glib
+> +    itstool
+> +    libhandy
 
-  2 packages built successfully:
-
-- python38Packages.vyper
-- vyper (python39Packages.vyper)
-
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `pytest-cov`.
-Near pkgs/development/compilers/vyper/default.nix:2:31:
+It seems that compilation fails without `libhandy` here with:
 ```
-  |
-2 | , pycryptodome, pytest-xdist, pytest-cov, recommonmark, semantic-version, sphinx
-  |                               ^
+error: Package `libhandy-1' not found in specified Vala API directories or GObject-Introspection GIR directories
 ```
-- warning: unused-argument
 
-Unused argument: `pytest-xdist`.
-Near pkgs/development/compilers/vyper/default.nix:2:17:
-```
-  |
-2 | , pycryptodome, pytest-xdist, pytest-cov, recommonmark, semantic-version, sphinx
-  |                 ^
-```
---------
-
-Result of `nixpkgs-review pr 136086` at 1025f271 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.vyper
-- vyper (python39Packages.vyper)
-
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `pytest-xdist`.
-Near pkgs/development/compilers/vyper/default.nix:2:17:
-```
-  |
-2 | , pycryptodome, pytest-xdist, pytest-cov, recommonmark, semantic-version, sphinx
-  |                 ^
-```
-- warning: unused-argument
-
-Unused argument: `pytest-cov`.
-Near pkgs/development/compilers/vyper/default.nix:2:31:
-```
-  |
-2 | , pycryptodome, pytest-xdist, pytest-cov, recommonmark, semantic-version, sphinx
-  |                               ^
-```
+I am still learning Nix/GNOME ecosystem so please consider my propositions as "weak".
