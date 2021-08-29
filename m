@@ -1,21 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 6.0.0 -> 6.1.0
-Date: Sun, 29 Aug 2021 19:32:30 +0000
-Message-ID: <135877.c907856538@nixpkgs.nixlore.dev>
-In-Reply-To: <135877@nixpkgs.nixlore.dev>
-References: <135877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
+Date: Sun, 29 Aug 2021 19:34:49 +0000
+Message-ID: <136039.r741145608@nixpkgs.nixlore.dev>
+In-Reply-To: <136039@nixpkgs.nixlore.dev>
+References: <136039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135877#issuecomment-907856538
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#pullrequestreview-741145608
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/qemu-project/qemu/-/issues/576#note_663604432
+Approved.
 
-> AFAIK the latest version of QEMU requires macOS 10.15 or newer, so this should not be an issue.
+Module LGTM :+1:
 
-Looks like life's about to get interesting for us.
-
-Anyone actually tried the darwin patch-reverted build yet? Just spinning up my own darwin machine now...
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
