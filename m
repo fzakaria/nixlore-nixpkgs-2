@@ -1,33 +1,33 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ppx=5Foptcomp:_0.14.1_=E2=86=92_0.14.?= =?utf-8?q?3?=
-Date: Sun, 29 Aug 2021 18:54:37 +0000
-Message-ID: <136116.patch.25acf2602839@nixpkgs.nixlore.dev>
-In-Reply-To: <136116@nixpkgs.nixlore.dev>
-References: <136116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] datadog-agent: 6.11.2 -> 7.30.2
+Date: Sun, 29 Aug 2021 18:56:24 +0000
+Message-ID: <136109.c907850454@nixpkgs.nixlore.dev>
+In-Reply-To: <136109@nixpkgs.nixlore.dev>
+References: <136109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136116/commits/25acf2602839dabac45f9be5014b6f7047de8a10
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136109#issuecomment-907850454
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/janestreet/0.14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 136109` at 75ab9763 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.14.nix b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-index e348c5d9325a..5717dd07b423 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.14.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-@@ -545,8 +545,8 @@ with self;
- 
-   ppx_optcomp = janePackage {
-     pname = "ppx_optcomp";
--    version = "0.14.1";
--    hash = "0j5smqa0hig1yn8wfrb4mv0y59kkwsalmqkm5asbd7kcc6589ap4";
-+    version = "0.14.3";
-+    hash = "1iflgfzs23asw3k6098v84al5zqx59rx2qjw0mhvk56avlx71pkw";
-     minimumOCamlVersion = "4.04.2";
-     meta.description = "Optional compilation for OCaml";
-     propagatedBuildInputs = [ ppxlib ];
+  1 package failed to build:
+
+- datadog-agent <https://gist.github.com/db9ab8abd805470936632ec22be157ee>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 136109` at 75ab9763 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- datadog-agent <https://gist.github.com/5d6cd8761902e2fb25c6787f9a708dd9>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
