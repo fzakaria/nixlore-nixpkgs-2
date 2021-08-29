@@ -1,43 +1,59 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] [WIP] Qt 5.15 static build, help needed
-Date: Sun, 29 Aug 2021 18:21:59 +0000
-Message-ID: <136107.c907843116@nixpkgs.nixlore.dev>
-In-Reply-To: <136107@nixpkgs.nixlore.dev>
-References: <136107@nixpkgs.nixlore.dev>
+Subject: ddcutil gnome extension hard codes ddcutil path
+Date: Sun, 29 Aug 2021 18:39:29 +0000
+Message-ID: <136111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136107#issuecomment-907843116
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136111
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> mesonShlibsToStaticHook: a preconfigure setup hook that replaces all shared_library calls to static_library calls in meson.build files
+### Describe the bug
+`ddcutil` has a gnome extension which uses `/usr/bin/ddcutil` instead of the path of the `ddcutil` package.
 
-- How does e.g. Alpine handle this?
-- Would it be possible to use environment variable too (or rather a build flag so it is more amenable to upstreaming)?
+Because it can't find the binary it simply says "Initializing" forever. And there is no built-in way to tell it to use another path.
 
+### Steps To Reproduce
+1. Install `ddcutil` and `gnomeExtensions.brightness-control-using-ddcutil`
+2. Restart Gnome 3; Enable the ddcutil extenstion in Gnome
 
-> dbus: use autoreconfHook instead of relying on provided configure script, it's much easier to patch an M4 script rather than patching a configure script **NixOS/freedesktop**
+### Expected behavior
+Ability to control monitor brightness and etc.
 
-Sounds good. The next version will hopefully use Meson.
+### Screenshots
+![image](https://user-images.githubusercontent.com/505649/131261577-c1ec0298-91e1-4082-8357-16c15c7af851.png)
 
-> libglvnd-meson: same as libglvnd but built with meson **primeos**
+### Additional context
+- [This is the line where they made the const variable](https://github.com/daitj/gnome-display-brightness-ddcutil/blob/74dcec567969088a67752d244a4d2aa32946f35f/display-brightness-ddcutil%40themightydeity.github.com/extension.js#L64)
 
-Why not do it in the main package?
+### Notify maintainers
+@piegamesde 
 
-> at-spi2-atk: not sure why but G_LOG_DOMAIN isn't defined
+### Metadata
 
-Sounds like a build system bug.
+```console
+[cmp@cp-hermes:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.60, NixOS, 21.05.2717.bc1a0f56812 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(cmp): `"home-manager-21.05, nixpkgs-unstable-21.11pre311289.503209808cd"`
+ - channels(root): `"nixos-21.05.2717.bc1a0f56812"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
-> systemdMinimal: also made systemdMinimal point to libudev-zero, this is probably not good and should be fixed by replacing every use of systemdMinimal with the use of udev when really only the latter one is needed.
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - gnomeExtensions.brightness-control-using-ddcutil
+# a list of nixos modules affected by the problem
+module:
+  - gnomeExtensions.brightness-control-using-ddcutil
+```
 
-Maybe we should bring back the use of `udev` attribute.
-
-> gobject-introspection: had to disable the build of python bindings
-
-Afraid giscanner, and therefore also bindings generation, will not work without that. But do not think bindings would work with static libraries anyway (they are loaded at runtime).
-
-> qtbase
-
-After #136071, it might be possible to stop linking Qt against GTK so perhaps most of this will be unnecessary for static Qt.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/136111
