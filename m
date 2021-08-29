@@ -1,32 +1,32 @@
-From: "dermetfan" <dermetfan@users.noreply.github.com>
+From: "Robin Stumm" <serverkorken@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/syncthing: fix escapes interpreted in declarative config
-Date: Sun, 29 Aug 2021 20:29:49 +0000
-Message-ID: <136121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/syncthing: fix escapes interpreted in config
+Date: Sun, 29 Aug 2021 20:29:50 +0000
+Message-ID: <136121.patch.f1210f65c4f5@nixpkgs.nixlore.dev>
+In-Reply-To: <136121@nixpkgs.nixlore.dev>
+References: <136121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136121/commits/f1210f65c4f5d69b366cc36404335b056b50a571
 X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Dash `echo` interprets backslash escapes. This causes two consecutive backslashes in JSON to turn into a single one before the string is passed to `jq`, resulting in a parsing error.
-
-This happened to me because I have backslashes in my folder IDs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Dash `echo` interprets backslash escapes. This causes two consecutive backslashes in JSON to turn into a single one before the string is passed to jq, resulting in a parsing error.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136121
-base-commit: e5ad4c72a48cd0f3a81d2a78ad8d02930e75b7ae
+ nixos/modules/services/networking/syncthing.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index d77562701492..1a1b12f979c2 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -46,7 +46,7 @@ let
+     old_cfg=$(curl ${cfg.guiAddress}/rest/config)
+ 
+     # generate the new config by merging with the NixOS config options
+-    new_cfg=$(echo "$old_cfg" | ${pkgs.jq}/bin/jq -c '. * {
++    new_cfg=$(printf '%s\n' "$old_cfg" | ${pkgs.jq}/bin/jq -c '. * {
+         "devices": (${builtins.toJSON devices}${optionalString (! cfg.overrideDevices) " + .devices"}),
+         "folders": (${builtins.toJSON folders}${optionalString (! cfg.overrideFolders) " + .folders"})
+     } * ${builtins.toJSON cfg.extraOptions}')
