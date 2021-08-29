@@ -1,78 +1,35 @@
-From: "Robert Scott" <github@humanleg.org.uk>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "[Backport staging-21.05] ffmpeg, ffmpeg-full: enable basic tests"
-Date: Sun, 29 Aug 2021 19:14:01 +0000
-Message-ID: <136118.patch.efedf9a09e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <136118@nixpkgs.nixlore.dev>
-References: <136118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pipe-viewer: init at 0.1.4
+Date: Sun, 29 Aug 2021 19:21:21 +0000
+Message-ID: <136119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136118/commits/efedf9a09e4dbb9a40145e142f5b513dace9a1b2
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136119
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg-full/default.nix |  8 --------
- pkgs/development/libraries/ffmpeg/2.8.nix          |  1 -
- pkgs/development/libraries/ffmpeg/generic.nix      | 11 ++---------
- 3 files changed, 2 insertions(+), 18 deletions(-)
+###### Motivation for this change
+Use [`pipe-viewer` and `gtk-pipe-viewer`](https://github.com/trizen/pipe-viewer) to watch Youtube.
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index ddcc81f89302..2186c154f804 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -443,14 +443,6 @@ stdenv.mkDerivation rec {
-   buildFlags = [ "all" ]
-     ++ optional qtFaststartProgram "tools/qt-faststart"; # Build qt-faststart executable
- 
--  doCheck = true;
--  checkPhase = let
--    ldLibraryPathEnv = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
--  in ''
--    ${ldLibraryPathEnv}="libavcodec:libavdevice:libavfilter:libavformat:libavresample:libavutil:libpostproc:libswresample:libswscale:''${${ldLibraryPathEnv}}" \
--      make check -j$NIX_BUILD_CORES
--  '';
--
-   # Hacky framework patching technique borrowed from the phantomjs2 package
-   postInstall = optionalString qtFaststartProgram ''
-     cp -a tools/qt-faststart $out/bin/
-diff --git a/pkgs/development/libraries/ffmpeg/2.8.nix b/pkgs/development/libraries/ffmpeg/2.8.nix
-index 0df810ff10b0..6d94c2e9974b 100644
---- a/pkgs/development/libraries/ffmpeg/2.8.nix
-+++ b/pkgs/development/libraries/ffmpeg/2.8.nix
-@@ -7,5 +7,4 @@ callPackage ./generic.nix (rec {
-   knownVulnerabilities = [
-     "CVE-2021-30123"
-   ];
--  doCheck = false;
- } // args)
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 083210b1fef1..7e4a6a080987 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -17,8 +17,7 @@
- # Darwin frameworks
- , Cocoa, darwinFrameworks ? [ Cocoa ]
- # Inherit generics
--, branch, sha256, version, patches ? [], knownVulnerabilities ? []
--, doCheck ? true, ...
-+, branch, sha256, version, patches ? [], knownVulnerabilities ? [], ...
- }:
- 
- /* Maintainer notes:
-@@ -188,13 +187,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  inherit doCheck;
--  checkPhase = let
--    ldLibraryPathEnv = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
--  in ''
--    ${ldLibraryPathEnv}="libavcodec:libavdevice:libavfilter:libavformat:libavresample:libavutil:libpostproc:libswresample:libswscale:''${${ldLibraryPathEnv}}" \
--      make check -j$NIX_BUILD_CORES
--  '';
-+  doCheck = false; # fails
- 
-   # ffmpeg 3+ generates pkg-config (.pc) files that don't have the
-   # form automatically handled by the multiple-outputs hooks.
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136119
+base-commit: 023239912cb60ffa5d8754ccaa867f2b0bce5c0a
