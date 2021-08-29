@@ -1,29 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroad: 0.0.25 -> 0.0.25b
-Date: Sun, 29 Aug 2021 22:09:42 +0000
-Message-ID: <136105.c907883199@nixpkgs.nixlore.dev>
-In-Reply-To: <136105@nixpkgs.nixlore.dev>
-References: <136105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kakoune: 2020.09.01 -> 2021.08.28
+Date: Sun, 29 Aug 2021 22:27:41 +0000
+Message-ID: <136125.rc698079799@nixpkgs.nixlore.dev>
+In-Reply-To: <136125.patch.56feed592e34@nixpkgs.nixlore.dev>
+References: <136125@nixpkgs.nixlore.dev> <136125.patch.56feed592e34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136105#issuecomment-907883199
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136125#discussion_r698079799
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we build this without `nvidia-texture-tools` on aarch64? It is marked as broken on aarch64 and the upstream has already archived the project. 
+> diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
+> @@ -1,18 +1,18 @@
+> [...]
+>      owner = "mawww";
+>      rev = "v${version}";
+> -    sha256 = "091qzk0qs7hql0q51hix99srgma35mhdnjfd5ncfba1bmc1h8x5i";
+> +    sha256 = "13kc68vkrzg89khir6ayyxgbnmz16dhippcnw09hhzxivf5ayzpy";
+>    };
+>    nativeBuildInputs = [ pkg-config ];
+> -  buildInputs = [ ncurses asciidoc docbook_xsl libxslt ];
+> +  buildInputs = [ asciidoc docbook_xsl libxslt ];
 
-https://github.com/castano/nvidia-texture-tools
+It also looks like none of those are needed anymore:
 
-Edit: Apparently not.
-
-```
-../../../source/graphics/TextureConverter.cpp:35:10: fatal error: nvtt/nvtt.h: No such file or directory
-   35 | #include "nvtt/nvtt.h"
-      |          ^~~~~~~~~~~~~
-compilation terminated.
-make[1]: *** [graphics.make:373: obj/graphics_Release/TextureConverter.o] Error 1
-make[1]: *** Waiting for unfinished jobs....
-make: *** [Makefile:121: graphics] Error 2
+```suggestion
 ```
