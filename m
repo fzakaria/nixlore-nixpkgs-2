@@ -1,32 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreswan: 4.4 -> 4.5
-Date: Sun, 29 Aug 2021 21:47:00 +0000
-Message-ID: <136120.c907879730@nixpkgs.nixlore.dev>
-In-Reply-To: <136120@nixpkgs.nixlore.dev>
-References: <136120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install-tools: Fix handling of the -I flag
+Date: Sun, 29 Aug 2021 21:49:08 +0000
+Message-ID: <136124.c907880027@nixpkgs.nixlore.dev>
+In-Reply-To: <136124@nixpkgs.nixlore.dev>
+References: <136124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136120#issuecomment-907879730
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136124#issuecomment-907880027
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136120` at 7b096d5a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- hash-slinger
-- libreswan
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/tools/networking/libreswan/default.nix:4:3:
-```
-  |
-4 | , fetchpatch
-  |   ^
-```
+Ofborg results are not complete for this one yet. Something to be aware of. Fix in #136126
