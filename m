@@ -1,23 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/paperless-ng: Fix /proc access for service
-Date: Sun, 29 Aug 2021 21:16:30 +0000
-Message-ID: <136092.rc698071892@nixpkgs.nixlore.dev>
-In-Reply-To: <136092.rc698066663@nixpkgs.nixlore.dev>
-References: <136092@nixpkgs.nixlore.dev> <136092.rc698066663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass: 1.12.7 -> 1.12.8
+Date: Sun, 29 Aug 2021 21:17:02 +0000
+Message-ID: <136059.r741152510@nixpkgs.nixlore.dev>
+In-Reply-To: <136059@nixpkgs.nixlore.dev>
+References: <136059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136092#discussion_r698071892
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136059#pullrequestreview-741152510
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
-> @@ -61,6 +60,8 @@ let
->      ProtectKernelModules = true;
->      ProtectKernelTunables = true;
->      ProtectProc = "invisible";
-> +    # django-q reads /proc/stat for CPU and memory information
-> +    ProcSubset = "all";
-
-Yes, I intentionally grouped these closely related options. We already do this with the file system options at the top whose order is not strictly alphabetical.
+Change looks good to me.
