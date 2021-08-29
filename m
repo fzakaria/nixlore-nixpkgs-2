@@ -1,49 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.sparse: 0.12.0 -> 0.13.0
-Date: Sun, 29 Aug 2021 21:06:13 +0000
-Message-ID: <136113.c907872660@nixpkgs.nixlore.dev>
-In-Reply-To: <136113@nixpkgs.nixlore.dev>
-References: <136113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-install-tools: Add tests.nixos-tests
+Date: Sun, 29 Aug 2021 21:13:42 +0000
+Message-ID: <136126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136113#issuecomment-907872660
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136126
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136113` at 7af45d85 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages failed to build:
+Run the installer tests on ofborg. #136124 maybe
 
-- python38Packages.clifford <https://gist.github.com/c7fd08f22a3ebe42cae294e5b8631dcf>
-- python39Packages.clifford <https://gist.github.com/953b366de544ba2a744e212c170b2c85>
+###### Things done
 
-  4 packages built successfully:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python38Packages.sparse
-- python38Packages.tensorly
-- python39Packages.sparse
-- python39Packages.tensorly
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 136113` at 7af45d85 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python38Packages.clifford <https://gist.github.com/70c49a8afe88a25c0873c059e9b71187>
-- python39Packages.clifford <https://gist.github.com/dfd92b689e972bc897da05faaaf88e9e>
-
-  4 packages built successfully:
-
-- python38Packages.sparse
-- python38Packages.tensorly
-- python39Packages.sparse
-- python39Packages.tensorly
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136126
+base-commit: a7785bf1fda3b62ac0407cb991fd07fa178bfa5a
