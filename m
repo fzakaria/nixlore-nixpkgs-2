@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ytmdl: 2021.06.26 -> 2021.08.01
-Date: Sun, 29 Aug 2021 20:16:34 +0000
-Message-ID: <136082.c907864975@nixpkgs.nixlore.dev>
-In-Reply-To: <136082@nixpkgs.nixlore.dev>
-References: <136082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] [WIP] Qt 5.15 static build, help needed
+Date: Sun, 29 Aug 2021 20:25:25 +0000
+Message-ID: <136107.c907866447@nixpkgs.nixlore.dev>
+In-Reply-To: <136107@nixpkgs.nixlore.dev>
+References: <136107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136082#issuecomment-907864975
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136107#issuecomment-907866447
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136082` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+>> libglvnd-meson: same as libglvnd but built with meson @primeos
 
-  3 packages built:
+> Why not do it in the main package?
 
-- python38Packages.youtube-search-python
-- python39Packages.youtube-search-python
-- ytmdl
+Also +1 for that. Switching `libglvnd` over to Meson was already on my TODO list but I didn't get around to it yet.
