@@ -1,41 +1,18 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gnome: enable platform integration for Qt
-Date: Sun, 29 Aug 2021 03:22:47 +0000
-Message-ID: <136071.c907722499@nixpkgs.nixlore.dev>
-In-Reply-To: <136071@nixpkgs.nixlore.dev>
-References: <136071@nixpkgs.nixlore.dev>
+Subject: Re: system-wide `localSystem.gcc.arch` and nondeterminism
+Date: Sun, 29 Aug 2021 03:44:08 +0000
+Message-ID: <136072.c907723891@nixpkgs.nixlore.dev>
+In-Reply-To: <136072@nixpkgs.nixlore.dev>
+References: <136072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136071#issuecomment-907722499
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136072#issuecomment-907723891
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136071` at 88289998 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Also
+https://github.com/NixOS/nixpkgs/blob/7c38b03f742a657bf38e9579adeb608fc7cc5f1a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix#L109-L112
 
-  2 packages built successfully:
-
-- nixos-install-tools
-- qgnomeplatform
-
---------
-
-Result of `nixpkgs-review pr 136071` at 88289998 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nixos-install-tools
-- qgnomeplatform
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `pantheon`.
-Near pkgs/development/libraries/qgnomeplatform/default.nix:11:3:
-```
-   |
-11 | , pantheon
-   |   ^
-```
+https://github.com/NixOS/nixpkgs/blob/586a9e6bffb1b4e0e444bf4013169d8f415f2987/pkgs/development/libraries/gsl/default.nix#L16-L17
