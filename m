@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python Package set updates
-Date: Sun, 29 Aug 2021 17:32:46 +0000
-Message-ID: <135832.rc698046997@nixpkgs.nixlore.dev>
+Date: Sun, 29 Aug 2021 17:34:39 +0000
+Message-ID: <135832.rc698047187@nixpkgs.nixlore.dev>
 In-Reply-To: <135832@nixpkgs.nixlore.dev>
 References: <135832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832#discussion_r698046997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832#discussion_r698047187
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
-> @@ -98,7 +99,7 @@ let
->            PYTHONPATH=$PWD:$PYTHONPATH HOME=$TMPDIR pytest \
->              --ignore=azure/cli/core/tests/test_profile.py \
->              --ignore=azure/cli/core/tests/test_generic_update.py \
-> -            -k 'not metadata_url'
-> +            -k 'not metadata_url and not test_send_raw_requests'
+> diff --git a/pkgs/development/python-modules/pyphen/default.nix b/pkgs/development/python-modules/pyphen/default.nix
+> @@ -1,14 +1,26 @@
+> [...]
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+>      sha256 = "e2c3ed82c3a04317df5102addafe89652b0876bc6c6265f5dd4c3efaf02315e8";
+>    };
+>  
+> +  preCheck = ''
+> +    sed -i '/addopts/d' pyproject.toml
 
-This could be converted to pytestCheckHook.
+Why do we need this? I didn't see such change before.
