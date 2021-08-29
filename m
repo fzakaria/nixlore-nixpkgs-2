@@ -1,17 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-server: init code-server-module
-Date: Sun, 29 Aug 2021 16:13:41 +0000
-Message-ID: <135601.r741129001@nixpkgs.nixlore.dev>
-In-Reply-To: <135601@nixpkgs.nixlore.dev>
-References: <135601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libdeltachat: 1.56.0 -> 1.59.0
+Date: Sun, 29 Aug 2021 16:38:55 +0000
+Message-ID: <136050.c907823522@nixpkgs.nixlore.dev>
+In-Reply-To: <136050@nixpkgs.nixlore.dev>
+References: <136050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#pullrequestreview-741129001
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136050#issuecomment-907823522
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 136050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hello. I left a review on your module. If you need any help or have any questions please don't hesitate to ask. I'm always happy to lend a helping hand.
+  5 packages built:
+
+- deltachat-cursed
+- kdeltachat
+- libdeltachat
+- python38Packages.deltachat
+- python39Packages.deltachat
