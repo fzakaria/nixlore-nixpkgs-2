@@ -1,31 +1,58 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.portalocker: 2.3.1 -> 2.3.2
-Date: Sun, 29 Aug 2021 05:17:05 +0000
-Message-ID: <136073.c907731113@nixpkgs.nixlore.dev>
-In-Reply-To: <136073@nixpkgs.nixlore.dev>
-References: <136073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.snowflake-connector-python: 2.5.1 -> 2.6.0
+Date: Sun, 29 Aug 2021 05:17:48 +0000
+Message-ID: <136075.c907731174@nixpkgs.nixlore.dev>
+In-Reply-To: <136075@nixpkgs.nixlore.dev>
+References: <136075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136073#issuecomment-907731113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136075#issuecomment-907731174
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136073` at 22a588bc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 136075` at cc20a5ba run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  13 packages built successfully:
+  4 packages built successfully:
 
-- azure-cli
-- chia
-- paperless-ng
-- python38Packages.applicationinsights
-- python38Packages.azure-identity
-- python38Packages.concurrent-log-handler
-- python38Packages.msal-extensions
-- python38Packages.portalocker
-- python39Packages.applicationinsights
-- python39Packages.azure-identity
-- python39Packages.concurrent-log-handler
-- python39Packages.msal-extensions
-- python39Packages.portalocker
+- python38Packages.snowflake-connector-python
+- python38Packages.snowflake-sqlalchemy
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/snowflake-connector-python/default.nix:69:5:
+```
+   |
+69 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 136075` at cc20a5ba run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python38Packages.snowflake-connector-python
+- python38Packages.snowflake-sqlalchemy
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/snowflake-connector-python/default.nix:69:5:
+```
+   |
+69 |     maintainers = with maintainers; [ ];
+   |     ^
+```
