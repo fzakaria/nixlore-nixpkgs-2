@@ -1,15 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_treewide:_lib.concatStrings_(lib.intersperse_..?= =?utf-8?q?.)_->_lib.concatStringsSep_=E2=80=A6?=
-Date: Sun, 29 Aug 2021 21:24:57 +0000
-Message-ID: <136043.merged.1630272297@nixpkgs.nixlore.dev>
-In-Reply-To: <136043@nixpkgs.nixlore.dev>
-References: <136043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 6.0.0 -> 6.1.0
+Date: Sun, 29 Aug 2021 21:29:15 +0000
+Message-ID: <135877.c907877076@nixpkgs.nixlore.dev>
+In-Reply-To: <135877@nixpkgs.nixlore.dev>
+References: <135877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136043
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135877#issuecomment-907877076
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61290574123116a36225811f3ea6a7cfdf0fd17b.
+On macos 10.15:
+
+```
+  /private/tmp/nix-build-qemu-host-cpu-only-6.1.0.drv-0/qemu-6.1.0/scripts/entitlement.sh qemu-system-x86_64 qemu-system-x86_64-unsigned ../pc-bios/qemu.rsrc ../accel/hvf/entitlements.plist
+  /private/tmp/nix-build-qemu-host-cpu-only-6.1.0.drv-0/qemu-6.1.0/scripts/entitlement.sh: line 25: codesign: command not found
+```
