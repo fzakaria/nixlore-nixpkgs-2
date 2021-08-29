@@ -1,27 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
-Date: Sun, 29 Aug 2021 13:48:21 +0000
-Message-ID: <136095.rc698019240@nixpkgs.nixlore.dev>
-In-Reply-To: <136095.patch.edfd0b67c38b@nixpkgs.nixlore.dev>
-References: <136095@nixpkgs.nixlore.dev> <136095.patch.edfd0b67c38b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akku: init at 1.1.0
+Date: Sun, 29 Aug 2021 13:48:59 +0000
+Message-ID: <136096.rc698019372@nixpkgs.nixlore.dev>
+In-Reply-To: <136096.patch.55db19965089@nixpkgs.nixlore.dev>
+References: <136096@nixpkgs.nixlore.dev> <136096.patch.55db19965089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#discussion_r698019240
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136096#discussion_r698019372
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/lite-xl/default.nix b/pkgs/applications/editors/lite-xl/default.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +, agg
-> +, ninja
-> +, curl
-> +, unzip
-> +, writeScriptBin
-> +}:
-> +let
-> +  build = writeScriptBin "build" ''
+> diff --git a/pkgs/tools/package-management/akku/default.nix b/pkgs/tools/package-management/akku/default.nix
+> @@ -0,0 +1,38 @@
+> +{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, guile, curl, substituteAll }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "akku";
+> +  version = "1.1.0";
+> +
+> +  src = fetchurl {
 
-Probably can put the script in `buildPhase` so we don't need to add something to `buildInputs` or use `writeScriptBin`.
+use `fetchFromGitLab`
