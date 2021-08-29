@@ -1,19 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-to-age: init at 1.0.1
-Date: Sun, 29 Aug 2021 12:13:19 +0000
-Message-ID: <136098.c907782029@nixpkgs.nixlore.dev>
-In-Reply-To: <136098@nixpkgs.nixlore.dev>
-References: <136098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] More syncthing options
+Date: Sun, 29 Aug 2021 12:18:18 +0000
+Message-ID: <136090.c907782632@nixpkgs.nixlore.dev>
+In-Reply-To: <136090@nixpkgs.nixlore.dev>
+References: <136090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136098#issuecomment-907782029
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136090#issuecomment-907782632
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136098` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- ssh-to-age
+https://discourse.nixos.org/t/how-to-use-service-definitions-from-unstable-channel/14767/1
