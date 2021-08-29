@@ -1,34 +1,32 @@
-From: "dermetfan" <dermetfan@users.noreply.github.com>
+From: "Robin Stumm" <serverkorken@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/syncthing: fix declarative init crash on HTTPS
-Date: Sun, 29 Aug 2021 20:32:31 +0000
-Message-ID: <136122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/syncthing: fix declarative init crash on HTTPS
+Date: Sun, 29 Aug 2021 20:32:32 +0000
+Message-ID: <136122.patch.dcd492d5bace@nixpkgs.nixlore.dev>
+In-Reply-To: <136122@nixpkgs.nixlore.dev>
+References: <136122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136122/commits/dcd492d5baceaa6d7b5251cdad24dce144f0ed7f
 X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 A previous config may be present that has HTTPS for the REST API enabled.
-
-`-L` is added to follow the redirect to the `https://` location.  
-`-k` is added to accept Syncthing's self-signed certificate.
-
-This happened to me during migration to declarative config.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136122
-base-commit: e5ad4c72a48cd0f3a81d2a78ad8d02930e75b7ae
+ nixos/modules/services/networking/syncthing.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index d77562701492..df0caf1254b7 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -37,7 +37,7 @@ let
+     do sleep 1; done
+ 
+     curl() {
+-        ${pkgs.curl}/bin/curl -sS -H "X-API-Key: $api_key" \
++        ${pkgs.curl}/bin/curl -sSLk -H "X-API-Key: $api_key" \
+             --retry 1000 --retry-delay 1 --retry-all-errors \
+             "$@"
+     }
