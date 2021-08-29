@@ -1,13 +1,13 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] weylus: init at 0.11.2 & nixos/weylus: init
-Date: Sun, 29 Aug 2021 16:27:27 +0000
-Message-ID: <135284.rc698039647@nixpkgs.nixlore.dev>
+Date: Sun, 29 Aug 2021 16:29:12 +0000
+Message-ID: <135284.rc698039868@nixpkgs.nixlore.dev>
 In-Reply-To: <135284.rc698034768@nixpkgs.nixlore.dev>
 References: <135284@nixpkgs.nixlore.dev> <135284.rc698034768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135284#discussion_r698039647
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135284#discussion_r698039868
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    package = mkOption {
 
-Mostly flexibility. Maybe someone packages their own version but doesn't want to override the normal weylus package. 
-
-I honestly just added it because I thought it was the norm, and I was expected to do that :shrug:.
-
-I'd be open to removing it if you want
+I usually ask this just to make sure people understand overlays. 😄
