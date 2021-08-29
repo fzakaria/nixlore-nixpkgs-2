@@ -1,50 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cozy: 1.0.3 -> 1.1.2
-Date: Sun, 29 Aug 2021 12:33:33 +0000
-Message-ID: <136097.c907784348@nixpkgs.nixlore.dev>
-In-Reply-To: <136097@nixpkgs.nixlore.dev>
-References: <136097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
+Date: Sun, 29 Aug 2021 12:39:36 +0000
+Message-ID: <136095.rc698009562@nixpkgs.nixlore.dev>
+In-Reply-To: <136095.patch.edfd0b67c38b@nixpkgs.nixlore.dev>
+References: <136095@nixpkgs.nixlore.dev> <136095.patch.edfd0b67c38b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136097#issuecomment-907784348
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#discussion_r698009562
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136097` at ce79d5d9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/lite-xl/default.nix b/pkgs/applications/editors/lite-xl/default.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +    install -D lite-xl/bin/lite-xl $out/bin/lite-xl
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A lightweight text editor written in Lua";
+> +    homepage = "https://github.com/lite-xl/lite-xl";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ boppy ];
 
-  1 package built successfully:
-
-- cozy
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `file`.
-Near pkgs/applications/audio/cozy-audiobooks/default.nix:14:3:
-```
-   |
-14 | , file
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 136097` at ce79d5d9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- cozy
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `file`.
-Near pkgs/applications/audio/cozy-audiobooks/default.nix:14:3:
-```
-   |
-14 | , file
-   |   ^
+```suggestion
+    maintainers = with maintainers; [ boppyt ];
 ```
