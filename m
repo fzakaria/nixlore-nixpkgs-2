@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] New hook: sphinxHook to build documentation into different formats/outputs
-Date: Sun, 29 Aug 2021 22:56:53 +0000
-Message-ID: <136100.rc698083070@nixpkgs.nixlore.dev>
-In-Reply-To: <136100@nixpkgs.nixlore.dev>
-References: <136100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxedo-keyboard: 3.0.7 -> 3.0.8
+Date: Sun, 29 Aug 2021 22:57:13 +0000
+Message-ID: <136108.c907891129@nixpkgs.nixlore.dev>
+In-Reply-To: <136108@nixpkgs.nixlore.dev>
+References: <136108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136100#discussion_r698083070
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136108#issuecomment-907891129
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/sphinx.sh b/pkgs/build-support/setup-hooks/sphinx.sh
-> @@ -0,0 +1,93 @@
-> [...]
-> +    runHook preInstallSphinx
-> +
-> +    for o in $outputs ; do
-> +        format=$(_resolveSphinxFormat "${o}")
-> +        [[ -n "${format}" ]] || continue
-> +
-> +        case "$o" in
-> +        (pdf)
-
-How much do we care about pdf if we can have html?
+@Mic92 There is one commit missing to auto-backport. I'll manually open a PR.
