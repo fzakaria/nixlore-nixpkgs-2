@@ -1,22 +1,15 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
-Date: Sun, 29 Aug 2021 14:45:46 +0000
-Message-ID: <136095.c907803930@nixpkgs.nixlore.dev>
-In-Reply-To: <136095@nixpkgs.nixlore.dev>
-References: <136095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.vyper: 0.2.15 -> 0.2.16
+Date: Sun, 29 Aug 2021 14:48:03 +0000
+Message-ID: <136086.merged.1630248483@nixpkgs.nixlore.dev>
+In-Reply-To: <136086@nixpkgs.nixlore.dev>
+References: <136086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#issuecomment-907803930
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136086
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks way better. Guess I was too focused at using the provided build scripts which made the whole file janky.
-but I don't think that a custom reproc is really necessary. iirc, it's just reproc with meson build files.
-
-not sure if it'd break the meson build. although It would require a custom patch https://github.com/lite-xl/lite-xl/commit/973acb787aacb0164b2f4ae6fe335d250ba80a7b. I'd actually like to use your version, tbh.
-
-Should we go with the custom reproc or the patchset + Nixpkgs reproc?
-
-@OPNA2608
+Merged into master as 816fa4a99f63ae900dbcbc987acac6c1f1cd3f25.
