@@ -1,30 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dwz: init at 0.14
-Date: Sun, 29 Aug 2021 09:29:09 +0000
-Message-ID: <136078.rc697985843@nixpkgs.nixlore.dev>
-In-Reply-To: <136078.patch.e71c3606386e@nixpkgs.nixlore.dev>
-References: <136078@nixpkgs.nixlore.dev> <136078.patch.e71c3606386e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portaudio: remove Werror
+Date: Sun, 29 Aug 2021 09:32:57 +0000
+Message-ID: <136060.c907760548@nixpkgs.nixlore.dev>
+In-Reply-To: <136060@nixpkgs.nixlore.dev>
+References: <136060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136078#discussion_r697985843
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136060#issuecomment-907760548
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/dwz/default.nix b/pkgs/development/tools/misc/dwz/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://sourceware.org/dwz/";
-> +    description = "DWARF optimization and duplicate removal tool";
-> +    license = licenses.gpl2Plus;
-> +    maintainers = with maintainers; [ jbcrail ];
-> +    platforms = platforms.all;
+> Werror is just too strict, it's handy for dev work but it's annoying for downstreams that just want to use the package without having to deal with fallout on every compiler upgrade. Why keep doing extra work that doesn't bring any value (IMO)?
 
-I think it only builds on Linux
-```suggestion
-    platforms = platforms.linux;
-```
+If upstream has an erroneously `-Werror` that doesn't even work, why can't we patch it there?
