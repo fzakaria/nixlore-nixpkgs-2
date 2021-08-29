@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system-wide `localSystem.gcc.arch` and nondeterminism
-Date: Sun, 29 Aug 2021 15:33:14 +0000
-Message-ID: <136072.c907812205@nixpkgs.nixlore.dev>
-In-Reply-To: <136072@nixpkgs.nixlore.dev>
-References: <136072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
+Date: Sun, 29 Aug 2021 15:44:06 +0000
+Message-ID: <136095.c907814112@nixpkgs.nixlore.dev>
+In-Reply-To: <136095@nixpkgs.nixlore.dev>
+References: <136095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136072#issuecomment-907812205
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#issuecomment-907814112
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the bug here is relying on the output of fontforge in fixed-output derivations. Hacking with what flags we pass to gcc is the wrong place to fix this imo. In particular, currently the system controlling -march is quite simple, and introduction exceptions ("Maybe it makes sense to enable propagation of localSystem.gcc.arch into gcc's -march=${localSystem.gcc.arch} only for derivations like tensorflow or clickhouse which are designed for modern CPUs and disable it by default ?") is not going into the right direction I think.
+Seems to work now, took a few minutes to realize that I was putting the co-authored-by block in the middle of the commit msg. We should be good to go now, @bobby285271!
