@@ -1,17 +1,15 @@
-From: "comrade-meowski" <comrade-meowski@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird cannot install any extension
-Date: Fri, 27 Aug 2021 22:03:43 +0000
-Message-ID: <134433.c907499149@nixpkgs.nixlore.dev>
-In-Reply-To: <134433@nixpkgs.nixlore.dev>
-References: <134433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-tools: 2021.1 -> 2021.1.1
+Date: Sun, 29 Aug 2021 05:41:29 +0000
+Message-ID: <134398.merged.1630215689@nixpkgs.nixlore.dev>
+In-Reply-To: <134398@nixpkgs.nixlore.dev>
+References: <134398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134433#issuecomment-907499149
-X-GitHub-Login: comrade-meowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134398
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After rebuilding thunderbird with MOZ_REQUIRE_SIGNING= normal behaviour is only restored for _new_ profiles I create - annoyingly my existing profile (the one I care about, obviously) is still unable to install or activate addons/themes. 
-
-It's not a Mozilla issue as the tar ball of 91 direct from them works fine. It seems to be a common artefact introduced into the distro release by - that I know of so far - NixOS, Slackware, Fedora and Ubuntu. Which is pretty weird.
+Merged into master as 60017257dde27bfbf20611672c2fc481cf276c95.
