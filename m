@@ -1,21 +1,19 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] [WIP] Qt 5.15 static build, help needed
-Date: Sun, 29 Aug 2021 19:49:55 +0000
-Message-ID: <136107.c907859295@nixpkgs.nixlore.dev>
-In-Reply-To: <136107@nixpkgs.nixlore.dev>
-References: <136107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build2: init at 0.13.0
+Date: Sun, 29 Aug 2021 19:55:48 +0000
+Message-ID: <136103.c907860391@nixpkgs.nixlore.dev>
+In-Reply-To: <136103@nixpkgs.nixlore.dev>
+References: <136103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136107#issuecomment-907859295
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136103#issuecomment-907860391
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > How does e.g. Alpine handle this?
+There are some complicating factors which make build2 a nontrivial addition to nixpkgs:
+* it is built using itself, so needs a separate bootstrapping step
+* it is used to build other packages, so needs manual setup-hook wiring to be aware of buildInputs in the nix store (see e.g. cmake's setup hook, https://github.com/NixOS/nixpkgs/blob/6b369a4de7e6b5ed7d4519581de3bc3d7a3cd5be/pkgs/development/tools/build-managers/cmake/setup-hook.sh)
 
-Alpine Linux handles it the same way we separate dev and bin outputs except that they don't call it outputs but subpackages. So they build the library with both shared and static libs and then the "fixup" phase automatically splits the static libraries to the static subpackage ($pkgname-static). cf https://wiki.alpinelinux.org/wiki/APKBUILD_Reference#static.28.29
-
- > Why not do it in the main package? (regarding libglvnd-meson)
-
-« _To interfer the least with the non static derivations_ ».
+I have a local wip branch I've been toying with on and off for a couple months which attempts this. There are still some issues, such as extraneous back-references to -dev store paths. I'm happy to open a draft PR if you'd like to play around with it.
