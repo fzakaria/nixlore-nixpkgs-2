@@ -1,17 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portaudio: remove Werror
-Date: Sun, 29 Aug 2021 09:32:57 +0000
-Message-ID: <136060.c907760548@nixpkgs.nixlore.dev>
-In-Reply-To: <136060@nixpkgs.nixlore.dev>
-References: <136060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings: __toString attrs considered strings
+Date: Sun, 29 Aug 2021 09:36:01 +0000
+Message-ID: <136063.c907761197@nixpkgs.nixlore.dev>
+In-Reply-To: <136063@nixpkgs.nixlore.dev>
+References: <136063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136060#issuecomment-907760548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136063#issuecomment-907761197
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Werror is just too strict, it's handy for dev work but it's annoying for downstreams that just want to use the package without having to deal with fallout on every compiler upgrade. Why keep doing extra work that doesn't bring any value (IMO)?
-
-If upstream has an erroneously `-Werror` that doesn't even work, why can't we patch it there?
+Shouldn't we fix `builtins.isString` instead? This would IMHO lead to a fairly inconsistent behavior if you have e.g. `with builtins;` somewhere in your code and `__toString` is also known to Nix itself.
