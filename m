@@ -1,36 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.vyper: 0.2.15 -> 0.2.16
-Date: Sun, 29 Aug 2021 08:39:57 +0000
-Message-ID: <136086.patch.1025f2718965@nixpkgs.nixlore.dev>
-In-Reply-To: <136086@nixpkgs.nixlore.dev>
-References: <136086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: disable NEON on armv7l
+Date: Sun, 29 Aug 2021 08:54:30 +0000
+Message-ID: <136079.c907755284@nixpkgs.nixlore.dev>
+In-Reply-To: <136079@nixpkgs.nixlore.dev>
+References: <136079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136086/commits/1025f271896570f8110368dfddb64fc26b7cbfb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136079#issuecomment-907755284
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/vyper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yes it does have NEON and but I couldn't compile with our gcc flags. I usually build sd_images via the armv7l-hf-multiplatform platform which I assume most people who cross-compile also use.
 
-diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
-index 6d1f7a374dae..431afe5ec205 100644
---- a/pkgs/development/compilers/vyper/default.nix
-+++ b/pkgs/development/compilers/vyper/default.nix
-@@ -14,11 +14,11 @@ in
- 
- buildPythonPackage rec {
-   pname = "vyper";
--  version = "0.2.15";
-+  version = "0.2.16";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-cNnKHVKwIx0miC2VhGYBzcSckTnyWYmjNzW0bEzP4bU=";
-+    sha256 = "6cf347440716964012d46686faefc9c689f01872f19736287a63aa8652ac3ddd";
-   };
- 
-   nativeBuildInputs = [ pytest-runner ];
+The gcc wrapper for this platform indicate that we have the same compromises used by Debian:
+https://github.com/NixOS/nixpkgs/blob/9a5c4b119d7717bc9a418ccf7fbfb9d32bb9b326/lib/systems/platforms.nix#L338-L341
+
+BTW low level opcodes are outside of my comfort zone and could be wrong. I just want to have access to downstream dependencies :smile:
