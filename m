@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scramp: 1.4.0 -> 1.4.1, python3Packages.pg8000: 1.21.0 -> 1.21.1
-Date: Mon, 30 Aug 2021 18:02:39 +0000
-Message-ID: <136206.c908563488@nixpkgs.nixlore.dev>
-In-Reply-To: <136206@nixpkgs.nixlore.dev>
-References: <136206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_latest: 5.13.13 -> 5.14
+Date: Mon, 30 Aug 2021 18:03:38 +0000
+Message-ID: <136150.c908564291@nixpkgs.nixlore.dev>
+In-Reply-To: <136150@nixpkgs.nixlore.dev>
+References: <136150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136206#issuecomment-908563488
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136150#issuecomment-908564291
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136206` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python38Packages.pg8000
-- python38Packages.scramp
-- python38Packages.testing-postgresql
-- python39Packages.pg8000
-- python39Packages.scramp
-- python39Packages.testing-postgresql
+Hey @Atemu, nvidia does build on 5.14 with a more recent version which is already available and merge pending: #136205
