@@ -1,36 +1,72 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Rabbitmq: add manager plugin option
-Date: Mon, 30 Aug 2021 06:42:48 +0000
-Message-ID: <136143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rabbitmq: nixpkgs-fmt
+Date: Mon, 30 Aug 2021 06:42:49 +0000
+Message-ID: <136143.patch.fe277913bc9c@nixpkgs.nixlore.dev>
+In-Reply-To: <136143@nixpkgs.nixlore.dev>
+References: <136143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136143/commits/fe277913bc9cdbd58be657377067ed484fe92baf
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds some options to run the rabbitmq management plugin. Since it provides lots of conveniences to run rabbitmq, I thought a special case could be made for that plugin to make it easier for people to run it.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136143
-base-commit: b7e62ea8b1d7d2ccd249cee026be886fa0b1a5f6
+ nixos/modules/services/amqp/rabbitmq.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/amqp/rabbitmq.nix b/nixos/modules/services/amqp/rabbitmq.nix
+index fc8a1bc3c23c..2db28210262d 100644
+--- a/nixos/modules/services/amqp/rabbitmq.nix
++++ b/nixos/modules/services/amqp/rabbitmq.nix
+@@ -7,12 +7,13 @@ let
+ 
+   inherit (builtins) concatStringsSep;
+ 
+-  config_file_content = lib.generators.toKeyValue {} cfg.configItems;
++  config_file_content = lib.generators.toKeyValue { } cfg.configItems;
+   config_file = pkgs.writeText "rabbitmq.conf" config_file_content;
+ 
+   advanced_config_file = pkgs.writeText "advanced.config" cfg.config;
+ 
+-in {
++in
++{
+   ###### interface
+   options = {
+     services.rabbitmq = {
+@@ -79,7 +80,7 @@ in {
+       };
+ 
+       configItems = mkOption {
+-        default = {};
++        default = { };
+         type = types.attrsOf types.str;
+         example = literalExample ''
+           {
+@@ -123,13 +124,13 @@ in {
+       };
+ 
+       plugins = mkOption {
+-        default = [];
++        default = [ ];
+         type = types.listOf types.str;
+         description = "The names of plugins to enable";
+       };
+ 
+       pluginDirs = mkOption {
+-        default = [];
++        default = [ ];
+         type = types.listOf types.path;
+         description = "The list of directories containing external plugins";
+       };
+@@ -180,7 +181,7 @@ in {
+         RABBITMQ_ENABLED_PLUGINS_FILE = pkgs.writeText "enabled_plugins" ''
+           [ ${concatStringsSep "," cfg.plugins} ].
+         '';
+-      } //  optionalAttrs (cfg.config != "") { RABBITMQ_ADVANCED_CONFIG_FILE = advanced_config_file; };
++      } // optionalAttrs (cfg.config != "") { RABBITMQ_ADVANCED_CONFIG_FILE = advanced_config_file; };
+ 
+       serviceConfig = {
+         ExecStart = "${cfg.package}/sbin/rabbitmq-server";
