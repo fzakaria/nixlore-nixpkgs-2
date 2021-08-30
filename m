@@ -1,350 +1,98 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
-Date: Mon, 30 Aug 2021 15:34:53 +0000
-Message-ID: <136101.c908444818@nixpkgs.nixlore.dev>
-In-Reply-To: <136101@nixpkgs.nixlore.dev>
-References: <136101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] [WIP] Qt 5.15 static build, help needed
+Date: Mon, 30 Aug 2021 15:41:41 +0000
+Message-ID: <136107.c908449960@nixpkgs.nixlore.dev>
+In-Reply-To: <136107@nixpkgs.nixlore.dev>
+References: <136107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#issuecomment-908444818
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136107#issuecomment-908449960
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it'd be better to move the `mkOni2` out of this file.
-> Maybe create a file like `common.nix`?
->
-> You might wanna check `pkgs/applications/editors/sublime/4` for reference.
-
-I have rewrote the derivation using this approach. (Proposed in a patch format since I was unable to commit to this PR)
-Patch for this approach
-```diff
-diff --git a/pkgs/applications/editors/oni2/common.nix b/pkgs/applications/editors/oni2/common.nix
-new file mode 100644
-index 00000000000..ffaeabd0d54
---- /dev/null
-+++ b/pkgs/applications/editors/oni2/common.nix
-@@ -0,0 +1,295 @@
-+{ variant, version, rev, sha256, fetchDepsSha256, license }:
-+
-+{ lib
-+, stdenv
-+, nodePackages
-+  # Fetch dependencies
-+, fetchFromGitHub
-+, gitMinimal
-+, curlMinimal
-+, cacert
-+, yarn
-+, unzip
-+, xorg
-+, nodejs
-+, ripgrep
-+, fontconfig
-+, libGL
-+, libGLU
-+, ncurses
-+, acl
-+, harfbuzz
-+, libjpeg
-+, expat
-+, icu58
-+, libpng
-+  # Build
-+, jq
-+, perl
-+, makeWrapper
-+, bash
-+, which
-+, nasm
-+, python
-+, gn
-+, ninja
-+, cmake
-+, clang
-+, fixup_yarn_lock
-+, callPackage
-+}:
-+let
-+  source = fetchFromGitHub {
-+    repo = variant;
-+    owner = "onivim";
-+    inherit rev sha256;
-+  };
-+
-+  fetchDeps = stdenv.mkDerivation {
-+    name = "oni2-fetch-deps";
-+
-+    patches = [
-+      # Patch esy_skia builder to use nixpkgs ninja, gn tools and icu, expat and libpng libraries.
-+      ./esy_skia_use_nixpkgs.patch
-+    ];
-+
-+    unpackPhase = ''
-+      cp ${source}/release.json ./
-+      cp ${source}/package.json ./
-+￼     cp -r ${source}/release.esy.lock ./
-+￼     cp -r ${source}/node ./
-+￼     cp -r ${source}/extensions ./
-+￼     chmod -R +w node
-+￼     chmod -R +w extensions
-+  ￼ '';
-+
-+    nativeBuildInputs = [
-+      jq
-+      nodePackages.esy
-+      gitMinimal
-+      curlMinimal
-+      cacert
-+      python
-+      perl
-+      unzip
-+      yarn
-+    ];
-+
-+    buildPhase = ''
-+￼     export ESY__PREFIX=$NIX_BUILD_TOP/esy
-+￼     export ESY__GLOBAL_PATH=PATH
-+￼
-+￼     esy '@release' install
-+￼
-+￼     ln -s $NIX_BUILD_TOP/esy/source/i/ $NIX_BUILD_TOP/source
-+￼
-+￼     cd $NIX_BUILD_TOP/source
-+￼     cd $(ls | grep "^esy_skia")
-+￼
-+￼     # Prefetch esy_skia pinned dependencies
-+￼     # angle2, dng_sdk, piex and sfntly are unique and need to be fetched
-+￼     # zlib and webp used here seem to be outdated, so it's impossible to link esy_skia against upstream zlib and webp
-+￼     cat DEPS | grep -E '{|}|angle2|dng_sdk|piex|sfntly|zlib|webp' > DEPS-upd
-+￼     mv DEPS{-upd,}
-+￼     python tools/git-sync-deps
-+￼
-+￼     # Patch esy_skia builder to use nixpkgs ninja, gn tools and icu, expat and libpng libraries.
-+￼     #cd esy
-+￼     #patch build.sh ${./esy_skia_use_nixpkgs.patch}
-+￼
-+￼     cd $NIX_BUILD_TOP/source
-+￼     cd $(ls | grep '^revery' | grep -v '__s__')
-+￼     jq '.esy.build |= "bash -c \"\(.)\""' package.json > package-upd.json
-+￼     mv package{-upd,}.json
-+￼
-+￼     # Delete esy_cmake and ninja dependencies (they are brought from Nixpkgs)
-+￼     # Removing them from release.esy.lock is hard because it reports corruption
-+￼     for d in "revery__s__esy_cmake" "ninja"
-+￼     do
-+￼         cd $NIX_BUILD_TOP/source
-+￼         cd $(ls | grep $d)
-+￼         rm -rf *
-+￼     done
-+￼
-+￼     rm -rf $(find $NIX_BUILD_TOP/esy -name .git)
-+￼   '';
-+
-+    installPhase = ''
-+      mkdir $out
-+      cp -r $NIX_BUILD_TOP/esy $out/
-+    '';
-+
-+    dontPatchShebangs = true;
-+
-+    impureEnvVars = lib.fetchers.proxyImpureEnvVars;
-+
-+    outputHashMode = "recursive";
-+    outputHashAlgo = "sha256";
-+    outputHash = fetchDepsSha256;
-+  };
-+in
-+stdenv.mkDerivation (rec {
-+  pname = "oni2";
-+  inherit version;
-+
-+  nativeBuildInputs = [
-+    clang
-+    makeWrapper
-+    nodePackages.esy
-+    bash
-+    perl
-+    which
-+    nasm
-+    python
-+    gn
-+    ninja
-+    cmake
-+    jq
-+    yarn
-+    fixup_yarn_lock
-+  ];
-+
-+  buildInputs = [
-+    nodejs
-+    ripgrep
-+    fontconfig
-+    libGL
-+    libGLU
-+    ncurses
-+    acl
-+    harfbuzz
-+    libjpeg
-+    expat
-+    icu58
-+    libpng
-+  ] ++ (with xorg; [
-+    libX11
-+    libXext
-+    libXi
-+    libXxf86vm
-+    libXrandr
-+    libXinerama
-+    libXcursor
-+    libICE
-+    libSM
-+    libXt
-+    libxkbfile
-+  ]);
-+
-+  unpackPhase = ''
-+    cp -r ${source}/* ./
-+    cp -r ${fetchDeps}/esy ./
-+
-+    chmod -R +w esy
-+    chmod +w assets/configuration
-+    chmod -R a+w node/
-+    chmod -R a+w extensions/
-+  '';
-+
-+  hardeningDisable = [ "fortify" ];
-+
-+  node = (callPackage ./node.nix { }).offline_cache;
-+  extensions = (callPackage ./extensions.nix { }).offline_cache;
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    # Esy by default erases the entire environment, so the builder makes a wrapper over bash to automatically re-export it
-+    mkdir wrapped-bash
-+    set BASH $(which bash)
-+    echo "#!$BASH" > wrapped-bash/bash
-+    export | sed 's/PATH="/PATH="$PATH:/' >> wrapped-bash/bash
-+    echo "exec $BASH \"\$@\"" >> wrapped-bash/bash
-+    chmod +x wrapped-bash/bash
-+
-+    # Use custom builder for Oni2 to provide necessary environment to it
-+    echo 'declare -x NIX_LDFLAGS="$NIX_LDFLAGS -lXext -lharfbuzz -ljpeg -lpthread -lpng -lexpat"' > build.sh
-+    echo $(jq -r '.esy.build' package.json) >> build.sh
-+    jq '.esy.build |= "bash build.sh"' package.json > package-upd.json
-+    mv package{-upd,}.json
-+
-+    export PATH="$NIX_BUILD_TOP/wrapped-bash:$PATH"
-+    patchShebangs $NIX_BUILD_TOP/esy/source
-+
-+    echo "" > assets/configuration/setup.json # it will be set at installation phase.
-+
-+    substituteInPlace src/gen_buildinfo/generator.re --replace "git rev-parse --short HEAD" "echo '${version}'"
-+
-+    runHook postConfigure
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    # Required by yarn
-+    export HOME=$NIX_BUILD_TOP/
-+
-+    # Install pinned yarn packages
-+    yarnInstall() {
-+      # Remove `resolutions` section from package.json
-+      jq 'del(.resolutions)' $3/package.json > $3/package-upd.json
-+      cp $3/package{-upd,}.json
-+
-+      # Copy custom yarn.lock to match updated package.json, do fixup
-+      cp $2 $3/yarn.lock
-+      fixup_yarn_lock $3/yarn.lock
-+
-+    # Make yarn install prefetched dependencies
-+     yarn config --offline set yarn-offline-mirror $1
-+     # Set explicit node install directory for node-gyp.
-+     npm_config_nodedir=${nodejs} yarn install --frozen-lockfile --offline --no-progress --non-interactive --cwd $3
-+    }
-+    yarnInstall ${node} ${./node.lock} node
-+    yarnInstall ${extensions} ${./extensions.lock} extensions
-+
-+    export ESY__PREFIX="$NIX_BUILD_TOP/esy"
-+    esy '@release' install # should do nothing
-+
-+    export ESY__GLOBAL_PATH=PATH
-+    # Create link to bin directory, currently empty
-+    esy '@release' sh -c "ln -s \$cur__bin result"
-+    # Finish building Oni2
-+    esy '@release' x Oni2 --help
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+
-+    cp -Lr ./result $out/bin
-+    cp -r ./node $out/
-+    cp -r ./extensions $out/
-+
-+    chmod +w $out/bin
-+    chmod +x $out/bin/Oni2 $out/bin/Oni2_editor
-+    # Unset LANG. See https://github.com/onivim/oni2/issues/3772
-+    mv $out/bin/Oni2{,_unwrapped}
-+    makeWrapper $out/bin/Oni2{_unwrapped,} --unset LANG
-+    mv $out/bin/Oni2_editor{,_unwrapped}
-+    makeWrapper $out/bin/Oni2_editor{_unwrapped,} --unset LANG
-+
-+    rm -f $out/bin/setup.json
-+    jq -n "{node: \"${nodejs}/bin/node\", nodeScript: \"$out/node\", bundledExtensions: \"$out/extensions\", rg: \"${ripgrep}/bin/rg\"}" > $out/bin/setup.json
-+
-+    mkdir -p $out/share/applications $out/share/pixmaps
-+    cp ${source}/scripts/linux/Onivim2.desktop $out/share/applications
-+    cp ${source}/assets/images/icon512.png $out/share/pixmaps/Onivim2.png
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Native, lightweight modal code editor";
-+    longDescription = ''
-+      Onivim 2 is a reimagination of the Oni editor. Onivim 2 aims to bring the speed of Sublime, the language integration of VSCode, and the modal editing experience of Vim together, in a single package.
-+    '';
-+    homepage = "https://v2.onivim.io/";
-+    inherit license;
-+    maintainers = with maintainers; [ gardspirito ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+  };
-+})
-+
-diff --git a/pkgs/applications/editors/oni2/default.nix b/pkgs/applications/editors/oni2/default.nix
-deleted file mode 100644
-index af80b11cc0d..00000000000
---- a/pkgs/applications/editors/oni2/default.nix
-+++ /dev/null
-@@ -1,273 +0,0 @@
--{ lib, stdenv
--, nodePackages
--# Fetch dependencies
--, fetchFromGitHub, gitMinimal, curlMinimal, cacert, yarn, unzip
--, xorg, nodejs, ripgrep, fontconfig, libGL, libGLU, ncurses, acl, harfbuzz, libjpeg, expat, icu58, libpng
--# Build
--, jq, perl, makeWrapper, bash, which, nasm, python, gn, ninja, cmake, clang, fixup_yarn_lock, callPackage
--}:
+I'm working on postgresql, I've got this patch:
+```patch
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 1f9a1ffc018..ade23e047e0 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -4,10 +4,11 @@ let
+       # dependencies
+       { stdenv, lib, fetchurl, makeWrapper
+       , glibc, zlib, readline, openssl, icu, systemd, libossp_uuid
+-      , pkg-config, libxml2, tzdata
++      , pkg-config, libxml2, tzdata, llvmPackages_10
+ 
+       # This is important to obtain a version of `libpq` that does not depend on systemd.
+-      , enableSystemd ? (lib.versionAtLeast version "9.6" && !stdenv.isDarwin)
++      , enableSystemd ? (!stdenv.hostPlatform.isStatic &&
++                        (lib.versionAtLeast version "9.6" && !stdenv.isDarwin))
+       , gssSupport ? with stdenv.hostPlatform; !isWindows && !isStatic, libkrb5
+ 
+ 
+@@ -23,8 +24,26 @@ let
+   let
+     atLeast = lib.versionAtLeast version;
+     icuEnabled = atLeast "10";
 -
--let
--  mkOni2 = { variant, version, rev, sha256, fetchDepsSha256, license }:
--    let
--      source = fetchFromGitHub {
--        repo = variant;
--        owner = "onivim";
--        inherit rev sha256;
--      };
--
--      fetchDeps = stdenv.mkDerivation {
--        name = "oni2-fetch-deps";
+-  in stdenv.mkDerivation rec {
++    libcxxIncDir = "${llvmPackages_10.libcxx.dev}/include/c++/v1";
++    libcxxLibDir = "${llvmPackages_10.libcxx.out}/lib";
++    clangCxxFlags = "-nostdinc++ -isystem ${libcxxIncDir}";
++    clangCxxLdflags = "-nostdlib++ -L ${libcxxIncDir} -Wl,-rpath,${libcxxLibDir} -lc++ -lc++abi";
++    icuFixed = if !stdenv.hostPlatform.isStatic then icu else
++    (icu.override { stdenv = llvmPackages_10.stdenv; })
++    .overrideAttrs (old: {
++      preConfigure = ''
++        export CC=${llvmPackages_10.stdenv.cc.targetPrefix}cc
++        export CXX=${llvmPackages_10.stdenv.cc.targetPrefix}c++
++        export CXXFLAGS="${clangCxxFlags}"
++        export LDFLAGS="${clangCxxLdflags}"
++      '';
++      buildInputs = (old.buildInputs or []) ++ (with llvmPackages_10; [
++        libcxx
++        libcxxabi
++      ]);
++      NIX_LDFLAGS = " -lc++ -lc++abi";
++    });
++  in stdenv.mkDerivation (rec {
+     pname = "postgresql";
+     inherit version;
+ 
+@@ -40,7 +59,7 @@ let
+ 
+     buildInputs =
+       [ zlib readline openssl libxml2 ]
+-      ++ lib.optionals icuEnabled [ icu ]
++      ++ lib.optionals icuEnabled [ icuFixed ]
+       ++ lib.optionals enableSystemd [ systemd ]
+       ++ lib.optionals gssSupport [ libkrb5 ]
+       ++ lib.optionals (!stdenv.isDarwin) [ libossp_uuid ];
+@@ -164,7 +183,22 @@ let
+       knownVulnerabilities = optional (!atLeast "9.4")
+         "PostgreSQL versions older than 9.4 are not maintained anymore!";
+     };
+-  };
++  } // lib.optionalAttrs stdenv.hostPlatform.isStatic {
++    NIX_LDFLAGS = " -lc++ -lc++abi -lz";
++    postPatch = ''
++      makefiles=$(grep -Rl 'all: all-shared-lib')
++      for file in $makefiles; do
++        sed -i 's/all: all-shared-lib/all: /g' $file
++      done
++      sed -i '/all-lib: all-shared-lib/a all-lib: lib$(NAME).pc' src/Makefile.shlib
++      sed -i 's/all-lib: all-shared-lib/all-lib: all-static-lib/g' src/Makefile.shlib
++      rm -rf contrib
++      rm -rf src/test
++      sed -i '/test\/.*/d' src/Makefile
++      sed -i 's!makefiles \\!makefiles !g' src/Makefile
++      sed -i 's!world-contrib-recurse:!disabled:!g' GNUmakefile.in
++    '';
++  });
+ 
+   postgresqlWithPackages = { postgresql, makeWrapper, buildEnv }: pkgs: f: buildEnv {
+     name = "postgresql-and-plugins-${postgresql.version}";
 ```
+libplpgsql.a seems to build successfully but the build fails without any error messages.
