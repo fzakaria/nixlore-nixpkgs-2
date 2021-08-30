@@ -1,17 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.63.01?=
-Date: Mon, 30 Aug 2021 17:08:42 +0000
-Message-ID: <136205.r741875563@nixpkgs.nixlore.dev>
-In-Reply-To: <136205@nixpkgs.nixlore.dev>
-References: <136205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipcalc: 0.41 -> 1.0.1
+Date: Mon, 30 Aug 2021 17:09:36 +0000
+Message-ID: <136157.merged.1630343376@nixpkgs.nixlore.dev>
+In-Reply-To: <136157@nixpkgs.nixlore.dev>
+References: <136157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136205#pullrequestreview-741875563
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136157
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>
+Merged into master as d24e724084e69ea4b2bb8b283a97d4d6076778db.
