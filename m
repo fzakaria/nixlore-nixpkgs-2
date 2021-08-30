@@ -1,38 +1,58 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] cjson: 1.7.14 -> 1.7.15
-Date: Mon, 30 Aug 2021 10:44:45 +0000
-Message-ID: <136165.patch.d90ad10b3b06@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] deltachat-desktop: use libdeltachat 1.56.0
+Date: Mon, 30 Aug 2021 10:44:46 +0000
+Message-ID: <136165.patch.e86c9d40de11@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/d90ad10b3b069a030d21005972a4ea42c37ec925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/e86c9d40de11d516c7dcab9327920e7988a64b29
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cjson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../deltachat-desktop/default.nix               | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/cjson/default.nix b/pkgs/development/libraries/cjson/default.nix
-index b75b91508cbe..ccf3311317aa 100644
---- a/pkgs/development/libraries/cjson/default.nix
-+++ b/pkgs/development/libraries/cjson/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+index a4f3a2212432..41c7470a26d9 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+@@ -8,11 +8,26 @@
+ , makeWrapper
+ , nodePackages
+ , pkg-config
++, rustPlatform
+ , stdenv
+ , CoreServices
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "cjson";
--  version = "1.7.14";
-+  version = "1.7.15";
+ let
++  libdeltachat' = libdeltachat.overrideAttrs (old: rec {
++    version = "1.56.0";
++    src = fetchFromGitHub {
++      owner = "deltachat";
++      repo = "deltachat-core-rust";
++      rev = version;
++      sha256 = "07vcwbvpzcnvpls0hmpapi7v1npca8ydbx2i235k26xym8il89b7";
++    };
++    cargoDeps = rustPlatform.fetchCargoTarball {
++      inherit src;
++      name = "${old.pname}-${version}";
++      sha256 = "0pb1rcv45xa95ziqap94yy52fy02vh401iqsgi18nm1j6iyyngc8";
++    };
++  });
+   electronExec = if stdenv.isDarwin then
+     "${electron}/Applications/Electron.app/Contents/MacOS/Electron"
+   else
+@@ -37,7 +52,7 @@ in nodePackages.deltachat-desktop.override rec {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "DaveGamble";
-     repo = "cJSON";
-     rev = "v${version}";
--    sha256 = "1a3i9ydl65dgwgmlg79n5q8qilmjkaakq56sam1w25zcrd8jy11q";
-+    sha256 = "sha256-PpUVsLklcs5hCCsQcsXw0oEVIWecKnQO16Hy0Ba8ov8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+   buildInputs = [
+-    libdeltachat
++    libdeltachat'
+   ] ++ lib.optionals stdenv.isDarwin [
+     CoreServices
+   ];
