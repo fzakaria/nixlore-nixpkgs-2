@@ -1,57 +1,36 @@
-From: "NilsIrl" <NilsIrl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OBS Browser source is transparent on wayland
-Date: Mon, 30 Aug 2021 13:44:39 +0000
-Message-ID: <136184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.isgx: 2.11 -> 2.14
+Date: Mon, 30 Aug 2021 13:45:23 +0000
+Message-ID: <136185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136184
-X-GitHub-Login: NilsIrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136185
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-The browser source doesn't work on wayland (I don't know about X11).
+I noticed this was out of date while checking out-of-tree modules for compatibility with Linux 5.14.  All I've done with this update is test that it builds.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add browser source
-2. The obs page doesn't appear (the default URL)
+###### Things done
 
-![image](https://user-images.githubusercontent.com/26231126/131348194-5a3821b8-dc76-44cb-a383-3747ed427893.png)
-
-
-### Expected behavior
-
-Something like this:
-
-![image](https://user-images.githubusercontent.com/26231126/131348153-17089892-28dc-4035-abb9-ee5d510ccf6d.png)
-
-### Additional context
-
-I asked to discord people in discord and here's what they had to to say: recent versions of libcef have problems and they recommended to use 4280. However, this version failed to build with a compilation error.
-
-### Notify maintainers
-
-@Munksgaard @jb55 @MP2E @V 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.57, NixOS, 21.05.2549.a1007637cea (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(nils): `""`
- - channels(root): `"nixos-21.05.2549.a1007637cea, nixos-unstable-21.11pre306003.c464dc811ba"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/136184
+GitHub: https://github.com/NixOS/nixpkgs/pull/136185
+base-commit: 3e299737a2a34e6d6e38f724377aaf4a820a1402
