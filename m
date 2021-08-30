@@ -1,13 +1,13 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build2: init at 0.13.0
-Date: Mon, 30 Aug 2021 12:10:03 +0000
-Message-ID: <136103.rc698431617@nixpkgs.nixlore.dev>
-In-Reply-To: <136103.patch.b3fd09e93b2b@nixpkgs.nixlore.dev>
-References: <136103@nixpkgs.nixlore.dev> <136103.patch.b3fd09e93b2b@nixpkgs.nixlore.dev>
+Date: Mon, 30 Aug 2021 12:12:39 +0000
+Message-ID: <136103.rc698433355@nixpkgs.nixlore.dev>
+In-Reply-To: <136103.rc698431617@nixpkgs.nixlore.dev>
+References: <136103@nixpkgs.nixlore.dev> <136103.rc698431617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136103#discussion_r698431617
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136103#discussion_r698433355
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = platforms.all;
 > +    maintainers = with; maintainers; [ hiro98 ];
 
-```suggestion
-    maintainers = with maintainers; [ hiro98 ];
-```
+my bad i had a typo
