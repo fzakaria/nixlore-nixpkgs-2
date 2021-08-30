@@ -1,42 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] stripe-cli: 1.5.12 -> 1.7.0
-Date: Mon, 30 Aug 2021 10:44:40 +0000
-Message-ID: <136165.patch.c326a3f39f0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] joker: 0.17.1 -> 0.17.2
+Date: Mon, 30 Aug 2021 10:44:41 +0000
+Message-ID: <136165.patch.1ecaf6d1619f@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/c326a3f39f0ddbde7de1d9bc20b167444e6d392a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/1ecaf6d1619fb14be3c630c12328a383507ad50b
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/stripe-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/joker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/stripe-cli/default.nix b/pkgs/tools/admin/stripe-cli/default.nix
-index 13620d164e67..d812cd4b294f 100644
---- a/pkgs/tools/admin/stripe-cli/default.nix
-+++ b/pkgs/tools/admin/stripe-cli/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
+index 8a2130050bfa..652e828eb5f4 100644
+--- a/pkgs/development/interpreters/joker/default.nix
++++ b/pkgs/development/interpreters/joker/default.nix
+@@ -2,13 +2,13 @@
  
  buildGoModule rec {
-   pname = "stripe-cli";
--  version = "1.5.12";
-+  version = "1.7.0";
+   pname = "joker";
+-  version = "0.17.1";
++  version = "0.17.2";
  
    src = fetchFromGitHub {
-     owner = "stripe";
-     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-eMxukwaJqsXL0+Euvk5mM+pcAsT3GsF9filuyRL4tXg=";
-+    sha256 = "sha256-CO+2BpMIUSaOhdia75zDGR4RZQSaxY05Z6TOKxBlKIw=";
+     owner = "candid82";
+     repo = "joker";
+-    sha256 = "sha256-3OimYXcQ3KPav44sClbC60220/YK4Jhq+l5UfRFYoJI=";
++    sha256 = "sha256-rboyRancRTyrSY+13Blrz7OsIzclDS4X4hkHGD6cpyk=";
    };
  
--  vendorSha256 = "sha256-e7EZ5o30vDpS904/R1y7/Mds7HxQNmsIftrnc1Bj2bc=";
-+  vendorSha256 = "sha256-LOSHoEP0YRjfHav3MXSYPPrrjX6/ItxeVMOihRx0DTQ=";
- 
-   subPackages = [
-     "cmd/stripe"
+   vendorSha256 = "sha256-AYoespfzFLP/jIIxbw5K653wc7sSfLY8K7di8GZ64wA=";
