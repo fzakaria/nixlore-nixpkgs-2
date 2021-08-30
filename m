@@ -1,15 +1,15 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_latest: 5.13.13 -> 5.14
-Date: Mon, 30 Aug 2021 16:52:57 +0000
-Message-ID: <136150.c908507984@nixpkgs.nixlore.dev>
-In-Reply-To: <136150@nixpkgs.nixlore.dev>
-References: <136150@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.63.01?=
+Date: Mon, 30 Aug 2021 16:54:07 +0000
+Message-ID: <136205.c908508824@nixpkgs.nixlore.dev>
+In-Reply-To: <136205@nixpkgs.nixlore.dev>
+References: <136205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136150#issuecomment-908507984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136205#issuecomment-908508824
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and booted into 5.14, for nvidia proprietary driver users an upgrade is required to 470.63.01 available in NixOS/nixpkgs#136205
+This upgrade is required for linux kernel 5.14, previous version doesn't compile.
