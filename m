@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flawfinder: 2.0.18 -> 2.0.19
-Date: Mon, 30 Aug 2021 16:52:02 +0000
-Message-ID: <136204.c908507307@nixpkgs.nixlore.dev>
-In-Reply-To: <136204@nixpkgs.nixlore.dev>
-References: <136204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_latest: 5.13.13 -> 5.14
+Date: Mon, 30 Aug 2021 16:52:57 +0000
+Message-ID: <136150.c908507984@nixpkgs.nixlore.dev>
+In-Reply-To: <136150@nixpkgs.nixlore.dev>
+References: <136150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136204#issuecomment-908507307
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136150#issuecomment-908507984
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136204` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- flawfinder
+Built and booted into 5.14, for nvidia proprietary driver users an upgrade is required to 470.63.01 available in NixOS/nixpkgs#136205
