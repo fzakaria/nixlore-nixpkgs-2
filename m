@@ -1,28 +1,35 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.typer: 0.3.2 -> 0.4.0
-Date: Mon, 30 Aug 2021 16:44:04 +0000
-Message-ID: <136159.c908501751@nixpkgs.nixlore.dev>
-In-Reply-To: <136159@nixpkgs.nixlore.dev>
-References: <136159@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_oh-my-zsh:_2021-08-18_=E2=86=92_2021-08-27?=
+Date: Mon, 30 Aug 2021 16:44:08 +0000
+Message-ID: <136203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136159#issuecomment-908501751
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136203
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this breaks `markdown-anki-decks`
-```
-builder for '/nix/store/0ak8p8d201w2k4ikib0wnp324712z4a4-markdown-anki-decks-1.0.0.drv' failed with exit code 1; last 10 log lines:
-  Removed build tracker: '/build/pip-req-tracker-57kxxp3r'
-  Finished creating a wheel...
-  Finished executing pipBuildPhase
-  installing
-  Executing pipInstallPhase
-  /build/markdown-anki-decks-1.0.0/dist /build/markdown-anki-decks-1.0.0
-  Processing ./markdown_anki_decks-1.0.0-py3-none-any.whl
-  Requirement already satisfied: python-frontmatter<2.0.0,>=1.0.0 in /nix/store/a4ah5a9r9z58y77rzd41aclqfdfqqg8v-python3.9-python-frontmatter-1.0.0/lib/python3.9/site-packages (from markdown-anki-decks==1.0.0) (1.0.0)
-  ERROR: Could not find a version that satisfies the requirement typer<0.4.0,>=0.3.2 (from markdown-anki-decks) (from versions: none)
-  ERROR: No matching distribution found for typer<0.4.0,>=0.3.2
-```
+###### Motivation for this change
+Updates
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136203
+base-commit: 8a2ec31e224de9461390cdd03e5e0b0290cdad0b
