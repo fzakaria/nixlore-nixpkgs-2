@@ -1,36 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python38Packages.django-haystack: 3.0 -> 3.1.1
-Date: Mon, 30 Aug 2021 10:45:08 +0000
-Message-ID: <136165.patch.86632bc0eae7@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] snakemake: 6.6.1 -> 6.7.0
+Date: Mon, 30 Aug 2021 10:45:09 +0000
+Message-ID: <136165.patch.b8c5c06aab9e@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/86632bc0eae73f3023b2fdd5d1f45f3749246e4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/b8c5c06aab9e84ba9304b2016428a1d4df4dc512
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-haystack/default.nix | 4 ++--
+ pkgs/applications/science/misc/snakemake/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-haystack/default.nix b/pkgs/development/python-modules/django-haystack/default.nix
-index 14e66a159c18..c207a37ebf15 100644
---- a/pkgs/development/python-modules/django-haystack/default.nix
-+++ b/pkgs/development/python-modules/django-haystack/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
+index 419323cfa31f..4ff751ff8d18 100644
+--- a/pkgs/applications/science/misc/snakemake/default.nix
++++ b/pkgs/applications/science/misc/snakemake/default.nix
+@@ -2,7 +2,7 @@
  
- buildPythonPackage rec {
-   pname = "django-haystack";
--  version = "3.0";
-+  version = "3.1.1";
+ python3Packages.buildPythonApplication rec {
+   pname = "snakemake";
+-  version = "6.6.1";
++  version = "6.7.0";
  
-   src = fetchPypi {
+   propagatedBuildInputs = with python3Packages; [
+     appdirs
+@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   src = python3Packages.fetchPypi {
      inherit pname version;
--    sha256 = "d490f920afa85471dd1fa5000bc8eff4b704daacbe09aee1a64e75cbc426f3be";
-+    sha256 = "6d05756b95d7d5ec1dbd4668eb999ced1504b47f588e2e54be53b1404c516a82";
+-    sha256 = "91637a801342f3bc349c033b284fef7c0201b4e5e29d5650cb6c7f69096d4184";
++    sha256 = "6f53d54044c5d1718c7858f45286beeffb220c794fe5f602a5c20bf0caf8ec07";
    };
  
-   checkInputs = [ pysolr whoosh python-dateutil geopy coverage nose mock coverage requests ];
+   doCheck = false; # Tests depend on Google Cloud credentials at ${HOME}/gcloud-service-key.json
