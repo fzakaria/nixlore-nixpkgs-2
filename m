@@ -1,21 +1,37 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alacritty crashes on start
-Date: Mon, 30 Aug 2021 13:19:27 +0000
-Message-ID: <136123.c908336831@nixpkgs.nixlore.dev>
-In-Reply-To: <136123@nixpkgs.nixlore.dev>
-References: <136123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] abuild: init at 3.7.0
+Date: Mon, 30 Aug 2021 13:19:42 +0000
+Message-ID: <136089.rc698481066@nixpkgs.nixlore.dev>
+In-Reply-To: <136089.patch.fdad7052146e@nixpkgs.nixlore.dev>
+References: <136089@nixpkgs.nixlore.dev> <136089.patch.fdad7052146e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136123#issuecomment-908336831
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136089#discussion_r698481066
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you perhaps updated your graphics driver / opengl recently?
-If so, have you tried rebooting it?
-Seems like alacritty wasn't able to find usable OpenGL driver.
+> diff --git a/pkgs/development/tools/abuild/default.nix b/pkgs/development/tools/abuild/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +      --replace '-Werror' '-Wno-error' \
+> +      --replace 'chmod' 'echo'
+> +  '';
+> +
+> +  installFlags = [
+> +    "DESTDIR=$(out)"
+> +    "prefix="
+> +  ];
 
-You might have to check if there's an update for your GPU driver, if you haven't.
+`DESTDIR` should not be used, see https://github.com/NixOS/nixpkgs/issues/65718.
 
-p.s have you checked the issues on alacritty repo? There's few issues that might help you, search for `Error creating GL context`.
+```suggestion
+  makeFlags = [
+    "prefix=${placeholder "out"}"
+  ];
+
+  installFlags = [
+    "sysconfdir=${placeholder "out"}/etc"
+  ];
+```
