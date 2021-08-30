@@ -1,15 +1,17 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "sbellem" <sbellem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add parsec gaming (desktop streaming)
-Date: Wed, 25 Aug 2021 07:26:05 +0000
-Message-ID: <126581.c905251980@nixpkgs.nixlore.dev>
-In-Reply-To: <126581@nixpkgs.nixlore.dev>
-References: <126581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sgx-sdk: init at 2.14
+Date: Mon, 30 Aug 2021 15:18:22 +0000
+Message-ID: <126990.c908431657@nixpkgs.nixlore.dev>
+In-Reply-To: <126990@nixpkgs.nixlore.dev>
+References: <126990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126581#issuecomment-905251980
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126990#issuecomment-908431657
+X-GitHub-Login: sbellem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm personally using [this expression](https://github.com/zhaofengli/nixpkgs/commit/26c93d4b3f521dbd8a3e01d15ffe2e42f282815f) which was taken from @delroth's [implementation](https://github.com/delroth/infra.delroth.net/commit/6e6283969fb9ee57fa76292c1eedb71b10dd0e51) with changes to make `appdata.json` deterministic.
+>  I have the build working, here is how it looks like https://github.com/arcz/nixpkgs/blob/sgx-sdk-wip/pkgs/os-specific/linux/sgx-sdk/default.nix. Can you confirm it's working for you?
+
+Hey @arcz! Sorry for the delay, I'll look at this asap!
