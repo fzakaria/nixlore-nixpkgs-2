@@ -1,54 +1,38 @@
-From: "Yurii Rashkovskii" <yrashk@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] racket: 8.1 -> 8.2
-Date: Mon, 30 Aug 2021 10:45:13 +0000
-Message-ID: <136165.patch.420ae3f0410b@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] esbuild: 0.12.23 -> 0.12.24
+Date: Mon, 30 Aug 2021 10:45:14 +0000
+Message-ID: <136165.patch.33359f518b3e@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/420ae3f0410b836e922bced1e9f1808be07c6727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/33359f518b3e9254889fdbebca3be5509541f140
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/racket/default.nix | 4 ++--
- pkgs/development/interpreters/racket/minimal.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/esbuild/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 0b5084d43584..5737241bb7e5 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -47,7 +47,7 @@ in
+diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
+index bd080d235bc7..ad88f368e8ad 100644
+--- a/pkgs/development/tools/esbuild/default.nix
++++ b/pkgs/development/tools/esbuild/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "racket";
--  version = "8.1"; # always change at once with ./minimal.nix
-+  version = "8.2"; # always change at once with ./minimal.nix
+ buildGoModule rec {
+   pname = "esbuild";
+-  version = "0.12.23";
++  version = "0.12.24";
  
-   src = (lib.makeOverridable ({ name, sha256 }:
-     fetchurl {
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-     }
-   )) {
-     name = "${pname}-${version}";
--    sha256 = "0wlgp9dlibhv1d181arz309fszz31l5gb5gl94bqzfcav014g3k8";
-+    sha256 = "10kl9xxl9swz8hdpycpy1vjc8biah5h07dzaygsf0ylfjdrczwx0";
+   src = fetchFromGitHub {
+     owner = "evanw";
+     repo = "esbuild";
+     rev = "v${version}";
+-    sha256 = "sha256-WS3Vy//5lL7xnMOgSeLh6RHAlonQDPQ3K2L+MIK+j7A=";
++    sha256 = "sha256-oD8QjjolEfmfxs+Q4duVUCbEp74HzIWaPrmH8Vn1H+o=";
    };
  
-   FONTCONFIG_FILE = fontsConf;
-diff --git a/pkgs/development/interpreters/racket/minimal.nix b/pkgs/development/interpreters/racket/minimal.nix
-index 4cfb178d42de..cf3f322b4e7e 100644
---- a/pkgs/development/interpreters/racket/minimal.nix
-+++ b/pkgs/development/interpreters/racket/minimal.nix
-@@ -5,7 +5,7 @@ racket.overrideAttrs (oldAttrs: rec {
-   name = "racket-minimal-${oldAttrs.version}";
-   src = oldAttrs.src.override {
-     inherit name;
--    sha256 = "1q54n16s0hmnry8q381wd7zfpyjndfjswn97vsbd4isngwz3w12k";
-+    sha256 = "1iw4z962vp287q6wwvky36iqmwg1mqyxxpbk96aqr2ckfjqwnkbg";
-   };
- 
-   meta = oldAttrs.meta // {
+   vendorSha256 = "sha256-2ABWPqhK2Cf4ipQH7XvRrd+ZscJhYPc3SV2cGT0apdg=";
