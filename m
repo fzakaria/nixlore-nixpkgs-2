@@ -1,12 +1,12 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cockroachdb: 20.1.8 -> {20.1.17, 20.2.14, 21.1.7}
-Date: Mon, 30 Aug 2021 07:14:58 +0000
-Message-ID: <124378.rc698248505@nixpkgs.nixlore.dev>
-In-Reply-To: <124378.patch.b6be19a3de25@nixpkgs.nixlore.dev>
-References: <124378@nixpkgs.nixlore.dev> <124378.patch.b6be19a3de25@nixpkgs.nixlore.dev>
+Date: Mon, 30 Aug 2021 07:15:18 +0000
+Message-ID: <124378.rc698248706@nixpkgs.nixlore.dev>
+In-Reply-To: <124378.rc698248505@nixpkgs.nixlore.dev>
+References: <124378@nixpkgs.nixlore.dev> <124378.rc698248505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124378#discussion_r698248505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124378#discussion_r698248706
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +self: {
 > +  cockroachdb_20_1 = self.callPackage ./gopkg.nix {};
 
-How would you feel about removing this completely and only leave 20.2 and upwards?
+This would have the advantage that it could be called `cockroachdb_20` and `cockroachdb_21`.
