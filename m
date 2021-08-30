@@ -1,35 +1,43 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "Zack A" <boppy@nwcpz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicle-upstream: 0.2.9 -> 0.2.10
-Date: Mon, 30 Aug 2021 23:15:38 +0000
-Message-ID: <136245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicle-upstream: 0.2.9 -> 0.2.10
+Date: Mon, 30 Aug 2021 23:15:39 +0000
+Message-ID: <136245.patch.ef7cb07023e2@nixpkgs.nixlore.dev>
+In-Reply-To: <136245@nixpkgs.nixlore.dev>
+References: <136245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136245/commits/ef7cb07023e2bfae721d656acd3052d154b7f8ca
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump versions
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136245
-base-commit: c54d1a6caac9e88ce9ca94b99ad4cbc4a386e594
+ .../git-and-tools/radicle-upstream/default.nix              | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix b/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix
+index 8774e69e48c6..6d521151bd82 100644
+--- a/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/radicle-upstream/default.nix
+@@ -2,17 +2,17 @@
+ 
+ let
+   pname = "radicle-upstream";
+-  version = "0.2.9";
++  version = "0.2.10";
+   name = "${pname}-${version}";
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://releases.radicle.xyz/radicle-upstream-${version}.AppImage";
+-      sha256 = "sha256-chju3ZEFFLOzE9FakUK2izm/5ejELdL/iWMtM3bRpWY=";
++      sha256 = "sha256-iZC7FzYaQsCoAq/soi5g2oo/Xd2PtZgO/wR8zDgN4Fk=";
+     };
+     x86_64-darwin = fetchurl {
+       url = "https://releases.radicle.xyz/radicle-upstream-${version}.dmg";
+-      sha256 = "sha256-OOqe4diRcJWHHOa6jBpljPoA3FQOKlghMhKGQ242GnM=";
++      sha256 = "sha256-gc5OrNu7t0VJrjLQO7+7TWvEj7D51WmMJfL/KQDMgvA=";
+     };
+   };
+   src = srcs.${stdenv.hostPlatform.system};
