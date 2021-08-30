@@ -1,20 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 0.57.1 -> 0.59.1
-Date: Mon, 30 Aug 2021 12:36:00 +0000
-Message-ID: <136172.r741597332@nixpkgs.nixlore.dev>
-In-Reply-To: <136172@nixpkgs.nixlore.dev>
-References: <136172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_latest: 5.13.13 -> 5.14
+Date: Mon, 30 Aug 2021 12:36:51 +0000
+Message-ID: <136150.c908306380@nixpkgs.nixlore.dev>
+In-Reply-To: <136150@nixpkgs.nixlore.dev>
+References: <136150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136172#pullrequestreview-741597332
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136150#issuecomment-908306380
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes look okay:
-
-- https://mesonbuild.com/Release-notes-for-0-58-0.html
-- https://mesonbuild.com/Release-notes-for-0-59-0.html
-
-but this will likely break systemd and maybe other packages, see https://github.com/NixOS/nixpkgs/pull/124806
+Note this will cause a merge conflict with staging-next either there or in this pr, depending on timing (not a huge issue though)
