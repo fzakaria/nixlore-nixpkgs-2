@@ -1,22 +1,16 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mkCoqDerivation: fix useDune2
-Date: Mon, 30 Aug 2021 10:37:38 +0000
-Message-ID: <134362.rc698379405@nixpkgs.nixlore.dev>
-In-Reply-To: <134362.patch.90654cce7d17@nixpkgs.nixlore.dev>
-References: <134362@nixpkgs.nixlore.dev> <134362.patch.90654cce7d17@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lua updater: support in-repo rockspecs
+Date: Mon, 30 Aug 2021 23:26:43 +0000
+Message-ID: <134336.c908776097@nixpkgs.nixlore.dev>
+In-Reply-To: <134336@nixpkgs.nixlore.dev>
+References: <134336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134362#discussion_r698379405
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134336#issuecomment-908776097
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/multinomials/default.nix b/pkgs/development/coq-modules/multinomials/default.nix
-> @@ -4,7 +4,10 @@ with lib; mkCoqDerivation {
->  
->    namePrefix = [ "coq" "mathcomp" ];
->    pname = "multinomials";
-> +  opam-name = "coq-mathcomp-multinomials";
-
-@Zimmi48 could you maybe use the `namePrefix` list to generated a default the `opam-name` automagically? (which would be valid in this case, and I expect many cases actually)
+I've removed ansicolors/luadoc/ltermbox since those were posing problems and seem unused / unmaintained anyway.
+I've removed src.rock support to simplify the code (how ironic since that was the first thing supported). It's now possible to reference the rockspec in a fetch archive directly.
