@@ -1,19 +1,38 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "kero0" <kero0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.63.01?=
-Date: Mon, 30 Aug 2021 19:33:16 +0000
-Message-ID: <136205.r741997385@nixpkgs.nixlore.dev>
-In-Reply-To: <136205@nixpkgs.nixlore.dev>
-References: <136205@nixpkgs.nixlore.dev>
+Subject: Error building system when adding services.xserver.enable=true
+Date: Mon, 30 Aug 2021 19:40:46 +0000
+Message-ID: <136224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136205#pullrequestreview-741997385
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136224
+X-GitHub-Login: kero0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+System works perfectly fine unless I add `services.xserver.enable = true`. This is currently limiting me to only using wayland and launching from tty instead of using a display manager.
 
-Have the same change tested locally, LGTM
+### Steps To Reproduce
+1. Add `services.xserver.enable = true` to config
+2. run `sudo nixos-rebuild test` from terminal
 
-Reviewed-by: baracoder <baracoder@users.noreply.github.com>
+### Additional context
+[Pastebin of result](https://pastebin.com/sfuirQBu). Seems to imply that the issue has something to do with fonts.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.12, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
+ - channels(root): `"nixos-21.11pre312125.21c937f8cb1, home-manager, nixos-hardware"`
+ - channels(MyName): `"home-manager, nixos-21.11pre307912.fe01052444c, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos````
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/136224
