@@ -1,30 +1,27 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hidpi: scale X11 core cursor
-Date: Mon, 30 Aug 2021 14:09:06 +0000
-Message-ID: <133303.rc698520586@nixpkgs.nixlore.dev>
-In-Reply-To: <133303.rc697963900@nixpkgs.nixlore.dev>
-References: <133303@nixpkgs.nixlore.dev> <133303.rc697963900@nixpkgs.nixlore.dev>
+Subject: Re: can't recompile xmonad.
+Date: Mon, 30 Aug 2021 16:52:54 +0000
+Message-ID: <133455.c908507938@nixpkgs.nixlore.dev>
+In-Reply-To: <133455@nixpkgs.nixlore.dev>
+References: <133455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133303#discussion_r698520586
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133455#issuecomment-908507938
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/fonts/fonts.nix b/nixos/modules/config/fonts/fonts.nix
-> @@ -2,6 +2,52 @@
-> [...]
-> +      # Note: the XLFD font size is in decipoints.
-> +      size = 2.39583 * config.services.xserver.dpi;
-> +      sizeString = builtins.head (builtins.split "\\." (toString size));
-> +    in
-> +    {
-> +      postInstall = ''
-> +        alias='cursor -xfree86-cursor-medium-r-normal--0-${sizeString}-0-0-p-0-adobe-fontspecific'
-> +        echo "$alias" > $out/lib/X11/fonts/Type1/fonts.alias
+Thanks. I'm not using services.xserver.windowManager.xmonad.config. Also I'm not executing ghci from the command line, I'm just trying to recompile with the "modMask + Q" shortcut xmonad provides. I can run `xmonad --recompile` instead but it's the same story. How should I tell ghc which packages to use with this method? Not even `xmonad` gets loaded although it seems to be available as @sternenseemann pointed out.
 
-@osslate
-You can disable the offending code in the meantime `services.xserver.dpi = lib.mkForce null`.
+Running `nix-shell -p 'haskellPackages.ghcWithPackages (ps: with ps; [ xmonad xmonad-contrib ])' --run ghci` yields:
+```
+error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
 
-This will bypass the evaluation.
+at «string»:1:13:
+
+1| with import <nixpkgs> { }; (pkgs.runCommandCC or pkgs.runCommand) "shell" { buildInputs = [ (haskellPackages.ghcWithPackages (ps: with ps; [ xmonad xmonad-contrib ])) ]; } ""
+             |~
+
+```
+Cloning packages inside `~/.xmonad/lib/` also seems to have no effect on this, `xmonad --recompile` still complains with the same errors.
