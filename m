@@ -1,71 +1,54 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] sentry-cli: fix build on Darwin
-Date: Mon, 30 Aug 2021 10:45:01 +0000
-Message-ID: <136165.patch.7a9526d433c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] gopass: 1.12.7 -> 1.12.8
+Date: Mon, 30 Aug 2021 10:45:02 +0000
+Message-ID: <136165.patch.a54208d9afe8@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/7a9526d433c35e515b7692904f51a3e733842374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/a54208d9afe8496b77f31e1f7d7b11ae9775f46f
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/gopasspw/gopass/releases/tag/v1.12.8
 ---
- pkgs/development/tools/sentry-cli/default.nix | 11 ++++-------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 5 insertions(+), 8 deletions(-)
+ pkgs/tools/security/gopass/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/sentry-cli/default.nix b/pkgs/development/tools/sentry-cli/default.nix
-index 25a9d60bd8cb..32f362a834b8 100644
---- a/pkgs/development/tools/sentry-cli/default.nix
-+++ b/pkgs/development/tools/sentry-cli/default.nix
-@@ -2,13 +2,10 @@
- , fetchFromGitHub
- , lib
- , openssl
--, file
--, rpm
- , pkg-config
- , stdenv
--, curl
- , Security
--, runCommand
-+, SystemConfiguration
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "sentry-cli";
-@@ -25,7 +22,7 @@ rustPlatform.buildRustPackage rec {
-   # Needed to get openssl-sys to use pkgconfig.
-   OPENSSL_NO_VENDOR = 1;
+diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
+index 9e56b4c1a4bb..6a099299e905 100644
+--- a/pkgs/tools/security/gopass/default.nix
++++ b/pkgs/tools/security/gopass/default.nix
+@@ -13,7 +13,7 @@
  
--  buildInputs = [ openssl file rpm ] ++ lib.optionals stdenv.isDarwin [ Security curl ];
-+  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
-   nativeBuildInputs = [ pkg-config ];
+ buildGoModule rec {
+   pname = "gopass";
+-  version = "1.12.7";
++  version = "1.12.8";
  
-   cargoSha256 = "sha256-iV3D4ka8Sg1FMRne3A6npmZm3hFP9Qi/NdmT62BtO+8=";
-@@ -33,8 +30,8 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     homepage = "https://docs.sentry.io/cli/";
-     license = licenses.bsd3;
--    description = "A command line utility to work with Sentry.";
-+    description = "A command line utility to work with Sentry";
-+    changelog = "https://github.com/getsentry/sentry-cli/raw/${version}/CHANGELOG.md";
-     maintainers = with maintainers; [ rizary ];
--    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c22f05c298e..c63049c8b352 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9883,7 +9883,7 @@ with pkgs;
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
+ 
+@@ -21,10 +21,10 @@ buildGoModule rec {
+     owner = "gopasspw";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "08mzm03vhc8pqyl17y8dkrcpgy3ckmb84x84b6ap3cja3y8gmj5x";
++    sha256 = "0f3nnhipx2p8w04rxva0pcf7g1nhr4f5bz5dbvr2m76lkiaz5q3v";
    };
  
-   sentry-cli = callPackage ../development/tools/sentry-cli {
--    inherit (darwin.apple_sdk.frameworks) Security;
-+    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
-   };
+-  vendorSha256 = "0ym6f1h51bj3qlzxs936fz3p47l63nad4xckl16m13iy0k7z5flg";
++  vendorSha256 = "14khs15k9d5m5dms3l4a5bi0s3zl1irm0i4s9pf86gpyz7b55l6a";
  
-   sentry-native = callPackage ../development/libraries/sentry-native { };
+   subPackages = [ "." ];
+ 
+@@ -60,7 +60,7 @@ buildGoModule rec {
+     homepage = "https://www.gopass.pw/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ andir rvolosatovs ];
+-    changelog = "https://github.com/gopasspw/gopass/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/gopasspw/gopass/raw/v${version}/CHANGELOG.md";
+ 
+     longDescription = ''
+       gopass is a rewrite of the pass password manager in Go with the aim of
