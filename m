@@ -1,35 +1,38 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spirv-cross: 2021-01-15 -> MoltenVK-1.1.5
-Date: Mon, 30 Aug 2021 15:34:43 +0000
-Message-ID: <136193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spirv-cross: 2021-01-15 -> MoltenVK-1.1.5
+Date: Mon, 30 Aug 2021 15:34:44 +0000
+Message-ID: <136193.patch.90d2d02be6c4@nixpkgs.nixlore.dev>
+In-Reply-To: <136193@nixpkgs.nixlore.dev>
+References: <136193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136193/commits/90d2d02be6c4ec87d3e84646a0eaa51e291347c9
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A new version was published. (There doesn’t seem to be normal releases anymore, so the tag got an interesting name.)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136193
-base-commit: ead3028db029d577f6dd4b2983eb093a2919a28a
+ pkgs/tools/graphics/spirv-cross/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/spirv-cross/default.nix b/pkgs/tools/graphics/spirv-cross/default.nix
+index 19359698f02e..0c5b936093cb 100644
+--- a/pkgs/tools/graphics/spirv-cross/default.nix
++++ b/pkgs/tools/graphics/spirv-cross/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "spirv-cross";
+-  version = "2021-01-15";
++  version = "MoltenVK-1.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Cross";
+     rev = version;
+-    sha256 = "/9/Owt7XcdOjujWZnaG1Q7FlywvsRo8/l8/CouS48Vk=";
++    sha256 = "/t6hAlGY3+bddWg5ERFbqeU4/MAjq+/AEVv1Jy2C0HA=";
+   };
+ 
+   nativeBuildInputs = [ cmake python3 ];
