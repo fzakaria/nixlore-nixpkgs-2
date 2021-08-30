@@ -1,126 +1,45 @@
-From: "sestrella" <sestrella@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neon: init at 2021-07-30
-Date: Mon, 30 Aug 2021 03:20:45 +0000
-Message-ID: <136130.c907983210@nixpkgs.nixlore.dev>
-In-Reply-To: <136130@nixpkgs.nixlore.dev>
-References: <136130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] elk7: 7.5.1 -> 7.10.2
+Date: Mon, 30 Aug 2021 03:50:12 +0000
+Message-ID: <136137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136130#issuecomment-907983210
-X-GitHub-Login: sestrella
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136137
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-shell -p nixpkgs-review --run "nixpkgs-review pr 136130"` output:
+###### Motivation for this change
 
-  109 packages built:
-- spacevim
-  - vimPlugins.Coqtail
-  - vimPlugins.LeaderF
-  - vimPlugins.Tagbar
-  - vimPlugins.UltiSnips
-  - vimPlugins.ale
-  - vimPlugins.auto-session
-  - vimPlugins.bufferline-nvim
-  - vimPlugins.chadtree
-  - vimPlugins.cmp-buffer
-  - vimPlugins.cmp-calc
-  - vimPlugins.cmp-emoji
-  - vimPlugins.cmp-nvim-lsp
-  - vimPlugins.cmp-nvim-lua
-  - vimPlugins.cmp-path
-  - vimPlugins.cmp-vsnip
-  - vimPlugins.cmp_luasnip
-  - vimPlugins.coc-lua
-  - vimPlugins.compe-tmux
-  - vimPlugins.denite
-  - vimPlugins.deol-nvim
-  - vimPlugins.deoplete-fish
-  - vimPlugins.deoplete-khard
-  - vimPlugins.deoplete-nvim
-  - vimPlugins.edge
-  - vimPlugins.feline-nvim
-  - vimPlugins.formatter-nvim
-  - vimPlugins.friendly-snippets
-  - vimPlugins.fugitive
-  - vimPlugins.fugitive-gitlab-vim
-  - vimPlugins.gentoo-syntax
-  - vimPlugins.git-worktree-nvim
-  - vimPlugins.gitsigns-nvim
-  - vimPlugins.glow-nvim
-  - vimPlugins.gruvbox-material
-  - vimPlugins.gruvbox-nvim
-  - vimPlugins.gv-vim
-  - vimPlugins.indent-blankline-nvim
-  - vimPlugins.kommentary
-  - vimPlugins.lightspeed-nvim
-  - vimPlugins.lir-nvim
-  - vimPlugins.lsp_signature-nvim
-  - vimPlugins.luasnip
-  - vimPlugins.lush-nvim
-  - vimPlugins.mattn-calendar-vim
-  - vimPlugins.minimap-vim
-  - vimPlugins.ncm2-ultisnips
-  - vimPlugins.neco-vim
-  - vimPlugins.neogit
-  - vimPlugins.neon
-  - vimPlugins.neorg
-  - vimPlugins.neoscroll-nvim
-  - vimPlugins.neovim-ayu
-  - vimPlugins.nterm-nvim
-  - vimPlugins.null-ls-nvim
-  - vimPlugins.nvim-autopairs
-  - vimPlugins.nvim-base16
-  - vimPlugins.nvim-cmp
-  - vimPlugins.nvim-compe
-  - vimPlugins.nvim-dap
-  - vimPlugins.nvim-gps
-  - vimPlugins.nvim-highlite
-  - vimPlugins.nvim-hlslens
-  - vimPlugins.nvim-jdtls
-  - vimPlugins.nvim-lspconfig
-  - vimPlugins.nvim-notify
-  - vimPlugins.nvim-tree-lua
-  - vimPlugins.nvim-ts-rainbow
-  - vimPlugins.onedark-nvim
-  - vimPlugins.packer-nvim
-  - vimPlugins.refactoring-nvim
-  - vimPlugins.rhubarb
-  - vimPlugins.rust-tools-nvim
-  - vimPlugins.sonokai
-  - vimPlugins.sql-nvim
-  - vimPlugins.symbols-outline-nvim
-  - vimPlugins.telescope-frecency-nvim
-  - vimPlugins.telescope-fzf-native-nvim
-  - vimPlugins.telescope-fzf-writer-nvim
-  - vimPlugins.telescope-fzy-native-nvim
-  - vimPlugins.telescope-nvim
-  - vimPlugins.telescope-symbols-nvim
-  - vimPlugins.telescope-z-nvim
-  - vimPlugins.toggleterm-nvim
-  - vimPlugins.traces-vim
-  - vimPlugins.vim-android
-  - vimPlugins.vim-capslock
-  - vimPlugins.vim-clap
-  - vimPlugins.vim-colorschemes
-  - vimPlugins.vim-dadbod-completion
-  - vimPlugins.vim-dadbod-ui
-  - vimPlugins.vim-elixir
-  - vimPlugins.vim-flog
-  - vimPlugins.vim-git
-  - vimPlugins.vim-jinja
-  - vimPlugins.vim-lsp
-  - vimPlugins.vim-matchup
-  - vimPlugins.vim-mucomplete
-  - vimPlugins.vim-plug
-  - vimPlugins.vim-sandwich
-  - vimPlugins.vim-snippets
-  - vimPlugins.vim-textobj-variable-segment
-  - vimPlugins.vim-tpipeline
-  - vimPlugins.vim-twiggy
-  - vimPlugins.vim-unimpaired
-  - vimPlugins.vim-wakatime
-  - vimPlugins.vimade
-  - vimPlugins.vimtex
-  - vimPlugins.wilder-nvim
+upstream change.
+
+There is one weird thing with logstash, the version is not available for some reason. I've opened an issue upstream.
+https://github.com/elastic/logstash/issues/13176
+
+I still feel we should upgrade, and we can just fix logstash when upstream solves the issue.
+
+the nixpkgs-fmt commits are optional. If you feel strongly against them, I'm happy to remove them.
+
+I haven't updated the linux sha256 yet.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136137
+base-commit: d874a520155a73111f227744672254de0624aae5
