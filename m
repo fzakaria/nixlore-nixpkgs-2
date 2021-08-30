@@ -1,20 +1,38 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
-Date: Mon, 30 Aug 2021 12:42:15 +0000
-Message-ID: <136101.r741603035@nixpkgs.nixlore.dev>
-In-Reply-To: <136101@nixpkgs.nixlore.dev>
-References: <136101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.vhba: enable PIC
+Date: Mon, 30 Aug 2021 12:42:49 +0000
+Message-ID: <136176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#pullrequestreview-741603035
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136176
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-I think it'd be better to move the `mkOni2` out of this file. 
-Maybe create a file like `common.nix`?
+When this was added in 21282246208 ("linuxPackages.vhba: disable PIC hardening"),
+it was necessary to prevent a build failure.  Since it now builds fine
+with PIC enabled, I think it's safe to enable it.
 
-You might wanna check `pkgs/applications/editors/sublime/4` for reference.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136176
+base-commit: 3e25f7feaaf09c15167d0410999fc38da3872e6c
