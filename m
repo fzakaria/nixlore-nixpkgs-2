@@ -1,56 +1,36 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vault-bin: 1.7.2 -> 1.7.4
-Date: Mon, 30 Aug 2021 18:44:05 +0000
-Message-ID: <136219.patch.7b69f87d9170@nixpkgs.nixlore.dev>
-In-Reply-To: <136219@nixpkgs.nixlore.dev>
-References: <136219@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.parsexp:_0.14.0_=E2=86=92_0.14.1?=
+Date: Mon, 30 Aug 2021 18:45:33 +0000
+Message-ID: <136220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136219/commits/7b69f87d917040c75e58c1e38e601e5120c556db
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136220
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/hashicorp/vault/releases/tag/v1.7.3
-- https://github.com/hashicorp/vault/releases/tag/v1.7.4
----
- pkgs/tools/security/vault/vault-bin.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
-index a247b711b718..3efe133b5f22 100644
---- a/pkgs/tools/security/vault/vault-bin.nix
-+++ b/pkgs/tools/security/vault/vault-bin.nix
-@@ -1,26 +1,26 @@
- { lib, stdenv, fetchurl, unzip, makeWrapper, gawk, glibc }:
- 
- let
--  version = "1.7.2";
-+  version = "1.7.4";
- 
-   sources = let
-     base = "https://releases.hashicorp.com/vault/${version}";
-   in {
-     x86_64-linux = fetchurl {
-       url = "${base}/vault_${version}_linux_amd64.zip";
--      sha256 = "1g37pgj7hbi6vfpwq9rrh6is980lfwbq5jb4736jfp5m360vprjy";
-+      sha256 = "sha256-oK5eu9vM7O/hJ6IItGTyYe+rRhq76dmwPj7oHhvzFcw=";
-     };
-     i686-linux = fetchurl {
-       url = "${base}/vault_${version}_linux_386.zip";
--      sha256 = "0777xkkfiy0s3nyygcfpw0nbfsm6yz1n5hxcvfafhzcdyr58fpb7";
-+      sha256 = "1kz984pkzcq5f6svx6yvyqdavfri2gmbbh25dhjfjaywhyqlr2ii";
-     };
-     x86_64-darwin = fetchurl {
-       url = "${base}/vault_${version}_darwin_amd64.zip";
--      sha256 = "0wzmah542bhyvrm9brhrx7drjyzan8vxhqnm0gjak5wlrcnf2dvx";
-+      sha256 = "1slnbh94bl4w11sdpx80dspxsp7iv27llpcmkvikmidayvvbysyw";
-     };
-     aarch64-linux = fetchurl {
-       url = "${base}/vault_${version}_linux_arm64.zip";
--      sha256 = "0cs56ircad2z2msqgb0l5h53cwmwybi5rs4y2jigz4rq4ndx9f9b";
-+      sha256 = "0m836k33rzb05p3mwzpzv2ksqc7jhh7692k9ncnk226sbg98b5ly";
-     };
-   };
- 
+Support for OCaml 4.13.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136220
+base-commit: eafb05087a11b520e74f0697a0d3dc7258f34d29
