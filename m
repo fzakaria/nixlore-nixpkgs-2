@@ -1,30 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minidump: 0.0.18 -> 0.0.19
-Date: Mon, 30 Aug 2021 06:42:29 +0000
-Message-ID: <136141.c908074741@nixpkgs.nixlore.dev>
-In-Reply-To: <136141@nixpkgs.nixlore.dev>
-References: <136141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Rabbitmq: add manager plugin option
+Date: Mon, 30 Aug 2021 06:42:48 +0000
+Message-ID: <136143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136141#issuecomment-908074741
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136143
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  12 packages built:
+This adds some options to run the rabbitmq management plugin. Since it provides lots of conveniences to run rabbitmq, I thought a special case could be made for that plugin to make it easier for people to run it.
 
-- python38Packages.angr
-- python38Packages.angrop
-- python38Packages.cle
-- python38Packages.lsassy
-- python38Packages.minidump
-- python38Packages.pypykatz
-- python39Packages.angr
-- python39Packages.angrop
-- python39Packages.cle
-- python39Packages.lsassy
-- python39Packages.minidump
-- python39Packages.pypykatz
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136143
+base-commit: b7e62ea8b1d7d2ccd249cee026be886fa0b1a5f6
