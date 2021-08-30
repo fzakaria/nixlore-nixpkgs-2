@@ -1,117 +1,54 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: add memory profiling compile option
-Date: Mon, 30 Aug 2021 18:33:51 +0000
-Message-ID: <136200.c908586311@nixpkgs.nixlore.dev>
-In-Reply-To: <136200@nixpkgs.nixlore.dev>
-References: <136200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib: 2.68.3 -> 2.68.4
+Date: Mon, 30 Aug 2021 18:35:49 +0000
+Message-ID: <136217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136200#issuecomment-908586311
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136217
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136200` at 9ec4fb0c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- https://gitlab.gnome.org/GNOME/glib/-/releases/2.68.4
 
-  3 packages marked as broken and skipped:
-
-- python38Packages.cnvkit
-- python39Packages.cnvkit
-- spark
-
-  3 packages failed to build:
-
-- R <https://gist.github.com/a1c6d93d721f19e1624bba1e341a67d1>
-- python38Packages.rpy2 <https://gist.github.com/beb6cc0882840cb52054f646b6b4ec0f>
-- python39Packages.rpy2 <https://gist.github.com/985be38554253721d1be0731ce42a737>
-
-  1 package skipped due to time constraints:
-
-- rstudio
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 136200` at 9ec4fb0c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- spark
-
-  2 packages failed to build:
-
-- python38Packages.cnvkit <https://gist.github.com/f664e03358113ca803603fd2355233c4>
-- python39Packages.cnvkit <https://gist.github.com/2e8ea7575458e7f16d1fa73f547785cf>
-
-  4 packages skipped due to time constraints:
-
-- rstudio
-- rstudioWrapper
-- sage
-- sageWithDoc
-
-  7 packages built successfully:
-
-- R
-- diffoscope
-- postgresql11Packages.plr
-- postgresql12Packages.plr
-- postgresqlPackages.plr (postgresql13Packages.plr)
-- python38Packages.rpy2
-- python39Packages.rpy2
-
-  5 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/science/math/R/default.nix:33:5:
+###### Motivation for this change
+Changelog looks safe IMO.
 ```
-   |
-33 |     ./no-usr-local-search-paths.patch
-   |     ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+Overview of changes in GLib 2.68.4
+==================================
 
-bison is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+* Bugs fixed:
+ - #2454 Read past the end of buffer in g_win32_package_parser_enum_packages
+ - !2158 Backport !2155 “glocalfilemonitor: Avoid a deadlock on finalization” to glib-2-68
+ - !2175 Backport !2174 “data-to-c.py: generate new-line at the end of the file” to glib-2-68
+ - !2183 Backport !2180 “correctly use 3 parameters for close_range” to glib-2-68
+ - !2186 Backport !2185 “glocalfile: Fix the global trash dir detection” to glib-2-68
+ - !2209 Backport !2208 “g_string_replace: Don't replace empty string more than once per location” to glib-2-68
+ - !2220 Backport GWin32AppInfo fixes to glib-2-68
 
-Near pkgs/applications/science/math/R/default.nix:26:3:
+* Translation updates:
+ - Chinese (China)
+ - Chinese (Taiwan)
+ - Occitan (post 1500)
 ```
-   |
-26 |   buildInputs = [
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+###### Things done
 
-which is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Near pkgs/applications/science/math/R/default.nix:26:3:
-```
-   |
-26 |   buildInputs = [
-   |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/science/math/R/default.nix:34:5:
-```
-   |
-34 |     ./skip-check-for-aarch64.patch
-   |     ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/science/math/R/default.nix:26:3:
-```
-   |
-26 |   buildInputs = [
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136217
+base-commit: 47adaf1d8db880dbd04774641cbdc836c6a1624b
