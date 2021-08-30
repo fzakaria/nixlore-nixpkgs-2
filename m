@@ -1,38 +1,37 @@
-From: "schotts-fired" <michael.m.schott@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: add memory profiling compile option
-Date: Mon, 30 Aug 2021 16:39:52 +0000
-Message-ID: <136200.patch.9ec4fb0cd10d@nixpkgs.nixlore.dev>
-In-Reply-To: <136200@nixpkgs.nixlore.dev>
-References: <136200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hashcat: 6.2.3 -> 6.2.4
+Date: Mon, 30 Aug 2021 16:40:44 +0000
+Message-ID: <136201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136200/commits/9ec4fb0cd10d91831ba801ee675d6134f880c9f0
-X-GitHub-Login: michaelschott00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136201
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/R/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 6.2.4
 
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index 5de644dfdfac..a8fdfe8571a6 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -4,6 +4,7 @@
- , curl, Cocoa, Foundation, libobjc, libcxx, tzdata
- , withRecommendedPackages ? true
- , enableStrictBarrier ? false
-+, enableMemoryProfiling ? false
- # R as of writing does not support outputting both .so and .a files; it outputs:
- #     --enable-R-static-lib conflicts with --enable-R-shlib and will be ignored
- , static ? false
-@@ -56,6 +57,7 @@ stdenv.mkDerivation rec {
-       --with-libtiff
-       --with-ICU
-       ${lib.optionalString enableStrictBarrier "--enable-strict-barrier"}
-+      ${lib.optionalString enableMemoryProfiling "--enable-memory-profiling"}
-       ${if static then "--enable-R-static-lib" else "--enable-R-shlib"}
-       AR=$(type -p ar)
-       AWK=$(type -p gawk)
+Change log: https://github.com/hashcat/hashcat/releases/tag/v6.2.4
+
+###### Things done
+
+- Built on platform(s)
+  - [ x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136201
+base-commit: 8a2ec31e224de9461390cdd03e5e0b0290cdad0b
