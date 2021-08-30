@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python38Packages.elasticsearch-dsl: 7.3.0 -> 7.4.0
-Date: Mon, 30 Aug 2021 10:44:38 +0000
-Message-ID: <136165.patch.c149e8f22af7@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] nzbget: add nixos test to passthru.tests
+Date: Mon, 30 Aug 2021 10:44:39 +0000
+Message-ID: <136165.patch.c4ba197a5562@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/c149e8f22af796980e663bb575e8a6261b01f8bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/c4ba197a55620178c21951f498d4cf67fb76c091
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elasticsearch-dsl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/nzbget/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/elasticsearch-dsl/default.nix b/pkgs/development/python-modules/elasticsearch-dsl/default.nix
-index a2f2ff038db0..5f55a3ac4733 100644
---- a/pkgs/development/python-modules/elasticsearch-dsl/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch-dsl/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/tools/networking/nzbget/default.nix b/pkgs/tools/networking/nzbget/default.nix
+index 375896258bc7..b7c3436d6096 100644
+--- a/pkgs/tools/networking/nzbget/default.nix
++++ b/pkgs/tools/networking/nzbget/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, pkg-config, libxml2, ncurses, libsigcxx, libpar2
+-, gnutls, libgcrypt, zlib, openssl }:
++, gnutls, libgcrypt, zlib, openssl, nixosTests }:
  
- buildPythonPackage rec {
-   pname = "elasticsearch-dsl";
--  version = "7.3.0";
-+  version = "7.4.0";
+ stdenv.mkDerivation rec {
+   pname = "nzbget";
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0ed75f6ff037e36b2397a8e92cae0ddde79b83adc70a154b8946064cb62f7301";
-+    sha256 = "c4a7b93882918a413b63bed54018a1685d7410ffd8facbc860ee7fd57f214a6d";
-   };
+   enableParallelBuilding = true;
  
-   propagatedBuildInputs = [ elasticsearch python-dateutil six ]
++  passthru.tests = { inherit (nixosTests) nzbget; };
++
+   meta = with lib; {
+     homepage = "https://nzbget.net";
+     license = licenses.gpl2Plus;
