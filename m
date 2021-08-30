@@ -1,23 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pjjw" <pjjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ipv6calc: 2.2.0 -> 3.2.0
-Date: Mon, 30 Aug 2021 16:09:49 +0000
-Message-ID: <136168.c908472886@nixpkgs.nixlore.dev>
-In-Reply-To: <136168@nixpkgs.nixlore.dev>
-References: <136168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oauth2l: init at 1.2.2
+Date: Mon, 30 Aug 2021 16:21:18 +0000
+Message-ID: <136199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136168#issuecomment-908472886
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136199
+X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some databases a license is [required](https://www.ip2location.com/database/ip2location). They provide free databases called  "IP2Location™ LITE". Those are licensed under CC-BY-SA, require a specific acknowledgment and have lower data accuracy than the licensed DBs. E.g., 
+###### Motivation for this change
+The desire to use this tool in a development workflow.
 
-```bash
-]$ ./bin/ip2location -d /home/fab/geo-location/IP2LOCATION-LITE-DB1.BIN -p 80.219.53.100 -e country_name
-"country_name"
-"Switzerland"
-```
+###### Things done
 
-I don't think that we should ship those DBs and leave it up to the user to decide which one to use. From a `ipv6calc` point of view this is somehow an inconvenience as lookups are only backed by built-in data.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136199
+base-commit: 2d786792ca69c98a8655858464e53698ad7311e2
