@@ -1,41 +1,48 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nvidia-x11: improve support for clang-built kernel
-Date: Mon, 30 Aug 2021 23:44:29 +0000
-Message-ID: <136247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/nvidia: let user choose whether to install nvidia-settings
+Date: Mon, 30 Aug 2021 23:44:30 +0000
+Message-ID: <136247.patch.7b2709f6a4b4@nixpkgs.nixlore.dev>
+In-Reply-To: <136247@nixpkgs.nixlore.dev>
+References: <136247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136247/commits/7b2709f6a4b4b56f802b6ea09740baf99e06ee60
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This patchset does two things to enable nvidia support in clang-built kernels
-with NixOS:
-
-1. Allow the user to not install nvidia-settings. It is useless in headless
-   settings and makes building with clang a lot more difficult.
-2. Propagates the kernel's `makeFlags` throughout the nvidia driver and
-   associated packages.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136247
-base-commit: 6f28a718e5a7d6c278d795274246f6b3eac488ab
+ nixos/modules/hardware/video/nvidia.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 1e125eced2cb..73d3451c71c3 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -143,6 +143,15 @@ in
+       '';
+     };
+ 
++    hardware.nvidia.nvidiaSettings = mkOption {
++      default = true;
++      type = types.bool;
++      description = ''
++        Whether to add nvidia-settings, NVIDIA's GUI configuration tool, to
++        systemPackages.
++      '';
++    };
++
+     hardware.nvidia.nvidiaPersistenced = mkOption {
+       default = false;
+       type = types.bool;
+@@ -279,7 +288,8 @@ in
+     hardware.opengl.extraPackages = optional offloadCfg.enable nvidia_x11.out;
+     hardware.opengl.extraPackages32 = optional offloadCfg.enable nvidia_x11.lib32;
+ 
+-    environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings ]
++    environment.systemPackages = [ nvidia_x11.bin ]
++      ++ optionals nvidiaSettings [ nvidia_x11.settings ]
+       ++ optionals nvidiaPersistencedEnabled [ nvidia_x11.persistenced ];
+ 
+     systemd.packages = optional cfg.powerManagement.enable nvidia_x11.out;
