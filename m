@@ -1,46 +1,61 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] linuxPackages.vhba: 20190831 -> 20210418
-Date: Mon, 30 Aug 2021 12:39:52 +0000
-Message-ID: <136175.patch.18c5559ab8a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] libmirage: 3.2.3 -> 3.2.5
+Date: Mon, 30 Aug 2021 12:39:53 +0000
+Message-ID: <136175.patch.880ebf5eb443@nixpkgs.nixlore.dev>
 In-Reply-To: <136175@nixpkgs.nixlore.dev>
 References: <136175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136175/commits/18c5559ab8a20f9b2d71a40cc6e350aa9c22be49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136175/commits/880ebf5eb4436d21d8b3059b6029f0177d18af8d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/cdemu/vhba.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/misc/emulators/cdemu/base.nix      | 5 +++--
+ pkgs/misc/emulators/cdemu/libmirage.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/misc/emulators/cdemu/vhba.nix b/pkgs/misc/emulators/cdemu/vhba.nix
-index 182469310c41..6a4cbf1e6a3c 100644
---- a/pkgs/misc/emulators/cdemu/vhba.nix
-+++ b/pkgs/misc/emulators/cdemu/vhba.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vhba";
--  version = "20190831";
-+  version = "20210418";
- 
-   src  = fetchurl {
--    url = "mirror://sourceforge/cdemu/vhba-module-${version}.tar.bz2";
--    sha256 = "1ybbk6l06n0y11n5wnfmvdz0baizmq55l458ywimghdyz0n7g0ws";
-+    url = "mirror://sourceforge/cdemu/vhba-module-${version}.tar.xz";
-+    sha256 = "119zgav6caialmf3hr096wkf72l9h76sqc9w5dhx26kj4yp85g8q";
+diff --git a/pkgs/misc/emulators/cdemu/base.nix b/pkgs/misc/emulators/cdemu/base.nix
+index 6db1089a37f5..7c7c370b571d 100644
+--- a/pkgs/misc/emulators/cdemu/base.nix
++++ b/pkgs/misc/emulators/cdemu/base.nix
+@@ -1,10 +1,11 @@
+ { pkgName, version, pkgSha256 }:
+ { lib, stdenv, fetchurl, cmake, pkg-config, buildInputs, drvParams ? {} }:
+ let name = "${pkgName}-${version}";
++    ext = if lib.versionAtLeast version "3.2.5" then ".xz" else ".bz2";
+ in stdenv.mkDerivation ({
+   inherit name buildInputs;
+   src = fetchurl {
+-    url = "mirror://sourceforge/cdemu/${name}.tar.bz2";
++    url = "mirror://sourceforge/cdemu/${name}.tar${ext}";
+     sha256 = pkgSha256;
    };
+   nativeBuildInputs = [ pkg-config cmake ];
+@@ -29,7 +30,7 @@ in stdenv.mkDerivation ({
  
-   makeFlags = [ "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" "INSTALL_MOD_PATH=$(out)" ];
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Provides a Virtual (SCSI) HBA";
--    homepage = "http://cdemu.sourceforge.net/about/vhba/";
-+    homepage = "https://cdemu.sourceforge.io/about/vhba/";
-     platforms = platforms.linux;
+       Optical media emulated by CDemu can be mounted within Linux. Automounting is also allowed.
+     '';
+-    homepage = "http://cdemu.sourceforge.net/";
++    homepage = "https://cdemu.sourceforge.io/";
      license = licenses.gpl2Plus;
+     platforms = platforms.linux;
      maintainers = with lib.maintainers; [ bendlas ];
+diff --git a/pkgs/misc/emulators/cdemu/libmirage.nix b/pkgs/misc/emulators/cdemu/libmirage.nix
+index 9813c906befc..0025226d2087 100644
+--- a/pkgs/misc/emulators/cdemu/libmirage.nix
++++ b/pkgs/misc/emulators/cdemu/libmirage.nix
+@@ -3,9 +3,9 @@
+ , pcre, util-linux, libselinux, libsepol }:
+ 
+ let pkg = import ./base.nix {
+-  version = "3.2.3";
++  version = "3.2.5";
+   pkgName = "libmirage";
+-  pkgSha256 = "08mfvqyk3833ksfd47i4j3ppmrw5ry219km6h7lywdh9hm9x14yf";
++  pkgSha256 = "0f8i2ha44rykkk3ac2q8zsw3y1zckw6qnf6zvkyrj3qqbzhrf3fm";
+ };
+ in callPackage pkg {
+   buildInputs = [ glib libsndfile zlib bzip2 xz libsamplerate intltool ];
