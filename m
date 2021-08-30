@@ -1,38 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfsec: 0.58.5 -> 0.58.6
-Date: Mon, 30 Aug 2021 19:45:40 +0000
-Message-ID: <136225.patch.0afbe1f28b46@nixpkgs.nixlore.dev>
-In-Reply-To: <136225@nixpkgs.nixlore.dev>
-References: <136225@nixpkgs.nixlore.dev>
+Subject: Re: Xorg fails to start in newer NixOS (>= 21.05) on a machine with a broken display and an external screen
+Date: Mon, 30 Aug 2021 19:49:16 +0000
+Message-ID: <136138.c908640141@nixpkgs.nixlore.dev>
+In-Reply-To: <136138@nixpkgs.nixlore.dev>
+References: <136138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136225/commits/0afbe1f28b46e8de86a47c6bfed8cd96466c7f9d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136138#issuecomment-908640141
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tfsec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hmm. It looks like there is a difference in existence of `/dev/dri/card0`, sounds highly relevant…
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index 5c4f07482c90..5ded1e5cab25 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoPackage rec {
-   pname = "tfsec";
--  version = "0.58.5";
-+  version = "0.58.6";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-awTRECHHNGebzV08Qy2I6rX4eS2z07NZLsQFPoA0UXA=";
-+    sha256 = "sha256-FTrzEVTmMxXshDOvlSmQEwekde621KIclpFm1oEduEo=";
-   };
- 
-   goPackagePath = "github.com/aquasecurity/tfsec";
+Could you check that it indeed does not exist on the installed system, and maybe post the two `dmesg` listings for comparison? Sounds like `i915` is not loaded on the installed system or something like that.
