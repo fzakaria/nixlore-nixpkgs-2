@@ -1,17 +1,17 @@
-From: "kero0" <kero0@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error building system when adding services.xserver.enable=true
-Date: Mon, 30 Aug 2021 21:45:45 +0000
-Message-ID: <136224.c908722878@nixpkgs.nixlore.dev>
-In-Reply-To: <136224@nixpkgs.nixlore.dev>
-References: <136224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.isgx: 2.11 -> 2.14
+Date: Mon, 30 Aug 2021 21:49:40 +0000
+Message-ID: <136185.r742101721@nixpkgs.nixlore.dev>
+In-Reply-To: <136185@nixpkgs.nixlore.dev>
+References: <136185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136224#issuecomment-908722878
-X-GitHub-Login: kero0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136185#pullrequestreview-742101721
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a minimum version of my config where adding that line causes the same error: [configuration.nix](https://pastebin.com/bxbDePxR) and [hardware-configuration.nix](https://pastebin.com/Jvxu0NDD)
+Approved.
 
-I've removed everything else from my config so the error has to be happening somewhere here.
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>
