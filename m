@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Session Crashes with Auto-Login
-Date: Sun, 22 Aug 2021 08:46:16 +0000
-Message-ID: <103746.c903235068@nixpkgs.nixlore.dev>
-In-Reply-To: <103746@nixpkgs.nixlore.dev>
-References: <103746@nixpkgs.nixlore.dev>
+Subject: Re: R built with MKL computes incorrect results
+Date: Mon, 30 Aug 2021 11:57:15 +0000
+Message-ID: <104026.c908280079@nixpkgs.nixlore.dev>
+In-Reply-To: <104026@nixpkgs.nixlore.dev>
+References: <104026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-903235068
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104026#issuecomment-908280079
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately job.preStart appears to force X for me. :(
-
-Not for me, I still see "Windowing System -  Wayland" in the About dialog (and process listings also confirm this).
-
-I noticed that Ubuntu has `ExecStartPre=/usr/lib/gdm3/gdm-wait-for-drm` in its display-manager.service file. There's some other differences in that `.service` file that might be worth looking into.
+I'm looking into this, but it isn't building for me. It says `configure: error: unrecognized option: '-Wl,--no-as-needed'`. Are you using R 4.1.1 yet? Can you share your full `R` `default.nix`?
