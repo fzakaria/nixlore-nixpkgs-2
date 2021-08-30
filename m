@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epmd: provide default listenStream
-Date: Mon, 30 Aug 2021 13:26:57 +0000
-Message-ID: <136170.merged.1630330017@nixpkgs.nixlore.dev>
-In-Reply-To: <136170@nixpkgs.nixlore.dev>
-References: <136170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tea: 0.7.0 -> 0.7.1
+Date: Mon, 30 Aug 2021 13:27:37 +0000
+Message-ID: <136160.c908343342@nixpkgs.nixlore.dev>
+In-Reply-To: <136160@nixpkgs.nixlore.dev>
+References: <136160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136170
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136160#issuecomment-908343342
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d874a520155a73111f227744672254de0624aae5.
+Result of `nixpkgs-review pr 136160` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tea
