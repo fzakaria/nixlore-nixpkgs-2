@@ -1,17 +1,23 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
-Date: Mon, 30 Aug 2021 07:58:09 +0000
-Message-ID: <136095.c908128425@nixpkgs.nixlore.dev>
-In-Reply-To: <136095@nixpkgs.nixlore.dev>
-References: <136095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rabbitmq: add manager plugin option
+Date: Mon, 30 Aug 2021 07:59:16 +0000
+Message-ID: <136143.rc698276626@nixpkgs.nixlore.dev>
+In-Reply-To: <136143.rc698246195@nixpkgs.nixlore.dev>
+References: <136143@nixpkgs.nixlore.dev> <136143.rc698246195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#issuecomment-908128425
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136143#discussion_r698276626
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if we actually broke gnash or because it's marked as insecure
+> diff --git a/nixos/modules/services/amqp/rabbitmq.nix b/nixos/modules/services/amqp/rabbitmq.nix
+> @@ -178,9 +204,9 @@ in {
+>          RABBITMQ_CONFIG_FILE = config_file;
+>          RABBITMQ_PLUGINS_DIR = concatStringsSep ":" cfg.pluginDirs;
+>          RABBITMQ_ENABLED_PLUGINS_FILE = pkgs.writeText "enabled_plugins" ''
+> -          [ ${concatStringsSep "," cfg.plugins} ].
+> +          [ ${concatStringsSep "," (cfg.plugins ++ optional cfg.managementPlugin.enable "rabbitmq_management")} ].
 
-Edit: nix-build -A gnash works fine on my end
+`systemd.` part is probably a typo. You can change any piece configuration, like it happens with `services.rabbitmq.configItems` assignment nearby. If you add  the proposed `services.rabbitmq.plugins` assignment there, explicit list concatenation with `++` will be unnecessary.
