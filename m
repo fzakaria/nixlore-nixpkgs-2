@@ -1,15 +1,15 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/attrsets: *attrByPath functions optimizations.
-Date: Mon, 30 Aug 2021 15:07:25 +0000
-Message-ID: <135494.closed.1630336045@nixpkgs.nixlore.dev>
-In-Reply-To: <135494@nixpkgs.nixlore.dev>
-References: <135494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] haskellPackages: update stackage and hackage
+Date: Mon, 30 Aug 2021 17:26:16 +0000
+Message-ID: <135453.c908533992@nixpkgs.nixlore.dev>
+In-Reply-To: <135453@nixpkgs.nixlore.dev>
+References: <135453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135494
-X-GitHub-Login: polykernel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135453#issuecomment-908533992
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Given that all packages build, is there any reason to hold this longer?
