@@ -1,49 +1,37 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lttng-tools: 2.11.0 -> 2.13.0; clarify license
-Date: Mon, 30 Aug 2021 09:18:10 +0000
-Message-ID: <136156.patch.7bdf7c7c7d47@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linuxPackages.lttng-modules: 2.12.6 -> 2.13.0
+Date: Mon, 30 Aug 2021 09:18:11 +0000
+Message-ID: <136156.patch.8300b2c09734@nixpkgs.nixlore.dev>
 In-Reply-To: <136156@nixpkgs.nixlore.dev>
 References: <136156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136156/commits/7bdf7c7c7d4725e069f920ee69569f3e6fc942ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136156/commits/8300b2c097347124e62676c3e53d9c6ebc73016b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also enable parallel building; tested at -j48.
+Fixes build with linuxPackages_5_14.
 ---
- pkgs/development/tools/misc/lttng-tools/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/lttng-modules/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/lttng-tools/default.nix b/pkgs/development/tools/misc/lttng-tools/default.nix
-index 223e10d04ab5..71485a2da3da 100644
---- a/pkgs/development/tools/misc/lttng-tools/default.nix
-+++ b/pkgs/development/tools/misc/lttng-tools/default.nix
-@@ -2,20 +2,22 @@
+diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
+index 7f4036c775ff..e5645438567a 100644
+--- a/pkgs/os-specific/linux/lttng-modules/default.nix
++++ b/pkgs/os-specific/linux/lttng-modules/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "lttng-tools";
--  version = "2.11.0";
+   pname = "lttng-modules-${kernel.version}";
+-  version = "2.12.6";
 +  version = "2.13.0";
  
    src = fetchurl {
-     url = "https://lttng.org/files/lttng-tools/${pname}-${version}.tar.bz2";
--    sha256 = "1g0g7ypxvc7wd5x4d4ixmfgl9yk0lxax3ymm95hcjwxn5p497r6w";
-+    sha256 = "1ri93h45q5z6l3qmg4dakm9aj0ghfmf38i63q51yjh58lzwr9j4d";
+     url = "https://lttng.org/files/lttng-modules/lttng-modules-${version}.tar.bz2";
+-    sha256 = "sha256-lawqLPkthdI/+9rKah7A18FnIR0eD7hQq5AASj9HXqo=";
++    sha256 = "0mikc3fdjd0w6rrcyksjzmv0czvgba6yk8dfmz4a3cr8s4y2pgsy";
    };
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ popt libuuid liburcu lttng-ust libxml2 kmod ];
- 
-+  enableParallelBuilding = true;
-+
-   meta = with lib; {
-     description = "Tracing tools (kernel + user space) for Linux";
-     homepage = "https://lttng.org/";
--    license = licenses.lgpl21;
-+    license = with licenses; [ lgpl21Only gpl2Only ];
-     platforms = platforms.linux;
-     maintainers = [ maintainers.bjornfor ];
-   };
+   buildInputs = kernel.moduleBuildDependencies;
