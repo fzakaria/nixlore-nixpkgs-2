@@ -1,23 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg fails to start in newer NixOS (>= 21.05) on a machine with a broken display and an external screen
-Date: Mon, 30 Aug 2021 05:28:50 +0000
-Message-ID: <136138.c908041140@nixpkgs.nixlore.dev>
-In-Reply-To: <136138@nixpkgs.nixlore.dev>
-References: <136138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
+Date: Mon, 30 Aug 2021 05:34:12 +0000
+Message-ID: <136095.c908042801@nixpkgs.nixlore.dev>
+In-Reply-To: <136095@nixpkgs.nixlore.dev>
+References: <136095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136138#issuecomment-908041140
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#issuecomment-908042801
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->### Additional context
->More info:
->
->[Xorg logs, 21.05](https://pastebin.com/GGSQ8khF)
->[Xorg logs, 20.09](https://pastebin.com/ABpsVRHx)
->[Xorg logs, 21.05 with 20.09 video drivers](https://pastebin.com/uhx6ffNH)
->[Some extra info](https://pastebin.com/79qG9hGa)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You say 21.05 live USB behaves differently from the same Nixpkgs commit used for an installed system? Could you also add the live USB logs?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/581
