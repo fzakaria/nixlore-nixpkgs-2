@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] abuild: init at 3.7.0
-Date: Mon, 30 Aug 2021 13:21:13 +0000
-Message-ID: <136089.r741638962@nixpkgs.nixlore.dev>
-In-Reply-To: <136089@nixpkgs.nixlore.dev>
-References: <136089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tea: 0.7.0 -> 0.7.1
+Date: Mon, 30 Aug 2021 13:22:19 +0000
+Message-ID: <136160.c908339202@nixpkgs.nixlore.dev>
+In-Reply-To: <136160@nixpkgs.nixlore.dev>
+References: <136160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136089#pullrequestreview-741638962
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136160#issuecomment-908339202
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+You might want to add the email you have used to commit to GitHub. seems like GitHub wasn't able to associate the commit with your GitHub account. Don't think this is required, though.
