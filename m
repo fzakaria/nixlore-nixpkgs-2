@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.63.01?=
-Date: Mon, 30 Aug 2021 20:24:52 +0000
-Message-ID: <136205.merged.1630355092@nixpkgs.nixlore.dev>
-In-Reply-To: <136205@nixpkgs.nixlore.dev>
-References: <136205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_latest: 5.13.13 -> 5.14
+Date: Mon, 30 Aug 2021 20:25:18 +0000
+Message-ID: <136150.merged.1630355118@nixpkgs.nixlore.dev>
+In-Reply-To: <136150@nixpkgs.nixlore.dev>
+References: <136150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136150
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff0dfaaee0975cc0deb118f51120e281eccc6497.
+Merged into master as 3e299737a2a34e6d6e38f724377aaf4a820a1402.
