@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.63.01?=
-Date: Mon, 30 Aug 2021 16:54:07 +0000
-Message-ID: <136205.c908508824@nixpkgs.nixlore.dev>
+Date: Mon, 30 Aug 2021 16:57:13 +0000
+Message-ID: <136205.r741865444@nixpkgs.nixlore.dev>
 In-Reply-To: <136205@nixpkgs.nixlore.dev>
 References: <136205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136205#issuecomment-908508824
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136205#pullrequestreview-741865444
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This upgrade is required for linux kernel 5.14, previous version doesn't compile.
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
