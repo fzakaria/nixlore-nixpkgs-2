@@ -1,151 +1,38 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nixos/tt-rss: make all php files read only
-Date: Mon, 30 Aug 2021 10:44:34 +0000
-Message-ID: <136165.patch.48619f77a4b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] go-tools: 2021.1 -> 2021.1.1
+Date: Mon, 30 Aug 2021 10:44:35 +0000
+Message-ID: <136165.patch.94d837e3cbad@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/48619f77a4b2c02ebc964a3b7afd7341c65dda11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/94d837e3cbad9fdb230463c010e40f97adf0e655
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #55300
 ---
- nixos/modules/services/web-apps/tt-rss.nix | 70 +++++++++++-----------
- 1 file changed, 36 insertions(+), 34 deletions(-)
+ pkgs/development/tools/go-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
-index ed13845915c4..bc18c824f394 100644
---- a/nixos/modules/services/web-apps/tt-rss.nix
-+++ b/nixos/modules/services/web-apps/tt-rss.nix
-@@ -6,10 +6,6 @@ let
+diff --git a/pkgs/development/tools/go-tools/default.nix b/pkgs/development/tools/go-tools/default.nix
+index 69059578e273..38ed470cbe90 100644
+--- a/pkgs/development/tools/go-tools/default.nix
++++ b/pkgs/development/tools/go-tools/default.nix
+@@ -5,13 +5,13 @@
  
-   configVersion = 26;
+ buildGoModule rec {
+   pname = "go-tools";
+-  version = "2021.1";
++  version = "2021.1.1";
  
--  cacheDir = "cache";
--  lockDir = "lock";
--  feedIconsDir = "feed-icons";
--
-   dbPort = if cfg.database.port == null
-     then (if cfg.database.type == "pgsql" then 5432 else 3306)
-     else cfg.database.port;
-@@ -32,10 +28,10 @@ let
-     <?php
-       putenv('TTRSS_PHP_EXECUTABLE=${pkgs.php}/bin/php');
+   src = fetchFromGitHub {
+     owner = "dominikh";
+     repo = "go-tools";
+     rev = version;
+-    sha256 = "sha256-QhTjzrERhbhCSkPzyLQwFyxrktNoGL9ris+XfE7n5nQ=";
++    sha256 = "sha256-Vj5C+PIzZUSD16U4KFO3jR/Gq11P8v3my5eODWb//4c=";
+   };
  
--      putenv('TTRSS_LOCK_DIRECTORY=${lockDir}');
--      putenv('TTRSS_CACHE_DIR=${cacheDir}');
--      putenv('TTRSS_ICONS_DIR=${feedIconsDir}');
--      putenv('TTRSS_ICONS_URL=${feedIconsDir}');
-+      putenv('TTRSS_LOCK_DIRECTORY=${cfg.root}/lock');
-+      putenv('TTRSS_CACHE_DIR=${cfg.root}/cache');
-+      putenv('TTRSS_ICONS_DIR=${cfg.root}/feed-icons');
-+      putenv('TTRSS_ICONS_URL=feed-icons');
-       putenv('TTRSS_SELF_URL_PATH=${cfg.selfUrlPath}');
- 
-       putenv('TTRSS_MYSQL_CHARSET=UTF8');
-@@ -101,6 +97,22 @@ let
-       ${cfg.extraConfig}
-   '';
- 
-+  # tt-rss and plugins and themes and config.php
-+  servedRoot = pkgs.runCommand "tt-rss-served-root" {} ''
-+    cp --no-preserve=mode -r ${pkgs.tt-rss} $out
-+    cp ${tt-rss-config} $out/config.php
-+    ${optionalString (cfg.pluginPackages != []) ''
-+    for plugin in ${concatStringsSep " " cfg.pluginPackages}; do
-+    cp -r "$plugin"/* "$out/plugins.local/"
-+    done
-+    ''}
-+    ${optionalString (cfg.themePackages != []) ''
-+    for theme in ${concatStringsSep " " cfg.themePackages}; do
-+    cp -r "$theme"/* "$out/themes.local/"
-+    done
-+    ''}
-+  '';
-+
-  in {
- 
-   ###### interface
-@@ -544,12 +556,16 @@ let
-       enable = true;
-       virtualHosts = {
-         ${cfg.virtualHost} = {
--          root = "${cfg.root}";
-+          root = "${cfg.root}/www";
- 
-           locations."/" = {
-             index = "index.php";
-           };
- 
-+          locations."^~ /feed-icons" = {
-+            root = "${cfg.root}";
-+          };
-+
-           locations."~ \\.php$" = {
-             extraConfig = ''
-               fastcgi_split_path_info ^(.+\.php)(/.+)$;
-@@ -562,13 +578,19 @@ let
-     };
- 
-     systemd.tmpfiles.rules = [
--      "d '${cfg.root}' 0755 ${cfg.user} tt_rss - -"
--      "Z '${cfg.root}' 0755 ${cfg.user} tt_rss - -"
-+      "d '${cfg.root}' 0555 ${cfg.user} tt_rss - -"
-+      "d '${cfg.root}/lock' 0755 ${cfg.user} tt_rss - -"
-+      "d '${cfg.root}/cache' 0755 ${cfg.user} tt_rss - -"
-+      "d '${cfg.root}/cache/upload' 0755 ${cfg.user} tt_rss - -"
-+      "d '${cfg.root}/cache/images' 0755 ${cfg.user} tt_rss - -"
-+      "d '${cfg.root}/cache/export' 0755 ${cfg.user} tt_rss - -"
-+      "d '${cfg.root}/feed-icons' 0755 ${cfg.user} tt_rss - -"
-+      "L+ '${cfg.root}/www' - - - - ${servedRoot}"
-     ];
- 
-     systemd.services = {
-       phpfpm-tt-rss = mkIf (cfg.pool == "${poolName}") {
--        restartTriggers = [ tt-rss-config pkgs.tt-rss ];
-+        restartTriggers = [ servedRoot ];
-       };
- 
-       tt-rss = {
-@@ -594,27 +616,7 @@ let
- 
-               else "";
- 
--        in ''
--          rm -rf "${cfg.root}/*"
--          cp -r "${pkgs.tt-rss}/"* "${cfg.root}"
--          ${optionalString (cfg.pluginPackages != []) ''
--            for plugin in ${concatStringsSep " " cfg.pluginPackages}; do
--              cp -r "$plugin"/* "${cfg.root}/plugins.local/"
--            done
--          ''}
--          ${optionalString (cfg.themePackages != []) ''
--            for theme in ${concatStringsSep " " cfg.themePackages}; do
--              cp -r "$theme"/* "${cfg.root}/themes.local/"
--            done
--          ''}
--          ln -sf "${tt-rss-config}" "${cfg.root}/config.php"
--          chmod -R 755 "${cfg.root}"
--          chmod -R ug+rwX "${cfg.root}/${lockDir}"
--          chmod -R ug+rwX "${cfg.root}/${cacheDir}"
--          chmod -R ug+rwX "${cfg.root}/${feedIconsDir}"
--        ''
--
--        + (optionalString (cfg.database.type == "pgsql") ''
-+        in (optionalString (cfg.database.type == "pgsql") ''
-           exists=$(${callSql "select count(*) > 0 from pg_tables where tableowner = user"} \
-           | tail -n+3 | head -n-2 | sed -e 's/[ \n\t]*//')
- 
-@@ -639,7 +641,7 @@ let
-         serviceConfig = {
-           User = "${cfg.user}";
-           Group = "tt_rss";
--          ExecStart = "${pkgs.php}/bin/php ${cfg.root}/update.php --daemon --quiet";
-+          ExecStart = "${pkgs.php}/bin/php ${cfg.root}/www/update.php --daemon --quiet";
-           Restart = "on-failure";
-           RestartSec = "60";
-           SyslogIdentifier = "tt-rss";
+   vendorSha256 = "sha256-EjCOMdeJ0whp2pHZvm4VV2K78UNKzl98Z/cQvGhWSyY=";
