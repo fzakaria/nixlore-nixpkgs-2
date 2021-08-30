@@ -1,36 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hashcat: 6.2.3 -> 6.2.4
-Date: Mon, 30 Aug 2021 16:40:45 +0000
-Message-ID: <136201.patch.357137017100@nixpkgs.nixlore.dev>
-In-Reply-To: <136201@nixpkgs.nixlore.dev>
-References: <136201@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_jenkins:_2.289.3_=E2=86=92_2.303.1?=
+Date: Mon, 30 Aug 2021 16:43:54 +0000
+Message-ID: <136202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136201/commits/3571370171002b8f465265aa66027824ae09c79d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136202
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/hashcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/tools/security/hashcat/default.nix b/pkgs/tools/security/hashcat/default.nix
-index 273e2837e06a..c45724e80e0a 100644
---- a/pkgs/tools/security/hashcat/default.nix
-+++ b/pkgs/tools/security/hashcat/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname   = "hashcat";
--  version = "6.2.3";
-+  version = "6.2.4";
- 
-   src = fetchurl {
-     url = "https://hashcat.net/files/hashcat-${version}.tar.gz";
--    sha256 = "sha256-wL4cZpPuHzXHvvH3m/njCpVPcX70LQDjd4eq7/MnHlE=";
-+    sha256 = "sha256-kCA5b/kzaT4xC0ebZB6G8Xg9mBnWDR2Qd1KtjSSmDDE=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136202
+base-commit: 8a2ec31e224de9461390cdd03e5e0b0290cdad0b
