@@ -1,15 +1,15 @@
 From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] Merge pull request #136064 from primeos/chromiumBeta
-Date: Mon, 30 Aug 2021 10:45:39 +0000
-Message-ID: <136165.patch.99e97479b322@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] Merge pull request #135946 from Ma27/nextcloud-tableprefix
+Date: Mon, 30 Aug 2021 10:45:40 +0000
+Message-ID: <136165.patch.6f8cfa08feb3@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/99e97479b322ffbdf2df66d05a8b8e30efa7c7c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/6f8cfa08feb3ba1e062cca27a2460aff2d3934ac
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 99e97479b322ffbdf2df66d05a8b8e30efa7c7c0 is a merge and has no patch of its own.]
+[nixlore: commit 6f8cfa08feb3ba1e062cca27a2460aff2d3934ac is a merge and has no patch of its own.]
