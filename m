@@ -1,12 +1,12 @@
 From: "stackshadow" <stackshadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] code-server: init code-server-module
-Date: Mon, 30 Aug 2021 17:19:50 +0000
-Message-ID: <135601.rc698666442@nixpkgs.nixlore.dev>
+Date: Mon, 30 Aug 2021 17:21:51 +0000
+Message-ID: <135601.rc698667729@nixpkgs.nixlore.dev>
 In-Reply-To: <135601.rc698037483@nixpkgs.nixlore.dev>
 References: <135601@nixpkgs.nixlore.dev> <135601.rc698037483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#discussion_r698666442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#discussion_r698667729
 X-GitHub-Login: stackshadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        Restart = "on-failure";
 > +        # for ping probes
 
-I check if code-server work without these settings, i think its an copy-paste-misuse :laughing:
+Okay, ping works without :+1:  i remove this setting
