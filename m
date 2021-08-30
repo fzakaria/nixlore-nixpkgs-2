@@ -1,15 +1,15 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-upstream: 0.2.9 -> 0.2.10
-Date: Mon, 30 Aug 2021 23:24:41 +0000
-Message-ID: <136245.c908775316@nixpkgs.nixlore.dev>
-In-Reply-To: <136245@nixpkgs.nixlore.dev>
-References: <136245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: 0.6.0 -> 0.6.1
+Date: Mon, 30 Aug 2021 23:26:09 +0000
+Message-ID: <136240.merged.1630365969@nixpkgs.nixlore.dev>
+In-Reply-To: <136240@nixpkgs.nixlore.dev>
+References: <136240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136245#issuecomment-908775316
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136240
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as a96144ce4fe95365aa553cfda316a962e2ca34e8.
