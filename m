@@ -1,38 +1,29 @@
-From: "kero0" <kero0@users.noreply.github.com>
+From: "TeofilC" <TeofilC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error building system when adding services.xserver.enable=true
-Date: Mon, 30 Aug 2021 19:40:46 +0000
-Message-ID: <136224@nixpkgs.nixlore.dev>
+Subject: Re: Chromium headless / chromedriver (Selenium) does not work inside nix sandbox
+Date: Mon, 30 Aug 2021 19:45:23 +0000
+Message-ID: <136207.c908637738@nixpkgs.nixlore.dev>
+In-Reply-To: <136207@nixpkgs.nixlore.dev>
+References: <136207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136224
-X-GitHub-Login: kero0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136207#issuecomment-908637738
+X-GitHub-Login: TeofilC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-System works perfectly fine unless I add `services.xserver.enable = true`. This is currently limiting me to only using wayland and launching from tty instead of using a display manager.
+I've successfully used the chrome from nixpkgs in docker containers made with dockerTools recently. I had to take the following two things into account to make it work. I'm not sure how well this will transfer to build sandboxes but it should be similar.
 
-### Steps To Reproduce
-1. Add `services.xserver.enable = true` to config
-2. run `sudo nixos-rebuild test` from terminal
+Chrome/chromium will crash if you don't specify `FONTCONFIG_FILE`. Even setting an an empty fontconfig avoids it. See here https://discourse.nixos.org/t/chromedriver-chromium-headless-in-a-docker-container-what-am-i-missing/5439
+```
+let
+  pkgs = import <nixpkgs> {};
+in
+  pkgs.runCommand "chromium-headless-invocation" {} ''
+    export FONTCONFIG_FILE=${pkgs.makeFontsConf { fontDirectories = [];}}
+    ${pkgs.chromium}/bin/chromium-browser --headless --no-sandbox --disable-gpu --screenshot "https://github.com"
+  ''
+```
+Another thing, iirc, is that recent chrome uses p11-kit via nss for ssl certs, which means you need to have ssl certs in `/etc/ssl/certs/ca-certificates.crt` . https://github.com/NixOS/nixpkgs/blob/7c38b03f742a657bf38e9579adeb608fc7cc5f1a/pkgs/development/libraries/p11-kit/default.nix#L34
 
-### Additional context
-[Pastebin of result](https://pastebin.com/sfuirQBu). Seems to imply that the issue has something to do with fonts.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.12, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
- - channels(root): `"nixos-21.11pre312125.21c937f8cb1, home-manager, nixos-hardware"`
- - channels(MyName): `"home-manager, nixos-21.11pre307912.fe01052444c, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos````
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/136224
+Hope that helps
