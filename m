@@ -1,17 +1,19 @@
-From: "luna-spirito" <luna-spirito@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
-Date: Mon, 30 Aug 2021 09:35:52 +0000
-Message-ID: <136101.c908195608@nixpkgs.nixlore.dev>
-In-Reply-To: <136101@nixpkgs.nixlore.dev>
-References: <136101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipcalc: 0.41 -> 1.0.1
+Date: Mon, 30 Aug 2021 09:39:03 +0000
+Message-ID: <136157.c908197463@nixpkgs.nixlore.dev>
+In-Reply-To: <136157@nixpkgs.nixlore.dev>
+References: <136157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#issuecomment-908195608
-X-GitHub-Login: luna-spirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136157#issuecomment-908197463
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@boppyt, thanks for reporting.
+Result of `nixpkgs-review pr 136157` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I accidentally used `/build/` directly instead of using `$NIX_BUILD_TOP`. Should be fixed now.
+  1 package built:
+
+- ipcalc
