@@ -1,47 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] sentry-cli: 1.66.0 -> 1.68.0
-Date: Mon, 30 Aug 2021 10:44:37 +0000
-Message-ID: <136165.patch.d5b697b1a47a@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python38Packages.elasticsearch-dsl: 7.3.0 -> 7.4.0
+Date: Mon, 30 Aug 2021 10:44:38 +0000
+Message-ID: <136165.patch.c149e8f22af7@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/d5b697b1a47a46caa9b815d5bbe86f1febf147d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/c149e8f22af796980e663bb575e8a6261b01f8bd
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/sentry-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/elasticsearch-dsl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/sentry-cli/default.nix b/pkgs/development/tools/sentry-cli/default.nix
-index 884c0edfb735..25a9d60bd8cb 100644
---- a/pkgs/development/tools/sentry-cli/default.nix
-+++ b/pkgs/development/tools/sentry-cli/default.nix
-@@ -12,13 +12,13 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "sentry-cli";
--  version = "1.66.0";
-+  version = "1.68.0";
+diff --git a/pkgs/development/python-modules/elasticsearch-dsl/default.nix b/pkgs/development/python-modules/elasticsearch-dsl/default.nix
+index a2f2ff038db0..5f55a3ac4733 100644
+--- a/pkgs/development/python-modules/elasticsearch-dsl/default.nix
++++ b/pkgs/development/python-modules/elasticsearch-dsl/default.nix
+@@ -10,11 +10,11 @@
  
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-cli";
-     rev = version;
--    sha256 = "sha256-ivQBn5GGb64Jq0gpywAg20309QQMpasg/Bu5sHKj02Y=";
-+    sha256 = "sha256-JhKRfeAaSs4KwfcI88UbqIXNw0aZytPkIxkwrg1d2xM=";
+ buildPythonPackage rec {
+   pname = "elasticsearch-dsl";
+-  version = "7.3.0";
++  version = "7.4.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0ed75f6ff037e36b2397a8e92cae0ddde79b83adc70a154b8946064cb62f7301";
++    sha256 = "c4a7b93882918a413b63bed54018a1685d7410ffd8facbc860ee7fd57f214a6d";
    };
-   doCheck = false;
  
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl file rpm ] ++ lib.optionals stdenv.isDarwin [ Security curl ];
-   nativeBuildInputs = [ pkg-config ];
- 
--  cargoSha256 = "sha256-xS88KZWYkg3v8TJZUVVgQhR++CrZGD0DQnLPktSUJQk=";
-+  cargoSha256 = "sha256-iV3D4ka8Sg1FMRne3A6npmZm3hFP9Qi/NdmT62BtO+8=";
- 
-   meta = with lib; {
-     homepage = "https://docs.sentry.io/cli/";
+   propagatedBuildInputs = [ elasticsearch python-dateutil six ]
