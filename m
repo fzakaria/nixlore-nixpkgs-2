@@ -1,15 +1,27 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "stackshadow" <stackshadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/trivial: Optimize pipe, showWarnings and toHexString
-Date: Mon, 30 Aug 2021 15:08:11 +0000
-Message-ID: <135840.closed.1630336091@nixpkgs.nixlore.dev>
-In-Reply-To: <135840@nixpkgs.nixlore.dev>
-References: <135840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-server: init code-server-module
+Date: Mon, 30 Aug 2021 15:45:36 +0000
+Message-ID: <135601.rc698599829@nixpkgs.nixlore.dev>
+In-Reply-To: <135601.rc698035589@nixpkgs.nixlore.dev>
+References: <135601@nixpkgs.nixlore.dev> <135601.rc698035589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135840
-X-GitHub-Login: polykernel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#discussion_r698599829
+X-GitHub-Login: stackshadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/web-apps/code-server.nix b/nixos/modules/services/web-apps/code-server.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +with lib;
+> +let cfg = config.services.code-server;
+> +
+> +in {
+> +  ###### interface
+> +  options = {
+> +    services.code-server = {
+> +      enable = mkEnableOption "enable code-server";
+
+Ah, okay, right, i read it in the docs :) and change this
