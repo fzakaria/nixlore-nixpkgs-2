@@ -1,27 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rstcheck: init at 3.3.1
-Date: Mon, 30 Aug 2021 18:07:07 +0000
-Message-ID: <136209.rc698697503@nixpkgs.nixlore.dev>
-In-Reply-To: <136209.patch.e02b80996920@nixpkgs.nixlore.dev>
-References: <136209@nixpkgs.nixlore.dev> <136209.patch.e02b80996920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vault-bin: 1.8.1 -> 1.8.2
+Date: Mon, 30 Aug 2021 18:08:19 +0000
+Message-ID: <136211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136209#discussion_r698697503
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136211
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rstcheck/default.nix b/pkgs/development/python-modules/rstcheck/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ docutils ];
-> +
-> +  meta = with lib; {
-> +    description = "Checks syntax of reStructuredText and code blocks nested within it";
-> +    homepage = "https://github.com/myint/rstcheck";
-> +    license = licenses.mit;
+- https://github.com/hashicorp/vault/releases/tag/v1.8.2
 
-A maintainer is needed -> `maintainers = with maintainers; [ ];`
+###### Motivation for this change
+Bot PR missed `vault-bin` in the bump.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136211
+base-commit: f8a2cce87c2050fbff1dfe35c0ee2eeb3511ff8a
