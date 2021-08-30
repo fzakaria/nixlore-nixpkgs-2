@@ -1,52 +1,33 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] gcdemu: 3.2.3 -> 3.2.5
-Date: Mon, 30 Aug 2021 12:39:57 +0000
-Message-ID: <136175.patch.bfb6c8bcafc4@nixpkgs.nixlore.dev>
-In-Reply-To: <136175@nixpkgs.nixlore.dev>
-References: <136175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
+Date: Mon, 30 Aug 2021 12:40:34 +0000
+Message-ID: <136101.rc698452886@nixpkgs.nixlore.dev>
+In-Reply-To: <136101.rc698355975@nixpkgs.nixlore.dev>
+References: <136101@nixpkgs.nixlore.dev> <136101.rc698355975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136175/commits/bfb6c8bcafc404c16bfdf8de2e69b0def4229833
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#discussion_r698452886
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/cdemu/base.nix | 3 +--
- pkgs/misc/emulators/cdemu/gui.nix  | 4 ++--
- 2 files changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/editors/oni2/default.nix b/pkgs/applications/editors/oni2/default.nix
+> @@ -0,0 +1,273 @@
+> [...]
+> +    url =
+> +      "https://github.com/onivim/oni2/blob/master/Outrun-Labs-EULA-v1.1.md";
+> +    free = false;
+> +  };
+> +  version = "0.5.7";
+> +  rev = "v0.5.7";
+> +  sha256 = "NlN0Ntdwtx5XLjd1ltUzv/bjmJQR5eyRqtmicppP6YU=";
+> +  fetchDepsSha256 = "k7G6jPJfxCCSuSucPfiXljCVJhmjl/BxWMCEjv2tfhA=";
 
-diff --git a/pkgs/misc/emulators/cdemu/base.nix b/pkgs/misc/emulators/cdemu/base.nix
-index 7c7c370b571d..1754f2ad4bbc 100644
---- a/pkgs/misc/emulators/cdemu/base.nix
-+++ b/pkgs/misc/emulators/cdemu/base.nix
-@@ -1,11 +1,10 @@
- { pkgName, version, pkgSha256 }:
- { lib, stdenv, fetchurl, cmake, pkg-config, buildInputs, drvParams ? {} }:
- let name = "${pkgName}-${version}";
--    ext = if lib.versionAtLeast version "3.2.5" then ".xz" else ".bz2";
- in stdenv.mkDerivation ({
-   inherit name buildInputs;
-   src = fetchurl {
--    url = "mirror://sourceforge/cdemu/${name}.tar${ext}";
-+    url = "mirror://sourceforge/cdemu/${name}.tar.xz";
-     sha256 = pkgSha256;
-   };
-   nativeBuildInputs = [ pkg-config cmake ];
-diff --git a/pkgs/misc/emulators/cdemu/gui.nix b/pkgs/misc/emulators/cdemu/gui.nix
-index 8ce84ccae204..6f5313c4cca7 100644
---- a/pkgs/misc/emulators/cdemu/gui.nix
-+++ b/pkgs/misc/emulators/cdemu/gui.nix
-@@ -2,9 +2,9 @@
- , python3Packages, gtk3, glib, libnotify, intltool, gnome, gdk-pixbuf, librsvg }:
- let
-   pkg = import ./base.nix {
--    version = "3.2.3";
-+    version = "3.2.5";
-     pkgName = "gcdemu";
--    pkgSha256 = "19vy1awha8s7cfja3a6npaf3rfy3pl3cbsh4vd609q9jz4v4lyg4";
-+    pkgSha256 = "1nvpbq4mz8caw91q5ny9gf206g9bypavxws9nxyfcanfkc4zfkl4";
-   };
-   inherit (python3Packages) python pygobject3;
- in callPackage pkg {
+Sure.
+NixOS 21.11.20210828.9bd51f0 (Porcupine) x86_64
+
+didn't got that error when I ran `nix-build -A oni2`, so I guess It's something with `nixpkgs-review`.
+tried corrupting the hash & ran nix build with --refresh, got the current hash. I guess this is resolved now.
+
+By the way, are you sure that you have checked the execution of the binaries? ran `./result/bin/Oni2` and nothing happened. no errors, program just closes instantly.
