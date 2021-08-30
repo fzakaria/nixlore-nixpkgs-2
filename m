@@ -1,45 +1,35 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apr: add patch for CVE-2021-35940
-Date: Mon, 30 Aug 2021 15:45:16 +0000
-Message-ID: <136194.patch.c6c39b5944d1@nixpkgs.nixlore.dev>
-In-Reply-To: <136194@nixpkgs.nixlore.dev>
-References: <136194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dasel: 1.19.0 -> 1.20.0
+Date: Mon, 30 Aug 2021 15:46:00 +0000
+Message-ID: <136195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136194/commits/c6c39b5944d1ebc7f294ea9b78350beec67b21a8
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136195
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/apr/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upgrade to [1.20.0](https://github.com/TomWright/dasel/releases/tag/v1.20.0).
 
-diff --git a/pkgs/development/libraries/apr/default.nix b/pkgs/development/libraries/apr/default.nix
-index dd88cf7b1d49..19adfb08cfa0 100644
---- a/pkgs/development/libraries/apr/default.nix
-+++ b/pkgs/development/libraries/apr/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, autoreconfHook }:
-+{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "apr";
-@@ -9,7 +9,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1spp6r2a3xcl5yajm9safhzyilsdzgagc2dadif8x6z9nbq4iqg2";
-   };
- 
--  patches = lib.optionals stdenv.isDarwin [ ./is-this-a-compiler-bug.patch ];
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-35940.patch";
-+      url = "https://dist.apache.org/repos/dist/release/apr/patches/apr-1.7.0-CVE-2021-35940.patch";
-+      sha256 = "1qd511dyqa1b7bj89iihrlbaavbzl6yyblqginghmcnhw8adymbs";
-+      # convince fetchpatch to restore missing `a/`, `b/` to paths
-+      extraPrefix = "";
-+    })
-+  ] ++ lib.optionals stdenv.isDarwin [ ./is-this-a-compiler-bug.patch ];
- 
-   # This test needs the net
-   postPatch = ''
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136195
+base-commit: ead3028db029d577f6dd4b2983eb093a2919a28a
