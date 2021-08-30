@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Foptcomp:_0.14.1_=E2=86=92_0?= =?utf-8?q?.14.3?=
-Date: Mon, 30 Aug 2021 11:17:00 +0000
-Message-ID: <136116.merged.1630322220@nixpkgs.nixlore.dev>
-In-Reply-To: <136116@nixpkgs.nixlore.dev>
-References: <136116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 21.1.5 -> 21.2.0
+Date: Mon, 30 Aug 2021 11:19:14 +0000
+Message-ID: <136154.c908259664@nixpkgs.nixlore.dev>
+In-Reply-To: <136154@nixpkgs.nixlore.dev>
+References: <136154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136116
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136154#issuecomment-908259664
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf6c90bd91545013f2fc7128de83fb22a98305b7.
+Result of `nixpkgs-review pr 136154` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dbeaver
