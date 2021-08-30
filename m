@@ -1,19 +1,19 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-bin: 1.8.1 -> 1.8.2
-Date: Mon, 30 Aug 2021 18:18:08 +0000
-Message-ID: <136211.c908575461@nixpkgs.nixlore.dev>
-In-Reply-To: <136211@nixpkgs.nixlore.dev>
-References: <136211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.sparse: 0.12.0 -> 0.13.0
+Date: Mon, 30 Aug 2021 18:18:51 +0000
+Message-ID: <136113.r741935626@nixpkgs.nixlore.dev>
+In-Reply-To: <136113@nixpkgs.nixlore.dev>
+References: <136113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136211#issuecomment-908575461
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136113#pullrequestreview-741935626
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136211` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
 
-- vault-bin
+Reviewed-by: risicle <risicle@users.noreply.github.com>
