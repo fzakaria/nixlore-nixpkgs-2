@@ -1,37 +1,55 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vault-bin: 1.8.1 -> 1.8.2
-Date: Mon, 30 Aug 2021 18:08:19 +0000
-Message-ID: <136211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vault-bin: 1.8.1 -> 1.8.2
+Date: Mon, 30 Aug 2021 18:08:20 +0000
+Message-ID: <136211.patch.e477127df073@nixpkgs.nixlore.dev>
+In-Reply-To: <136211@nixpkgs.nixlore.dev>
+References: <136211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136211/commits/e477127df0735afe24e4f53a382c8d39530a9506
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - https://github.com/hashicorp/vault/releases/tag/v1.8.2
-
-###### Motivation for this change
-Bot PR missed `vault-bin` in the bump.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136211
-base-commit: f8a2cce87c2050fbff1dfe35c0ee2eeb3511ff8a
+ pkgs/tools/security/vault/vault-bin.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
+index 52d0f261d4be..0540468df69d 100644
+--- a/pkgs/tools/security/vault/vault-bin.nix
++++ b/pkgs/tools/security/vault/vault-bin.nix
+@@ -1,26 +1,26 @@
+ { lib, stdenv, fetchurl, unzip, makeWrapper, gawk, glibc }:
+ 
+ let
+-  version = "1.8.1";
++  version = "1.8.2";
+ 
+   sources = let
+     base = "https://releases.hashicorp.com/vault/${version}";
+   in {
+     x86_64-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_amd64.zip";
+-      sha256 = "sha256-u0EfK7rXnC5PBkDx09XvUOK9p9T0CHWlaRfJX/eDwts=";
++      sha256 = "sha256-10ck1swivx4cfFGQCbAXaAms9vHCDuVhB94Mq1TNhGM=";
+     };
+     i686-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_386.zip";
+-      sha256 = "11khjx5lrb7zmrahkniqwn4ad98yjy2fm0miz63nzpq85c0yrjdn";
++      sha256 = "0v8l056xs88mjpcfpi9k8chv0zk7lf80gkj580z3d37h2yr2b1gg";
+     };
+     x86_64-darwin = fetchurl {
+       url = "${base}/vault_${version}_darwin_amd64.zip";
+-      sha256 = "02gqavhg3pk6jkdmn1yp9pl3pv4ni2sg56q218gs8gbbypj22wpq";
++      sha256 = "1xabbndnx85zbhbwid30q0jii41hmwwlqrxz4a0rllqshvmq4fg3";
+     };
+     aarch64-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_arm64.zip";
+-      sha256 = "0500nc8v7hwnrckz4fkf5fpqcg3i45q25lz4lghzkcabnss4qand";
++      sha256 = "00p2540bdhw46licab401vbwdyvp1hkngssx6nh99igj14sl60qa";
+     };
+   };
+ 
