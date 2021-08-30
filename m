@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcfly: 0.5.8 -> 0.5.9
-Date: Mon, 30 Aug 2021 05:16:17 +0000
-Message-ID: <136133.rc698183183@nixpkgs.nixlore.dev>
+Date: Mon, 30 Aug 2021 05:16:29 +0000
+Message-ID: <136133.rc698183264@nixpkgs.nixlore.dev>
 In-Reply-To: <136133.rc698105395@nixpkgs.nixlore.dev>
 References: <136133@nixpkgs.nixlore.dev> <136133.rc698105395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136133#discussion_r698183183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136133#discussion_r698183264
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    substituteInPlace mcfly.fish --replace '(which mcfly)' $out/bin/mcfly
 > -    install -Dm644 -t $out/share/mcfly mcfly.bash
 
-Got it, some other program like home-manager will take care of the init https://github.com/nix-community/home-manager/blob/master/modules/programs/mcfly.nix#L76
+Looks good to me then.
