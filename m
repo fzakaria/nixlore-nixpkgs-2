@@ -1,27 +1,27 @@
-From: "canndrew" <canndrew@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eternity-engine: 3.43.02 -> 4.02.00
-Date: Mon, 30 Aug 2021 04:30:36 +0000
-Message-ID: <129832.rc698163213@nixpkgs.nixlore.dev>
-In-Reply-To: <129832.rc669203620@nixpkgs.nixlore.dev>
-References: <129832@nixpkgs.nixlore.dev> <129832.rc669203620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.service-identity: 18.1.0 -> 21.1.0
+Date: Mon, 30 Aug 2021 12:02:47 +0000
+Message-ID: <129886.rc698427216@nixpkgs.nixlore.dev>
+In-Reply-To: <129886.rc696576548@nixpkgs.nixlore.dev>
+References: <129886@nixpkgs.nixlore.dev> <129886.rc696576548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129832#discussion_r698163213
-X-GitHub-Login: canndrew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129886#discussion_r698427216
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/eternity-engine/default.nix b/pkgs/games/eternity-engine/default.nix
-> @@ -1,20 +1,21 @@
+> diff --git a/pkgs/development/python-modules/service_identity/default.nix b/pkgs/development/python-modules/service_identity/default.nix
+> @@ -1,37 +1,47 @@
 > [...]
-> +  version = "4.02.00";
->    src = fetchFromGitHub {
->      owner = "team-eternity";
->      repo = "eternity";
->      rev = version;
-> -    sha256 = "00kpq4k23hjmzjaymw3sdda7mqk8fjq6dzf7fmdal9fm7lfmj41k";
-> +    sha256 = "0dlz7axbiw003bgwk2hl43w8r2bwnxhi042i1xwdiwaja0cpnf5y";
-> +    fetchSubmodules = true;
+> -  ] ++ lib.optionals (pythonOlder "3.3") [ ipaddress ];
+> +    attrs
+> +    cryptography
+> +    idna
+> +    pyasn1
+> +    pyasn1-modules
+> +  ] ++ lib.optionals (pythonOlder "3.3") [
+> +    ipaddress
 
-The version of ADLMIDI that eternity includes as a submodule doesn't correspond to any git tag in the ADLMIDI repo. It appears to be ahead of the latest git tag. So a separate ADLMIDI package would have to be based on that specific git hash that eternity wants. Also the eternity build instructions don't explain how to build against a pre-built ADLMIDI. So is it worth splitting up like this?
+Personally I really don't care for Python 2.7 but upstream still does. They dropped support for Python 3.4 with this release while still supporting Python 2.7.
