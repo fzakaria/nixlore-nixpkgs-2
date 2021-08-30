@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.isort:_5.6.4_=E2=86=92_5.9.3?=
-Date: Fri, 27 Aug 2021 03:31:48 +0000
-Message-ID: <132498.closed.1630035108@nixpkgs.nixlore.dev>
-In-Reply-To: <132498@nixpkgs.nixlore.dev>
-References: <132498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Stdenv setup test
+Date: Mon, 30 Aug 2021 01:23:25 +0000
+Message-ID: <132490.c907938815@nixpkgs.nixlore.dev>
+In-Reply-To: <132490@nixpkgs.nixlore.dev>
+References: <132490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132498
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132490#issuecomment-907938815
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is probably all the reviews this was going to get. I'm going to go ahead and merge those PRs to staging for now.
