@@ -1,43 +1,52 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] ncspot: 0.8.1 -> 0.8.2
-Date: Mon, 30 Aug 2021 10:44:59 +0000
-Message-ID: <136165.patch.081d39eee2a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] elvish: 0.16.1 -> 0.16.3
+Date: Mon, 30 Aug 2021 10:45:00 +0000
+Message-ID: <136165.patch.1d9b5a62e01f@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/081d39eee2a7a497069512857cc200384515cc5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/1d9b5a62e01fad75e5473aea3d86c506ba6c59ba
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hrkfdn/ncspot/releases/tag/v0.8.2
 ---
- pkgs/applications/audio/ncspot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/shells/elvish/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
-index a2209368518d..012315a7d723 100644
---- a/pkgs/applications/audio/ncspot/default.nix
-+++ b/pkgs/applications/audio/ncspot/default.nix
-@@ -14,16 +14,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "ncspot";
--  version = "0.8.1";
-+  version = "0.8.2";
+diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
+index 0916c9b25b59..961f765dd872 100644
+--- a/pkgs/shells/elvish/default.nix
++++ b/pkgs/shells/elvish/default.nix
+@@ -2,7 +2,7 @@
  
-   src = fetchFromGitHub {
-     owner = "hrkfdn";
-     repo = "ncspot";
+ buildGoModule rec {
+   pname = "elvish";
+-  version = "0.16.1";
++  version = "0.16.3";
+ 
+   excludedPackages = [ "website" ];
+ 
+@@ -12,10 +12,10 @@ buildGoModule rec {
+     owner = "elves";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "0sgnd6n8j8lygmb9qvv6i2ir28fdsrpmzlviz7d0gbx684qj0zkc";
-+    sha256 = "1rs1jy7zzfgqzr64ld8whn0wlw8n7rk1svxx0xfxm3ynmgc7sd68";
+-    sha256 = "sha256-i7RJiR1Mta2TrWBSUk0WM3InMV2cwbdlp3KHUdZgQ8I=";
++    sha256 = "1na2fswqp4rbgvlagz9nj3cmlxavlhi2gj6k6jpjq05mcbkxr3bd";
    };
  
--  cargoSha256 = "0piipqf5y5bczbwkaplv6niqh3rp2di1gn7wwpd0gaa2cw7ylbb1";
-+  cargoSha256 = "10g7gdi1iz751wa60vr4fs0cvfsgs3pfcp8pnywicl0vsdp25fmc";
+-  vendorSha256 = "sha256-5tZwGrp/L9L+pf/yp8zlbb0voe60+if+NNf8ua2MujI=";
++  vendorSha256 = "06rx09vs08d9arim53al73z22hb40xj2101kbvafz6wbyp6pqws1";
  
-   cargoBuildFlags = [ "--no-default-features" "--features" "${lib.concatStringsSep "," features}" ];
+   doCheck = false;
  
+@@ -29,7 +29,6 @@ buildGoModule rec {
+     homepage = "https://elv.sh/";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ vrthra AndersonTorres ];
+-    platforms = with platforms; linux ++ darwin;
+   };
+ 
+   passthru = {
