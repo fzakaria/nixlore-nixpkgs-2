@@ -1,27 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] New hook: sphinxHook to build documentation into different formats/outputs
-Date: Mon, 30 Aug 2021 23:13:50 +0000
-Message-ID: <136100.rc698868759@nixpkgs.nixlore.dev>
-In-Reply-To: <136100.rc698082771@nixpkgs.nixlore.dev>
-References: <136100@nixpkgs.nixlore.dev> <136100.rc698082771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qt3d: init module
+Date: Mon, 30 Aug 2021 23:14:42 +0000
+Message-ID: <136228.merged.1630365282@nixpkgs.nixlore.dev>
+In-Reply-To: <136228@nixpkgs.nixlore.dev>
+References: <136228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136100#discussion_r698868759
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136228
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -132,6 +132,21 @@ with pkgs;
-> [...]
-> +    let opts = {
-> +          name = "sphinx-hook";
-> +          deps = [
-> +            findutils
-> +            python3.pkgs.sphinx
-> +            texinfo
-> +            # This is necessary to generate pdf.
-> +            texlive.combined.scheme-full
-
-Yep. It also needs latexmk, cmap and tg-something (don't recall name of the package). I spent probably hour trying to cherry-pick right subset of packages, but eventually gave up and put schema-full.
+Merged into master as c54d1a6caac9e88ce9ca94b99ad4cbc4a386e594.
