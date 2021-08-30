@@ -1,13 +1,13 @@
-From: "binarin" <binarin@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Rabbitmq: add manager plugin option
-Date: Mon, 30 Aug 2021 07:59:16 +0000
-Message-ID: <136143.rc698276626@nixpkgs.nixlore.dev>
+Date: Mon, 30 Aug 2021 07:59:57 +0000
+Message-ID: <136143.rc698277110@nixpkgs.nixlore.dev>
 In-Reply-To: <136143.rc698246195@nixpkgs.nixlore.dev>
 References: <136143@nixpkgs.nixlore.dev> <136143.rc698246195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136143#discussion_r698276626
-X-GitHub-Login: binarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136143#discussion_r698277110
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -          [ ${concatStringsSep "," cfg.plugins} ].
 > +          [ ${concatStringsSep "," (cfg.plugins ++ optional cfg.managementPlugin.enable "rabbitmq_management")} ].
 
-`systemd.` part is probably a typo. You can change any piece configuration, like it happens with `services.rabbitmq.configItems` assignment nearby. If you add  the proposed `services.rabbitmq.plugins` assignment there, explicit list concatenation with `++` will be unnecessary.
+Ah sorry, I meant [`services.rabbitmq.plugins`](https://search.nixos.org/options?channel=21.05&show=services.rabbitmq.plugins&from=0&size=50&sort=relevance&type=packages&query=rabbitmq).
