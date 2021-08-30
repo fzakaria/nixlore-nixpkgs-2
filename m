@@ -1,17 +1,23 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.63.01?=
-Date: Mon, 30 Aug 2021 17:12:08 +0000
-Message-ID: <136205.r741878658@nixpkgs.nixlore.dev>
-In-Reply-To: <136205@nixpkgs.nixlore.dev>
-References: <136205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typer: 0.3.2 -> 0.4.0
+Date: Mon, 30 Aug 2021 17:13:46 +0000
+Message-ID: <136159.r741880086@nixpkgs.nixlore.dev>
+In-Reply-To: <136159@nixpkgs.nixlore.dev>
+References: <136159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136205#pullrequestreview-741878658
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136159#pullrequestreview-741880086
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Changes look good
+
+Builds
+
+some packages fail to builds, but it did not work at all before, so this state is an improvement
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
