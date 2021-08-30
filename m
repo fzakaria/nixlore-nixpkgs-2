@@ -1,37 +1,50 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] consul: 1.9.8 -> 1.9.9
-Date: Mon, 30 Aug 2021 17:58:14 +0000
-Message-ID: <136210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] consul: 1.9.8 -> 1.9.9
+Date: Mon, 30 Aug 2021 17:58:15 +0000
+Message-ID: <136210.patch.773661d5ea11@nixpkgs.nixlore.dev>
+In-Reply-To: <136210@nixpkgs.nixlore.dev>
+References: <136210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136210/commits/773661d5ea11a29f5d10498a7b72a837a75ce261
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - https://github.com/hashicorp/consul/releases/tag/v1.9.9
-
-###### Motivation for this change
-CVE release.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136210
-base-commit: c94065f916f3d5d40bc3a3a4fd9d15aac43af05e
+ pkgs/servers/consul/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+index e4ddc2ce0f0c..6ac7d5aa6cee 100644
+--- a/pkgs/servers/consul/default.nix
++++ b/pkgs/servers/consul/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "consul";
+-  version = "1.9.8";
++  version = "1.9.9";
+   rev = "v${version}";
+ 
+   # Note: Currently only release tags are supported, because they have the Consul UI
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     owner = "hashicorp";
+     repo = pname;
+     inherit rev;
+-    sha256 = "sha256-6XDukXNNdAvrKJRDNxabiaQRFBv4fFhhcielLSPP6SY=";
++    sha256 = "sha256-wzkbd5V04nbTn0gtGqv8LsZFZFaiM219p4Dt39jqlS4=";
+   };
+ 
+   passthru.tests.consul = nixosTests.consul;
+@@ -26,7 +26,7 @@ buildGoModule rec {
+   # has a split module structure in one repo
+   subPackages = ["." "connect/certgen"];
+ 
+-  vendorSha256 = "sha256-HtuWfTtooD4/SzDp6yzNMI2nryOgy2e+lgz8q3M3vfw=";
++  vendorSha256 = "sha256-eAv1Yo/hGw1ggUsn7+WjEDOUedm0P6bcesABOJd78Os=";
+ 
+   doCheck = false;
+ 
