@@ -1,36 +1,17 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "sestrella" <sestrella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jitsi-meet-electron: 2.8.10 -> 2.8.11
-Date: Mon, 30 Aug 2021 16:02:43 +0000
-Message-ID: <136197.patch.b2625700891a@nixpkgs.nixlore.dev>
-In-Reply-To: <136197@nixpkgs.nixlore.dev>
-References: <136197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neon: init at 2021-07-30
+Date: Mon, 30 Aug 2021 16:02:57 +0000
+Message-ID: <136130.c908466842@nixpkgs.nixlore.dev>
+In-Reply-To: <136130@nixpkgs.nixlore.dev>
+References: <136130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136197/commits/b2625700891a935f9a49e358aac48cc079d7ba5c
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136130#issuecomment-908466842
+X-GitHub-Login: sestrella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/jitsi-meet-electron/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Moving forward, It would be nice to let the script figure out the default branch by calling `GET /repos/{owner}/{repo}` first using the information provided by `--add "{owner}/{repo}"`, I'm going to open an issue in order to star a discussion.
 
-diff --git a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
-index 6a98df12583d..149be3686e85 100644
---- a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jitsi-meet-electron";
--  version = "2.8.10";
-+  version = "2.8.11";
- 
-   src = fetchurl {
-     url = "https://github.com/jitsi/jitsi-meet-electron/releases/download/v${version}/jitsi-meet-x86_64.AppImage";
--    sha256 = "sha256-k++vumbhcMl9i4s8f04zOUAfYlA1g477FjrGuEGSD1U=";
-+    sha256 = "sha256-DznbSwA1UISw3EkIfM5hGgmIToeXsH1b1HB7UOgDTKU=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
+https://docs.github.com/en/rest/reference/repos#get-a-repository--code-samples
