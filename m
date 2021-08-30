@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Foptcomp:_0.14.1_=E2=86=92_0?= =?utf-8?q?.14.3?=
-Date: Mon, 30 Aug 2021 10:54:38 +0000
-Message-ID: <136116.c908243626@nixpkgs.nixlore.dev>
-In-Reply-To: <136116@nixpkgs.nixlore.dev>
-References: <136116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipcalc: 0.41 -> 1.0.1
+Date: Mon, 30 Aug 2021 10:55:14 +0000
+Message-ID: <136157.rc698389090@nixpkgs.nixlore.dev>
+In-Reply-To: <136157.patch.d1f967c18d60@nixpkgs.nixlore.dev>
+References: <136157@nixpkgs.nixlore.dev> <136157.patch.d1f967c18d60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136116#issuecomment-908243626
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136157#discussion_r698389090
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build comby flow patdiff satysfi
+> diff --git a/pkgs/tools/networking/ipcalc/default.nix b/pkgs/tools/networking/ipcalc/default.nix
+> @@ -1,20 +1,38 @@
+> [...]
+> +  meta = with lib; {
+>      description = "Simple IP network calculator";
+> -    homepage = "http://jodies.de/ipcalc";
+> -    license = lib.licenses.gpl2Plus;
+> -    platforms = lib.platforms.all;
+> +    homepage = "https://gitlab.com/ipcalc/ipcalc";
+> +    license = licenses.gpl2Plus;
+> +    maintainers = with maintainers; [ ];
+
+this line could be dropped I guess
