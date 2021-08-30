@@ -1,36 +1,28 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_jenkins:_2.289.3_=E2=86=92_2.303.1?=
-Date: Mon, 30 Aug 2021 16:43:55 +0000
-Message-ID: <136202.patch.0dbb4d7bb2b1@nixpkgs.nixlore.dev>
-In-Reply-To: <136202@nixpkgs.nixlore.dev>
-References: <136202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typer: 0.3.2 -> 0.4.0
+Date: Mon, 30 Aug 2021 16:44:04 +0000
+Message-ID: <136159.c908501751@nixpkgs.nixlore.dev>
+In-Reply-To: <136159@nixpkgs.nixlore.dev>
+References: <136159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136202/commits/0dbb4d7bb2b1c219fa83fa426507966d7485f7a7
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136159#issuecomment-908501751
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index 4af5738d91b5..a7d9aeda000b 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jenkins";
--  version = "2.289.3";
-+  version = "2.303.1";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
--    sha256 = "11wb4kqy1hja2fgnqsr6p0khdyvinclprxz9z5m58czrsllzsvcr";
-+    sha256 = "0rf06axz1hxssg942w2g66avak30jy6rfdwxynhriqv3vrf17bja";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+this breaks `markdown-anki-decks`
+```
+builder for '/nix/store/0ak8p8d201w2k4ikib0wnp324712z4a4-markdown-anki-decks-1.0.0.drv' failed with exit code 1; last 10 log lines:
+  Removed build tracker: '/build/pip-req-tracker-57kxxp3r'
+  Finished creating a wheel...
+  Finished executing pipBuildPhase
+  installing
+  Executing pipInstallPhase
+  /build/markdown-anki-decks-1.0.0/dist /build/markdown-anki-decks-1.0.0
+  Processing ./markdown_anki_decks-1.0.0-py3-none-any.whl
+  Requirement already satisfied: python-frontmatter<2.0.0,>=1.0.0 in /nix/store/a4ah5a9r9z58y77rzd41aclqfdfqqg8v-python3.9-python-frontmatter-1.0.0/lib/python3.9/site-packages (from markdown-anki-decks==1.0.0) (1.0.0)
+  ERROR: Could not find a version that satisfies the requirement typer<0.4.0,>=0.3.2 (from markdown-anki-decks) (from versions: none)
+  ERROR: No matching distribution found for typer<0.4.0,>=0.3.2
+```
