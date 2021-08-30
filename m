@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pjjw" <pjjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librsvg: fix cross
-Date: Mon, 30 Aug 2021 21:06:53 +0000
-Message-ID: <136231.rc698808804@nixpkgs.nixlore.dev>
-In-Reply-To: <136231.patch.a8fa5769facd@nixpkgs.nixlore.dev>
-References: <136231@nixpkgs.nixlore.dev> <136231.patch.a8fa5769facd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oauth2l: init at 1.2.2
+Date: Mon, 30 Aug 2021 21:16:09 +0000
+Message-ID: <136199.rc698814194@nixpkgs.nixlore.dev>
+In-Reply-To: <136199.rc698659022@nixpkgs.nixlore.dev>
+References: <136199@nixpkgs.nixlore.dev> <136199.rc698659022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136231#discussion_r698808804
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136199#discussion_r698814194
+X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-> @@ -95,11 +106,13 @@ stdenv.mkDerivation rec {
-> [...]
->    '';
->  
-> -  # Merge gdkpixbuf and librsvg loaders
->    postInstall = ''
-> -    mv $GDK_PIXBUF/loaders.cache $GDK_PIXBUF/loaders.cache.tmp
-> -    cat ${gdk-pixbuf.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache $GDK_PIXBUF/loaders.cache.tmp > $GDK_PIXBUF/loaders.cache
-> -    rm $GDK_PIXBUF/loaders.cache.tmp
-> +    # Not generated when cross-compiling.
+> diff --git a/pkgs/tools/security/oauth2l/default.nix b/pkgs/tools/security/oauth2l/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, buildGoPackage, fetchFromGitHub, ... }:
+> +
+> +let version = "1.2.2"; in
+> +
+> +buildGoPackage {
 
-We rely on this ugly hack for `wrapGAppsHook`, without which SVG icons will not work in GTK (unless the cache is not generated globally by NixOS module, which is shady too IMO). But I guess it does not matter for using librsvg directly as a library/`rsvg-convert`.
+having some issue with the test environment, will circle back when i've figured it out.
