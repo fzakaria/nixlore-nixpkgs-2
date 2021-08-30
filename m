@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kero0" <kero0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Results of numpy `checkPhase` are ignored
-Date: Mon, 30 Aug 2021 21:45:14 +0000
-Message-ID: <136238.c908722502@nixpkgs.nixlore.dev>
-In-Reply-To: <136238@nixpkgs.nixlore.dev>
-References: <136238@nixpkgs.nixlore.dev>
+Subject: Re: Error building system when adding services.xserver.enable=true
+Date: Mon, 30 Aug 2021 21:45:45 +0000
+Message-ID: <136224.c908722878@nixpkgs.nixlore.dev>
+In-Reply-To: <136224@nixpkgs.nixlore.dev>
+References: <136224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136238#issuecomment-908722502
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136224#issuecomment-908722878
+X-GitHub-Login: kero0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shouldn't we do:
-```
-${python.interpreter} -c 'import sys; import numpy; sys.exit(numpy.test("fast", verbose=10))'
-```
-I'm under the assumption that `numpy.test` just returns one, but that value just gets dropped
+Here's a minimum version of my config where adding that line causes the same error: [configuration.nix](https://pastebin.com/bxbDePxR) and [hardware-configuration.nix](https://pastebin.com/Jvxu0NDD)
+
+I've removed everything else from my config so the error has to be happening somewhere here.
