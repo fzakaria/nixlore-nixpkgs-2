@@ -1,33 +1,23 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tcl.mkTclDerivation: fix cross
-Date: Mon, 30 Aug 2021 16:08:38 +0000
-Message-ID: <136198.patch.644a5b0dff54@nixpkgs.nixlore.dev>
-In-Reply-To: <136198@nixpkgs.nixlore.dev>
-References: <136198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipv6calc: 2.2.0 -> 3.2.0
+Date: Mon, 30 Aug 2021 16:09:49 +0000
+Message-ID: <136168.c908472886@nixpkgs.nixlore.dev>
+In-Reply-To: <136168@nixpkgs.nixlore.dev>
+References: <136168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136198/commits/644a5b0dff54be216ac8417ea9a8761d8b4b449e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136168#issuecomment-908472886
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/tcl/mk-tcl-derivation.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For some databases a license is [required](https://www.ip2location.com/database/ip2location). They provide free databases called  "IP2Location™ LITE". Those are licensed under CC-BY-SA, require a specific acknowledgment and have lower data accuracy than the licensed DBs. E.g., 
 
-diff --git a/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix b/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
-index 4f3ffe6f995f..f3d34f13c688 100644
---- a/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
-+++ b/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
-@@ -39,8 +39,8 @@ let
-     "addTclConfigureFlags" "checkPhase" "checkInputs" "doCheck"
-   ]) // {
- 
--    buildInputs = buildInputs ++ [ makeWrapper tcl.tclPackageHook ];
--    nativeBuildInputs = nativeBuildInputs ++ [ tcl ];
-+    buildInputs = buildInputs ++ [ tcl.tclPackageHook ];
-+    nativeBuildInputs = nativeBuildInputs ++ [ makeWrapper tcl ];
-     propagatedBuildInputs = propagatedBuildInputs ++ [ tcl ];
- 
-     TCLSH = "${getBin tcl}/bin/tclsh";
+```bash
+]$ ./bin/ip2location -d /home/fab/geo-location/IP2LOCATION-LITE-DB1.BIN -p 80.219.53.100 -e country_name
+"country_name"
+"Switzerland"
+```
+
+I don't think that we should ship those DBs and leave it up to the user to decide which one to use. From a `ipv6calc` point of view this is somehow an inconvenience as lookups are only backed by built-in data.
