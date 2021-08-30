@@ -1,41 +1,36 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "Mica Semrick" <mica@silentumbrella.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] buf: 0.51.1 -> 0.52.0
-Date: Mon, 30 Aug 2021 10:44:42 +0000
-Message-ID: <136165.patch.701cce0f8444@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] wlc: 1.11 -> 1.12
+Date: Mon, 30 Aug 2021 10:44:43 +0000
+Message-ID: <136165.patch.a8ee46597c6c@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/701cce0f84445fbe41d79a97b941338294c5dc4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/a8ee46597c6caa9eb1ba1703151eb390052bf083
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/buf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/wlc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/buf/default.nix b/pkgs/development/tools/buf/default.nix
-index f3271b0563df..8bc4aee935b9 100644
---- a/pkgs/development/tools/buf/default.nix
-+++ b/pkgs/development/tools/buf/default.nix
-@@ -9,15 +9,15 @@
+diff --git a/pkgs/tools/misc/wlc/default.nix b/pkgs/tools/misc/wlc/default.nix
+index 874e31ca6ef1..dd7c5f7942f8 100644
+--- a/pkgs/tools/misc/wlc/default.nix
++++ b/pkgs/tools/misc/wlc/default.nix
+@@ -6,11 +6,11 @@ with python3.pkgs;
  
- buildGoModule rec {
-   pname = "buf";
--  version = "0.51.1";
-+  version = "0.52.0";
+ buildPythonPackage rec {
+   pname = "wlc";
+-  version = "1.11";
++  version = "1.12";
  
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-iFSmanP+2PgmOXtubDdLfa+AIQSAWHFNpyB1IP6IF5I=";
-+    sha256 = "sha256-WFL+ztFR8kV6cRY1Ax2TheH+xpA58CLnW69jDpMhe3M=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256:0ysx250v2qycy1m3jj0wxmyf2f5n8fxf6br69vcbyq2cnqw609nx";
++    sha256 = "sha256:01c1qxq6dxvpn8rgpbqs4iw5daa0rmlgygb3xhhfj7xpqv1v84ir";
    };
--  vendorSha256 = "sha256-0rVHINb04GZlH6DSjMt/h7UdNtZJERAyO1S99rAxUyY=";
-+  vendorSha256 = "sha256-vbphThpEYDDm1iipcY0QXhKKuLSD87sAxiIUi7SfrAc=";
  
-   patches = [
-     # Skip a test that requires networking to be available to work.
+   propagatedBuildInputs = [
