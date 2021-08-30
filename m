@@ -1,37 +1,45 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: 2.68.3 -> 2.68.4
-Date: Mon, 30 Aug 2021 18:35:50 +0000
-Message-ID: <136217.patch.0074a8fb8f54@nixpkgs.nixlore.dev>
-In-Reply-To: <136217@nixpkgs.nixlore.dev>
-References: <136217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez: 5.60 -> 5.61
+Date: Mon, 30 Aug 2021 18:37:26 +0000
+Message-ID: <136218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136217/commits/0074a8fb8f54b1ae43ee5309b29d07af16b75e76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136218
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://gitlab.gnome.org/GNOME/glib/-/releases/2.68.4
----
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- http://www.bluez.org/release-of-bluez-5-61/
+- https://github.com/bluez/bluez/blob/5.61/ChangeLog
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 3c8fe4d569fa..edb37d2ddd32 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,11 +45,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.68.3";
-+  version = "2.68.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0f1iprj7v0b5wn9njj39dkl25g6filfs7i4ybk20jq821k1a7qg7";
-+    sha256 = "sha256-Yv0GHQinVJJhfmJac+LAXiWfgxrLuOH4ucgfI/eZOjs=";
-   };
- 
-   patches = optionals stdenv.isDarwin [
+###### Motivation for this change
+```
+ver 5.61:
+	Fix issue with A2DP while waiting for command response.
+	Fix issue with A2DP when SetConfiguration fails.
+	Fix issue with device removal handling.
+	Fix issue with storing discoverable setting.
+	Add support for Central Address Resolution characteristic.
+	Add support for admin policy plugin.
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136218
+base-commit: 47adaf1d8db880dbd04774641cbdc836c6a1624b
