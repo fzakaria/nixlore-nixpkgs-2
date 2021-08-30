@@ -1,40 +1,49 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epmd: provide default listenStream
-Date: Mon, 30 Aug 2021 11:52:49 +0000
-Message-ID: <136170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epmd: provide default
+Date: Mon, 30 Aug 2021 11:52:50 +0000
+Message-ID: <136170.patch.9019408f3ac3@nixpkgs.nixlore.dev>
+In-Reply-To: <136170@nixpkgs.nixlore.dev>
+References: <136170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136170/commits/9019408f3ac35bf1a8f5984f51cb4e6f9ef9fd7a
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-there should be a default port for the epmd socket.
-my previous PR adding an assertion was using a null default. In retrospect it's not a good solutions to not have a sane default.
-https://github.com/NixOS/nixpkgs/pull/135867
-
-@NixOS/beam this might be interesting.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136170
-base-commit: 3e25f7feaaf09c15167d0410999fc38da3872e6c
+ nixos/modules/services/networking/epmd.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/epmd.nix b/nixos/modules/services/networking/epmd.nix
+index 6fc8ed2aa0ef..3899d164f16a 100644
+--- a/nixos/modules/services/networking/epmd.nix
++++ b/nixos/modules/services/networking/epmd.nix
+@@ -28,7 +28,7 @@ in
+     listenStream = mkOption
+       {
+         type = types.str;
+-        default = null;
++        default = "[::]:4369";
+         description = ''
+           the listenStream used by the systemd socket.
+           see https://www.freedesktop.org/software/systemd/man/systemd.socket.html#ListenStream= for more informations.
+@@ -41,7 +41,7 @@ in
+   ###### implementation
+   config = mkIf cfg.enable {
+     assertions = [{
+-      assertion = cfg.listenStream == null -> config.networking.enableIPv6;
++      assertion = cfg.listenStream == "[::]:4369" -> config.networking.enableIPv6;
+       message = "epmd listens by default on ipv6, enable ipv6 or change config.services.epmd.listenStream";
+     }];
+     systemd.sockets.epmd = rec {
+@@ -49,7 +49,7 @@ in
+       wantedBy = [ "sockets.target" ];
+       before = wantedBy;
+       socketConfig = {
+-        ListenStream = if cfg.listenStream != null then cfg.listenStream else "[::]:4369";
++        ListenStream = cfg.listenStream;
+         Accept = "false";
+       };
+     };
