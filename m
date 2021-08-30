@@ -1,15 +1,18 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 6.0.0 -> 6.1.0
-Date: Mon, 30 Aug 2021 13:05:48 +0000
-Message-ID: <135877.c908325610@nixpkgs.nixlore.dev>
-In-Reply-To: <135877@nixpkgs.nixlore.dev>
-References: <135877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: 8.69.0.77 -> 8.75.0.140
+Date: Mon, 30 Aug 2021 13:19:38 +0000
+Message-ID: <135980.c908336991@nixpkgs.nixlore.dev>
+In-Reply-To: <135980@nixpkgs.nixlore.dev>
+References: <135980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135877#issuecomment-908325610
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135980#issuecomment-908336991
+X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thefloweringash knows more about the codesign situation. He implemented a custom utility for this IIRC. I think the build scripts are explicitly calling codesign, which isn't necessary pre-Big Sur AFAIK.
+I've got the following error while building this pull request with `nixpkgs-review`:
+```
+/nix/store/y6pf36raff5cz0cmg4php9xgqb1n4j80-skypeforlinux-8.75.0.140/bin/skypeforlinux: error while loading shared libraries: libxshmfence.so.1: cannot open shared object file: No such file or directory
+```
