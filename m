@@ -1,15 +1,17 @@
-From: "azazel75" <azazel75@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slimserver: Installation of third party plugin fails due to missing Zip module
-Date: Mon, 30 Aug 2021 10:56:48 +0000
-Message-ID: <136161.c908244714@nixpkgs.nixlore.dev>
-In-Reply-To: <136161@nixpkgs.nixlore.dev>
-References: <136161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
+Date: Mon, 30 Aug 2021 11:01:08 +0000
+Message-ID: <136095.c908246974@nixpkgs.nixlore.dev>
+In-Reply-To: <136095@nixpkgs.nixlore.dev>
+References: <136095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136161#issuecomment-908244714
-X-GitHub-Login: azazel75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#issuecomment-908246974
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switching to  unstable's package seems to solve the issue of the Zip module, now I'm trying to install another module "Custom Scan" and it fails with `Loading failed` on the interface...
+> force-push (amend) :: apply Darwin fix
+
+Please split the changes required to get `agg` building into a separate commit before `lite-xl`, i.e. `agg: enable build on darwin`.
