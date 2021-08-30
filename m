@@ -1,16 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't recompile xmonad.
-Date: Mon, 30 Aug 2021 17:28:26 +0000
-Message-ID: <133455.c908535655@nixpkgs.nixlore.dev>
-In-Reply-To: <133455@nixpkgs.nixlore.dev>
-References: <133455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: proper fix for Werror misdetection bug
+Date: Mon, 30 Aug 2021 17:28:42 +0000
+Message-ID: <133446.c908536294@nixpkgs.nixlore.dev>
+In-Reply-To: <133446@nixpkgs.nixlore.dev>
+References: <133446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133455#issuecomment-908535655
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133446#issuecomment-908536294
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your `NIX_PATH` is probably not set correctly then, but that's a separate issue.
-Can you try to add something like `( pkgs.haskellPackages.ghcWithPackages (ps: with ps; [ xmonad xmonad-contrib ]) )` to your `environment.systemPackages` list and see if that allows you to use "modMask + Q" (after rebuilding your config, and restarting your system)?
+Builds successfully on macos 10.15 & nixos x86_64, python 3.8 & 3.9
