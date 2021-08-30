@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroad: 0.0.25 -> 0.0.25b
-Date: Mon, 30 Aug 2021 18:47:18 +0000
-Message-ID: <136105.c908595212@nixpkgs.nixlore.dev>
-In-Reply-To: <136105@nixpkgs.nixlore.dev>
-References: <136105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neon: init at 2021-07-30
+Date: Mon, 30 Aug 2021 18:47:29 +0000
+Message-ID: <136130.c908595335@nixpkgs.nixlore.dev>
+In-Reply-To: <136130@nixpkgs.nixlore.dev>
+References: <136130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136105#issuecomment-908595212
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136130#issuecomment-908595335
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this builds for me and that at least the title screen works for me. Will play a game in a bit to see if everything is ok, but I don't expect much issues since 0.0.25 seemed to work fine (enough, had 2 multiplayer crashes, but probably not related to packaging).
-
-As for nvidia-texture-tools, that should probably be reported upstream so they can get rid of it or replace it with something else.
+it passes nixpkgs-review. Now we have to be careful for the next vimPlugins update round, if there is a vim-clap maintainer.
