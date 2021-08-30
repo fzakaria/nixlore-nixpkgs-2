@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: arithmetic fixes
-Date: Mon, 30 Aug 2021 01:25:40 +0000
-Message-ID: <130597.merged.1630286740@nixpkgs.nixlore.dev>
-In-Reply-To: <130597@nixpkgs.nixlore.dev>
-References: <130597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: remove combined command conditional
+Date: Mon, 30 Aug 2021 01:26:14 +0000
+Message-ID: <130606.merged.1630286774@nixpkgs.nixlore.dev>
+In-Reply-To: <130606@nixpkgs.nixlore.dev>
+References: <130606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130606
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2fa9facc49cd08870e01d1011cf5f8e9b931aed3.
+Merged into staging as 13049cd33e5e3a9356e98b9c562717a66045cfe3.
