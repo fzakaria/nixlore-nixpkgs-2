@@ -1,15 +1,15 @@
-From: "gbiscuolo" <gbiscuolo@users.noreply.github.com>
+From: "polykernel" <polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: failing upgrade from 22.0.0.11 to 22.1.0.1: Updates between multiple major versions and downgrades are unsupported
-Date: Mon, 30 Aug 2021 13:43:49 +0000
-Message-ID: <135544.closed.1630331029@nixpkgs.nixlore.dev>
-In-Reply-To: <135544@nixpkgs.nixlore.dev>
-References: <135544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: *attrByPath functions optimizations.
+Date: Mon, 30 Aug 2021 15:07:24 +0000
+Message-ID: <135494.c908421823@nixpkgs.nixlore.dev>
+In-Reply-To: <135494@nixpkgs.nixlore.dev>
+References: <135494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135544
-X-GitHub-Login: gbiscuolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135494#issuecomment-908421823
+X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+closing as this offers little to no benefit, further optimizations should be done at the evaluation/interpreter level. Micro-optimization at the nix level hinders readability, see https://github.com/NixOS/nixpkgs/pull/135840 for a discussion.
