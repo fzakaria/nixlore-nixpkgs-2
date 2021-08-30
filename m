@@ -1,15 +1,15 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tea: 0.7.0 -> 0.7.1
-Date: Mon, 30 Aug 2021 13:22:19 +0000
-Message-ID: <136160.c908339202@nixpkgs.nixlore.dev>
-In-Reply-To: <136160@nixpkgs.nixlore.dev>
-References: <136160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epmd: provide default listenStream
+Date: Mon, 30 Aug 2021 13:26:52 +0000
+Message-ID: <136170.c908342781@nixpkgs.nixlore.dev>
+In-Reply-To: <136170@nixpkgs.nixlore.dev>
+References: <136170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136160#issuecomment-908339202
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136170#issuecomment-908342781
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might want to add the email you have used to commit to GitHub. seems like GitHub wasn't able to associate the commit with your GitHub account. Don't think this is required, though.
+@DianaOlympos Thank you!
