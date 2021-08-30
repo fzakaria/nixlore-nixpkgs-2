@@ -1,32 +1,34 @@
-From: "luna-spirito" <luna-spirito@users.noreply.github.com>
+From: "elliot-u410" <elliot-u410@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
-Date: Mon, 30 Aug 2021 14:14:52 +0000
-Message-ID: <136101.rc698525452@nixpkgs.nixlore.dev>
-In-Reply-To: <136101.rc698355975@nixpkgs.nixlore.dev>
-References: <136101@nixpkgs.nixlore.dev> <136101.rc698355975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ansible-lint: 5.0.8 -> 5.1.2
+Date: Mon, 30 Aug 2021 14:17:19 +0000
+Message-ID: <136190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#discussion_r698525452
-X-GitHub-Login: luna-spirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136190
+X-GitHub-Login: elliot-u410
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/oni2/default.nix b/pkgs/applications/editors/oni2/default.nix
-> @@ -0,0 +1,273 @@
-> [...]
-> +    url =
-> +      "https://github.com/onivim/oni2/blob/master/Outrun-Labs-EULA-v1.1.md";
-> +    free = false;
-> +  };
-> +  version = "0.5.7";
-> +  rev = "v0.5.7";
-> +  sha256 = "NlN0Ntdwtx5XLjd1ltUzv/bjmJQR5eyRqtmicppP6YU=";
-> +  fetchDepsSha256 = "k7G6jPJfxCCSuSucPfiXljCVJhmjl/BxWMCEjv2tfhA=";
+###### Motivation for this change
 
-Rechecked with `nixpkgs-review` on latest revision of nixpkgs. I had no problems.
+###### Things done
 
-About execution of the binaries: I checked execution of them on my machines and in the GNOME VM, so this may be related to bugs in Oni2 itself. I would be truly grateful if you:
-- Checked for presence of `onivim2-crash.log` in your directory. Usually, Oni2 writes there in case of crash.
-- Attempted to run binaries in `nix-shell --pure -p`. Some environmental variables you currently have may cause crash. I know for sure that unsupported `LANG` causes silent crash, so I had to manually unset it through wrapper.
- - If binaries work fine in pure environment, can you please dump a censored version of your environment variables?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136190
+base-commit: d874a520155a73111f227744672254de0624aae5
