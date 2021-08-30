@@ -1,43 +1,17 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grilo: add patch for CVE-2021-39365
-Date: Mon, 30 Aug 2021 11:07:45 +0000
-Message-ID: <136167.patch.f4153fb02c10@nixpkgs.nixlore.dev>
-In-Reply-To: <136167@nixpkgs.nixlore.dev>
-References: <136167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linuxPackages.rtl*: parallel build
+Date: Mon, 30 Aug 2021 11:11:48 +0000
+Message-ID: <136162.r741531911@nixpkgs.nixlore.dev>
+In-Reply-To: <136162@nixpkgs.nixlore.dev>
+References: <136162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136167/commits/f4153fb02c10e63a6fbb501876f609c8a55f262d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136162#pullrequestreview-741531911
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/grilo/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/grilo/default.nix b/pkgs/development/libraries/grilo/default.nix
-index 1b8c46394da3..172ae39536e6 100644
---- a/pkgs/development/libraries/grilo/default.nix
-+++ b/pkgs/development/libraries/grilo/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, meson, ninja, pkg-config, gettext, vala, glib, liboauth, gtk3
-+{ lib, stdenv, fetchurl, fetchpatch, meson, ninja, pkg-config, gettext, vala, glib, liboauth, gtk3
- , gtk-doc, docbook_xsl, docbook_xml_dtd_43
- , libxml2, gnome, gobject-introspection, libsoup, totem-pl-parser }:
- 
-@@ -16,6 +16,14 @@ in stdenv.mkDerivation rec {
-     sha256 = "0ywjvh7xw4ql1q4fvl0q5n06n08pga1g1nc9l7c3x5214gr3fj6i";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-39365.patch";
-+      url = "https://gitlab.gnome.org/GNOME/grilo/-/commit/cd2472e506dafb1bb8ae510e34ad4797f63e263e.patch";
-+      sha256 = "1i1p21vlms43iawg4dl1dibnpsbnkx27kcfvllnx76q07bfrpwzm";
-+    })
-+  ];
-+
-   setupHook = ./setup-hook.sh;
- 
-   mesonFlags = [
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
