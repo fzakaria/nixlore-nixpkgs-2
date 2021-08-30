@@ -1,21 +1,19 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "dukc" <dukc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.24.0.4930-ab6e1a058 -> 1.24.1.4931-1a38e63c6
-Date: Mon, 30 Aug 2021 19:44:18 +0000
-Message-ID: <135882.r742006245@nixpkgs.nixlore.dev>
-In-Reply-To: <135882@nixpkgs.nixlore.dev>
-References: <135882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] D compiler update
+Date: Mon, 30 Aug 2021 21:25:57 +0000
+Message-ID: <135905.c908710141@nixpkgs.nixlore.dev>
+In-Reply-To: <135905@nixpkgs.nixlore.dev>
+References: <135905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135882#pullrequestreview-742006245
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135905#issuecomment-908710141
+X-GitHub-Login: dukc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `dmd` failed with [snip]
 
-:+1:
+Ouch. Looks like something platform-specific, as it does not fail for me, and I don't have a Mac. Highly likely it's some DMD regression relating to exception or fibers, as they're what the failing test is handling.
 
-Thanks!
-
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+Can you build 2.097.2 manually and compile/run that test file directly?
