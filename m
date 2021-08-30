@@ -1,29 +1,61 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] elk7: 7.5.1 -> 7.10.2
-Date: Mon, 30 Aug 2021 10:26:18 +0000
-Message-ID: <136137.rc698372458@nixpkgs.nixlore.dev>
-In-Reply-To: <136137.patch.a453405e2a7a@nixpkgs.nixlore.dev>
-References: <136137@nixpkgs.nixlore.dev> <136137.patch.a453405e2a7a@nixpkgs.nixlore.dev>
+Subject: Slimserver: Installation of third party plugin fails due to missing Zip module
+Date: Mon, 30 Aug 2021 10:26:32 +0000
+Message-ID: <136161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136137#discussion_r698372458
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136161
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/elasticsearch/7.x.nix b/pkgs/servers/search/elasticsearch/7.x.nix
-> @@ -17,12 +20,12 @@ let
-> [...]
-> -      x86_64-darwin = "1ia3byir3i5qaarmcaysrg3dhnxjmxnf0m0kzyf61g9aiy87gb7q";
-> +      x86_64-linux = "sha256-O3rjtvXyJI+kRBqiz2U2OMkCIQj4E+AIHaE8N4o14R4=";
-> +      x86_64-darwin = "sha256-AwuY2yMxf+v7U5/KD3Cf+Hv6ijjySEyj6pzF3RCsg24=";
->      }
->      else {
-> -      x86_64-linux  = "005i7d7ag10qkn7bkx7md50iihvcvc84hay2j94wvsm7yghhbmi3";
-> -      x86_64-darwin = "01f81720rbzdqc0g1xymhz2lflldfbnb0rh7mpki99pss28vj9sh";
-> +      x86_64-linux = "005i7d7ag10qkn7bkx7md50iihvcvc84hay2j94wvsm7yghhbmi3";
-
-```suggestion
-      x86_64-linux = "sha256-cJrdkFIFgAI6wfQh34Z8yFuLrOCOKzgOsWZhU3S/3NQ=";
+### Describe the bug
+When I try to install and activate some third party plugins from Slimserver UI's "plugin" settings page the system correctly asks me if I want to restart the server immediately. If I choose "yes" the service restarts but the wanted plugin is not  on the list of those activated.
+Looking into the logs of the service I found out this line:
 ```
+[21-08-30 11:57:16.1597] Slim::Utils::PluginDownloader::extract (102) error loading Archive::Zip Can't locate Archive/Zip.pm in @INC (you may need to install the Archive::Zip module) ....
+```
+
+... which is emitted during (re)startup. I think that this maybe this module is missing from the service closure?
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install the `slimserver` service;
+2. From the service web UI click on `settings` link on the lower right;
+3. On the new opened web page go to the `plugin` tab;
+4. Check the following third party plugins `Band's Campout`;
+5. Click on to `apply` and `restart now`;
+6. After a few seconds refresh the page and verify the activation of the selected plugin;
+
+### Expected behavior
+To find the plugin active and ready to use after point 6.
+
+### Additional context
+I'm using the 21.05 package and NixOS module.
+
+### Notify maintainers
+@phile314 
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.12, NixOS, 21.05pre-git (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.2734.74d017edb67, unstable-21.11pre312125.21c937f8cb1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+attribute:
+  - slimserver
+module:
+  - "./nixos/modules/services/audio/slimserver.nix"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/136161
