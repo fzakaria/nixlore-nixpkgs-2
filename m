@@ -1,15 +1,36 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipcalc: 0.41 -> 1.0.1
-Date: Mon, 30 Aug 2021 17:09:36 +0000
-Message-ID: <136157.merged.1630343376@nixpkgs.nixlore.dev>
-In-Reply-To: <136157@nixpkgs.nixlore.dev>
-References: <136157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typer: 0.3.2 -> 0.4.0
+Date: Mon, 30 Aug 2021 17:10:46 +0000
+Message-ID: <136159.c908522329@nixpkgs.nixlore.dev>
+In-Reply-To: <136159@nixpkgs.nixlore.dev>
+References: <136159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136157
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136159#issuecomment-908522329
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d24e724084e69ea4b2bb8b283a97d4d6076778db.
+Result of `nixpkgs-review pr 136159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages failed to build:
+
+- markdown-anki-decks
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.textacy
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+
+  8 packages built:
+
+- python38Packages.authcaptureproxy
+- python38Packages.pathy
+- python38Packages.teslajsonpy
+- python38Packages.typer
+- python39Packages.authcaptureproxy
+- python39Packages.pathy
+- python39Packages.teslajsonpy
+- python39Packages.typer
