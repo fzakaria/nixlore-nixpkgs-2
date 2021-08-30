@@ -1,41 +1,32 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "luna-spirito" <luna-spirito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.system76-acpi: 1.0.1 -> 1.0.2
-Date: Mon, 30 Aug 2021 14:07:24 +0000
-Message-ID: <136189.patch.4c77119b05a1@nixpkgs.nixlore.dev>
-In-Reply-To: <136189@nixpkgs.nixlore.dev>
-References: <136189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
+Date: Mon, 30 Aug 2021 14:14:52 +0000
+Message-ID: <136101.rc698525452@nixpkgs.nixlore.dev>
+In-Reply-To: <136101.rc698355975@nixpkgs.nixlore.dev>
+References: <136101@nixpkgs.nixlore.dev> <136101.rc698355975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136189/commits/4c77119b05a1840c8ad99ef819753e960691c325
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#discussion_r698525452
+X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/system76-acpi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/oni2/default.nix b/pkgs/applications/editors/oni2/default.nix
+> @@ -0,0 +1,273 @@
+> [...]
+> +    url =
+> +      "https://github.com/onivim/oni2/blob/master/Outrun-Labs-EULA-v1.1.md";
+> +    free = false;
+> +  };
+> +  version = "0.5.7";
+> +  rev = "v0.5.7";
+> +  sha256 = "NlN0Ntdwtx5XLjd1ltUzv/bjmJQR5eyRqtmicppP6YU=";
+> +  fetchDepsSha256 = "k7G6jPJfxCCSuSucPfiXljCVJhmjl/BxWMCEjv2tfhA=";
 
-diff --git a/pkgs/os-specific/linux/system76-acpi/default.nix b/pkgs/os-specific/linux/system76-acpi/default.nix
-index f642fad69787..b384cf639487 100644
---- a/pkgs/os-specific/linux/system76-acpi/default.nix
-+++ b/pkgs/os-specific/linux/system76-acpi/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, kernel }:
- let
--  version = "1.0.1";
--  sha256 = "0jmm9h607f7k20yassm6af9mh5l00yih5248wwv4i05bd68yw3p5";
-+  version = "1.0.2";
-+  sha256 = "1i7zjn5cdv9h00fgjg46b8yrz4d3dqvfr25g3f13967ycy58m48h";
- in
- stdenv.mkDerivation {
-   name = "system76-acpi-module-${version}-${kernel.version}";
-@@ -33,7 +33,7 @@ stdenv.mkDerivation {
-     maintainers = [ maintainers.khumba ];
-     license = [ licenses.gpl2Only ];
-     platforms = [ "i686-linux" "x86_64-linux" ];
--    broken = versionOlder kernel.version "4.14";
-+    broken = kernel.kernelOlder "5.2";
-     description = "System76 ACPI Driver (DKMS)";
-     homepage = "https://github.com/pop-os/system76-acpi-dkms";
-     longDescription = ''
+Rechecked with `nixpkgs-review` on latest revision of nixpkgs. I had no problems.
+
+About execution of the binaries: I checked execution of them on my machines and in the GNOME VM, so this may be related to bugs in Oni2 itself. I would be truly grateful if you:
+- Checked for presence of `onivim2-crash.log` in your directory. Usually, Oni2 writes there in case of crash.
+- Attempted to run binaries in `nix-shell --pure -p`. Some environmental variables you currently have may cause crash. I know for sure that unsupported `LANG` causes silent crash, so I had to manually unset it through wrapper.
+ - If binaries work fine in pure environment, can you please dump a censored version of your environment variables?
