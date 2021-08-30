@@ -1,76 +1,84 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.typer: 0.3.2 -> 0.4.0
-Date: Mon, 30 Aug 2021 12:14:26 +0000
-Message-ID: <136159.c908292202@nixpkgs.nixlore.dev>
-In-Reply-To: <136159@nixpkgs.nixlore.dev>
-References: <136159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbredir: 0.10.0 -> 0.11.0
+Date: Mon, 30 Aug 2021 12:17:12 +0000
+Message-ID: <136144.c908294134@nixpkgs.nixlore.dev>
+In-Reply-To: <136144@nixpkgs.nixlore.dev>
+References: <136144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136159#issuecomment-908292202
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136144#issuecomment-908294134
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136159` at 3c190ee2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 136144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages marked as broken and skipped:
+  4 packages marked as broken and skipped:
 
-- python38Packages.spacy
-- python38Packages.spacy-transformers
-- python38Packages.textacy
-- python39Packages.spacy
-- python39Packages.spacy-transformers
-- python39Packages.textacy
+- aqemu
+- linuxPackages-libre.virtualbox
+- linuxPackages_latest-libre.virtualbox
+- multibootusb
 
-  1 package failed to build:
+  59 packages built:
 
-- markdown-anki-decks <https://gist.github.com/1e63936b3dc1bd2c15a829aaa7c0acc6>
-
-  1 package skipped due to time constraints:
-
-- python39Packages.teslajsonpy
-
-  7 packages built successfully:
-
-- python38Packages.authcaptureproxy
-- python38Packages.pathy
-- python38Packages.teslajsonpy
-- python38Packages.typer
-- python39Packages.authcaptureproxy
-- python39Packages.pathy
-- python39Packages.typer
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 136159` at 3c190ee2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages failed to build:
-
-- python38Packages.spacy <https://gist.github.com/df7d1a6c60ca4f2fa30456b50bc53a07>
-- python38Packages.textacy <https://gist.github.com/badd82303eadb5027c324a46f3781aca>
-- python39Packages.spacy <https://gist.github.com/7175bb2dc0c97f2f8455298c5569afd5>
-- python39Packages.spacy-transformers <https://gist.github.com/a884403e691eef8bd3b731cbccb75f8c>
-- python39Packages.textacy <https://gist.github.com/81c44cd9da7ea4266a32e3465cb685ce>
-
-  2 packages skipped due to time constraints:
-
-- python38Packages.spacy-transformers
-- python39Packages.teslajsonpy
-
-  8 packages built successfully:
-
-- markdown-anki-decks
-- python38Packages.authcaptureproxy
-- python38Packages.pathy
-- python38Packages.teslajsonpy
-- python38Packages.typer
-- python39Packages.authcaptureproxy
-- python39Packages.pathy
-- python39Packages.typer
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- alpine-make-vm-image
+- cloud-init
+- cloud-utils
+- collectd
+- collectd-data
+- cot (python39Packages.cot)
+- diffoscope
+- gnome.gnome-boxes
+- kvm (qemu_kvm)
+- libguestfs
+- libguestfs-with-appliance
+- libvmi
+- lima
+- linuxPackages.virtualbox
+- linuxPackages_4_14.virtualbox
+- linuxPackages_4_14_hardened.virtualbox
+- linuxPackages_4_19.virtualbox
+- linuxPackages_4_19_hardened.virtualbox
+- linuxPackages_4_4.virtualbox
+- linuxPackages_4_9.virtualbox
+- linuxPackages_hardened.virtualbox (linuxPackages_5_10_hardened.virtualbox)
+- linuxPackages_5_13.virtualbox
+- linuxPackages_5_4.virtualbox
+- linuxPackages_5_4_hardened.virtualbox
+- linuxPackages_lqx.virtualbox
+- linuxPackages_testing_bcachefs.virtualbox
+- linuxPackages_xanmod.virtualbox
+- linuxPackages_zen.virtualbox
+- ocamlPackages.mirage-bootvar-xen
+- ocamlPackages.mirage-net-xen
+- ocamlPackages.mirage-xen
+- ocamlPackages.netchannel
+- ocamlPackages.ocaml-freestanding
+- open-watcom-bin
+- out-of-tree
+- python38Packages.cot
+- python38Packages.guestfs
+- python39Packages.guestfs
+- qemu
+- qemu-utils
+- qemu_full
+- qemu_xen (qemu_xen_4_10)
+- qemu_xen-light (qemu_xen_4_10-light)
+- qtemu
+- qubes-core-vchan-xen
+- remmina
+- solo5
+- spice-gtk (spice_gtk)
+- usbredir
+- vagrant
+- virtmanager (virt-manager)
+- virtmanager-qt (virt-manager-qt)
+- virtviewer (virt-viewer)
+- virtualbox
+- virtualboxHardened
+- virtualboxHeadless
+- virtualboxWithExtpack
+- xen
+- xen-slim
