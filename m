@@ -1,48 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "urlordjames" <urlordjames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] libdeltachat: 1.56.0 -> 1.59.0
-Date: Mon, 30 Aug 2021 10:44:48 +0000
-Message-ID: <136165.patch.50968f23415a@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] drogon: 1.7.1 -> 1.7.2
+Date: Mon, 30 Aug 2021 10:44:49 +0000
+Message-ID: <136165.patch.cd0fa6156f48@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/50968f23415a656a127502a55aaa732ed585f99a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/cd0fa6156f486c583988d334202946ffa4b9ebe8
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/deltachat/deltachat-core-rust/blob/1.59.0/CHANGELOG.md
 ---
- pkgs/development/libraries/libdeltachat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/drogon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
-index 6a0a6ae5c874..c61636bfb95f 100644
---- a/pkgs/development/libraries/libdeltachat/default.nix
-+++ b/pkgs/development/libraries/libdeltachat/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/libraries/drogon/default.nix b/pkgs/development/libraries/drogon/default.nix
+index 2b418ee4c6a9..f669d663379e 100644
+--- a/pkgs/development/libraries/drogon/default.nix
++++ b/pkgs/development/libraries/drogon/default.nix
+@@ -9,13 +9,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libdeltachat";
--  version = "1.56.0";
-+  version = "1.59.0";
+   pname = "drogon";
+-  version = "1.7.1";
++  version = "1.7.2";
  
    src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-core-rust";
-     rev = version;
--    sha256 = "sha256-ZyVEI6q+GzHLEFH01TxS7NqwT7zqVgg0vduyf/fibB8=";
-+    sha256 = "1lwck5gb2kys7wxg08q3pnb8cqhzwwqy6nxcf2yc030gmnwm4sya";
+     owner = "drogonframework";
+     repo = "drogon";
+     rev = "v${version}";
+-    sha256 = "0rhwbz3m5x3vy5zllfs8r347wqprg29pff5q7i53f25bh8y0n49i";
++    sha256 = "0g2fm8xb2gi7qaib6mxvg6k6y4g2d0a2jg4k5qvsjbd0n7j8746j";
+     fetchSubmodules = true;
    };
  
-   patches = [
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    sha256 = "0pb1rcv45xa95ziqap94yy52fy02vh401iqsgi18nm1j6iyyngc8";
-+    sha256 = "13zzc8c50cy6fknrxzw5gf6rcclsn5bcb2bi3z9mmzsl29ga32gx";
-   };
- 
-   nativeBuildInputs = [
