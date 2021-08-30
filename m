@@ -1,40 +1,30 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.fastly: 0.16.1 -> 0.34.0
-Date: Mon, 30 Aug 2021 09:48:34 +0000
-Message-ID: <136158.patch.83a82dbb2298@nixpkgs.nixlore.dev>
-In-Reply-To: <136158@nixpkgs.nixlore.dev>
-References: <136158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
+Date: Mon, 30 Aug 2021 09:49:41 +0000
+Message-ID: <136101.c908203851@nixpkgs.nixlore.dev>
+In-Reply-To: <136101@nixpkgs.nixlore.dev>
+References: <136101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136158/commits/83a82dbb2298b271fb42891726d97c3a51889d1f
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#issuecomment-908203851
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/terraform-providers/providers.json         | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3071bba71f60..eefc5f1a6272 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -332,11 +332,13 @@
-     "version": "2.1.0"
-   },
-   "fastly": {
--    "owner": "terraform-providers",
-+    "owner": "fastly",
-+    "provider-source-address": "registry.terraform.io/fastly/fastly",
-     "repo": "terraform-provider-fastly",
--    "rev": "v0.16.1",
--    "sha256": "1pjrcw03a86xgkzcx778f7kk79svv8csy05b7qi0m5x77zy4pws7",
--    "version": "0.16.1"
-+    "rev": "v0.34.0",
-+    "sha256": "1za00gzmyxr6wfzzq92m3spi9563pbpjwj24sm95kj34l6mfwpyx",
-+    "vendorSha256": null,
-+    "version": "0.34.0"
-   },
-   "flexibleengine": {
-     "owner": "terraform-providers",
+Still failing for me,
+```
+error: builder for '/nix/store/03xiy4f1115anvcinx6xfqqj0k3sc82x-oni2-fetch-deps.drv' failed with exit code 1;
+       last 10 log lines:
+       >                                                 source: archive:https://registry.npmjs.org/@esy-ocaml/substs/-/substs-0.0.1.tgz#sha1:59ebdbbaedcda123fc7ed8fb2b302b7d819e9a46
+       >                                                 error: error: error running curl: 'curl' '--silent' '--connect-timeout' '60' '--retry' '3' '--retry-delay' '5' '--fail' '--location' 'https://registry.npmjs.org/@esy-ocaml/substs/-/substs-0.0.1.tgz' '--output' '/build/_esy/release/tmp/esy-1dc69d/archive' '--write-out' '\n%{http_code}':
+       >                                                        code: 0
+       >                                                        stderr:
+       >
+       >                                                          fetching dist: archive:https://registry.npmjs.org/@esy-ocaml/substs/-/substs-0.0.1.tgz#sha1:59ebdbbaedcda123fc7ed8fb2b302b7d819e9a46
+       > error: installation error
+       >   fetching @esy-ocaml/substs@0.0.1
+       > esy: exiting due to errors above
+       > builder for '/nix/store/03xiy4f1115anvcinx6xfqqj0k3sc82x-oni2-fetch-deps.drv' failed with exit code 1
+       For full logs, run 'nix log /nix/store/03xiy4f1115anvcinx6xfqqj0k3sc82x-oni2-fetch-deps.drv'.
+error: 1 dependencies of derivation '/nix/store/iijrvcb1lfj9kxixdchs18r33ap2vsn6-oni2-0.5.7.drv' failed to build
