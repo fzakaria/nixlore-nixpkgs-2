@@ -1,88 +1,39 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.cli-helpers: 2.1.0 -> 2.2.0
-Date: Mon, 30 Aug 2021 07:38:01 +0000
-Message-ID: <136148.patch.fdb3b7567b9c@nixpkgs.nixlore.dev>
-In-Reply-To: <136148@nixpkgs.nixlore.dev>
-References: <136148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fritzing: 0.9.6 -> unstable-2021-09-22
+Date: Mon, 30 Aug 2021 07:38:05 +0000
+Message-ID: <136142.c908109092@nixpkgs.nixlore.dev>
+In-Reply-To: <136142@nixpkgs.nixlore.dev>
+References: <136142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136148/commits/fdb3b7567b9c97a0654b87494a77d888477d3128
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136142#issuecomment-908109092
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dbcli/cli_helpers/raw/v2.2.0/CHANGELOG
----
- .../python-modules/cli-helpers/default.nix    | 37 ++++++++++---------
- 1 file changed, 19 insertions(+), 18 deletions(-)
+Result of `nixpkgs-review pr 136142` at 11f069a9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/cli-helpers/default.nix b/pkgs/development/python-modules/cli-helpers/default.nix
-index 1dc04d707882..f1e8f8286dd8 100644
---- a/pkgs/development/python-modules/cli-helpers/default.nix
-+++ b/pkgs/development/python-modules/cli-helpers/default.nix
-@@ -1,37 +1,37 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27
--, backports_csv
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
- , configobj
- , mock
--, pytest
-+, pytestCheckHook
- , tabulate
--, terminaltables
- , wcwidth
- }:
- 
- buildPythonPackage rec {
-   pname = "cli_helpers";
--  version = "2.1.0";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "dd6f164310f7d86fa3da1f82043a9c784e44a02ad49be932a80624261e56979b";
-+  version = "2.2.0";
-+
-+  # PyPi only carries py3 wheel
-+  src = fetchFromGitHub {
-+    owner = "dbcli";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "19npq8snc3ycbjapqdjp7274rcj9rszf1c7iyp346rclb6w6ay6j";
-   };
- 
-   propagatedBuildInputs = [
-     configobj
--    terminaltables
-     tabulate
-     wcwidth
--  ] ++ (lib.optionals isPy27 [ backports_csv ]);
-+  ];
- 
--  # namespace collision between backport.csv and backports.configparser
--  doCheck = !isPy27;
-+  disabled = pythonOlder "3.6";
- 
--  checkInputs = [ pytest mock ];
-+  checkInputs = [ pytestCheckHook mock ];
- 
--  checkPhase = ''
--    py.test
--  '';
-+  pythonImportsCheck = [ "cli_helpers" ];
- 
-   meta = with lib; {
-     description = "Python helpers for common CLI tasks";
-@@ -56,7 +56,8 @@ buildPythonPackage rec {
-       Read the documentation at http://cli-helpers.rtfd.io
-     '';
-     homepage = "https://cli-helpers.readthedocs.io/en/stable/";
--    license = licenses.bsd3 ;
-+    license = licenses.bsd3;
-+    changelog = "https://github.com/dbcli/cli_helpers/raw/v${version}/CHANGELOG";
-     maintainers = [ maintainers.kalbasit ];
-   };
- }
+  1 package built successfully:
+
+- fritzing
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/science/electronics/fritzing/default.nix:85:5:
+```
+   |
+85 |     license = with licenses; [ gpl3 cc-by-sa-30 ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 136142` at 11f069a9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- fritzing
