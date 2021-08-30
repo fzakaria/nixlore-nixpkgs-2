@@ -1,38 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] joker: 0.17.1 -> 0.17.2
-Date: Mon, 30 Aug 2021 10:44:41 +0000
-Message-ID: <136165.patch.1ecaf6d1619f@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] buf: 0.51.1 -> 0.52.0
+Date: Mon, 30 Aug 2021 10:44:42 +0000
+Message-ID: <136165.patch.701cce0f8444@nixpkgs.nixlore.dev>
 In-Reply-To: <136165@nixpkgs.nixlore.dev>
 References: <136165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/1ecaf6d1619fb14be3c630c12328a383507ad50b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136165/commits/701cce0f84445fbe41d79a97b941338294c5dc4f
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/joker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/buf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
-index 8a2130050bfa..652e828eb5f4 100644
---- a/pkgs/development/interpreters/joker/default.nix
-+++ b/pkgs/development/interpreters/joker/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/tools/buf/default.nix b/pkgs/development/tools/buf/default.nix
+index f3271b0563df..8bc4aee935b9 100644
+--- a/pkgs/development/tools/buf/default.nix
++++ b/pkgs/development/tools/buf/default.nix
+@@ -9,15 +9,15 @@
  
  buildGoModule rec {
-   pname = "joker";
--  version = "0.17.1";
-+  version = "0.17.2";
+   pname = "buf";
+-  version = "0.51.1";
++  version = "0.52.0";
  
    src = fetchFromGitHub {
+     owner = "bufbuild";
+     repo = pname;
      rev = "v${version}";
-     owner = "candid82";
-     repo = "joker";
--    sha256 = "sha256-3OimYXcQ3KPav44sClbC60220/YK4Jhq+l5UfRFYoJI=";
-+    sha256 = "sha256-rboyRancRTyrSY+13Blrz7OsIzclDS4X4hkHGD6cpyk=";
+-    sha256 = "sha256-iFSmanP+2PgmOXtubDdLfa+AIQSAWHFNpyB1IP6IF5I=";
++    sha256 = "sha256-WFL+ztFR8kV6cRY1Ax2TheH+xpA58CLnW69jDpMhe3M=";
    };
+-  vendorSha256 = "sha256-0rVHINb04GZlH6DSjMt/h7UdNtZJERAyO1S99rAxUyY=";
++  vendorSha256 = "sha256-vbphThpEYDDm1iipcY0QXhKKuLSD87sAxiIUi7SfrAc=";
  
-   vendorSha256 = "sha256-AYoespfzFLP/jIIxbw5K653wc7sSfLY8K7di8GZ64wA=";
+   patches = [
+     # Skip a test that requires networking to be available to work.
