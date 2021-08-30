@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] listadmin: init at 2.73
-Date: Mon, 30 Aug 2021 12:42:47 +0000
-Message-ID: <134534.merged.1630327367@nixpkgs.nixlore.dev>
-In-Reply-To: <134534@nixpkgs.nixlore.dev>
-References: <134534@nixpkgs.nixlore.dev>
+Subject: Re: omegaconf out of date 1.4.1 <= 2.1
+Date: Mon, 30 Aug 2021 18:21:39 +0000
+Message-ID: <134552.closed.1630347699@nixpkgs.nixlore.dev>
+In-Reply-To: <134552@nixpkgs.nixlore.dev>
+References: <134552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134534
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134552
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as c94065f916f3d5d40bc3a3a4fd9d15aac43af05e.
+Closed.
