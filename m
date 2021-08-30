@@ -1,36 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.typer: 0.3.2 -> 0.4.0
-Date: Mon, 30 Aug 2021 17:10:46 +0000
-Message-ID: <136159.c908522329@nixpkgs.nixlore.dev>
-In-Reply-To: <136159@nixpkgs.nixlore.dev>
-References: <136159@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.63.01?=
+Date: Mon, 30 Aug 2021 17:12:08 +0000
+Message-ID: <136205.r741878658@nixpkgs.nixlore.dev>
+In-Reply-To: <136205@nixpkgs.nixlore.dev>
+References: <136205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136159#issuecomment-908522329
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136205#pullrequestreview-741878658
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  7 packages failed to build:
-
-- markdown-anki-decks
-- python38Packages.spacy
-- python38Packages.spacy-transformers
-- python38Packages.textacy
-- python39Packages.spacy
-- python39Packages.spacy-transformers
-- python39Packages.textacy
-
-  8 packages built:
-
-- python38Packages.authcaptureproxy
-- python38Packages.pathy
-- python38Packages.teslajsonpy
-- python38Packages.typer
-- python39Packages.authcaptureproxy
-- python39Packages.pathy
-- python39Packages.teslajsonpy
-- python39Packages.typer
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
