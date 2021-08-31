@@ -1,61 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-media-driver: enable x11 only on linux, split dev output, move meta to the file end
-Date: Tue, 31 Aug 2021 15:51:28 +0000
-Message-ID: <136307.patch.c0b250259c08@nixpkgs.nixlore.dev>
-In-Reply-To: <136307@nixpkgs.nixlore.dev>
-References: <136307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 2.1.0 -> unstable-2021-08-30
+Date: Tue, 31 Aug 2021 16:01:42 +0000
+Message-ID: <136299.rc699468346@nixpkgs.nixlore.dev>
+In-Reply-To: <136299.patch.19ea42a1f6dc@nixpkgs.nixlore.dev>
+References: <136299@nixpkgs.nixlore.dev> <136299.patch.19ea42a1f6dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136307/commits/c0b250259c084f4e1f33b44eefb33b28d30a693d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136299#discussion_r699468346
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/intel-media-driver/default.nix       | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -210,13 +210,14 @@ in {
+> [...]
+>      # check the release notes for compatible kernels
+> -    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.14";
+> +    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.15";
+>      latestCompatibleLinuxPackages = linuxPackages_5_13;
+>  
+>      # this package should point to a version / git revision compatible with the latest kernel release
+> -    version = "2.1.0";
+> +    version = "unstable-2021-08-30";
 
-diff --git a/pkgs/development/libraries/intel-media-driver/default.nix b/pkgs/development/libraries/intel-media-driver/default.nix
-index b8f4d592b627..44ef637c9858 100644
---- a/pkgs/development/libraries/intel-media-driver/default.nix
-+++ b/pkgs/development/libraries/intel-media-driver/default.nix
-@@ -1,13 +1,15 @@
- { lib, stdenv, fetchFromGitHub
- , cmake, pkg-config
- , libva, libpciaccess, intel-gmmlib
--, enableX11 ? true, libX11
-+, enableX11 ? stdenv.isLinux, libX11
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "intel-media-driver";
-   version = "21.3.2";
- 
-+  outputs = [ "out" "dev" ];
-+
-   src = fetchFromGitHub {
-     owner  = "intel";
-     repo   = "media-driver";
-@@ -27,6 +29,11 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libva libpciaccess intel-gmmlib ]
-     ++ lib.optional enableX11 libX11;
- 
-+  postFixup = lib.optionalString enableX11 ''
-+    patchelf --set-rpath "$(patchelf --print-rpath $out/lib/dri/iHD_drv_video.so):${lib.makeLibraryPath [ libX11 ]}" \
-+      $out/lib/dri/iHD_drv_video.so
-+  '';
-+
-   meta = with lib; {
-     description = "Intel Media Driver for VAAPI — Broadwell+ iGPUs";
-     longDescription = ''
-@@ -40,9 +47,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ primeos jfrankenau ];
-   };
--
--  postFixup = lib.optionalString enableX11 ''
--    patchelf --set-rpath "$(patchelf --print-rpath $out/lib/dri/iHD_drv_video.so):${lib.makeLibraryPath [ libX11  ]}" \
--      $out/lib/dri/iHD_drv_video.so
--  '';
- }
+Personally I'd use
+```suggestion
+    version = "2.1.0+git20210830.${builtins.substring 0 7 rev}";
+```
+but that is of course just a matter of taste. I don't think there are any rigid guidelines in nixpkgs regarding naming of Git revisions.
