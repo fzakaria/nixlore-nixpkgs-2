@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: adapt tests for networkx 2.6
-Date: Tue, 31 Aug 2021 07:52:30 +0000
-Message-ID: <136250.merged.1630396350@nixpkgs.nixlore.dev>
-In-Reply-To: <136250@nixpkgs.nixlore.dev>
-References: <136250@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.parsexp:_0.14.0_=E2=86=92_0.14.1?=
+Date: Tue, 31 Aug 2021 07:53:34 +0000
+Message-ID: <136220.c908989732@nixpkgs.nixlore.dev>
+In-Reply-To: <136220@nixpkgs.nixlore.dev>
+References: <136220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136250
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136220#issuecomment-908989732
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df3f3ccc6db11bcaee44a736044ca9ce1dd5eb72.
+@GrahamcOfBorg build comby coqPackages.serapi flow framac ocamlformat_0_14_3 ocamlformat_0_15_0 ocamlformat_0_15_1 ocamlformat_0_16_0 ocamlformat_0_17_0 ocamlformat_0_18_0 patdiff satysfi
