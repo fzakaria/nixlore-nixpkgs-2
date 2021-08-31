@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat: 6.2.3 -> 6.2.4
-Date: Tue, 31 Aug 2021 12:28:55 +0000
-Message-ID: <136201.merged.1630412935@nixpkgs.nixlore.dev>
-In-Reply-To: <136201@nixpkgs.nixlore.dev>
-References: <136201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbredir: 0.10.0 -> 0.11.0
+Date: Tue, 31 Aug 2021 12:30:45 +0000
+Message-ID: <136144.c909192901@nixpkgs.nixlore.dev>
+In-Reply-To: <136144@nixpkgs.nixlore.dev>
+References: <136144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136201
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136144#issuecomment-909192901
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98429b2de9e937e58ee339a95f501e4a9d78d447.
+Duplicate of #134510.
