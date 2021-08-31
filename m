@@ -1,39 +1,30 @@
 From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add msfjarvis
-Date: Tue, 31 Aug 2021 11:00:42 +0000
-Message-ID: <136287.patch.dbace1e6bae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] git-branchless: add msfjarvis as co-maintainer
+Date: Tue, 31 Aug 2021 11:00:43 +0000
+Message-ID: <136287.patch.6426b77acd01@nixpkgs.nixlore.dev>
 In-Reply-To: <136287@nixpkgs.nixlore.dev>
 References: <136287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136287/commits/dbace1e6bae6f1ceb2fa4a9a4bb4720991efe71a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136287/commits/6426b77acd015bde2f71275af249d8490536d929
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../version-management/git-and-tools/git-branchless/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 43968e4d80d8..0bcaf2e4367b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7445,6 +7445,16 @@
-     name = "Maxim Schuwalow";
-     email = "maxim.schuwalow@gmail.com";
+diff --git a/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix b/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix
+index ba4b12bd4501..0afcd8400c7b 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix
+@@ -52,6 +52,6 @@ rustPlatform.buildRustPackage rec {
+     description = "A suite of tools to help you visualize, navigate, manipulate, and repair your commit history";
+     homepage = "https://github.com/arxanas/git-branchless";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ nh2 ];
++    maintainers = with maintainers; [ msfjarvis nh2 ];
    };
-+  msfjarvis = {
-+    github = "msfjarvis";
-+    githubId = 3348378;
-+    name = "Harsh Shandilya";
-+    email = "nixos@msfjarvis.dev";
-+    keys = [{
-+      longkeyid = "rsa4096/0xB7843F823355E9B9";
-+      fingerprint = "8F87 050B 0F9C B841 1515  7399 B784 3F82 3355 E9B9";
-+    }];
-+  };
-   msiedlarek = {
-     email = "mikolaj@siedlarek.pl";
-     github = "msiedlarek";
+ }
