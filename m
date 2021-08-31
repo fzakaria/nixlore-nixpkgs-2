@@ -1,51 +1,31 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libe57format: 2.1 -> 2.2.0
-Date: Tue, 31 Aug 2021 04:20:52 +0000
-Message-ID: <136236.c908886610@nixpkgs.nixlore.dev>
-In-Reply-To: <136236@nixpkgs.nixlore.dev>
-References: <136236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.furo: 2021.8.11b42 -> 2021.9.22
+Date: Tue, 31 Aug 2021 04:24:01 +0000
+Message-ID: <136241.c908887753@nixpkgs.nixlore.dev>
+In-Reply-To: <136241@nixpkgs.nixlore.dev>
+References: <136241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136236#issuecomment-908886610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136241#issuecomment-908887753
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136236` at 2a886d32 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 136241` at d5f2731b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   3 packages built successfully:
 
-- cloudcompare
-- libe57format
-- pdal
+- kitty
+- python38Packages.furo
+- python39Packages.furo
 
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `dos2unix`.
-Near pkgs/development/libraries/libe57format/default.nix:9:3:
-```
-  |
-9 |   dos2unix,
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/development/libraries/libe57format/default.nix:10:3:
-```
-   |
-10 |   fetchpatch,
-   |   ^
-```
 --------
 
-Result of `nixpkgs-review pr 136236` at 2a886d32 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 136241` at d5f2731b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   3 packages built successfully:
 
-- cloudcompare
-- libe57format
-- pdal
+- kitty
+- python38Packages.furo
+- python39Packages.furo
