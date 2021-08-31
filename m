@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merkaartor: fix hash
-Date: Tue, 31 Aug 2021 19:55:14 +0000
-Message-ID: <136330.merged.1630439714@nixpkgs.nixlore.dev>
-In-Reply-To: <136330@nixpkgs.nixlore.dev>
-References: <136330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.8.1 -> 1.8.2
+Date: Tue, 31 Aug 2021 20:06:01 +0000
+Message-ID: <136311.r743146391@nixpkgs.nixlore.dev>
+In-Reply-To: <136311@nixpkgs.nixlore.dev>
+References: <136311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136330
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136311#pullrequestreview-743146391
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9af43148f9778146f0e4f9ac9619e6d0ac594349.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
