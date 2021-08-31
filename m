@@ -1,37 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "LuisChDev" <LuisChDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scramp: 1.4.0 -> 1.4.1, python3Packages.pg8000: 1.21.0 -> 1.21.1
-Date: Tue, 31 Aug 2021 04:57:52 +0000
-Message-ID: <136206.c908898842@nixpkgs.nixlore.dev>
-In-Reply-To: <136206@nixpkgs.nixlore.dev>
-References: <136206@nixpkgs.nixlore.dev>
+Subject: Re: Xorg fails to start in newer NixOS (>= 21.05) on a machine with a broken display and an external screen
+Date: Tue, 31 Aug 2021 05:34:20 +0000
+Message-ID: <136138.c908913431@nixpkgs.nixlore.dev>
+In-Reply-To: <136138@nixpkgs.nixlore.dev>
+References: <136138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136206#issuecomment-908898842
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136138#issuecomment-908913431
+X-GitHub-Login: LuisChDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136206` at 008b192d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@7c6f434c, sorry I took so long. Been busy with work / school.
 
-  6 packages built successfully:
+[Here](https://pastebin.com/ufU4q0ta)'s the output of ```dmseg``` on the live 21.05 system, and [Here](https://pastebin.com/B1TttrxQ) is the one for the installed version.
 
-- python38Packages.pg8000
-- python38Packages.scramp
-- python38Packages.testing-postgresql
-- python39Packages.pg8000
-- python39Packages.scramp
-- python39Packages.testing-postgresql
-
---------
-
-Result of `nixpkgs-review pr 136206` at 008b192d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- python38Packages.pg8000
-- python38Packages.scramp
-- python38Packages.testing-postgresql
-- python39Packages.pg8000
-- python39Packages.scramp
-- python39Packages.testing-postgresql
+For reference, [Here](https://pastebin.com/B2eYqN4j)'s the output for my current 20.09 revision.
