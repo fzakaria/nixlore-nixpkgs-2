@@ -1,17 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: install missing tools
-Date: Tue, 31 Aug 2021 22:22:20 +0000
-Message-ID: <136174.r743243776@nixpkgs.nixlore.dev>
-In-Reply-To: <136174@nixpkgs.nixlore.dev>
-References: <136174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build2: init at 0.13.0
+Date: Tue, 31 Aug 2021 22:24:40 +0000
+Message-ID: <136103.c909690554@nixpkgs.nixlore.dev>
+In-Reply-To: <136103@nixpkgs.nixlore.dev>
+References: <136103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136174#pullrequestreview-743243776
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136103#issuecomment-909690554
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+i dont have a darwin machine, it was just an ofborg build log
