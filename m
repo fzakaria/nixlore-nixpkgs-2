@@ -1,40 +1,15 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "jupblb" <jupblb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfsUnstable: 2.1.0 -> unstable-2021-08-30
-Date: Tue, 31 Aug 2021 14:59:50 +0000
-Message-ID: <136299.patch.19ea42a1f6dc@nixpkgs.nixlore.dev>
-In-Reply-To: <136299@nixpkgs.nixlore.dev>
-References: <136299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaformatter: fix darwin build
+Date: Tue, 31 Aug 2021 15:01:59 +0000
+Message-ID: <136297.c909320322@nixpkgs.nixlore.dev>
+In-Reply-To: <136297@nixpkgs.nixlore.dev>
+References: <136297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136299/commits/19ea42a1f6dc98745efead05fc4a7eab3907f3ae
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136297#issuecomment-909320322
+X-GitHub-Login: jupblb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 517e6036e780..60ac7d9057e6 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -210,13 +210,14 @@ in {
- 
-   zfsUnstable = common {
-     # check the release notes for compatible kernels
--    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.14";
-+    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.15";
-     latestCompatibleLinuxPackages = linuxPackages_5_13;
- 
-     # this package should point to a version / git revision compatible with the latest kernel release
--    version = "2.1.0";
-+    version = "unstable-2021-08-30";
-+    rev = "3b89d9518df2c7fd747e349873a3d4d498beb20e";
- 
--    sha256 = "sha256-YdY4SStXZGBBdAHdM3R/unco7ztxI3s0/buPSNSeh5o=";
-+    sha256 = "sha256-wVbjpVrPQmhJmMqdGUf0IwlCIoOsT7Zfj5lxSKcOsgg=";
- 
-     isUnstable = true;
-   };
+Switching to `gccStdenv` (as a fix for MacOS) doesn't work after https://github.com/NixOS/nixpkgs/pull/134716. I guess one solution would be to revert it and merge this PR in order to support both platforms.
