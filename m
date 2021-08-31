@@ -1,36 +1,52 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] neo4j: 4.1.1 -> 4.3.3
-Date: Tue, 31 Aug 2021 15:06:24 +0000
-Message-ID: <136300.patch.3a4a891f429b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] nixos/neo4j: set some settings so warnings at startup disappear
+Date: Tue, 31 Aug 2021 15:06:25 +0000
+Message-ID: <136300.patch.e8e1bbded000@nixpkgs.nixlore.dev>
 In-Reply-To: <136300@nixpkgs.nixlore.dev>
 References: <136300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136300/commits/3a4a891f429b3fac1a542370e7dfa0ac5ca6fa88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136300/commits/e8e1bbded0008c02cac2c608af848d00a76b2ad1
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/neo4j/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/databases/neo4j.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
-index aedd958aa482..7d357d3840e2 100644
---- a/pkgs/servers/nosql/neo4j/default.nix
-+++ b/pkgs/servers/nosql/neo4j/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+index 56fa37a50ea1..ac9b6d5d32d6 100644
+--- a/nixos/modules/services/databases/neo4j.nix
++++ b/nixos/modules/services/databases/neo4j.nix
+@@ -36,7 +36,7 @@ let
+     # General
+     dbms.allow_upgrade=${boolToString cfg.allowUpgrade}
+     dbms.default_listen_address=${cfg.defaultListenAddress}
+-    dbms.read_only=${boolToString cfg.readOnly}
++    dbms.databases.default_to_read_only=${boolToString cfg.readOnly}
+     ${optionalString (cfg.workerCount > 0) ''
+       dbms.threads.worker_count=${toString cfg.workerCount}
+     ''}
+@@ -59,6 +59,7 @@ let
+     ${optionalString (cfg.http.enable) ''
+       dbms.connector.http.enabled=${boolToString cfg.https.enable}
+       dbms.connector.http.listen_address=${cfg.http.listenAddress}
++      dbms.connector.http.advertised_address=${cfg.http.listenAddress}
+     ''}
+     ${optionalString (!cfg.http.enable) ''
+       # It is not possible to disable the HTTP connector. To fully prevent
+@@ -71,10 +72,12 @@ let
+     # HTTPS Connector
+     dbms.connector.https.enabled=${boolToString cfg.https.enable}
+     dbms.connector.https.listen_address=${cfg.https.listenAddress}
++    dbms.connector.https.advertised_address=${cfg.https.listenAddress}
  
- stdenv.mkDerivation rec {
-   pname = "neo4j";
--  version = "4.1.1";
-+  version = "4.3.3";
+     # BOLT Connector
+     dbms.connector.bolt.enabled=${boolToString cfg.bolt.enable}
+     dbms.connector.bolt.listen_address=${cfg.bolt.listenAddress}
++    dbms.connector.bolt.advertised_address=${cfg.bolt.listenAddress}
+     dbms.connector.bolt.tls_level=${cfg.bolt.tlsLevel}
  
-   src = fetchurl {
-     url = "https://neo4j.com/artifact.php?name=neo4j-community-${version}-unix.tar.gz";
--    sha256 = "0w8jgbk1fxwivjvasj5l63123wrsz4yfnbwpn78dyh7c1d93lrjg";
-+    sha256 = "sha256-uzllwY5hPuc48Hrxx8jamFujyoAlBUzmYmY3bG1PcGU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+     # SSL Policies
