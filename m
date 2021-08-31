@@ -1,55 +1,50 @@
-From: "jupblb" <jupblb@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: luaformatter doesn't build on MacOS
-Date: Tue, 31 Aug 2021 12:10:43 +0000
-Message-ID: <136290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ipfs auto migrations
+Date: Tue, 31 Aug 2021 12:13:10 +0000
+Message-ID: <136261.c909179801@nixpkgs.nixlore.dev>
+In-Reply-To: <136261@nixpkgs.nixlore.dev>
+References: <136261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136290
-X-GitHub-Login: jupblb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136261#issuecomment-909179801
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`luaformatter` doesn't build on MacOS
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p luaformatter` on MacOS
-
-### Expected behavior
-Enter nix shell with `luaformatter`
-
-### Screenshots
-N/A
-
-### Additional context
-Build log: https://pastebin.com/qRPQ3maZ
-This is probably blocked by: https://github.com/NixOS/nixpkgs/issues/101229
-
-### Notify maintainers
-
-@figsoda @SuperSandro2000
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.6.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.14`
- - channels(jupblb): `"home-manager, nixpkgs-21.11pre312335.8d8a28b47b7"`
- - nixpkgs: `/Users/jupblb/.nix-defexpr/channels/nixpkgs`
+I did a quick test:
 ```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+cd /path/to/nixpkgs/
+git checkout d385065f705d10ce7738ae4f025fa8a142d3a26c # Nixpkgs with IPFS version 0.6.0
+nix-build -A ipfs
+IPFS_PATH=/tmp/ipfs result/bin/ipfs init
+git checkout 63cb9f2f8ef8f44eb5dd43aed21bc98dfd852c1f # Latest master at the time of writing
+nix-build -A ipfs-migrator
+IPFS_PATH=/tmp/ipfs result/bin/fs-repo-migrations
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/136290
+See prompt
+```
+Found fs-repo version 10 at /tmp/ipfs
+Do you want to upgrade this to version 11? [y/n]
+```
+Run
+```
+IPFS_PATH=/tmp/ipfs result/bin/fs-repo-migrations -y
+```
+See that it succeeds:
+```
+Found fs-repo version 10 at /tmp/ipfs
+===> Running migration 10 to 11...
+applying 10-to-11 repo migration
+  - opening datastore at "/tmp/ipfs"
+> Upgrading pinning to use datastore
+  - importing from ipld pinner
+  - converted 2 pins from ipld storage into datastore
+updated version file
+===> Migration 10 to 11 succeeded!
+```
+Cleanup:
+```
+rm -rf /tmp/ipfs
+```
+It is theoretically possible, that fs-repo-migrations changes the behaviour when not running in a TTY to not require the -y but I doubt that and I didn't test it.
