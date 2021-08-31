@@ -1,27 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "stackshadow" <stackshadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add some notes for `Error: Command "upgrade" is not defined.`
-Date: Tue, 31 Aug 2021 15:44:47 +0000
-Message-ID: <135958.rc699453619@nixpkgs.nixlore.dev>
-In-Reply-To: <135958.rc699446220@nixpkgs.nixlore.dev>
-References: <135958@nixpkgs.nixlore.dev> <135958.rc699446220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-server: init code-server-module
+Date: Tue, 31 Aug 2021 15:44:57 +0000
+Message-ID: <135601.c909356521@nixpkgs.nixlore.dev>
+In-Reply-To: <135601@nixpkgs.nixlore.dev>
+References: <135601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135958#discussion_r699453619
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#issuecomment-909356521
+X-GitHub-Login: stackshadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.xml b/nixos/modules/services/web-apps/nextcloud.xml
-> @@ -84,47 +84,93 @@
-> [...]
-> +     of the installation via <command>journalctl -u nextcloud-setup</command> and try to fix
-> +     the underlying issue.
-> +    </para>
-> +    <itemizedlist>
-> +     <listitem>
-> +      <para>
-> +       If this occurs on an <emphasis>existing</emphasis> setup, this is most likely because
-> +       the maintenance-mode is active. It can be deactivated by running
+> @stackshadow I have pushed a few commits to a branch which you can feel free to include in your PR here: https://github.com/stackshadow/nixpkgs/compare/code-server-bin...aanderse:nixos/code-server?expand=1
+> 
+> Let me know if you have any questions.
 
-whoops, that's a classic ma27 :D
+Cool thanks, its now more readable :)
