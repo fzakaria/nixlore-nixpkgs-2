@@ -1,16 +1,23 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Ipfs auto migrations
-Date: Tue, 31 Aug 2021 11:51:48 +0000
-Message-ID: <136261.c909164513@nixpkgs.nixlore.dev>
-In-Reply-To: <136261@nixpkgs.nixlore.dev>
-References: <136261@nixpkgs.nixlore.dev>
+Date: Tue, 31 Aug 2021 11:52:11 +0000
+Message-ID: <136261.rc699247405@nixpkgs.nixlore.dev>
+In-Reply-To: <136261.rc699176515@nixpkgs.nixlore.dev>
+References: <136261@nixpkgs.nixlore.dev> <136261.rc699176515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136261#issuecomment-909164513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136261#discussion_r699247405
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I did test it, I was already migrated though
-`ipfs migration: already at target version number`
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -234,25 +246,28 @@ in {
+>          ipfs --offline config Mounts.FuseAllowOther --json true
+>          ipfs --offline config Mounts.IPFS ${cfg.ipfsMountDir}
+>          ipfs --offline config Mounts.IPNS ${cfg.ipnsMountDir}
+> +      '' + optionalString cfg.autoMigrate ''
+> +        IPFS_PATH=${cfg.dataDir} ${pkgs.ipfs-migrator}/bin/fs-repo-migrations
+
+cool, I'll remove that then.
