@@ -1,72 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pytelegrambotapi: 3.8.3 -> 4.0.0
-Date: Tue, 31 Aug 2021 12:40:31 +0000
-Message-ID: <136262.c909199680@nixpkgs.nixlore.dev>
-In-Reply-To: <136262@nixpkgs.nixlore.dev>
-References: <136262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ell: 0.42 -> 0.43, iwd: 1.16 -> 1.17
+Date: Tue, 31 Aug 2021 12:41:08 +0000
+Message-ID: <136284.rc699283061@nixpkgs.nixlore.dev>
+In-Reply-To: <136284.rc699247078@nixpkgs.nixlore.dev>
+References: <136284@nixpkgs.nixlore.dev> <136284.rc699247078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136262#issuecomment-909199680
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136284#discussion_r699283061
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136262` at f4584e71 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
+> @@ -56,6 +57,14 @@ stdenv.mkDerivation rec {
+>      "--with-systemd-networkdir=${placeholder "out"}/lib/systemd/network/"
+>    ];
+>  
+> +  patches = [
+> +    # Fix failure in test-eapol. Remove when bumping to 1.18
+> +    (fetchpatch {
+> +      url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git/patch/?id=ed10b00afa3f4c087b46d7ba0b60a47bd05d8b39";
+> +      sha256 = "0a6lz0wig5bsjvyx9f7r7amwi1ykapdqm1339ixa4356824mmjz8";
 
-  2 packages built successfully:
-
-- python38Packages.pytelegrambotapi
-- python39Packages.pytelegrambotapi
-
-  2 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/pyTelegramBotAPI/default.nix:17:5:
+No clue tbh? I keep getting the same hash:
 ```
-   |
-17 |     license = licenses.gpl2;
-   |     ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pyTelegramBotAPI/default.nix:16:0:
-```
-   |
-16 |     description = "A simple, but extensible Python implementation for the Telegram Bot API";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 136262` at f4584e71 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pytelegrambotapi
-- python39Packages.pytelegrambotapi
-
-  2 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/pyTelegramBotAPI/default.nix:17:5:
-```
-   |
-17 |     license = licenses.gpl2;
-   |     ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pyTelegramBotAPI/default.nix:16:0:
-```
-   |
-16 |     description = "A simple, but extensible Python implementation for the Telegram Bot API";
-   | ^
+ nix-prefetch-url "https://git.kernel.org/pub/scm/network/wireless/iwd.git/patch/?id=ed10b00afa3f4c087b46d7ba0b60a47bd05d8b39"
+[0.0 MiB DL]
+path is '/nix/store/p2fxrjhj8rja0d05fvjfvglhx16gj14a-?id=ed10b00afa3f4c087b46d7ba0b60a47bd05d8b39'
+0a6lz0wig5bsjvyx9f7r7amwi1ykapdqm1339ixa4356824mmjz8
 ```
