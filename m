@@ -1,15 +1,15 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error building system when adding services.xserver.enable=true
-Date: Tue, 31 Aug 2021 11:54:24 +0000
-Message-ID: <136224.c909166131@nixpkgs.nixlore.dev>
-In-Reply-To: <136224@nixpkgs.nixlore.dev>
-References: <136224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] [WIP] Qt 5.15 static build, help needed
+Date: Tue, 31 Aug 2021 11:54:43 +0000
+Message-ID: <136107.c909166349@nixpkgs.nixlore.dev>
+In-Reply-To: <136107@nixpkgs.nixlore.dev>
+References: <136107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136224#issuecomment-909166131
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136107#issuecomment-909166349
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd leave it open until the fix landed on `nixpkgs-unstable`, that way people who're affected can just look at this issue and don't have to open a new one.
+Ok, I fixed the postgresql build.
