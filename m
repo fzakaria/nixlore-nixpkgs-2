@@ -1,17 +1,29 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offlineimap: 7.3.3 -> 7.3.4
-Date: Tue, 31 Aug 2021 12:43:52 +0000
-Message-ID: <136145.r742675473@nixpkgs.nixlore.dev>
-In-Reply-To: <136145@nixpkgs.nixlore.dev>
-References: <136145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nextcloud22: 22.1.0 -> 22.1.1
+Date: Tue, 31 Aug 2021 12:44:26 +0000
+Message-ID: <136268.c909202403@nixpkgs.nixlore.dev>
+In-Reply-To: <136268@nixpkgs.nixlore.dev>
+References: <136268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136145#pullrequestreview-742675473
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136268#issuecomment-909202403
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 136268` at 46d36e4a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+  2 packages built successfully:
+
+- nextcloud22
+- nixos-install-tools
+
+--------
+
+Result of `nixpkgs-review pr 136268` at 46d36e4a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- nextcloud22
+- nixos-install-tools
