@@ -1,27 +1,15 @@
-From: "joscha" <joscha@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper: add `--add-post-flags arg`
-Date: Tue, 31 Aug 2021 00:09:09 +0000
-Message-ID: <131170.rc698889653@nixpkgs.nixlore.dev>
-In-Reply-To: <131170.rc698885299@nixpkgs.nixlore.dev>
-References: <131170@nixpkgs.nixlore.dev> <131170.rc698885299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib/modules: improve errors for `options`/`config`-mixups
+Date: Tue, 31 Aug 2021 11:17:25 +0000
+Message-ID: <131205.c909142267@nixpkgs.nixlore.dev>
+In-Reply-To: <131205@nixpkgs.nixlore.dev>
+References: <131205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131170#discussion_r698889653
-X-GitHub-Login: joscha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131205#issuecomment-909142267
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -11,15 +11,16 @@ assertExecutable() {
-> [...]
-> +#                             (otherwise it’s called …-wrapped)
-> +# --set             VAR VAL : add VAR with value VAL to the executable’s
-> +#                             environment
-> +# --set-default     VAR VAL : like --set, but only adds VAR if not already set in
-> +#                             the environment
-> +# --unset           VAR     : remove VAR from the environment
-> +# --run             COMMAND : run command before the executable
-> +# --add-flags       FLAGS   : add FLAGS to invocation of executable
-
-done, PTAL 8b03b3d652e
+cc @Profpatsch would you mind re-reviewing this in case you currently have time&energy for that? :)
