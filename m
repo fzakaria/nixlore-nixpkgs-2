@@ -1,27 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kakoune: 2020.09.01 -> 2021.08.28
-Date: Tue, 31 Aug 2021 07:25:10 +0000
-Message-ID: <136125.rc699055373@nixpkgs.nixlore.dev>
-In-Reply-To: <136125.rc698079799@nixpkgs.nixlore.dev>
-References: <136125@nixpkgs.nixlore.dev> <136125.rc698079799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.05] tuxedo-keyboard: 3.0.5 -> 3.0.8
+Date: Tue, 31 Aug 2021 07:26:02 +0000
+Message-ID: <136129.merged.1630394762@nixpkgs.nixlore.dev>
+In-Reply-To: <136129@nixpkgs.nixlore.dev>
+References: <136129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136125#discussion_r699055373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136129
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
-> @@ -1,18 +1,18 @@
-> [...]
->      owner = "mawww";
->      rev = "v${version}";
-> -    sha256 = "091qzk0qs7hql0q51hix99srgma35mhdnjfd5ncfba1bmc1h8x5i";
-> +    sha256 = "13kc68vkrzg89khir6ayyxgbnmz16dhippcnw09hhzxivf5ayzpy";
->    };
->    nativeBuildInputs = [ pkg-config ];
-> -  buildInputs = [ ncurses asciidoc docbook_xsl libxslt ];
-> +  buildInputs = [ asciidoc docbook_xsl libxslt ];
-
-They used to be used to build man pages.
+Merged into release-21.05 as 95cfdb244927050d4e8726c4f3933481250dcc60.
