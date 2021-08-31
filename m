@@ -1,33 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] doh-proxy: python36Packages -> python3Packages
-Date: Tue, 31 Aug 2021 01:30:53 +0000
-Message-ID: <136254.patch.3a611c6f0275@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] caffe2: python36Packages -> python3Packages
+Date: Tue, 31 Aug 2021 01:30:54 +0000
+Message-ID: <136254.patch.77c4e2f8ddca@nixpkgs.nixlore.dev>
 In-Reply-To: <136254@nixpkgs.nixlore.dev>
 References: <136254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136254/commits/3a611c6f02752e6e1d1c96a34c0959e06030da9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136254/commits/77c4e2f8ddcac583c8cd819ecd6df5fdfb03a8a7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 706e6eba186a..843ca90c7822 100644
+index 843ca90c7822..2da3c6dc71b0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20111,9 +20111,7 @@ with pkgs;
+@@ -31090,9 +31090,9 @@ with pkgs;
+   } // (config.caffe or {}));
  
-   dex2jar = callPackage ../development/tools/java/dex2jar { };
+   caffe2 = callPackage ../development/libraries/science/math/caffe2 (rec {
+-    inherit (python36Packages) python future six numpy pydot;
++    inherit (python3Packages) python future six numpy pydot;
+     protobuf = protobuf3_1;
+-    python-protobuf = python36Packages.protobuf.override { inherit protobuf; };
++    python-protobuf = python3Packages.protobuf.override { inherit protobuf; };
+     opencv3 = opencv3WithoutCuda; # Used only for image loading.
+   });
  
--  doh-proxy = callPackage ../servers/dns/doh-proxy {
--    python3Packages = python36Packages;
--  };
-+  doh-proxy = callPackage ../servers/dns/doh-proxy { };
- 
-   doh-proxy-rust = callPackage ../servers/dns/doh-proxy-rust {
-     inherit (darwin.apple_sdk.frameworks) Security;
