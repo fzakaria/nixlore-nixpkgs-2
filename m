@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcmtk: support darwin platform
-Date: Tue, 31 Aug 2021 05:48:05 +0000
-Message-ID: <136005.c908919067@nixpkgs.nixlore.dev>
-In-Reply-To: <136005@nixpkgs.nixlore.dev>
-References: <136005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] LuaJIT: bump, fix issue with `pcall` on `aarch64-darwin`
+Date: Tue, 31 Aug 2021 06:14:36 +0000
+Message-ID: <135672.rc699013110@nixpkgs.nixlore.dev>
+In-Reply-To: <135672.rc696488718@nixpkgs.nixlore.dev>
+References: <135672@nixpkgs.nixlore.dev> <135672.rc696488718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136005#issuecomment-908919067
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135672#discussion_r699013110
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #136265 for `release-21.05`.
+> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+> @@ -26,28 +27,34 @@ assert enableJITDebugModule -> enableJIT;
+> [...]
+> +    inherit sha256 rev;
+>    };
+>  
+>    luaversion = "5.1";
+>  
+> +  # Fix for pcall on aarch64-darwin.
+> +  # Upstream issue: https://github.com/LuaJIT/LuaJIT/issues/698
+> +  patches = lib.optionals (stdenv.hostPlatform.system == "aarch64-darwin") [ ./aarch64-darwin-disable-unwind-external.patch ];
+
+@SuperSandro2000 are you fine with this approach ? If yes, lets merge this one.
