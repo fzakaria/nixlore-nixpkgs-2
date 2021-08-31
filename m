@@ -1,15 +1,19 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] grilo: add patch for CVE-2021-39365
-Date: Tue, 31 Aug 2021 20:48:58 +0000
-Message-ID: <136325.merged.1630442938@nixpkgs.nixlore.dev>
-In-Reply-To: <136325@nixpkgs.nixlore.dev>
-References: <136325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-crc32c: 1.1.2 -> 1.1.3
+Date: Tue, 31 Aug 2021 20:56:44 +0000
+Message-ID: <136323.r743187259@nixpkgs.nixlore.dev>
+In-Reply-To: <136323@nixpkgs.nixlore.dev>
+References: <136323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136323#pullrequestreview-743187259
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as df7a756cbcf2cbde418e728a9e824011e6cdb1c7.
+Approved.
+
+~`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64~
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
