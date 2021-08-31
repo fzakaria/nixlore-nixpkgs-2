@@ -1,24 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cpython: 3.9.6 -> 3.9.7; 3.8.11 -> 3.8.12; 3.7.11-> 3.7.12; 3.6.14 -> 3.6.15; 3.10.0-rc1 -> 3.10.0
-Date: Tue, 31 Aug 2021 04:34:18 +0000
-Message-ID: <136254.r742267518@nixpkgs.nixlore.dev>
-In-Reply-To: <136254@nixpkgs.nixlore.dev>
-References: <136254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vala_0_48: 0.48.18 -> 0.48.19, vala_0_50: 0.50.9 -> 0.50.10, vala_0_52: 0.52.4 -> 0.52.5
+Date: Tue, 31 Aug 2021 04:48:39 +0000
+Message-ID: <136216.r742272834@nixpkgs.nixlore.dev>
+In-Reply-To: <136216@nixpkgs.nixlore.dev>
+References: <136216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136254#pullrequestreview-742267518
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136216#pullrequestreview-742272834
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Change LGTM. Test building some Pantheon 6 apps (with `vala_0_52`) and `xfce.xfce4-dockbarx-plugin` (with `vala_0_48`), both LGTM. Seems that nothing is using `vala_0_50` currently.
 
-Result of nixpkgs-review pr 136254 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.requests
-- python39Packages.requests
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
