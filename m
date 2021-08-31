@@ -1,25 +1,26 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ipfs auto migrations
-Date: Tue, 31 Aug 2021 10:42:23 +0000
-Message-ID: <136261.rc699201910@nixpkgs.nixlore.dev>
-In-Reply-To: <136261.rc699176515@nixpkgs.nixlore.dev>
-References: <136261@nixpkgs.nixlore.dev> <136261.rc699176515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanagerapplet: 1.22.0 -> 1.24.0
+Date: Tue, 31 Aug 2021 10:55:11 +0000
+Message-ID: <136285.c909126822@nixpkgs.nixlore.dev>
+In-Reply-To: <136285@nixpkgs.nixlore.dev>
+References: <136285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136261#discussion_r699201910
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136285#issuecomment-909126822
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-> @@ -234,25 +246,28 @@ in {
->          ipfs --offline config Mounts.FuseAllowOther --json true
->          ipfs --offline config Mounts.IPFS ${cfg.ipfsMountDir}
->          ipfs --offline config Mounts.IPNS ${cfg.ipnsMountDir}
-> +      '' + optionalString cfg.autoMigrate ''
-> +        IPFS_PATH=${cfg.dataDir} ${pkgs.ipfs-migrator}/bin/fs-repo-migrations
+Result of `nixpkgs-review pr 136285` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-it's not you're right, I could also not necessarily define the full path for `fs-repo-migrations`.
-I wanted to make this command explicit and independent from the rest of the settings. That way you know exactly what this command needs and changing something outside of it won't influence it.
-I'd prefer to keep it that way, but I'm open to change if you feel strongly about it.
+  8 packages built:
+
+- gnome.gnome-control-center (gnome.gnome_control_center)
+- networkmanagerapplet (gnome.networkmanagerapplet)
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-network
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- phosh
