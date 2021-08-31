@@ -1,36 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pytelegrambotapi: 3.8.3 -> 4.0.0
-Date: Tue, 31 Aug 2021 04:02:17 +0000
-Message-ID: <136262.patch.f4584e71fe02@nixpkgs.nixlore.dev>
-In-Reply-To: <136262@nixpkgs.nixlore.dev>
-References: <136262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsMerge: automatic buildEnv's with chained packages
+Date: Tue, 31 Aug 2021 04:11:41 +0000
+Message-ID: <136263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136262/commits/f4584e71fe02bf2a271d8e645abc73f6dcbe4d7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136263
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyTelegramBotAPI/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+```
+nix shell nixpkgs#hello nixpkgs#cowsay nixpkgs#dash -c dash -c 'hello|cowsay'
+```
+is awkward and repetitive. Especially if trying to use a flake not in the registry (eg: a github flake URI). This also doesn't look very nice in a shebang (https://github.com/NixOS/nix/pull/5189). The idea is to utilize syntax similar to https://github.com/DavHau/mach-nix and https://nixery.dev/. This change makes it easy to make a buildEnv by chaining together packages. 
 
-diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-index 58d1d0c694a7..f53038b2e1f6 100644
---- a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-+++ b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "pyTelegramBotAPI";
--  version = "3.8.3";
-+  version = "4.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "afdd887fff42a963f13d09a1f4f5fd24aef08f4b8a594f2ac11e0a29022f1518";
-+    sha256 = "6accc4af505ee5b312689eaee1a9bc93cb6ea31a2d905a877c6b47f0888c3dcc";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+```
+nix shell nixpkgs#pkgsMerge.hello.cowsay.dash -c dash -c 'hello|cowsay'
+``` 
+
+###### Things done
+
+Added an adapter alongside other `pkgs*` which recursively places all of top-level packages into the passthru of a buildEnv derivation. As one traverses through the passthru's, the paths are collected and incorporated into a buildEnv.
+
+design decisions to think about:
+- Name? pkgsMerge, pkgsEnv?
+- Should order matter? When used with `nix run` we must pick either first or last item.
+- Use first or last item's `mainProgram` value? Currently this uses the last item in the list. 
+- Alias? "+" is convenient, but probably a bit too much overloading?
+- `nix run nixpkgs#pkgsMerge.hello.cowsay.bash` doesn't work as expected due to PATH not being set for the program. This could be fixed in Nix pretty easily by setting the PATH to the `merged-environment/bin` itself around [here](https://github.com/NixOS/nix/blob/master/src/nix/run.cc#L176)
+- does not work with non-top level derivations (eg: python, but we have mach-nix for that!)
+
+This also works as an independent [flake](https://github.com/tomberek/-)! So it could just remain a quirky flake and not integrated into Nixpkgs.
+```
+nix shell github:tomberek/-#pkgsMerge.hello.cowsay.dash -c dash -c 'hello|cowsay'
+```
+
+### TODO
+- [ ] get feedback
+- [ ] finalize design
+- [ ] docs
+- [ ] `nix run` fixes
+
+[![asciicast](https://asciinema.org/a/txZ2dZLbZS6ze3tGCtzseJTWv.svg)](https://asciinema.org/a/txZ2dZLbZS6ze3tGCtzseJTWv)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136263
+base-commit: 6c10f151a1efc28f6fa7d474bda48378afcb6ff4
