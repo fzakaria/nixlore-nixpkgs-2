@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kakoune: 2020.09.01 -> 2021.08.28
-Date: Tue, 31 Aug 2021 07:31:53 +0000
-Message-ID: <136125.merged.1630395113@nixpkgs.nixlore.dev>
-In-Reply-To: <136125@nixpkgs.nixlore.dev>
-References: <136125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] nextcloud22: 22.1.0 -> 22.1.1
+Date: Tue, 31 Aug 2021 07:34:51 +0000
+Message-ID: <136268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136125
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136268
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00a12666ca38b70e14833fad9dd255cebded0afd.
+Bot-based backport to `release-21.05`, triggered by a label in #135929.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136268
+base-commit: cc6a9e85090054f5e5797202629fc1671f838390
