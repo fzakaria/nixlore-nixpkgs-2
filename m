@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jax: init at 0.2.19, jaxlib: init at 0.1.71
-Date: Mon, 30 Aug 2021 15:15:15 +0000
-Message-ID: <134894.c908428888@nixpkgs.nixlore.dev>
-In-Reply-To: <134894@nixpkgs.nixlore.dev>
-References: <134894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydeconz: 82 -> 83
+Date: Tue, 31 Aug 2021 07:39:07 +0000
+Message-ID: <135020.c908980557@nixpkgs.nixlore.dev>
+In-Reply-To: <135020@nixpkgs.nixlore.dev>
+References: <135020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134894#issuecomment-908428888
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135020#issuecomment-908980557
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/582
+Part of #135832
