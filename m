@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
-Date: Mon, 30 Aug 2021 22:35:43 +0000
-Message-ID: <133431.c908751419@nixpkgs.nixlore.dev>
-In-Reply-To: <133431@nixpkgs.nixlore.dev>
-References: <133431@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Powercord
+Date: Tue, 31 Aug 2021 07:31:16 +0000
+Message-ID: <133206.c908975890@nixpkgs.nixlore.dev>
+In-Reply-To: <133206@nixpkgs.nixlore.dev>
+References: <133206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-908751419
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133206#issuecomment-908975890
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Hydra's queue status currently says `Queue (117/125309)`. I have to admit that I don't really know the average and I didn't follow the current state of what's going on (with openssl I guess?) very closely (exam phase ^^), but I assume I should wait a few days before starting a new eval? :)
+@huantianad there's a flake for Powercord already, https://github.com/LavaDesu/powercord-overlay. Even if you don't use flakes, you can still use that overlay.
+
+Packaging something like Powercord isn't possible in Nixpkgs the way BetterDiscord is packaged, since it needs to modify the core components of Discord, which are in the store. In order to get it to install, we need to apply Powercord when building Discord itself, so they're coupled in the same store path.
