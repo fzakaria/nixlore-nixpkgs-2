@@ -1,63 +1,39 @@
 From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] git-branchless: add support for Darwin builds
-Date: Tue, 31 Aug 2021 11:00:41 +0000
-Message-ID: <136287.patch.68862529221c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add msfjarvis
+Date: Tue, 31 Aug 2021 11:00:42 +0000
+Message-ID: <136287.patch.dbace1e6bae6@nixpkgs.nixlore.dev>
 In-Reply-To: <136287@nixpkgs.nixlore.dev>
 References: <136287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136287/commits/68862529221c4c674f891d71c72586ee1bf6700f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136287/commits/dbace1e6bae6f1ceb2fa4a9a4bb4720991efe71a
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/git-branchless/default.nix              | 8 ++++++++
- pkgs/top-level/all-packages.nix                           | 4 +++-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix b/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix
-index c80db8ee9582..ba4b12bd4501 100644
---- a/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix
-@@ -2,9 +2,13 @@
- 
- , coreutils
- , git
-+, libiconv
- , ncurses
- , rustPlatform
- , sqlite
-+, stdenv
-+, Security
-+, SystemConfiguration
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -33,6 +37,10 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [
-     ncurses
-     sqlite
-+  ] ++ lib.optionals (stdenv.isDarwin) [
-+    Security
-+    SystemConfiguration
-+    libiconv
-   ];
- 
-   preCheck = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 730fa1f35f4a..721b3ddeb353 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5255,7 +5255,9 @@ with pkgs;
- 
-   git-big-picture = callPackage ../applications/version-management/git-and-tools/git-big-picture { };
- 
--  git-branchless = callPackage ../applications/version-management/git-and-tools/git-branchless { };
-+  git-branchless = callPackage ../applications/version-management/git-and-tools/git-branchless {
-+    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 43968e4d80d8..0bcaf2e4367b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7445,6 +7445,16 @@
+     name = "Maxim Schuwalow";
+     email = "maxim.schuwalow@gmail.com";
+   };
++  msfjarvis = {
++    github = "msfjarvis";
++    githubId = 3348378;
++    name = "Harsh Shandilya";
++    email = "nixos@msfjarvis.dev";
++    keys = [{
++      longkeyid = "rsa4096/0xB7843F823355E9B9";
++      fingerprint = "8F87 050B 0F9C B841 1515  7399 B784 3F82 3355 E9B9";
++    }];
 +  };
- 
-   inherit (haskellPackages) git-brunch;
- 
+   msiedlarek = {
+     email = "mikolaj@siedlarek.pl";
+     github = "msiedlarek";
