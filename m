@@ -1,35 +1,125 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-lint: 5.0.8 -> 5.1.2
-Date: Tue, 31 Aug 2021 00:04:06 +0000
-Message-ID: <136190.c908789839@nixpkgs.nixlore.dev>
-In-Reply-To: <136190@nixpkgs.nixlore.dev>
-References: <136190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nvidia-x11: improve support for clang-built kernel
+Date: Tue, 31 Aug 2021 00:04:42 +0000
+Message-ID: <136247.c908790151@nixpkgs.nixlore.dev>
+In-Reply-To: <136247@nixpkgs.nixlore.dev>
+References: <136247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136190#issuecomment-908789839
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136247#issuecomment-908790151
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136190` at 284e5525 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 136247` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  10 packages marked as broken and skipped:
 
-- ansible-lint <https://gist.github.com/83ee0a069b3bfd28fd15732f98d5648d> (python39Packages.ansible-lint)
-- python38Packages.ansible-lint <https://gist.github.com/1950389e68dc1fb83bfc34ee3782ec39>
+- linuxPackages-libre.nvidia_x11
+- linuxPackages-libre.nvidia_x11_beta
+- linuxPackages-libre.nvidia_x11_legacy340
+- linuxPackages-libre.nvidia_x11_legacy390
+- linuxPackages-libre.nvidia_x11_vulkan_beta
+- linuxPackages_latest-libre.nvidia_x11
+- linuxPackages_latest-libre.nvidia_x11_beta
+- linuxPackages_latest-libre.nvidia_x11_legacy340
+- linuxPackages_latest-libre.nvidia_x11_legacy390
+- linuxPackages_latest-libre.nvidia_x11_vulkan_beta
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  22 packages failed to build:
 
---------
+- linuxPackages.nvidia_x11_legacy340
+- linuxPackages_hardened.nvidia_x11_legacy340 (linuxPackages_5_10_hardened.nvidia_x11_legacy340)
+- linuxPackages_5_13.nvidia_x11_legacy340
+- linuxPackages_5_13.nvidia_x11_legacy390
+- linuxPackages_5_13.nvidia_x11_vulkan_beta
+- linuxPackages_5_14.nvidia_x11_beta
+- linuxPackages_5_14.nvidia_x11_legacy340
+- linuxPackages_5_14.nvidia_x11_legacy390
+- linuxPackages_5_14.nvidia_x11_vulkan_beta
+- linuxPackages_lqx.nvidia_x11_legacy340
+- linuxPackages_lqx.nvidia_x11_legacy390
+- linuxPackages_lqx.nvidia_x11_vulkan_beta
+- linuxPackages_testing_bcachefs.nvidia_x11_legacy340
+- linuxPackages_testing_bcachefs.nvidia_x11_legacy390
+- linuxPackages_testing_bcachefs.nvidia_x11_vulkan_beta
+- linuxPackages_xanmod.nvidia_x11_legacy340
+- linuxPackages_xanmod.nvidia_x11_legacy390
+- linuxPackages_xanmod.nvidia_x11_vulkan_beta
+- linuxPackages_zen.nvidia_x11_legacy340
+- linuxPackages_zen.nvidia_x11_legacy390
+- linuxPackages_zen.nvidia_x11_vulkan_beta
+- nixos-install-tools
 
-Result of `nixpkgs-review pr 136190` at 284e5525 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  69 packages built:
 
-  2 packages failed to build:
-
-- ansible-lint <https://gist.github.com/6c6cecd3647beedc99466548400eb9a2> (python39Packages.ansible-lint)
-- python38Packages.ansible-lint <https://gist.github.com/0acca9caa6a67579124c188779215357>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- bumblebee
+- geekbench
+- gwe
+- linuxPackages.nvidia_x11
+- linuxPackages.nvidia_x11_beta
+- linuxPackages.nvidia_x11_legacy390
+- linuxPackages.nvidia_x11_vulkan_beta
+- linuxPackages_4_14.nvidia_x11
+- linuxPackages_4_14.nvidia_x11_beta
+- linuxPackages_4_14.nvidia_x11_legacy340
+- linuxPackages_4_14.nvidia_x11_legacy390
+- linuxPackages_4_14.nvidia_x11_vulkan_beta
+- linuxPackages_4_14_hardened.nvidia_x11
+- linuxPackages_4_14_hardened.nvidia_x11_beta
+- linuxPackages_4_14_hardened.nvidia_x11_legacy340
+- linuxPackages_4_14_hardened.nvidia_x11_legacy390
+- linuxPackages_4_14_hardened.nvidia_x11_vulkan_beta
+- linuxPackages_4_19.nvidia_x11
+- linuxPackages_4_19.nvidia_x11_beta
+- linuxPackages_4_19.nvidia_x11_legacy340
+- linuxPackages_4_19.nvidia_x11_legacy390
+- linuxPackages_4_19.nvidia_x11_vulkan_beta
+- linuxPackages_4_19_hardened.nvidia_x11
+- linuxPackages_4_19_hardened.nvidia_x11_beta
+- linuxPackages_4_19_hardened.nvidia_x11_legacy340
+- linuxPackages_4_19_hardened.nvidia_x11_legacy390
+- linuxPackages_4_19_hardened.nvidia_x11_vulkan_beta
+- linuxPackages_4_4.nvidia_x11
+- linuxPackages_4_4.nvidia_x11_beta
+- linuxPackages_4_4.nvidia_x11_legacy340
+- linuxPackages_4_4.nvidia_x11_legacy390
+- linuxPackages_4_4.nvidia_x11_vulkan_beta
+- linuxPackages_4_9.nvidia_x11
+- linuxPackages_4_9.nvidia_x11_beta
+- linuxPackages_4_9.nvidia_x11_legacy340
+- linuxPackages_4_9.nvidia_x11_legacy390
+- linuxPackages_4_9.nvidia_x11_vulkan_beta
+- linuxPackages_hardened.nvidia_x11 (linuxPackages_5_10_hardened.nvidia_x11)
+- linuxPackages_hardened.nvidia_x11_beta (linuxPackages_5_10_hardened.nvidia_x11_beta)
+- linuxPackages_hardened.nvidia_x11_legacy390 (linuxPackages_5_10_hardened.nvidia_x11_legacy390)
+- linuxPackages_hardened.nvidia_x11_vulkan_beta (linuxPackages_5_10_hardened.nvidia_x11_vulkan_beta)
+- linuxPackages_5_13.nvidia_x11
+- linuxPackages_5_13.nvidia_x11_beta
+- linuxPackages_5_14.nvidia_x11
+- linuxPackages_5_4.nvidia_x11
+- linuxPackages_5_4.nvidia_x11_beta
+- linuxPackages_5_4.nvidia_x11_legacy340
+- linuxPackages_5_4.nvidia_x11_legacy390
+- linuxPackages_5_4.nvidia_x11_vulkan_beta
+- linuxPackages_5_4_hardened.nvidia_x11
+- linuxPackages_5_4_hardened.nvidia_x11_beta
+- linuxPackages_5_4_hardened.nvidia_x11_legacy340
+- linuxPackages_5_4_hardened.nvidia_x11_legacy390
+- linuxPackages_5_4_hardened.nvidia_x11_vulkan_beta
+- linuxPackages_lqx.nvidia_x11
+- linuxPackages_lqx.nvidia_x11_beta
+- linuxPackages_testing_bcachefs.nvidia_x11
+- linuxPackages_testing_bcachefs.nvidia_x11_beta
+- linuxPackages_xanmod.nvidia_x11
+- linuxPackages_xanmod.nvidia_x11_beta
+- linuxPackages_zen.nvidia_x11
+- linuxPackages_zen.nvidia_x11_beta
+- mangohud
+- nvfancontrol
+- primus
+- psensor
+- python38Packages.TheanoWithCuda
+- python39Packages.TheanoWithCuda
+- xpraWithNvenc
