@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
-Date: Tue, 31 Aug 2021 08:13:09 +0000
-Message-ID: <133431.c909004389@nixpkgs.nixlore.dev>
-In-Reply-To: <133431@nixpkgs.nixlore.dev>
-References: <133431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd-efi: init at 1.1, fwupd: 1.5.12 -> 1.7.1
+Date: Tue, 31 Aug 2021 10:49:51 +0000
+Message-ID: <133550.c909123250@nixpkgs.nixlore.dev>
+In-Reply-To: <133550@nixpkgs.nixlore.dev>
+References: <133550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-909004389
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133550#issuecomment-909123250
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, most of 21.05 jobs still don't have binaries with the new openssl.  And then there's lots of stuff that was cancelled and will also want to continue after this settles, e.g. the current `staging-next`.
+@jtojnar Thank you for the pointer! Sorry for taking so long tho, I did not have time at all after opening this PR :sweat_smile:
