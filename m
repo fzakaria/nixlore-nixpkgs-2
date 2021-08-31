@@ -1,23 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ipfs auto migrations
-Date: Tue, 31 Aug 2021 11:52:11 +0000
-Message-ID: <136261.rc699247405@nixpkgs.nixlore.dev>
-In-Reply-To: <136261.rc699176515@nixpkgs.nixlore.dev>
-References: <136261@nixpkgs.nixlore.dev> <136261.rc699176515@nixpkgs.nixlore.dev>
+Subject: Re: Error building system when adding services.xserver.enable=true
+Date: Tue, 31 Aug 2021 11:54:24 +0000
+Message-ID: <136224.c909166131@nixpkgs.nixlore.dev>
+In-Reply-To: <136224@nixpkgs.nixlore.dev>
+References: <136224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136261#discussion_r699247405
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136224#issuecomment-909166131
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-> @@ -234,25 +246,28 @@ in {
->          ipfs --offline config Mounts.FuseAllowOther --json true
->          ipfs --offline config Mounts.IPFS ${cfg.ipfsMountDir}
->          ipfs --offline config Mounts.IPNS ${cfg.ipnsMountDir}
-> +      '' + optionalString cfg.autoMigrate ''
-> +        IPFS_PATH=${cfg.dataDir} ${pkgs.ipfs-migrator}/bin/fs-repo-migrations
-
-cool, I'll remove that then.
+I'd leave it open until the fix landed on `nixpkgs-unstable`, that way people who're affected can just look at this issue and don't have to open a new one.
