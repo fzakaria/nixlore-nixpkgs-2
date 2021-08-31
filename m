@@ -1,19 +1,20 @@
-From: "LuisChDev" <LuisChDev@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg fails to start in newer NixOS (>= 21.05) on a machine with a broken display and an external screen
-Date: Tue, 31 Aug 2021 05:34:20 +0000
-Message-ID: <136138.c908913431@nixpkgs.nixlore.dev>
-In-Reply-To: <136138@nixpkgs.nixlore.dev>
-References: <136138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] bear: unbreak on aarch64-darwin
+Date: Tue, 31 Aug 2021 05:40:19 +0000
+Message-ID: <136264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136138#issuecomment-908913431
-X-GitHub-Login: LuisChDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136264
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c, sorry I took so long. Been busy with work / school.
+Bot-based backport to `release-21.05`, triggered by a label in #135962.
 
-[Here](https://pastebin.com/ufU4q0ta)'s the output of ```dmseg``` on the live 21.05 system, and [Here](https://pastebin.com/B1TttrxQ) is the one for the installed version.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-For reference, [Here](https://pastebin.com/B2eYqN4j)'s the output for my current 20.09 revision.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136264
+base-commit: d79fc9d53b7eb9603b617f8757ecf87f20909887
