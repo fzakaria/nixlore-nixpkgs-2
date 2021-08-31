@@ -1,36 +1,50 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "Jos van Bakel" <jos@codeaddict.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-notes: add nats service
-Date: Tue, 31 Aug 2021 20:18:59 +0000
-Message-ID: <136334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-notes: add nats service
+Date: Tue, 31 Aug 2021 20:19:00 +0000
+Message-ID: <136334.patch.d68d6477c2ce@nixpkgs.nixlore.dev>
+In-Reply-To: <136334@nixpkgs.nixlore.dev>
+References: <136334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136334/commits/d68d6477c2ceb855059612b48b650998ee8ca764
 X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A new service `services.nats` was added in https://github.com/NixOS/nixpkgs/pull/128189 but I forgot to add it to the release notes for 21.11.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136334
-base-commit: d14e9188d1cd88f1b530bf860638c2de27486a6d
+ nixos/doc/manual/from_md/release-notes/rl-2111.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2111.section.md          | 2 ++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 3c7f9a274b3d..57aa415666cf 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -214,6 +214,13 @@
+           <link xlink:href="options.html#opt-services.soju.enable">services.soju</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://nats.io/">nats</link>, a high
++          performance cloud and edge messaging system. Available as
++          <link linkend="opt-services.nats.enable">services.nats</link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-incompatibilities">
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index c5a4b5bd98c0..1d0f8fba320d 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -65,6 +65,8 @@ subsonic-compatible api. Available as [navidrome](#opt-services.navidrome.enable
+ 
+ - [soju](https://sr.ht/~emersion/soju), a user-friendly IRC bouncer. Available as [services.soju](options.html#opt-services.soju.enable).
+ 
++- [nats](https://nats.io/), a high performance cloud and edge messaging system. Available as [services.nats](#opt-services.nats.enable).
++
+ ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
+ 
+ 
