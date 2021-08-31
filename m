@@ -1,29 +1,29 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/roon-server: fix openFirewall
-Date: Tue, 31 Aug 2021 08:21:49 +0000
-Message-ID: <136270.patch.edddb705e8c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/roon-bridge: fix openFirewall
+Date: Tue, 31 Aug 2021 08:21:50 +0000
+Message-ID: <136270.patch.9e7af8a13c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <136270@nixpkgs.nixlore.dev>
 References: <136270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136270/commits/edddb705e8c735eb868d2e95663ae9a633b2f8d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136270/commits/9e7af8a13c5fce9d35e2d5b11dbd5f30a879148b
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/audio/roon-server.nix | 14 ++++++++------
+ nixos/modules/services/audio/roon-bridge.nix | 14 ++++++++------
  1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/audio/roon-server.nix b/nixos/modules/services/audio/roon-server.nix
-index eceb65044c5b..42da5a100170 100644
---- a/nixos/modules/services/audio/roon-server.nix
-+++ b/nixos/modules/services/audio/roon-server.nix
+diff --git a/nixos/modules/services/audio/roon-bridge.nix b/nixos/modules/services/audio/roon-bridge.nix
+index 85273a2039c3..e08f8a4f9e7a 100644
+--- a/nixos/modules/services/audio/roon-bridge.nix
++++ b/nixos/modules/services/audio/roon-bridge.nix
 @@ -14,9 +14,6 @@ in {
          default = false;
          description = ''
-           Open ports in the firewall for the server.
+           Open ports in the firewall for the bridge.
 -
 -          UDP: 9003
 -          TCP: 9100 - 9200
