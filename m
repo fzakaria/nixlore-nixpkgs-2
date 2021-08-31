@@ -1,29 +1,35 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: adopt a new format for pkgs/misc/vim-plugins/vim-plugin-names and maintainers/scripts/luarocks-packages.csv
-Date: Mon, 30 Aug 2021 23:56:27 +0000
-Message-ID: <136248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-lint: 5.0.8 -> 5.1.2
+Date: Tue, 31 Aug 2021 00:04:06 +0000
+Message-ID: <136190.c908789839@nixpkgs.nixlore.dev>
+In-Reply-To: <136190@nixpkgs.nixlore.dev>
+References: <136190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136248
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136190#issuecomment-908789839
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Result of `nixpkgs-review pr 136190` at 284e5525 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am trying to improve the way neovim plugins are handled. Traditionnally vim plugins are written in vimscript which lacks a dependency management system and so vim plugins tended to have no dependencies. There is now a vibrant community writing lua plugins which is a language with better tooling, notably luarocks that allows to specify dependencies in a rockspec file, for instance https://github.com/lewis6991/gitsigns.nvim/blob/main/gitsigns.nvim-scm-1.rockspec#L17.
+  2 packages failed to build:
 
-I've made substantial changes to our lua infrastructure so we can leverage the rockspec in git repos directly (bypassing luarocks.org) in https://github.com/NixOS/nixpkgs/pull/134336.
+- ansible-lint <https://gist.github.com/83ee0a069b3bfd28fd15732f98d5648d> (python39Packages.ansible-lint)
+- python38Packages.ansible-lint <https://gist.github.com/1950389e68dc1fb83bfc34ee3782ec39>
 
-The format of maintainers/scripts/luarocks-packages.csv has grown into a less practical csv file with format
-`name,src,ref,server,version,luaversion,maintainers`
-One of the appeal of using csv was that one could comment lines but now that the updater uses the python csv reader, it's not straightforward anymore (the python updater should be changed), also https://github.com/NixOS/nixpkgs/pull/134336#discussion_r690403986 mentioned it was not ideal.
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
-These new neovim plugins tend to be more neovim plugins and so we may need to think where to register those packages, (in
-pkgs/misc/vim-plugins/vim-plugin-names or in maintainers/scripts/luarocks-packages.csv ?).
-Also pkgs/misc/vim-plugins/vim-plugin-names could use some additional fields like the `maintainers` one.
-Overall it would be nice if both files could share a similar format. Some kind of jsonc (with comment support) maybe.
+--------
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/136248
+Result of `nixpkgs-review pr 136190` at 284e5525 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- ansible-lint <https://gist.github.com/6c6cecd3647beedc99466548400eb9a2> (python39Packages.ansible-lint)
+- python38Packages.ansible-lint <https://gist.github.com/0acca9caa6a67579124c188779215357>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
