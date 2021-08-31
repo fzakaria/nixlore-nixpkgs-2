@@ -1,19 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vala_0_48: 0.48.18 -> 0.48.19, vala_0_50: 0.50.9 -> 0.50.10, vala_0_52: 0.52.4 -> 0.52.5
-Date: Tue, 31 Aug 2021 04:48:39 +0000
-Message-ID: <136216.r742272834@nixpkgs.nixlore.dev>
-In-Reply-To: <136216@nixpkgs.nixlore.dev>
-References: <136216@nixpkgs.nixlore.dev>
+Subject: Re: Error building system when adding services.xserver.enable=true
+Date: Tue, 31 Aug 2021 04:51:00 +0000
+Message-ID: <136224.c908896739@nixpkgs.nixlore.dev>
+In-Reply-To: <136224@nixpkgs.nixlore.dev>
+References: <136224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136216#pullrequestreview-742272834
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136224#issuecomment-908896739
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+By default nix caches the derivations, so it might be that it still doesn't work, but since the derivation is built it's happy now.
 
-Change LGTM. Test building some Pantheon 6 apps (with `vala_0_52`) and `xfce.xfce4-dockbarx-plugin` (with `vala_0_48`), both LGTM. Seems that nothing is using `vala_0_50` currently.
-
-Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
+You could test with something like `nix-build -A font-cursor-misc --check` to force rebuilding (not 100% sure about the attribute name) with the different nix settings.
