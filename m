@@ -1,27 +1,25 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] LuaJIT: bump, fix issue with `pcall` on `aarch64-darwin`
-Date: Tue, 31 Aug 2021 06:14:36 +0000
-Message-ID: <135672.rc699013110@nixpkgs.nixlore.dev>
-In-Reply-To: <135672.rc696488718@nixpkgs.nixlore.dev>
-References: <135672@nixpkgs.nixlore.dev> <135672.rc696488718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: fix on x86_64-darwin
+Date: Tue, 31 Aug 2021 07:20:41 +0000
+Message-ID: <135989.c908969330@nixpkgs.nixlore.dev>
+In-Reply-To: <135989@nixpkgs.nixlore.dev>
+References: <135989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135672#discussion_r699013110
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135989#issuecomment-908969330
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-> @@ -26,28 +27,34 @@ assert enableJITDebugModule -> enableJIT;
-> [...]
-> +    inherit sha256 rev;
->    };
->  
->    luaversion = "5.1";
->  
-> +  # Fix for pcall on aarch64-darwin.
-> +  # Upstream issue: https://github.com/LuaJIT/LuaJIT/issues/698
-> +  patches = lib.optionals (stdenv.hostPlatform.system == "aarch64-darwin") [ ./aarch64-darwin-disable-unwind-external.patch ];
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-@SuperSandro2000 are you fine with this approach ? If yes, lets merge this one.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-135989-to-release-21.05 origin/release-21.05
+cd .worktree/backport-135989-to-release-21.05
+git checkout -b backport-135989-to-release-21.05
+ancref=$(git merge-base c0c88243ee64e4fd5bbedf3c79f411f0b942880c e2e44d9b5c6bf84b89d2f5bb7145e95923aa43f4)
+git cherry-pick -x $ancref..e2e44d9b5c6bf84b89d2f5bb7145e95923aa43f4
+```
