@@ -1,25 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bear: fix on x86_64-darwin
-Date: Tue, 31 Aug 2021 07:50:38 +0000
-Message-ID: <135989.c908987738@nixpkgs.nixlore.dev>
-In-Reply-To: <135989@nixpkgs.nixlore.dev>
-References: <135989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipes-rs: init at 1.4.4
+Date: Tue, 31 Aug 2021 08:42:30 +0000
+Message-ID: <135615.rc699112901@nixpkgs.nixlore.dev>
+In-Reply-To: <135615.rc697926011@nixpkgs.nixlore.dev>
+References: <135615@nixpkgs.nixlore.dev> <135615.rc697926011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135989#issuecomment-908987738
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135615#discussion_r699112901
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/misc/screensavers/pipes-rs/default.nix b/pkgs/misc/screensavers/pipes-rs/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "lhvy";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "drqoKkju1EkcWGNnliEah37wVhtU2ddJSOZ5MnCNbuo=";
+> +  };
+> +
+> +  cargoLock = { lockFile = ./Cargo.lock; };
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-135989-to-release-21.05 origin/release-21.05
-cd .worktree/backport-135989-to-release-21.05
-git checkout -b backport-135989-to-release-21.05
-ancref=$(git merge-base c0c88243ee64e4fd5bbedf3c79f411f0b942880c e2e44d9b5c6bf84b89d2f5bb7145e95923aa43f4)
-git cherry-pick -x $ancref..e2e44d9b5c6bf84b89d2f5bb7145e95923aa43f4
-```
+The reason behind this action was the different sha256 produced by the local package build compared to the build performed by Ofborg. Thus we I thought it would've been easier to use a cargo.lock file instead. 
+
+Maybe that was not the wisest choice and that the sha256 was different because @VergeDX built it in his MacOS system, I don't know. Do enlighten us if you do know something that we are not aware of! :)
