@@ -1,34 +1,39 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.zfs: fix m4 script when not using GCC
-Date: Tue, 31 Aug 2021 00:26:01 +0000
-Message-ID: <136251.patch.5280cdee8d6c@nixpkgs.nixlore.dev>
-In-Reply-To: <136251@nixpkgs.nixlore.dev>
-References: <136251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ddcci-driver: use kernel's make flags
+Date: Tue, 31 Aug 2021 00:30:56 +0000
+Message-ID: <136249.c908802726@nixpkgs.nixlore.dev>
+In-Reply-To: <136249@nixpkgs.nixlore.dev>
+References: <136249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136251/commits/5280cdee8d6c3ec3155150c703ccd50d038b2cdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136249#issuecomment-908802726
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 136249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 517e6036e780..d99b72c65b12 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -47,6 +47,11 @@ let
- 
-       postPatch = optionalString buildKernel ''
-         patchShebangs scripts
-+
-+        # https://github.com/openzfs/zfs/issues/10107
-+        substituteInPlace ./config/kernel.m4 \
-+          --replace "make modules" "make CC=$CC modules"
-+
-         # The arrays must remain the same length, so we repeat a flag that is
-         # already part of the command and therefore has no effect.
-         substituteInPlace ./module/os/linux/zfs/zfs_ctldir.c \
+  2 packages marked as broken and skipped:
+
+- linuxPackages-libre.ddcci-driver
+- linuxPackages_latest-libre.ddcci-driver
+
+  16 packages built:
+
+- linuxPackages.ddcci-driver
+- linuxPackages_4_14.ddcci-driver
+- linuxPackages_4_14_hardened.ddcci-driver
+- linuxPackages_4_19.ddcci-driver
+- linuxPackages_4_19_hardened.ddcci-driver
+- linuxPackages_4_4.ddcci-driver
+- linuxPackages_4_9.ddcci-driver
+- linuxPackages_hardened.ddcci-driver (linuxPackages_5_10_hardened.ddcci-driver)
+- linuxPackages_5_13.ddcci-driver
+- linuxPackages_5_14.ddcci-driver
+- linuxPackages_5_4.ddcci-driver
+- linuxPackages_5_4_hardened.ddcci-driver
+- linuxPackages_lqx.ddcci-driver
+- linuxPackages_testing_bcachefs.ddcci-driver
+- linuxPackages_xanmod.ddcci-driver
+- linuxPackages_zen.ddcci-driver
