@@ -1,27 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lucenepp: 3.0.7 -> 3.0.8
-Date: Tue, 31 Aug 2021 17:13:39 +0000
-Message-ID: <134481.rc699523616@nixpkgs.nixlore.dev>
-In-Reply-To: <134481.rc693785107@nixpkgs.nixlore.dev>
-References: <134481@nixpkgs.nixlore.dev> <134481.rc693785107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspg: 4.5.0 -> 5.3.4
+Date: Tue, 31 Aug 2021 18:37:27 +0000
+Message-ID: <134461.merged.1630435047@nixpkgs.nixlore.dev>
+In-Reply-To: <134461@nixpkgs.nixlore.dev>
+References: <134461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134481#discussion_r699523616
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134461
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/lucene++/default.nix b/pkgs/development/libraries/lucene++/default.nix
-> @@ -1,28 +1,36 @@
-> [...]
->  
-> -  cmakeFlags = [ "-DGTEST_INCLUDE_DIR=${gtest}/include" ];
-> -  nativeBuildInputs = [ cmake ];
-> -  buildInputs = [ boost gtest ];
-> +  checkPhase= ''
-> +    runHook preCheck
-> +    LD_LIBRARY_PATH=$PWD/src/contrib:$PWD/src/core \
-> +            src/test/lucene++-tester
-
-What was the last sentiment here? Do you want me to change it? I dont see much use in that.
+Merged into master as b68a949feea62cf6d25f402a58d3e332e5384af2.
