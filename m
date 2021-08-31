@@ -1,37 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nmap: 7.91 -> 7.92
-Date: Tue, 31 Aug 2021 09:44:11 +0000
-Message-ID: <136279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nmap: 7.91 -> 7.92
+Date: Tue, 31 Aug 2021 09:44:12 +0000
+Message-ID: <136279.patch.7bcc7aad5900@nixpkgs.nixlore.dev>
+In-Reply-To: <136279@nixpkgs.nixlore.dev>
+References: <136279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136279/commits/7bcc7aad5900bbd334ca9e7027bce37036b406eb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 7.92
-
-Change log: https://nmap.org/changelog.html#7.92
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136279
-base-commit: b05c309ff95a3f75daeaa9cd0e97b2bef6fdc504
+ pkgs/tools/security/nmap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/nmap/default.nix b/pkgs/tools/security/nmap/default.nix
+index a6d2ab143621..ff416f793e1c 100644
+--- a/pkgs/tools/security/nmap/default.nix
++++ b/pkgs/tools/security/nmap/default.nix
+@@ -12,11 +12,11 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "nmap${optionalString graphicalSupport "-graphical"}-${version}";
+-  version = "7.91";
++  version = "7.92";
+ 
+   src = fetchurl {
+     url = "https://nmap.org/dist/nmap-${version}.tar.bz2";
+-    sha256 = "001kb5xadqswyw966k2lqi6jr6zz605jpp9w4kmm272if184pk0q";
++    sha256 = "sha256-pUefL4prCyUWdn0vcYnDhsHchY2ZcWfX7Fz8eYx1caE=";
+   };
+ 
+   patches = [ ./zenmap.patch ]
