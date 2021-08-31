@@ -1,66 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pyfaidx: 0.6.1 -> 0.6.2
-Date: Tue, 31 Aug 2021 12:35:59 +0000
-Message-ID: <136259.c909196612@nixpkgs.nixlore.dev>
-In-Reply-To: <136259@nixpkgs.nixlore.dev>
-References: <136259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.dropbox: use source from git, since it contains documentation
+Date: Tue, 31 Aug 2021 12:39:04 +0000
+Message-ID: <136291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136259#issuecomment-909196612
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136291
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136259` at b52793b5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages marked as broken and skipped:
+While there is discussion (#136100) about building Sphinx documentation
+in nixpkgs proper, this change makes life easier for those who build
+documentation out-of-tree, in personal overlays, since it allows inheriting
+"src" attribute instead of matching git and pypi themself.
 
-- python38Packages.cnvkit
-- python39Packages.cnvkit
-- truvari
+###### Things done
 
-  2 packages built successfully:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python38Packages.pyfaidx
-- python39Packages.pyfaidx
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pyfaidx/default.nix:20:0:
-```
-   |
-20 |     description = "Python classes for indexing, retrieval, and in-place modification of FASTA files using a samtools compatible index";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 136259` at b52793b5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python38Packages.cnvkit <https://gist.github.com/12a8b290368263d4a13a9ee40dbd9bfb>
-- python39Packages.cnvkit <https://gist.github.com/b6be9c1a67d6f599051cf76d6c68b518>
-
-  3 packages built successfully:
-
-- python38Packages.pyfaidx
-- python39Packages.pyfaidx
-- truvari
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pyfaidx/default.nix:20:0:
-```
-   |
-20 |     description = "Python classes for indexing, retrieval, and in-place modification of FASTA files using a samtools compatible index";
-   | ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136291
+base-commit: d3501f7427f7de4c2f44cd40078b8444de19a279
