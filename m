@@ -1,18 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tasks/network-interfaces: Assign mac to new wlan interface instead of underlying one
-Date: Tue, 31 Aug 2021 16:01:44 +0000
-Message-ID: <135315.r742920463@nixpkgs.nixlore.dev>
-In-Reply-To: <135315@nixpkgs.nixlore.dev>
-References: <135315@nixpkgs.nixlore.dev>
+Subject: Re: netbsd.compat cannot be cross-compiled
+Date: Tue, 31 Aug 2021 16:29:49 +0000
+Message-ID: <135332.c909393421@nixpkgs.nixlore.dev>
+In-Reply-To: <135332@nixpkgs.nixlore.dev>
+References: <135332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135315#pullrequestreview-742920463
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135332#issuecomment-909393421
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is really tricky, because the Makefile supports cross-compilation, but assumes that you'll always want libnbcompat for the build system (host system in NetBSD terminology), because it's intended to be used for building other build tools that don't get installed.
 
-Looks good beside the test being flaky.
-Also please squash the commits into a single one when you're done.
+Convincing it to build for the host system instead is not going to be easy.
