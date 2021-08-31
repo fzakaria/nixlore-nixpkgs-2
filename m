@@ -1,39 +1,23 @@
-From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kio: add util-linux for libmount dependency
-Date: Tue, 31 Aug 2021 21:51:50 +0000
-Message-ID: <136341.patch.a6ca3bcfeb89@nixpkgs.nixlore.dev>
-In-Reply-To: <136341@nixpkgs.nixlore.dev>
-References: <136341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-tools: install missing tools
+Date: Tue, 31 Aug 2021 21:52:58 +0000
+Message-ID: <136174.rc699698973@nixpkgs.nixlore.dev>
+In-Reply-To: <136174.rc699691942@nixpkgs.nixlore.dev>
+References: <136174@nixpkgs.nixlore.dev> <136174.rc699691942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136341/commits/a6ca3bcfeb89e0ade1dea615fbfcb010135950a1
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136174#discussion_r699698973
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kde-frameworks/kio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
+> @@ -23,8 +27,13 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> +  postPatch = ''
+> +    sed -i -E "0,/import api_pb2/ s//from google.protobuf import api_pb2/" vendor/avb/aftltool.py
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kio/default.nix b/pkgs/development/libraries/kde-frameworks/kio/default.nix
-index 47b958ea0b32..84957c183ff5 100644
---- a/pkgs/development/libraries/kde-frameworks/kio/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kio/default.nix
-@@ -1,6 +1,6 @@
- {
-   mkDerivation, fetchpatch,
--  extra-cmake-modules, kdoctools, qttools,
-+  util-linux, extra-cmake-modules, kdoctools, qttools,
-   karchive, kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons,
-   kdbusaddons, ki18n, kiconthemes, kitemviews, kjobwidgets, knotifications,
-   kservice, ktextwidgets, kwallet, kwidgetsaddons, kwindowsystem, kxmlgui,
-@@ -11,7 +11,7 @@ mkDerivation {
-   name = "kio";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    karchive kconfigwidgets kdbusaddons ki18n kiconthemes knotifications
-+    util-linux karchive kconfigwidgets kdbusaddons ki18n kiconthemes knotifications
-     ktextwidgets kwallet kwidgetsaddons kwindowsystem qtscript qtx11extras
-     kcrash
-   ];
+I used `substituteInPlace` first but there is exact two `import api_pb2` and we only need to fix first one. Check [this line](https://android.googlesource.com/platform/external/avb/+/4749d5547d9f5f54b0407d82b5f52ea85c8f0d9c/aftltool.py#1497). `substituteInPlace` replaces both of them.
