@@ -1,76 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rhash: 1.4.1 -> 1.4.2
-Date: Tue, 31 Aug 2021 10:04:10 +0000
-Message-ID: <136282.patch.0c4c35545718@nixpkgs.nixlore.dev>
-In-Reply-To: <136282@nixpkgs.nixlore.dev>
-References: <136282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ipfs auto migrations
+Date: Tue, 31 Aug 2021 10:06:01 +0000
+Message-ID: <136261.rc699176515@nixpkgs.nixlore.dev>
+In-Reply-To: <136261.patch.8bce3034fda3@nixpkgs.nixlore.dev>
+References: <136261@nixpkgs.nixlore.dev> <136261.patch.8bce3034fda3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136282/commits/0c4c3554571809f62f89021ee1c9c147152d9d2a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136261#discussion_r699176515
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/rhash/default.nix | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -234,25 +246,28 @@ in {
+>          ipfs --offline config Mounts.FuseAllowOther --json true
+>          ipfs --offline config Mounts.IPFS ${cfg.ipfsMountDir}
+>          ipfs --offline config Mounts.IPNS ${cfg.ipnsMountDir}
+> +      '' + optionalString cfg.autoMigrate ''
+> +        IPFS_PATH=${cfg.dataDir} ${pkgs.ipfs-migrator}/bin/fs-repo-migrations
 
-diff --git a/pkgs/tools/security/rhash/default.nix b/pkgs/tools/security/rhash/default.nix
-index 68bf35a751e7..205a9b25841e 100644
---- a/pkgs/tools/security/rhash/default.nix
-+++ b/pkgs/tools/security/rhash/default.nix
-@@ -1,23 +1,28 @@
--{ lib, stdenv, fetchFromGitHub, which
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, which
- , enableStatic ? stdenv.hostPlatform.isStatic
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.4.1";
-+  version = "1.4.2";
-   pname = "rhash";
- 
-   src = fetchFromGitHub {
-     owner = "rhash";
-     repo = "RHash";
-     rev = "v${version}";
--    sha256 = "sha256-kmi1FtJYPBUdMfJlzEsQkTwcYB99isP3yzH1EYlk54g=";
-+    sha256 = "sha256-HkDgWwHoRWCNtWyfP4sj3veEd+KT5J7yL4J4Z/hJcrE=";
-   };
- 
-   nativeBuildInputs = [ which ];
- 
-   # configure script is not autotools-based, doesn't support these options
-   dontAddStaticConfigureFlags = true;
-+
-   configurePlatforms = [ ];
-+
-   configureFlags = [
-     "--ar=${stdenv.cc.targetPrefix}ar"
-     (lib.enableFeature enableStatic "static")
-@@ -28,14 +33,18 @@ stdenv.mkDerivation rec {
- 
-   checkTarget = "test-full";
- 
--  installTargets = [ "install" "install-lib-headers" ]
--    ++ lib.optional (!enableStatic) "install-lib-so-link";
-+  installTargets = [
-+    "install"
-+    "install-lib-headers"
-+  ] ++ lib.optional (!enableStatic) [
-+    "install-lib-so-link"
-+  ];
- 
-   meta = with lib; {
-     homepage = "http://rhash.sourceforge.net/";
-     description = "Console utility and library for computing and verifying hash sums of files";
-     license = licenses.bsd0;
-     platforms = platforms.all;
--    maintainers = [ maintainers.andrewrk ];
-+    maintainers = with maintainers; [ andrewrk ];
-   };
- }
+Is setting the path necessary? It is already set for the whole unit.
