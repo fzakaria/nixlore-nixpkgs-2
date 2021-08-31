@@ -1,31 +1,27 @@
-From: "Diep Pham" <me@favadi.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcmtk: support darwin platform
-Date: Tue, 31 Aug 2021 05:48:05 +0000
-Message-ID: <136265.patch.62217c99e2f1@nixpkgs.nixlore.dev>
-In-Reply-To: <136265@nixpkgs.nixlore.dev>
-References: <136265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalonetray: 0.8.3 -> 0.8.4
+Date: Tue, 31 Aug 2021 05:49:22 +0000
+Message-ID: <136188.rc699001835@nixpkgs.nixlore.dev>
+In-Reply-To: <136188.rc698767464@nixpkgs.nixlore.dev>
+References: <136188@nixpkgs.nixlore.dev> <136188.rc698767464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136265/commits/62217c99e2f1625482a8db1f90289ea580ac30ab
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136188#discussion_r699001835
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 604ad25af49ac679bb28419b35237dcba46bb6d9)
----
- pkgs/applications/science/medicine/dcmtk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/window-managers/stalonetray/default.nix b/pkgs/applications/window-managers/stalonetray/default.nix
+> @@ -1,29 +1,63 @@
+> [...]
+> +      ac_str = "AC_SUBST(DOCBOOK_ROOT)";
+> +      ac_str_sub = "DOCBOOK_ROOT=${db_root}; ${ac_str}";
+> +      dtd_str = "http://www.oasis-open.org/docbook/xml/4.4/docbookx.dtd";
+> +      dtd_str_sub = "${docbook_xml_dtd_44}/xml/dtd/docbook/docbookx.dtd";
+> +    in
+> +      ''
+> +        substituteInPlace configure.ac --replace '${ac_str}' '${ac_str_sub}'
+> +        substituteInPlace stalonetray.xml.in --replace '${dtd_str}' '${dtd_str_sub}'
 
-diff --git a/pkgs/applications/science/medicine/dcmtk/default.nix b/pkgs/applications/science/medicine/dcmtk/default.nix
-index 8a06260ebc71..b6a9c161638a 100644
---- a/pkgs/applications/science/medicine/dcmtk/default.nix
-+++ b/pkgs/applications/science/medicine/dcmtk/default.nix
-@@ -26,6 +26,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://dicom.offis.de/dcmtk";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ iimog ];
--    platforms = platforms.linux;
-+    platforms = with platforms; linux ++ darwin;
-   };
- }
+Thank you, the first line is indeed enough if the docbook is provided separately.
