@@ -1,39 +1,36 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ddcci-driver: use kernel's make flags
-Date: Tue, 31 Aug 2021 00:30:56 +0000
-Message-ID: <136249.c908802726@nixpkgs.nixlore.dev>
-In-Reply-To: <136249@nixpkgs.nixlore.dev>
-References: <136249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caddy: 2.4.3 -> 2.4.4
+Date: Tue, 31 Aug 2021 01:03:05 +0000
+Message-ID: <136252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136249#issuecomment-908802726
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136252
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages marked as broken and skipped:
+https://github.com/caddyserver/caddy/releases/tag/v2.4.4
 
-- linuxPackages-libre.ddcci-driver
-- linuxPackages_latest-libre.ddcci-driver
+###### Things done
 
-  16 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- linuxPackages.ddcci-driver
-- linuxPackages_4_14.ddcci-driver
-- linuxPackages_4_14_hardened.ddcci-driver
-- linuxPackages_4_19.ddcci-driver
-- linuxPackages_4_19_hardened.ddcci-driver
-- linuxPackages_4_4.ddcci-driver
-- linuxPackages_4_9.ddcci-driver
-- linuxPackages_hardened.ddcci-driver (linuxPackages_5_10_hardened.ddcci-driver)
-- linuxPackages_5_13.ddcci-driver
-- linuxPackages_5_14.ddcci-driver
-- linuxPackages_5_4.ddcci-driver
-- linuxPackages_5_4_hardened.ddcci-driver
-- linuxPackages_lqx.ddcci-driver
-- linuxPackages_testing_bcachefs.ddcci-driver
-- linuxPackages_xanmod.ddcci-driver
-- linuxPackages_zen.ddcci-driver
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136252
+base-commit: 977ac07fed14848c0dcbf0e17da1f5ea2778d600
