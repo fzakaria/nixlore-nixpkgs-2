@@ -1,13 +1,13 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixUnstable: pre20210802_47e96bb -> pre20210830_50a3586
-Date: Tue, 31 Aug 2021 13:15:07 +0000
-Message-ID: <136271.rc699311100@nixpkgs.nixlore.dev>
-In-Reply-To: <136271.patch.cb9dfc050be9@nixpkgs.nixlore.dev>
-References: <136271@nixpkgs.nixlore.dev> <136271.patch.cb9dfc050be9@nixpkgs.nixlore.dev>
+Date: Tue, 31 Aug 2021 13:16:11 +0000
+Message-ID: <136271.rc699312044@nixpkgs.nixlore.dev>
+In-Reply-To: <136271.rc699311100@nixpkgs.nixlore.dev>
+References: <136271@nixpkgs.nixlore.dev> <136271.rc699311100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136271#discussion_r699311100
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136271#discussion_r699312044
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      owner = "NixOS";
 > +      owner = "hercules-ci";
 
-Perhaps just a leftover from testing ?
+It's an unmerged PR. This is actually a draft PR now.
