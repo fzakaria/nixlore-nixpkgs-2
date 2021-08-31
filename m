@@ -1,37 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zeroconf: 0.36.0 -> 0.36.2
-Date: Tue, 31 Aug 2021 09:13:37 +0000
-Message-ID: <136276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zeroconf: 0.36.0 -> 0.36.2
+Date: Tue, 31 Aug 2021 09:13:38 +0000
+Message-ID: <136276.patch.9064e2c44257@nixpkgs.nixlore.dev>
+In-Reply-To: <136276@nixpkgs.nixlore.dev>
+References: <136276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136276/commits/9064e2c442578f5b6c53c173f31fa75158ebb01a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.36.2
-
-Change log: https://github.com/jstasiak/python-zeroconf/releases/tag/0.36.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136276
-base-commit: 1392ff98cc1f3e5fcb7c3a6b8c0c1be026f864f9
+ pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
+index 4cda57cd9a23..618396a90b42 100644
+--- a/pkgs/development/python-modules/zeroconf/default.nix
++++ b/pkgs/development/python-modules/zeroconf/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "zeroconf";
+-  version = "0.36.0";
++  version = "0.36.2";
+   format = "setuptools";
+   disabled = pythonOlder "3.6";
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "jstasiak";
+     repo = "python-zeroconf";
+     rev = version;
+-    sha256 = "sha256-HeqsyAmqCUZ1htTv0tHywqYl3ZZBklTU37qaPV++vhU=";
++    sha256 = "sha256-3QRrGfyMXiSas70IL19/DQAPf7I6vdg/itiZlD4/pvg=";
+   };
+ 
+   propagatedBuildInputs = [
