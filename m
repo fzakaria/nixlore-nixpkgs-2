@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_merkaartor:_0.18.4_=E2=86=92_0.19.0?=
-Date: Tue, 31 Aug 2021 19:30:10 +0000
-Message-ID: <135925.c909542844@nixpkgs.nixlore.dev>
-In-Reply-To: <135925@nixpkgs.nixlore.dev>
-References: <135925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] WIP: bluespec: unstable-2021.03.29 -> 2021.07
+Date: Tue, 31 Aug 2021 21:53:58 +0000
+Message-ID: <135711.merged.1630446838@nixpkgs.nixlore.dev>
+In-Reply-To: <135711@nixpkgs.nixlore.dev>
+References: <135711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135925#issuecomment-909542844
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135711
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erictapen sha256 hash changed for some reason, I have no idea why.
+Merged into master as 912565a7081615a61811ee2b5e64c6216b425e6a.
