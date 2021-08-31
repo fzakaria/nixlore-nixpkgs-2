@@ -1,31 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequoia: fix license
-Date: Tue, 31 Aug 2021 15:16:43 +0000
-Message-ID: <136301.patch.d5228a977865@nixpkgs.nixlore.dev>
-In-Reply-To: <136301@nixpkgs.nixlore.dev>
-References: <136301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ngn-k: init at unstable-2021-08-30
+Date: Tue, 31 Aug 2021 15:29:11 +0000
+Message-ID: <136302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136301/commits/d5228a9778655902823487b2e958890bc56d08da
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136302
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sequoia/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
-index d84f6f299005..18db48dfb249 100644
---- a/pkgs/tools/security/sequoia/default.nix
-+++ b/pkgs/tools/security/sequoia/default.nix
-@@ -102,7 +102,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "A cool new OpenPGP implementation";
-     homepage = "https://sequoia-pgp.org/";
--    license = licenses.gpl3;
-+    license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ minijackson doronbehar ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136302
+base-commit: f7081230ab66364a99bb0bdfc763bda6488a86df
