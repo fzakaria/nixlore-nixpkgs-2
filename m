@@ -1,47 +1,62 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] step-cli: 0.16.1 -> 0.17.2
-Date: Tue, 31 Aug 2021 10:15:31 +0000
-Message-ID: <136283.patch.afde3709d7eb@nixpkgs.nixlore.dev>
-In-Reply-To: <136283@nixpkgs.nixlore.dev>
-References: <136283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zeroconf: 0.36.0 -> 0.36.2
+Date: Tue, 31 Aug 2021 10:18:48 +0000
+Message-ID: <136276.c909101432@nixpkgs.nixlore.dev>
+In-Reply-To: <136276@nixpkgs.nixlore.dev>
+References: <136276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136283/commits/afde3709d7eb5d34275ab3d65a3a1afc78d3d413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136276#issuecomment-909101432
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/step-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 136276` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/step-cli/default.nix b/pkgs/tools/security/step-cli/default.nix
-index c91a83c0a0d7..c1d5e0ec5b2c 100644
---- a/pkgs/tools/security/step-cli/default.nix
-+++ b/pkgs/tools/security/step-cli/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "step-cli";
--  version = "0.16.1";
-+  version = "0.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "smallstep";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-gMXvHPqWvaZmzWiWrxlknaMkUraS64yrKl+RzAF7c4I=";
-+    sha256 = "sha256-w+1iL/Y1OKksIqGJvft734NmjLbxm2yebV/xjhzOubM=";
-   };
- 
-   ldflags = [
-@@ -25,7 +25,7 @@ buildGoModule rec {
-     rm command/certificate/remote_test.go
-   '';
- 
--  vendorSha256 = "sha256-WF2UD0LwzCMkoW1EfcjV+9ZboPp1oWhmsSEryj13Kg0=";
-+  vendorSha256 = "sha256-71DH7/kU/nZqbsrRWkxa3JV3pevGjjOKDjn8gIWSDkE=";
- 
-   meta = with lib; {
-     description = "A zero trust swiss army knife for working with X509, OAuth, JWT, OATH OTP, etc";
+  44 packages built:
+
+- calibre
+- catt
+- cinnamon.warpinator
+- cura
+- curaLulzbot
+- dpt-rp1-py
+- esphome
+- expliot
+- gnomecast
+- home-assistant
+- home-assistant-cli
+- mkchromecast
+- octoprint
+- platformio
+- python38Packages.HAP-python (python38Packages.hap-python)
+- python38Packages.PyChromecast
+- python38Packages.aioesphomeapi
+- python38Packages.aiohomekit
+- python38Packages.boschshcpy
+- python38Packages.devolo-home-control-api
+- python38Packages.libpurecool
+- python38Packages.libsoundtouch
+- python38Packages.netdisco
+- python38Packages.openwebifpy
+- python38Packages.pyatv
+- python38Packages.python-miio
+- python38Packages.pyvizio
+- python38Packages.webthing
+- python38Packages.zeroconf
+- python39Packages.HAP-python (python39Packages.hap-python)
+- python39Packages.PyChromecast
+- python39Packages.aioesphomeapi
+- python39Packages.aiohomekit
+- python39Packages.boschshcpy
+- python39Packages.devolo-home-control-api
+- python39Packages.libpurecool
+- python39Packages.libsoundtouch
+- python39Packages.netdisco
+- python39Packages.openwebifpy
+- python39Packages.pyatv
+- python39Packages.python-miio
+- python39Packages.pyvizio
+- python39Packages.webthing
+- python39Packages.zeroconf
