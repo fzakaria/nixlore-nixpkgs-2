@@ -1,20 +1,23 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.protonup: init at 0.1.4
-Date: Tue, 31 Aug 2021 15:59:44 +0000
-Message-ID: <135948.r742915818@nixpkgs.nixlore.dev>
-In-Reply-To: <135948@nixpkgs.nixlore.dev>
-References: <135948@nixpkgs.nixlore.dev>
+Date: Tue, 31 Aug 2021 16:01:56 +0000
+Message-ID: <135948.rc699468621@nixpkgs.nixlore.dev>
+In-Reply-To: <135948.rc699462945@nixpkgs.nixlore.dev>
+References: <135948@nixpkgs.nixlore.dev> <135948.rc699462945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135948#pullrequestreview-742915818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135948#discussion_r699468621
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python modules have their home in `pkgs/development/python-modules/`
+> diff --git a/pkgs/tools/package-management/protonup/default.nix b/pkgs/tools/package-management/protonup/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib, buildPythonPackage, pythonOlder, fetchPypi, requests, configparser, pytest }:
 
-Could you please squash the commits for the package (keep the one for `maintainer-list.nix`)?
+```bash
+nix run -f https://github.com/jtojnar/nixpkgs-hammering/archive/master.tar.gz -c nixpkgs-hammer [pkg_name]
+```
 
-- `maintainers/maintainer-list.nix` -> `maintainers: add flexagoon`
-- `pkgs/development/python-modules/protonu/defult.nix` - > `python3Packages.protonup: init at 0.1.4`
+can help to identify issues. This is what the bot [did](https://github.com/NixOS/nixpkgs/pull/135948#issuecomment-907534081).
