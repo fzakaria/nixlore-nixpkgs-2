@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logstash: fix passthru.tests
-Date: Tue, 31 Aug 2021 09:05:10 +0000
-Message-ID: <136273.merged.1630400710@nixpkgs.nixlore.dev>
-In-Reply-To: <136273@nixpkgs.nixlore.dev>
-References: <136273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-bin: 6.2.0 -> 6.3.1
+Date: Tue, 31 Aug 2021 09:08:26 +0000
+Message-ID: <136226.c909048307@nixpkgs.nixlore.dev>
+In-Reply-To: <136226@nixpkgs.nixlore.dev>
+References: <136226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136273
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136226#issuecomment-909048307
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 274c9f6e0bab2cf7955059ee317098d1f6d9b643.
+GUI works for me.
