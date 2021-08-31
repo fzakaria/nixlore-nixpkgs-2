@@ -1,15 +1,26 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium headless / chromedriver (Selenium) does not work inside nix sandbox
-Date: Tue, 31 Aug 2021 14:11:36 +0000
-Message-ID: <136207.closed.1630419096@nixpkgs.nixlore.dev>
-In-Reply-To: <136207@nixpkgs.nixlore.dev>
-References: <136207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ell: 0.42 -> 0.43, iwd: 1.16 -> 1.17
+Date: Tue, 31 Aug 2021 14:14:38 +0000
+Message-ID: <136284.rc699367454@nixpkgs.nixlore.dev>
+In-Reply-To: <136284.rc699247078@nixpkgs.nixlore.dev>
+References: <136284@nixpkgs.nixlore.dev> <136284.rc699247078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136207
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136284#discussion_r699367454
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
+> @@ -56,6 +57,14 @@ stdenv.mkDerivation rec {
+>      "--with-systemd-networkdir=${placeholder "out"}/lib/systemd/network/"
+>    ];
+>  
+> +  patches = [
+> +    # Fix failure in test-eapol. Remove when bumping to 1.18
+> +    (fetchpatch {
+> +      url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git/patch/?id=ed10b00afa3f4c087b46d7ba0b60a47bd05d8b39";
+> +      sha256 = "0a6lz0wig5bsjvyx9f7r7amwi1ykapdqm1339ixa4356824mmjz8";
+
+Yeah, it builds fine, as noted in the PR. It also builds fine with your hash though. I'm not really sure what to do, if anything, in this case?
