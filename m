@@ -1,15 +1,27 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanagerapplet: 1.22.0 -> 1.24.0
-Date: Tue, 31 Aug 2021 16:16:31 +0000
-Message-ID: <136285.merged.1630426591@nixpkgs.nixlore.dev>
-In-Reply-To: <136285@nixpkgs.nixlore.dev>
-References: <136285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 2.1.0 -> unstable-2021-08-30
+Date: Tue, 31 Aug 2021 16:24:30 +0000
+Message-ID: <136299.rc699486970@nixpkgs.nixlore.dev>
+In-Reply-To: <136299.rc699468346@nixpkgs.nixlore.dev>
+References: <136299@nixpkgs.nixlore.dev> <136299.rc699468346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136285
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136299#discussion_r699486970
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9f6f7b1d3082cad546d02ffe9c7b9f6b4c9ee1a.
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -210,13 +210,14 @@ in {
+> [...]
+>      # check the release notes for compatible kernels
+> -    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.14";
+> +    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.15";
+>      latestCompatibleLinuxPackages = linuxPackages_5_13;
+>  
+>      # this package should point to a version / git revision compatible with the latest kernel release
+> -    version = "2.1.0";
+> +    version = "unstable-2021-08-30";
+
+date is easier to sort with nix-env.
