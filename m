@@ -1,29 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nextcloud22: 22.1.0 -> 22.1.1
-Date: Tue, 31 Aug 2021 12:44:26 +0000
-Message-ID: <136268.c909202403@nixpkgs.nixlore.dev>
-In-Reply-To: <136268@nixpkgs.nixlore.dev>
-References: <136268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanagerapplet: 1.22.0 -> 1.24.0
+Date: Tue, 31 Aug 2021 12:45:18 +0000
+Message-ID: <136285.r742676922@nixpkgs.nixlore.dev>
+In-Reply-To: <136285@nixpkgs.nixlore.dev>
+References: <136285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136268#issuecomment-909202403
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136285#pullrequestreview-742676922
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136268` at 46d36e4a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
-
-- nextcloud22
-- nixos-install-tools
-
---------
-
-Result of `nixpkgs-review pr 136268` at 46d36e4a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nextcloud22
-- nixos-install-tools
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
