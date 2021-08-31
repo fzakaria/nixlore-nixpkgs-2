@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-kms: 2.5.0 -> 2.6.0
-Date: Tue, 31 Aug 2021 19:42:38 +0000
-Message-ID: <136333.patch.b00e4cb94264@nixpkgs.nixlore.dev>
-In-Reply-To: <136333@nixpkgs.nixlore.dev>
-References: <136333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spectral-cube: add missing dependencies
+Date: Tue, 31 Aug 2021 19:43:30 +0000
+Message-ID: <136295.c909556066@nixpkgs.nixlore.dev>
+In-Reply-To: <136295@nixpkgs.nixlore.dev>
+References: <136295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136333/commits/b00e4cb942648fef36a30617e9fc4197652e10d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136295#issuecomment-909556066
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-kms/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 136295` at 7448cab5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-kms/default.nix b/pkgs/development/python-modules/google-cloud-kms/default.nix
-index 9992dc7bc76f..98c4fc55044d 100644
---- a/pkgs/development/python-modules/google-cloud-kms/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-kms/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-kms";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-OuvpnIJeG+O+2Teopq8FYJOHIyi1V3RdlmJEq/fFSxM=";
-+    sha256 = "44be4673ad0a327ea6447967216e124fcd4c7487ca886f000446f6db209988af";
-   };
- 
-   propagatedBuildInputs = [ grpc-google-iam-v1 google-api-core libcst proto-plus ];
+  2 packages built successfully:
+
+- python38Packages.spectral-cube
+- python39Packages.spectral-cube
+
+--------
+
+Result of `nixpkgs-review pr 136295` at 7448cab5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.spectral-cube
+- python39Packages.spectral-cube
