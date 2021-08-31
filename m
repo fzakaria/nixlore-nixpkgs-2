@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wnklmnn" <wnklmnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: 2.1.0 -> unstable-2021-08-30
-Date: Tue, 31 Aug 2021 16:24:30 +0000
-Message-ID: <136299.rc699486970@nixpkgs.nixlore.dev>
-In-Reply-To: <136299.rc699468346@nixpkgs.nixlore.dev>
-References: <136299@nixpkgs.nixlore.dev> <136299.rc699468346@nixpkgs.nixlore.dev>
+Subject: Re: ausweisapp2 does not see smartphone as network-device
+Date: Tue, 31 Aug 2021 16:30:05 +0000
+Message-ID: <136269.c909393624@nixpkgs.nixlore.dev>
+In-Reply-To: <136269@nixpkgs.nixlore.dev>
+References: <136269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136299#discussion_r699486970
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136269#issuecomment-909393624
+X-GitHub-Login: wnklmnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -210,13 +210,14 @@ in {
-> [...]
->      # check the release notes for compatible kernels
-> -    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.14";
-> +    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.15";
->      latestCompatibleLinuxPackages = linuxPackages_5_13;
->  
->      # this package should point to a version / git revision compatible with the latest kernel release
-> -    version = "2.1.0";
-> +    version = "unstable-2021-08-30";
-
-date is easier to sort with nix-env.
+Is there any place where this could be documented? So future users do not have to search for the solution again?
