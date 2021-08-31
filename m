@@ -1,36 +1,18 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-spanner: 3.8.0 -> 3.9.0
-Date: Tue, 31 Aug 2021 18:06:09 +0000
-Message-ID: <136320.patch.f42ac9bd1f3b@nixpkgs.nixlore.dev>
-In-Reply-To: <136320@nixpkgs.nixlore.dev>
-References: <136320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaformatter: fix darwin build
+Date: Tue, 31 Aug 2021 18:11:03 +0000
+Message-ID: <136297.c909479278@nixpkgs.nixlore.dev>
+In-Reply-To: <136297@nixpkgs.nixlore.dev>
+References: <136297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136320/commits/f42ac9bd1f3bc223507c34b28d55eb41cd5315f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136297#issuecomment-909479278
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-spanner/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-index c6e1021f3430..e84e7cc06dbf 100644
---- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-@@ -14,11 +14,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-spanner";
--  version = "3.8.0";
-+  version = "3.9.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-K8K0JjKHWojSVFnUr3GhJP4gflYTXH6V7Mywu4hTvRQ=";
-+    sha256 = "53fe3d903363fb17db155fd05f5356d9b310a519fbebd53903aa426a31cad706";
-   };
- 
-   propagatedBuildInputs = [
+Not sure what is causing this issue.
+on #123530 it [builds on darwin](https://github.com/NixOS/nixpkgs/pull/123530/checks?check_run_id=2621381006)
+on #134669 it [fails on darwin](https://github.com/NixOS/nixpkgs/pull/134669/checks?check_run_id=3363465863)
+There is no changes to luaformatter between these commits, might be changes to `stdenv` that is causing the issue
