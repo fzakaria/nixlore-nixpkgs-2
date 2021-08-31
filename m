@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-translate: 3.3.2 -> 3.4.0
-Date: Tue, 31 Aug 2021 21:37:28 +0000
-Message-ID: <136339.patch.5c3289c3580a@nixpkgs.nixlore.dev>
-In-Reply-To: <136339@nixpkgs.nixlore.dev>
-References: <136339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-tools: install missing tools
+Date: Tue, 31 Aug 2021 21:38:50 +0000
+Message-ID: <136174.rc699691942@nixpkgs.nixlore.dev>
+In-Reply-To: <136174.patch.ea4b2dbcbce0@nixpkgs.nixlore.dev>
+References: <136174@nixpkgs.nixlore.dev> <136174.patch.ea4b2dbcbce0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136339/commits/5c3289c3580a01f00a28ec18d0b093a1c7aa4656
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136174#discussion_r699691942
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-translate/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
+> @@ -23,8 +27,13 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> +  postPatch = ''
+> +    sed -i -E "0,/import api_pb2/ s//from google.protobuf import api_pb2/" vendor/avb/aftltool.py
 
-diff --git a/pkgs/development/python-modules/google-cloud-translate/default.nix b/pkgs/development/python-modules/google-cloud-translate/default.nix
-index f750e7bd54ef..697489602daf 100644
---- a/pkgs/development/python-modules/google-cloud-translate/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-translate/default.nix
-@@ -14,11 +14,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-translate";
--  version = "3.3.2";
-+  version = "3.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-XkHNIu7KWPUpgBceIBqzWgYPCay+Ud1/nM0KbeRnHk0=";
-+    sha256 = "7da158734db646867deb125c144a7a1692a48a134692c4dc54ba420f89db64ae";
-   };
- 
-   propagatedBuildInputs = [
+Could we switch to `substituteInPlace` here? That way it emits a warning if this doesn't match anymore.
