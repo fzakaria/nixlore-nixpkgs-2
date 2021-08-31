@@ -1,49 +1,36 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] increase diskSize for neo4j test to avoid No space left on device exception
-Date: Tue, 31 Aug 2021 15:06:23 +0000
-Message-ID: <136300.patch.ef6522f7baa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] neo4j: 4.1.1 -> 4.3.3
+Date: Tue, 31 Aug 2021 15:06:24 +0000
+Message-ID: <136300.patch.3a4a891f429b@nixpkgs.nixlore.dev>
 In-Reply-To: <136300@nixpkgs.nixlore.dev>
 References: <136300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136300/commits/ef6522f7baa2677e76c50e7785550ece064cc144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136300/commits/3a4a891f429b3fac1a542370e7dfa0ac5ca6fa88
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/neo4j.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/servers/nosql/neo4j/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/neo4j.nix b/nixos/tests/neo4j.nix
-index 936d23ee1b70..ca60f6cd8931 100644
---- a/nixos/tests/neo4j.nix
-+++ b/nixos/tests/neo4j.nix
-@@ -2,10 +2,13 @@ import ./make-test-python.nix {
-   name = "neo4j";
+diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
+index aedd958aa482..7d357d3840e2 100644
+--- a/pkgs/servers/nosql/neo4j/default.nix
++++ b/pkgs/servers/nosql/neo4j/default.nix
+@@ -2,11 +2,11 @@
  
-   nodes = {
--    master =
-+    server =
-       { ... }:
+ stdenv.mkDerivation rec {
+   pname = "neo4j";
+-  version = "4.1.1";
++  version = "4.3.3";
  
-       {
-+	# virtualisation.memorySize = 4096;
-+	virtualisation.diskSize = 1024;
-+
-         services.neo4j.enable = true;
-         # require tls certs to be available
-         services.neo4j.https.enable = false;
-@@ -16,8 +19,8 @@ import ./make-test-python.nix {
-   testScript = ''
-     start_all()
+   src = fetchurl {
+     url = "https://neo4j.com/artifact.php?name=neo4j-community-${version}-unix.tar.gz";
+-    sha256 = "0w8jgbk1fxwivjvasj5l63123wrsz4yfnbwpn78dyh7c1d93lrjg";
++    sha256 = "sha256-uzllwY5hPuc48Hrxx8jamFujyoAlBUzmYmY3bG1PcGU=";
+   };
  
--    master.wait_for_unit("neo4j")
--    master.wait_for_open_port(7474)
--    master.succeed("curl -f http://localhost:7474/")
-+    server.wait_for_unit("neo4j")
-+    server.wait_for_open_port(7474)
-+    server.succeed("curl -f http://localhost:7474/")
-   '';
- }
+   nativeBuildInputs = [ makeWrapper ];
