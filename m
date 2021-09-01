@@ -1,17 +1,17 @@
-From: "LuisChDev" <LuisChDev@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg fails to start in newer NixOS (>= 21.05) on a machine with a broken display and an external screen
-Date: Wed, 01 Sep 2021 03:22:05 +0000
-Message-ID: <136138.c909841945@nixpkgs.nixlore.dev>
-In-Reply-To: <136138@nixpkgs.nixlore.dev>
-References: <136138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kde: plasma5 5.22.4 -> 5.22.5 & kde-frameworks 5.84 -> 5.85
+Date: Wed, 01 Sep 2021 03:30:10 +0000
+Message-ID: <136341.c909845477@nixpkgs.nixlore.dev>
+In-Reply-To: <136341@nixpkgs.nixlore.dev>
+References: <136341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136138#issuecomment-909841945
-X-GitHub-Login: LuisChDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136341#issuecomment-909845477
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps surprisingly, this can be reproduced with a barebones setup - [This](https://pastebin.com/pJn0UKBd) is the config I just used when reinstalling the system. Notice that there's barely anything going on, not even network access, only a user and three programs.
+I am not sure, but I think part of this PR (kde-applications) has already been done in https://github.com/NixOS/nixpkgs/pull/133788, but we probably still need the plasma5 and the kde-frameworks upgrade, so thanks for your contribution!
 
-I still have to try using that option, maybe tomorrow.
+Could you drop the kde-applications upgrade from your PR (maybe also target this PR to `staging` if this is a mass rebuild)?
