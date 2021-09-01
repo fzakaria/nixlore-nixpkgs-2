@@ -1,15 +1,18 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 2.1.9 -> 2.3.5
-Date: Wed, 01 Sep 2021 03:43:16 +0000
-Message-ID: <135523.c909850185@nixpkgs.nixlore.dev>
-In-Reply-To: <135523@nixpkgs.nixlore.dev>
-References: <135523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tasks/network-interfaces: Assign mac to new wlan interface instead of underlying one
+Date: Wed, 01 Sep 2021 05:56:59 +0000
+Message-ID: <135315.c909922220@nixpkgs.nixlore.dev>
+In-Reply-To: <135315@nixpkgs.nixlore.dev>
+References: <135315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135523#issuecomment-909850185
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135315#issuecomment-909922220
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this!
+The `-I` flag is not necessary, but the command is correct.
+Alternatively, you can use of the `nixosTests` attribute and run just this test case:
+
+`nix-build -A nixosTests.networking.scripted.wlanInterface`
