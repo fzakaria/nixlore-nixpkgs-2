@@ -1,29 +1,15 @@
-From: "zeorin" <zeorin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium seems blurry since 81 -> 83 update
-Date: Mon, 30 Aug 2021 09:58:34 +0000
-Message-ID: <89512.c908209232@nixpkgs.nixlore.dev>
-In-Reply-To: <89512@nixpkgs.nixlore.dev>
-References: <89512@nixpkgs.nixlore.dev>
+Subject: Re: clang python bindings
+Date: Wed, 01 Sep 2021 10:55:40 +0000
+Message-ID: <89214.c910168206@nixpkgs.nixlore.dev>
+In-Reply-To: <89214@nixpkgs.nixlore.dev>
+References: <89214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89512#issuecomment-908209232
-X-GitHub-Login: zeorin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89214#issuecomment-910168206
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a similar issue, except in my case all text in chrome is _too small_:
-```
-window.devicePixelRatio
-0.828125
-```
-```
-❯ nix-shell -p xorg.xdpyinfo --command xdpyinfo | grep -B2 resolution
-screen #0:
-  dimensions:    3840x1080 pixels (1204x343 millimeters)
-  resolution:    81x80 dots per inch
-```
-using i3wm, not setting the dpi manually anywhere. I am using 2× 27" 1080p screens, so that probably is _technically correct_, but not what I want. I'll set the DPI manually, then.
-
-EDIT: Yup, that fixes it! :eyeglasses: _Sooo_ much better.
-EDIT 2: This fixes it for Electron apps, too, such as VSCode, Slack, etc.
+I made a packaging attempt here: https://github.com/bjornfor/nixpkgs/commit/63d7b5a236889f223fbfc4b96b2a63b212dba1ae. The major thing that's missing is how to make the python module (or libclang) find system headers. It'd be nice to have some sort of wrapper, but how to wrap a python _module_? (As a workaround one can wrap the python interpreter.)
