@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.numpy-stl: 2.16.0 -> 2.16.2
-Date: Wed, 01 Sep 2021 19:50:52 +0000
-Message-ID: <136411.patch.5ea6fde01160@nixpkgs.nixlore.dev>
-In-Reply-To: <136411@nixpkgs.nixlore.dev>
-References: <136411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 2.0.11 -> 2.0.12
+Date: Wed, 01 Sep 2021 19:53:21 +0000
+Message-ID: <136377.c910664763@nixpkgs.nixlore.dev>
+In-Reply-To: <136377@nixpkgs.nixlore.dev>
+References: <136377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136411/commits/5ea6fde01160311e88859343461c7147a114bbfe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136377#issuecomment-910664763
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numpy-stl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/numpy-stl/default.nix b/pkgs/development/python-modules/numpy-stl/default.nix
-index f9c27b4c79a3..bc8f6159bbba 100644
---- a/pkgs/development/python-modules/numpy-stl/default.nix
-+++ b/pkgs/development/python-modules/numpy-stl/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "numpy-stl";
--  version = "2.16.0";
-+  version = "2.16.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "411c633d2a03c295d98fb26023a6e7f574ceead04015d06e80cdab20b630a742";
-+    sha256 = "3e635b6fb6112a3c5e00e9e20eedab93b9b0c45ff1cc34eb7bdc0b3e922e2d77";
-   };
- 
-   checkInputs = [ pytest pytest-runner ];
+Oh I see you removed the patch reversion - I think we're going to have to reinstate that.
