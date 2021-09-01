@@ -1,17 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_17: init at 1.17.1
-Date: Wed, 01 Sep 2021 05:37:37 +0000
-Message-ID: <127519.c909909102@nixpkgs.nixlore.dev>
-In-Reply-To: <127519@nixpkgs.nixlore.dev>
-References: <127519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-todo: 40.0 -> 40.1
+Date: Wed, 01 Sep 2021 07:07:41 +0000
+Message-ID: <127223.c909988117@nixpkgs.nixlore.dev>
+In-Reply-To: <127223@nixpkgs.nixlore.dev>
+References: <127223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127519#issuecomment-909909102
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127223#issuecomment-909988117
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can merge this go make `go_1_17` available but with of the go module and platform changes in this version I don't want to allow use of `buildGo117{Module,Package}` in nixpkgs for now.
+Damn, this is sometimes working and sometimes failing.. I think it's because `gtd-enum-types.h` is generated via a template:
 
-@NixOS/golang  Are we okay with that and the comment I've added in `all-packages.nix`?
+https://gitlab.gnome.org/GNOME/gnome-todo/blob/16762d11f79cc6d04a104d9cd4baf1eb5b0c8a75/src/gtd-enum-types.c.template
+
+And it's not always generated before it's needed for compilation.. Not sure how to report this upstream.
