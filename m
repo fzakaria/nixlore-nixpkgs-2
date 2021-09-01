@@ -1,35 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodejs: 12.22.5 -> 12.22.6, 14.17.5 -> 14.17.6
-Date: Wed, 01 Sep 2021 12:39:45 +0000
-Message-ID: <136375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodejs-12_x: 12.22.5 -> 12.22.6
+Date: Wed, 01 Sep 2021 12:39:46 +0000
+Message-ID: <136375.patch.00fa834e558b@nixpkgs.nixlore.dev>
+In-Reply-To: <136375@nixpkgs.nixlore.dev>
+References: <136375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136375/commits/00fa834e558bca1feeedae4ec9b6cd55bfe4281d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nodejs.org/en/blog/vulnerability/aug-2021-security-releases2/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/nodejs/node/releases/tag/v12.22.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136375
-base-commit: edfb50139348033dd4314335aac165eedf4a4903
+ pkgs/development/web/nodejs/v12.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
+index e59b79594203..7717dfa6c9cf 100644
+--- a/pkgs/development/web/nodejs/v12.nix
++++ b/pkgs/development/web/nodejs/v12.nix
+@@ -8,7 +8,7 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "12.22.5";
+-    sha256 = "057xhxk440pxlgqpblsh4vfwmfzy0fx1h6q3jr2j79y559ngy9zr";
++    version = "12.22.6";
++    sha256 = "0yhgkcp7lx5nglxsrybbjymx1fys3wkbbhkj6h6652gnp0b2y0n2";
+     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
+   }
