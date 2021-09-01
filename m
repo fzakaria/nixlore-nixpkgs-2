@@ -1,36 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.cogapp: 3.0.0 -> 3.1.0
-Date: Wed, 01 Sep 2021 11:19:36 +0000
-Message-ID: <136370.patch.10ba2633e48d@nixpkgs.nixlore.dev>
-In-Reply-To: <136370@nixpkgs.nixlore.dev>
-References: <136370@nixpkgs.nixlore.dev>
+Subject: services.udev.initrdRules fails to rename USB network interfaces?
+Date: Wed, 01 Sep 2021 11:25:36 +0000
+Message-ID: <136371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136370/commits/10ba2633e48d31e03cd9d666e6a7e0ec3b0c8b73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136371
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cogapp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Following the advice of the NixOS 21.05 release notes, I changed my networking interface renaming rules from `services.udev.extraRules` to `services.udev.initrdRules`. However, that did not work. The result is the system hangs for 1m30s with this:
+```
+A start job is running for /sys/substystem/net/devices/lan0
+```
+And then continues to boot, without having set the network interface name.
 
-diff --git a/pkgs/development/python-modules/cogapp/default.nix b/pkgs/development/python-modules/cogapp/default.nix
-index c996c23d9ae8..022ab5a0b29c 100644
---- a/pkgs/development/python-modules/cogapp/default.nix
-+++ b/pkgs/development/python-modules/cogapp/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "cogapp";
--  version = "3.0.0";
-+  version = "3.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5e5da2bcfc4e4750c66cecb80ea4eaed1ef4fddd3787c989d4f5bfffb1152d6a";
-+    sha256 = "c43e374ee5ca2a35fbc68556f598bd8578eabe8a890487980bba56945b5ce9c6";
-   };
- 
-   # there are no tests
+Workaround: use `systemd.network.links.*`, as described in
+https://nixos.org/manual/nixos/stable/index.html#sec-custom-ifnames (although
+it sounds like it, it doesn't require systemd networkd).
+
+There are NixOS VM tests for renaming network interfaces (and they pass), so
+perhaps this has something to do with me using **USB-to-ethernet adapters**?
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. On NixOS 20.09, configure network interface names with `services.udev.extraRules` (for USB-to-ethernet adapters).
+2. Upgrade to NixOS 21.05, change `services.udev.extraRules` to `services.udev.initrdRules` (according to release notes).
+3. See NixOS hang 1m30s on boot (`A start job is running for /sys/substystem/net/devices/lan0`), but still fail to name the network interfaces.
+
+### Expected behavior
+I expect naming network interfaces with udev rules continue to work, especially as that's documented to work.
+
+### Notify maintainers
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+  - services.udev.initrdRules
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/136371
