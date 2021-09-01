@@ -1,37 +1,58 @@
-From: "braaandon" <braaandon@users.noreply.github.com>
+From: "TheOddler" <TheOddler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rstcheck: init at 3.3.1
-Date: Wed, 01 Sep 2021 19:23:49 +0000
-Message-ID: <136209.rc700505191@nixpkgs.nixlore.dev>
-In-Reply-To: <136209.rc699733526@nixpkgs.nixlore.dev>
-References: <136209@nixpkgs.nixlore.dev> <136209.rc699733526@nixpkgs.nixlore.dev>
+Subject: Steam Controller stops working when Steam starts?
+Date: Wed, 01 Sep 2021 19:29:12 +0000
+Message-ID: <136409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136209#discussion_r700505191
-X-GitHub-Login: braaandon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136409
+X-GitHub-Login: TheOddler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rstcheck/default.nix b/pkgs/development/python-modules/rstcheck/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  version = "3.3.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "92c4f79256a54270e0402ba16a2f92d0b3c15c8f4410cb9c57127067c215741f";
-> +  };
-> +
-> +  doCheck = false;
+### Describe the bug
 
-I've switched to github, got tests executing 
-![image](https://user-images.githubusercontent.com/86573128/131731405-14842857-0a7f-4cea-b681-5bd4b5d9c10e.png)
+When I boot the steam controller is working fine (mouse moves around and I can click stuff).
+However, once I start Steam it stops working correctly.
+It looks like the Steam Controller creates a second invisible mouse pointer, I can see buttons being highlighted and I can still click them with the controller.
 
-when pulling from Git, I specify a tagged version instead of a revision hash, is this ok?
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Start your PC without starting Steam
+2. Controller works fine
+3. Start Steam
+4. The controller no-longer moves the mouse, but now moves an invisible secondary mouse pointer.
 
-```nix
-  version = "v3.3.1";
+### Expected behavior
 
-  src = fetchFromGitHub {
-    rev = version;
-  };
+The controller continues to move the main mouse pointer.
+
+### Additional context
+
+I'm using NixOS 21.05 with Gnome 40.
+
+I have the following in my configuration.nix to enable steam and the controller:
+```
+  programs.steam.enable = true;
+  hardware.steam-hardware.enable = true; # for the steam controller
+```
+### Notify maintainers
+
+@cdepillabout
+
+@nyanloutre
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.60, NixOS, 21.05.2734.74d017edb67 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.2734.74d017edb67, nixos-unstable-21.11pre312125.21c937f8cb1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/136409
