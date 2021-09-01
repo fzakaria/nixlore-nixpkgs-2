@@ -1,61 +1,37 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "zhenyavinogradov" <zhenyavinogradov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termonad: add meta.mainProgram to easily run with flakes
-Date: Wed, 01 Sep 2021 05:20:07 +0000
-Message-ID: <136350.patch.2fe1993baa0c@nixpkgs.nixlore.dev>
-In-Reply-To: <136350@nixpkgs.nixlore.dev>
-References: <136350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] danger-gitlab: init at 8.0.0
+Date: Wed, 01 Sep 2021 05:47:48 +0000
+Message-ID: <136351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136350/commits/2fe1993baa0c6f8bb6aa7189fc431b24c66397ac
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136351
+X-GitHub-Login: zhenyavinogradov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also adds a top-level `termonad` alias for
-`termonad-with-packages`.
----
- pkgs/applications/terminal-emulators/termonad/default.nix | 8 ++++++--
- pkgs/top-level/all-packages.nix                           | 6 +++---
- 2 files changed, 9 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/terminal-emulators/termonad/default.nix b/pkgs/applications/terminal-emulators/termonad/default.nix
-index 4388cbcfb441..6a1dd0bec398 100644
---- a/pkgs/applications/terminal-emulators/termonad/default.nix
-+++ b/pkgs/applications/terminal-emulators/termonad/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, ghcWithPackages, makeWrapper, packages ? (pkgSet: []) }:
-+{ stdenv, haskellPackages, makeWrapper, packages ? (pkgSet: []) }:
- 
- let
--  termonadEnv = ghcWithPackages (self: [ self.termonad ] ++ packages self);
-+  termonadEnv = haskellPackages.ghcWithPackages (self: [ self.termonad ] ++ packages self);
- in stdenv.mkDerivation {
-   name = "termonad-with-packages-${termonadEnv.version}";
- 
-@@ -16,4 +16,8 @@ in stdenv.mkDerivation {
-   # trivial derivation
-   preferLocalBuild = true;
-   allowSubstitutes = false;
-+
-+  meta = haskellPackages.termonad.meta // {
-+    mainProgram = "termonad";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2066fe4a7237..ae5d655841d2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1025,9 +1025,9 @@ with pkgs;
-   };
-   termite-unwrapped = callPackage ../applications/terminal-emulators/termite { };
- 
--  termonad-with-packages = callPackage ../applications/terminal-emulators/termonad {
--    inherit (haskellPackages) ghcWithPackages;
--  };
-+  termonad-with-packages = callPackage ../applications/terminal-emulators/termonad { };
-+
-+  termonad = termonad-with-packages;
- 
-   termsyn = callPackage ../data/fonts/termsyn { };
- 
+`danger-gitlab` is a wrapper ruby gem for `danger` which provides Gitlab support. And
+`danger` is a tool for implementing common pull request checks in CI: https://danger.systems/ruby/.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136351
+base-commit: d99cb5bd7d6e351815f2376871ba048fd1fc78cd
