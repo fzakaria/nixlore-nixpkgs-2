@@ -1,22 +1,15 @@
-From: "jeffutter" <jeffutter@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kafkacat: 1.6.0 -> 1.7.0
-Date: Wed, 01 Sep 2021 01:00:30 +0000
-Message-ID: <135512.c909772927@nixpkgs.nixlore.dev>
-In-Reply-To: <135512@nixpkgs.nixlore.dev>
-References: <135512@nixpkgs.nixlore.dev>
+Subject: Re: netbsd.compat cannot be cross-compiled
+Date: Wed, 01 Sep 2021 02:29:12 +0000
+Message-ID: <135332.c909817928@nixpkgs.nixlore.dev>
+In-Reply-To: <135332@nixpkgs.nixlore.dev>
+References: <135332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135512#issuecomment-909772927
-X-GitHub-Login: jeffutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135332#issuecomment-909817928
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this is broken for me as well. The resulting path is empty:
-```
-> ls -l /nix/store/wyqxss477xwzy94vffnb54177zzwwgsi-kafkacat-1.7.0
-<nothing>
-```
-Even the chick in the ticket shows that the resulting directory is empty:
-
-> directory tree listing: gist.github.com/2096fff72f0e1a50f19ea59a9f7ab87e
+If you remove all `HOST_` from `tools/compat/Makefile` I think that might actually get you decently close?
