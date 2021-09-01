@@ -1,19 +1,22 @@
-From: "johnjameswhitman" <johnjameswhitman@users.noreply.github.com>
+From: "jeffutter" <jeffutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tasks/network-interfaces: Assign mac to new wlan interface instead of underlying one
-Date: Tue, 31 Aug 2021 23:54:17 +0000
-Message-ID: <135315.c909739127@nixpkgs.nixlore.dev>
-In-Reply-To: <135315@nixpkgs.nixlore.dev>
-References: <135315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafkacat: 1.6.0 -> 1.7.0
+Date: Wed, 01 Sep 2021 01:00:30 +0000
+Message-ID: <135512.c909772927@nixpkgs.nixlore.dev>
+In-Reply-To: <135512@nixpkgs.nixlore.dev>
+References: <135512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135315#issuecomment-909739127
-X-GitHub-Login: johnjameswhitman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135512#issuecomment-909772927
+X-GitHub-Login: jeffutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @rnhmjoj. QQ on running the tests...I've been doing the following from the root of the checked-out repo on my local machine:
-```sh
-nix-build -I nixpkgs=. nixos/tests/networking.nix --arg networkd false
+Yes, this is broken for me as well. The resulting path is empty:
 ```
-Is there a better way to run the tests, and is passing `-I` necessary?
+> ls -l /nix/store/wyqxss477xwzy94vffnb54177zzwwgsi-kafkacat-1.7.0
+<nothing>
+```
+Even the chick in the ticket shows that the resulting directory is empty:
+
+> directory tree listing: gist.github.com/2096fff72f0e1a50f19ea59a9f7ab87e
