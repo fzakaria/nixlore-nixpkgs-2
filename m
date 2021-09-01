@@ -1,36 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inspircd: 3.10.0 -> 3.11.0
-Date: Wed, 01 Sep 2021 13:06:33 +0000
-Message-ID: <136380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inspircd: 3.10.0 -> 3.11.0
+Date: Wed, 01 Sep 2021 13:06:34 +0000
+Message-ID: <136380.patch.cdfacad54f04@nixpkgs.nixlore.dev>
+In-Reply-To: <136380@nixpkgs.nixlore.dev>
+References: <136380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136380/commits/cdfacad54f04d8c72a1f8fe4dae09f96e1965376
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://docs.inspircd.org/3/change-log/#inspircd-3110
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136380
-base-commit: 6cc260cfd60f094500b79e279069b499806bf6d8
+ pkgs/servers/irc/inspircd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/irc/inspircd/default.nix b/pkgs/servers/irc/inspircd/default.nix
+index 59fb4d4e769c..7addb8ab3a1e 100644
+--- a/pkgs/servers/irc/inspircd/default.nix
++++ b/pkgs/servers/irc/inspircd/default.nix
+@@ -142,13 +142,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "inspircd";
+-  version = "3.10.0";
++  version = "3.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1817gmxk4v7k5398d2fb6qkwadg0fd980gqmr80wdnppx450ikn7";
++    sha256 = "083fp69fi4nhrw9v1dan5m3mgb19a2gpqnap356xs9nnqy01sgv7";
+   };
+ 
+   outputs = [ "bin" "lib" "man" "doc" "out" ];
