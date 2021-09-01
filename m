@@ -1,38 +1,27 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland-protocols: 1.21 -> 1.22
-Date: Wed, 01 Sep 2021 18:26:20 +0000
-Message-ID: <136404.patch.ee043b60e240@nixpkgs.nixlore.dev>
-In-Reply-To: <136404@nixpkgs.nixlore.dev>
-References: <136404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: restore OpenCL support.
+Date: Wed, 01 Sep 2021 18:33:34 +0000
+Message-ID: <136402.rc700466201@nixpkgs.nixlore.dev>
+In-Reply-To: <136402.patch.b41d29dd3172@nixpkgs.nixlore.dev>
+References: <136402@nixpkgs.nixlore.dev> <136402.patch.b41d29dd3172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136404/commits/ee043b60e240103957bf632104441a2c24e279a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136402#discussion_r700466201
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wayland/protocols.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -124,12 +126,16 @@ self = stdenv.mkDerivation {
+> [...]
+> +    "-Dclang-libdir=${llvmPackages.clang-unwrapped.lib}/lib"
+>    ];
+>  
+>    buildInputs = with xorg; [
+>      expat llvmPackages.libllvm libglvnd xorgproto
+>      libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
+> -    libffi libvdpau libelf libXvMC
+> +    libffi libvdpau libelf libXvMC libclc llvmPackages.clang llvmPackages.clang-unwrapped
 
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index 7f3ec5f3d597..eedd7e1103d6 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wayland-protocols";
--  version = "1.21";
-+  version = "1.22";
- 
-   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
- 
-   src = fetchurl {
-     url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "1rfdlkzz67qsb955zqb8jbw3m22pl6ppvrvfq8bqiqcb5n24b6dr";
-+    sha256 = "19x5sp6mam71mf6vxh40rf9ycx6885hnsv1351qa95a9a81wzrwn";
-   };
- 
-   postPatch = lib.optionalString doCheck ''
+I think we should only add them with `enableOpenCL` enabled for now (to avoid accidentally depending on them after Mesa updates and to "document" this).
