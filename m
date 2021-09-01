@@ -1,38 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutt: 2.1.1 -> 2.1.2
-Date: Wed, 01 Sep 2021 19:59:49 +0000
-Message-ID: <136412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutt: 2.1.1 -> 2.1.2
+Date: Wed, 01 Sep 2021 19:59:50 +0000
+Message-ID: <136412.patch.1bb91a2329ec@nixpkgs.nixlore.dev>
+In-Reply-To: <136412@nixpkgs.nixlore.dev>
+References: <136412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136412/commits/1bb91a2329ec13d0dc3ae91b58b07287b254f35e
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Important bugfix release
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc: @matthiasbeyer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136412
-base-commit: 186df90343080df767ec28d73fd72a928b1841ce
+ pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index 0c2ffdc7fffc..a7b90c284acf 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -27,11 +27,11 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "mutt";
+-  version = "2.1.1";
++  version = "2.1.2";
+ 
+   src = fetchurl {
+     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
+-    sha256 = "0jjjvqkqmpj55v111p1a1i2ry7mpd1bpphn1bhvlr18rgw7xdrja";
++    sha256 = "0s9wkygjd7xhvd1zdaidbvszq4abb0iv5830ir65glcfzbdbfak9";
+   };
+ 
+   patches = optional smimeSupport (fetchpatch {
