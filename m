@@ -1,15 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nvidia: fix missing variable reference
-Date: Wed, 01 Sep 2021 13:00:02 +0000
-Message-ID: <136379.c910259804@nixpkgs.nixlore.dev>
-In-Reply-To: <136379@nixpkgs.nixlore.dev>
-References: <136379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxHeaders: 5.12 -> 5.14
+Date: Wed, 01 Sep 2021 13:01:14 +0000
+Message-ID: <136358.c910260944@nixpkgs.nixlore.dev>
+In-Reply-To: <136358@nixpkgs.nixlore.dev>
+References: <136358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136379#issuecomment-910259804
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136358#issuecomment-910260944
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this locally and the derivation now builds without issue.
+Why skip gcc 4.8?
