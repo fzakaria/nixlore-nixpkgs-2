@@ -1,65 +1,38 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.fastjet: init
-Date: Wed, 01 Sep 2021 08:04:45 +0000
-Message-ID: <136359.patch.76f507357347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastjet: 3.3.4 -> 3.4.0
+Date: Wed, 01 Sep 2021 08:05:44 +0000
+Message-ID: <136359.c910042992@nixpkgs.nixlore.dev>
 In-Reply-To: <136359@nixpkgs.nixlore.dev>
 References: <136359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136359/commits/76f507357347e41de512039e189e5016edcaa2bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136359#issuecomment-910042992
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/physics/fastjet/default.nix            | 12 ++++++++----
- pkgs/top-level/python-packages.nix                   |  5 +++++
- 2 files changed, 13 insertions(+), 4 deletions(-)
+&nbsp;**Main release, 25 June 2021:&nbsp;fastjet-3.4.0 <http://fastjet.fr/repo/fastjet-3.4.0.tar.gz>**&nbsp;(manual <http://fastjet.fr/repo/fastjet-doc-3.4.0.pdf>,&nbsp;doxygen <http://fastjet.fr/repo/doxygen-3.4.0>,&nbsp;fjcore <http://fastjet.fr/repo/fjcore-3.4.0.tar.gz>).
 
-diff --git a/pkgs/development/libraries/physics/fastjet/default.nix b/pkgs/development/libraries/physics/fastjet/default.nix
-index 55d272f405b7..65fb04b707ab 100644
---- a/pkgs/development/libraries/physics/fastjet/default.nix
-+++ b/pkgs/development/libraries/physics/fastjet/default.nix
-@@ -1,4 +1,9 @@
--{ lib, stdenv, fetchurl, python2 }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, python
-+, withPython ? false
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "fastjet";
-@@ -9,12 +14,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-7gfIdHyOrYbYjeSp5OjR6efXYUlz9WMbqCl/egJHi5E=";
-   };
- 
--  buildInputs = [ python2 ];
-+  buildInputs = lib.optional withPython python;
- 
-   configureFlags = [
-     "--enable-allcxxplugins"
--    "--enable-pyext"
--    ];
-+  ] ++ lib.optional withPython "--enable-pyext";
- 
-   enableParallelBuilding = true;
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2ef3b52af0a4..9264ed7b2d0f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2502,6 +2502,11 @@ in {
- 
-   fastimport = callPackage ../development/python-modules/fastimport { };
- 
-+  fastjet = toPythonModule (pkgs.fastjet.override {
-+    withPython = true;
-+    inherit python;
-+  });
-+
-   fastjsonschema = callPackage ../development/python-modules/fastjsonschema { };
- 
-   fastnlo_toolkit = toPythonModule (pkgs.fastnlo_toolkit.override {
+- New features:
+
+- addition of support for thread safety. It requires a compiler supporting the C++11 standard (or later) and must be explicitly enabled at configure time. There are two options
+
+- the --enable-limited-thread-safety configure option is generally sufficient if each thread is processing entirely distinct events. It should have essentially no speed overhead.
+- the --enable-thread-safety configure option is required if you want to be able to read/copy/process a common set of PseudoJets across multiple threads. Depending on the system, our tests have shown speed penalties of up to 10-15%. For further details, see section 10 of the&nbsp;manual <http://fastjet.fr/repo/fastjet-doc-3.4.0-beta.1.pdf>
+
+- The jet area infrastructure has new calls to facilitate reproducible multi-threaded running: AreaDefinition::with_fixed_seed(seed) and GhostedAreaSpec::get_last_seed(seed). See section 10.3.1 of the manual.
+- The background estimators have a new interface to facilitate reproducible multi-threaded running: BackgroundEstimatorBase::estimate(...) returns a BackgroundEstimate object, which contains rho, sigma, etc. For details on using it, see sections 8 and 10.3.2 of the manual. The Subtractor class has been updated to use this.&nbsp;
+
+- Improvements to existing features:
+
+- the Python interface now has improved exceptions (a fastjet Error is translated into a FastJetError python exception) and can be more easily be used with projects using FastJet that want to define their own python wrappers. Thanks to Patrick Komiske for the suggestions.
+- PxConePlugin now has an optional mode argument for e+e- running (mode=1) instead of pp running (mode=2). Thanks to Stefan Kluth for the suggestion.
+
+- Bug fixes:
+
+- the Fortran interface to e+e- interface now returns jets ordered in decreasing energy rather than decreasing transverse momentum.
+
+- Changes compared to the fastjet-3.4.0-beta.1 release:
+
+- added set_default_stream_and_mutex to Error and LimitedWarnings to help guard against garbled output.
