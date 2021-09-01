@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Ocaml lsp improvements
-Date: Wed, 01 Sep 2021 18:48:22 +0000
-Message-ID: <136152.c910570010@nixpkgs.nixlore.dev>
-In-Reply-To: <136152@nixpkgs.nixlore.dev>
-References: <136152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: restore OpenCL support.
+Date: Wed, 01 Sep 2021 18:51:01 +0000
+Message-ID: <136402.r744268778@nixpkgs.nixlore.dev>
+In-Reply-To: <136402@nixpkgs.nixlore.dev>
+References: <136402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136152#issuecomment-910570010
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136402#pullrequestreview-744268778
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t understand the second commit.
+Changes requested.
 
-Please double check [the contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and include the attribute path of the modified package on the first line of the commit message.
+Overall this looks mergeable to me with a few changes. Thanks!
