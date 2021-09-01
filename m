@@ -1,31 +1,19 @@
-From: "Andy Richardson" <andy.john.richardson@gmail.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update pkgs/applications/graphics/figma/default.nix
-Date: Wed, 01 Sep 2021 14:01:50 +0000
-Message-ID: <136387.patch.2e3b206f123c@nixpkgs.nixlore.dev>
-In-Reply-To: <136387@nixpkgs.nixlore.dev>
-References: <136387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.15.0 -> 0.16.0
+Date: Wed, 01 Sep 2021 14:06:53 +0000
+Message-ID: <136281.r743976664@nixpkgs.nixlore.dev>
+In-Reply-To: <136281@nixpkgs.nixlore.dev>
+References: <136281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136387/commits/2e3b206f123cedd04e59f741c3bd13850d7e4f7f
-X-GitHub-Login: andyrichardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136281#pullrequestreview-743976664
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/graphics/figma/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/graphics/figma/default.nix b/pkgs/applications/graphics/figma/default.nix
-index 56bfa4d82034..51e1fb00e60e 100644
---- a/pkgs/applications/graphics/figma/default.nix
-+++ b/pkgs/applications/graphics/figma/default.nix
-@@ -4,7 +4,6 @@
- , fonts ? [ ]
- }:
- 
--with pkgs;
- let
-   version = "0.8.1";
-   # Figma executable.
+Application builds and runs correctly, no issues with the autocomplete in bash or fish. Thanks @0x4A6F
+
+Reviewed-by: zarelit <zarelit@users.noreply.github.com>
