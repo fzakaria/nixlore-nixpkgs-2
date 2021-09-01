@@ -1,84 +1,36 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildbot-full broken, blocking git VM test
-Date: Wed, 01 Sep 2021 12:54:57 +0000
-Message-ID: <136378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/nvidia: fix missing variable reference
+Date: Wed, 01 Sep 2021 12:55:28 +0000
+Message-ID: <136379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136378
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136379
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Cannot run the git tests because `buildbot-full` is broken.
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-build -A buildbot-full -A git.tests`
+This fixes a broken nvidia build on NixOS.
 
-### Expected behavior
-The build should work, the git tests should run and pass
+###### Things done
 
-### Additional context
-```
-λ nix-build -A buildbot-full --show-trace
-this derivation will be built:
-  /nix/store/hjr686r0ij6cxim2rqiw3nlc70g5n6ap-python3.9-python3.9-buildbot-3.3.0-with-plugins.drv
-building '/nix/store/hjr686r0ij6cxim2rqiw3nlc70g5n6ap-python3.9-python3.9-buildbot-3.3.0-with-plugins.drv'...
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing setuptools-build-hook
-Using setuptoolsBuildPhase
-Using setuptoolsShellHook
-Sourcing pip-install-hook
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing setuptools-check-hook
-Using setuptoolsCheckPhase
-patching sources
-configuring
-no configure script, doing nothing
-building
-Executing setuptoolsBuildPhase
-Traceback (most recent call last):
-  File "/build/nix_run_setup", line 8, in <module>
-    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
-  File "/nix/store/1g54cwl6m78rgrqsnn1pp29dbvldpvsd-python3-3.9.6/lib/python3.9/tokenize.py", line 392, in open
-    buffer = _builtin_open(filename, 'rb')
-FileNotFoundError: [Errno 2] No such file or directory: 'setup.py'
-error: builder for '/nix/store/hjr686r0ij6cxim2rqiw3nlc70g5n6ap-python3.9-python3.9-buildbot-3.3.0-with-plugins.drv' failed with exit code 1;
-       last 10 log lines:
-       > configuring
-       > no configure script, doing nothing
-       > building
-       > Executing setuptoolsBuildPhase
-       > Traceback (most recent call last):
-       >   File "/build/nix_run_setup", line 8, in <module>
-       >     exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
-       >   File "/nix/store/1g54cwl6m78rgrqsnn1pp29dbvldpvsd-python3-3.9.6/lib/python3.9/tokenize.py", line 392, in open
-       >     buffer = _builtin_open(filename, 'rb')
-       > FileNotFoundError: [Errno 2] No such file or directory: 'setup.py'
-       For full logs, run 'nix log /nix/store/hjr686r0ij6cxim2rqiw3nlc70g5n6ap-python3.9-python3.9-buildbot-3.3.0-with-plugins.drv'.
-```
-### Notify maintainers
-@lopsided98 @ryansydnor
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-λ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.12.19-hardened1, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
- - channels(root): `"nixos-21.11pre306790.0dde1033180"`
- - channels(nequi): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/136378
+GitHub: https://github.com/NixOS/nixpkgs/pull/136379
+base-commit: 6cc260cfd60f094500b79e279069b499806bf6d8
