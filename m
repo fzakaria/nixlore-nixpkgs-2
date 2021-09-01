@@ -1,29 +1,25 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tldextract: 3.1.1 -> 3.1.2
-Date: Wed, 01 Sep 2021 21:40:09 +0000
-Message-ID: <136419.c910791763@nixpkgs.nixlore.dev>
-In-Reply-To: <136419@nixpkgs.nixlore.dev>
-References: <136419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 2.0.11 -> 2.0.12
+Date: Wed, 01 Sep 2021 21:44:01 +0000
+Message-ID: <136377.c910796091@nixpkgs.nixlore.dev>
+In-Reply-To: <136377@nixpkgs.nixlore.dev>
+References: <136377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136419#issuecomment-910791763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136377#issuecomment-910796091
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136419` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 136377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  11 packages built:
+  1 package failed to build:
 
-- corsair (python39Packages.corsair-scan)
-- lexicon
-- python38Packages.asyncwhois
-- python38Packages.corsair-scan
-- python38Packages.surt
-- python38Packages.tldextract
-- python39Packages.asyncwhois
-- python39Packages.surt
-- python39Packages.tldextract
-- qutebrowser
-- sewer
+- domoticz
+
+  3 packages built:
+
+- collectd
+- collectd-data
+- mosquitto
