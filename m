@@ -1,25 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Michcioperz" <Michcioperz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] elasticsearch7: wrap elasticsearch-keystore
-Date: Wed, 01 Sep 2021 07:43:03 +0000
-Message-ID: <136255.rc699962670@nixpkgs.nixlore.dev>
-In-Reply-To: <136255.rc699881061@nixpkgs.nixlore.dev>
-References: <136255@nixpkgs.nixlore.dev> <136255.rc699881061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meilisearch: 0.9.0 -> 0.21.1
+Date: Wed, 01 Sep 2021 07:45:40 +0000
+Message-ID: <136353.c910027724@nixpkgs.nixlore.dev>
+In-Reply-To: <136353@nixpkgs.nixlore.dev>
+References: <136353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136255#discussion_r699962670
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136353#issuecomment-910027724
+X-GitHub-Login: Michcioperz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/search/elasticsearch.nix b/nixos/modules/services/search/elasticsearch.nix
-> @@ -146,8 +147,8 @@ in {
->        path = [ pkgs.inetutils ];
->        environment = {
->          ES_HOME = cfg.dataDir;
-> -        ES_JAVA_OPTS = toString ( optional (!es6) [ "-Des.path.conf=${configDir}" ]
-> -                                  ++ cfg.extraJavaOptions);
-> +        ES_JAVA_OPTS = toString (optional (!es6) [ "-Des.path.conf=${configDir}" ]
-> +          ++ cfg.extraJavaOptions);
-
-I don't know enough about the package to approve, sorry.
+It seems that any command that needs the dependencies to be fetched is enough to apply the lockfile change, for example `cargo check` or `cargo build`. I just tried with `cargo check` and the lockfile was rewritten
