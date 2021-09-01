@@ -1,43 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: pre20210802_47e96bb -> pre20210830_50a3586
-Date: Wed, 01 Sep 2021 18:36:44 +0000
-Message-ID: <136271.c910556579@nixpkgs.nixlore.dev>
-In-Reply-To: <136271@nixpkgs.nixlore.dev>
-References: <136271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: restore OpenCL support.
+Date: Wed, 01 Sep 2021 18:41:13 +0000
+Message-ID: <136402.rc700471321@nixpkgs.nixlore.dev>
+In-Reply-To: <136402.patch.b41d29dd3172@nixpkgs.nixlore.dev>
+References: <136402@nixpkgs.nixlore.dev> <136402.patch.b41d29dd3172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136271#issuecomment-910556579
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136402#discussion_r700471321
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136271` at cb9dfc05 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -124,12 +126,16 @@ self = stdenv.mkDerivation {
+>      "-Dmicrosoft-clc=disabled" # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
+>    ] ++ optionals stdenv.isLinux [
+>      "-Dglvnd=true"
+> +  ] ++ optionals enableOpenCL [
+> +    "-Dgallium-opencl=icd"
 
-  4 packages built successfully:
+Would be nice if we could briefly document such options. Maybe something like "Enable the gallium OpenCL frontend"?
 
-- hydra-unstable
-- nix-update
-- nixUnstable
-- nixpkgs-review
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/package-management/nix/default.nix:74:17:
+Description:
 ```
-   |
-74 |                 ./aws-sdk-cpp-TransferManager-ContentEncoding.patch
-   |                 ^
-```
-- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
+option(
+  'gallium-opencl',
+  type : 'combo',
+  choices : ['icd', 'standalone', 'disabled'],
+  value : 'disabled',
+  description : 'build gallium "clover" OpenCL frontend.',
+)
 
-URI literals are deprecated.
-Near pkgs/tools/package-management/nix/default.nix:211:15:
-```
-    |
-211 |         url = https://github.com/hercules-ci/nix/raw/5c58d84a76d96f269e3ff1e72c9c9ba5f68576af/boehmgc-coroutine-sp-fallback.diff;
-    |               ^
 ```
