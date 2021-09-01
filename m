@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] figma: init at 0.8.1
-Date: Wed, 01 Sep 2021 14:07:36 +0000
-Message-ID: <136387.c910321353@nixpkgs.nixlore.dev>
-In-Reply-To: <136387@nixpkgs.nixlore.dev>
-References: <136387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.15.0 -> 0.16.0
+Date: Wed, 01 Sep 2021 14:10:37 +0000
+Message-ID: <136281.r743981510@nixpkgs.nixlore.dev>
+In-Reply-To: <136281@nixpkgs.nixlore.dev>
+References: <136281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136387#issuecomment-910321353
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136281#pullrequestreview-743981510
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/could-use-some-help-packaging-a-binary/14801/2
+Builds and works on my system (x86_64 nixos).
+
+Reviewed-by: futile <futile@users.noreply.github.com>
