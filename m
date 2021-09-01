@@ -1,32 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "braaandon" <braaandon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.9572 -> 9.0.9684
-Date: Wed, 01 Sep 2021 19:13:32 +0000
-Message-ID: <136407.c910607978@nixpkgs.nixlore.dev>
-In-Reply-To: <136407@nixpkgs.nixlore.dev>
-References: <136407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rstcheck: init at 3.3.1
+Date: Wed, 01 Sep 2021 19:23:49 +0000
+Message-ID: <136209.rc700505191@nixpkgs.nixlore.dev>
+In-Reply-To: <136209.rc699733526@nixpkgs.nixlore.dev>
+References: <136209@nixpkgs.nixlore.dev> <136209.rc699733526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136407#issuecomment-910607978
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136209#discussion_r700505191
+X-GitHub-Login: braaandon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/rstcheck/default.nix b/pkgs/development/python-modules/rstcheck/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  version = "3.3.1";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "92c4f79256a54270e0402ba16a2f92d0b3c15c8f4410cb9c57127067c215741f";
+> +  };
+> +
+> +  doCheck = false;
 
-  14 packages built:
+I've switched to github, got tests executing 
+![image](https://user-images.githubusercontent.com/86573128/131731405-14842857-0a7f-4cea-b681-5bd4b5d9c10e.png)
 
-- python38Packages.ailment
-- python38Packages.angr
-- python38Packages.angrop
-- python38Packages.archinfo
-- python38Packages.claripy
-- python38Packages.cle
-- python38Packages.pyvex
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.angrop
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
+when pulling from Git, I specify a tagged version instead of a revision hash, is this ok?
+
+```nix
+  version = "v3.3.1";
+
+  src = fetchFromGitHub {
+    rev = version;
+  };
