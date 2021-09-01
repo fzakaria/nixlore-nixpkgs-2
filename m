@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phosh: 0.12.1 -> 0.13.1
-Date: Wed, 01 Sep 2021 07:52:19 +0000
-Message-ID: <133559.merged.1630482739@nixpkgs.nixlore.dev>
-In-Reply-To: <133559@nixpkgs.nixlore.dev>
-References: <133559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-bash-completion: init at 0.17.0
+Date: Wed, 01 Sep 2021 19:06:52 +0000
+Message-ID: <133721.merged.1630523212@nixpkgs.nixlore.dev>
+In-Reply-To: <133721@nixpkgs.nixlore.dev>
+References: <133721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133559
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133721
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5da845a7e06ad35a181c532c1469e00df60288f6.
+Merged into master as 77341229303068a2ee567ffb12ba3595ebdead90.
