@@ -1,17 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: init at version 41.7.0.19440
-Date: Wed, 01 Sep 2021 15:06:06 +0000
-Message-ID: <129851.c910375962@nixpkgs.nixlore.dev>
-In-Reply-To: <129851@nixpkgs.nixlore.dev>
-References: <129851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbsd: Split out path merging from bsd setup hook
+Date: Wed, 01 Sep 2021 15:21:03 +0000
+Message-ID: <129971.merged.1630509663@nixpkgs.nixlore.dev>
+In-Reply-To: <129971@nixpkgs.nixlore.dev>
+References: <129971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129851#issuecomment-910375962
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129971
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just discovered this update script: https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/update.nix. That's probably something we want to use here as well.
-
-See also: https://nixos.org/manual/nixpkgs/stable/#var-passthru-updateScript
+Merged into staging as ba1dbe0173f1b1cc560f6c2f7cf88f31dab3356f.
