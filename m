@@ -1,15 +1,18 @@
-From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima: 0.5.0 -> 0.6.0
-Date: Tue, 31 Aug 2021 21:40:01 +0000
-Message-ID: <132750.c909662700@nixpkgs.nixlore.dev>
-In-Reply-To: <132750@nixpkgs.nixlore.dev>
-References: <132750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gdal: 3.2.2 -> 3.3.1
+Date: Wed, 01 Sep 2021 23:15:12 +0000
+Message-ID: <132852.c910881050@nixpkgs.nixlore.dev>
+In-Reply-To: <132852@nixpkgs.nixlore.dev>
+References: <132852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132750#issuecomment-909662700
-X-GitHub-Login: voanhduy1512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132852#issuecomment-910881050
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it, thanks @zimbatm @zowoq
+> Upstream's approach to fixing Fiona is to run tests with GDAL_ENABLE_DEPRECATED_DRIVER_GTM=YES
+> [Toblerity/Fiona@0d8f01d](https://github.com/Toblerity/Fiona/commit/0d8f01dda3c24a70ac7dc56af2e3ffd6b7393cda)
+
+There is still 1 failed test with `GDAL_ENABLE_DEPRECATED_DRIVER_GTM=YES`.
