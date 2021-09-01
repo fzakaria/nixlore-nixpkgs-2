@@ -1,28 +1,20 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: Half-Life: Seg-fault
-Date: Wed, 01 Sep 2021 09:07:05 +0000
-Message-ID: <136352.c910089565@nixpkgs.nixlore.dev>
-In-Reply-To: <136352@nixpkgs.nixlore.dev>
-References: <136352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uproot: 4.0.8 -> 4.1.1
+Date: Wed, 01 Sep 2021 09:13:03 +0000
+Message-ID: <136361.c910094289@nixpkgs.nixlore.dev>
+In-Reply-To: <136361@nixpkgs.nixlore.dev>
+References: <136361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136352#issuecomment-910089565
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136361#issuecomment-910094289
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added `export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/run/host/usr/lib32/:/run/host/usr/lib32/steam-runtime/lib/i386-linux-gnu/:/run/host/usr/lib32/steam-runtime/usr/lib/i386-linux-gnu/"` to `hl.sh` and solved the dll issues, but the game still crashes.
+Result of `nixpkgs-review pr 136361` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-so I suspect that was a red herring...
+  2 packages built:
 
-```
-assert_20210901210442_1.dmp[363387]: Uploading dump (out-of-process)
-/tmp/dumps/assert_20210901210442_1.dmp
->>> Adding process 363386 for game ID 70
-assert_20210901210442_1.dmp[363387]: Finished uploading minidump (out-of-process): success = yes
-assert_20210901210442_1.dmp[363387]: response: Discarded=1
-assert_20210901210442_1.dmp[363387]: file ''/tmp/dumps/assert_20210901210442_1.dmp'', upload yes: ''Discarded=1''
-```
-
-and I'm not sure how to keep core-dumps around to debug them locally...
+- python38Packages.uproot
+- python39Packages.uproot
