@@ -1,39 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.angrop: 9.0.9572 -> 9.0.9684
-Date: Wed, 01 Sep 2021 19:10:59 +0000
-Message-ID: <136407.patch.49a231cec776@nixpkgs.nixlore.dev>
-In-Reply-To: <136407@nixpkgs.nixlore.dev>
-References: <136407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build(deps): bump devmasx/merge-branch from 1.3.1 to 1.4.0
+Date: Wed, 01 Sep 2021 19:12:55 +0000
+Message-ID: <136408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136407/commits/49a231cec776bc9166226f628658d151b8855799
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136408
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/angrop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bumps [devmasx/merge-branch](https://github.com/devmasx/merge-branch) from 1.3.1 to 1.4.0.
+- [Release notes](https://github.com/devmasx/merge-branch/releases)
+- [Changelog](https://github.com/devmasx/merge-branch/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/devmasx/merge-branch/compare/v1.3.1...1.4.0)
 
-diff --git a/pkgs/development/python-modules/angrop/default.nix b/pkgs/development/python-modules/angrop/default.nix
-index f0e0f4e1658b..9605539a9cb6 100644
---- a/pkgs/development/python-modules/angrop/default.nix
-+++ b/pkgs/development/python-modules/angrop/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "angrop";
--  version = "9.0.9572";
-+  version = "9.0.9684";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "angr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-R4i7hQGwc74/szehcWBjkC6b9DsblluHKWxEk0iSFRI=";
-+    sha256 = "sha256-rl7ZELiLAVuCOkR6NVCUB5c6AtW/rFniDxB3E9ZPnK8=";
-   };
- 
-   propagatedBuildInputs = [
+---
+updated-dependencies:
+- dependency-name: devmasx/merge-branch
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136408
+base-commit: 77341229303068a2ee567ffb12ba3595ebdead90
