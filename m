@@ -1,21 +1,19 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tk: enableParallelBuilding
-Date: Wed, 01 Sep 2021 21:47:06 +0000
-Message-ID: <136234.c910799498@nixpkgs.nixlore.dev>
-In-Reply-To: <136234@nixpkgs.nixlore.dev>
-References: <136234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.cogapp: 3.0.0 -> 3.1.0
+Date: Wed, 01 Sep 2021 21:48:29 +0000
+Message-ID: <136370.r744437244@nixpkgs.nixlore.dev>
+In-Reply-To: <136370@nixpkgs.nixlore.dev>
+References: <136370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136234#issuecomment-910799498
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136370#pullrequestreview-744437244
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running
-```sh
-for i in $(seq 10); do nix-build . -A tk --no-out-link --check || break; done
-```
-on x86 with 32 cores works fine.
+Approved.
 
-aarch64 build with 6 cores succeeds too.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
