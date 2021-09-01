@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libreelec-dvb-firmware: init at 1.4.2
-Date: Sat, 21 Aug 2021 00:23:00 +0000
-Message-ID: <122463.merged.1629505380@nixpkgs.nixlore.dev>
-In-Reply-To: <122463@nixpkgs.nixlore.dev>
-References: <122463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chatty: init at 0.3.2
+Date: Wed, 01 Sep 2021 13:42:56 +0000
+Message-ID: <122373.c910298413@nixpkgs.nixlore.dev>
+In-Reply-To: <122373@nixpkgs.nixlore.dev>
+References: <122373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122463
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122373#issuecomment-910298413
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52c41686993856c480689ea5f27ed9bca3beda1b.
+> Who wants to step up to be chatty's maintainer? Since I can't test it, I shouldn't be.
+
+I am happy to be chatty's maintainer. I've been using this package for 7 weeks now, and am happy with the PR as-is. Please add me as the maintainer.
