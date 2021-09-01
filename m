@@ -1,25 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client: segfault on initial startup
-Date: Wed, 01 Sep 2021 08:34:03 +0000
-Message-ID: <121594.c910065067@nixpkgs.nixlore.dev>
-In-Reply-To: <121594@nixpkgs.nixlore.dev>
-References: <121594@nixpkgs.nixlore.dev>
+Subject: Re: qemu: vmnet networking needs elevated permissions on darwin
+Date: Wed, 01 Sep 2021 10:59:02 +0000
+Message-ID: <121903.c910170199@nixpkgs.nixlore.dev>
+In-Reply-To: <121903@nixpkgs.nixlore.dev>
+References: <121903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121594#issuecomment-910065067
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121903#issuecomment-910170199
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm pretty confident the latter has been fixed (though I haven't double-checked after the release), but the former might still be there.
+Folks,
 
-I can now confirm the multi-monitor bug is indeed fixed on 3.3.0. 
+In case it helps you find a way forward here, following these and other instructions that I found online, I managed to piece together how to use @thefloweringash's unreleased sigtool `entitlements` branch to add the required `hypervisor` entitlement as part of (in my case, a nix flake-based) packaging of qemu 6.1.0.
 
-> I faced such a crash now with 3.3.2 and I only had to delete `~/.cache/Nextcloud` and `~/.local/share/Nextcloud` - No need to delete `~/.config/Nextcloud`. Thanks all for the investigation!
-> 
-> Let's not close this issue for a while so it will be visible for others in the near future.
+Patches are at https://github.com/mstone/qemu-m1 if you want to take a look, though they can certainly be cleaned up further -- apologies in advance.
 
-I'm OK with keeping this issue for the other problem (that can be worked around by deleting `~/.cache/Nextcloud` and `~/.local/share/Nextcloud`), updated the title to be more generic again :). I guess the next step in diagnosing is getting logs from `.config/Nextcloud/logs` and perhaps a gdb backtrace of the crash?
-
-(I'm not using 3.3.2 yet myself due to https://github.com/nextcloud/desktop/issues/3722)
+Like @mroi, I also disable qemu's meson-based `codesign` scripting since nixpkgs has gone with `sigtool`-based code signing instead, although here since I've already made a separate repo for applying Alex Graf's patches, I just chose to tack one more patch on to this end instead of handling things at the nix level.
