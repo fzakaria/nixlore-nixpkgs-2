@@ -1,48 +1,38 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.udev.initrdRules fails to rename USB network interfaces?
-Date: Wed, 01 Sep 2021 11:25:36 +0000
-Message-ID: <136371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] poetry2conda: init at 0.3.0
+Date: Wed, 01 Sep 2021 11:52:41 +0000
+Message-ID: <136372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136371
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136372
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Following the advice of the NixOS 21.05 release notes, I changed my networking interface renaming rules from `services.udev.extraRules` to `services.udev.initrdRules`. However, that did not work. The result is the system hangs for 1m30s with this:
-```
-A start job is running for /sys/substystem/net/devices/lan0
-```
-And then continues to boot, without having set the network interface name.
+- poetry-semver: init at 0.1.0
+- poetry2conda: init at 0.3.0
 
-Workaround: use `systemd.network.links.*`, as described in
-https://nixos.org/manual/nixos/stable/index.html#sec-custom-ifnames (although
-it sounds like it, it doesn't require systemd networkd).
+###### Motivation for this change
 
-There are NixOS VM tests for renaming network interfaces (and they pass), so
-perhaps this has something to do with me using **USB-to-ethernet adapters**?
+Adds poetry2conda and a necessary dependency poetry-semver to nixpkgs.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. On NixOS 20.09, configure network interface names with `services.udev.extraRules` (for USB-to-ethernet adapters).
-2. Upgrade to NixOS 21.05, change `services.udev.extraRules` to `services.udev.initrdRules` (according to release notes).
-3. See NixOS hang 1m30s on boot (`A start job is running for /sys/substystem/net/devices/lan0`), but still fail to name the network interfaces.
+###### Things done
 
-### Expected behavior
-I expect naming network interfaces with udev rules continue to work, especially as that's documented to work.
-
-### Notify maintainers
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-  - services.udev.initrdRules
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/136371
+GitHub: https://github.com/NixOS/nixpkgs/pull/136372
+base-commit: 6b30660ee1ec79c8265eed1578ac228a9ce49ba3
