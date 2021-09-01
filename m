@@ -1,48 +1,92 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.scikit-fuzzy: unstable-2020-10-03 -> unstable-2021-03-31
-Date: Wed, 01 Sep 2021 20:56:13 +0000
-Message-ID: <136414.patch.2739ab54fbd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] intensity-normalization: init at 2.0.1
+Date: Wed, 01 Sep 2021 20:56:14 +0000
+Message-ID: <136414.patch.e2ffd42cd3b7@nixpkgs.nixlore.dev>
 In-Reply-To: <136414@nixpkgs.nixlore.dev>
 References: <136414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136414/commits/2739ab54fbd496298a435a5d1aedfed80e0c56d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136414/commits/e2ffd42cd3b7031a054015ec8204f1b13800d39e
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scikit-fuzzy/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../intensity-normalization/default.nix       | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 +++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/intensity-normalization/default.nix
 
-diff --git a/pkgs/development/python-modules/scikit-fuzzy/default.nix b/pkgs/development/python-modules/scikit-fuzzy/default.nix
-index 7923565c3f4f..ef921c543e1f 100644
---- a/pkgs/development/python-modules/scikit-fuzzy/default.nix
-+++ b/pkgs/development/python-modules/scikit-fuzzy/default.nix
-@@ -12,19 +12,22 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-fuzzy";
--  version = "unstable-2020-10-03";
-+  version = "unstable-2021-03-31";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "eecf303b701e3efacdc9b9066207ef605d4facaa";
--    sha256 = "18dl0017iqwc7446hqgabhibgjwdakhmycpis6zpvvkkv4ip5062";
-+    rev = "92ad3c382ac19707086204ac6cdf6e81353345a7";
-+    sha256 = "0q89p385nsg3lymlsqm3mw6y45vgrk6w9p30igbm59b7r9mkgdj8";
-   };
- 
-   propagatedBuildInputs = [ networkx numpy scipy ];
-   checkInputs = [ matplotlib nose pytestCheckHook ];
- 
-+  # test error: "ValueError: could not convert string to float: '2.6.2'"
-+  disabledTestPaths = [ "skfuzzy/control/tests/test_controlsystem.py" ];
+diff --git a/pkgs/applications/science/biology/intensity-normalization/default.nix b/pkgs/applications/science/biology/intensity-normalization/default.nix
+new file mode 100644
+index 000000000000..5e3077616aef
+--- /dev/null
++++ b/pkgs/applications/science/biology/intensity-normalization/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, pytestCheckHook
++, matplotlib
++, nibabel
++, numpy
++, scikit-fuzzy
++, scikitimage
++, scikit-learn
++, scipy
++, statsmodels
++}:
 +
-   meta = with lib; {
-     homepage = "https://github.com/scikit-fuzzy/scikit-fuzzy";
-     description = "Fuzzy logic toolkit for scientific Python";
++buildPythonPackage rec {
++  pname = "intensity-normalization";
++  version = "2.0.1";
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1c6inlhpxarvkniq8j5j2pgl32dmggn14s8c3c0xx15j7cg90413";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.cfg --replace "pytest-runner" ""
++  '';
++
++  checkInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = [
++    matplotlib
++    nibabel
++    numpy
++    scikit-fuzzy
++    scikitimage
++    scikit-learn
++    scipy
++    statsmodels
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/jcreinhold/intensity-normalization";
++    description = "MRI intensity normalization tools";
++    maintainers = with maintainers; [ bcdarwin ];
++    license = licenses.asl20;
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d6734ea7e7be..634207365a91 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2957,6 +2957,12 @@ with pkgs;
+ 
+   inklecate = callPackage ../development/compilers/inklecate {};
+ 
++  intensity-normalization = callPackage ../applications/science/biology/intensity-normalization {
++    inherit (python3Packages)
++      buildPythonPackage fetchPypi pythonOlder pytestCheckHook
++      matplotlib nibabel numpy scikit-fuzzy scikitimage scikit-learn scipy statsmodels;
++  };
++
+   interactsh = callPackage ../tools/misc/interactsh { };
+ 
+   interlock = callPackage ../servers/interlock {};
