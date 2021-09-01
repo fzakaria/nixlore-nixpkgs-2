@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python Package set updates
-Date: Wed, 01 Sep 2021 19:44:39 +0000
-Message-ID: <135832.merged.1630525479@nixpkgs.nixlore.dev>
-In-Reply-To: <135832@nixpkgs.nixlore.dev>
-References: <135832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/59] [21.05] Staging next
+Date: Wed, 01 Sep 2021 20:48:56 +0000
+Message-ID: <135569.merged.1630529336@nixpkgs.nixlore.dev>
+In-Reply-To: <135569@nixpkgs.nixlore.dev>
+References: <135569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135832
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135569
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 29d96b23c7673717180497414f2abd9fbb92caf0.
+Merged into release-21.05 as 3e09410da091230c725faa80af462557c94d11d9.
