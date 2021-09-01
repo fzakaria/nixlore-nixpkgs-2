@@ -1,31 +1,20 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.python-nomad: add pythonImportsCheck
-Date: Wed, 01 Sep 2021 23:34:55 +0000
-Message-ID: <136423.patch.29cd399d805c@nixpkgs.nixlore.dev>
-In-Reply-To: <136423@nixpkgs.nixlore.dev>
-References: <136423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] palemoon: 29.4.0.1 -> 29.4.0.2
+Date: Wed, 01 Sep 2021 23:37:45 +0000
+Message-ID: <136424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136423/commits/29cd399d805c66510c097fe1f79c142c9ddc504d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136424
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-nomad/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-21.05`, triggered by a label in #136382.
 
-diff --git a/pkgs/development/python-modules/python-nomad/default.nix b/pkgs/development/python-modules/python-nomad/default.nix
-index d0fac3a2abf9..1cbb3a3de9d5 100644
---- a/pkgs/development/python-modules/python-nomad/default.nix
-+++ b/pkgs/development/python-modules/python-nomad/default.nix
-@@ -14,6 +14,8 @@ buildPythonPackage rec {
-   # Tests require nomad agent
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "nomad" ];
-+
-   meta = with lib; {
-     description = "Python client library for Hashicorp Nomad";
-     homepage = "https://github.com/jrxFive/python-nomad";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136424
+base-commit: 3e09410da091230c725faa80af462557c94d11d9
