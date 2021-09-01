@@ -1,63 +1,34 @@
-From: "alex-robbins" <alex-robbins@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ddcci-driver: Module ddcci not found
-Date: Wed, 01 Sep 2021 23:46:20 +0000
-Message-ID: <136425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qv2ray: 2.6.3 -> 2.7.0
+Date: Wed, 01 Sep 2021 23:50:23 +0000
+Message-ID: <136426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136425
-X-GitHub-Login: alex-robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136426
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After installing `linuxPackages.ddcci-driver`, the `ddcci` module cannot be loaded.
+###### Motivation for this change
+Qv2ray repo was archived, this is the final version.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `linuxPackages.ddcci-driver`
-2. Run `modprobe ddcci` with appropriate privileges
-3. Output: 
-```
-modprobe: FATAL: Module ddcci not found in directory /run/current-system/kernel-modules/lib/modules/5.10.60
-```
-
-### Expected behavior
-Module should be loadable.
-
-### Additional context
-After installing, I have these paths:
-```
-/nix/store/ni54gw7vhlz56jqzjjhpj8j79a9vp7by-ddcci-driver-5.10.60-0.3.3
-├── include
-│   └── linux
-│       └── ddcci.h
-└── lib
-    └── modules
-        └── 5.10.60
-            └── extra
-                ├── ddcci-backlight.ko
-                └── ddcci.ko
-```
-
-Both of those .ko files appear to end up at `/run/current-system/sw/lib/modules/5.10.60/extra/`. This seems to be the wrong place though; my other modules seem to be in `/run/current-system/kernel-modules/lib/modules/5.10.60/kernel/`, which has modules in subdirectories, like `arch/x86/crypto/des3_ede-x86_64.ko.xz` and `drivers/vdpa/vdpa.ko.xz`. They're all xz-compressed like that.
-
-As an aside, this package appears to be out of date; upstream released 0.4.1 a couple weeks ago.
-
-### Notify maintainers
-@bricewge 
-
-### Metadata
-```console
-[arob@icarus:/run/current-system]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.60, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.11pre311431.88226ea038e, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/136425
+GitHub: https://github.com/NixOS/nixpkgs/pull/136426
+base-commit: a2645154932a3422ebec391436d3695daefedb5c
