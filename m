@@ -1,15 +1,17 @@
-From: "dbirks" <dbirks@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tf2pulumi: 0.10.0 -> 0.11.0
-Date: Wed, 25 Aug 2021 12:47:31 +0000
-Message-ID: <121725.c905470918@nixpkgs.nixlore.dev>
-In-Reply-To: <121725@nixpkgs.nixlore.dev>
-References: <121725@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client: segfault on initial startup
+Date: Wed, 01 Sep 2021 07:51:19 +0000
+Message-ID: <121594.c910031713@nixpkgs.nixlore.dev>
+In-Reply-To: <121594@nixpkgs.nixlore.dev>
+References: <121594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121725#issuecomment-905470918
-X-GitHub-Login: dbirks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121594#issuecomment-910031713
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure is, thanks for the update.
+I faced such a crash now with 3.3.2 and I only had to delete `~/.cache/Nextcloud` and `~/.local/share/Nextcloud` - No need to delete `~/.config/Nextcloud`. Thanks all for the investigation!
+
+Let's not close this issue for a while so it will be visible for others in the near future.
