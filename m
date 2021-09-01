@@ -1,27 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "anubhavkini" <anubhavkini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastjet: 3.3.4 -> 3.4.0
-Date: Wed, 01 Sep 2021 10:10:19 +0000
-Message-ID: <136359.c910138190@nixpkgs.nixlore.dev>
-In-Reply-To: <136359@nixpkgs.nixlore.dev>
-References: <136359@nixpkgs.nixlore.dev>
+Subject: Packaging request: ktrl
+Date: Wed, 01 Sep 2021 10:11:30 +0000
+Message-ID: <136363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136359#issuecomment-910138190
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136363
+X-GitHub-Login: anubhavkini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136359` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  9 packages built:
+ktrl is a Linux keyboard programming daemon. It aims to aid you in the never-ending quest of achieving the ultimate keybinding setup. It is heavily inspired by the amazing open-source keyboard firmware project QMK. You can think of ktrl as an attempt to re-implement QMK as a Linux daemon.
 
-- fastjet
-- fastjet-contrib
-- herwig
-- pythia
-- python38Packages.rivet
-- rivet (python39Packages.rivet)
-- sacrifice
-- sherpa
-- thepeg
+**Metadata**
+
+* homepage URL: https://github.com/ItayGarin/ktrl
+* source URL: https://github.com/ItayGarin/ktrl
+* license: lgpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/136363
