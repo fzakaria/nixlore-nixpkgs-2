@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jdreaver" <jdreaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] [21.05] Staging next
-Date: Wed, 01 Sep 2021 20:48:56 +0000
-Message-ID: <135569.merged.1630529336@nixpkgs.nixlore.dev>
-In-Reply-To: <135569@nixpkgs.nixlore.dev>
-References: <135569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
+Date: Wed, 01 Sep 2021 23:00:22 +0000
+Message-ID: <136039.c910866761@nixpkgs.nixlore.dev>
+In-Reply-To: <136039@nixpkgs.nixlore.dev>
+References: <136039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135569
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#issuecomment-910866761
+X-GitHub-Login: jdreaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 3e09410da091230c725faa80af462557c94d11d9.
+Hey @aanderse, do you know how I can get this merged? Does someone else need to review it, or can you merge? (Sorry if I'm missing a doc that lays out the process here :sweat_smile:)
