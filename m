@@ -1,38 +1,63 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] poetry2conda: init at 0.3.0
-Date: Wed, 01 Sep 2021 11:52:41 +0000
-Message-ID: <136372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] poetry-semver: init at 0.1.0
+Date: Wed, 01 Sep 2021 11:52:42 +0000
+Message-ID: <136372.patch.960f59ba72e5@nixpkgs.nixlore.dev>
+In-Reply-To: <136372@nixpkgs.nixlore.dev>
+References: <136372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136372/commits/960f59ba72e533430d4c61fa8d9d070a53d58e36
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- poetry-semver: init at 0.1.0
-- poetry2conda: init at 0.3.0
-
-###### Motivation for this change
-
-Adds poetry2conda and a necessary dependency poetry-semver to nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136372
-base-commit: 6b30660ee1ec79c8265eed1578ac228a9ce49ba3
+ .../python-modules/poetry-semver/default.nix  | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/poetry-semver/default.nix
+
+diff --git a/pkgs/development/python-modules/poetry-semver/default.nix b/pkgs/development/python-modules/poetry-semver/default.nix
+new file mode 100644
+index 000000000000..2318a2cf60be
+--- /dev/null
++++ b/pkgs/development/python-modules/poetry-semver/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "poetry-semver";
++  version = "0.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-2Am2Eqons5vy0PydMbT0gJsOlyZGxfGc+kbHJbdjiBA=";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "A semantic versioning library for Python.";
++    homepage = "https://github.com/python-poetry/semver";
++    license = licenses.mit;
++    maintainers = with maintainers; [ cpcloud ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dcd3f7d2312a..0488bbbdc4db 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5566,6 +5566,8 @@ in {
+ 
+   poetry-core = callPackage ../development/python-modules/poetry-core { };
+ 
++  poetry-semver = callPackage ../development/python-modules/poetry-semver { };
++
+   poezio = callPackage ../applications/networking/instant-messengers/poezio { };
+ 
+   polib = callPackage ../development/python-modules/polib { };
