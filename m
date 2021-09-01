@@ -1,17 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipes-rs: init at 1.4.4
-Date: Wed, 01 Sep 2021 09:08:34 +0000
-Message-ID: <135615.r743673903@nixpkgs.nixlore.dev>
-In-Reply-To: <135615@nixpkgs.nixlore.dev>
-References: <135615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 6.0.0 -> 6.1.0
+Date: Wed, 01 Sep 2021 10:53:18 +0000
+Message-ID: <135877.c910166782@nixpkgs.nixlore.dev>
+In-Reply-To: <135877@nixpkgs.nixlore.dev>
+References: <135877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135615#pullrequestreview-743673903
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135877#issuecomment-910166782
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi folks: in case you find it relevant to trying to get this update done, I now have qemu 6.1.0 + Alex Graf's `-accel hvf` patches working on aarch64-darwin packaged as a nix flake at https://github.com/mstone/qemu-m1 using @thefloweringash's unreleased `entitlements` sigtool branch.
 
-Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>
+Happy to answer to questions as needed in case I can help with the caveat that I too know only a *tiny* tiny fraction of how all these pieces fit together.
