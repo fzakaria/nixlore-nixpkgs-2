@@ -1,36 +1,48 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octoprint.python.pkgs.ender3v2tempfix: init at unstable-2021-04-27
-Date: Wed, 01 Sep 2021 04:23:35 +0000
-Message-ID: <136349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octoprint.python.pkgs.ender3v2tempfix: init at unstable-2021-04-27
+Date: Wed, 01 Sep 2021 04:23:36 +0000
+Message-ID: <136349.patch.06a91dda9cae@nixpkgs.nixlore.dev>
+In-Reply-To: <136349@nixpkgs.nixlore.dev>
+References: <136349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136349/commits/06a91dda9cae112c32177f64df4ebfc01be934e3
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- using octoprint with certain Creality printers requires the temperature reporting fix plugin
-- octolapse is a popular plugin for octoprint
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136349
-base-commit: a01a7b4792eab5bd05343053eb10d292e764bdf9
+ pkgs/applications/misc/octoprint/plugins.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
+index 616596ed9b18..966f2adea55b 100644
+--- a/pkgs/applications/misc/octoprint/plugins.nix
++++ b/pkgs/applications/misc/octoprint/plugins.nix
+@@ -147,6 +147,25 @@ in {
+     };
+   };
+ 
++  ender3v2tempfix = buildPlugin rec {
++    pname = "OctoPrintPlugin-ender3v2tempfix";
++    version = "unstable-2021-04-27";
++
++    src = fetchFromGitHub {
++      owner = "SimplyPrint";
++      repo = "OctoPrint-Creality2xTemperatureReportingFix";
++      rev = "2c4183b6a0242a24ebf646d7ac717cd7a2db2bcf";
++      sha256 = "03bc2zbffw4ksk8if90kxhs3179nbhb4xikp4f0adm3lrnvxkd3s";
++    };
++
++    meta = with lib; {
++      description = "Fixes the double temperature reporting from the Creality Ender-3 v2 printer";
++      homepage = "https://github.com/SimplyPrint/OctoPrint-Creality2xTemperatureReportingFix";
++      license = licenses.mit;
++      maintainers = with maintainers; [ illustris ];
++    };
++  };
++
+   gcodeeditor = buildPlugin rec {
+     pname = "GcodeEditor";
+     version = "0.2.12";
