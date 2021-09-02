@@ -1,51 +1,27 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature: OnlyKey auto-settime config option
-Date: Thu, 02 Sep 2021 07:50:12 +0000
-Message-ID: <136444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build2: init at 0.13.0
+Date: Thu, 02 Sep 2021 07:58:18 +0000
+Message-ID: <136103.rc700843468@nixpkgs.nixlore.dev>
+In-Reply-To: <136103.rc698035881@nixpkgs.nixlore.dev>
+References: <136103@nixpkgs.nixlore.dev> <136103.rc698035881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136444
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136103#discussion_r700843468
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/tools/build-managers/build2/default.nix b/pkgs/development/tools/build-managers/build2/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +let
+> +  version = "0.13.0";
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "build2";
+> +  inherit version;
+> +
+> +  src = fetchurl {
 
-Annoying is having to manually `onlykey-cli settime` my key to get TOTP initialized. As the [main docs](https://docs.crp.to/command-line.html) point to [this ruleset](https://raw.githubusercontent.com/trustcrypto/trustcrypto.github.io/master/49-onlykey.rules), the following could be uncommented to allow the ability to automatically set the time when the device is plugged in.
-
-```
-SUBSYSTEMS=="usb", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="60fc", MODE:="0660", GROUP:="onlykey", RUN+="$NIX_STORE/bin/onlykey-cli settime"
-KERNEL=="ttyACM*", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="60fc", MODE:="0660", GROUP:="onlykey", RUN+="$NIX_STORE/bin/onlykey-cli settime"
-```
-
-What I would expect is something similar to
-
-```nix
-# configuration.nix
-{
-  # ...
-  hardware.onlykey = {
-    enable = true;
-    autoSettime = true;
-  };
-}
-```
-
-and with this flag set, `onlykey-cli` will be added to the `systemPackages` and the above UDEV rules would then be added to `/etc/udev/rules.d/99-local.rules` just as the current config does in the [hardware file](https://github.com/NixOS/nixpkgs/blob/6816676a4573410c036500e399f409f57d2e184f/nixos/modules/hardware/onlykey/default.nix).
-
-```nix
-# hardware/onlykey/default.nix
-{
-  # ...
-  config = mkIf config.hardware.onlykey.enable {
-    services.udev.extraRules = builtins.readFile ./onlykey.udev;
-  };
-  # new flag check here!
-}
-```
-
-I wish I was more familiar with this side of GNU/Linux + Nix. Perhaps @kalbasit might see this as something trivial to add and helpful?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/136444
+We'll want to install each tool (b, bpkg, bdep) and library (libbutl, libbpkg, libodb, libodb-sqlite) to a different store path though, the monolithic bootstrap puts everything in the same prefix. It's probably not a big deal for now since no other packages depend on these yet, as long as you're all right with a big refactor in the near future.
