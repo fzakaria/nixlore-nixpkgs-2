@@ -1,46 +1,36 @@
-From: "happysalada" <raphael@megzari.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir-ls: 0.8.0 -> 0.8.1
-Date: Thu, 02 Sep 2021 10:42:57 +0000
-Message-ID: <136455.patch.891ac063560b@nixpkgs.nixlore.dev>
-In-Reply-To: <136455@nixpkgs.nixlore.dev>
-References: <136455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gixy: use toPythonApplication
+Date: Thu, 02 Sep 2021 10:45:53 +0000
+Message-ID: <136456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136455/commits/891ac063560bcd267bd74bbdc5a034dfcce076d3
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136456
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/elixir-ls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+This fixes python issues in nix-shell when using non-default python version.
 
-diff --git a/pkgs/development/beam-modules/elixir-ls/default.nix b/pkgs/development/beam-modules/elixir-ls/default.nix
-index 56aa47f59f9f..1385b40fc1f5 100644
---- a/pkgs/development/beam-modules/elixir-ls/default.nix
-+++ b/pkgs/development/beam-modules/elixir-ls/default.nix
-@@ -4,20 +4,20 @@
- 
- mixRelease rec {
-   pname = "elixir-ls";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "elixir-lsp";
-     repo = "elixir-ls";
-     rev = "v${version}";
--    sha256 = "sha256-pUvONMTYH8atF/p2Ep/K3bwJUDxTzCsxLPbpjP0tQpM=";
-+    sha256 = "sha256-KlZq12RCor9GrwA8QMP3R+jUQ/xFHRjkLwwkvthiMU0=";
-     fetchSubmodules = true;
-   };
- 
-   mixFodDeps = fetchMixDeps {
-     pname = "mix-deps-${pname}";
-     inherit src version;
--    sha256 = "sha256-YRzPASpg1K2kZUga5/aQf4Q33d8aHCwhw7KJxSY56k4=";
-+    sha256 = "sha256-OzjToAg+q/ybCyqzNFk28OBsItjFTbdPi416EPh2qX0=";
-   };
- 
-   # elixir_ls is an umbrella app
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - [X] `nixosTests.nginx`
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136456
+base-commit: 2096a1678f6b1bba91e01410b5baac0fc2cde144
