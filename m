@@ -1,15 +1,15 @@
-From: "waxlamp" <waxlamp@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a fourth hint for `nix run`
-Date: Sat, 14 Aug 2021 22:49:32 +0000
-Message-ID: <117842.c898967732@nixpkgs.nixlore.dev>
-In-Reply-To: <117842@nixpkgs.nixlore.dev>
-References: <117842@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: innernet (open-source, Rust, tailscale-alternative)
+Date: Thu, 02 Sep 2021 14:46:49 +0000
+Message-ID: <118005.c911766246@nixpkgs.nixlore.dev>
+In-Reply-To: <118005@nixpkgs.nixlore.dev>
+References: <118005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117842#issuecomment-898967732
-X-GitHub-Login: waxlamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118005#issuecomment-911766246
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer, thanks again for your input on the help text. I am not sure what else to do to get this reviewed and merged. Can you help push this along?
+It isn't the worst to include the module as-is before supporting the declarative peers/CIDRs. I gave it a quick test and it seems to function as expected. The peers/CIDRS themselves are in a relatively simple sqlite format. An option would be to declare the entire network+associations and insert them in runCommand. The db would then be in read-only mode unless one selects an option to point it at an impure path outside of the nix store.
