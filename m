@@ -1,43 +1,56 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megapixels: Fix schema compilation
-Date: Thu, 02 Sep 2021 21:14:51 +0000
-Message-ID: <136509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megapixels: Fix schema compilation
+Date: Thu, 02 Sep 2021 21:14:52 +0000
+Message-ID: <136509.patch.d3631d44ed0f@nixpkgs.nixlore.dev>
+In-Reply-To: <136509@nixpkgs.nixlore.dev>
+References: <136509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136509/commits/d3631d44ed0f7761bd236bbd24094e116fc482ec
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://todo.sr.ht/~martijnbraam/Megapixels/59
-
-> > Is it intended that the schemas are not compiled anymore, or is that a regression? Is it up to the packagers to compile the schemas now, e.g. by running glib-compile-schemas ourselves, like shown in this comment: https://github.com/NixOS/nixpkgs/pull/132814#issuecomment-907863298?
->
-> It seems most distro's have a hook in the glib package that automatically recompiles the schemas when a package pushes new schemas.
-
-We don't have such a hook (afaik?) so we need to manually compile the schemas.
-
-CC @Mindavi who reported the missing schemas in https://github.com/NixOS/nixpkgs/pull/132814#issuecomment-907823954
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136509
-base-commit: 126362784184c0b341a5297c7cddffb1d2873d9d
+ pkgs/applications/graphics/megapixels/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/megapixels/default.nix b/pkgs/applications/graphics/megapixels/default.nix
+index 9b1377e520c2..c866f2a1da53 100644
+--- a/pkgs/applications/graphics/megapixels/default.nix
++++ b/pkgs/applications/graphics/megapixels/default.nix
+@@ -4,6 +4,7 @@
+ , meson
+ , ninja
+ , pkg-config
++, glib
+ , wrapGAppsHook
+ , epoxy
+ , gtk4
+@@ -35,7 +36,13 @@ stdenv.mkDerivation rec {
+     sha256 = "0jnfzwvq58p4ksyifma10i158r2fb7fv72ymibgcxbnx596xpjb2";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config wrapGAppsHook ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    glib
++    wrapGAppsHook
++  ];
+ 
+   buildInputs = [
+     epoxy
+@@ -43,6 +50,10 @@ stdenv.mkDerivation rec {
+     zbar
+   ];
+ 
++  postInstall = ''
++    glib-compile-schemas $out/share/glib-2.0/schemas
++  '';
++
+   preFixup = optionalString (tiffSupport || jpgSupport) ''
+     gappsWrapperArgs+=(
+       --prefix PATH : ${runtimePath}
