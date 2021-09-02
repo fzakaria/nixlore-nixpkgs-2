@@ -1,87 +1,144 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] triehash: init at 0.3
-Date: Thu, 02 Sep 2021 15:24:39 +0000
-Message-ID: <136483.patch.aa1983c003c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] apt: 1.8.4 -> 2.3.8
+Date: Thu, 02 Sep 2021 15:24:40 +0000
+Message-ID: <136483.patch.4cc490daffa5@nixpkgs.nixlore.dev>
 In-Reply-To: <136483@nixpkgs.nixlore.dev>
 References: <136483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136483/commits/aa1983c003c8a3315b9eaa291c296d48589d3049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136483/commits/4cc490daffa56b71694500762acc69f6d3109242
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/triehash/default.nix | 48 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/tools/misc/triehash/default.nix
+ pkgs/tools/package-management/apt/default.nix | 80 +++++++++++++------
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 59 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/tools/misc/triehash/default.nix b/pkgs/tools/misc/triehash/default.nix
-new file mode 100644
-index 000000000000..b916214fab52
---- /dev/null
-+++ b/pkgs/tools/misc/triehash/default.nix
-@@ -0,0 +1,48 @@
+diff --git a/pkgs/tools/package-management/apt/default.nix b/pkgs/tools/package-management/apt/default.nix
+index 86982bf7f3a2..d19315a89f49 100644
+--- a/pkgs/tools/package-management/apt/default.nix
++++ b/pkgs/tools/package-management/apt/default.nix
+@@ -1,50 +1,84 @@
+-{ stdenv, lib, fetchurl, pkg-config, cmake, perlPackages, curl, gtest
+-, gnutls, libtasn1, xz, bzip2, lz4, zstd, libseccomp, udev
+-, db, dpkg, libxslt, docbook_xsl, docbook_xml_dtd_45
+-
+-# used when WITH_DOC=ON
+-, w3m
+-, doxygen
+-
+-# used when WITH_NLS=ON
+-, gettext
+-
+-# opts
+-, withDocs ? true
+-, withNLS ? true
 +{ lib
 +, stdenv
-+, fetchFromGitHub
++, fetchurl
++, bzip2
++, cmake
++, curl
++, db
++, docbook_xml_dtd_45
++, docbook_xsl
++, dpkg
++, gnutls
++, gtest
++, libgcrypt
++, libseccomp
++, libtasn1
++, libxslt
++, lz4
 +, perlPackages
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "triehash";
-+  version = "0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "julian-klode";
-+    repo = pname;
-+    rev = "debian/0.3-3";
-+    hash = "sha256-LxVcYj2WKHbhNu5x/DFkxQPOYrVkNvwiE/qcODq52Lc=";
-+  };
-+
++, pkg-config
++, triehash
++, udev
++, xxHash
++, xz
++, zstd
++, withDocs ? true , w3m, doxygen
++, withNLS ? true , gettext
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "apt";
+-  version = "1.8.4";
++  version = "2.3.8";
+ 
+   src = fetchurl {
+     url = "mirror://debian/pool/main/a/apt/apt_${version}.tar.xz";
+-    sha256 = "0gn4srqaaym85gc8nldqkv01477kdwr136an2nlpbdrsbx3y83zl";
++    hash = "sha256-SFrxQwx14xWLcV5EJNv5bRtWQdxNzMUPVxssd5qDfyw=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config cmake gtest libxslt.bin ];
 +  nativeBuildInputs = [
-+    perlPackages.perl
++    cmake
++    gtest
++    libxslt.bin
++    pkg-config
++    triehash
 +  ];
-+
-+  postPatch = ''
-+    patchShebangs triehash.pl
-+  '';
-+
-+  dontConfigure = true;
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -d $out/bin $out/share/doc/${pname}/ $out/share/${pname}/
-+    install triehash.pl $out/bin/triehash
-+    install README.md $out/share/doc/${pname}/
-+    cp -r tests/ $out/share/${pname}/tests/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/julian-klode/triehash";
-+    description = "Order-preserving minimal perfect hash function generator";
-+    license = with licenses; mit;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = perlPackages.perl.meta.platforms;
-+  };
-+}
+ 
+   buildInputs = [
+-    perlPackages.perl curl gnutls libtasn1 xz bzip2 lz4 zstd libseccomp udev db dpkg
++    bzip2
++    curl
++    db
++    dpkg
++    gnutls
++    libgcrypt
++    libseccomp
++    libtasn1
++    lz4
++    perlPackages.perl
++    udev
++    xxHash
++    xz
++    zstd
+   ] ++ lib.optionals withDocs [
+-    doxygen perlPackages.Po4a w3m docbook_xml_dtd_45
++    docbook_xml_dtd_45
++    doxygen
++    perlPackages.Po4a
++    w3m
+   ] ++ lib.optionals withNLS [
+     gettext
+   ];
+ 
+   cmakeFlags = [
+-    "-DBERKELEY_DB_INCLUDE_DIRS=${db.dev}/include"
+-    "-DGNUTLS_INCLUDE_DIR=${gnutls.dev}/include"
++    "-DBERKELEY_INCLUDE_DIRS=${db.dev}/include"
+     "-DDOCBOOK_XSL=${docbook_xsl}/share/xml/docbook-xsl"
++    "-DGNUTLS_INCLUDE_DIR=${gnutls.dev}/include"
+     "-DROOT_GROUP=root"
+-    "-DWITH_DOC=${if withDocs then "ON" else "OFF"}"
+     "-DUSE_NLS=${if withNLS then "ON" else "OFF"}"
++    "-DWITH_DOC=${if withDocs then "ON" else "OFF"}"
+   ];
+ 
+   meta = with lib; {
+-    description = "Command-line package management tools used on Debian-based systems";
+     homepage = "https://salsa.debian.org/apt-team/apt";
++    description = "Command-line package management tools used on Debian-based systems";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ cstrahan ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4a190e5b19c6..e81a3583ef7c 100644
+index e81a3583ef7c..ea607710b0d7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19018,6 +19018,8 @@ with pkgs;
+@@ -31433,6 +31433,8 @@ with pkgs;
  
-   tremor = callPackage ../development/libraries/tremor { };
+   emu2 = callPackage ../misc/emulators/emu2 { };
  
-+  triehash = callPackage ../tools/misc/triehash { };
++  apt = callPackage ../tools/package-management/apt { };
 +
-   trillian = callPackage ../tools/misc/trillian {
-     buildGoModule = buildGo115Module;
-   };
+   dpkg = callPackage ../tools/package-management/dpkg { };
+ 
+   dumb = callPackage ../misc/dumb { };
