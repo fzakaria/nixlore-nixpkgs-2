@@ -1,41 +1,25 @@
-From: "fungalcofe" <fungalcofe@users.noreply.github.com>
+From: "Hansformer" <Hansformer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make epmd optionnal with Pleroma service
-Date: Thu, 02 Sep 2021 12:41:40 +0000
-Message-ID: <136405.c911635867@nixpkgs.nixlore.dev>
-In-Reply-To: <136405@nixpkgs.nixlore.dev>
-References: <136405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NTFS-3G and PROGS security fixes update
+Date: Thu, 02 Sep 2021 12:44:09 +0000
+Message-ID: <136457.rc701045271@nixpkgs.nixlore.dev>
+In-Reply-To: <136457.rc700989723@nixpkgs.nixlore.dev>
+References: <136457@nixpkgs.nixlore.dev> <136457.rc700989723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136405#issuecomment-911635867
-X-GitHub-Login: fungalcofe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136457#discussion_r701045271
+X-GitHub-Login: Hansformer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this is needed, to quote Erlang documentation:
-"[-start_epmd true | false] This only applies if Erlang is started as a distributed node, i.e. if -name or -sname is specified. Otherwise, epmd is not started even if -start_epmd true is given."
+> diff --git a/pkgs/tools/filesystems/ntfs-3g/default.nix b/pkgs/tools/filesystems/ntfs-3g/default.nix
+> @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+>  
+>    src = fetchurl {
+>      url = "https://tuxera.com/opensource/ntfs-3g_ntfsprogs-${version}.tgz";
 
-From my understanding, while we don't provide the `--sname` or `--name` switches to Elixir, it won't start the `epmd` daemon.
-I just tried this on my computer, without `--sname "lorem"` switch to `iex`, no ad-hoc `epmd` server is started (and an `epmd` service is started with the `--sname "lorem"` switch).
+After further investigation, it would make more sense to continue using the source package from tuxera.com.
+The package comes with pregenerated autogen files which require additional packages such as libgcrypt unconditionally.
+The compilation also depends on other autotools, whose handling implies big changes to this file.
 
-I alse tried a minimalist VM (nixos-rebuild build-vm) with `services.pleroma.epmd` option on and off, no `epmd` daemon/service is started when set to `false`.
-
-VM's `configuration.nix` (from `pleroma-epmd` branch):
-``` nix
-{ ... }:
-
-{
-  services.pleroma = {
-    enable = true;
-    configs = [""];
-    epmd = false;
-  };
-
-  networking.hostName = "test";
-  users = {
-    mutableUsers = false;
-    users.root.password = "a";
-  };
-}
-```
-Command to build: `nixos-rebuild build-vm --fast -I nixos-config=./configuration.nix -I nixpkgs=.`
+Right now it works out of the box without any additional changes, so I would actually avoid the change of the source url.
