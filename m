@@ -1,31 +1,15 @@
-From: "Mikael Heino" <mikael@tuxera.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ntfs-3g: update homepage
-Date: Thu, 02 Sep 2021 10:54:20 +0000
-Message-ID: <136457.patch.7ca49a701a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <136457@nixpkgs.nixlore.dev>
-References: <136457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] mosquitto: 2.0.10 -> 2.0.12
+Date: Thu, 02 Sep 2021 11:00:30 +0000
+Message-ID: <136450.c911538595@nixpkgs.nixlore.dev>
+In-Reply-To: <136450@nixpkgs.nixlore.dev>
+References: <136450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136457/commits/7ca49a701a7b6a9b90738af132f6b57e4160facd
-X-GitHub-Login: Hansformer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136450#issuecomment-911538595
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/ntfs-3g/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/filesystems/ntfs-3g/default.nix b/pkgs/tools/filesystems/ntfs-3g/default.nix
-index cc46161a3d86..de110f61dd81 100644
---- a/pkgs/tools/filesystems/ntfs-3g/default.nix
-+++ b/pkgs/tools/filesystems/ntfs-3g/default.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-     '';
- 
-   meta = with lib; {
--    homepage = "https://www.tuxera.com/community/open-source-ntfs-3g/";
-+    homepage = "https://github.com/tuxera/ntfs-3g";
-     description = "FUSE-based NTFS driver with full write support";
-     maintainers = with maintainers; [ dezgeg ];
-     platforms = with platforms; darwin ++ linux;
+Builds on aarch64-linux, mosquitto tests complete.
