@@ -1,19 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ipfs profile apply hangs after some unclean shutdowns.
-Date: Thu, 02 Sep 2021 13:30:33 +0000
-Message-ID: <135684.c911685880@nixpkgs.nixlore.dev>
-In-Reply-To: <135684@nixpkgs.nixlore.dev>
-References: <135684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krankerl: 0.13.1 -> 0.13.2
+Date: Thu, 02 Sep 2021 15:38:31 +0000
+Message-ID: <135638.r745229370@nixpkgs.nixlore.dev>
+In-Reply-To: <135638@nixpkgs.nixlore.dev>
+References: <135638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135684#issuecomment-911685880
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135638#pullrequestreview-745229370
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like an IPFS bug where `ipfs config profile apply` isn't cleaning up a crashed state properly. We can consider a terrible workaround like doing something like this at startup.
+Approved.
 
-```
-ipfs --timeout=10s profile apply ${profile} || { ipfs --timeout=10s daemon;  ipfs --timeout=10s profile apply ${profile} }
-```
+Reviewed-by: onny <onny@users.noreply.github.com>
