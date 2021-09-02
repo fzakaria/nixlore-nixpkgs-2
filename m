@@ -1,41 +1,36 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: restore OpenCL support.
-Date: Thu, 02 Sep 2021 14:00:44 +0000
-Message-ID: <136402.c911717440@nixpkgs.nixlore.dev>
-In-Reply-To: <136402@nixpkgs.nixlore.dev>
-References: <136402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pipewire: use absolute path for jack libs
+Date: Thu, 02 Sep 2021 14:03:30 +0000
+Message-ID: <136475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136402#issuecomment-911717440
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136475
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This way to enable OpenCL (taken from @sbruder  https://github.com/NixOS/nixpkgs/pull/82729#issuecomment-910303664)
-```
-{ pkgs, ... }:
-{
-  hardware.opengl =
-    let
-      pkgsMesaClover = import
-        (pkgs.fetchFromGitHub {
-          owner = "sbruder";
-          repo = "nixpkgs";
-          rev = "41d33334ec2d07da8f5bd0f3749949241c42266b";
-          sha256 = "sha256-sA/kwZ8kXuRC/sLjja2ISpyTnlEwZjifyYeiz9hFWRE=";
-        })
-        { inherit (pkgs) system; };
-    in
-    {
-      package = pkgsMesaClover.mesa-opencl.drivers;
-      extraPackages = [
-        pkgsMesaClover.mesa-opencl
-      ];
-    };
-}
-```
-does not required mass-rebuild because of `mesa` compiled with different flags, and open a space to abandon the `enableOpelCL` flag at all.
-Just to compile `mesa` always as though `enableOpelCL=true`, but copy the drivers which bring huge `clang` closure to a separate output.
-And then just `hardware.opengl.package = pkgs.mesa.opencl-drivers;` to enable OpenCL (not the dot is after `mesa`, not `mesa-opencl`)
-Will it work ?
+###### Motivation for this change
+Closes #110468
+Thanks @mm--
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136475
+base-commit: f2b50ffadb6b5365844003cf8f861e524ff44a8a
