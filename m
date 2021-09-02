@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python3Packages.versiontag: init at 1.2.0
-Date: Thu, 02 Sep 2021 09:20:30 +0000
-Message-ID: <135668.rc700907045@nixpkgs.nixlore.dev>
-In-Reply-To: <135668.patch.d60f63ec966a@nixpkgs.nixlore.dev>
-References: <135668@nixpkgs.nixlore.dev> <135668.patch.d60f63ec966a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.prisma: init at 2.30.0
+Date: Thu, 02 Sep 2021 09:36:29 +0000
+Message-ID: <135934.c911457745@nixpkgs.nixlore.dev>
+In-Reply-To: <135934@nixpkgs.nixlore.dev>
+References: <135934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135668#discussion_r700907045
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135934#issuecomment-911457745
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/versiontag/default.nix b/pkgs/development/python-modules/versiontag/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    owner = "thelabnyc";
-> +    repo = "python-versiontag";
-> +    rev = "r${version}";
-> +    sha256 = "1axv2214ykgv5adajv10v2zy5fr9v77db54rkik6ja29p66zl90n";
-> +  };
-> +
-> +  checkInputs = [ git ];
-> +  buildInputs = [ setuptools ];
+Oh cool. I've been planning to do this "when I have time" but never really got into it and just hacked stuff with `shell.nix`.
 
-Ups, missed that one. `setuptools` are usually not needed to be part of `buildInputs`.
+I'm working for Prisma in the Rust division, so this come in handy :)
