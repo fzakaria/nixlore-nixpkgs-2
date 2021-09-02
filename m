@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.haversine: 2.4.0 -> 2.5.1
-Date: Thu, 02 Sep 2021 22:57:57 +0000
-Message-ID: <136492.r745583811@nixpkgs.nixlore.dev>
-In-Reply-To: <136492@nixpkgs.nixlore.dev>
-References: <136492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.z3c_testsetup: init 0.8.4
+Date: Thu, 02 Sep 2021 23:00:36 +0000
+Message-ID: <136518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136492#pullrequestreview-745583811
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136518
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+pythonPackages.z3c_testsetup: init 0.8.4
 
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+Please review & merge  `martian` (#136516) before this.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136518
+base-commit: 1fa84e3e027e8a830f129b58439db7c037530d75
