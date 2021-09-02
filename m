@@ -1,17 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: add option for extra python packages
-Date: Sat, 14 Aug 2021 08:08:41 +0000
-Message-ID: <100565.c898863147@nixpkgs.nixlore.dev>
-In-Reply-To: <100565@nixpkgs.nixlore.dev>
-References: <100565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
+Date: Thu, 02 Sep 2021 19:38:25 +0000
+Message-ID: <100871.rc701370048@nixpkgs.nixlore.dev>
+In-Reply-To: <100871.rc596393068@nixpkgs.nixlore.dev>
+References: <100871@nixpkgs.nixlore.dev> <100871.rc596393068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100565#issuecomment-898863147
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#discussion_r701370048
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This shows this approach can work (...). It needs some work, for example to make sure texlive it properly recognized as a runtime dependency, but I think this is the direction to go in.
+> diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +      serviceConfig = {
+> +        ExecStart =
+> +          [ "" "${pkgs.ipfs-cluster}/bin/ipfs-cluster-service daemon" ];
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +      };
+> +    };
+> +    networking.firewall.allowedTCPPorts = [ 9096 ];
 
-Now proposed as #121711
+@lordcirth I think it's still best practice in nixpkgs to make it explicit via an `openFirewall` option
