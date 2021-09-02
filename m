@@ -1,15 +1,16 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ran: init at 0.1.6
-Date: Thu, 02 Sep 2021 11:54:36 +0000
-Message-ID: <136439.r744960888@nixpkgs.nixlore.dev>
-In-Reply-To: <136439@nixpkgs.nixlore.dev>
-References: <136439@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: enable networkmanager by default when wifi cards are found
+Date: Thu, 02 Sep 2021 12:03:18 +0000
+Message-ID: <136360.c911595904@nixpkgs.nixlore.dev>
+In-Reply-To: <136360@nixpkgs.nixlore.dev>
+References: <136360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136439#pullrequestreview-744960888
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136360#issuecomment-911595904
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+There are many ways to configure wireless networking: NetworkManager, connman, `networking.wireless` (iwd, wpa_supplicant) and probably more.
+I think it would be a better idea to generate a few commented out choices with a small explanation.
