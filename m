@@ -1,15 +1,21 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: Allow third-party restarts
-Date: Thu, 02 Sep 2021 11:21:23 +0000
-Message-ID: <136443.c911556988@nixpkgs.nixlore.dev>
-In-Reply-To: <136443@nixpkgs.nixlore.dev>
-References: <136443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NTFS-3G and PROGS security fixes update
+Date: Thu, 02 Sep 2021 11:21:48 +0000
+Message-ID: <136457.rc700989723@nixpkgs.nixlore.dev>
+In-Reply-To: <136457.patch.7ca49a701a7b@nixpkgs.nixlore.dev>
+References: <136457@nixpkgs.nixlore.dev> <136457.patch.7ca49a701a7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136443#issuecomment-911556988
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136457#discussion_r700989723
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So any alternative suggestions?
+> diff --git a/pkgs/tools/filesystems/ntfs-3g/default.nix b/pkgs/tools/filesystems/ntfs-3g/default.nix
+> @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+>  
+>    src = fetchurl {
+>      url = "https://tuxera.com/opensource/ntfs-3g_ntfsprogs-${version}.tgz";
+
+maybe change the source url also to github
