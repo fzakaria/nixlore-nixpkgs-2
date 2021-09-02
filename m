@@ -1,19 +1,19 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jupyter macos: AttributeError: dlsym(RTLD_DEFAULT, GetMacOSStatusCommentString): symbol not found
-Date: Thu, 02 Sep 2021 22:55:31 +0000
-Message-ID: <136485.c912114728@nixpkgs.nixlore.dev>
-In-Reply-To: <136485@nixpkgs.nixlore.dev>
-References: <136485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.haversine: 2.4.0 -> 2.5.1
+Date: Thu, 02 Sep 2021 22:57:57 +0000
+Message-ID: <136492.r745583811@nixpkgs.nixlore.dev>
+In-Reply-To: <136492@nixpkgs.nixlore.dev>
+References: <136492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136485#issuecomment-912114728
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136492#pullrequestreview-745583811
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs uses a macOS Catalina build server to build Python, which is the reason for this problem.
+Approved.
 
-I submitted a patch to Python which was just merged 4 days ago: https://github.com/python/cpython/pull/27251
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
-It probably hasn't made it into nixpkgs yet. The change was backported to Python 3.8, 3.9 and 3.10 - so it should also work with pkgs.python3 (Python 3.8 last time I checked).
+Reviewed-by: risicle <risicle@users.noreply.github.com>
