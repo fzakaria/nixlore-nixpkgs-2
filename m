@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/native: fix bintools import
-Date: Tue, 31 Aug 2021 17:24:00 +0000
-Message-ID: <126043.c909436021@nixpkgs.nixlore.dev>
-In-Reply-To: <126043@nixpkgs.nixlore.dev>
-References: <126043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/soju: add module
+Date: Thu, 02 Sep 2021 02:09:39 +0000
+Message-ID: <125687.c911040199@nixpkgs.nixlore.dev>
+In-Reply-To: <125687@nixpkgs.nixlore.dev>
+References: <125687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126043#issuecomment-909436021
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125687#issuecomment-911040199
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #136313 for `release-21.05`.
+Thanks for your work on this 🎉
