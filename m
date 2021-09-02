@@ -1,62 +1,73 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] pythonPackages.types-pyyaml: init 5.4.10
-Date: Thu, 02 Sep 2021 18:31:16 +0000
-Message-ID: <136491.patch.c0672ba33ec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] pythonPackages.zope_zc_recipe_deployment: init 1.3.0
+Date: Thu, 02 Sep 2021 18:31:17 +0000
+Message-ID: <136491.patch.a2b80cc5f34f@nixpkgs.nixlore.dev>
 In-Reply-To: <136491@nixpkgs.nixlore.dev>
 References: <136491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491/commits/c0672ba33ec7b14ecf9d36a7aee4ff2e0a789b40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491/commits/a2b80cc5f34fe590d2ae340a5fe70b2aa25f4357
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/types-pyyaml/default.nix   | 23 +++++++++++++++++++
+ .../zope_zc_recipe_deployment/default.nix     | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-pyyaml/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zope_zc_recipe_deployment/default.nix
 
-diff --git a/pkgs/development/python-modules/types-pyyaml/default.nix b/pkgs/development/python-modules/types-pyyaml/default.nix
+diff --git a/pkgs/development/python-modules/zope_zc_recipe_deployment/default.nix b/pkgs/development/python-modules/zope_zc_recipe_deployment/default.nix
 new file mode 100644
-index 000000000000..974dea3cd4fc
+index 000000000000..251a73d613bf
 --- /dev/null
-+++ b/pkgs/development/python-modules/types-pyyaml/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/zope_zc_recipe_deployment/default.nix
+@@ -0,0 +1,34 @@
++{ lib, buildPythonPackage, fetchPypi
++, setuptools, six
++, zc_buildout, zope_testing, zope_testrunner
++}:
 +
 +buildPythonPackage rec {
-+  pname = "types-pyyaml";
-+  version = "5.4.10";
++  pname = "zope_zc_recipe_deployment";
++  version = "1.3.0";
 +
 +  src = fetchPypi {
-+    pname = "types-PyYAML";
++    pname = "zc.recipe.deployment";
 +    inherit version;
-+    sha256 = "1d9e431e9f1f78a65ea957c558535a3b15ad67ea4912bce48a6c1b613dcf81ad";
++    sha256 = "003f7ef6c099cfdd9c4f11b00ec03343bd4ded947f131e8c666d0be966a59803";
 +  };
 +
++  propagatedBuildInputs = [
++    setuptools
++    six
++  ];
++
++  checkInputs = [
++    zc_buildout
++    zope_testing
++    zope_testrunner
++  ];
++
 +  meta = with lib; {
-+    description = "Typing stubs for PyYAML";
-+    longDescription = ''
-+      This is a PEP 561 type stub package for the PyYAML package. It can be used by type-checking tools like mypy, PyCharm, pytype etc. to check code that uses PyYAML. The source for this package can be found at https://github.com/python/typeshed/tree/master/stubs/PyYAML. All fixes for types and metadata should be contributed there.
-+    '';
-+    downloadPage = "https://pypi.org/project/types-PyYAML/";
-+    homepage = "https://github.com/python/typeshed/tree/master/stubs/PyYAML";
-+    license = licenses.asl20;
++    description = "ZC Buildout recipe for Unix deployments";
++    downloadPage = "https://pypi.org/project/zc.recipe.deployment/";
++    homepage = "https://github.com/zopefoundation/zc.recipe.deployment";
++    license = licenses.zpl21;
 +    maintainers = with maintainers; [ superherointj ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a603570ad5a3..ae8f8363bfd2 100644
+index ae8f8363bfd2..75130e447f06 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9036,6 +9036,8 @@ in {
+@@ -9758,6 +9758,8 @@ in {
  
-   types-pytz = callPackage ../development/python-modules/types-pytz { };
+   zope_testrunner = callPackage ../development/python-modules/zope_testrunner { };
  
-+  types-pyyaml = callPackage ../development/python-modules/types-pyyaml { };
++  zope_zc_recipe_deployment = callPackage ../development/python-modules/zope_zc_recipe_deployment { };
 +
-   types-requests = callPackage ../development/python-modules/types-requests { };
+   zopfli = callPackage ../development/python-modules/zopfli { };
  
-   typesentry = callPackage ../development/python-modules/typesentry { };
+   zstandard = callPackage ../development/python-modules/zstandard { };
