@@ -1,89 +1,54 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pythonPackages.zope_bobo: init 2.4.0
-Date: Thu, 02 Sep 2021 18:31:12 +0000
-Message-ID: <136491.patch.6bc8f32f36d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pythonPackages.zope_bobodoctestumentation: init 2.2.0
+Date: Thu, 02 Sep 2021 18:31:13 +0000
+Message-ID: <136491.patch.f8a8f347fe15@nixpkgs.nixlore.dev>
 In-Reply-To: <136491@nixpkgs.nixlore.dev>
 References: <136491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491/commits/6bc8f32f36d916f924929f716858336fe9c5e70b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491/commits/f8a8f347fe159c2f3e93eb7a3835ce1b298cb723
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zope_bobo/default.nix      | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/zope_bobo/default.nix
+ .../zope_bobodoctestumentation/default.nix    | 29 +++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zope_bobodoctestumentation/default.nix
 
-diff --git a/pkgs/development/python-modules/zope_bobo/default.nix b/pkgs/development/python-modules/zope_bobo/default.nix
+diff --git a/pkgs/development/python-modules/zope_bobodoctestumentation/default.nix b/pkgs/development/python-modules/zope_bobodoctestumentation/default.nix
 new file mode 100644
-index 000000000000..c66d1d03e0c4
+index 000000000000..5d04b36a21f6
 --- /dev/null
-+++ b/pkgs/development/python-modules/zope_bobo/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/zope_bobodoctestumentation/default.nix
+@@ -0,0 +1,29 @@
 +{ lib, buildPythonPackage, fetchPypi
-+, webob, six
-+, zope_bobodoctestumentation, setuptools, zc_buildout, flake8, check-manifest, check-python-versions, coverage, coverage-python-version, zope_testrunner
++, manuel, six, webtest, zope_testing
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "zope_bobo";
-+  version = "2.4.0";
++  pname = "zope_bobodoctestumentation";
++  version = "2.2.0";
 +
 +  src = fetchPypi {
-+    pname = "bobo";
++    pname = "bobodoctestumentation";
 +    inherit version;
-+    sha256 = "993711b05f4db31829fb85288be95d8d75228fa48987bda812ab54219490e3b3";
++    sha256 = "ad61cd5753c58351940dfdc9713d4c188bf51f7bd793626f82e6f1f93f328195";
 +  };
 +
 +  propagatedBuildInputs = [
-+    webob
++    manuel
 +    six
++    webtest
++    zope_testing
 +  ];
-+
-+  checkInputs = [
-+    zope_bobodoctestumentation
-+    setuptools
-+    (zc_buildout.overridePythonAttrs (oldAttrs: rec { doCheck = false; }))
-+    flake8
-+    check-manifest
-+    check-python-versions
-+    coverage
-+    coverage-python-version
-+    zope_testrunner
-+  ];
-+  checkPhase = ''
-+    runHook preCheck
-+    zope-testrunner --test-path=src
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [ "bobo" "boboserver" ];
 +
 +  meta = with lib; {
-+    description = "A light-weight framework for creating WSGI web applications.";
-+    longDescription = "Provides mapping URLs to objects and calling objects to generate HTTP responses.";
-+    downloadPage = "https://pypi.org/project/bobo/";
-+    homepage = "https://github.com/zopefoundation/bobo/";
++    description = "Bobo tests and documentation";
++    downloadPage = "https://pypi.org/project/bobodoctestumentation/";
++    homepage = "https://github.com/zopefoundation/bobo/tree/master/bobodoctestumentation";
 +    license = licenses.zpl21;
 +    maintainers = with maintainers; [ superherointj ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f7bf364e8bf9..912d2c5821c3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9706,6 +9706,10 @@ in {
- 
-   zodbpickle = callPackage ../development/python-modules/zodbpickle { };
- 
-+  zope_bobo = callPackage ../development/python-modules/zope_bobo { };
-+
-+  zope_bobodoctestumentation = callPackage ../development/python-modules/zope_bobodoctestumentation { };
-+
-   zope_broken = callPackage ../development/python-modules/zope_broken { };
- 
-   zope_component = callPackage ../development/python-modules/zope_component { };
