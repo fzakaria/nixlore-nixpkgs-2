@@ -1,15 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbsd.compat: Fix cross compilation
-Date: Thu, 02 Sep 2021 04:35:56 +0000
-Message-ID: <136437.c911160227@nixpkgs.nixlore.dev>
-In-Reply-To: <136437@nixpkgs.nixlore.dev>
-References: <136437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] singularity: 3.8.1 -> 3.8.2
+Date: Thu, 02 Sep 2021 04:47:36 +0000
+Message-ID: <136438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136437#issuecomment-911160227
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136438
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to be, should have already. Anyone spot anything with that headers issue (`pkgsCross.x86_64-netbsd.netbsdCross.headers` for example) it would be much appreciated! I must admit I rather not back out of the mission creep because I will need it for FreeBSD anyways.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136438
+base-commit: abfdb24af00d88abff4ed7184f45b0c0b8abf268
