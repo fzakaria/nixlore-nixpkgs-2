@@ -1,15 +1,20 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi: 1.6.1 -> 1.7.0
-Date: Thu, 02 Sep 2021 21:16:25 +0000
-Message-ID: <136505.c912063627@nixpkgs.nixlore.dev>
-In-Reply-To: <136505@nixpkgs.nixlore.dev>
-References: <136505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.policyuniverse: 1.4.0.20210816 -> 1.4.0.20210819
+Date: Thu, 02 Sep 2021 21:20:36 +0000
+Message-ID: <136508.c912066231@nixpkgs.nixlore.dev>
+In-Reply-To: <136508@nixpkgs.nixlore.dev>
+References: <136508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136505#issuecomment-912063627
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136508#issuecomment-912066231
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, now updated to use `fetchFromGitHub` instead of `fetchurl`
+Result of `nixpkgs-review pr 136508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.policyuniverse
+- python39Packages.policyuniverse
