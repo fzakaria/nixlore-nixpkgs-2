@@ -1,16 +1,16 @@
-From: "waldheinz" <waldheinz@users.noreply.github.com>
+From: "Matthias Treydte" <mt@waldheinz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/etc: make sure local "source" files are imported to the store
-Date: Thu, 02 Sep 2021 13:57:18 +0000
-Message-ID: <136474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/etc: make sure local "source" files are imported to the store
+Date: Thu, 02 Sep 2021 13:57:19 +0000
+Message-ID: <136474.patch.9ce8df127d6d@nixpkgs.nixlore.dev>
+In-Reply-To: <136474@nixpkgs.nixlore.dev>
+References: <136474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136474/commits/9ce8df127d6d0b21ec3fc3864625677bb2fa73f6
 X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The treatment of the "source" parameter changed
 with eb7120dc79966d5ed168321fd213de38de13a2b1, breaking stuff.
@@ -23,14 +23,22 @@ that path, which will yield an string containing the absolute
 path of the file.
 
 This commit restores the old behavior.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-- [x] Tested that the resulting `/etc/` looks fine on NixOS
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136474
-base-commit: 7d3c22094f028623174dac8c4897f722f68fba55
+ nixos/modules/system/etc/etc.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
+index 6971ab42d99f..84468ea31f74 100644
+--- a/nixos/modules/system/etc/etc.nix
++++ b/nixos/modules/system/etc/etc.nix
+@@ -6,7 +6,9 @@ with lib;
+ 
+ let
+ 
+-  etc' = filter (f: f.enable) (attrValues config.environment.etc);
++  # if the source is a local file, it should be imported to the store
++  localToStore = mapAttrs (name: value: if name == "source" then "${value}" else value);
++  etc' = map localToStore (filter (f: f.enable) (attrValues config.environment.etc));
+ 
+   etc = pkgs.runCommandLocal "etc" {
+     # This is needed for the systemd module
