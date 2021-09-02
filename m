@@ -1,36 +1,73 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] pythonPackages.zc_buildout: 2.13.4 -> 3.0.0b2
-Date: Thu, 02 Sep 2021 18:31:10 +0000
-Message-ID: <136491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] pythonPackages.zc_buildout: 2.13.4 -> 3.0.0b2
+Date: Thu, 02 Sep 2021 18:31:11 +0000
+Message-ID: <136491.patch.59b2e853d59a@nixpkgs.nixlore.dev>
+In-Reply-To: <136491@nixpkgs.nixlore.dev>
+References: <136491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491/commits/59b2e853d59a6de3cf8c059c7acab97a0e0b7a77
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade necessary because `setuptools` was upgraded to 54.2.0 and current `buildout` does not work with setuptools >52, see issue: https://github.com/buildout/buildout/issues/543
-
-This is affecting downstream packages like [martian](https://pypi.org/project/martian/). See #136516 
-
 ---
+ .../python-modules/buildout/default.nix       | 40 +++++++++++++++----
+ 1 file changed, 32 insertions(+), 8 deletions(-)
 
-On fixing tests:
-
-My effort to fix `zc_buildout` tests failed. Because `zc_buildout` depends on `zope_zc_zdaemonrecipe` which depends on `zc.recipe.egg` which is broken!
-
-7 python packages were ported in the process.
-* Upstream all 6 *working* packages? [They are here in this PR.]
-  * zope_bobo: init 2.4.0
-  * zope_bobodoctestumentation: init 2.2.0
-  * check-python-versions: init 0.18.1
-  * coverage-python-version: init 0.2.0
-  * types-pyyaml: init 5.4.10
-  * zope_zc_recipe_deployment: init 1.3.0
-
-* `zope_zc_zdaemonrecipe` is broken. Upstream to mark it as broken? (I wouldn't have wasted time if I knew it was broken.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/136491
-base-commit: ecd1d6745d4b1c7e58109b048b9633763bb22fb0
+diff --git a/pkgs/development/python-modules/buildout/default.nix b/pkgs/development/python-modules/buildout/default.nix
+index 796eaa18259f..f58c66d10c67 100644
+--- a/pkgs/development/python-modules/buildout/default.nix
++++ b/pkgs/development/python-modules/buildout/default.nix
+@@ -1,18 +1,42 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib, buildPythonPackage, fetchFromGitHub
++, setuptools, pip, wheel
++# , zope_testing, manuel, zope_bobo, zdaemon, zope_zc_zdaemonrecipe, zope_zc_recipe_deployment
++}:
+ 
+ buildPythonPackage rec {
+-  pname = "zc.buildout";
+-  version = "2.13.4";
++  pname = "zc_buildout";
++  version = "3.0.0b2";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "b978b2f9317b317ee4191f78fcc4f05b1ac41bdaaae47f0956f14c8285feef63";
++  src = fetchFromGitHub {
++    owner = "buildout";
++    repo = "buildout";
++    rev = version;
++    sha256 = "01sj09xx5kmkzynhq1xd8ahn6xqybfi8lrqjqr5lr45aaxjk2pid";
+   };
+ 
++  propagatedBuildInputs = [
++    setuptools
++    pip
++    wheel
++  ];
++
++  # checkInputs = [
++  #   zope_testing
++  #   manuel
++  #   zope_bobo
++  #   zdaemon
++  #   #zope_zc_zdaemonrecipe # Missing package & Blocked on `zc.recipe.egg`.
++  #   (zope_zc_recipe_deployment.overridePythonAttrs (oldAttrs: rec { doCheck = false; }))
++  # ];
++  checkPhase = ''
++    $out/bin/buildout --version | grep ${version} > /dev/null
++  '';
++
+   meta = with lib; {
+-    homepage = "http://www.buildout.org";
+     description = "A software build and configuration system";
++    downloadPage = "https://github.com/buildout/buildout";
++    homepage = "https://www.buildout.org";
+     license = licenses.zpl21;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ superherointj ];
+   };
+ }
