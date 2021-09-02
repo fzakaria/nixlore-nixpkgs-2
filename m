@@ -1,15 +1,19 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: fix tests
-Date: Thu, 02 Sep 2021 06:09:42 +0000
-Message-ID: <135912.c911238131@nixpkgs.nixlore.dev>
-In-Reply-To: <135912@nixpkgs.nixlore.dev>
-References: <135912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-release: 0.17.0 -> 0.17.1
+Date: Thu, 02 Sep 2021 07:09:57 +0000
+Message-ID: <135733.c911294694@nixpkgs.nixlore.dev>
+In-Reply-To: <135733@nixpkgs.nixlore.dev>
+References: <135733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135912#issuecomment-911238131
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135733#issuecomment-911294694
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this. Let's see if we can get the `$HOME` bit sorted.
+Result of `nixpkgs-review pr 135733` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-release
