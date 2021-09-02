@@ -1,73 +1,89 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] pythonPackages.zc_buildout: 2.13.4 -> 3.0.0b2
-Date: Thu, 02 Sep 2021 18:31:11 +0000
-Message-ID: <136491.patch.59b2e853d59a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] pythonPackages.zope_bobo: init 2.4.0
+Date: Thu, 02 Sep 2021 18:31:12 +0000
+Message-ID: <136491.patch.6bc8f32f36d9@nixpkgs.nixlore.dev>
 In-Reply-To: <136491@nixpkgs.nixlore.dev>
 References: <136491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491/commits/59b2e853d59a6de3cf8c059c7acab97a0e0b7a77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491/commits/6bc8f32f36d916f924929f716858336fe9c5e70b
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/buildout/default.nix       | 40 +++++++++++++++----
- 1 file changed, 32 insertions(+), 8 deletions(-)
+ .../python-modules/zope_bobo/default.nix      | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zope_bobo/default.nix
 
-diff --git a/pkgs/development/python-modules/buildout/default.nix b/pkgs/development/python-modules/buildout/default.nix
-index 796eaa18259f..f58c66d10c67 100644
---- a/pkgs/development/python-modules/buildout/default.nix
-+++ b/pkgs/development/python-modules/buildout/default.nix
-@@ -1,18 +1,42 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, setuptools, pip, wheel
-+# , zope_testing, manuel, zope_bobo, zdaemon, zope_zc_zdaemonrecipe, zope_zc_recipe_deployment
+diff --git a/pkgs/development/python-modules/zope_bobo/default.nix b/pkgs/development/python-modules/zope_bobo/default.nix
+new file mode 100644
+index 000000000000..c66d1d03e0c4
+--- /dev/null
++++ b/pkgs/development/python-modules/zope_bobo/default.nix
+@@ -0,0 +1,48 @@
++{ lib, buildPythonPackage, fetchPypi
++, webob, six
++, zope_bobodoctestumentation, setuptools, zc_buildout, flake8, check-manifest, check-python-versions, coverage, coverage-python-version, zope_testrunner
 +}:
- 
- buildPythonPackage rec {
--  pname = "zc.buildout";
--  version = "2.13.4";
-+  pname = "zc_buildout";
-+  version = "3.0.0b2";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "b978b2f9317b317ee4191f78fcc4f05b1ac41bdaaae47f0956f14c8285feef63";
-+  src = fetchFromGitHub {
-+    owner = "buildout";
-+    repo = "buildout";
-+    rev = version;
-+    sha256 = "01sj09xx5kmkzynhq1xd8ahn6xqybfi8lrqjqr5lr45aaxjk2pid";
-   };
- 
++
++buildPythonPackage rec {
++  pname = "zope_bobo";
++  version = "2.4.0";
++
++  src = fetchPypi {
++    pname = "bobo";
++    inherit version;
++    sha256 = "993711b05f4db31829fb85288be95d8d75228fa48987bda812ab54219490e3b3";
++  };
++
 +  propagatedBuildInputs = [
-+    setuptools
-+    pip
-+    wheel
++    webob
++    six
 +  ];
 +
-+  # checkInputs = [
-+  #   zope_testing
-+  #   manuel
-+  #   zope_bobo
-+  #   zdaemon
-+  #   #zope_zc_zdaemonrecipe # Missing package & Blocked on `zc.recipe.egg`.
-+  #   (zope_zc_recipe_deployment.overridePythonAttrs (oldAttrs: rec { doCheck = false; }))
-+  # ];
++  checkInputs = [
++    zope_bobodoctestumentation
++    setuptools
++    (zc_buildout.overridePythonAttrs (oldAttrs: rec { doCheck = false; }))
++    flake8
++    check-manifest
++    check-python-versions
++    coverage
++    coverage-python-version
++    zope_testrunner
++  ];
 +  checkPhase = ''
-+    $out/bin/buildout --version | grep ${version} > /dev/null
++    runHook preCheck
++    zope-testrunner --test-path=src
++    runHook postCheck
 +  '';
 +
-   meta = with lib; {
--    homepage = "http://www.buildout.org";
-     description = "A software build and configuration system";
-+    downloadPage = "https://github.com/buildout/buildout";
-+    homepage = "https://www.buildout.org";
-     license = licenses.zpl21;
--    maintainers = with maintainers; [ ];
++  pythonImportsCheck = [ "bobo" "boboserver" ];
++
++  meta = with lib; {
++    description = "A light-weight framework for creating WSGI web applications.";
++    longDescription = "Provides mapping URLs to objects and calling objects to generate HTTP responses.";
++    downloadPage = "https://pypi.org/project/bobo/";
++    homepage = "https://github.com/zopefoundation/bobo/";
++    license = licenses.zpl21;
 +    maintainers = with maintainers; [ superherointj ];
-   };
- }
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f7bf364e8bf9..912d2c5821c3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9706,6 +9706,10 @@ in {
+ 
+   zodbpickle = callPackage ../development/python-modules/zodbpickle { };
+ 
++  zope_bobo = callPackage ../development/python-modules/zope_bobo { };
++
++  zope_bobodoctestumentation = callPackage ../development/python-modules/zope_bobodoctestumentation { };
++
+   zope_broken = callPackage ../development/python-modules/zope_broken { };
+ 
+   zope_component = callPackage ../development/python-modules/zope_component { };
