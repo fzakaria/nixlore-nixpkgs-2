@@ -1,27 +1,26 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffsitter: init at 0.7.1
-Date: Wed, 01 Sep 2021 13:42:21 +0000
-Message-ID: <130835.rc700225769@nixpkgs.nixlore.dev>
-In-Reply-To: <130835.rc673877969@nixpkgs.nixlore.dev>
-References: <130835@nixpkgs.nixlore.dev> <130835.rc673877969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-testing: default to latest if it is newer
+Date: Thu, 02 Sep 2021 06:48:07 +0000
+Message-ID: <130872.rc700794179@nixpkgs.nixlore.dev>
+In-Reply-To: <130872.rc679333370@nixpkgs.nixlore.dev>
+References: <130872@nixpkgs.nixlore.dev> <130872.rc679333370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#discussion_r700225769
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130872#discussion_r700794179
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/diffsitter/default.nix b/pkgs/tools/text/diffsitter/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  version = "0.6.6";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "afnanenayet";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-I4DruNglY8iok+UN/nvlKoqQJgL+F9O+9S0+64lk7OE=";
-> +    fetchSubmodules = true;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21290,7 +21295,10 @@ in
+>    # - Update the rev in ../os-specific/linux/kernel/linux-libre.nix to the latest one.
+>  
+>    # Intentionally lacks recurseIntoAttrs, as -rc kernels will quite likely break out-of-tree modules and cause failed Hydra builds.
+> -  linuxPackages_testing = linuxPackagesFor pkgs.linux_testing;
+> +  linuxPackages_testing =
+> +    if linux_latest.kernelAtLeast linux_testing.version
+> +    then recurseIntoAttrs (linuxPackagesFor linux_testing)
+> +    else linuxPackagesFor linux_testing;
 
-What is the status of this thread? IIUC we are still waiting for removal of the vendored package is that right?
+done
