@@ -1,36 +1,31 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pipewire: use absolute path for jack libs
-Date: Thu, 02 Sep 2021 14:03:30 +0000
-Message-ID: <136475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pipewire: use absolute path for jack libs
+Date: Thu, 02 Sep 2021 14:03:31 +0000
+Message-ID: <136475.patch.756e60344fd8@nixpkgs.nixlore.dev>
+In-Reply-To: <136475@nixpkgs.nixlore.dev>
+References: <136475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136475/commits/756e60344fd83427148d8acf416c63573404a2e9
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #110468
-Thanks @mm--
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136475
-base-commit: f2b50ffadb6b5365844003cf8f861e524ff44a8a
+ nixos/modules/services/desktops/pipewire/pipewire.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+index dbd6c5d87e1a..bc75aa2717a9 100644
+--- a/nixos/modules/services/desktops/pipewire/pipewire.nix
++++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
+@@ -194,7 +194,7 @@ in {
+     };
+ 
+     environment.sessionVariables.LD_LIBRARY_PATH =
+-      lib.optional cfg.jack.enable "/run/current-system/sw/lib/pipewire";
++      lib.optional cfg.jack.enable "${cfg.package.jack}/lib";
+ 
+     # https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/464#note_723554
+     systemd.user.services.pipewire.environment."PIPEWIRE_LINK_PASSIVE" = "1";
