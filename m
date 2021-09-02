@@ -1,16 +1,22 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build2: init at 0.13.0
-Date: Thu, 02 Sep 2021 07:43:53 +0000
-Message-ID: <136103.c911328353@nixpkgs.nixlore.dev>
-In-Reply-To: <136103@nixpkgs.nixlore.dev>
-References: <136103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bleachbit: 4.0.0 -> 4.4.0
+Date: Thu, 02 Sep 2021 07:45:52 +0000
+Message-ID: <136222.rc700833478@nixpkgs.nixlore.dev>
+In-Reply-To: <136222.patch.f06c45cef20e@nixpkgs.nixlore.dev>
+References: <136222@nixpkgs.nixlore.dev> <136222.patch.f06c45cef20e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136103#issuecomment-911328353
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136222#discussion_r700833478
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried to build on darwin-x86_64 and had no problem.
-Feel free to ping me if you need a `nixpkgs-review` later on.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -12390,4 +12390,11 @@
+>      github = "rski";
+>      githubId = 2960312;
+>    };
+> +  mbprtpmnr = {
+
+This file should be in a separate commit titled `maintainers: add mbprtpmnr`
