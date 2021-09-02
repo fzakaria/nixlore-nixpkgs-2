@@ -1,35 +1,48 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] comfortaa: 3.101 -> 2021-07-29
-Date: Thu, 02 Sep 2021 13:00:13 +0000
-Message-ID: <136469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] comfortaa: 3.101 -> 2021-07-29
+Date: Thu, 02 Sep 2021 13:00:14 +0000
+Message-ID: <136469.patch.593ee3c2426f@nixpkgs.nixlore.dev>
+In-Reply-To: <136469@nixpkgs.nixlore.dev>
+References: <136469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136469/commits/593ee3c2426fd6c1ee61c9869afcb3f75e5e84e0
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I believe there was some sort of font issue in the release that messed up some characters (i.e. `8`) which I don't see with this.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit a40252750975db0a3e207cf10ceea1a5eb96d452)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136469
-base-commit: 7097c8fef12fa818982e8e99aef238e4cd4b2311
+ pkgs/data/fonts/comfortaa/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/fonts/comfortaa/default.nix b/pkgs/data/fonts/comfortaa/default.nix
+index 39c228d235b3..fc7ce56f7965 100644
+--- a/pkgs/data/fonts/comfortaa/default.nix
++++ b/pkgs/data/fonts/comfortaa/default.nix
+@@ -1,13 +1,13 @@
+ { lib, fetchFromGitHub }:
+ 
+ let
+-  version = "3.101";
++  version = "2021-07-29";
+ in fetchFromGitHub rec {
+   name = "comfortaa-${version}";
+ 
+   owner = "googlefonts";
+   repo = "comfortaa";
+-  rev = version;
++  rev = "2a87ac6f6ea3495150bfa00d0c0fb53dd0a2f11b";
+ 
+   postFetch = ''
+     tar -xf $downloadedFile --strip=1
+@@ -16,7 +16,7 @@ in fetchFromGitHub rec {
+     cp FONTLOG.txt README.md $out/share/doc/comfortaa
+   '';
+ 
+-  sha256 = "06jhdrfzl01ma085bp354g002ypmkbp6a51jn1lsj77zfj2mfmfc";
++  sha256 = "12ad7qy11q49iv9h3l2d7x7y7kf0hxbqhclb92bzwig8dzly9n2k";
+ 
+   meta = with lib; {
+     homepage = "http://aajohan.deviantart.com/art/Comfortaa-font-105395949";
