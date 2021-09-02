@@ -1,27 +1,27 @@
-From: "andyrichardson" <andyrichardson@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] figma: init at 0.8.1
-Date: Thu, 02 Sep 2021 11:06:40 +0000
-Message-ID: <136387.rc700979970@nixpkgs.nixlore.dev>
-In-Reply-To: <136387.rc700523699@nixpkgs.nixlore.dev>
-References: <136387@nixpkgs.nixlore.dev> <136387.rc700523699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update SILE to 0.11.0, bump Lua Penlight and Cassowary
+Date: Thu, 02 Sep 2021 11:10:10 +0000
+Message-ID: <136453.rc700982255@nixpkgs.nixlore.dev>
+In-Reply-To: <136453.rc700978482@nixpkgs.nixlore.dev>
+References: <136453@nixpkgs.nixlore.dev> <136453.rc700978482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136387#discussion_r700979970
-X-GitHub-Login: andyrichardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136453#discussion_r700982255
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/figma/default.nix b/pkgs/applications/graphics/figma/default.nix
-> @@ -0,0 +1,150 @@
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -160,25 +160,27 @@ busted = buildLuarocksPackage {
 > [...]
-> +
-> +    # Link icons
-> +    mkdir -p $out/share/icons
-> +    cp -r ${figma-exec}/share/icons/. $out/share/icons/
-> +
-> +    # Link desktop item
-> +    mkdir -p $out/share/applications
-> +    ln -s ${desktop-item}/share/applications/* $out/share/applications
+>    "deepClone": false,
+>    "leaveDotGit": false
+>  }
+>   '') ["date" "path"]) ;
+>  
+>    disabled = (luaOlder "5.1");
+>    propagatedBuildInputs = [ lua penlight ];
+> +  checkInputs = [ busted busted ];
 
-@legend thanks for the suggestion - amended :+1:
+Hm, that's not entirely surprising, especially in this case. Busted requires Penlight to run and Penlight uses Busted for checks. Cassowary is just a third link in that chain, but it's still a loop. It might be sane to disable checks on everything that uses `busted` right now until it is known that the check mechanism uses a version of busted (pre?)built without running checks itself.
