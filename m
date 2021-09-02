@@ -1,34 +1,39 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.ddcci-driver: 0.3.3 -> 0.4.1
-Date: Thu, 02 Sep 2021 08:37:13 +0000
-Message-ID: <136448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.ddcci-driver: 0.3.3 -> 0.4.1
+Date: Thu, 02 Sep 2021 08:37:14 +0000
+Message-ID: <136448.patch.1f677ea25a67@nixpkgs.nixlore.dev>
+In-Reply-To: <136448@nixpkgs.nixlore.dev>
+References: <136448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136448/commits/1f677ea25a6706e128cd91fcac14d79d8162ecad
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136448
-base-commit: e4a8bc9b944a3f4370143ee282b6dd6568b60f23
+ pkgs/os-specific/linux/ddcci/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/ddcci/default.nix b/pkgs/os-specific/linux/ddcci/default.nix
+index 48913e2aef7b..2987561186dc 100644
+--- a/pkgs/os-specific/linux/ddcci/default.nix
++++ b/pkgs/os-specific/linux/ddcci/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddcci-driver";
+-  version = "0.3.3";
++  version = "0.4.1";
+   name = "${pname}-${kernel.version}-${version}";
+ 
+   src = fetchFromGitLab {
+     owner = "${pname}-linux";
+     repo = "${pname}-linux";
+     rev = "v${version}";
+-    sha256 = "0vkkja3ykjil783zjpwp0vz7jy2fp9ccazzi3afd4fjk8gldin7f";
++    sha256 = "sha256-zw1K8ewQmuyU0avixxyOQxFHia6GLW0ysLw6zhioGuI=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
