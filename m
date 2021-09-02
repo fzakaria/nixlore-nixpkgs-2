@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] switch-to-configuration: move all code to main function
-Date: Thu, 02 Sep 2021 16:59:14 +0000
-Message-ID: <136478.rc701266991@nixpkgs.nixlore.dev>
-In-Reply-To: <136478.patch.67fe00e5ec52@nixpkgs.nixlore.dev>
-References: <136478@nixpkgs.nixlore.dev> <136478.patch.67fe00e5ec52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: restore OpenCL support.
+Date: Thu, 02 Sep 2021 17:01:24 +0000
+Message-ID: <136402.c911884318@nixpkgs.nixlore.dev>
+In-Reply-To: <136402@nixpkgs.nixlore.dev>
+References: <136402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136478#discussion_r701266991
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136402#issuecomment-911884318
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-> @@ -124,10 +64,41 @@ sub boolIsTrue {
-> [...]
-> +        or die "Unable to escape $path!\n";
-> +    my $escaped = join "", <$cmd>;
-> +    chomp $escaped;
-> +    close $cmd or die;
-> +    return $escaped;
-> +}
-> +
-> +sub unique {
-
-This function is unused and will be removed in the next iteration.
+So I suggested that the additional output of `mesa.opencl-driver` could contain files which are present in `mesa_opencl` and are not present in `mesa` (because `mesa_opencl` is supposed to be used where `mesa` is already present).
+Never mind, this is just a small optimization that can be done later.
+It's more important to somehow repair OpenCL, which has been broken for months.
