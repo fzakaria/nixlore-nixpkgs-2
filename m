@@ -1,130 +1,148 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] nimlsp: convert to buildNimPackage
-Date: Thu, 02 Sep 2021 17:40:42 +0000
-Message-ID: <136489.patch.766671c7fd7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] nimmm: convert to buildNimPackage
+Date: Thu, 02 Sep 2021 17:40:43 +0000
+Message-ID: <136489.patch.114ca1a5a858@nixpkgs.nixlore.dev>
 In-Reply-To: <136489@nixpkgs.nixlore.dev>
 References: <136489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136489/commits/766671c7fd7aed868fbcc3d836e486735da892bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136489/commits/114ca1a5a85856a47aa176292ba89ab6996cd03a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../astpatternmatching/default.nix            |  8 +++++
- .../nim-packages/jsonschema/default.nix       |  8 +++++
- .../development/tools/misc/nimlsp/default.nix | 36 ++++++-------------
- pkgs/top-level/nim-packages.nix               |  5 +++
- 4 files changed, 31 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/nim-packages/astpatternmatching/default.nix
- create mode 100644 pkgs/development/nim-packages/jsonschema/default.nix
+ .../terminal-emulators/nimmm/default.nix      | 40 +++----------------
+ .../nim-packages/lscolors/default.nix         |  8 ++++
+ .../nim-packages/nimbox/default.nix           |  8 ++++
+ .../nim-packages/noise/default.nix            |  8 ++++
+ pkgs/top-level/nim-packages.nix               |  6 +++
+ 5 files changed, 35 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/development/nim-packages/lscolors/default.nix
+ create mode 100644 pkgs/development/nim-packages/nimbox/default.nix
+ create mode 100644 pkgs/development/nim-packages/noise/default.nix
 
-diff --git a/pkgs/development/nim-packages/astpatternmatching/default.nix b/pkgs/development/nim-packages/astpatternmatching/default.nix
-new file mode 100644
-index 000000000000..6f1137ac7045
---- /dev/null
-+++ b/pkgs/development/nim-packages/astpatternmatching/default.nix
-@@ -0,0 +1,8 @@
-+{ fetchFromGitHub }:
-+
-+fetchFromGitHub {
-+  owner = "krux02";
-+  repo = "ast-pattern-matching";
-+  rev = "87f7d163421af5a4f5e5cb6da7b93278e6897e96";
-+  sha256 = "19mb5bb6riia8380p5dpc3q0vwgrj958dd6p7vw8vkvwiqrzg6zq";
-+}
-diff --git a/pkgs/development/nim-packages/jsonschema/default.nix b/pkgs/development/nim-packages/jsonschema/default.nix
-new file mode 100644
-index 000000000000..8dc195b8b822
---- /dev/null
-+++ b/pkgs/development/nim-packages/jsonschema/default.nix
-@@ -0,0 +1,8 @@
-+{ fetchFromGitHub }:
-+
-+fetchFromGitHub {
-+  owner = "PMunch";
-+  repo = "jsonschema";
-+  rev = "7b41c03e3e1a487d5a8f6b940ca8e764dc2cbabf";
-+  sha256 = "1js64jqd854yjladxvnylij4rsz7212k31ks541pqrdzm6hpblbz";
-+}
-diff --git a/pkgs/development/tools/misc/nimlsp/default.nix b/pkgs/development/tools/misc/nimlsp/default.nix
-index b1d59c9450ac..0e837b8fd614 100644
---- a/pkgs/development/tools/misc/nimlsp/default.nix
-+++ b/pkgs/development/tools/misc/nimlsp/default.nix
-@@ -1,22 +1,9 @@
--{ lib, stdenv, fetchFromGitHub, srcOnly, nim }:
--let
--  astpatternmatching = fetchFromGitHub {
--    owner = "krux02";
--    repo = "ast-pattern-matching";
--    rev = "87f7d163421af5a4f5e5cb6da7b93278e6897e96";
--    sha256 = "19mb5bb6riia8380p5dpc3q0vwgrj958dd6p7vw8vkvwiqrzg6zq";
--  };
-+{ lib, nimPackages, fetchFromGitHub, srcOnly, nim }:
+diff --git a/pkgs/applications/terminal-emulators/nimmm/default.nix b/pkgs/applications/terminal-emulators/nimmm/default.nix
+index bb09fa776b62..0e0d75ab8012 100644
+--- a/pkgs/applications/terminal-emulators/nimmm/default.nix
++++ b/pkgs/applications/terminal-emulators/nimmm/default.nix
+@@ -1,30 +1,9 @@
+-{ lib, stdenv, fetchFromGitHub, nim, termbox, pcre }:
++{ lib, nimPackages, fetchFromGitHub, nim, termbox, pcre }:
  
--  jsonschema = fetchFromGitHub {
--    owner = "PMunch";
--    repo = "jsonschema";
--    rev = "7b41c03e3e1a487d5a8f6b940ca8e764dc2cbabf";
--    sha256 = "1js64jqd854yjladxvnylij4rsz7212k31ks541pqrdzm6hpblbz";
+-let
+-  noise = fetchFromGitHub {
+-    owner = "jangko";
+-    repo = "nim-noise";
+-    rev = "v0.1.14";
+-    sha256 = "0wndiphznfyb1pac6zysi3bqljwlfwj6ziarcwnpf00sw2zni449";
 -  };
--in
--stdenv.mkDerivation rec {
+-
+-  nimbox = fetchFromGitHub {
+-    owner = "dom96";
+-    repo = "nimbox";
+-    rev = "6a56e76c01481176f16ae29b7d7c526bd83f229b";
+-    sha256 = "15x1sdfxa1xcqnr68705jfnlv83lm0xnp2z9iz3pgc4bz5vwn4x1";
+-  };
+-
+-  lscolors = fetchFromGitHub {
+-    owner = "joachimschmidt557";
+-    repo = "nim-lscolors";
+-    rev = "v0.3.3";
+-    sha256 = "0526hqh46lcfsvymb67ldsc8xbfn24vicn3b8wrqnh6mag8wynf4";
+-  };
+-
+-in stdenv.mkDerivation rec {
 +nimPackages.buildNimPackage rec {
-   pname = "nimlsp";
-   version = "0.3.2";
+   pname = "nimmm";
+   version = "0.2.0";
 +  nimBinOnly = true;
  
    src = fetchFromGitHub {
-     owner = "PMunch";
-@@ -25,18 +12,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1lm823nvpp3bj9527jd8n1jxh6y8p8ngkfkj91p94m7ffai6jazq";
+     owner = "joachimschmidt557";
+@@ -33,17 +12,8 @@ in stdenv.mkDerivation rec {
+     sha256 = "168n61avphbxsxfq8qzcnlqx6wgvz5yrjvs14g25cg3k46hj4xqg";
    };
  
 -  nativeBuildInputs = [ nim ];
-+  buildInputs = with nimPackages; [ astpatternmatching jsonschema ];
- 
+-  buildInputs = [ termbox pcre ];
+-
 -  buildPhase = ''
--    export HOME=$TMPDIR
--    nim -d:release -p:${astpatternmatching}/src -p:${jsonschema}/src \
--      c --threads:on -d:nimcore -d:nimsuggest -d:debugCommunication \
--      -d:debugLogging -d:explicitSourcePath=${srcOnly nim.passthru.nim} -d:tempDir=/tmp src/nimlsp
+-    export HOME=$TMPDIR;
+-    nim -p:${noise} -p:${nimbox} -p:${lscolors}/src c -d:release src/nimmm.nim
 -  '';
-+  nimFlags = [
-+    "--threads:on"
-+    "-d:explicitSourcePath=${srcOnly nimPackages.nim.passthru.nim}"
-+    "-d:tempDir=/tmp"
-+  ];
- 
+-
 -  installPhase = ''
--    install -Dt $out/bin src/nimlsp
+-    install -Dt $out/bin src/nimmm
 -  '';
-+  nimDefines = [ "nimcore" "nimsuggest" "debugCommunication" "debugLogging" ];
++  buildInputs = [ termbox pcre ]
++    ++ (with nimPackages; [ noise nimbox lscolors ]);
  
    meta = with lib; {
-     description = "Language Server Protocol implementation for Nim";
+     description = "Terminal file manager written in nim";
+diff --git a/pkgs/development/nim-packages/lscolors/default.nix b/pkgs/development/nim-packages/lscolors/default.nix
+new file mode 100644
+index 000000000000..5a72c46e4c50
+--- /dev/null
++++ b/pkgs/development/nim-packages/lscolors/default.nix
+@@ -0,0 +1,8 @@
++{ fetchFromGitHub }:
++
++fetchFromGitHub {
++  owner = "joachimschmidt557";
++  repo = "nim-lscolors";
++  rev = "v0.3.3";
++  sha256 = "0526hqh46lcfsvymb67ldsc8xbfn24vicn3b8wrqnh6mag8wynf4";
++}
+diff --git a/pkgs/development/nim-packages/nimbox/default.nix b/pkgs/development/nim-packages/nimbox/default.nix
+new file mode 100644
+index 000000000000..53663c642810
+--- /dev/null
++++ b/pkgs/development/nim-packages/nimbox/default.nix
+@@ -0,0 +1,8 @@
++{ fetchFromGitHub }:
++
++fetchFromGitHub {
++  owner = "dom96";
++  repo = "nimbox";
++  rev = "6a56e76c01481176f16ae29b7d7c526bd83f229b";
++  sha256 = "15x1sdfxa1xcqnr68705jfnlv83lm0xnp2z9iz3pgc4bz5vwn4x1";
++}
+diff --git a/pkgs/development/nim-packages/noise/default.nix b/pkgs/development/nim-packages/noise/default.nix
+new file mode 100644
+index 000000000000..7931467dbbd5
+--- /dev/null
++++ b/pkgs/development/nim-packages/noise/default.nix
+@@ -0,0 +1,8 @@
++{ fetchFromGitHub }:
++
++fetchFromGitHub {
++  owner = "jangko";
++  repo = "nim-noise";
++  rev = "v0.1.14";
++  sha256 = "0wndiphznfyb1pac6zysi3bqljwlfwj6ziarcwnpf00sw2zni449";
++}
 diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-index eee7a6d0cfc9..7e4d5a8987e3 100644
+index 7e4d5a8987e3..a1cefc4fd817 100644
 --- a/pkgs/top-level/nim-packages.nix
 +++ b/pkgs/top-level/nim-packages.nix
-@@ -9,6 +9,9 @@ lib.makeScope newScope (self:
-       callPackage ../development/nim-packages/build-nim-package { };
-     fetchNimble = callPackage ../development/nim-packages/fetch-nimble { };
+@@ -26,12 +26,18 @@ lib.makeScope newScope (self:
  
-+    astpatternmatching =
-+      callPackage ../development/nim-packages/astpatternmatching { };
-+
-     bumpy = callPackage ../development/nim-packages/bumpy { };
- 
-     chroma = callPackage ../development/nim-packages/chroma { };
-@@ -19,6 +22,8 @@ lib.makeScope newScope (self:
- 
-     jester = callPackage ../development/nim-packages/jester { };
- 
-+    jsonschema = callPackage ../development/nim-packages/jsonschema { };
-+
      karax = callPackage ../development/nim-packages/karax { };
  
++    lscolors = callPackage ../development/nim-packages/lscolors { };
++
      markdown = callPackage ../development/nim-packages/markdown { };
+ 
+     nimcrypto = callPackage ../development/nim-packages/nimcrypto { };
+ 
++    nimbox = callPackage ../development/nim-packages/nimbox { };
++
+     nimsimd = callPackage ../development/nim-packages/nimsimd { };
+ 
++    noise = callPackage ../development/nim-packages/noise { };
++
+     packedjson = callPackage ../development/nim-packages/packedjson { };
+ 
+     pixie = callPackage ../development/nim-packages/pixie { };
