@@ -1,36 +1,157 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gixy: use toPythonApplication
-Date: Thu, 02 Sep 2021 10:45:53 +0000
-Message-ID: <136456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gixy: use toPythonApplication
+Date: Thu, 02 Sep 2021 10:45:54 +0000
+Message-ID: <136456.patch.a53b4cdbab50@nixpkgs.nixlore.dev>
+In-Reply-To: <136456@nixpkgs.nixlore.dev>
+References: <136456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136456/commits/a53b4cdbab50b739978cec9d5cddcac53aced719
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fixes python issues in nix-shell when using non-default python version.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - [X] `nixosTests.nginx`
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136456
-base-commit: 2096a1678f6b1bba91e01410b5baac0fc2cde144
+ .../python-modules/gixy/default.nix           | 53 +++++++++++++++++++
+ pkgs/tools/admin/gixy/default.nix             | 43 ---------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 56 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gixy/default.nix
+ delete mode 100644 pkgs/tools/admin/gixy/default.nix
+
+diff --git a/pkgs/development/python-modules/gixy/default.nix b/pkgs/development/python-modules/gixy/default.nix
+new file mode 100644
+index 000000000000..c9dcd82dd79a
+--- /dev/null
++++ b/pkgs/development/python-modules/gixy/default.nix
+@@ -0,0 +1,53 @@
++{ lib, fetchFromGitHub, buildPythonPackage
++, pythonAtLeast
++, isPy27
++, nose
++, cached-property
++, configargparse
++, jinja2
++, pyparsing
++, six }:
++
++buildPythonPackage rec {
++  pname = "gixy";
++  version = "0.1.20";
++
++  # package is only compatible with python 2.7 and 3.5+
++  disabled = !(pythonAtLeast "3.5" || isPy27);
++
++  # fetching from GitHub because the PyPi source is missing the tests
++  src = fetchFromGitHub {
++    owner = "yandex";
++    repo = "gixy";
++    rev = "v${version}";
++    sha256 = "14arz3fjidb8z37m08xcpih1391varj8s0v3gri79z3qb4zq5k6b";
++  };
++
++  postPatch = ''
++    sed -ie '/argparse/d' setup.py
++  '';
++
++  checkInputs = [
++    nose
++  ];
++
++  propagatedBuildInputs = [
++    cached-property
++    configargparse
++    jinja2
++    pyparsing
++    six
++  ];
++
++  meta = with lib; {
++    description = "Nginx configuration static analyzer";
++    longDescription = ''
++      Gixy is a tool to analyze Nginx configuration.
++      The main goal of Gixy is to prevent security misconfiguration and automate flaw detection.
++    '';
++    homepage = "https://github.com/yandex/gixy";
++    license = licenses.mpl20;
++    maintainers = [ maintainers.willibutz ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/tools/admin/gixy/default.nix b/pkgs/tools/admin/gixy/default.nix
+deleted file mode 100644
+index 65ca85b463e9..000000000000
+--- a/pkgs/tools/admin/gixy/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ lib, fetchFromGitHub, python3 }:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "gixy";
+-  version = "0.1.20";
+-
+-  # package is only compatible with python 2.7 and 3.5+
+-  disabled = with python3.pkgs; !(pythonAtLeast "3.5" || isPy27);
+-
+-  # fetching from GitHub because the PyPi source is missing the tests
+-  src = fetchFromGitHub {
+-    owner = "yandex";
+-    repo = "gixy";
+-    rev = "v${version}";
+-    sha256 = "14arz3fjidb8z37m08xcpih1391varj8s0v3gri79z3qb4zq5k6b";
+-  };
+-
+-  postPatch = ''
+-    sed -ie '/argparse/d' setup.py
+-  '';
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    cached-property
+-    configargparse
+-    pyparsing
+-    jinja2
+-    nose
+-    setuptools
+-    six
+-  ];
+-
+-  meta = with lib; {
+-    description = "Nginx configuration static analyzer";
+-    longDescription = ''
+-      Gixy is a tool to analyze Nginx configuration.
+-      The main goal of Gixy is to prevent security misconfiguration and automate flaw detection.
+-    '';
+-    homepage = "https://github.com/yandex/gixy";
+-    license = licenses.mpl20;
+-    maintainers = [ maintainers.willibutz ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3597b93ea47d..141b24ecba09 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2833,7 +2833,7 @@ with pkgs;
+ 
+   gitjacker = callPackage ../tools/security/gitjacker { };
+ 
+-  gixy = callPackage ../tools/admin/gixy { };
++  gixy = with python3Packages; toPythonApplication gixy;
+ 
+   glpaper = callPackage ../development/tools/glpaper { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2ef3b52af0a4..81a7c72acf32 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2949,6 +2949,8 @@ in {
+ 
+   git-sweep = callPackage ../development/python-modules/git-sweep { };
+ 
++  gixy = callPackage ../development/python-modules/gixy { };
++
+   glances-api = callPackage ../development/python-modules/glances-api { };
+ 
+   glasgow = callPackage ../development/python-modules/glasgow { };
