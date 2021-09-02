@@ -1,72 +1,76 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] pythonPackages.zope_zc_recipe_deployment: init 1.3.0
-Date: Thu, 02 Sep 2021 18:31:17 +0000
-Message-ID: <136491.patch.a2b80cc5f34f@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] pythonPackages.zope_zc_zdaemonrecipe: init 1.0.0
+Date: Thu, 02 Sep 2021 18:31:18 +0000
+Message-ID: <136491.patch.f160419e0967@nixpkgs.nixlore.dev>
 In-Reply-To: <136491@nixpkgs.nixlore.dev>
 References: <136491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491/commits/a2b80cc5f34fe590d2ae340a5fe70b2aa25f4357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491/commits/f160419e09677a026eb23ff2f92e63297ee73f0c
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../zope_zc_recipe_deployment/default.nix     | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/zope_zc_recipe_deployment/default.nix
+ .../zope_zc_zdaemonrecipe/default.nix         | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zope_zc_zdaemonrecipe/default.nix
 
-diff --git a/pkgs/development/python-modules/zope_zc_recipe_deployment/default.nix b/pkgs/development/python-modules/zope_zc_recipe_deployment/default.nix
+diff --git a/pkgs/development/python-modules/zope_zc_zdaemonrecipe/default.nix b/pkgs/development/python-modules/zope_zc_zdaemonrecipe/default.nix
 new file mode 100644
-index 000000000000..251a73d613bf
+index 000000000000..ff8f15372c6f
 --- /dev/null
-+++ b/pkgs/development/python-modules/zope_zc_recipe_deployment/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/zope_zc_zdaemonrecipe/default.nix
+@@ -0,0 +1,38 @@
 +{ lib, buildPythonPackage, fetchPypi
-+, setuptools, six
-+, zc_buildout, zope_testing, zope_testrunner
++, setuptools, zc_buildout, zconfig/*, zope_zc_recipe_egg */
++, six, zdaemon, zope_testing, zope_testrunner
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "zope_zc_recipe_deployment";
-+  version = "1.3.0";
++  pname = "zope_zc_zdaemonrecipe";
++  version = "1.0.0";
 +
 +  src = fetchPypi {
-+    pname = "zc.recipe.deployment";
++    pname = "zc.zdaemonrecipe";
 +    inherit version;
-+    sha256 = "003f7ef6c099cfdd9c4f11b00ec03343bd4ded947f131e8c666d0be966a59803";
++    sha256 = "e89693f40655164c818f04ff7e70d858eae809598a0afea406f201d025722b43";
 +  };
 +
 +  propagatedBuildInputs = [
 +    setuptools
-+    six
++    zc_buildout
++    #zope_zc_recipe_egg # `zc.recipe.egg` is broken!
++    zconfig
 +  ];
 +
 +  checkInputs = [
-+    zc_buildout
++    six
++    zdaemon
 +    zope_testing
 +    zope_testrunner
 +  ];
 +
 +  meta = with lib; {
-+    description = "ZC Buildout recipe for Unix deployments";
-+    downloadPage = "https://pypi.org/project/zc.recipe.deployment/";
-+    homepage = "https://github.com/zopefoundation/zc.recipe.deployment";
++    broken = true;
++    description = "ZC Buildout recipe for zdaemon scripts";
++    downloadPage = "https://pypi.org/project/zc.zdaemonrecipe";
++    homepage = "https://github.com/zopefoundation/zc.zdaemonrecipe";
 +    license = licenses.zpl21;
-+    maintainers = with maintainers; [ superherointj ];
++    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae8f8363bfd2..75130e447f06 100644
+index 75130e447f06..ad3e89a1ccd7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9758,6 +9758,8 @@ in {
+@@ -9760,6 +9760,8 @@ in {
  
-   zope_testrunner = callPackage ../development/python-modules/zope_testrunner { };
+   zope_zc_recipe_deployment = callPackage ../development/python-modules/zope_zc_recipe_deployment { };
  
-+  zope_zc_recipe_deployment = callPackage ../development/python-modules/zope_zc_recipe_deployment { };
++  zope_zc_zdaemonrecipe = callPackage ../development/python-modules/zope_zc_zdaemonrecipe { };
 +
    zopfli = callPackage ../development/python-modules/zopfli { };
  
