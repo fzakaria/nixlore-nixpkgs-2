@@ -1,19 +1,19 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.stestr: init 3.2.0
-Date: Thu, 02 Sep 2021 20:54:04 +0000
-Message-ID: <136470.r745510466@nixpkgs.nixlore.dev>
-In-Reply-To: <136470@nixpkgs.nixlore.dev>
-References: <136470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mylvmbackup: init at 0.16
+Date: Thu, 02 Sep 2021 20:56:24 +0000
+Message-ID: <136500.c912050034@nixpkgs.nixlore.dev>
+In-Reply-To: <136500@nixpkgs.nixlore.dev>
+References: <136500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136470#pullrequestreview-745510466
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136500#issuecomment-912050034
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 136500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The git-machete changes look good to me.
+  1 package built:
 
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+- mylvmbackup
