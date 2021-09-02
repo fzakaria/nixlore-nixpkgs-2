@@ -1,15 +1,15 @@
-From: "alex-robbins" <alex-robbins@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ddcci-driver: Module ddcci not found
-Date: Thu, 02 Sep 2021 18:49:01 +0000
-Message-ID: <136425.closed.1630608541@nixpkgs.nixlore.dev>
-In-Reply-To: <136425@nixpkgs.nixlore.dev>
-References: <136425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cope: init at unstable-2021-01-29
+Date: Thu, 02 Sep 2021 18:56:51 +0000
+Message-ID: <136306.merged.1630609011@nixpkgs.nixlore.dev>
+In-Reply-To: <136306@nixpkgs.nixlore.dev>
+References: <136306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136425
-X-GitHub-Login: alex-robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136306
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 265795962ce0f15c8b758c51f7f2e8120768c117.
