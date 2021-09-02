@@ -1,32 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clash between awscli2 and aws-sam-cli's botocore
-Date: Wed, 01 Sep 2021 14:07:43 +0000
-Message-ID: <108516.c910321461@nixpkgs.nixlore.dev>
-In-Reply-To: <108516@nixpkgs.nixlore.dev>
-References: <108516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.initrd: add verbose option
+Date: Thu, 02 Sep 2021 20:33:14 +0000
+Message-ID: <108294.c912034679@nixpkgs.nixlore.dev>
+In-Reply-To: <108294@nixpkgs.nixlore.dev>
+References: <108294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108516#issuecomment-910321461
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108294#issuecomment-912034679
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing a similar issue when combining `aws-adfs` with `awscli2`:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-± nix-shell -p awscli2 -p python38Packages.aws-adfs
-$ aws
-...
-ImportError: cannot import name 'resolve_imds_endpoint_mode' from 'botocore.utils'
-```
-
-Quickfix for me:
-
-```nix
-pkgs.writeScriptBin "aws" ''
-  #! /usr/bin/env nix-shell
-  #! nix-shell --pure -i bash -p awscli2
-  exec aws "$@"
-''
-```
+https://discourse.nixos.org/t/removing-persistent-boot-messages-for-a-silent-boot/14835/1
