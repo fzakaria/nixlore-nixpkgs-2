@@ -1,67 +1,68 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] rocm-runtime: 4.1.0 -> 4.3.1
-Date: Thu, 02 Sep 2021 08:18:48 +0000
-Message-ID: <136445.patch.9d96c4004821@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] rocm-smi: 4.1.0 -> 4.3.1
+Date: Thu, 02 Sep 2021 08:18:49 +0000
+Message-ID: <136445.patch.fae3bbca9b27@nixpkgs.nixlore.dev>
 In-Reply-To: <136445@nixpkgs.nixlore.dev>
 References: <136445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136445/commits/9d96c4004821ca5c97399bbfda65108c634d297c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136445/commits/fae3bbca9b273097e71aa8615422faff169d4a91
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rocm-runtime/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/tools/system/rocm-smi/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix        |  3 +--
+ 2 files changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/rocm-runtime/default.nix b/pkgs/development/libraries/rocm-runtime/default.nix
-index eb4ce3c19fb6..fc3c627a5628 100644
---- a/pkgs/development/libraries/rocm-runtime/default.nix
-+++ b/pkgs/development/libraries/rocm-runtime/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ stdenv
-+, lib
- , fetchFromGitHub
- , addOpenGLRunpath
- , clang-unwrapped
-@@ -6,25 +7,26 @@
- , xxd
- , elfutils
- , llvm
-+, numactl
- , rocm-device-libs
- , rocm-thunk }:
+diff --git a/pkgs/tools/system/rocm-smi/default.nix b/pkgs/tools/system/rocm-smi/default.nix
+index de9afdae2940..bbee315e9c70 100644
+--- a/pkgs/tools/system/rocm-smi/default.nix
++++ b/pkgs/tools/system/rocm-smi/default.nix
+@@ -1,17 +1,17 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, python3 }:
++{ lib, stdenv, fetchFromGitHub, cmake, wrapPython }:
  
  stdenv.mkDerivation rec {
-   pname = "rocm-runtime";
+   pname = "rocm-smi";
 -  version = "4.1.0";
 +  version = "4.3.1";
  
    src = fetchFromGitHub {
      owner = "RadeonOpenCompute";
-     repo = "ROCR-Runtime";
+     repo = "rocm_smi_lib";
      rev = "rocm-${version}";
--    hash = "sha256-Jxg3n203tV0L+UrmeQEuzX0TKpFu5An2cnuEA/F/SNY=";
-+    hash = "sha256-B67v9B8LXDbWNxYNRxM3dgFFLjFSyJmm0zd3G5Bgvek=";
+-    hash = "sha256-LEaC1XhmyoVWrpL05MhgN02LVT2rLKdnw9g2QdfM/uE=";
++    hash = "sha256-Ckno73Otkc9rHEUkSgNoOui+6ZHGUF+B9iAoe0NQH0c=";
    };
  
-   sourceRoot = "source/src";
+-  nativeBuildInputs = [ cmake python3.pkgs.wrapPython ];
++  nativeBuildInputs = [ cmake wrapPython ];
  
-   nativeBuildInputs = [ cmake xxd ];
- 
--  buildInputs = [ clang-unwrapped elfutils llvm ];
-+  buildInputs = [ clang-unwrapped elfutils llvm numactl ];
- 
-   cmakeFlags = [
-    "-DBITCODE_DIR=${rocm-device-libs}/amdgcn/bitcode"
-@@ -43,6 +45,6 @@ stdenv.mkDerivation rec {
-     description = "Platform runtime for ROCm";
-     homepage = "https://github.com/RadeonOpenCompute/ROCR-Runtime";
-     license = with licenses; [ ncsa ];
+   postPatch = ''
+     # Upstream ROCm is installed in an /opt directory. For this reason,
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     description = "System management interface for AMD GPUs supported by ROCm";
+     homepage = "https://github.com/RadeonOpenCompute/ROC-smi";
+     license = with licenses; [ mit ];
 -    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ danieldk lovesegfault ];
++    maintainers = with maintainers; [ lovesegfault ];
+     platforms = [ "x86_64-linux" ];
    };
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24ae41cccf53..5ad61129d421 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12166,8 +12166,7 @@ with pkgs;
+     inherit (llvmPackages_rocm) clang-unwrapped llvm;
+   };
+ 
+-  # Python >= 3.8 still gives a bunch of warnings.
+-  rocm-smi = python37.pkgs.callPackage ../tools/system/rocm-smi { };
++  rocm-smi = python3Packages.callPackage ../tools/system/rocm-smi { };
+ 
+   rocm-thunk = callPackage ../development/libraries/rocm-thunk { };
+ 
