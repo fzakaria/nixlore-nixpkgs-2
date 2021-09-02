@@ -1,17 +1,23 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update SILE to 0.11.0, bump Lua Penlight and Cassowary
-Date: Thu, 02 Sep 2021 11:16:16 +0000
-Message-ID: <136453.c911552574@nixpkgs.nixlore.dev>
-In-Reply-To: <136453@nixpkgs.nixlore.dev>
-References: <136453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NTFS-3G and PROGS security fixes update
+Date: Thu, 02 Sep 2021 11:20:59 +0000
+Message-ID: <136457.rc700989239@nixpkgs.nixlore.dev>
+In-Reply-To: <136457.patch.7ca49a701a7b@nixpkgs.nixlore.dev>
+References: <136457@nixpkgs.nixlore.dev> <136457.patch.7ca49a701a7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136453#issuecomment-911552574
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136457#discussion_r700989239
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @marsam sorry I missed your earlier PR. I think I searched before fetching.
+> diff --git a/pkgs/tools/filesystems/ntfs-3g/default.nix b/pkgs/tools/filesystems/ntfs-3g/default.nix
+> @@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+>      '';
+>  
+>    meta = with lib; {
+> -    homepage = "https://www.tuxera.com/community/open-source-ntfs-3g/";
+> +    homepage = "https://github.com/tuxera/ntfs-3g";
 
-Would you like me to cherry pick your commit in here (your addition of the changelog is probably a good one, although I do wonder why linking it to the tag instead of a current full log is beneficial)? or should I drop the sile commit from here and just leave the Lua bumps? or let merge resolution take care of it later?
+maybe point to the Wiki here: https://github.com/tuxera/ntfs-3g/wiki
