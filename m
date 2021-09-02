@@ -1,75 +1,71 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] pythonPackages.check-python-versions: init 0.18.1
-Date: Thu, 02 Sep 2021 18:31:14 +0000
-Message-ID: <136491.patch.40df9e6cde18@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] pythonPackages.coverage-python-version: init 0.2.0
+Date: Thu, 02 Sep 2021 18:31:15 +0000
+Message-ID: <136491.patch.48dfd933d806@nixpkgs.nixlore.dev>
 In-Reply-To: <136491@nixpkgs.nixlore.dev>
 References: <136491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491/commits/40df9e6cde18ad2f4bca0bde88510059ec8cbf75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491/commits/48dfd933d8068496714a7ad45631b758d38117de
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../check-python-versions/default.nix         | 36 +++++++++++++++++++
+ .../coverage-python-version/default.nix       | 32 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/check-python-versions/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/coverage-python-version/default.nix
 
-diff --git a/pkgs/development/python-modules/check-python-versions/default.nix b/pkgs/development/python-modules/check-python-versions/default.nix
+diff --git a/pkgs/development/python-modules/coverage-python-version/default.nix b/pkgs/development/python-modules/coverage-python-version/default.nix
 new file mode 100644
-index 000000000000..f9bb8f6f37a8
+index 000000000000..80e1dad7d772
 --- /dev/null
-+++ b/pkgs/development/python-modules/check-python-versions/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, buildPythonPackage, fetchPypi
-+, pyyaml
-+, coverage, flake8, mypy, types-pyyaml, isort, check-manifest, check-python-versions
++++ b/pkgs/development/python-modules/coverage-python-version/default.nix
+@@ -0,0 +1,32 @@
++{ lib, buildPythonPackage, fetchzip
++, setuptools, pytest, twine, wheel, coverage
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "check-python-versions";
-+  version = "0.18.1";
++  pname = "coverage-python-version";
++  version = "0.2.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "6cc06a5ccc0b9efd8e3c9cbce0b3d6bf4aed3b78f22b9c66f90c4774008c04bf";
++  src = fetchzip {
++    url = "https://github.com/jayclassless/coverage_python_version/archive/refs/tags/${version}.zip";
++    sha256 = "0ip13n75qxjqy3v9nsmw3xg62nxbgwf435pavvmkk7cgwgqjscss";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pyyaml
-+  ];
-+
-+  checkInputs = [
++    # from pyproject.toml
++    setuptools
++    # from requirements.txt
++    pytest
++    twine
++    wheel
++    # from setup.py
 +    coverage
-+    flake8
-+    mypy
-+    types-pyyaml
-+    isort
-+    check-manifest
-+    (check-python-versions.overridePythonAttrs (oldAttrs: rec { doCheck = false; }))
 +  ];
 +
 +  meta = with lib; {
-+    description = "Check that supported Python versions in a setup.py match tox.ini, .travis.yml and a bunch of other files";
-+    downloadPage = "https://pypi.org/project/check-python-versions/";
-+    homepage = "https://github.com/mgedmin/check-python-versions/";
-+    license = licenses.gpl3;
++    description = "A coverage.py plugin to facilitate exclusions based on Python version ";
++    downloadPage = "https://pypi.org/project/coverage-python-version/";
++    homepage = "https://github.com/jayclassless/coverage_python_version";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ superherointj ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 912d2c5821c3..3a12aaf3dc83 100644
+index 3a12aaf3dc83..a603570ad5a3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1427,6 +1427,8 @@ in {
+@@ -1683,6 +1683,8 @@ in {
  
-   check-manifest = callPackage ../development/python-modules/check-manifest { };
+   coverage = callPackage ../development/python-modules/coverage { };
  
-+  check-python-versions = callPackage ../development/python-modules/check-python-versions { };
++  coverage-python-version = callPackage ../development/python-modules/coverage-python-version { };
 +
-   cheetah3 = callPackage ../development/python-modules/cheetah3 { };
+   coveralls = callPackage ../development/python-modules/coveralls { };
  
-   cheroot = callPackage ../development/python-modules/cheroot { };
+   cozy = callPackage ../development/python-modules/cozy { };
