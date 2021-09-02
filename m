@@ -1,34 +1,16 @@
-From: "Ian Henry" <ianthehenry@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsMacport: apply patch-mac in prePatch instead of postPatch
-Date: Thu, 02 Sep 2021 22:00:10 +0000
-Message-ID: <136514.patch.ee95084ae62d@nixpkgs.nixlore.dev>
-In-Reply-To: <136514@nixpkgs.nixlore.dev>
-References: <136514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixUnstable: pre20210802_47e96bb -> pre20210830_50a3586
+Date: Thu, 02 Sep 2021 22:05:07 +0000
+Message-ID: <136271.c912091668@nixpkgs.nixlore.dev>
+In-Reply-To: <136271@nixpkgs.nixlore.dev>
+References: <136271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136514/commits/ee95084ae62d2044d989506e45fad5ef55281784
-X-GitHub-Login: ianthehenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136271#issuecomment-912091668
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the normal patch phase to operate on the source with the Mac
-patches already applied, so you can use the regular "patches" attribute to
-apply patches to Mac-specific files.
----
- pkgs/applications/editors/emacs/macport.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
-index 8c395219aeb3..cd9aba5be882 100644
---- a/pkgs/applications/editors/emacs/macport.nix
-+++ b/pkgs/applications/editors/emacs/macport.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-     tar xzfv $hiresSrc --strip 1 -C $sourceRoot
-   '';
- 
--  postPatch = ''
-+  prePatch = ''
-     patch -p1 < patch-mac
-     substituteInPlace lisp/international/mule-cmds.el \
-       --replace /usr/share/locale ${gettext}/share/locale
+Upstream would rather do their own thing. I'm not spending more time on this.
+The commit is tagged downstream so you can use it for pinning. Or you can merge this, or close it and follow up with another fix.
