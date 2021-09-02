@@ -1,25 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pubnub: 5.1.4 -> 5.2.0
-Date: Thu, 02 Sep 2021 08:44:43 +0000
-Message-ID: <136355.c911400840@nixpkgs.nixlore.dev>
-In-Reply-To: <136355@nixpkgs.nixlore.dev>
-References: <136355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.zfs: use kernel's stdenv
+Date: Thu, 02 Sep 2021 08:46:06 +0000
+Message-ID: <136446.rc700879971@nixpkgs.nixlore.dev>
+In-Reply-To: <136446.patch.ab1d85c0b139@nixpkgs.nixlore.dev>
+References: <136446@nixpkgs.nixlore.dev> <136446.patch.ab1d85c0b139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136355#issuecomment-911400840
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136446#discussion_r700879971
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136355` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -26,6 +26,8 @@ let
+>    buildKernel = any (n: n == configFile) [ "kernel" "all" ];
+>    buildUser = any (n: n == configFile) [ "user" "all" ];
+>  
+> +  stdenv' = if kernel == null then stdenv else kernel.stdenv;
 
-  7 packages built:
-
-- home-assistant
-- python38Packages.pubnub
-- python38Packages.pubnubsub-handler
-- python38Packages.yalexs
-- python39Packages.pubnub
-- python39Packages.pubnubsub-handler
-- python39Packages.yalexs
+Maybe add a comment what this fixes as it is non-obvious.
