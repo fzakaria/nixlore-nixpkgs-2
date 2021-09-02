@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFhsUserenv: inherit mounts from parent namespace
-Date: Thu, 02 Sep 2021 05:24:26 +0000
-Message-ID: <136433.merged.1630560266@nixpkgs.nixlore.dev>
-In-Reply-To: <136433@nixpkgs.nixlore.dev>
-References: <136433@nixpkgs.nixlore.dev>
+Subject: Re: Spotify cannot start in Wayland mode
+Date: Thu, 02 Sep 2021 05:51:13 +0000
+Message-ID: <136362.c911221984@nixpkgs.nixlore.dev>
+In-Reply-To: <136362@nixpkgs.nixlore.dev>
+References: <136362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136433
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136362#issuecomment-911221984
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7776dbd8d99c634cadf3faf331f5ad67c80314f6.
+Oh. Good to know. I'll move this discussion to their side. It definitely doesn't look like it's an issue in nix.
