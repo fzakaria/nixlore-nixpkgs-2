@@ -1,27 +1,17 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weylus: init at 0.11.2 & nixos/weylus: init
-Date: Thu, 02 Sep 2021 02:18:45 +0000
-Message-ID: <135284.rc700694128@nixpkgs.nixlore.dev>
-In-Reply-To: <135284.rc699263347@nixpkgs.nixlore.dev>
-References: <135284@nixpkgs.nixlore.dev> <135284.rc699263347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tasks/network-interfaces: Assign mac to new wlan interface instead of underlying one
+Date: Thu, 02 Sep 2021 06:21:27 +0000
+Message-ID: <135315.r744645663@nixpkgs.nixlore.dev>
+In-Reply-To: <135315@nixpkgs.nixlore.dev>
+References: <135315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135284#discussion_r700694128
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135315#pullrequestreview-744645663
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/weylus.nix b/nixos/modules/programs/weylus.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +let
-> +  cfg = config.programs.weylus;
-> +in
-> +{
-> +  options.programs.weylus = with types; {
-> +    enable = mkEnableOption "weylus";
-> +
-> +    openPorts = mkOption {
+Approved.
 
-I don't know how I overlooked this for 2 days straight 😅, thanks for the review.
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
