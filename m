@@ -1,60 +1,38 @@
-From: "kittywitch" <kittywitch@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/modules/system/boot/binfmt: systemd-binfmt does not have a reload trigger on /etc/binfmt.d/nixos.conf
-Date: Thu, 02 Sep 2021 20:02:32 +0000
-Message-ID: <136499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mylvmbackup: init at 0.16
+Date: Thu, 02 Sep 2021 20:04:45 +0000
+Message-ID: <136500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136499
-X-GitHub-Login: kittywitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136500
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The systemd service "systemd-binfmt" does not have a reload/restart trigger on `/etc/binfmt.d/nixos.conf`.
+###### Motivation for this change
 
-### Steps To Reproduce
-1. Add additional architectures to `boot.binfmt.emulatedSystems` after having a first one already in your config.
-2. Apply the new config.
-3. Registrations do not get created, run `ls /proc/sys/fs/binfmt_misc/` to confirm.
-4. Run `systemctl restart systemd-binfmt`
-5. Re-run the ls command in step 3.
-6. You should now see your new architecture.
+I use this Perl script to backup my mysql instances quickly.
 
-### Expected behavior
-When new emulatedSystems are added, systemd-binfmt should be restarted automatically with a trigger.
+###### Things done
 
-### Screenshots
+* ran nixpkgs-hammering and nixpkgs-fmt
 
-### Additional context
-This means that builds for a new architecture will fail despite you adding the entry to emulatedSystems.
-
-### Notify maintainers
-
-@ngkz was the last person who touched this module. That might make them a maintainer?
-
-### Metadata
-```console
-nixfiles on  main [$!+?] via ❄️  impure (nix-shell) 
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.11, NixOS, 21.11 (Porcupine)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-20.09.2555.41dddb12837"`
- - channels(kat): `""`
- - nixpkgs: `/nix/store/cbhmgg1x1gsha7l1wf9yhpvxj6mv2pw2-nixpkgs-src`
-
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-  - nixos/modules/system/boot/binfmt.nix
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/136499
+GitHub: https://github.com/NixOS/nixpkgs/pull/136500
+base-commit: b12705711cc7c135014a0122ce50b0f526b27a63
