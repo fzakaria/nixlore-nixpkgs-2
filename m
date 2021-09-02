@@ -1,27 +1,37 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ran: init at 0.1.6
-Date: Thu, 02 Sep 2021 23:04:45 +0000
-Message-ID: <136439.rc701477719@nixpkgs.nixlore.dev>
-In-Reply-To: <136439.rc701010201@nixpkgs.nixlore.dev>
-References: <136439@nixpkgs.nixlore.dev> <136439.rc701010201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/upower: document time* unit
+Date: Thu, 02 Sep 2021 23:13:38 +0000
+Message-ID: <136521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136439#discussion_r701477719
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136521
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/ran/default.nix b/pkgs/servers/http/ran/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/m3ng9i/ran";
-> +    description = "Ran is a simple web server for serving static files";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ tomberek ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+###### Motivation for this change
 
-thanks.. my mistake
+See also: upstream clarification at
+https://gitlab.freedesktop.org/upower/upower/-/merge_requests/83
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136521
+base-commit: 126362784184c0b341a5297c7cddffb1d2873d9d
