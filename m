@@ -1,148 +1,123 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] nimmm: convert to buildNimPackage
-Date: Thu, 02 Sep 2021 17:40:43 +0000
-Message-ID: <136489.patch.114ca1a5a858@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] mosdepth: convert to buildNimPackage
+Date: Thu, 02 Sep 2021 17:40:44 +0000
+Message-ID: <136489.patch.323c503cbabc@nixpkgs.nixlore.dev>
 In-Reply-To: <136489@nixpkgs.nixlore.dev>
 References: <136489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136489/commits/114ca1a5a85856a47aa176292ba89ab6996cd03a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136489/commits/323c503cbabc14dd12e040306c974c0c42a826f5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../terminal-emulators/nimmm/default.nix      | 40 +++----------------
- .../nim-packages/lscolors/default.nix         |  8 ++++
- .../nim-packages/nimbox/default.nix           |  8 ++++
- .../nim-packages/noise/default.nix            |  8 ++++
- pkgs/top-level/nim-packages.nix               |  6 +++
- 5 files changed, 35 insertions(+), 35 deletions(-)
- create mode 100644 pkgs/development/nim-packages/lscolors/default.nix
- create mode 100644 pkgs/development/nim-packages/nimbox/default.nix
- create mode 100644 pkgs/development/nim-packages/noise/default.nix
+ .../science/biology/mosdepth/default.nix      | 30 +++----------------
+ .../nim-packages/docopt/default.nix           |  8 +++++
+ .../nim-packages/hts-nim/default.nix          | 13 ++++++++
+ pkgs/top-level/nim-packages.nix               |  4 +++
+ 4 files changed, 29 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/nim-packages/docopt/default.nix
+ create mode 100644 pkgs/development/nim-packages/hts-nim/default.nix
 
-diff --git a/pkgs/applications/terminal-emulators/nimmm/default.nix b/pkgs/applications/terminal-emulators/nimmm/default.nix
-index bb09fa776b62..0e0d75ab8012 100644
---- a/pkgs/applications/terminal-emulators/nimmm/default.nix
-+++ b/pkgs/applications/terminal-emulators/nimmm/default.nix
-@@ -1,30 +1,9 @@
--{ lib, stdenv, fetchFromGitHub, nim, termbox, pcre }:
-+{ lib, nimPackages, fetchFromGitHub, nim, termbox, pcre }:
+diff --git a/pkgs/applications/science/biology/mosdepth/default.nix b/pkgs/applications/science/biology/mosdepth/default.nix
+index 715f2ea313b4..b6cc5e406153 100644
+--- a/pkgs/applications/science/biology/mosdepth/default.nix
++++ b/pkgs/applications/science/biology/mosdepth/default.nix
+@@ -1,23 +1,9 @@
+-{lib, stdenv, fetchFromGitHub, nim, htslib, pcre}:
++{lib, nimPackages, fetchFromGitHub, pcre}:
  
 -let
--  noise = fetchFromGitHub {
--    owner = "jangko";
--    repo = "nim-noise";
--    rev = "v0.1.14";
--    sha256 = "0wndiphznfyb1pac6zysi3bqljwlfwj6ziarcwnpf00sw2zni449";
+-  hts-nim = fetchFromGitHub {
+-    owner = "brentp";
+-    repo = "hts-nim";
+-    rev = "v0.3.4";
+-    sha256 = "0670phk1bq3l9j2zaa8i5wcpc5dyfrc0l2a6c21g0l2mmdczffa7";
 -  };
 -
--  nimbox = fetchFromGitHub {
--    owner = "dom96";
--    repo = "nimbox";
--    rev = "6a56e76c01481176f16ae29b7d7c526bd83f229b";
--    sha256 = "15x1sdfxa1xcqnr68705jfnlv83lm0xnp2z9iz3pgc4bz5vwn4x1";
--  };
--
--  lscolors = fetchFromGitHub {
--    owner = "joachimschmidt557";
--    repo = "nim-lscolors";
--    rev = "v0.3.3";
--    sha256 = "0526hqh46lcfsvymb67ldsc8xbfn24vicn3b8wrqnh6mag8wynf4";
+-  docopt = fetchFromGitHub {
+-    owner = "docopt";
+-    repo = "docopt.nim";
+-    rev = "v0.6.7";
+-    sha256 = "1ga7ckg21fzwwvh26jp2phn2h3pvkn8g8sm13dxif33rp471bv37";
 -  };
 -
 -in stdenv.mkDerivation rec {
 +nimPackages.buildNimPackage rec {
-   pname = "nimmm";
-   version = "0.2.0";
+   pname = "mosdepth";
+   version = "0.3.2";
 +  nimBinOnly = true;
  
    src = fetchFromGitHub {
-     owner = "joachimschmidt557";
-@@ -33,17 +12,8 @@ in stdenv.mkDerivation rec {
-     sha256 = "168n61avphbxsxfq8qzcnlqx6wgvz5yrjvs14g25cg3k46hj4xqg";
+     owner = "brentp";
+@@ -26,15 +12,7 @@ in stdenv.mkDerivation rec {
+     sha256 = "sha256-uui4yC7ok+pvbXVKfBVsAarH40fnH4fnP8P4uzOqztQ=";
    };
  
 -  nativeBuildInputs = [ nim ];
--  buildInputs = [ termbox pcre ];
+-  buildInputs = [ htslib pcre ];
 -
 -  buildPhase = ''
--    export HOME=$TMPDIR;
--    nim -p:${noise} -p:${nimbox} -p:${lscolors}/src c -d:release src/nimmm.nim
+-    HOME=$TMPDIR
+-    nim -p:${hts-nim}/src -p:${docopt}/src c --nilseqs:on -d:release mosdepth.nim
 -  '';
 -
--  installPhase = ''
--    install -Dt $out/bin src/nimmm
--  '';
-+  buildInputs = [ termbox pcre ]
-+    ++ (with nimPackages; [ noise nimbox lscolors ]);
+-  installPhase = "install -Dt $out/bin mosdepth";
++  buildInputs = with nimPackages; [ docopt hts-nim pcre ];
  
    meta = with lib; {
-     description = "Terminal file manager written in nim";
-diff --git a/pkgs/development/nim-packages/lscolors/default.nix b/pkgs/development/nim-packages/lscolors/default.nix
+     description = "fast BAM/CRAM depth calculation for WGS, exome, or targeted sequencing";
+diff --git a/pkgs/development/nim-packages/docopt/default.nix b/pkgs/development/nim-packages/docopt/default.nix
 new file mode 100644
-index 000000000000..5a72c46e4c50
+index 000000000000..38465384fbde
 --- /dev/null
-+++ b/pkgs/development/nim-packages/lscolors/default.nix
++++ b/pkgs/development/nim-packages/docopt/default.nix
 @@ -0,0 +1,8 @@
 +{ fetchFromGitHub }:
 +
 +fetchFromGitHub {
-+  owner = "joachimschmidt557";
-+  repo = "nim-lscolors";
-+  rev = "v0.3.3";
-+  sha256 = "0526hqh46lcfsvymb67ldsc8xbfn24vicn3b8wrqnh6mag8wynf4";
++  owner = "docopt";
++  repo = "docopt.nim";
++  rev = "v0.6.7";
++  sha256 = "1ga7ckg21fzwwvh26jp2phn2h3pvkn8g8sm13dxif33rp471bv37";
 +}
-diff --git a/pkgs/development/nim-packages/nimbox/default.nix b/pkgs/development/nim-packages/nimbox/default.nix
+diff --git a/pkgs/development/nim-packages/hts-nim/default.nix b/pkgs/development/nim-packages/hts-nim/default.nix
 new file mode 100644
-index 000000000000..53663c642810
+index 000000000000..960a9e63d215
 --- /dev/null
-+++ b/pkgs/development/nim-packages/nimbox/default.nix
-@@ -0,0 +1,8 @@
-+{ fetchFromGitHub }:
++++ b/pkgs/development/nim-packages/hts-nim/default.nix
+@@ -0,0 +1,13 @@
++{ buildNimPackage, fetchFromGitHub, htslib }:
 +
-+fetchFromGitHub {
-+  owner = "dom96";
-+  repo = "nimbox";
-+  rev = "6a56e76c01481176f16ae29b7d7c526bd83f229b";
-+  sha256 = "15x1sdfxa1xcqnr68705jfnlv83lm0xnp2z9iz3pgc4bz5vwn4x1";
-+}
-diff --git a/pkgs/development/nim-packages/noise/default.nix b/pkgs/development/nim-packages/noise/default.nix
-new file mode 100644
-index 000000000000..7931467dbbd5
---- /dev/null
-+++ b/pkgs/development/nim-packages/noise/default.nix
-@@ -0,0 +1,8 @@
-+{ fetchFromGitHub }:
-+
-+fetchFromGitHub {
-+  owner = "jangko";
-+  repo = "nim-noise";
-+  rev = "v0.1.14";
-+  sha256 = "0wndiphznfyb1pac6zysi3bqljwlfwj6ziarcwnpf00sw2zni449";
++buildNimPackage rec {
++  pname = "hts-nim";
++  version = "0.3.4";
++  src = fetchFromGitHub {
++    owner = "brentp";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0670phk1bq3l9j2zaa8i5wcpc5dyfrc0l2a6c21g0l2mmdczffa7";
++  };
++  propagatedBuildInputs = [ htslib ];
 +}
 diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-index 7e4d5a8987e3..a1cefc4fd817 100644
+index a1cefc4fd817..7d9e6c512f44 100644
 --- a/pkgs/top-level/nim-packages.nix
 +++ b/pkgs/top-level/nim-packages.nix
-@@ -26,12 +26,18 @@ lib.makeScope newScope (self:
+@@ -16,10 +16,14 @@ lib.makeScope newScope (self:
  
-     karax = callPackage ../development/nim-packages/karax { };
+     chroma = callPackage ../development/nim-packages/chroma { };
  
-+    lscolors = callPackage ../development/nim-packages/lscolors { };
++    docopt = callPackage ../development/nim-packages/docopt { };
 +
-     markdown = callPackage ../development/nim-packages/markdown { };
+     flatty = callPackage ../development/nim-packages/flatty { };
  
-     nimcrypto = callPackage ../development/nim-packages/nimcrypto { };
+     frosty = callPackage ../development/nim-packages/frosty { };
  
-+    nimbox = callPackage ../development/nim-packages/nimbox { };
++    hts-nim = callPackage ../development/nim-packages/hts-nim { };
 +
-     nimsimd = callPackage ../development/nim-packages/nimsimd { };
+     jester = callPackage ../development/nim-packages/jester { };
  
-+    noise = callPackage ../development/nim-packages/noise { };
-+
-     packedjson = callPackage ../development/nim-packages/packedjson { };
- 
-     pixie = callPackage ../development/nim-packages/pixie { };
+     jsonschema = callPackage ../development/nim-packages/jsonschema { };
