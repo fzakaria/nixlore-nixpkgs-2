@@ -1,36 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pyacoustid: 1.2.1 -> 1.2.2
-Date: Thu, 02 Sep 2021 19:37:13 +0000
-Message-ID: <136497.patch.8c66f72ac87e@nixpkgs.nixlore.dev>
-In-Reply-To: <136497@nixpkgs.nixlore.dev>
-References: <136497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] squashfsTools: add patch for CVE-2021-40153
+Date: Thu, 02 Sep 2021 19:38:15 +0000
+Message-ID: <136495.r745448957@nixpkgs.nixlore.dev>
+In-Reply-To: <136495@nixpkgs.nixlore.dev>
+References: <136495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136497/commits/8c66f72ac87e868a8ca10c657e7f12566ba5d1d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136495#pullrequestreview-745448957
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyacoustid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyacoustid/default.nix b/pkgs/development/python-modules/pyacoustid/default.nix
-index 752c276415f9..6e1bb63f0f60 100644
---- a/pkgs/development/python-modules/pyacoustid/default.nix
-+++ b/pkgs/development/python-modules/pyacoustid/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "pyacoustid";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e62b2929fbc5ead508758d2f700f5d355f7d83d14f5efe33c1d4fc59cbdeba84";
-+    sha256 = "c279d9c30a7f481f1420fc37db65833b5f9816cd364dc2acaa93a11c482d4141";
-   };
- 
-   propagatedBuildInputs = [ requests audioread ];
+LGTM, thanks!
+
+I also glanced over the upstream patch, and I can confirm that this builds and produces a working binary.
+
+Reviewed-by: ruuda <ruuda@users.noreply.github.com>
