@@ -1,15 +1,51 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] [WIP] Qt 5.15 static build, help needed
-Date: Thu, 02 Sep 2021 19:32:10 +0000
-Message-ID: <136107.c911992937@nixpkgs.nixlore.dev>
-In-Reply-To: <136107@nixpkgs.nixlore.dev>
-References: <136107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.haversine: 2.4.0 -> 2.5.1
+Date: Thu, 02 Sep 2021 19:33:22 +0000
+Message-ID: <136492.c911993672@nixpkgs.nixlore.dev>
+In-Reply-To: <136492@nixpkgs.nixlore.dev>
+References: <136492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136107#issuecomment-911992937
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136492#issuecomment-911993672
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem comes from https://github.com/qt/qtbase/blob/dev/mkspecs/features/qt_plugin.prf#L84-L88. It tries to install plugins to qtbase's derivation when it should be installed in the plugin's derivation. if the @NixOS/qt-kde could help.
+Result of `nixpkgs-review pr 136492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  33 packages built:
+
+- home-assistant
+- python38Packages.aio-geojson-client
+- python38Packages.aio-geojson-geonetnz-quakes
+- python38Packages.aio-geojson-geonetnz-volcano
+- python38Packages.aio-geojson-nsw-rfs-incidents
+- python38Packages.aio-georss-client
+- python38Packages.aio-georss-gdacs
+- python38Packages.geojson-client
+- python38Packages.georss-client
+- python38Packages.georss-generic-client
+- python38Packages.georss-ign-sismologia-client
+- python38Packages.georss-ingv-centro-nazionale-terremoti-client
+- python38Packages.georss-nrcan-earthquakes-client
+- python38Packages.georss-qld-bushfire-alert-client
+- python38Packages.georss-tfs-incidents-client
+- python38Packages.georss-wa-dfes-client
+- python38Packages.haversine
+- python39Packages.aio-geojson-client
+- python39Packages.aio-geojson-geonetnz-quakes
+- python39Packages.aio-geojson-geonetnz-volcano
+- python39Packages.aio-geojson-nsw-rfs-incidents
+- python39Packages.aio-georss-client
+- python39Packages.aio-georss-gdacs
+- python39Packages.geojson-client
+- python39Packages.georss-client
+- python39Packages.georss-generic-client
+- python39Packages.georss-ign-sismologia-client
+- python39Packages.georss-ingv-centro-nazionale-terremoti-client
+- python39Packages.georss-nrcan-earthquakes-client
+- python39Packages.georss-qld-bushfire-alert-client
+- python39Packages.georss-tfs-incidents-client
+- python39Packages.georss-wa-dfes-client
+- python39Packages.haversine
