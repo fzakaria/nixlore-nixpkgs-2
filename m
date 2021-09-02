@@ -1,51 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "j-hui" <j-hui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.haversine: 2.4.0 -> 2.5.1
-Date: Thu, 02 Sep 2021 19:33:22 +0000
-Message-ID: <136492.c911993672@nixpkgs.nixlore.dev>
-In-Reply-To: <136492@nixpkgs.nixlore.dev>
-References: <136492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] saleae-logic-2: 2.3.33 -> 2.3.37 + add lib dependencies
+Date: Thu, 02 Sep 2021 19:34:25 +0000
+Message-ID: <136496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136492#issuecomment-911993672
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136496
+X-GitHub-Login: j-hui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  33 packages built:
+The Saleae Logic 2 package's appimage was missing some library dependecies that caused it to crash when trying to interact with the system, e.g., trying to open or save a file using a file picker dialog box.
 
-- home-assistant
-- python38Packages.aio-geojson-client
-- python38Packages.aio-geojson-geonetnz-quakes
-- python38Packages.aio-geojson-geonetnz-volcano
-- python38Packages.aio-geojson-nsw-rfs-incidents
-- python38Packages.aio-georss-client
-- python38Packages.aio-georss-gdacs
-- python38Packages.geojson-client
-- python38Packages.georss-client
-- python38Packages.georss-generic-client
-- python38Packages.georss-ign-sismologia-client
-- python38Packages.georss-ingv-centro-nazionale-terremoti-client
-- python38Packages.georss-nrcan-earthquakes-client
-- python38Packages.georss-qld-bushfire-alert-client
-- python38Packages.georss-tfs-incidents-client
-- python38Packages.georss-wa-dfes-client
-- python38Packages.haversine
-- python39Packages.aio-geojson-client
-- python39Packages.aio-geojson-geonetnz-quakes
-- python39Packages.aio-geojson-geonetnz-volcano
-- python39Packages.aio-geojson-nsw-rfs-incidents
-- python39Packages.aio-georss-client
-- python39Packages.aio-georss-gdacs
-- python39Packages.geojson-client
-- python39Packages.georss-client
-- python39Packages.georss-generic-client
-- python39Packages.georss-ign-sismologia-client
-- python39Packages.georss-ingv-centro-nazionale-terremoti-client
-- python39Packages.georss-nrcan-earthquakes-client
-- python39Packages.georss-qld-bushfire-alert-client
-- python39Packages.georss-tfs-incidents-client
-- python39Packages.georss-wa-dfes-client
-- python39Packages.haversine
+This PR adds the dependencies needed. I inspected the dependencies using `ldd` to determine what was needed, and have been using the app built from this derivation for more than a week without encountering issues.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136496
+base-commit: 3afdd0c724c80aea46aa4dcf3707d7c65ff177fb
