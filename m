@@ -1,17 +1,16 @@
-From: "waldheinz" <waldheinz@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: make sure local "source" files are imported to the store
-Date: Thu, 02 Sep 2021 15:34:36 +0000
-Message-ID: <136474.c911814126@nixpkgs.nixlore.dev>
-In-Reply-To: <136474@nixpkgs.nixlore.dev>
-References: <136474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: restore OpenCL support.
+Date: Thu, 02 Sep 2021 15:40:36 +0000
+Message-ID: <136402.c911819151@nixpkgs.nixlore.dev>
+In-Reply-To: <136402@nixpkgs.nixlore.dev>
+References: <136402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136474#issuecomment-911814126
-X-GitHub-Login: waldheinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136402#issuecomment-911819151
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A somewhat extended explanation why I think this fix is the proper way to deal with the situation is also here:
-
-> https://github.com/NixOS/nix/issues/5097#issuecomment-911681827
+But `mesa_opencl` contains all the files from `mesa` + open cl drivers?
+And the files duplicated from `mesa` are not really needed
