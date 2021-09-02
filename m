@@ -1,17 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg fails to start in newer NixOS (>= 21.05) on a machine with a broken display and an external screen
-Date: Thu, 02 Sep 2021 07:24:09 +0000
-Message-ID: <136138.c911308706@nixpkgs.nixlore.dev>
-In-Reply-To: <136138@nixpkgs.nixlore.dev>
-References: <136138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fiona: fix build
+Date: Thu, 02 Sep 2021 07:35:31 +0000
+Message-ID: <136421.c911319807@nixpkgs.nixlore.dev>
+In-Reply-To: <136421@nixpkgs.nixlore.dev>
+References: <136421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136138#issuecomment-911308706
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136421#issuecomment-911319807
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, looks minimal and not questionable…
+Result of `nixpkgs-review pr 136421` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Hm, maybe just look into the installer image profile in the source tree and try copying stuff from there into your configuration just to check…
+  8 packages built:
+
+- python38Packages.cartopy
+- python38Packages.fiona
+- python38Packages.geopandas
+- python38Packages.osmnx
+- python39Packages.cartopy
+- python39Packages.fiona
+- python39Packages.geopandas
+- python39Packages.osmnx
