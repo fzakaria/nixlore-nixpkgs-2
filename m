@@ -1,21 +1,29 @@
-From: "Hansformer" <Hansformer@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NTFS-3G and PROGS security fixes update
-Date: Thu, 02 Sep 2021 11:41:30 +0000
-Message-ID: <136457.rc701001943@nixpkgs.nixlore.dev>
-In-Reply-To: <136457.rc700989723@nixpkgs.nixlore.dev>
-References: <136457@nixpkgs.nixlore.dev> <136457.rc700989723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ran: init at 0.1.6
+Date: Thu, 02 Sep 2021 11:52:59 +0000
+Message-ID: <136439.rc701009531@nixpkgs.nixlore.dev>
+In-Reply-To: <136439.patch.fe67ac307f6e@nixpkgs.nixlore.dev>
+References: <136439@nixpkgs.nixlore.dev> <136439.patch.fe67ac307f6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136457#discussion_r701001943
-X-GitHub-Login: Hansformer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136439#discussion_r701009531
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/ntfs-3g/default.nix b/pkgs/tools/filesystems/ntfs-3g/default.nix
-> @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
->  
->    src = fetchurl {
->      url = "https://tuxera.com/opensource/ntfs-3g_ntfsprogs-${version}.tgz";
+> diff --git a/pkgs/servers/http/ran/default.nix b/pkgs/servers/http/ran/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    simple = runCommand "ran-test" { } ''
+> +      echo hello world > index.html
+> +      ${ran}/bin/ran &
+> +      [ "$(${curl}/bin/curl 127.0.0.1:8080)" == "hello world" ]
+> +      kill %1
+> +      ${ran}/bin/ran --version > $out
+> +    '';
+> +  };
 
-This makes sense, yes.
+still builds without it, not sure why they are here
+```suggestion
+```
