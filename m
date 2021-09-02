@@ -1,31 +1,36 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "waldheinz" <waldheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ran: init at 0.1.6
-Date: Thu, 02 Sep 2021 13:55:59 +0000
-Message-ID: <136439.rc701108339@nixpkgs.nixlore.dev>
-In-Reply-To: <136439.rc701009531@nixpkgs.nixlore.dev>
-References: <136439@nixpkgs.nixlore.dev> <136439.rc701009531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/etc: make sure local "source" files are imported to the store
+Date: Thu, 02 Sep 2021 13:57:18 +0000
+Message-ID: <136474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136439#discussion_r701108339
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136474
+X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/ran/default.nix b/pkgs/servers/http/ran/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    simple = runCommand "ran-test" { } ''
-> +      echo hello world > index.html
-> +      ${ran}/bin/ran &
-> +      [ "$(${curl}/bin/curl 127.0.0.1:8080)" == "hello world" ]
-> +      kill %1
-> +      ${ran}/bin/ran --version > $out
-> +    '';
-> +  };
+###### Motivation for this change
 
-The ldflags are to have some parity with upstream’s build.py and better version information embedded into the binary. 
+The treatment of the "source" parameter changed
+with eb7120dc79966d5ed168321fd213de38de13a2b1, breaking stuff.
 
-The CGO option is to build a native Go binary, not strictly necessary, but useful for small/simple projects. 
+Before that commit, the source parameter was converted to a
+string by implicit coercion, which would copy the file to the
+store and yield an string containing the store path. Now, by
+the virtue of escapeShellArg, toString is called explicitly on
+that path, which will yield an string containing the absolute
+path of the file.
 
-I guess the install phase isn’t needed? I didn’t try without it and just put it there by default.
+This commit restores the old behavior.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Tested that the resulting `/etc/` looks fine on NixOS
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136474
+base-commit: 7d3c22094f028623174dac8c4897f722f68fba55
