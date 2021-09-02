@@ -1,37 +1,18 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: 5.13 -> 5.14
-Date: Thu, 02 Sep 2021 12:09:44 +0000
-Message-ID: <136462.patch.e58cba3ca4a4@nixpkgs.nixlore.dev>
-In-Reply-To: <136462@nixpkgs.nixlore.dev>
-References: <136462@nixpkgs.nixlore.dev>
+Subject: Re: ddcci-driver: Module ddcci not found
+Date: Thu, 02 Sep 2021 12:24:24 +0000
+Message-ID: <136425.c911618841@nixpkgs.nixlore.dev>
+In-Reply-To: <136425@nixpkgs.nixlore.dev>
+References: <136425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136462/commits/e58cba3ca4a4a29800f1780c30cbe0c46a76efdd
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136425#issuecomment-911618841
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/strace/strace/releases/tag/v5.14
----
- pkgs/development/tools/misc/strace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index b3722965fdcd..785331fb50be 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "strace";
--  version = "5.13";
-+  version = "5.14";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-Wsw0iIudUQrWrJFdSo3wj1HPGukg6iRkn2pLuYTQtlY=";
-+    sha256 = "sha256-kBvubbXhfeutRTDdn/tNyalsSmVu2+HDFBt8swexHnM=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+kernel module packages should be put in extraModulePackages
+```
+boot.extraModulePackages = with config.boot.kernelPackages; [ ddcci-driver ];
+```
