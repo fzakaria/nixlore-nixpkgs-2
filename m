@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 2.1.1 -> 2.1.2
-Date: Thu, 02 Sep 2021 15:11:06 +0000
-Message-ID: <136412.merged.1630595466@nixpkgs.nixlore.dev>
-In-Reply-To: <136412@nixpkgs.nixlore.dev>
-References: <136412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: make sure local "source" files are imported to the store
+Date: Thu, 02 Sep 2021 15:12:36 +0000
+Message-ID: <136474.r745196101@nixpkgs.nixlore.dev>
+In-Reply-To: <136474@nixpkgs.nixlore.dev>
+References: <136474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136412
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136474#pullrequestreview-745196101
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e021bd07fccfa0648d464fca666170605187f3f8.
+Approved.
+
+untested but explanation and code makes sense to me.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
