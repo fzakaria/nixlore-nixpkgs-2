@@ -1,17 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ran: init at 0.1.6
-Date: Fri, 03 Sep 2021 00:53:17 +0000
-Message-ID: <136439.r745626619@nixpkgs.nixlore.dev>
-In-Reply-To: <136439@nixpkgs.nixlore.dev>
-References: <136439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.threadloop: init 1.0.2
+Date: Fri, 03 Sep 2021 00:54:24 +0000
+Message-ID: <136530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136439#pullrequestreview-745626619
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136530
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+pythonPackages.threadloop: init 1.0.2
 
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Review & merge `pythonPackages.zest_releaser` (#136523) before this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136530
+base-commit: 1fa84e3e027e8a830f129b58439db7c037530d75
