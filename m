@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.dogpile_cache: 1.1.3 -> 1.1.4
-Date: Fri, 03 Sep 2021 21:29:42 +0000
-Message-ID: <136546.r746477711@nixpkgs.nixlore.dev>
-In-Reply-To: <136546@nixpkgs.nixlore.dev>
-References: <136546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-compute: 22.1.0 -> 23.0.0
+Date: Fri, 03 Sep 2021 21:29:44 +0000
+Message-ID: <136525.r746477731@nixpkgs.nixlore.dev>
+In-Reply-To: <136525@nixpkgs.nixlore.dev>
+References: <136525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136546#pullrequestreview-746477711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136525#pullrequestreview-746477731
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 136546 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
+Result of nixpkgs-review pr 136525 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-- nox
-- python38Packages.bugwarrior
-- python38Packages.dogpile_cache
-- python38Packages.subliminal
-- python39Packages.bugwarrior
-- python39Packages.dogpile_cache
-- python39Packages.subliminal
+- appdaemon
+- azure-cli
+- python38Packages.azure-mgmt-compute
+- python39Packages.azure-mgmt-compute
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
