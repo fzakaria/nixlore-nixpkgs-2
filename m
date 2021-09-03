@@ -1,34 +1,35 @@
-From: "gabrielpmonte" <gabrielpmonte@users.noreply.github.com>
+From: "ImGabe" <gabrielpmonte@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.arcticicestudio.nord-visual-studio-code: init at 0.18.0
-Date: Fri, 03 Sep 2021 12:19:28 +0000
-Message-ID: <136577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add imgabe
+Date: Fri, 03 Sep 2021 12:19:29 +0000
+Message-ID: <136577.patch.9dc6c77734b7@nixpkgs.nixlore.dev>
+In-Reply-To: <136577@nixpkgs.nixlore.dev>
+References: <136577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136577/commits/9dc6c77734b76a46cd2608a4e819d44e2c37f885
 X-GitHub-Login: gabrielpmonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136577
-base-commit: a910efa7b86b2443f16f0749274676b2814e4891
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0bcaf2e4367b..2ebde6c16c04 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4621,6 +4621,12 @@
+     githubId = 993484;
+     name = "Greg Hale";
+   };
++  imgabe = {
++    email = "gabrielpmonte@hotmail.com";
++    github = "imgabe";
++    githubId = 24387926;
++    name = "Gabriel Pereira";
++  };
+   imlonghao = {
+     email = "nixos@esd.cc";
+     github = "imlonghao";
