@@ -1,38 +1,33 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/34] eccodes: move gfortran to nativeBuildInputs
-Date: Fri, 03 Sep 2021 11:35:14 +0000
-Message-ID: <136571.patch.471cb111fe9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/34] globalarrays: move gfortran to nativeBuildInputs
+Date: Fri, 03 Sep 2021 11:35:15 +0000
+Message-ID: <136571.patch.fa92d39f7c1b@nixpkgs.nixlore.dev>
 In-Reply-To: <136571@nixpkgs.nixlore.dev>
 References: <136571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/471cb111fe9d607e0a15e08a14686b951836e8d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/fa92d39f7c1bcecaf61ca90092bdb79c6a4dcab6
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/eccodes/default.nix | 4 ++--
+ pkgs/development/libraries/globalarrays/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
-index 1050490a220b..c17ac9dcf03d 100644
---- a/pkgs/development/libraries/eccodes/default.nix
-+++ b/pkgs/development/libraries/eccodes/default.nix
-@@ -17,13 +17,13 @@ stdenv.mkDerivation rec {
-     substituteInPlace cmake/FindOpenJPEG.cmake --replace openjpeg-2.1 ${openjpeg.incDir}
-   '';
+diff --git a/pkgs/development/libraries/globalarrays/default.nix b/pkgs/development/libraries/globalarrays/default.nix
+index 8b01f9f68146..a2e983ece83d 100644
+--- a/pkgs/development/libraries/globalarrays/default.nix
++++ b/pkgs/development/libraries/globalarrays/default.nix
+@@ -13,8 +13,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0bky91ncz6vy0011ps9prsnq9f4a5s5xwr23kkmi39xzg0417mnd";
+   };
  
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake gfortran ];
+-  nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = [ mpi blas gfortran openssh ];
++  nativeBuildInputs = [ autoreconfHook gfortran ];
++  buildInputs = [ mpi blas openssh ];
  
-   buildInputs = [ netcdf
-                   openjpeg
-                   libpng
--                  gfortran
-                 ];
-+
-   propagatedBuildInputs = optionals enablePython [
-                   pythonPackages.python
-                   pythonPackages.numpy
+   preConfigure = ''
+     configureFlagsArray+=( "--enable-i8" \
