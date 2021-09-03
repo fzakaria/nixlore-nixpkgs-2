@@ -1,27 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jaeger-client: init 4.6.1
-Date: Fri, 03 Sep 2021 14:28:25 +0000
-Message-ID: <136533.rc701935627@nixpkgs.nixlore.dev>
-In-Reply-To: <136533.rc701898131@nixpkgs.nixlore.dev>
-References: <136533@nixpkgs.nixlore.dev> <136533.rc701898131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: 6.0.3 -> 6.1.0
+Date: Fri, 03 Sep 2021 15:27:44 +0000
+Message-ID: <136477.c912621897@nixpkgs.nixlore.dev>
+In-Reply-To: <136477@nixpkgs.nixlore.dev>
+References: <136477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136533#discussion_r701935627
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136477#issuecomment-912621897
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/threadloop/default.nix b/pkgs/development/python-modules/threadloop/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    pytest
-> +    pytest-cov
-> +    twine
-> +    zest_releaser
-> +    coveralls
-> +  ];
-> +  checkPhase = ''
-> +    pytest
+https://github.com/NixOS/nixpkgs/blob/ade64c6db4a221d9c44e49c850e9837a6a42179d/pkgs/applications/audio/easyeffects/default.nix#L82
 
-Tests are not working because there are missing dependencies.
+Changes in OP.
