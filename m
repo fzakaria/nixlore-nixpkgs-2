@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-datacatalog: 3.4.0 -> 3.4.1
-Date: Fri, 03 Sep 2021 21:53:53 +0000
-Message-ID: <136461.r746486410@nixpkgs.nixlore.dev>
-In-Reply-To: <136461@nixpkgs.nixlore.dev>
-References: <136461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] [WIP] Qt 5.15 static build, help needed
+Date: Fri, 03 Sep 2021 21:56:57 +0000
+Message-ID: <136107.c912831356@nixpkgs.nixlore.dev>
+In-Reply-To: <136107@nixpkgs.nixlore.dev>
+References: <136107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136461#pullrequestreview-746486410
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136107#issuecomment-912831356
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 136461 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- python38Packages.google-cloud-bigquery
-- python38Packages.google-cloud-datacatalog
-- python39Packages.google-cloud-bigquery
-- python39Packages.google-cloud-datacatalog
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This PR is ready for review, I can build a Qt app with it, I fixed the qtsvg, qtdeclarative and qttools modules.
