@@ -1,38 +1,40 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/34] freecad: move gfortran to nativeBuildInputs
-Date: Fri, 03 Sep 2021 11:35:03 +0000
-Message-ID: <136571.patch.30974110e340@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/34] openmolcas: move gfortran to nativeBuildInputs
+Date: Fri, 03 Sep 2021 11:35:04 +0000
+Message-ID: <136571.patch.eecadd3f3b69@nixpkgs.nixlore.dev>
 In-Reply-To: <136571@nixpkgs.nixlore.dev>
 References: <136571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/30974110e340101129be954fa306ae5a60b66bd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/eecadd3f3b6952bbae0e06f69253828354876d47
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/freecad/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../science/chemistry/openmolcas/default.nix           | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
-index ac4050fc8c5b..4bc1f8b66dec 100644
---- a/pkgs/applications/graphics/freecad/default.nix
-+++ b/pkgs/applications/graphics/freecad/default.nix
-@@ -61,6 +61,7 @@ mkDerivation rec {
-     ninja
-     pkg-config
-     pyside2-tools
-+    gfortran
-     wrapQtAppsHook
+diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
+index 8efe537dcacd..3cd991796989 100644
+--- a/pkgs/applications/science/chemistry/openmolcas/default.nix
++++ b/pkgs/applications/science/chemistry/openmolcas/default.nix
+@@ -27,9 +27,15 @@ in stdenv.mkDerivation {
+     ./openblasPath.patch
    ];
  
-@@ -69,7 +70,6 @@ mkDerivation rec {
-     boost
-     coin3d
-     eigen
--    gfortran
-     gts
-     hdf5
-     libGLU
+-  nativeBuildInputs = [ perl cmake texlive.combined.scheme-minimal makeWrapper ];
+-  buildInputs = [
++  nativeBuildInputs = [
++    perl
+     gfortran
++    cmake
++    texlive.combined.scheme-minimal
++    makeWrapper
++  ];
++
++  buildInputs = [
+     openblas
+     hdf5-cpp
+     python
