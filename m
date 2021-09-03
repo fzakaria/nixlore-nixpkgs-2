@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "sjamaan" <sjamaan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arpa2common: init at 2.2.14
-Date: Thu, 02 Sep 2021 08:34:41 +0000
-Message-ID: <134965.merged.1630571681@nixpkgs.nixlore.dev>
-In-Reply-To: <134965@nixpkgs.nixlore.dev>
-References: <134965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librem-ec-acpi-dkms: init at 0.9.1
+Date: Fri, 03 Sep 2021 09:14:49 +0000
+Message-ID: <134856.c912389306@nixpkgs.nixlore.dev>
+In-Reply-To: <134856@nixpkgs.nixlore.dev>
+References: <134856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134965
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134856#issuecomment-912389306
+X-GitHub-Login: sjamaan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4a8bc9b944a3f4370143ee282b6dd6568b60f23.
+Can confirm, this package works for me (using librem14 v1)
