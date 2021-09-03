@@ -1,31 +1,29 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libint: make enableFMA default dependent of hostPlatform flags
-Date: Fri, 03 Sep 2021 12:20:36 +0000
-Message-ID: <136578.patch.94c4410f7c82@nixpkgs.nixlore.dev>
-In-Reply-To: <136578@nixpkgs.nixlore.dev>
-References: <136578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.arcticicestudio.nord-visual-studio-code: init at 0.18.0
+Date: Fri, 03 Sep 2021 12:23:53 +0000
+Message-ID: <136577.rc701848106@nixpkgs.nixlore.dev>
+In-Reply-To: <136577.patch.b7679ce2f90b@nixpkgs.nixlore.dev>
+References: <136577@nixpkgs.nixlore.dev> <136577.patch.b7679ce2f90b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136578/commits/94c4410f7c82c19deeea9ffbefbf76fcd8dfc2dc
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136577#discussion_r701848106
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libint/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+> @@ -129,6 +129,23 @@ let
+> [...]
+> +          downloadPage =
+> +            "https://marketplace.visualstudio.com/items?itemName=arcticicestudio.nord-visual-studio-code";
+> +          homepage = "https://github.com/arcticicestudio/nord-visual-studio-code";
+> +          license = licenses.mit;
+> +          maintainers = with maintainers; [ imgabe ];
+> +        };
+> +      };
+> +
 
-diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
-index 484125352cee..64b83166ae99 100644
---- a/pkgs/development/libraries/libint/default.nix
-+++ b/pkgs/development/libraries/libint/default.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv, fetchFromGitHub, autoconf, automake, libtool
- , python3, perl, gmpxx, mpfr, boost, eigen, gfortran, cmake
--, enableFMA ? false, enableFortran ? true
-+, enableFMA ? stdenv.hostPlatform.fmaSupport
-+, enableFortran ? true
- }:
- 
- let
+```suggestion
+
+```
