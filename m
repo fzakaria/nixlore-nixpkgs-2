@@ -1,70 +1,70 @@
 From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] add mpris-server
-Date: Fri, 03 Sep 2021 02:12:42 +0000
-Message-ID: <136540.patch.188413e44f16@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] add cast_control
+Date: Fri, 03 Sep 2021 02:12:43 +0000
+Message-ID: <136540.patch.e76a31d964ae@nixpkgs.nixlore.dev>
 In-Reply-To: <136540@nixpkgs.nixlore.dev>
 References: <136540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136540/commits/188413e44f1633a35808cab392cda7fb1f7db7b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136540/commits/e76a31d964ae056b4fe1fddb879043143f2f155a
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mpris-server/default.nix   | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
+ .../video/cast_control/default.nix            | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/mpris-server/default.nix
+ create mode 100644 pkgs/applications/video/cast_control/default.nix
 
-diff --git a/pkgs/development/python-modules/mpris-server/default.nix b/pkgs/development/python-modules/mpris-server/default.nix
+diff --git a/pkgs/applications/video/cast_control/default.nix b/pkgs/applications/video/cast_control/default.nix
 new file mode 100644
-index 000000000000..40563b2a0395
+index 000000000000..ff2ea52eae13
 --- /dev/null
-+++ b/pkgs/development/python-modules/mpris-server/default.nix
++++ b/pkgs/applications/video/cast_control/default.nix
 @@ -0,0 +1,31 @@
-+{ lib, fetchPypi, buildPythonPackage, emoji, pygobject3, unidecode, typing-extensions, pydbus }:
-+
-+buildPythonPackage rec {
-+  pname = "mpris_server";
-+  version = "0.4.2";
++{ lib
++, python3
++}:
++with python3.pkgs; buildPythonApplication rec {
++  pname = "cast_control";
++  version = "0.11.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1wgipcp53nz5klr0cgi0gz2bsnyhz3jmxkmbg1kd8cnf8zrwqyd7";
++    sha256 = "1gsznsd9w8pvbrny0x41wsblgllknvrhcrz3qg1jn7f98phkixas";
 +  };
++
++  # No tests included
++  #doCheck = false;
 +
 +  propagatedBuildInputs = [
-+    emoji
-+    pydbus
-+    pygobject3
-+    typing-extensions
-+    unidecode
++    aiopath
++    appdirs
++    click
++    daemons
++    mpris-server
++    PyChromecast
 +  ];
 +
-+  # no tests available
-+  #doCheck = false;
-+  #pythonImportsCheck = [ "pychromecast" ];
-+
 +  meta = with lib; {
-+    description = "Publish a MediaPlayer2 MPRIS device to D-Bus.";
-+    homepage    = "https://github.com/alexdelorenzo/mpris_server/";
-+    license     = licenses.agpl3Plus;
++    homepage = "https://github.com/alexdelorenzo/cast_control/";
++    description = "Control Chromecasts from Linux and D-Bus";
++    license = licenses.agpl3Plus;
 +    maintainers = with maintainers; [ tomfitzhenry ];
-+    platforms   = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 615a30db584c..76cd8c255d6c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4664,6 +4664,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee8b9b9e3d25..bbacbbc90359 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -217,6 +217,8 @@ with pkgs;
  
-   mpmath = callPackage ../development/python-modules/mpmath { };
+   buildMaven = callPackage ../build-support/build-maven.nix {};
  
-+  mpris-server = callPackage ../development/python-modules/mpris-server { };
++  cast_control = callPackage ../applications/video/cast_control { };
 +
-   mpv = callPackage ../development/python-modules/mpv {
-     inherit (pkgs) mpv;
-   };
+   castget = callPackage ../applications/networking/feedreaders/castget { };
+ 
+   castxml = callPackage ../development/tools/castxml {
