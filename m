@@ -1,15 +1,15 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "wizardwatch" <wizardwatch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PipeWire status tracking issue
-Date: Thu, 02 Sep 2021 06:33:01 +0000
-Message-ID: <102547.c911259469@nixpkgs.nixlore.dev>
+Date: Fri, 03 Sep 2021 21:57:03 +0000
+Message-ID: <102547.c912831382@nixpkgs.nixlore.dev>
 In-Reply-To: <102547@nixpkgs.nixlore.dev>
 References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-911259469
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-912831382
+X-GitHub-Login: wizardwatch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for #135819, @Kranzes.
+It seems like mpd + pipewire is broken. Since the version with a native pipewire backend is yet released, I tried both the pulseaudio and jack emulation. It was denied connection to both. I don't have much knowledge of either though, so I may have made a mistake.  Possibly relevant log `Sep 03 17:38:08 nixos mpd[124877]: exception: Failed to enable output "Pulsef" (pulse); pa_context_connect() has failed: Connection refused`
