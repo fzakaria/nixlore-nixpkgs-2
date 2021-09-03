@@ -1,15 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbsd.compat: Fix cross compilation
-Date: Fri, 03 Sep 2021 03:44:56 +0000
-Message-ID: <136437.c912231617@nixpkgs.nixlore.dev>
-In-Reply-To: <136437@nixpkgs.nixlore.dev>
-References: <136437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bisq-desktop: 1.7.2 -> 1.7.3
+Date: Fri, 03 Sep 2021 05:04:22 +0000
+Message-ID: <136545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136437#issuecomment-912231617
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136545
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK this works now. The commit messages have a bit more info, too.
+###### Motivation for this change
+
+This is a bisq-desktop version bump. Here are the upstream release notes: https://github.com/bisq-network/bisq/releases/tag/v1.7.3
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - ~[ ] aarch64-linux~
+  - ~[ ] x86_64-darwin~
+  - ~[ ] aarch64-darwin~
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136545
+base-commit: 87012577f8dfd59e2b68b8c5f1f442db8b40d2a7
