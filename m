@@ -1,19 +1,17 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update SILE to 0.11.0, bump Lua Penlight and Cassowary
-Date: Fri, 03 Sep 2021 22:02:54 +0000
-Message-ID: <136453.c912833592@nixpkgs.nixlore.dev>
-In-Reply-To: <136453@nixpkgs.nixlore.dev>
-References: <136453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.threadloop: init 1.0.2
+Date: Fri, 03 Sep 2021 22:10:56 +0000
+Message-ID: <136530.c912836891@nixpkgs.nixlore.dev>
+In-Reply-To: <136530@nixpkgs.nixlore.dev>
+References: <136530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136453#issuecomment-912833592
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136530#issuecomment-912836891
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds are failing with:
+> In cases like this, it's probably ok to open it as a single PR to reduce the complexity of it all.
 
-> /nix/store/dpjnjrqbgbm8a5wvi1hya01vd8wyvsq4-bash-4.4-p23/bin/bash: build-aux/list-dist-files.sh: /usr/bin/env: bad interpreter: No such file or directory
-
-This is a hashbang `#!/usr/bin/env sh`. This script hasn't changed since the last release. Does `env` need to be added to dependencies somewhere now?
+To clear things up, I'll remove the cherry-pick, and leave the PR broken until the dependency is merged. And next PR I'll make in a batch.
