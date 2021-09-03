@@ -1,45 +1,36 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] google-chrome-dev: Fix the build
-Date: Fri, 03 Sep 2021 12:03:58 +0000
-Message-ID: <136575.patch.9e0211b13cac@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] chromiumBeta: 93.0.4577.51 -> 93.0.4577.58
+Date: Fri, 03 Sep 2021 12:03:59 +0000
+Message-ID: <136575.patch.3de9ca8a8df5@nixpkgs.nixlore.dev>
 In-Reply-To: <136575@nixpkgs.nixlore.dev>
 References: <136575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136575/commits/9e0211b13cacbbec91f22fc6761601b12dd0ba30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136575/commits/3de9ca8a8df50ffffe1e31f614ea2d1d97eb29b7
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-crashpad_handler was renamed to chrome_crashpad_handler.
-
-(cherry picked from commit 88336eea953611be8e7da63661000ec7eb9f6032)
+(cherry picked from commit d0dad3f519117db63fa2f101c47c7c8e206a294a)
 ---
- .../networking/browsers/google-chrome/default.nix           | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index 61d304becfd8..34cc5bb9160a 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -75,6 +75,10 @@ let
- 
-   suffix = if channel != "stable" then "-" + channel else "";
- 
-+  crashpadHandlerBinary = if lib.versionAtLeast version "94"
-+    then "chrome_crashpad_handler"
-+    else "crashpad_handler";
-+
- in stdenv.mkDerivation {
-   inherit version;
- 
-@@ -146,7 +150,7 @@ in stdenv.mkDerivation {
-       --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH" \
-       --add-flags ${escapeShellArg commandLineArgs}
- 
--    for elf in $out/share/google/$appname/{chrome,chrome-sandbox,crashpad_handler,nacl_helper}; do
-+    for elf in $out/share/google/$appname/{chrome,chrome-sandbox,${crashpadHandlerBinary},nacl_helper}; do
-       patchelf --set-rpath $rpath $elf
-       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $elf
-     done
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 3012fdba1f50..00731c0c399d 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -18,9 +18,9 @@
+     }
+   },
+   "beta": {
+-    "version": "93.0.4577.51",
+-    "sha256": "0b3mx5ns4pbrwc7s2iz8ffv8lhay6p9gj0dnsd1qzxgqwgrv37h5",
+-    "sha256bin64": "1b8ypv14c5ky789dm17czv4yf7v21lwhnf2ygkdzryvd3i056nsz",
++    "version": "93.0.4577.58",
++    "sha256": "1i9ygy99lg9h0qyl46c02id9d1ig3brkvr8va0blpf7h8pg9251s",
++    "sha256bin64": "16cyn74sxz8lwdyb7x3z115czk9xvs67bb2bbnhrhnaszhhrzs4j",
+     "deps": {
+       "gn": {
+         "version": "2021-07-08",
