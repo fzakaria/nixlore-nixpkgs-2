@@ -1,56 +1,39 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio-experimental: 1.1.38 -> 1.1.39
-Date: Fri, 03 Sep 2021 18:23:31 +0000
-Message-ID: <136616.patch.c4c6b05bb5ed@nixpkgs.nixlore.dev>
-In-Reply-To: <136616@nixpkgs.nixlore.dev>
-References: <136616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkip: init at 0.2.2
+Date: Fri, 03 Sep 2021 18:23:39 +0000
+Message-ID: <136617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136616/commits/c4c6b05bb5edb7e270aaead9c957494dc28ffe02
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136617
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/versions.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+###### Motivation for this change
+CLI tool and library that checks an IP address using various public services.
 
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index a8e395b2731b..d1175d9670e6 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -2,12 +2,12 @@
-   "x86_64-linux": {
-     "alpha": {
-       "experimental": {
--        "name": "factorio_alpha_x64-1.1.38.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.39.tar.xz",
-         "needsAuth": true,
--        "sha256": "0cjhfyz4j06yn08n239ajjjpgykh39hzifhmd0ygr5szw9gdc851",
-+        "sha256": "1wyvk0niyppg7h9ayfsiy6x309bjwsbgf62nah13aps89jk8n1pc",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.38/alpha/linux64",
--        "version": "1.1.38"
-+        "url": "https://factorio.com/get-download/1.1.39/alpha/linux64",
-+        "version": "1.1.39"
-       },
-       "stable": {
-         "name": "factorio_alpha_x64-1.1.38.tar.xz",
-@@ -38,12 +38,12 @@
-     },
-     "headless": {
-       "experimental": {
--        "name": "factorio_headless_x64-1.1.38.tar.xz",
-+        "name": "factorio_headless_x64-1.1.39.tar.xz",
-         "needsAuth": false,
--        "sha256": "1c929pa9ifz0cvmx9k5yd267hjd5p7fdbln0czl3dq1vlskk1w71",
-+        "sha256": "06figqmyd5bgwhpppziag4hs7x3ixr7wd8186cza3ly57bibha2m",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.38/headless/linux64",
--        "version": "1.1.38"
-+        "url": "https://factorio.com/get-download/1.1.39/headless/linux64",
-+        "version": "1.1.39"
-       },
-       "stable": {
-         "name": "factorio_headless_x64-1.1.38.tar.xz",
+https://github.com/jreisinger/checkip
+
+Related to #81418
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136617
+base-commit: a2c2a38f70a1218a2a5403f4d250bb8fbd4fbf0d
