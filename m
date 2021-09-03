@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumDev: 95.0.4621.4 -> 95.0.4628.3
-Date: Fri, 03 Sep 2021 10:11:49 +0000
-Message-ID: <136563.merged.1630663909@nixpkgs.nixlore.dev>
-In-Reply-To: <136563@nixpkgs.nixlore.dev>
-References: <136563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow to execute pluginupdate.py script in CI environment
+Date: Fri, 03 Sep 2021 10:13:31 +0000
+Message-ID: <136565.r745948640@nixpkgs.nixlore.dev>
+In-Reply-To: <136565@nixpkgs.nixlore.dev>
+References: <136565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136563
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136565#pullrequestreview-745948640
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d89a24baa98d078745af13eecd3c12024ccca342.
+Approved.
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
