@@ -1,17 +1,16 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron_{11,12,13,14}: updates
-Date: Fri, 03 Sep 2021 03:27:55 +0000
-Message-ID: <136531.r745677240@nixpkgs.nixlore.dev>
-In-Reply-To: <136531@nixpkgs.nixlore.dev>
-References: <136531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meilisearch: 0.9.0 -> 0.21.1
+Date: Fri, 03 Sep 2021 03:40:52 +0000
+Message-ID: <136353.c912230471@nixpkgs.nixlore.dev>
+In-Reply-To: <136353@nixpkgs.nixlore.dev>
+References: <136353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136531#pullrequestreview-745677240
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136353#issuecomment-912230471
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-`electron = electron_14;` should be set in `pkgs/development/tools/electron/default.nix`. `element-desktop` should be pinned to `electron_13`.
+I've added a global buildInputs into buildRustCrate for libiconv
+I've also added a small dummy mkDerivation to change the meilisearch name.
