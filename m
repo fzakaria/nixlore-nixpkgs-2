@@ -1,35 +1,40 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/34] jags: move gfortran to nativeBuildInputs
-Date: Fri, 03 Sep 2021 11:35:08 +0000
-Message-ID: <136571.patch.74443bc786a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/34] scilab: move gfortran to nativeBuildInputs
+Date: Fri, 03 Sep 2021 11:35:09 +0000
+Message-ID: <136571.patch.35a17a0cfe3b@nixpkgs.nixlore.dev>
 In-Reply-To: <136571@nixpkgs.nixlore.dev>
 References: <136571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/74443bc786a2f1f0bbc8c1b745cae38a53703379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/35a17a0cfe3be3fd74b431c541aeb734911ad3cc
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/jags/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/applications/science/math/scilab/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/science/math/jags/default.nix b/pkgs/applications/science/math/jags/default.nix
-index 2e5986651342..5c0de33a71ae 100644
---- a/pkgs/applications/science/math/jags/default.nix
-+++ b/pkgs/applications/science/math/jags/default.nix
-@@ -6,7 +6,11 @@ stdenv.mkDerivation rec {
-     url = "mirror://sourceforge/mcmc-jags/${name}.tar.gz";
-     sha256 = "1z3icccg2ic56vmhyrpinlsvpq7kcaflk1731rgpvz9bk1bxvica";
+diff --git a/pkgs/applications/science/math/scilab/default.nix b/pkgs/applications/science/math/scilab/default.nix
+index 95c6c23fb09a..4ce04340f3a1 100644
+--- a/pkgs/applications/science/math/scilab/default.nix
++++ b/pkgs/applications/science/math/scilab/default.nix
+@@ -19,11 +19,12 @@ stdenv.mkDerivation rec {
+     sha256 = "1adk6jqlj7i3gjklvlf1j3il1nb22axnp4rvwl314an62siih0sc";
    };
--  buildInputs = [gfortran blas lapack];
-+
+ 
+-  buildInputs = [gfortran ncurses]
+-  ++ lib.optionals withGtk [gtk2]
+-  ++ lib.optionals withOCaml [ocaml]
+-  ++ lib.optional withX xlibsWrapper
+-  ;
 +  nativeBuildInputs = [ gfortran ];
 +
-+  buildInputs = [ blas lapack ];
-+
-   configureFlags = [ "--with-blas=-lblas" "--with-lapack=-llapack" ];
++  buildInputs = [ ncurses ]
++    ++ lib.optionals withGtk [ gtk2 ]
++    ++ lib.optionals withOCaml [ ocaml ]
++    ++ lib.optional withX xlibsWrapper;
  
-   meta = with lib; {
+ 
+ /*
