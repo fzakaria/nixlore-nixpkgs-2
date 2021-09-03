@@ -1,45 +1,46 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] chromium: Merge the installPhase command strings
-Date: Fri, 03 Sep 2021 09:37:20 +0000
-Message-ID: <136561.patch.4dbbc50b30b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] chromiumDev: Fix the build
+Date: Fri, 03 Sep 2021 09:37:21 +0000
+Message-ID: <136561.patch.cb026a4a0969@nixpkgs.nixlore.dev>
 In-Reply-To: <136561@nixpkgs.nixlore.dev>
 References: <136561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136561/commits/4dbbc50b30b233d9f6fc00eacd986ab26bd1e927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136561/commits/cb026a4a09693e18f8bca400357817e641a4e231
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This wasn't done in 97570d30c7f to allow reusing chromiumBeta builds
-(without having to perform any changes) in the meantime.
+Our system FFmpeg version is too outdated and Snappy causes a linking
+failure (I didn't have time to investigate yet). Hopefully we can revert
+this before the stable release of M93.
 
-(cherry picked from commit 9ac31885527059cfc150343e576216e712408d1b)
+(cherry picked from commit bd22d2425cb7f14b1f98f7432e6ad38208609adb)
 ---
- pkgs/applications/networking/browsers/chromium/browser.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/chromium/common.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
-index e17f8ef7534f..a86a82fcb5f9 100644
---- a/pkgs/applications/networking/browsers/chromium/browser.nix
-+++ b/pkgs/applications/networking/browsers/chromium/browser.nix
-@@ -16,6 +16,7 @@ mkChromiumDerivation (base: rec {
-     cp -v "$buildPath/"*.so "$buildPath/"*.pak "$buildPath/"*.bin "$libExecPath/"
-     cp -v "$buildPath/icudtl.dat" "$libExecPath/"
-     cp -vLR "$buildPath/locales" "$buildPath/resources" "$libExecPath/"
-+    cp -v "$buildPath/crashpad_handler" "$libExecPath/"
-     cp -v "$buildPath/chrome" "$libExecPath/$packageName"
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index db554584392f..203875d1628f 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -75,15 +75,16 @@ let
+     in attrs: concatStringsSep " " (attrValues (mapAttrs toFlag attrs));
  
-     # Swiftshader
-@@ -62,9 +63,7 @@ mkChromiumDerivation (base: rec {
-       -e '/\[Desktop Entry\]/a\' \
-       -e 'StartupWMClass=chromium-browser' \
-       $out/share/applications/chromium-browser.desktop
--  '' + ''
--    cp -v "$buildPath/crashpad_handler" "$libExecPath/"
--  ''; # TODO: Merge
-+  '';
- 
-   passthru = { inherit sandboxExecutableName; };
+   # https://source.chromium.org/chromium/chromium/src/+/master:build/linux/unbundle/replace_gn_files.py
+-  gnSystemLibraries = [
++  gnSystemLibraries = lib.optionals (!chromiumVersionAtLeast "93") [
+     "ffmpeg"
++    "snappy"
++  ] ++ [
+     "flac"
+     "libjpeg"
+     "libpng"
+     "libwebp"
+     "libxslt"
+     "opus"
+-    "snappy"
+     "zlib"
+   ];
  
