@@ -1,37 +1,32 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/34] mvapich: move gfortran to nativeBuildInputs
-Date: Fri, 03 Sep 2021 11:35:18 +0000
-Message-ID: <136571.patch.6705a07e705b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/34] netcdf-fortran: move gfortran to nativeBuildInputs
+Date: Fri, 03 Sep 2021 11:35:19 +0000
+Message-ID: <136571.patch.62ab013a43c8@nixpkgs.nixlore.dev>
 In-Reply-To: <136571@nixpkgs.nixlore.dev>
 References: <136571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/6705a07e705b3078f2eee28a3e3a8dcb61a09094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/62ab013a43c8d679322db92f12db34a4297f8e77
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mvapich/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/libraries/netcdf-fortran/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/mvapich/default.nix b/pkgs/development/libraries/mvapich/default.nix
-index 704a28dbb8cd..c496927ebca5 100644
---- a/pkgs/development/libraries/mvapich/default.nix
-+++ b/pkgs/development/libraries/mvapich/default.nix
-@@ -21,13 +21,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0jd28vy9ivl3rcpkxmhw73b6krzm0pd9jps8asw92wa00lm2z9mk";
+diff --git a/pkgs/development/libraries/netcdf-fortran/default.nix b/pkgs/development/libraries/netcdf-fortran/default.nix
+index 0cdeda238792..503226ddcbb3 100644
+--- a/pkgs/development/libraries/netcdf-fortran/default.nix
++++ b/pkgs/development/libraries/netcdf-fortran/default.nix
+@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
+     sha256 = "00qwg4v250yg8kxp68srrnvfbfim241fnlm071p9ila2mihk8r01";
    };
  
--  nativeBuildInputs = [ pkg-config bison makeWrapper ];
-+  nativeBuildInputs = [ pkg-config bison makeWrapper gfortran ];
-   propagatedBuildInputs = [ numactl rdma-core zlib opensm ];
-   buildInputs = with lib; [
-     numactl
-     libxml2
-     perl
--    gfortran
-     openssh
-     hwloc
-   ] ++ optionals (network == "infiniband") [ rdma-core opensm ]
+-  buildInputs = [ netcdf hdf5 curl gfortran ];
++  nativeBuildInputs = [ gfortran ];
++  buildInputs = [ netcdf hdf5 curl ];
+   doCheck = true;
+ 
+   meta = with lib; {
