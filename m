@@ -1,36 +1,38 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] pkgsi686Linux.llvmPackages_13.compiler-rt: fix build
-Date: Fri, 03 Sep 2021 09:44:51 +0000
-Message-ID: <136562.patch.bcfaa8041c6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] llvm_13: workaround for llvm bug 50611
+Date: Fri, 03 Sep 2021 09:44:52 +0000
+Message-ID: <136562.patch.036e4b3df845@nixpkgs.nixlore.dev>
 In-Reply-To: <136562@nixpkgs.nixlore.dev>
 References: <136562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136562/commits/bcfaa8041c6cc45a23fd27003e0261445fe7a4d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136562/commits/036e4b3df845f37e9f8e2cd7f3d14898e7c613b4
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported from a7c4537a729929f6670349f67d248ffb6ff800da.
-
-(cherry picked from commit c8db49f0a939ce2219b41f8d3993268ceeef05f1)
+https://bugs.llvm.org/show_bug.cgi?id=50611
+(cherry picked from commit 91b15b6dcfd2d394e707fdfaa10d563bbf2f8198)
 ---
- .../compilers/llvm/13/compiler-rt/X86-support-extension.patch | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/compilers/llvm/13/llvm/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/X86-support-extension.patch b/pkgs/development/compilers/llvm/13/compiler-rt/X86-support-extension.patch
-index f6f9336ad5ad..66742e5b1498 100644
---- a/pkgs/development/compilers/llvm/13/compiler-rt/X86-support-extension.patch
-+++ b/pkgs/development/compilers/llvm/13/compiler-rt/X86-support-extension.patch
-@@ -2,9 +2,7 @@ diff --git a/lib/builtins/CMakeLists.txt b/lib/builtins/CMakeLists.txt
- index 3a66dd9c3fb..7efc85d9f9f 100644
- --- a/lib/builtins/CMakeLists.txt
- +++ b/lib/builtins/CMakeLists.txt
--@@ -301,6 +301,10 @@ if (NOT MSVC)
--     i386/umoddi3.S
--   )
-+@@ -345,4 +345,8 @@ if (NOT MSVC)
-  
- +  set(i486_SOURCES ${i386_SOURCES})
- +  set(i586_SOURCES ${i386_SOURCES})
+diff --git a/pkgs/development/compilers/llvm/13/llvm/default.nix b/pkgs/development/compilers/llvm/13/llvm/default.nix
+index daf4cfe808b6..a15bcc872a6d 100644
+--- a/pkgs/development/compilers/llvm/13/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/13/llvm/default.nix
+@@ -52,6 +52,13 @@ in stdenv.mkDerivation (rec {
+ 
+   patches = [
+     ./gnu-install-dirs.patch
++
++    # Fix random compiler crashes: https://bugs.llvm.org/show_bug.cgi?id=50611
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/4764a4f8c920912a2bfd8b0eea57273acfe0d8a8/trunk/no-strict-aliasing-DwarfCompileUnit.patch";
++      sha256 = "18l6mrvm2vmwm77ckcnbjvh6ybvn72rhrb799d4qzwac4x2ifl7g";
++      stripLen = 1;
++    })
+   ] ++ lib.optional enablePolly ./gnu-install-dirs-polly.patch;
+ 
+   postPatch = optionalString stdenv.isDarwin ''
