@@ -1,27 +1,34 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build2: init at 0.13.0
-Date: Fri, 03 Sep 2021 07:22:39 +0000
-Message-ID: <136103.rc701646406@nixpkgs.nixlore.dev>
-In-Reply-To: <136103.rc698035881@nixpkgs.nixlore.dev>
-References: <136103@nixpkgs.nixlore.dev> <136103.rc698035881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] switch-to-configuration: move all code to main function
+Date: Fri, 03 Sep 2021 07:29:20 +0000
+Message-ID: <136478.rc701655418@nixpkgs.nixlore.dev>
+In-Reply-To: <136478.rc701266991@nixpkgs.nixlore.dev>
+References: <136478@nixpkgs.nixlore.dev> <136478.rc701266991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136103#discussion_r701646406
-X-GitHub-Login: vale981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136478#discussion_r701655418
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/build2/default.nix b/pkgs/development/tools/build-managers/build2/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -124,10 +64,41 @@ sub boolIsTrue {
 > [...]
-> +let
-> +  version = "0.13.0";
-> +in
-> +stdenv.mkDerivation {
-> +  pname = "build2";
-> +  inherit version;
+> +        or die "Unable to escape $path!\n";
+> +    my $escaped = join "", <$cmd>;
+> +    chomp $escaped;
+> +    close $cmd or die;
+> +    return $escaped;
+> +}
 > +
-> +  src = fetchurl {
+> +sub unique {
 
-i basically packaged build2 this way to scratch my own itch. I'm ok if this pr is not merged or radically altered in the future.
+Could use `uniq` from `List::MoreUtils` instead, or something like:
+```
+sub uniq {
+  my %seen;
+  return grep { !$seen{$_}++ } @_;
+}
+```
+(From https://perlmaven.com/unique-values-in-an-array-in-perl)
