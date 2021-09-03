@@ -1,19 +1,15 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jitsi-meet: add support for xmpp-websocket
-Date: Thu, 02 Sep 2021 22:22:45 +0000
-Message-ID: <133141.r745567024@nixpkgs.nixlore.dev>
-In-Reply-To: <133141@nixpkgs.nixlore.dev>
-References: <133141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Don't default to nogroup for the primary group of users.
+Date: Fri, 03 Sep 2021 19:30:43 +0000
+Message-ID: <133166.c912763705@nixpkgs.nixlore.dev>
+In-Reply-To: <133166@nixpkgs.nixlore.dev>
+References: <133166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133141#pullrequestreview-745567024
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133166#issuecomment-912763705
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Not sure what it does but looks reasonable at a glance.
-
-Reviewed-by: mmilata <mmilata@users.noreply.github.com>
+I fixed the merge conflict
