@@ -1,76 +1,43 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab: add back grpc patch
-Date: Fri, 03 Sep 2021 09:53:24 +0000
-Message-ID: <136564.patch.f007b794c758@nixpkgs.nixlore.dev>
-In-Reply-To: <136564@nixpkgs.nixlore.dev>
-References: <136564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Allow to execute pluginupdate.py script in CI environment
+Date: Fri, 03 Sep 2021 10:06:48 +0000
+Message-ID: <136565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136564/commits/f007b794c758000a275b00dd0695d2fb155195f0
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136565
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They downgraded grpc in the fix release
----
- .../applications/version-management/gitlab/default.nix |  6 ++++++
- .../version-management/gitlab/fix-grpc-ar.patch        | 10 ++++++++++
- .../version-management/gitlab/gitaly/default.nix       | 10 ++++++++++
- 3 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/version-management/gitlab/fix-grpc-ar.patch
 
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index c8480fcc0736..26d8cb1732fd 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -22,6 +22,12 @@ let
-     gemset =
-       let x = import (gemdir + "/gemset.nix");
-       in x // {
-+        # grpc expects the AR environment variable to contain `ar rpc`. See the
-+        # discussion in nixpkgs #63056.
-+        grpc = x.grpc // {
-+          patches = [ ./fix-grpc-ar.patch ];
-+          dontBuild = false;
-+        };
-         # the openssl needs the openssl include files
-         openssl = x.openssl // {
-           buildInputs = [ openssl ];
-diff --git a/pkgs/applications/version-management/gitlab/fix-grpc-ar.patch b/pkgs/applications/version-management/gitlab/fix-grpc-ar.patch
-new file mode 100644
-index 000000000000..9b95e668e045
---- /dev/null
-+++ b/pkgs/applications/version-management/gitlab/fix-grpc-ar.patch
-@@ -0,0 +1,10 @@
-+--- a/src/ruby/ext/grpc/extconf.rb
-++++ b/src/ruby/ext/grpc/extconf.rb
-+@@ -27,6 +27,7 @@ ENV['MACOSX_DEPLOYMENT_TARGET'] = '10.7'
-+ if ENV['AR'].nil? || ENV['AR'].size == 0
-+     ENV['AR'] = RbConfig::CONFIG['AR'] + ' rcs'
-+ end
-++ENV['AR'] = ENV['AR'] + ' rcs'
-+ if ENV['CC'].nil? || ENV['CC'].size == 0
-+     ENV['CC'] = RbConfig::CONFIG['CC']
-+ end
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 7a80d8de4c05..07a9a297a034 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -9,6 +9,16 @@ let
-     inherit ruby;
-     copyGemFiles = true;
-     gemdir = ./.;
-+    gemset =
-+      let x = import (gemdir + "/gemset.nix");
-+      in x // {
-+        # grpc expects the AR environment variable to contain `ar rpc`. See the
-+        # discussion in nixpkgs #63056.
-+        grpc = x.grpc // {
-+          patches = [ ../fix-grpc-ar.patch ];
-+          dontBuild = false;
-+        };
-+      };
-   };
-   version = "14.2.3";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/v${lib.versions.major version}";
+###### Motivation for this change
+If the script is executed in a CI (like in github actions, with the install-nix-action) it fails. This change fixes that use case.
+In that scenario, you should provide the --no-commit flag.
+
+It fails because the script assumes that nixpkgs is a git repo, but that's not always the case
+
+I tested the execution here:
+- Before this commit: https://github.com/jlesquembre/dotfiles/runs/3504522731?check_suite_focus=true
+- With this fix: https://github.com/jlesquembre/dotfiles/runs/3504895961?check_suite_focus=true
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136565
+base-commit: 509699b37ef172654ed3566028a7e38d3cad6070
