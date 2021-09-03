@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elasticmq-server: 0.14.6 -> 1.2.0, add passthru.tests
-Date: Wed, 01 Sep 2021 17:10:11 +0000
-Message-ID: <97299.merged.1630516211@nixpkgs.nixlore.dev>
-In-Reply-To: <97299@nixpkgs.nixlore.dev>
-References: <97299@nixpkgs.nixlore.dev>
+Subject: Re: Blender segfaults on OpenCL render
+Date: Fri, 03 Sep 2021 01:14:47 +0000
+Message-ID: <97401.c912176164@nixpkgs.nixlore.dev>
+In-Reply-To: <97401@nixpkgs.nixlore.dev>
+References: <97401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97299
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97401#issuecomment-912176164
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6aef13b5ede371f44da104ff04403751074948c7.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
