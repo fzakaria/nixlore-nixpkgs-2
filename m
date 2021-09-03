@@ -1,17 +1,15 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.zc_buildout: 2.13.4 -> 3.0.0b2
-Date: Fri, 03 Sep 2021 22:46:15 +0000
-Message-ID: <136491.c912849758@nixpkgs.nixlore.dev>
-In-Reply-To: <136491@nixpkgs.nixlore.dev>
-References: <136491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbsd.compat: Fix cross compilation
+Date: Fri, 03 Sep 2021 22:49:46 +0000
+Message-ID: <136437.c912850739@nixpkgs.nixlore.dev>
+In-Reply-To: <136437@nixpkgs.nixlore.dev>
+References: <136437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491#issuecomment-912849758
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136437#issuecomment-912850739
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Alphabetical order. HTTP vs HTTPS.
-
-Why is the homepage not https? Could you please change it to https? The https version is working (see https://www.buildout.org/en/latest/)
+Anything else to do?
