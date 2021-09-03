@@ -1,19 +1,22 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Fri, 03 Sep 2021 20:21:19 +0000
-Message-ID: <135789.c912789322@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Date: Fri, 03 Sep 2021 20:23:26 +0000
+Message-ID: <135789.rc702143698@nixpkgs.nixlore.dev>
+In-Reply-To: <135789.patch.cc0ac2c9d438@nixpkgs.nixlore.dev>
+References: <135789@nixpkgs.nixlore.dev> <135789.patch.cc0ac2c9d438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-912789322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#discussion_r702143698
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* `packettracer7` and `packettracer8` runs for me.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23705,6 +23705,10 @@ with pkgs;
+>  
+>    cipher = callPackage ../applications/misc/cipher { };
+>  
+> +  ciscoPacketTracer7 = callPackage ../applications/networking/cisco-packet-tracer/cisco-packet-tracer7.nix { };
 
-* After a *very* long/slow download I was able to run the software. It's relevant to hint the user of this long wait without feedback. Maybe using `builtins.trace` (or some other better method)?
-
-* The package source is not an upstream channel. I don't know how nixpkgs handle this (allowed or not?). But would be nice to contact upstream and request them to make it accessible publicly at least for our use case (as a Linux distribution).
+Name files as version only (ie. `7.nix`) to avoid repetition, `cisco-packet-tracer` is already in folder.
