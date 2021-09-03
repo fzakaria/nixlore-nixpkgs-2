@@ -1,19 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] meilisearch: 0.9.0 -> 0.21.1
-Date: Fri, 03 Sep 2021 01:46:46 +0000
-Message-ID: <136353.c912188337@nixpkgs.nixlore.dev>
-In-Reply-To: <136353@nixpkgs.nixlore.dev>
-References: <136353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] NTFS-3G and PROGS security fixes update
+Date: Fri, 03 Sep 2021 01:48:06 +0000
+Message-ID: <136536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136353#issuecomment-912188337
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136536
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kolloch changing the buildRustCrate itself is a good idea, I was on the fence, since it's not all the crates that need this, but a lot of them.
+Bot-based backport to `release-21.05`, triggered by a label in #136457.
 
-Regarding the naming, you're right, wrapping it in another derivation should be an easy solution.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Thanks a lot for having taken a look at this!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136536
+base-commit: 2fe9d531d0fd9ea292b8ee44924c211ea400050a
