@@ -1,33 +1,28 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/34] scalapack: move gfortran to nativeBuildInputs
-Date: Fri, 03 Sep 2021 11:35:31 +0000
-Message-ID: <136571.patch.80300f2bfbda@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/34] spooles: move gfortran to nativeBuildInputs
+Date: Fri, 03 Sep 2021 11:35:32 +0000
+Message-ID: <136571.patch.2589c35d8554@nixpkgs.nixlore.dev>
 In-Reply-To: <136571@nixpkgs.nixlore.dev>
 References: <136571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/80300f2bfbdae30c2e2b0ec159aed3752c0ecc88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/2589c35d8554b21ab98abdebcf535cac8b0aaa0b
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/scalapack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/science/math/spooles/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/science/math/scalapack/default.nix b/pkgs/development/libraries/science/math/scalapack/default.nix
-index 3b84a9d99cbe..3b1fb98a42ea 100644
---- a/pkgs/development/libraries/science/math/scalapack/default.nix
-+++ b/pkgs/development/libraries/science/math/scalapack/default.nix
-@@ -15,8 +15,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1c10d18gj3kvpmyv5q246x35hjxaqn4ygy1cygaydhyxnm4klzdj";
-   };
+diff --git a/pkgs/development/libraries/science/math/spooles/default.nix b/pkgs/development/libraries/science/math/spooles/default.nix
+index 6f4ddb3f787e..6e94d093a2cb 100644
+--- a/pkgs/development/libraries/science/math/spooles/default.nix
++++ b/pkgs/development/libraries/science/math/spooles/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, gfortran, perl }:
++{ lib, stdenv, fetchurl, perl }:
  
--  nativeBuildInputs = [ cmake openssh ];
--  buildInputs = [ mpi gfortran blas lapack ];
-+  nativeBuildInputs = [ cmake openssh gfortran ];
-+  buildInputs = [ mpi blas lapack ];
- 
-   doCheck = true;
- 
+ stdenv.mkDerivation rec {
+   pname = "spooles";
