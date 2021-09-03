@@ -1,22 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xdis: 5.0.10 -> 5.0.11
-Date: Fri, 03 Sep 2021 07:49:11 +0000
-Message-ID: <136553.c912333362@nixpkgs.nixlore.dev>
-In-Reply-To: <136553@nixpkgs.nixlore.dev>
-References: <136553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] switch-to-configuration: move all code to main function
+Date: Fri, 03 Sep 2021 07:49:24 +0000
+Message-ID: <136478.rc701677281@nixpkgs.nixlore.dev>
+In-Reply-To: <136478.patch.67fe00e5ec52@nixpkgs.nixlore.dev>
+References: <136478@nixpkgs.nixlore.dev> <136478.patch.67fe00e5ec52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136553#issuecomment-912333362
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136478#discussion_r701677281
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -124,10 +64,41 @@ sub boolIsTrue {
+> [...]
+>      write_file($fn, { append => 1 }, "$unit\n") if $action ne "dry-activate";
+>  }
+>  
+> +sub pathToUnitName {
+> +    my ($curSystemd, $path) = @_;
+> +    # Use current version of systemctl binary before daemon is reexeced.
+> +    open my $cmd, "-|", "$curSystemd/systemd-escape", "--suffix=mount", "-p", $path
+> +        or die "Unable to escape $path!\n";
 
-  4 packages built:
+```suggestion
+    open(my $cmd, "-|", "$curSystemd/systemd-escape", "--suffix=mount", "-p", $path)
+        or die "Unable to escape $path! $!\n";
+```
 
-- python38Packages.uncompyle6
-- unrpa (python38Packages.unrpa)
-- python38Packages.xdis
-- python39Packages.xdis
+I'd consider parentheses here to avoid pitfalls with precedence with `or` and `||`, also nice to include any error message set in `$!`
