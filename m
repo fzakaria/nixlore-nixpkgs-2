@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode requires both gtk2 and gtk3 while the binary needs only gtk3
-Date: Fri, 03 Sep 2021 01:14:40 +0000
-Message-ID: <115033.c912176122@nixpkgs.nixlore.dev>
-In-Reply-To: <115033@nixpkgs.nixlore.dev>
-References: <115033@nixpkgs.nixlore.dev>
+Subject: Re: plexamp: no playback
+Date: Fri, 03 Sep 2021 01:14:41 +0000
+Message-ID: <114963.c912176127@nixpkgs.nixlore.dev>
+In-Reply-To: <114963@nixpkgs.nixlore.dev>
+References: <114963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115033#issuecomment-912176122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114963#issuecomment-912176127
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
