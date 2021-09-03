@@ -1,43 +1,41 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Allow to execute pluginupdate.py script in CI environment
-Date: Fri, 03 Sep 2021 10:06:48 +0000
-Message-ID: <136565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Allow to execute update script in CI environment
+Date: Fri, 03 Sep 2021 10:06:49 +0000
+Message-ID: <136565.patch.21a6a513b997@nixpkgs.nixlore.dev>
+In-Reply-To: <136565@nixpkgs.nixlore.dev>
+References: <136565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136565/commits/21a6a513b997a83b66979f24b9b3310d673c89de
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-If the script is executed in a CI (like in github actions, with the install-nix-action) it fails. This change fixes that use case.
-In that scenario, you should provide the --no-commit flag.
-
-It fails because the script assumes that nixpkgs is a git repo, but that's not always the case
-
-I tested the execution here:
-- Before this commit: https://github.com/jlesquembre/dotfiles/runs/3504522731?check_suite_focus=true
-- With this fix: https://github.com/jlesquembre/dotfiles/runs/3504895961?check_suite_focus=true
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+If the script is executed in a CI (like in github actions, with the
+install-nix-action) it fails. This changes fixes that use case. In that
+scenario, you should provide the --no-commit flag.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136565
-base-commit: 509699b37ef172654ed3566028a7e38d3cad6070
+ maintainers/scripts/pluginupdate.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
+index c468b33bb478..2a9a2d4c0a23 100644
+--- a/maintainers/scripts/pluginupdate.py
++++ b/maintainers/scripts/pluginupdate.py
+@@ -547,7 +547,6 @@ def update_plugins(editor: Editor, args):
+ 
+     log.setLevel(LOG_LEVELS[args.debug])
+     log.info("Start updating plugins")
+-    nixpkgs_repo = git.Repo(editor.root, search_parent_directories=True)
+     update = editor.get_update(args.input_file, args.outfile, args.proc)
+ 
+     redirects = update()
+@@ -556,6 +555,7 @@ def update_plugins(editor: Editor, args):
+     autocommit = not args.no_commit
+ 
+     if autocommit:
++        nixpkgs_repo = git.Repo(editor.root, search_parent_directories=True)
+         commit(nixpkgs_repo, f"{editor.attr_path}: update", [args.outfile])
+ 
+     if redirects:
