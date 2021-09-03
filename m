@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Don't default to nogroup for the primary group of users.
-Date: Fri, 03 Sep 2021 19:46:04 +0000
-Message-ID: <133166.rc702127880@nixpkgs.nixlore.dev>
+Date: Fri, 03 Sep 2021 20:07:45 +0000
+Message-ID: <133166.rc702137090@nixpkgs.nixlore.dev>
 In-Reply-To: <133166.rc702126382@nixpkgs.nixlore.dev>
 References: <133166@nixpkgs.nixlore.dev> <133166.rc702126382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133166#discussion_r702127880
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133166#discussion_r702137090
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 >        };
 > +    users.groups.rtkit.gid = config.ids.gids.rtkit;
 
-ok but then I should also remove the static uid
+Some more info: We discussed this on matrix. @symphorien made a good argument that whether we choose static or dynamic ids, it should be the same for uid and gid, because any reason to use either static or dynamic can equally be applied to both uid's and gid's.
+
+I suggested to then make them both dynamic, in order to go towards the RFC's direction
