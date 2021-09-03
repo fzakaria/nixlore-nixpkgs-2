@@ -1,15 +1,22 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: 0.11.2 -> 0.11.3
-Date: Fri, 03 Sep 2021 22:50:53 +0000
-Message-ID: <136543.merged.1630709453@nixpkgs.nixlore.dev>
-In-Reply-To: <136543@nixpkgs.nixlore.dev>
-References: <136543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.zc_buildout: 2.13.4 -> 3.0.0b2
+Date: Fri, 03 Sep 2021 23:03:21 +0000
+Message-ID: <136491.rc702193301@nixpkgs.nixlore.dev>
+In-Reply-To: <136491.patch.59b2e853d59a@nixpkgs.nixlore.dev>
+References: <136491@nixpkgs.nixlore.dev> <136491.patch.59b2e853d59a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136543
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491#discussion_r702193301
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 702d1834218e483ab630a3414a47f3a537f94182.
+> diff --git a/pkgs/development/python-modules/buildout/default.nix b/pkgs/development/python-modules/buildout/default.nix
+> @@ -1,18 +1,43 @@
+> -{ lib, buildPythonPackage, fetchPypi }:
+> +{ lib, buildPythonPackage, fetchFromGitHub
+> +, setuptools, pip, wheel
+> +, zope_testing, manuel/*, bobo*/, zdaemon
+
+here
