@@ -1,54 +1,19 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tests failing for paperless-ng
-Date: Fri, 03 Sep 2021 20:27:52 +0000
-Message-ID: <136626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] credential-detector: init at 1.7.0
+Date: Fri, 03 Sep 2021 20:33:23 +0000
+Message-ID: <136624.c912794954@nixpkgs.nixlore.dev>
+In-Reply-To: <136624@nixpkgs.nixlore.dev>
+References: <136624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136626
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136624#issuecomment-912794954
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Trying to set up paperless-ng for the first time leads to tests, and ultimately the build, failing.
+Result of `nixpkgs-review pr 136624` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. set `services.paperless-ng.enable = true`
-2. run `nixos-rebuild switch`
+  1 package built:
 
-### Expected behavior
-Paperless-ng is built and started
-
-### Log File
-[paperless-ng.log](https://github.com/NixOS/nixpkgs/files/7108334/paperless-ng.log)
-
-### Notify maintainers
-
-@earvstedt
-
-@Flakebi
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.61, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(johannes): `""`
- - channels(root): `"nixos-21.11pre312722.9df8a8489e3, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: paperless-ng
-# a list of nixos modules affected by the problem
-module: services.paperless-ng
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/136626
+- credential-detector
