@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitea: 1.15.0 -> 1.15.2
-Date: Fri, 03 Sep 2021 22:58:27 +0000
-Message-ID: <136588.c912853300@nixpkgs.nixlore.dev>
+Date: Fri, 03 Sep 2021 22:58:30 +0000
+Message-ID: <136588.merged.1630709910@nixpkgs.nixlore.dev>
 In-Reply-To: <136588@nixpkgs.nixlore.dev>
 References: <136588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136588#issuecomment-912853300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136588
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you both for the PR and the review!
+Merged into master as 3a77817ee97720d1fe6d780d2ed5fad49b0d5435.
