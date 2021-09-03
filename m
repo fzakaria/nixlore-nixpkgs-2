@@ -1,37 +1,37 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] glib: 2.68.2 -> 2.68.4
-Date: Fri, 03 Sep 2021 12:26:01 +0000
-Message-ID: <136579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glib: 2.68.2 -> 2.68.3
+Date: Fri, 03 Sep 2021 12:26:02 +0000
+Message-ID: <136579.patch.047ab4430172@nixpkgs.nixlore.dev>
+In-Reply-To: <136579@nixpkgs.nixlore.dev>
+References: <136579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136579/commits/047ab4430172bebf96afcc4d6c1e6272cd970e87
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport
-
-cc @sersorrel
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 57bbd4e524ef7f3ac5e21a1d045b6556948142e0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136579
-base-commit: 140ea6fb03477568ea716a9637ef06dc8094a333
+ pkgs/development/libraries/glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index e15f59757862..3c8fe4d569fa 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -45,11 +45,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "glib";
+-  version = "2.68.2";
++  version = "2.68.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-7Md5ipzANOq9/X8kbm3UYc2/EXX8wumGfMfae3MJ4Ps=";
++    sha256 = "0f1iprj7v0b5wn9njj39dkl25g6filfs7i4ybk20jq821k1a7qg7";
+   };
+ 
+   patches = optionals stdenv.isDarwin [
