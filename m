@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.mechanize: 0.4.5 -> 0.4.6
-Date: Fri, 03 Sep 2021 21:50:26 +0000
-Message-ID: <136422.r746485280@nixpkgs.nixlore.dev>
-In-Reply-To: <136422@nixpkgs.nixlore.dev>
-References: <136422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.eventlet: 0.31.1 -> 0.32.0
+Date: Fri, 03 Sep 2021 21:51:36 +0000
+Message-ID: <136447.r746485674@nixpkgs.nixlore.dev>
+In-Reply-To: <136447@nixpkgs.nixlore.dev>
+References: <136447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136422#pullrequestreview-746485280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136447#pullrequestreview-746485674
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,30 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 136422 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  10 packages built:
+Result of nixpkgs-review pr 136447 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages marked as broken and skipped:
 
-- calibre
-- kmymoney
-- python38Packages.mechanize
-- python38Packages.suseapi
-- python38Packages.weboob
-- python38Packages.woob
-- python39Packages.mechanize
-- python39Packages.suseapi
-- python39Packages.weboob
-- python39Packages.woob
+- python38Packages.zake
+- python39Packages.zake    20 packages built:
+
+- appdaemon
+- gdbgui
+- home-assistant
+- onionshare
+- onionshare-gui
+- python38Packages.aioambient
+- python38Packages.cassandra-driver
+- python38Packages.eventlet
+- python38Packages.flask-socketio
+- python38Packages.kazoo
+- python38Packages.python-engineio
+- python38Packages.python-socketio
+- python39Packages.aioambient
+- python39Packages.cassandra-driver
+- python39Packages.eventlet
+- python39Packages.flask-socketio
+- python39Packages.kazoo
+- python39Packages.python-engineio
+- python39Packages.python-socketio
+- zk-shell
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
