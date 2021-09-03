@@ -1,15 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird is broken
-Date: Thu, 02 Sep 2021 15:13:10 +0000
-Message-ID: <114204.closed.1630595590@nixpkgs.nixlore.dev>
-In-Reply-To: <114204@nixpkgs.nixlore.dev>
-References: <114204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyberpunk-neon: init at unstable-2021-02-02
+Date: Fri, 03 Sep 2021 01:14:01 +0000
+Message-ID: <114522.c912175832@nixpkgs.nixlore.dev>
+In-Reply-To: <114522@nixpkgs.nixlore.dev>
+References: <114522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114204
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114522#issuecomment-912175832
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
