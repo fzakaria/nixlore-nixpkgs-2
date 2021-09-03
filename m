@@ -1,36 +1,46 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode,vscodium: fix moving files to the trash
-Date: Fri, 03 Sep 2021 12:26:37 +0000
-Message-ID: <136580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode,vscodium: fix moving files to the trash
+Date: Fri, 03 Sep 2021 12:26:38 +0000
+Message-ID: <136580.patch.a75326417df3@nixpkgs.nixlore.dev>
+In-Reply-To: <136580@nixpkgs.nixlore.dev>
+References: <136580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136580/commits/a75326417df32c0354e3244a9461700d214eab82
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the same spirit as #98124, put gio in PATH so that VSCode is able to move files to the trash.
-
-Tested on Linux, with vscodium, both unwrapped and with extensions.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Put gio in PATH so that VSCode is able to move files to the trash.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136580
-base-commit: c9b7098690cb4959031822312ae4d200ab83c2c3
+ pkgs/applications/editors/vscode/generic.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 7279d6bf60b5..4363f83ba037 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, makeDesktopItem
+ , unzip, libsecret, libXScrnSaver, libxshmfence, wrapGAppsHook
+ , gtk2, atomEnv, at-spi2-atk, autoPatchelfHook
+-, systemd, fontconfig, libdbusmenu, buildFHSUserEnvBubblewrap
++, systemd, fontconfig, libdbusmenu, glib, buildFHSUserEnvBubblewrap
+ , writeShellScriptBin
+ 
+ # Populate passthru.tests
+@@ -101,6 +101,13 @@ let
+       runHook postInstall
+     '';
+ 
++    preFixup = ''
++      gappsWrapperArgs+=(
++        # Add gio to PATH so that moving files to the trash works when not using a desktop environment
++        --prefix PATH : ${glib.bin}/bin
++      )
++    '';
++
+     inherit meta;
+   };
+ 
