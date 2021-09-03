@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 1.6.9 -> 1.8.7
-Date: Fri, 03 Sep 2021 07:48:27 +0000
-Message-ID: <134460.c912332994@nixpkgs.nixlore.dev>
-In-Reply-To: <134460@nixpkgs.nixlore.dev>
-References: <134460@nixpkgs.nixlore.dev>
+Subject: Re: Thunderbird cannot install any extension
+Date: Fri, 03 Sep 2021 18:26:46 +0000
+Message-ID: <134433.closed.1630693606@nixpkgs.nixlore.dev>
+In-Reply-To: <134433@nixpkgs.nixlore.dev>
+References: <134433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134460#issuecomment-912332994
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134433
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #136554 for `release-21.05`.
+Closed.
