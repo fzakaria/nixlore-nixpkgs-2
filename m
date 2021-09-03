@@ -1,33 +1,28 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_android-studio:_2020.3.1.23_=E2=86=92_2020.3.1.24?=
-Date: Fri, 03 Sep 2021 15:49:26 +0000
-Message-ID: <136606.patch.a53cae021ab5@nixpkgs.nixlore.dev>
-In-Reply-To: <136606@nixpkgs.nixlore.dev>
-References: <136606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Add dry activation for users/groups
+Date: Fri, 03 Sep 2021 15:50:30 +0000
+Message-ID: <136605.rc702004130@nixpkgs.nixlore.dev>
+In-Reply-To: <136605.patch.315673040200@nixpkgs.nixlore.dev>
+References: <136605@nixpkgs.nixlore.dev> <136605.patch.315673040200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136606/commits/a53cae021ab54d9bcbdadffb98a063ef36ef3858
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136605#discussion_r702004130
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+> @@ -115,6 +115,49 @@ in
+> [...]
+> +        configuration changes.  Since this is run in dry-activate mode,
+> +        it's important that they don't modify anything about the system.
+> +      '';
+> +
+> +      type = types.attrsOf scriptType;
+> +
+> +      apply = set: {
+> +        script = out:
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index f31265c2e4c1..502c68d3269f 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -9,8 +9,8 @@ let
-     inherit buildFHSUserEnv;
-   };
-   stableVersion = {
--    version = "2020.3.1.23"; # "Android Studio Arctic Fox (2020.3.1)"
--    sha256Hash = "06xjdibb5lxiga3jg9akmvbazjwk11akyhy3g4pc562hcifsa5sk";
-+    version = "2020.3.1.24"; # "Android Studio Arctic Fox (2020.3.1)"
-+    sha256Hash = "0k8jcq8vpjayvwm9wqcrjhnp7dly0h4bb8nxspck5zmi8q2ar67l";
-   };
-   betaVersion = {
-     version = "2020.3.1.21"; # "Android Studio Arctic Fox (2020.3.1) RC 1"
+in the original `system.activationScripts` this function could be moved out and take the also a `set` parameter.
+Then this function could be applied twice for `script` and `dryScript`, where the latter one would receive the filtered set.
