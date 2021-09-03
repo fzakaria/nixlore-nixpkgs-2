@@ -1,114 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.setuptools-scm: 6.0.1 -> 6.3.1, enable tests
-Date: Fri, 03 Sep 2021 23:51:58 +0000
-Message-ID: <136644.patch.8fa32dafcc31@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] poetry2nix: Extend setuptools-scm infinite recursion workaround
+Date: Fri, 03 Sep 2021 23:51:59 +0000
+Message-ID: <136644.patch.8a2844aa95e3@nixpkgs.nixlore.dev>
 In-Reply-To: <136644@nixpkgs.nixlore.dev>
 References: <136644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136644/commits/8fa32dafcc3157f03bc3a4ba349c0b58d5fc4f6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136644/commits/8a2844aa95e323c2c2fcbc8bb66608d55bd7b1a1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/setuptools-scm/default.nix | 35 +++++++++++--------
- .../python-modules/setuptools-scm/tests.nix   | 33 +++++++++++++++++
- 2 files changed, 54 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/development/python-modules/setuptools-scm/tests.nix
+ pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/setuptools-scm/default.nix b/pkgs/development/python-modules/setuptools-scm/default.nix
-index 87f8c3d13ae4..6713e5e84f4b 100644
---- a/pkgs/development/python-modules/setuptools-scm/default.nix
-+++ b/pkgs/development/python-modules/setuptools-scm/default.nix
-@@ -1,29 +1,36 @@
--{ lib, buildPythonPackage, fetchPypi, toml, tomli }:
-+{ buildPythonPackage
-+, callPackage
-+, fetchPypi
-+, packaging
-+, tomli
-+, lib
-+}:
- 
- buildPythonPackage rec {
-   pname = "setuptools-scm";
--  # don't update to 6.1.0 or 6.2.0, releases were pulled because of regression
--  # https://github.com/pypa/setuptools_scm/issues/615
--  version = "6.0.1";
-+  version = "6.3.1";
- 
-   src = fetchPypi {
-     pname = "setuptools_scm";
-     inherit version;
--    sha256 = "sha256-0ZJaacsH6bKUFqJ1ufrbAJojwUis6QWy+yIGSabBjpI=";
-+    sha256 = "sha256-D2omORKxN5jAKLmicdka873g5CeECRx5fezMOtOn9ZY=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "tomli~=1.0.0" "tomli>=1.0.0"
--  '';
-+  propagatedBuildInputs = [
-+    packaging
-+    tomli
-+  ];
- 
--  # TODO: figure out why both toml and tomli are needed when only tomli is listed in setuptools-scm
--  # if not both are listed some packages like zipp silently fallback to a 0.0.0 version number and break version pins in other packages
--  propagatedBuildInputs = [ toml tomli ];
-+  pythonImportsCheck = [
-+    "setuptools_scm"
-+  ];
- 
--  # Requires pytest, circular dependency
-+  # check in passhtru.tests.pytest to escape infinite recursion on pytest
-   doCheck = false;
--  pythonImportsCheck = [ "setuptools_scm" ];
-+
-+  passthru.tests = {
-+    pytest = callPackage ./tests.nix { };
-+  };
- 
-   meta = with lib; {
-     homepage = "https://github.com/pypa/setuptools_scm/";
-diff --git a/pkgs/development/python-modules/setuptools-scm/tests.nix b/pkgs/development/python-modules/setuptools-scm/tests.nix
-new file mode 100644
-index 000000000000..174b54aca9cd
---- /dev/null
-+++ b/pkgs/development/python-modules/setuptools-scm/tests.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, buildPythonPackage
-+, setuptools-scm
-+, pytestCheckHook
-+, git
-+, mercurial
-+, pip
-+, virtualenv
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "setuptools-scm-tests";
-+  inherit (setuptools-scm) version;
-+
-+  src = setuptools-scm.src;
-+
-+  dontBuild = true;
-+  dontInstall = true;
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    setuptools-scm
-+    pip
-+    virtualenv
-+    git
-+    mercurial
-+  ];
-+
-+  disabledTests = [
-+    # network access
-+    "test_pip_download"
-+  ];
-+}
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix b/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix
+index 867f6d985c12..61f96a6f64a7 100644
+--- a/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix
++++ b/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix
+@@ -96,6 +96,9 @@ pythonPackages.callPackage
+         "setuptools_scm"
+         "setuptools-scm"
+         "toml" # Toml is an extra for setuptools-scm
++        "packaging"
++        "six"
++        "pyparsing"
+       ];
+       baseBuildInputs = lib.optional (! lib.elem name skipSetupToolsSCM) pythonPackages.setuptools-scm;
+       format = if isDirectory || isGit || isUrl then "pyproject" else fileInfo.format;
