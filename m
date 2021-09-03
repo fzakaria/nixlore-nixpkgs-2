@@ -1,32 +1,33 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/34] cholmod-extra: move gfortran to nativeBuildInputs
-Date: Fri, 03 Sep 2021 11:35:28 +0000
-Message-ID: <136571.patch.ece4c5fc291a@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/34] clblas: move gfortran to nativeBuildInputs
+Date: Fri, 03 Sep 2021 11:35:29 +0000
+Message-ID: <136571.patch.4c8194527faf@nixpkgs.nixlore.dev>
 In-Reply-To: <136571@nixpkgs.nixlore.dev>
 References: <136571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/ece4c5fc291ad38fdc3a78be8dec8ddf0e65030d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/4c8194527faf50bf30d02723831fdc7dcce29d1f
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/cholmod-extra/default.nix           | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/science/math/clblas/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/cholmod-extra/default.nix b/pkgs/development/libraries/science/math/cholmod-extra/default.nix
-index 38d1b126ea4e..311ffefcfaad 100644
---- a/pkgs/development/libraries/science/math/cholmod-extra/default.nix
-+++ b/pkgs/development/libraries/science/math/cholmod-extra/default.nix
-@@ -10,7 +10,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0hz1lfp0zaarvl0dv0zgp337hyd8np41kmdpz5rr3fc6yzw7vmkg";
-   };
+diff --git a/pkgs/development/libraries/science/math/clblas/default.nix b/pkgs/development/libraries/science/math/clblas/default.nix
+index fcb49d70a3b1..a87d107b3a17 100644
+--- a/pkgs/development/libraries/science/math/clblas/default.nix
++++ b/pkgs/development/libraries/science/math/clblas/default.nix
+@@ -35,9 +35,8 @@ stdenv.mkDerivation rec {
+      "-DBUILD_TEST=OFF"
+   ];
  
--  buildInputs = [ suitesparse gfortran blas lapack ];
-+  nativeBuildInputs = [ gfortran ];
-+  buildInputs = [ suitesparse blas lapack ];
- 
-   makeFlags = [
-     "BLAS=-lcblas"
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake gfortran ];
+   buildInputs = [
+-    gfortran
+     blas
+     python3
+     boost
