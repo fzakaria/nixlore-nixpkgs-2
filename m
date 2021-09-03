@@ -1,31 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libspng: init at 0.7.0-rc3
-Date: Fri, 03 Sep 2021 11:05:25 +0000
-Message-ID: <136274.rc701803650@nixpkgs.nixlore.dev>
-In-Reply-To: <136274.rc701755325@nixpkgs.nixlore.dev>
-References: <136274@nixpkgs.nixlore.dev> <136274.rc701755325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cozy: 1.0.3 -> 1.1.2
+Date: Fri, 03 Sep 2021 11:05:31 +0000
+Message-ID: <136097.merged.1630667131@nixpkgs.nixlore.dev>
+In-Reply-To: <136097@nixpkgs.nixlore.dev>
+References: <136097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136274#discussion_r701803650
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136097
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libspng/default.nix b/pkgs/development/libraries/libspng/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0n91mr06sr34cqq91738251iaw21h5c4jgjpn0kqfx69ywxcl9fj";
-> +  };
-> +
-> +  buildInputs = [ zlib ];
-> +  nativeBuildInputs = [ ninja meson ];
-> +
-
-Great!
-
-does it produce two outputs result and result.dev
-is the include directory correctly part of the result.dev ?
-What is the output of the result ?
+Merged into master as 0a15fd6d74ead87ec2730fffad79d8cedcbaa8ad.
