@@ -1,15 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode requires both gtk2 and gtk3 while the binary needs only gtk3
-Date: Fri, 03 Sep 2021 01:35:05 +0000
-Message-ID: <115033.c912184055@nixpkgs.nixlore.dev>
-In-Reply-To: <115033@nixpkgs.nixlore.dev>
-References: <115033@nixpkgs.nixlore.dev>
+Subject: Re: beets-check plugin's tests are broken
+Date: Fri, 03 Sep 2021 11:13:30 +0000
+Message-ID: <114994.c912459656@nixpkgs.nixlore.dev>
+In-Reply-To: <114994@nixpkgs.nixlore.dev>
+References: <114994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115033#issuecomment-912184055
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114994#issuecomment-912459656
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue
+Removed in a2492b0831915aa9a24cdc4ff96b1288241898c7.
