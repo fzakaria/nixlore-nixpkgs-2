@@ -1,36 +1,60 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mercurial: 5.8 -> 5.9.1
-Date: Fri, 03 Sep 2021 14:35:59 +0000
-Message-ID: <136595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mercurial: 5.8 -> 5.9.1
+Date: Fri, 03 Sep 2021 14:36:00 +0000
+Message-ID: <136595.patch.c418c4f8c6d4@nixpkgs.nixlore.dev>
+In-Reply-To: <136595@nixpkgs.nixlore.dev>
+References: <136595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136595/commits/c418c4f8c6d4fc35c6381e5da430e2b17f2c3145
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream version update
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136595
-base-commit: 5942b67b0c3db3e01068c7f66e4f5bf3e00fc201
+ .../version-management/mercurial/default.nix  | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+index 128b70c38e85..3780be96fd6f 100644
+--- a/pkgs/applications/version-management/mercurial/default.nix
++++ b/pkgs/applications/version-management/mercurial/default.nix
+@@ -13,26 +13,13 @@ let
+ 
+   self = python3Packages.buildPythonApplication rec {
+     pname = "mercurial";
+-    version = "5.8";
++    version = "5.9.1";
+ 
+     src = fetchurl {
+       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
+-      sha256 = "17rhlmmkqz5ll3k68jfzpcifg3nndbcbc2nx7kw8xn3qcj7nlpgw";
++      sha256 = "09wzyhyajy1dbp5kxkmvs9x8jk964wri19p5jgf83mv27i1zkvrj";
+     };
+ 
+-    patches = [
+-      # https://phab.mercurial-scm.org/D10638, needed for below patch to apply
+-      (fetchpatch {
+-        url = "https://www.mercurial-scm.org/repo/hg/raw-rev/c365850b611490a5fdb235eb1cea310a542c2f84";
+-        sha256 = "1gn3xvahbjdhbglffqpmj559w1bkqqsk70wqcanwv7nh972aqy9g";
+-      })
+-      # https://phab.mercurial-scm.org/D10639, fixes https://bz.mercurial-scm.org/show_bug.cgi?id=6514
+-      (fetchpatch {
+-        url = "https://www.mercurial-scm.org/repo/hg/raw-rev/c8f62920f07a40af3403ba9aefa1dac8a97d53ea";
+-        sha256 = "1kw0xjg2c4jby0ncarjvpa5qafsyl1wzbk6jxls4hnxlxdl53nmn";
+-      })
+-    ];
+-
+     format = "other";
+ 
+     passthru = { inherit python; }; # pass it so that the same version can be used in hg2git
+@@ -40,7 +27,7 @@ let
+     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
+       inherit src;
+       name = "${pname}-${version}";
+-      sha256 = "1kc2giqvfwsdl5fb0qmz96ws1gdrs3skfdzvpiif2i8f7r4nqlhd";
++      sha256 = "1f7q0kmp46rphw38rlzh1yvpn3rdjdnzzbxzjkrjks8n1gm8baca";
+       sourceRoot = "${pname}-${version}/rust";
+     } else null;
+     cargoRoot = if rustSupport then "rust" else null;
