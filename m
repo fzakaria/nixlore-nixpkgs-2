@@ -1,62 +1,62 @@
 From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] add caio
-Date: Fri, 03 Sep 2021 02:12:38 +0000
-Message-ID: <136540.patch.91e6f026ecfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] add daemons
+Date: Fri, 03 Sep 2021 02:12:39 +0000
+Message-ID: <136540.patch.86c0e2d543c3@nixpkgs.nixlore.dev>
 In-Reply-To: <136540@nixpkgs.nixlore.dev>
 References: <136540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136540/commits/91e6f026ecfc52cdb2384759373f73d18d4a8fac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136540/commits/86c0e2d543c3420aa3ccd0a0db4cff55e769e009
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/caio/default.nix           | 23 +++++++++++++++++++
+ .../python-modules/daemons/default.nix        | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/caio/default.nix
+ create mode 100644 pkgs/development/python-modules/daemons/default.nix
 
-diff --git a/pkgs/development/python-modules/caio/default.nix b/pkgs/development/python-modules/caio/default.nix
+diff --git a/pkgs/development/python-modules/daemons/default.nix b/pkgs/development/python-modules/daemons/default.nix
 new file mode 100644
-index 000000000000..ac6c31cb7485
+index 000000000000..626f02c680b8
 --- /dev/null
-+++ b/pkgs/development/python-modules/caio/default.nix
++++ b/pkgs/development/python-modules/daemons/default.nix
 @@ -0,0 +1,23 @@
 +{ lib, fetchPypi, buildPythonPackage }:
 +
 +buildPythonPackage rec {
-+  pname = "caio";
-+  version = "0.9.3";
++  pname = "daemons";
++  version = "1.3.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0h3a7agljnkrg4aaia3rwz58mxgzl5mcdb68r75avfmq130b0iif";
++    sha256 = "0cvyhrna1djpcjp957f46lpzgzxxpp4mhm12xhg8q3cf9pcv3nip";
 +  };
 +
 +  # no tests available
 +  #doCheck = false;
-+  #pythonImportsCheck = [ "" ];
++  #pythonImportsCheck = [ "pychromecast" ];
 +
 +  meta = with lib; {
-+    description = "Asynchronous file IO for Linux POSIX and Windows.";
-+    homepage    = "https://github.com/mosquito/caio";
++    description = "Well behaved unix daemons for every occasion.";
++    homepage    = "https://github.com/kevinconway/daemons";
 +    license     = licenses.asl20;
 +    maintainers = with maintainers; [ tomfitzhenry ];
 +    platforms   = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de99651cca6a..c4ab6789c45e 100644
+index c4ab6789c45e..1dff805c2981 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1303,6 +1303,8 @@ in {
-     inherit (self) python numpy boost;
-   });
+@@ -1792,6 +1792,8 @@ in {
  
-+  caio = callPackage ../development/python-modules/caio { };
+   dacite = callPackage ../development/python-modules/dacite { };
+ 
++  daemons = callPackage ../development/python-modules/daemons { };
 +
-   cairocffi = callPackage ../development/python-modules/cairocffi { };
+   daemonize = callPackage ../development/python-modules/daemonize { };
  
-   cairosvg = callPackage ../development/python-modules/cairosvg { };
+   daemonocle = callPackage ../development/python-modules/daemonocle { };
