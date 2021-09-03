@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-experimental: 1.1.38 -> 1.1.39
-Date: Fri, 03 Sep 2021 21:11:33 +0000
-Message-ID: <136616.r746470056@nixpkgs.nixlore.dev>
-In-Reply-To: <136616@nixpkgs.nixlore.dev>
-References: <136616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dalfox: init at 2.4.9
+Date: Fri, 03 Sep 2021 21:12:45 +0000
+Message-ID: <136621.c912813687@nixpkgs.nixlore.dev>
+In-Reply-To: <136621@nixpkgs.nixlore.dev>
+References: <136621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136616#pullrequestreview-746470056
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136621#issuecomment-912813687
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-```
-[14:09:40] jon@nixos ~/projects/nixpkgs ((c4c6b05bb5e...))
-$ nix build --impure .#factorio-experimental
-[14:11:14] jon@nixos ~/projects/nixpkgs ((c4c6b05bb5e...))
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Builds & runs, macos 10.15 & nixos x86_64
