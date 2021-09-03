@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbsd.compat: Fix cross compilation
-Date: Fri, 03 Sep 2021 22:49:46 +0000
-Message-ID: <136437.c912850739@nixpkgs.nixlore.dev>
-In-Reply-To: <136437@nixpkgs.nixlore.dev>
-References: <136437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meilisearch: 0.9.0 -> 0.21.1
+Date: Fri, 03 Sep 2021 22:49:57 +0000
+Message-ID: <136353.c912850800@nixpkgs.nixlore.dev>
+In-Reply-To: <136353@nixpkgs.nixlore.dev>
+References: <136353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136437#issuecomment-912850739
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136353#issuecomment-912850800
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything else to do?
+@Br1ght0ne thanks for adding them in the first place! I also saw the PR you have around adding a module, that will come in very useful later when I add the module for it. Your work is very appreciated!
