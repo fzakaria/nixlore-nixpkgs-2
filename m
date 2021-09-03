@@ -1,118 +1,36 @@
-From: "Las Safin" <me@las.rs>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alliance: 5.1.1 -> unstable-2021-09-15
-Date: Fri, 03 Sep 2021 21:53:29 +0000
-Message-ID: <136637.patch.33390f6bc795@nixpkgs.nixlore.dev>
-In-Reply-To: <136637@nixpkgs.nixlore.dev>
-References: <136637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lima: 0.6.1 -> 0.6.2
+Date: Fri, 03 Sep 2021 21:57:45 +0000
+Message-ID: <136638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136637/commits/33390f6bc795c29a40e0d10e4e9a69ac7adc8f65
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136638
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/alliance/default.nix  | 64 +++++++------------
- 1 file changed, 22 insertions(+), 42 deletions(-)
+https://github.com/lima-vm/lima/releases/tag/v0.6.2
 
-diff --git a/pkgs/applications/science/electronics/alliance/default.nix b/pkgs/applications/science/electronics/alliance/default.nix
-index 081a4cab1df2..909a3ec767c6 100644
---- a/pkgs/applications/science/electronics/alliance/default.nix
-+++ b/pkgs/applications/science/electronics/alliance/default.nix
-@@ -1,52 +1,39 @@
--{ lib, stdenv, fetchurl
--, xorgproto, motif, libX11, libXt, libXpm, bison
--, flex, automake, autoconf, libtool, runtimeShell
-+{ lib, stdenv, fetchFromGitLab, xorgproto, motif, libX11, libXt, libXpm, bison
-+, flex, automake, autoconf, libtool
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "alliance";
--  version = "5.1.1";
--
--  src = fetchurl {
--    url = "http://www-asim.lip6.fr/pub/alliance/distribution/5.0/${pname}-${version}.tar.bz2";
--    sha256 = "046c9qwl1vbww0ljm4xyxf5jpz9nq62b2q0wdz9xjimgh4c207w1";
-+  version = "unstable-2021-09-15";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.lip6.fr";
-+    owner = "vlsi-eda";
-+    repo = "alliance";
-+    rev = "5e83c92d0307cce9d599f7099fb0023f81d26d65";
-+    sha256 = "Vd3MTT4eKn4FMt0/F4fQUPcWq25kH0FpeGxQUOetKPY=";
-   };
- 
-+  prePatch = "cd alliance/src";
- 
-   nativeBuildInputs = [ libtool automake autoconf flex ];
-   buildInputs = [ xorgproto motif libX11 libXt libXpm bison ];
- 
--  sourceRoot = "alliance/src/";
-+  ALLIANCE_TOP = placeholder "out";
- 
-   configureFlags = [
--    "--prefix=$(out)"
-+    "--prefix=${placeholder "out"}" "--enable-alc-shared"
-   ];
- 
--  preConfigure = ''
--    mkdir -p $out/etc
--
--    #texlive for docs seems extreme
--    mkdir -p $out/share/alliance
--    mv ./documentation $out/share/alliance
-+  postPatch = ''
-+    # texlive for docs seems extreme
-     substituteInPlace autostuff \
--      --replace "$newdirs documentation" "$newdirs" \
--      --replace documentation Solaris
-+      --replace "$newdirs documentation" "$newdirs"
- 
--    substituteInPlace sea/src/DEF_grammar_lex.l \
--      --replace "ifndef FLEX_BETA" "if (YY_FLEX_MAJOR_VERSION <= 2) && (YY_FLEX_MINOR_VERSION < 6)"
--    ./autostuff
--  '';
-+    substituteInPlace sea/src/DEF_grammar_lex.l --replace "ifndef FLEX_BETA" \
-+      "if (YY_FLEX_MAJOR_VERSION <= 2) && (YY_FLEX_MINOR_VERSION < 6)"
- 
--  allianceInstaller = ''
--    #!${runtimeShell}
--    cp -v -r -n --no-preserve=mode  $out/etc/* /etc/ > /etc/alliance-install.log
--  '';
--
--  allianceUnInstaller = ''
--    #!${runtimeShell}
--    awk '{print \$3}' /etc/alliance-install.log | xargs rm
--    awk '{print \$3}' /etc/alliance-install.log | xargs rmdir
--    rm /etc/alliance-install.log
-+    ./autostuff
-   '';
- 
-   postInstall = ''
-@@ -55,20 +42,13 @@ stdenv.mkDerivation rec {
-     cp -p distrib/*.desktop $out/share/applications/
-     mkdir -p $out/icons/hicolor/48x48/apps/
-     cp -p distrib/*.png $out/icons/hicolor/48x48/apps/
--
--    echo "${allianceInstaller}" > $out/bin/alliance-install
--    chmod +x $out/bin/alliance-install
--
--    echo "${allianceUnInstaller}" > $out/bin/alliance-uninstall
--    chmod +x $out/bin/alliance-uninstall
-   '';
- 
-   meta = with lib; {
--    description = "Complete set of free CAD tools and portable libraries for VLSI design";
--    homepage = "http://www-asim.lip6.fr/recherche/alliance/";
-+    description = "(deprecated) Complete set of free CAD tools and portable libraries for VLSI design";
-+    homepage = "http://coriolis.lip6.fr/";
-     license = with licenses; gpl2Plus;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ l-as ];
-     platforms = with platforms; linux;
--    broken = true;
-   };
- }
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136638
+base-commit: 9dea98679d45d22c85ff2fc5d190ebbe5b03d6bc
