@@ -1,27 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.zc_buildout: 2.13.4 -> 3.0.0b2
-Date: Fri, 03 Sep 2021 23:27:56 +0000
-Message-ID: <136491.rc702198084@nixpkgs.nixlore.dev>
-In-Reply-To: <136491.rc702194013@nixpkgs.nixlore.dev>
-References: <136491@nixpkgs.nixlore.dev> <136491.rc702194013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.martian: init 1.4
+Date: Fri, 03 Sep 2021 23:31:52 +0000
+Message-ID: <136516.rc702198987@nixpkgs.nixlore.dev>
+In-Reply-To: <136516.patch.843b1b2e2223@nixpkgs.nixlore.dev>
+References: <136516@nixpkgs.nixlore.dev> <136516.patch.843b1b2e2223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136491#discussion_r702198084
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136516#discussion_r702198987
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/buildout/default.nix b/pkgs/development/python-modules/buildout/default.nix
-> @@ -1,18 +1,43 @@
+> diff --git a/pkgs/development/python-modules/martian/default.nix b/pkgs/development/python-modules/martian/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +
-> +  checkInputs = [
-> +    zope_testing
-> +    manuel
-> +    # bobo # Missing package
-> +    zdaemon
-> +    # zc_zdaemonrecipe # Missing package
-> +    # zc_recipe_deployment # Missing package
+> +    tox
+> +    coverage
+> +    zope_testrunner
+> +  ];
+> +  checkPhase = ''
+> +    tox
+> +  '';
+> +  doCheck = false;
 
-These dependencies are listed as required for tests in `setup.py`. https://github.com/buildout/buildout/blob/master/setup.py#L58
+I'm not sure there's a huge amount of value including the details for a non-working `checkPhase`.
+
+FWIW, it's rare that we actually want to run `tox`. In most cases when the test runner appears to be `tox` it's just wrapping the command we _actually_ want to run and getting in the way trying to do its own environment management into the deal.
+
+e.g. in this case, looking into their `tox.ini`, I (haven't tried this but) suspect the command we actually want to run is something like `python -m zope.testrunner --test-path=src`
