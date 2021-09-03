@@ -1,42 +1,44 @@
 From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] add aiofile
-Date: Fri, 03 Sep 2021 02:12:40 +0000
-Message-ID: <136540.patch.89ea1e93232a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] add aiopath
+Date: Fri, 03 Sep 2021 02:12:41 +0000
+Message-ID: <136540.patch.5016a569164b@nixpkgs.nixlore.dev>
 In-Reply-To: <136540@nixpkgs.nixlore.dev>
 References: <136540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136540/commits/89ea1e93232a48398047a5d2a006a92212cc3b8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136540/commits/5016a569164b1654b185534446272973b0fb2c96
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiofile/default.nix        | 27 +++++++++++++++++++
+ .../python-modules/aiopath/default.nix        | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiofile/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiopath/default.nix
 
-diff --git a/pkgs/development/python-modules/aiofile/default.nix b/pkgs/development/python-modules/aiofile/default.nix
+diff --git a/pkgs/development/python-modules/aiopath/default.nix b/pkgs/development/python-modules/aiopath/default.nix
 new file mode 100644
-index 000000000000..c7ca4f073a5a
+index 000000000000..baa23207c19b
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiofile/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, fetchPypi, buildPythonPackage, caio }:
++++ b/pkgs/development/python-modules/aiopath/default.nix
+@@ -0,0 +1,29 @@
++{ lib, fetchPypi, buildPythonPackage, aiofile, anyio, typing-extensions }:
 +
 +buildPythonPackage rec {
-+  pname = "aiofile";
-+  version = "3.7.1";
++  pname = "aiopath";
++  version = "0.5.12";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1hcjgx8bxhkc30i45w8qsbyp2pqzqsmci3aa69xf3fp3zjw3i3q6";
++    sha256 = "0r0xnba1vz3iyrqkhkrckkrphnzblvsms9pvk8krm2q9vl0r8byy";
 +  };
 +
 +  propagatedBuildInputs = [
-+    caio
++    aiofile
++    anyio
++    typing-extensions
 +  ];
 +
 +  # no tests available
@@ -44,23 +46,23 @@ index 000000000000..c7ca4f073a5a
 +  #pythonImportsCheck = [ "pychromecast" ];
 +
 +  meta = with lib; {
-+    description = "Real asynchronous file operations with asyncio support.";
-+    homepage    = "https://github.com/mosquito/aiofile";
-+    license     = licenses.asl20;
++    description = "Async pathlib for Python";
++    homepage    = "https://github.com/alexdelorenzo/aiopath";
++    license     = licenses.lgpl3Only;
 +    maintainers = with maintainers; [ tomfitzhenry ];
 +    platforms   = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1dff805c2981..e4d28090fa90 100644
+index e4d28090fa90..615a30db584c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -271,6 +271,8 @@ in {
+@@ -339,6 +339,8 @@ in {
  
-   aioextensions = callPackage ../development/python-modules/aioextensions { };
+   aionotion = callPackage ../development/python-modules/aionotion { };
  
-+  aiofile = callPackage ../development/python-modules/aiofile { };
-+  
-   aiofiles = callPackage ../development/python-modules/aiofiles { };
++  aiopath = callPackage ../development/python-modules/aiopath { };
++
+   aiopg = callPackage ../development/python-modules/aiopg { };
  
-   aioflo = callPackage ../development/python-modules/aioflo { };
+   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
