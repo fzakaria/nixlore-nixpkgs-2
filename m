@@ -1,12 +1,12 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dalfox: init at 2.4.9
-Date: Fri, 03 Sep 2021 21:12:45 +0000
-Message-ID: <136621.c912813687@nixpkgs.nixlore.dev>
-In-Reply-To: <136621@nixpkgs.nixlore.dev>
-References: <136621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotestwaf: init at 0.3.1
+Date: Fri, 03 Sep 2021 21:14:26 +0000
+Message-ID: <136622.c912814426@nixpkgs.nixlore.dev>
+In-Reply-To: <136622@nixpkgs.nixlore.dev>
+References: <136622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136621#issuecomment-912813687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136622#issuecomment-912814426
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
