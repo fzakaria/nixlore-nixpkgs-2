@@ -1,33 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/34] csdp: move gfortran to nativeBuildInputs
-Date: Fri, 03 Sep 2021 11:35:07 +0000
-Message-ID: <136571.patch.eabbf45b60bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/34] jags: move gfortran to nativeBuildInputs
+Date: Fri, 03 Sep 2021 11:35:08 +0000
+Message-ID: <136571.patch.74443bc786a2@nixpkgs.nixlore.dev>
 In-Reply-To: <136571@nixpkgs.nixlore.dev>
 References: <136571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/eabbf45b60bd9b36b3cc87f97232f2aa83e97a56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/74443bc786a2f1f0bbc8c1b745cae38a53703379
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/csdp/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/science/math/jags/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/math/csdp/default.nix b/pkgs/applications/science/math/csdp/default.nix
-index 02c4c134f92e..d1bfc2c020a8 100644
---- a/pkgs/applications/science/math/csdp/default.nix
-+++ b/pkgs/applications/science/math/csdp/default.nix
-@@ -8,7 +8,9 @@ stdenv.mkDerivation {
-     sha256 = "1f9ql6cjy2gwiyc51ylfan24v1ca9sjajxkbhszlds1lqmma8n05";
+diff --git a/pkgs/applications/science/math/jags/default.nix b/pkgs/applications/science/math/jags/default.nix
+index 2e5986651342..5c0de33a71ae 100644
+--- a/pkgs/applications/science/math/jags/default.nix
++++ b/pkgs/applications/science/math/jags/default.nix
+@@ -6,7 +6,11 @@ stdenv.mkDerivation rec {
+     url = "mirror://sourceforge/mcmc-jags/${name}.tar.gz";
+     sha256 = "1z3icccg2ic56vmhyrpinlsvpq7kcaflk1731rgpvz9bk1bxvica";
    };
- 
--  buildInputs = [ blas gfortran.cc.lib lapack ];
+-  buildInputs = [gfortran blas lapack];
++
 +  nativeBuildInputs = [ gfortran ];
 +
 +  buildInputs = [ blas lapack ];
++
+   configureFlags = [ "--with-blas=-lblas" "--with-lapack=-llapack" ];
  
-   postPatch = ''
-     substituteInPlace Makefile --replace /usr/local/bin $out/bin
+   meta = with lib; {
