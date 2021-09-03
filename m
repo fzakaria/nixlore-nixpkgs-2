@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cozy: 1.0.3 -> 1.1.2
-Date: Fri, 03 Sep 2021 11:05:31 +0000
-Message-ID: <136097.merged.1630667131@nixpkgs.nixlore.dev>
-In-Reply-To: <136097@nixpkgs.nixlore.dev>
-References: <136097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Import cargo lock updates
+Date: Fri, 03 Sep 2021 11:06:40 +0000
+Message-ID: <136434.c912455670@nixpkgs.nixlore.dev>
+In-Reply-To: <136434@nixpkgs.nixlore.dev>
+References: <136434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136097
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136434#issuecomment-912455670
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a15fd6d74ead87ec2730fffad79d8cedcbaa8ad.
+Sure, let me try to do this.
+The actual repo doesn't build with buildRustPackage. I'll try to create two dummy repos with those dependencies.
