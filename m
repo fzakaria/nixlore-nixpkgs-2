@@ -1,23 +1,24 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Kernels 2021-09-03
-Date: Fri, 03 Sep 2021 15:38:43 +0000
-Message-ID: <136598.r746248253@nixpkgs.nixlore.dev>
-In-Reply-To: <136598@nixpkgs.nixlore.dev>
-References: <136598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Add dry activation for users/groups
+Date: Fri, 03 Sep 2021 15:40:22 +0000
+Message-ID: <136605.rc701994008@nixpkgs.nixlore.dev>
+In-Reply-To: <136605.patch.a851b4d20ee0@nixpkgs.nixlore.dev>
+References: <136605@nixpkgs.nixlore.dev> <136605.patch.a851b4d20ee0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136598#pullrequestreview-746248253
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136605#discussion_r701994008
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -570,6 +570,12 @@ in {
+>          -w ${./update-users-groups.pl} ${spec}
+>        '';
+>  
+> +    system.dryActivationScripts.users = stringAfter [ ]
 
-Built and running 5.14.1
-
-```
-Linux version 5.14.1 (nixbld@localhost) (gcc (GCC) 10.3.0, GNU ld (GNU Binutils) 2.35.1) #1-NixOS SMP Fri Sep 3 08:24:03 UTC 2021
-```
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+I think this is a useful feature but could this be implemented without introducing another option?
+`system.activationScripts` is a module, where we could add a `.dryActivate` option or so.
+Than I would set an environment variable i.e. `DRY_ACTIVATE` instead of a flag to mark an activation script as `dry-able`. Does this make sense? I think this way we would duplicate less code.
