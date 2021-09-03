@@ -1,17 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Kernels 2021-09-03
-Date: Fri, 03 Sep 2021 15:04:18 +0000
-Message-ID: <136600.c912606276@nixpkgs.nixlore.dev>
-In-Reply-To: <136600@nixpkgs.nixlore.dev>
-References: <136600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: 3.0.13 -> 3.0.14
+Date: Fri, 03 Sep 2021 15:04:38 +0000
+Message-ID: <136584.r746205523@nixpkgs.nixlore.dev>
+In-Reply-To: <136584@nixpkgs.nixlore.dev>
+References: <136584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136600#issuecomment-912606276
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136584#pullrequestreview-746205523
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh we were very close on timing; thanks for the update merge request!
+Approved.
 
-Will close this as a duplicate.
+Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
