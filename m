@@ -1,89 +1,38 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.jaeger-client: init 4.6.1
-Date: Fri, 03 Sep 2021 01:25:54 +0000
-Message-ID: <136533.patch.ba79d3b10c1e@nixpkgs.nixlore.dev>
-In-Reply-To: <136533@nixpkgs.nixlore.dev>
-References: <136533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos.matrix-synapse: Clarify documentation of server_name.
+Date: Fri, 03 Sep 2021 01:30:14 +0000
+Message-ID: <136534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136533/commits/ba79d3b10c1e1a84d62339b7d3e8330fc8ce2b8e
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136534
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jaeger-client/default.nix  | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/jaeger-client/default.nix
+Matrix homeservers have two important domains. The user-visible server_name and the homeserver domain which serves most of the traffic but is really seen by users. The docs around this variable said "This is used by remote servers to connect to this server" which is very confusing because most of the remote server traffic actually goes the server domain, not the server_name domain. (The server_name domain is only used to fetch the .well-known file that points at the server domain).
 
-diff --git a/pkgs/development/python-modules/jaeger-client/default.nix b/pkgs/development/python-modules/jaeger-client/default.nix
-new file mode 100644
-index 000000000000..3ccb86004b6e
---- /dev/null
-+++ b/pkgs/development/python-modules/jaeger-client/default.nix
-@@ -0,0 +1,50 @@
-+{ lib, fetchPypi, buildPythonPackage
-+, threadloop, thrift, tornado, opentracing
-+, mock, pycurl, pytest, pytest-cov, coverage, pytest-timeout, pytest-tornado, pytest-benchmark, pytest-localserver, flake8/*, flake8-quotes */, codecov/*, tchannel, opentracing_instrumentation */, prometheus-client
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jaeger-client";
-+  version = "4.6.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "3bc27ad77e035efd0899f377a15f180467fec44b2afbf5be0660cc888a2a4ac3";
-+  };
-+
-+  propagatedBuildInputs = [
-+    threadloop
-+    thrift
-+    tornado
-+    opentracing
-+  ];
-+
-+  checkInputs = [
-+    mock
-+    pycurl
-+    pytest
-+    pytest-cov
-+    coverage
-+    pytest-timeout
-+    pytest-tornado
-+    pytest-benchmark
-+    pytest-localserver
-+    flake8
-+    # flake8-quotes # Missing dependency
-+    codecov
-+    # tchannel # Missing dependency
-+    # opentracing_instrumentation # Missing dependency
-+    prometheus-client
-+  ];
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "jaeger_client" ];
-+
-+  meta = with lib; {
-+    description = "Jaeger bindings for Python OpenTracing API";
-+    downloadPage = "https://pypi.org/project/jaeger-client/";
-+    homepage = "https://github.com/jaegertracing/jaeger-client-python";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ superherointj ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de99651cca6a..d7c004c40ec1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3706,6 +3706,8 @@ in {
- 
-   j2cli = callPackage ../development/python-modules/j2cli { };
- 
-+  jaeger-client = callPackage ../development/python-modules/jaeger-client { };
-+
-   janus = callPackage ../development/python-modules/janus { };
- 
-   jaraco_classes = callPackage ../development/python-modules/jaraco_classes { };
+I largely copied the wording from https://matrix-org.github.io/synapse/latest/usage/configuration/homeserver_sample_config.html as I found it much more clear.
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136534
+base-commit: e37a0aa5d91c887bbc2f32865ba1e077937c9b28
