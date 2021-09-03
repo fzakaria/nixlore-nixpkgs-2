@@ -1,16 +1,31 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] gitlab: 14.1.2 -> 14.2.1
-Date: Fri, 03 Sep 2021 08:08:05 +0000
-Message-ID: <135969.c912346405@nixpkgs.nixlore.dev>
-In-Reply-To: <135969@nixpkgs.nixlore.dev>
-References: <135969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] telescope:0.4.1 -> 0.5.1
+Date: Fri, 03 Sep 2021 08:30:54 +0000
+Message-ID: <136028.rc701705351@nixpkgs.nixlore.dev>
+In-Reply-To: <136028.patch.8233b665c75b@nixpkgs.nixlore.dev>
+References: <136028@nixpkgs.nixlore.dev> <136028.patch.8233b665c75b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135969#issuecomment-912346405
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136028#discussion_r701705351
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, we both overlooked it :)
-I just reproduced it on nixos-unstable as well, so continuing the discussion on the original PR.
+> diff --git a/pkgs/applications/networking/browsers/telescope/default.nix b/pkgs/applications/networking/browsers/telescope/default.nix
+> @@ -10,11 +10,11 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "telescope";
+> -  version = "0.4.1";
+> +  version = "0.5.1";
+>  
+>    src = fetchurl {
+>      url = "https://github.com/omar-polo/telescope/releases/download/${version}/telescope-${version}.tar.gz";
+
+```suggestion
+  src = fetchFromGitHub {
+    owner = "omar-polo";
+    repo = pname;
+    rev = version;
+```
