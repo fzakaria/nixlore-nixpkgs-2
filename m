@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [21.05] Backport the required commits for the Chromium M93 update
-Date: Fri, 03 Sep 2021 21:04:10 +0000
-Message-ID: <136575.merged.1630703050@nixpkgs.nixlore.dev>
-In-Reply-To: <136575@nixpkgs.nixlore.dev>
-References: <136575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pefile: 2021.5.24 -> 2021.9.2
+Date: Fri, 03 Sep 2021 21:04:53 +0000
+Message-ID: <136558.r746467040@nixpkgs.nixlore.dev>
+In-Reply-To: <136558@nixpkgs.nixlore.dev>
+References: <136558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136575
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136558#pullrequestreview-746467040
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as ac663e69a31fbd35f470381d78913dfa31b11904.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
