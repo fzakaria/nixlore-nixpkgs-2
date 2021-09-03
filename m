@@ -1,39 +1,151 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] haskellPackages: update stackage and hackage
-Date: Fri, 03 Sep 2021 14:06:52 +0000
-Message-ID: <136589@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] haskell.compiler.*: clean up maintainer sets
+Date: Fri, 03 Sep 2021 14:06:53 +0000
+Message-ID: <136589.patch.791f39c668e7@nixpkgs.nixlore.dev>
+In-Reply-To: <136589@nixpkgs.nixlore.dev>
+References: <136589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136589/commits/791f39c668e7f73077d52539061be39f24ceead0
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
+Let's remove peti (retired) as well Marc, Andres and Will who haven't
+been active lately. Feel free to re-add yourself, but this should at
+least lessen the GitHub notifications for now.
 
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
-
-I will aim to merge this PR **by 2021-09-06**. If I can merge it earlier, there might be successor PRs in that time window. As part of our rotation @cdepillabout will continue these merges from 2021-09-06 to 2021-09-20.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in
-[`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
+Add lib.teams.haskell to every maintainer list additionally. I've also
+added Domen and Pavol to GHC 8.10.7 binary since they are the only ones
+working on aarch64-darwin so far. Let me know if that is alright with
+you.
 ---
+ pkgs/development/compilers/ghc/8.10.2-binary.nix | 4 +++-
+ pkgs/development/compilers/ghc/8.10.7-binary.nix | 5 ++++-
+ pkgs/development/compilers/ghc/8.10.7.nix        | 4 +++-
+ pkgs/development/compilers/ghc/8.6.5-binary.nix  | 4 +++-
+ pkgs/development/compilers/ghc/8.8.4.nix         | 4 +++-
+ pkgs/development/compilers/ghc/9.0.1.nix         | 4 +++-
+ pkgs/development/compilers/ghc/9.2.1.nix         | 4 +++-
+ pkgs/development/compilers/ghc/head.nix          | 4 +++-
+ 8 files changed, 25 insertions(+), 8 deletions(-)
 
-This is the follow-up to #135453. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/136589
-base-commit: 03021c522f94e2b8f144383a0c70474dd4bbe197
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+index 824794774cec..c21096b5920e 100644
+--- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+@@ -374,6 +374,8 @@ stdenv.mkDerivation rec {
+     # `pkgsMusl`.
+     platforms = builtins.attrNames ghcBinDists.${distSetName};
+     hydraPlatforms = builtins.filter (p: minimal || p != "aarch64-linux") platforms;
+-    maintainers = with lib.maintainers; [ lostnet guibou ];
++    maintainers = with lib.maintainers; [
++      guibou
++    ] ++ lib.teams.haskell.members;
+   };
+ }
+diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+index 34643dd2f87c..ad106f2f2a54 100644
+--- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+@@ -386,6 +386,9 @@ stdenv.mkDerivation rec {
+     # `pkgsMusl`.
+     platforms = builtins.attrNames ghcBinDists.${distSetName};
+     hydraPlatforms = builtins.filter (p: minimal || p != "aarch64-linux") platforms;
+-    maintainers = with lib.maintainers; [ lostnet ];
++    maintainers = with lib.maintainers; [
++      prusnak
++      domenkozar
++    ] ++ lib.teams.haskell.members;
+   };
+ }
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index f1078a0ad340..75ed2df2b5f4 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -313,7 +313,9 @@ stdenv.mkDerivation (rec {
+   meta = {
+     homepage = "http://haskell.org/ghc";
+     description = "The Glasgow Haskell Compiler";
+-    maintainers = with lib.maintainers; [ marcweber andres peti guibou ];
++    maintainers = with lib.maintainers; [
++      guibou
++    ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
+ 
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+index c2fac6faf774..d30275dee124 100644
+--- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+@@ -192,6 +192,8 @@ stdenv.mkDerivation rec {
+     hydraPlatforms = builtins.filter (p: p != "aarch64-linux") platforms;
+     # build segfaults, use ghc8102Binary which has proper musl support instead
+     broken = stdenv.hostPlatform.isMusl;
+-    maintainers = with lib.maintainers; [ guibou ];
++    maintainers = with lib.maintainers; [
++      guibou
++    ] ++ lib.teams.haskell.members;
+   };
+ }
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index 66862fca7318..7838c5a86523 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -316,7 +316,9 @@ stdenv.mkDerivation (rec {
+   meta = {
+     homepage = "http://haskell.org/ghc";
+     description = "The Glasgow Haskell Compiler";
+-    maintainers = with lib.maintainers; [ marcweber andres peti guibou ];
++    maintainers = with lib.maintainers; [
++      guibou
++    ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
+ 
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+index c2cc1358e821..d1b64e2ae5f5 100644
+--- a/pkgs/development/compilers/ghc/9.0.1.nix
++++ b/pkgs/development/compilers/ghc/9.0.1.nix
+@@ -297,7 +297,9 @@ stdenv.mkDerivation (rec {
+   meta = {
+     homepage = "http://haskell.org/ghc";
+     description = "The Glasgow Haskell Compiler";
+-    maintainers = with lib.maintainers; [ marcweber andres peti guibou ];
++    maintainers = with lib.maintainers; [
++      guibou
++    ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
+ 
+diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
+index 4664ed834f57..708af6310e61 100644
+--- a/pkgs/development/compilers/ghc/9.2.1.nix
++++ b/pkgs/development/compilers/ghc/9.2.1.nix
+@@ -301,7 +301,9 @@ stdenv.mkDerivation (rec {
+   meta = {
+     homepage = "http://haskell.org/ghc";
+     description = "The Glasgow Haskell Compiler";
+-    maintainers = with lib.maintainers; [ marcweber andres peti guibou ];
++    maintainers = with lib.maintainers; [
++      guibou
++    ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
+ 
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index d39adcaab540..a7f7c9db4814 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -318,7 +318,9 @@ stdenv.mkDerivation (rec {
+   meta = {
+     homepage = "http://haskell.org/ghc";
+     description = "The Glasgow Haskell Compiler";
+-    maintainers = with lib.maintainers; [ marcweber andres peti guibou ];
++    maintainers = with lib.maintainers; [
++      guibou
++    ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
+     # ghcHEAD times out on aarch64-linux on Hydra.
