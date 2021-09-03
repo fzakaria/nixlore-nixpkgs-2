@@ -1,34 +1,42 @@
-From: "lugray" <lugray@users.noreply.github.com>
+From: "Lisa Ugray" <lisa.ugray@shopify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shadowenv: 2.0.4 -> 2.0.5
-Date: Fri, 03 Sep 2021 14:57:21 +0000
-Message-ID: <136599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadowenv: 2.0.4 -> 2.0.5
+Date: Fri, 03 Sep 2021 14:57:22 +0000
+Message-ID: <136599.patch.3da2e9c34bf5@nixpkgs.nixlore.dev>
+In-Reply-To: <136599@nixpkgs.nixlore.dev>
+References: <136599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136599/commits/3da2e9c34bf575e2449ae21626ed1a4ab351a3ce
 X-GitHub-Login: lugray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Keep package up to date
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136599
-base-commit: 3da1c959408f90cb9299d383e5e48a6b2cf13cb3
+ pkgs/tools/misc/shadowenv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/shadowenv/default.nix b/pkgs/tools/misc/shadowenv/default.nix
+index 07ad8c719ffb..79075dcc8a21 100644
+--- a/pkgs/tools/misc/shadowenv/default.nix
++++ b/pkgs/tools/misc/shadowenv/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "shadowenv";
+-  version = "2.0.4";
++  version = "2.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Shopify";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-BXCIb91EOpu/GUVvmFZbycuWYAS1n5Sxg5OiYx5rlPA=";
++    sha256 = "sha256-MPky0ZB7yfl/gOPThx1BpRoTgvY7mkLaoqnvGKPvSPo=";
+   };
+ 
+-  cargoSha256 = "sha256-Hn+128ZQljTroebDQBBNynSq7WTZLpB5sdA2Gz54pOU=";
++  cargoSha256 = "sha256-reVw8YkKi+EMDk0Bva2Ugp72VhAYB6axHonkr9Kdos4=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
