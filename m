@@ -1,39 +1,36 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glib: 2.68.3 -> 2.68.4
-Date: Fri, 03 Sep 2021 12:26:03 +0000
-Message-ID: <136579.patch.8477cb78b58a@nixpkgs.nixlore.dev>
-In-Reply-To: <136579@nixpkgs.nixlore.dev>
-References: <136579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode,vscodium: fix moving files to the trash
+Date: Fri, 03 Sep 2021 12:26:37 +0000
+Message-ID: <136580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136579/commits/8477cb78b58af1d2c59dc8ba7149669edde6a7e7
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136580
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://gitlab.gnome.org/GNOME/glib/-/releases/2.68.4
+In the same spirit as #98124, put gio in PATH so that VSCode is able to move files to the trash.
 
-(cherry picked from commit 0074a8fb8f54b1ae43ee5309b29d07af16b75e76)
+Tested on Linux, with vscodium, both unwrapped and with extensions.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 3c8fe4d569fa..edb37d2ddd32 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,11 +45,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.68.3";
-+  version = "2.68.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0f1iprj7v0b5wn9njj39dkl25g6filfs7i4ybk20jq821k1a7qg7";
-+    sha256 = "sha256-Yv0GHQinVJJhfmJac+LAXiWfgxrLuOH4ucgfI/eZOjs=";
-   };
- 
-   patches = optionals stdenv.isDarwin [
+GitHub: https://github.com/NixOS/nixpkgs/pull/136580
+base-commit: c9b7098690cb4959031822312ae4d200ab83c2c3
