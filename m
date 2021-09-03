@@ -1,38 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/34] scikit-learn: move gfortran to nativeBuildInputs
-Date: Fri, 03 Sep 2021 11:35:35 +0000
-Message-ID: <136571.patch.76f9e8dc07f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/34] misc: move gfortran to nativeBuildInputs
+Date: Fri, 03 Sep 2021 11:35:36 +0000
+Message-ID: <136571.patch.550ffc451381@nixpkgs.nixlore.dev>
 In-Reply-To: <136571@nixpkgs.nixlore.dev>
 References: <136571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/76f9e8dc07f6301ddd80bc1890c6bedc25169165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/550ffc4513814e0eb4e6d7ad6601b586309a276b
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scikit-learn/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/hdf5/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
-index 6f4ad1d2bd15..e7ac79b42837 100644
---- a/pkgs/development/python-modules/scikit-learn/default.nix
-+++ b/pkgs/development/python-modules/scikit-learn/default.nix
-@@ -38,7 +38,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index 248351272d89..c5485a5b3fb1 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -34,10 +34,10 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [
-     pillow
--    gfortran
-     glibcLocales
-   ] ++ lib.optionals stdenv.cc.isClang [
-     llvmPackages.openmp
-@@ -46,6 +45,7 @@ buildPythonPackage rec {
+   outputs = [ "out" "dev" ];
  
-   nativeBuildInputs = [
-     cython
-+    gfortran
-   ];
+-  nativeBuildInputs = [ removeReferencesTo ];
++  nativeBuildInputs = [ removeReferencesTo ]
++    ++ optional (gfortran != null) gfortran;
  
-   propagatedBuildInputs = [
+   buildInputs = []
+-    ++ optional (gfortran != null) gfortran
+     ++ optional (szip != null) szip
+     ++ optional javaSupport jdk;
+ 
