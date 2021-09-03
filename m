@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode,vscodium: fix moving files to the trash
-Date: Fri, 03 Sep 2021 16:15:08 +0000
-Message-ID: <136580.c912655463@nixpkgs.nixlore.dev>
-In-Reply-To: <136580@nixpkgs.nixlore.dev>
-References: <136580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkmate: init at 0.4.1
+Date: Fri, 03 Sep 2021 16:18:31 +0000
+Message-ID: <136607.c912657456@nixpkgs.nixlore.dev>
+In-Reply-To: <136607@nixpkgs.nixlore.dev>
+References: <136607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136580#issuecomment-912655463
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136607#issuecomment-912657456
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Result of `nixpkgs-review pr 136607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- checkmate
