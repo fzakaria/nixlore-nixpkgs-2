@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyeffects: 6.0.3 -> 6.1.0
-Date: Fri, 03 Sep 2021 15:27:44 +0000
-Message-ID: <136477.c912621897@nixpkgs.nixlore.dev>
-In-Reply-To: <136477@nixpkgs.nixlore.dev>
-References: <136477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meilisearch: 0.9.0 -> 0.21.1
+Date: Fri, 03 Sep 2021 16:34:50 +0000
+Message-ID: <136353.c912666858@nixpkgs.nixlore.dev>
+In-Reply-To: <136353@nixpkgs.nixlore.dev>
+References: <136353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136477#issuecomment-912621897
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136353#issuecomment-912666858
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/ade64c6db4a221d9c44e49c850e9837a6a42179d/pkgs/applications/audio/easyeffects/default.nix#L82
-
-Changes in OP.
+Thank you everyone involved with this PR (and of course, @happysalada)! I sadly don't have much time for Nixpkgs maintenance these days, but seeing packages I added back in the day still being updated pleases me to no end. Please excuse my ramblings 😅
