@@ -1,38 +1,66 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] symlinkJoin: use mkDerivation instead of runCommand
-Date: Fri, 03 Sep 2021 14:46:27 +0000
-Message-ID: <136597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] symlinkJoin: use mkDerivation instead of runCommand
+Date: Fri, 03 Sep 2021 14:46:28 +0000
+Message-ID: <136597.patch.dcfd5b5523ff@nixpkgs.nixlore.dev>
+In-Reply-To: <136597@nixpkgs.nixlore.dev>
+References: <136597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136597/commits/dcfd5b5523ff97d5e33ce268ce5e80f1805a00d3
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
-
-###### Motivation for this change
-Some things like pname are not propagated to the derivation name and name is required. This breaks with that semantics of generating name from pname and version.
-
-###### Things done
-Using `stdenvNoCC.mkDerivation` instead of `runCommand` in the implementation of `symlinkJoin`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136597
-base-commit: c9b7098690cb4959031822312ae4d200ab83c2c3
+ pkgs/build-support/trivial-builders.nix | 30 ++++++++++++-------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index f06d2136b8c6..c0a7b3c677e5 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -313,27 +313,27 @@ rec {
+    * as a easy way to build multiple derivations at once.
+    */
+   symlinkJoin =
+-    args_@{ name
+-         , paths
++    args_@{ paths
+          , preferLocalBuild ? true
+          , allowSubstitutes ? false
+          , postBuild ? ""
+          , ...
+          }:
+     let
+-      args = removeAttrs args_ [ "name" "postBuild" ]
+-        // {
+-          inherit preferLocalBuild allowSubstitutes;
+-          passAsFile = [ "paths" ];
+-        }; # pass the defaults
+-    in runCommand name args
+-      ''
+-        mkdir -p $out
+-        for i in $(cat $pathsPath); do
+-          ${lndir}/bin/lndir -silent $i $out
+-        done
+-        ${postBuild}
+-      '';
++      defaultAttr = {
++        inherit preferLocalBuild allowSubstitutes;
++        dontUnpack = true;
++        passAsFile = [ "paths" ];
++        installPhase = ''
++          mkdir -p $out
++          for i in $(cat $pathsPath); do
++            ${lndir}/bin/lndir -silent $i $out
++          done
++          ${postBuild}
++        '';
++      }; # pass the defaults
++      args = (removeAttrs args_ [ "postBuild" ]) // defaultAttr;
++    in stdenvNoCC.mkDerivation args;
+ 
+   /*
+    * Quickly create a set of symlinks to derivations.
