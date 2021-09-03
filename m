@@ -1,15 +1,27 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] systemd v249
-Date: Fri, 03 Sep 2021 15:32:14 +0000
-Message-ID: <131618.c912624778@nixpkgs.nixlore.dev>
-In-Reply-To: <131618@nixpkgs.nixlore.dev>
-References: <131618@nixpkgs.nixlore.dev>
+Date: Fri, 03 Sep 2021 15:39:23 +0000
+Message-ID: <131618.rc701992915@nixpkgs.nixlore.dev>
+In-Reply-To: <131618.rc698779778@nixpkgs.nixlore.dev>
+References: <131618@nixpkgs.nixlore.dev> <131618.rc698779778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#issuecomment-912624778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#discussion_r701992915
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli please dont  just push into this branch... This leads to yet more rebuilds while trying to test this. I've been trying to figure out why the branch didn't match what hydra is building... Thanks!
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -152,18 +161,26 @@ stdenv.mkDerivation {
+> [...]
+> +    ./0022-core-Handle-lookup-paths-being-symlinks.patch
+> +
+> +    # The way files are being tested for being executable changed in v248/v249
+> +    # which caused our confinement setup to fail as we do not mount /proc by
+> +    # default.
+> +    # The issue has been reported upstream and this patch carries the upstream
+> +    # fix for the same. Upstream now has a test for this scenario.
+> +    # https://github.com/systemd/systemd/issues/20514
+
+You can read the backlog on that in the matrix channel.
