@@ -1,39 +1,34 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/34] openmpi: move gfortran to nativeBuildInputs
-Date: Fri, 03 Sep 2021 11:35:20 +0000
-Message-ID: <136571.patch.552309eb6cce@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/34] applgrid: move gfortran to nativeBuildInputs
+Date: Fri, 03 Sep 2021 11:35:21 +0000
+Message-ID: <136571.patch.d6af4e1b3f0b@nixpkgs.nixlore.dev>
 In-Reply-To: <136571@nixpkgs.nixlore.dev>
 References: <136571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/552309eb6cce77cfc4ec436957b8da13fc6cd1b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136571/commits/d6af4e1b3f0bcd545b5c67fa64b2acc2fe028e8e
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openmpi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/physics/applgrid/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index 35708c0ac016..d3323b1fa9e0 100644
---- a/pkgs/development/libraries/openmpi/default.nix
-+++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -46,14 +46,14 @@ in stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/development/libraries/physics/applgrid/default.nix b/pkgs/development/libraries/physics/applgrid/default.nix
+index 65aa7b8b4703..3ed2f24f45f9 100644
+--- a/pkgs/development/libraries/physics/applgrid/default.nix
++++ b/pkgs/development/libraries/physics/applgrid/default.nix
+@@ -9,8 +9,10 @@ stdenv.mkDerivation rec {
+     sha256 = "1yw9wrk3vjv84kd3j4s1scfhinirknwk6xq0hvj7x2srx3h93q9p";
+   };
  
-   buildInputs = [ zlib ]
--    ++ lib.optionals fortranSupport [ gfortran ]
-     ++ lib.optionals stdenv.isLinux [ libnl numactl pmix ucx ]
-     ++ lib.optionals cudaSupport [ cudatoolkit ]
-     ++ [ libevent hwloc ]
-     ++ lib.optional (stdenv.isLinux || stdenv.isFreeBSD) rdma-core
-     ++ lib.optional fabricSupport [ libpsm2 libfabric ];
++  nativeBuildInputs = [ gfortran ];
++
+   # For some reason zlib was only needed after bump to gfortran8
+-  buildInputs = [ gfortran hoppet lhapdf root5 zlib ];
++  buildInputs = [ hoppet lhapdf root5 zlib ];
  
--  nativeBuildInputs = [ perl ];
-+  nativeBuildInputs = [ perl ]
-+    ++ lib.optionals fortranSupport [ gfortran ];
- 
-   configureFlags = lib.optional (!cudaSupport) "--disable-mca-dso"
-     ++ lib.optional (!fortranSupport) "--disable-mpi-fortran"
+   patches = [
+     ./bad_code.patch
