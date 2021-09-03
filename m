@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-todo: 40.0 -> 40.1
-Date: Thu, 02 Sep 2021 23:28:39 +0000
-Message-ID: <127223.c912128865@nixpkgs.nixlore.dev>
-In-Reply-To: <127223@nixpkgs.nixlore.dev>
-References: <127223@nixpkgs.nixlore.dev>
+Subject: Re: Installing any gcc version also installs version 10 and defaults to the latter
+Date: Fri, 03 Sep 2021 02:05:47 +0000
+Message-ID: <127249.c912195730@nixpkgs.nixlore.dev>
+In-Reply-To: <127249@nixpkgs.nixlore.dev>
+References: <127249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127223#issuecomment-912128865
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127249#issuecomment-912195730
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the source code, the fix should not be that hard https://github.com/NixOS/nixpkgs/pull/136519#issuecomment-912128166
+Not helpful if you need to use `nix-shell -p`, but if you're okay with creating a .nix file, you could use `stdenvNoCC.mkDerivation`.
