@@ -1,17 +1,15 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird cannot install any extension
-Date: Thu, 02 Sep 2021 15:50:40 +0000
-Message-ID: <134433.c911827471@nixpkgs.nixlore.dev>
-In-Reply-To: <134433@nixpkgs.nixlore.dev>
-References: <134433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 1.6.9 -> 1.8.7
+Date: Fri, 03 Sep 2021 07:48:27 +0000
+Message-ID: <134460.c912332994@nixpkgs.nixlore.dev>
+In-Reply-To: <134460@nixpkgs.nixlore.dev>
+References: <134460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134433#issuecomment-911827471
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134460#issuecomment-912332994
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the upstream bug report: https://bugzilla.mozilla.org/show_bug.cgi?id=1727113
-
-In the mean time, distribution build changes are the only way to fix this.
+Successfully created backport PR #136554 for `release-21.05`.
