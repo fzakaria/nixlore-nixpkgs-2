@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.cucumber-tag-expressions: 3.0.1 -> 4.0.0
-Date: Fri, 03 Sep 2021 00:36:34 +0000
-Message-ID: <136528.patch.92f0e63a8f0b@nixpkgs.nixlore.dev>
-In-Reply-To: <136528@nixpkgs.nixlore.dev>
-References: <136528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] papirus-icon-theme: 20210802 -> 20210901
+Date: Fri, 03 Sep 2021 00:38:21 +0000
+Message-ID: <136529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136528/commits/92f0e63a8f0b8920f65ad89f9949f64aca340608
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136529
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cucumber-tag-expressions/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/cucumber-tag-expressions/default.nix b/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
-index d90e53ac3657..6a2d1b1d31e6 100644
---- a/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
-+++ b/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "cucumber-tag-expressions";
--  version = "3.0.1";
-+  version = "4.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "71823468f567726332b87f40530b27fc83b35daea6514f5cbb03f0533d96e5be";
-+    sha256 = "83ce5fa87d1b37a690106aedf58a12d0d16758f38f73336f2c703e2bfe01d7db";
-   };
- 
-   checkInputs = [ pytest pytest-html ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136529
+base-commit: 70988a3f6d7143c04c7480b2c4cb8e3a117da15c
