@@ -1,27 +1,30 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] switch-to-configuration: move all code to main function
-Date: Fri, 03 Sep 2021 09:42:47 +0000
-Message-ID: <136478.rc701754799@nixpkgs.nixlore.dev>
-In-Reply-To: <136478.rc701266991@nixpkgs.nixlore.dev>
-References: <136478@nixpkgs.nixlore.dev> <136478.rc701266991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libspng: init at 0.7.0-rc3
+Date: Fri, 03 Sep 2021 09:43:34 +0000
+Message-ID: <136274.rc701755325@nixpkgs.nixlore.dev>
+In-Reply-To: <136274.patch.98c880547029@nixpkgs.nixlore.dev>
+References: <136274@nixpkgs.nixlore.dev> <136274.patch.98c880547029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136478#discussion_r701754799
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136274#discussion_r701755325
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-> @@ -124,10 +64,41 @@ sub boolIsTrue {
+> diff --git a/pkgs/development/libraries/libspng/default.nix b/pkgs/development/libraries/libspng/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +        or die "Unable to escape $path!\n";
-> +    my $escaped = join "", <$cmd>;
-> +    chomp $escaped;
-> +    close $cmd or die;
-> +    return $escaped;
-> +}
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0n91mr06sr34cqq91738251iaw21h5c4jgjpn0kqfx69ywxcl9fj";
+> +  };
 > +
-> +sub unique {
+> +  buildInputs = [ zlib ];
+> +  nativeBuildInputs = [ ninja meson ];
+> +
 
-Yeah you're right - and out of scope of this PR.
+I think you need different build steps here https://libspng.org/docs/build/
+The default build step is running `make`. You'll probably need to include your custom buildPhase
+
+When you build it, can you ls into ./result and give the content of the output ? just to make sure it build correctly.
