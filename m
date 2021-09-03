@@ -1,24 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.mwparserfromhell: 0.6.2 -> 0.6.3
-Date: Fri, 03 Sep 2021 21:28:56 +0000
-Message-ID: <136548.r746477396@nixpkgs.nixlore.dev>
-In-Reply-To: <136548@nixpkgs.nixlore.dev>
-References: <136548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.cucumber-tag-expressions: 3.0.1 -> 4.0.0
+Date: Fri, 03 Sep 2021 21:29:08 +0000
+Message-ID: <136528.r746477477@nixpkgs.nixlore.dev>
+In-Reply-To: <136528@nixpkgs.nixlore.dev>
+References: <136528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136548#pullrequestreview-746477396
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136528#pullrequestreview-746477477
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
-Result of nixpkgs-review pr 136548 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.mwparserfromhell
-- python39Packages.mwparserfromhell
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
