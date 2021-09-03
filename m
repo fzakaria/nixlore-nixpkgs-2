@@ -1,15 +1,21 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode,vscodium: fix moving files to the trash
-Date: Fri, 03 Sep 2021 15:33:46 +0000
-Message-ID: <136580.c912625739@nixpkgs.nixlore.dev>
-In-Reply-To: <136580@nixpkgs.nixlore.dev>
-References: <136580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symlinkJoin: use mkDerivation instead of runCommand
+Date: Fri, 03 Sep 2021 15:34:21 +0000
+Message-ID: <136597.c912626119@nixpkgs.nixlore.dev>
+In-Reply-To: <136597@nixpkgs.nixlore.dev>
+References: <136597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136580#issuecomment-912625739
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136597#issuecomment-912626119
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(and the commits should be squashed)
+> Wouldn't the correct solution here be to patch `runCommand` to support `pname`/`version`?
+
+Maybe.
+
+But bypass `runCommand` using `stdenvNoCC.mkDerivation` to build this seems more efficient.
+
+Both ways have so much things that can break xD
