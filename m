@@ -1,15 +1,15 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_056/100]_Merge_pull_request_#134072_from_risicle/ris-ope?= =?utf-8?q?nvswitch-CVE-2021-3698=E2=80=A6?=
-Date: Sat, 04 Sep 2021 14:20:50 +0000
-Message-ID: <136691.patch.ae2717f11ba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] Merge release-21.05 into staging-next-21.05
+Date: Sat, 04 Sep 2021 14:20:51 +0000
+Message-ID: <136691.patch.f90cf6b7f802@nixpkgs.nixlore.dev>
 In-Reply-To: <136691@nixpkgs.nixlore.dev>
 References: <136691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136691/commits/ae2717f11ba3d612d659336746c1170e0fad53e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136691/commits/f90cf6b7f802fb217e1f69d3797ea8fe739e85b2
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ae2717f11ba3d612d659336746c1170e0fad53e6 is a merge and has no patch of its own.]
+[nixlore: commit f90cf6b7f802fb217e1f69d3797ea8fe739e85b2 is a merge and has no patch of its own.]
