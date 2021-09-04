@@ -1,15 +1,17 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] strace: 5.13 -> 5.14
-Date: Sat, 04 Sep 2021 12:54:49 +0000
-Message-ID: <136466.merged.1630760089@nixpkgs.nixlore.dev>
-In-Reply-To: <136466@nixpkgs.nixlore.dev>
-References: <136466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "zfsUnstable: 2.1.0 -> unstable-2021-08-30"
+Date: Sat, 04 Sep 2021 12:58:02 +0000
+Message-ID: <136340.r746568398@nixpkgs.nixlore.dev>
+In-Reply-To: <136340@nixpkgs.nixlore.dev>
+References: <136340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136340#pullrequestreview-746568398
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as f76e9fe351fb2e94a93024f36633895e1a937066.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
