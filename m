@@ -1,12 +1,12 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] vimPlugins: add neoclide/jsonc.vim
-Date: Sat, 04 Sep 2021 12:17:21 +0000
-Message-ID: <136683.patch.0efb0a67f869@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] vimPlugins: add RobertAudi/securemodelines
+Date: Sat, 04 Sep 2021 12:17:22 +0000
+Message-ID: <136683.patch.61f72ef0294d@nixpkgs.nixlore.dev>
 In-Reply-To: <136683@nixpkgs.nixlore.dev>
 References: <136683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136683/commits/0efb0a67f869650673477045e85dc5b3d6447ccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136683/commits/61f72ef0294d347b6e62663d0dca77e2078b3114
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 099120ad1745..13cbb37e159c 100644
+index 13cbb37e159c..3547f05e85b3 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2566,6 +2566,18 @@ final: prev:
-     meta.homepage = "https://github.com/vito-c/jq.vim/";
+@@ -4883,6 +4883,18 @@ final: prev:
+     meta.homepage = "https://github.com/Xuyuanp/scrollbar.nvim/";
    };
  
-+  jsonc-vim = buildVimPluginFrom2Nix {
-+    pname = "jsonc.vim";
-+    version = "2020-11-24";
++  securemodelines = buildVimPluginFrom2Nix {
++    pname = "securemodelines";
++    version = "2019-02-09";
 +    src = fetchFromGitHub {
-+      owner = "neoclide";
-+      repo = "jsonc.vim";
-+      rev = "63ffa5199a0e64d5ce0515256407f32dfbd67fc3";
-+      sha256 = "047c2sc8q49axhi9416lzzpv5ykczc63dqd4xy56rfcfrvsi199j";
++      owner = "RobertAudi";
++      repo = "securemodelines";
++      rev = "657ebcb88be5e09b715cac903a874046bdd7fc4e";
++      sha256 = "0cqf2vakfhfb3wjmz5kz9kync252sffx3rvlnb8vbfs1p6l19vhs";
 +    };
-+    meta.homepage = "https://github.com/neoclide/jsonc.vim/";
++    meta.homepage = "https://github.com/RobertAudi/securemodelines/";
 +  };
 +
-   julia-vim = buildVimPluginFrom2Nix {
-     pname = "julia-vim";
-     version = "2021-08-04";
+   self = buildVimPluginFrom2Nix {
+     pname = "self";
+     version = "2014-05-28";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 015c76e8fe2e..2c55c03e7ba8 100644
+index 2c55c03e7ba8..1dbf578f8734 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -484,6 +484,7 @@ neoclide/coc-neco
- neoclide/coc.nvim@release
- neoclide/denite-extra
- neoclide/denite-git
-+neoclide/jsonc.vim
- neoclide/vim-easygit
- neomake/neomake
- neovim/nvim-lspconfig
+@@ -605,6 +605,7 @@ rktjmp/fwatch.nvim@main
+ rktjmp/lush.nvim@main
+ rmagatti/auto-session@main
+ rmagatti/goto-preview@main
++RobertAudi/securemodelines
+ rodjek/vim-puppet
+ romainl/vim-cool
+ romainl/vim-qf
