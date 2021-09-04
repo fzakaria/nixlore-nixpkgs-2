@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbsd: Split out path merging from bsd setup hook
-Date: Wed, 01 Sep 2021 15:21:03 +0000
-Message-ID: <129971.merged.1630509663@nixpkgs.nixlore.dev>
-In-Reply-To: <129971@nixpkgs.nixlore.dev>
-References: <129971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: 2.3.56.5 -> 2.3.56.8
+Date: Sat, 04 Sep 2021 21:13:09 +0000
+Message-ID: <130028.c913041920@nixpkgs.nixlore.dev>
+In-Reply-To: <130028@nixpkgs.nixlore.dev>
+References: <130028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129971
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130028#issuecomment-913041920
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ba1dbe0173f1b1cc560f6c2f7cf88f31dab3356f.
+Alright, I've decided *not* to add debug symbols. I would guess that intersection of [ superslicer user, nix user, does not ignore bugs, can't rebuild with symbols ] is uninhibited)
