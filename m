@@ -1,15 +1,15 @@
-From: "zoenglinghou" <zoenglinghou@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom screen sharing on Gnome wayland
-Date: Fri, 03 Sep 2021 10:34:30 +0000
-Message-ID: <107233.c912438472@nixpkgs.nixlore.dev>
-In-Reply-To: <107233@nixpkgs.nixlore.dev>
-References: <107233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] kernel/manual-config: prevent chmod errors when there is no arch specific Makefile
+Date: Sat, 04 Sep 2021 11:57:26 +0000
+Message-ID: <107525.c912961733@nixpkgs.nixlore.dev>
+In-Reply-To: <107525@nixpkgs.nixlore.dev>
+References: <107525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-912438472
-X-GitHub-Login: zoenglinghou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107525#issuecomment-912961733
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I stumble across this github issue... I do not really use Wayland (yet) or NixOS, but maybe `bwrap` is your solution? https://aur.archlinux.org/packages/wechat-uos/
+cc @SuperSandro2000  (needs merger)
