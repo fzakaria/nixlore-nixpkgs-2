@@ -1,36 +1,72 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shen-sbcl: rewrite
-Date: Sat, 04 Sep 2021 07:00:34 +0000
-Message-ID: <136660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shen-sbcl: rewrite
+Date: Sat, 04 Sep 2021 07:00:35 +0000
+Message-ID: <136660.patch.4f7808842d19@nixpkgs.nixlore.dev>
+In-Reply-To: <136660@nixpkgs.nixlore.dev>
+References: <136660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136660/commits/4f7808842d194477d865393c705970a3bf4279f5
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Move sbcl to nativeBuildInputs and separate the check phase correctly.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136660
-base-commit: d431839ab4494499714f2b6f001413fe380607eb
+ .../interpreters/shen-sbcl/default.nix        | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/interpreters/shen-sbcl/default.nix b/pkgs/development/interpreters/shen-sbcl/default.nix
+index f93e0ae5d958..194c67eba98f 100644
+--- a/pkgs/development/interpreters/shen-sbcl/default.nix
++++ b/pkgs/development/interpreters/shen-sbcl/default.nix
+@@ -1,30 +1,39 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchurl
+ , shen-sources
+ , sbcl
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "shen-sbcl-${version}";
++  pname = "shen-sbcl";
+   version = "3.0.3";
++
+   src = fetchurl {
+     url = "https://github.com/Shen-Language/shen-cl/releases/download/v${version}/shen-cl-v${version}-sources.tar.gz";
+     sha256 = "0mc10jlrxqi337m6ngwbr547zi4qgk69g1flz5dsddjy5x41j0yz";
+   };
+-  buildInputs = [
+-    sbcl shen-sources
+-  ];
+-  buildPhase = ''
++
++  nativeBuildInputs = [ sbcl ];
++
++  preBuild = ''
+     ln -s ${shen-sources} kernel
+-    make sbcl
+   '';
++
++  buildFlags = [ "build-sbcl" ];
++
++  checkTarget = "test-sbcl";
++
++  doCheck = true;
++
+   installPhase = ''
+-    mkdir -p $out
+     install -m755 -D bin/sbcl/shen $out/bin/shen-sbcl
+   '';
++
+   meta = with lib; {
+-    homepage = https://shenlanguage.org;
++    homepage = "https://shenlanguage.org";
+     description = "Port of Shen running on Steel Bank Common Lisp";
++    changelog = "https://github.com/Shen-Language/shen-cl/raw/v${version}/CHANGELOG.md";
+     platforms = sbcl.meta.platforms;
+     maintainers = with maintainers; [ bsima ];
+     license = licenses.bsd3;
