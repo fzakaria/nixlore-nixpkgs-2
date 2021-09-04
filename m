@@ -1,59 +1,68 @@
 From: "embr" <git@liclac.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/mastodon: Fix sidekiq's DB_POOL, add configurable concurrency
-Date: Sat, 04 Sep 2021 09:16:40 +0000
-Message-ID: <136668.patch.e8fd7792d1ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mastodon: Add configurable web- and streaming concurrency
+Date: Sat, 04 Sep 2021 09:16:41 +0000
+Message-ID: <136668.patch.0d719125baee@nixpkgs.nixlore.dev>
 In-Reply-To: <136668@nixpkgs.nixlore.dev>
 References: <136668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136668/commits/e8fd7792d1eeb4ea4943cc34525da1159ab50bc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136668/commits/0d719125baee88e2e8d29e6bb2ff3100ba1b2da0
 X-GitHub-Login: liclac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `services.mastodon` module currently hardcodes sidekiq's concurrency
-to 25, but doesn't set a DB pool size, which defaults to 5 or the number
-of configured web threads.
-
-(This behaviour is very strange, and arguably a mastodon bug.)
-
-This also makes sidekiq's concurrency configurable, because 25 is a tad
-high for the hardware I'm running it on.
+Might as well do this while I'm at it.
 ---
- nixos/modules/services/web-apps/mastodon.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/mastodon.nix | 25 ++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
 diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 5e24bd06ffdb..e3bc70791cfb 100644
+index e3bc70791cfb..5bda7d5a5dd2 100644
 --- a/nixos/modules/services/web-apps/mastodon.nix
 +++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -154,10 +154,15 @@ in {
-       };
+@@ -9,6 +9,13 @@ let
+     RAILS_ENV = "production";
+     NODE_ENV = "production";
  
-       sidekiqPort = lib.mkOption {
--        description = "TCP port used by the mastodon-sidekiq service";
-+        description = "TCP port used by the mastodon-sidekiq service.";
++    # mastodon-web concurrency.
++    WEB_CONCURRENCY = toString cfg.webProcesses;
++    MAX_THREADS = toString cfg.webThreads;
++
++    # mastodon-streaming concurrency.
++    STREAMING_CLUSTER_NUM = toString cfg.streamingProcesses;
++
+     DB_USER = cfg.database.user;
+ 
+     REDIS_HOST = cfg.redis.host;
+@@ -146,12 +153,30 @@ in {
          type = lib.types.port;
-         default = 55002;
+         default = 55000;
        };
-+      sidekiqThreads = lib.mkOption {
-+        description = "Worker threads used by the mastodon-sidekiq service.";
-+        type = lib.types.int;
-+        default = 25;
++      streamingProcesses = lib.mkOption {
++        description = ''
++          Processes used by the mastodon-streaming service.
++          Defaults to the number of CPU cores minus one.
++        '';
++        type = lib.types.nullOr lib.types.int;
++        default = null;
 +      };
  
-       vapidPublicKeyFile = lib.mkOption {
-         description = ''
-@@ -524,9 +529,10 @@ in {
-       wantedBy = [ "multi-user.target" ];
-       environment = env // {
-         PORT = toString(cfg.sidekiqPort);
-+        DB_POOL = toString cfg.sidekiqThreads;
+       webPort = lib.mkOption {
+         description = "TCP port used by the mastodon-web service.";
+         type = lib.types.port;
+         default = 55001;
        };
-       serviceConfig = {
--        ExecStart = "${cfg.package}/bin/sidekiq -c 25 -r ${cfg.package}";
-+        ExecStart = "${cfg.package}/bin/sidekiq -c ${toString cfg.sidekiqThreads} -r ${cfg.package}";
-         Restart = "always";
-         RestartSec = 20;
-         EnvironmentFile = "/var/lib/mastodon/.secrets_env";
++      webProcesses = lib.mkOption {
++        description = "Processes used by the mastodon-web service.";
++        type = lib.types.int;
++        default = 2;
++      };
++      webThreads = lib.mkOption {
++        description = "Threads per process used by the mastodon-web service.";
++        type = lib.types.int;
++        default = 5;
++      };
+ 
+       sidekiqPort = lib.mkOption {
+         description = "TCP port used by the mastodon-sidekiq service.";
