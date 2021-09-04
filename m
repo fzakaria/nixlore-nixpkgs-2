@@ -1,41 +1,39 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] linux: 4.19.204 -> 4.19.205
-Date: Sat, 04 Sep 2021 14:21:23 +0000
-Message-ID: <136691.patch.c180aa5608cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] linux: 4.4.281 -> 4.4.282
+Date: Sat, 04 Sep 2021 14:21:24 +0000
+Message-ID: <136691.patch.9f131e8464f2@nixpkgs.nixlore.dev>
 In-Reply-To: <136691@nixpkgs.nixlore.dev>
 References: <136691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136691/commits/c180aa5608cb9c3ecbb190f1f1113e271c0c09ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136691/commits/9f131e8464f25bb7e453fa8396bd47372fe383c1
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 88be0cc40c26eb5152443d0d3f542a1c5aea8954)
+(cherry picked from commit 083c38da7abd7956a3ed47df3b0b2da75d124c0f)
 ---
- pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-index 62de063c29da..14712c47e836 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-@@ -3,7 +3,7 @@
- with lib;
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+index 146ff42c060e..eafef9a75564 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+@@ -1,13 +1,13 @@
+ { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
  
  buildLinux (args // rec {
--  version = "4.19.204";
-+  version = "4.19.205";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,7 +13,7 @@ buildLinux (args // rec {
+-  version = "4.4.281";
++  version = "4.4.282";
+   extraMeta.branch = "4.4";
+   extraMeta.broken = stdenv.isAarch64;
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1rcx99sz4fgr2d138i92dw2vfplnqgys58hxywgmjb56c83l3qy4";
-+    sha256 = "1ii9l44d6jxhyd5qkc5h83ixailma9v7hyl60wi3rskkafqnwv2m";
+-    sha256 = "12grr2vc2mcvy7k8w1apqs9mhfg0lvz6mrpksym234m4n5yy48ng";
++    sha256 = "1rgxznjb6gsi64wk7x2rylyi64y2nx5yiah5gfm40c6l2f7lb9cc";
    };
  
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_19 ];
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_4 ];
