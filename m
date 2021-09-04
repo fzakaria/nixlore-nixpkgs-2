@@ -1,39 +1,34 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dav1d: 0.9.1 -> 0.9.2
-Date: Sat, 04 Sep 2021 09:32:48 +0000
-Message-ID: <136670.patch.d26a4f4fd3b4@nixpkgs.nixlore.dev>
-In-Reply-To: <136670@nixpkgs.nixlore.dev>
-References: <136670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intel-media-driver: 21.3.2 -> 21.3.3
+Date: Sat, 04 Sep 2021 09:33:04 +0000
+Message-ID: <136671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136670/commits/d26a4f4fd3b4059fffe3c48f8afd58e0bdb9083c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136671
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/dav1d/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/dav1d/default.nix b/pkgs/development/libraries/dav1d/default.nix
-index c85e14257885..b39e09236096 100644
---- a/pkgs/development/libraries/dav1d/default.nix
-+++ b/pkgs/development/libraries/dav1d/default.nix
-@@ -10,14 +10,14 @@ assert useVulkan -> withExamples;
- 
- stdenv.mkDerivation rec {
-   pname = "dav1d";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitLab {
-     domain = "code.videolan.org";
-     owner = "videolan";
-     repo = pname;
-     rev = version;
--    sha256 = "15ngaqyjbwkj0rd9mvxaqf3i9vzsnlrqgr50cnxxjqnpf7xdmslj";
-+    sha256 = "0bkps488h9s15ylvkm4fmfywgrpbw570glawpnv6khpq9n223dzl";
-   };
- 
-   nativeBuildInputs = [ meson ninja nasm pkg-config ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136671
+base-commit: 81ba8bbd675bc7bd296863a99185843b604e5335
