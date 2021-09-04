@@ -1,44 +1,27 @@
-From: "Riey" <creeper844@gmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kime: 2.5.3 -> 2.5.5
-Date: Sat, 04 Sep 2021 06:40:54 +0000
-Message-ID: <136657.patch.54f69db5d037@nixpkgs.nixlore.dev>
-In-Reply-To: <136657@nixpkgs.nixlore.dev>
-References: <136657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudatoolkit_11_{3,4}: init at 11.{3,4}.1
+Date: Sat, 04 Sep 2021 06:55:50 +0000
+Message-ID: <136655.rc702246986@nixpkgs.nixlore.dev>
+In-Reply-To: <136655.patch.0981d9473f64@nixpkgs.nixlore.dev>
+References: <136655@nixpkgs.nixlore.dev> <136655.patch.0981d9473f64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136657/commits/54f69db5d037984519b0d7ce88350a52a1d2c5b8
-X-GitHub-Login: Riey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655#discussion_r702246986
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/kime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
+> @@ -56,5 +57,19 @@ in rec {
+> [...]
+> +    gcc = gcc9;
+> +  };
+> +
+> +  cudatoolkit_11_4 = common {
+> +    version = "11.4.1";
+> +    url = "https://developer.download.nvidia.com/compute/cuda/11.4.1/local_installers/cuda_11.4.1_470.57.02_linux.run";
+> +    sha256 = "sha256:0180pb1zfajb9l6blr467xkx01yp3snfwm2xix8x52crf6d36v6x";
+> +    gcc = gcc11;
 
-diff --git a/pkgs/tools/inputmethods/kime/default.nix b/pkgs/tools/inputmethods/kime/default.nix
-index 8566143f6807..6cac37da7db2 100644
---- a/pkgs/tools/inputmethods/kime/default.nix
-+++ b/pkgs/tools/inputmethods/kime/default.nix
-@@ -16,18 +16,18 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "kime";
--  version = "2.5.3";
-+  version = "2.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "Riey";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1kjw22hy2x90dc7xfm252v1pdr9x13mpm92rcgfy8zbkiqq242bl";
-+    sha256 = "sha256-u2CmehJipXSH1dey5oIyQf8CsRveeae5cSjpY8vWYRs=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
--    sha256 = "05kb9vnifaw01qw5cmdh4wzcf50szb0y00085wx41m8h4f28hfbk";
-+    sha256 = "sha256-ROzEEfIPeWoWDi5McNwub5E/UCAeJpOx5nZS9r/q4K4=";
-   };
- 
-   # Replace autostart path
+When we're forced to use an older gcc for cuda, it can sometimes cause linking errors, because the cuda code and pure c++ code are using different versions of libstdc++. So maybe when possible we should use stdenv.cc here, instead of the newest available cc?
