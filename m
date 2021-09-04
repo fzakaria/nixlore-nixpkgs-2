@@ -1,49 +1,34 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.yamale: 3.0.4 -> 3.0.8
-Date: Sat, 04 Sep 2021 14:19:59 +0000
-Message-ID: <136691.patch.938357ce193c@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] linuxPackages_hardened: fix update.py
+Date: Sat, 04 Sep 2021 14:20:00 +0000
+Message-ID: <136691.patch.6c74fc118a43@nixpkgs.nixlore.dev>
 In-Reply-To: <136691@nixpkgs.nixlore.dev>
 References: <136691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136691/commits/938357ce193c6c4475b72dba7be3f4ef7c4d8ec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136691/commits/6c74fc118a43d3a48ac26a074f17a027ac3bcaa7
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 58078da425264785882e120edd5b28f6a9b92ea6)
----
- pkgs/development/python-modules/yamale/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+this is kind of hack, idk how this worked before, tbh
 
-diff --git a/pkgs/development/python-modules/yamale/default.nix b/pkgs/development/python-modules/yamale/default.nix
-index 9b2c7b116c6d..5d292644139f 100644
---- a/pkgs/development/python-modules/yamale/default.nix
-+++ b/pkgs/development/python-modules/yamale/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "yamale";
--  version = "3.0.4";
-+  version = "3.0.8";
- 
-   disabled = !isPy3k;
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "23andMe";
-     repo = pname;
-     rev = version;
--    sha256 = "1xjvah4r3gpwk4zxql3c9jpllb34k175fm6iq1zvsd2vv2fwf8s2";
-+    sha256 = "0bn0himn5fwndaxn205s55bdc4np7lhd940i0lkv0m7ybhbw7dap";
-   };
- 
-   propagatedBuildInputs = [
-@@ -28,6 +28,7 @@ buildPythonPackage rec {
-   checkInputs = [
-     pytest
-   ];
-+  pythonImportsCheck = [ "yamale" ];
- 
-   meta = with lib; {
-     description = "A schema and validator for YAML";
+(cherry picked from commit e82f9673c5ec76b71409b3ec7e5c99043df63976)
+---
+ pkgs/os-specific/linux/kernel/hardened/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
+index e96ac9ca8554..8ff65107926f 100755
+--- a/pkgs/os-specific/linux/kernel/hardened/update.py
++++ b/pkgs/os-specific/linux/kernel/hardened/update.py
+@@ -226,7 +226,7 @@ for release in repo.get_releases():
+     else:
+         # Fall back to the latest patch for this major kernel version,
+         # skipping patches for kernels newer than the packaged one.
+-        if kernel_version > packaged_kernel_version:
++        if '.'.join(str(x) for x in kernel_version) > '.'.join(str(x) for x in packaged_kernel_version):
+             continue
+         elif (
+             kernel_key not in releases or releases[kernel_key].version < version
