@@ -1,15 +1,15 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] Merge pull request #134062 from NixOS/backport-132984-to-release-21.05
-Date: Sat, 04 Sep 2021 14:22:24 +0000
-Message-ID: <136692.patch.f0a1234576b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] Merge pull request #134278 from NixOS/backport-133375-to-staging-21.05
+Date: Sat, 04 Sep 2021 14:22:25 +0000
+Message-ID: <136692.patch.d818c9fd75e5@nixpkgs.nixlore.dev>
 In-Reply-To: <136692@nixpkgs.nixlore.dev>
 References: <136692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/f0a1234576b905a5c7c6056d6e379dff805be2bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/d818c9fd75e5eb264b4135c6531d253cf3c7b9b5
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f0a1234576b905a5c7c6056d6e379dff805be2bf is a merge and has no patch of its own.]
+[nixlore: commit d818c9fd75e5eb264b4135c6531d253cf3c7b9b5 is a merge and has no patch of its own.]
