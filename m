@@ -1,74 +1,38 @@
-From: "Caleb Maclennan" <caleb@alerque.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_vcsh:_1.20170915_=E2=86=92_2.0.2?=
-Date: Sat, 04 Sep 2021 20:17:50 +0000
-Message-ID: <136720.patch.074ef76e99b3@nixpkgs.nixlore.dev>
-In-Reply-To: <136720@nixpkgs.nixlore.dev>
-References: <136720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xmrig: etc ability to add config.json through package overrides
+Date: Sat, 04 Sep 2021 20:32:34 +0000
+Message-ID: <136721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136720/commits/074ef76e99b3d54ef4804bbc1f37122721cd2b18
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136721
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Bobby Rong <rjl931189261@126.com>
----
- .../version-management/vcsh/default.nix       | 36 ++++++++++++-------
- 1 file changed, 24 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/vcsh/default.nix b/pkgs/applications/version-management/vcsh/default.nix
-index e272342fe95d..84716e760817 100644
---- a/pkgs/applications/version-management/vcsh/default.nix
-+++ b/pkgs/applications/version-management/vcsh/default.nix
-@@ -1,26 +1,38 @@
--{ lib, stdenv, fetchFromGitHub, which, git, ronn, perlPackages }:
-+{ lib, stdenv
-+, fetchurl
-+, makeWrapper
-+, pkg-config
-+, git
-+, perlPackages
-+}:
- 
--stdenv.mkDerivation {
--  version = "1.20170915";       # date of commit we're pulling
-+stdenv.mkDerivation rec {
-   pname = "vcsh";
-+  version = "2.0.2";
- 
--  src = fetchFromGitHub {
--    owner = "RichiH";
--    repo = "vcsh";
--    rev = "eadb8df6aa71a76e5be36492edcadb118bd862ac";
--    sha256 = "1wfzp8167lcq6akdpbi8fikjv0z3h1i5minh3423dljc04q0klm1";
-+  src = fetchurl {
-+    url = "https://github.com/RichiH/vcsh/releases/download/v${version}/${pname}-${version}.tar.xz";
-+    sha256 = "0qdd4f6rm5rhnym9f114pcj9vafhjjpg962c4g420rn78fxhpz1z";
-   };
- 
--  buildInputs = [ which git ronn ]
--    ++ (with perlPackages; [ perl ShellCommand TestMost TestDifferences TestDeep TestException TestWarn ]);
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
- 
--  installPhase = "make install PREFIX=$out";
-+  buildInputs = [ git ];
-+
-+  checkInputs = []
-+    ++ (with perlPackages; [ perl ShellCommand TestMost ]);
-+
-+  outputs = [ "out" "doc" "man" ];
- 
-   meta = with lib; {
-     description = "Version Control System for $HOME";
-     homepage = "https://github.com/RichiH/vcsh";
-+    changelog = "https://github.com/RichiH/vcsh/blob/v${version}/changelog";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ ttuegel ];
-+    maintainers = with maintainers; [ ttuegel alerque ];
-     platforms = platforms.unix;
-   };
- }
+By default xmrig looks for a config file in the nix-store. This change makes it possible to override configFile argument which will write the `config.json` file.
+
+I am still new to nix and nixpkgs and I do not know if this is the desired way to make this work, please let me know if should be done in some other way.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136721
+base-commit: b3c692172e5b5241b028a98e1977f9fb12eeaf42
