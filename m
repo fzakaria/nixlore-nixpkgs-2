@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.ledgerblue: 0.1.35 -> 0.1.37
-Date: Sat, 04 Sep 2021 08:28:38 +0000
-Message-ID: <136654.r746553169@nixpkgs.nixlore.dev>
-In-Reply-To: <136654@nixpkgs.nixlore.dev>
-References: <136654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.eth-hash: 0.3.1 -> 0.3.2
+Date: Sat, 04 Sep 2021 08:28:45 +0000
+Message-ID: <136653.r746553173@nixpkgs.nixlore.dev>
+In-Reply-To: <136653@nixpkgs.nixlore.dev>
+References: <136653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136654#pullrequestreview-746553169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136653#pullrequestreview-746553173
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,26 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 136654 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+Result of nixpkgs-review pr 136653 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  19 packages built:
 
-- ledger_agent (python39Packages.ledger_agent)
-- python38Packages.ledger_agent
-- python38Packages.ledgerblue
-- python39Packages.ledgerblue
+- electron-cash
+- electrum
+- electrum-ltc
+- keepkey_agent (python39Packages.keepkey_agent)
+- python38Packages.eth-hash
+- python38Packages.eth-utils
+- python38Packages.keepkey
+- python38Packages.keepkey_agent
+- python38Packages.manticore
+- python38Packages.rlp
+- python38Packages.trezor
+- python38Packages.trezor_agent
+- python39Packages.eth-hash
+- python39Packages.eth-utils
+- python39Packages.keepkey
+- python39Packages.manticore
+- python39Packages.rlp
+- trezorctl (python39Packages.trezor)
+- trezor_agent (python39Packages.trezor_agent)
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
