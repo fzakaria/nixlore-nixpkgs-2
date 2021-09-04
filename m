@@ -1,19 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: support darwin
-Date: Sat, 04 Sep 2021 17:49:55 +0000
-Message-ID: <136711.c913012976@nixpkgs.nixlore.dev>
-In-Reply-To: <136711@nixpkgs.nixlore.dev>
-References: <136711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.setuptools-scm: 6.0.1 -> 6.3.1, enable tests
+Date: Sat, 04 Sep 2021 17:55:43 +0000
+Message-ID: <136644.rc702311267@nixpkgs.nixlore.dev>
+In-Reply-To: <136644.rc702307714@nixpkgs.nixlore.dev>
+References: <136644@nixpkgs.nixlore.dev> <136644.rc702307714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136711#issuecomment-913012976
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136644#discussion_r702311267
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136711` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/setuptools-scm/tests.nix b/pkgs/development/python-modules/setuptools-scm/tests.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +, pytestCheckHook
+> +, git
+> +, mercurial
+> +, pip
+> +, virtualenv
+> +}:
+> +
+> +buildPythonPackage rec {
 
-  1 package built:
-
-- grafana
+We are actually testing the package passed into `checkInputs` here, so patches will get reflected. This is because the source is not part of the PYTHONPATH.
