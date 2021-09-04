@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inconsolata: revert to working unstable version
-Date: Sat, 04 Sep 2021 01:14:16 +0000
-Message-ID: <136647.c912882534@nixpkgs.nixlore.dev>
-In-Reply-To: <136647@nixpkgs.nixlore.dev>
-References: <136647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: disabale parallel checking
+Date: Sat, 04 Sep 2021 01:51:11 +0000
+Message-ID: <136645.merged.1630720271@nixpkgs.nixlore.dev>
+In-Reply-To: <136645@nixpkgs.nixlore.dev>
+References: <136645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136647#issuecomment-912882534
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136645
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-fix-broken-inconsolata-font-in-urxvt-on-21-05/13437/6
+Merged into staging-next as d9087aab1b2192edd7e6fc20dfed124fb1e87d50.
