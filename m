@@ -1,12 +1,12 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] vimPlugins: add vim-python/python-syntax
-Date: Sat, 04 Sep 2021 12:17:23 +0000
-Message-ID: <136683.patch.f7ebeacf4ab0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] vim-plugins: add wincent/terminus
+Date: Sat, 04 Sep 2021 12:17:24 +0000
+Message-ID: <136683.patch.d7b70ffc4d63@nixpkgs.nixlore.dev>
 In-Reply-To: <136683@nixpkgs.nixlore.dev>
 References: <136683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136683/commits/f7ebeacf4ab01477b94369685f3785fde983c2ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136683/commits/d7b70ffc4d636a7592efd2529f1e5d96f89eb9ea
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 3547f05e85b3..3c437f530979 100644
+index 3c437f530979..1674087457e0 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4583,6 +4583,18 @@ final: prev:
-     meta.homepage = "https://github.com/python-mode/python-mode/";
+@@ -5594,6 +5594,18 @@ final: prev:
+     meta.homepage = "https://github.com/jacoborus/tender.vim/";
    };
  
-+  python-syntax = buildVimPluginFrom2Nix {
-+    pname = "python-syntax";
-+    version = "2020-12-14";
++  terminus = buildVimPluginFrom2Nix {
++    pname = "terminus";
++    version = "2021-06-12";
 +    src = fetchFromGitHub {
-+      owner = "vim-python";
-+      repo = "python-syntax";
-+      rev = "2cc00ba72929ea5f9456a26782db57fb4cc56a65";
-+      sha256 = "1w4yd25rnbhsps81agvq0kr3vcbifrlpb7h4z0vcgsx1nvmxy205";
++      owner = "wincent";
++      repo = "terminus";
++      rev = "e8bc19c8156d955762c31d0964eeb7c84889f42e";
++      sha256 = "1w4wc6y72mk80ivv55hs8liwa8fnhkyvly8dnny1jhfzs3bbk8kg";
 +    };
-+    meta.homepage = "https://github.com/vim-python/python-syntax/";
++    meta.homepage = "https://github.com/wincent/terminus/";
 +  };
 +
-   QFEnter = buildVimPluginFrom2Nix {
-     pname = "QFEnter";
-     version = "2020-10-09";
+   termwrapper-nvim = buildVimPluginFrom2Nix {
+     pname = "termwrapper.nvim";
+     version = "2021-03-28";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 1dbf578f8734..c5f658edd70c 100644
+index c5f658edd70c..7fb9afd68d27 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -799,6 +799,7 @@ vim-erlang/vim-erlang-tags
- vim-pandoc/vim-pandoc
- vim-pandoc/vim-pandoc-after
- vim-pandoc/vim-pandoc-syntax
-+vim-python/python-syntax
- vim-ruby/vim-ruby
- vim-scripts/a.vim
- vim-scripts/align
+@@ -854,6 +854,7 @@ whonore/Coqtail
+ will133/vim-dirdiff
+ wincent/command-t
+ wincent/ferret
++wincent/terminus
+ windwp/nvim-autopairs
+ winston0410/cmd-parser.nvim
+ winston0410/range-highlight.nvim
