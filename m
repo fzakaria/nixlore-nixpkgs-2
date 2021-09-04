@@ -1,15 +1,37 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] Merge pull request #135595 from NixOS/backport-134671-to-release-21.05
-Date: Sat, 04 Sep 2021 14:22:43 +0000
-Message-ID: <136692.patch.bc1a0f56812a@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] haproxy: 2.3.10 -> 2.3.13
+Date: Sat, 04 Sep 2021 14:22:44 +0000
+Message-ID: <136692.patch.f74adda65321@nixpkgs.nixlore.dev>
 In-Reply-To: <136692@nixpkgs.nixlore.dev>
 References: <136692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/bc1a0f56812a26018d19aa6501a8eb1aa3edb6ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/f74adda6532125cffe319f551b6f85edf4fa9096
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bc1a0f56812a26018d19aa6501a8eb1aa3edb6ed is a merge and has no patch of its own.]
+(cherry picked from commit b919ded180a5c72b26a523197c5d9444b25db4f7)
+---
+ pkgs/tools/networking/haproxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
+index bb79ad956a67..32fa2af818bf 100644
+--- a/pkgs/tools/networking/haproxy/default.nix
++++ b/pkgs/tools/networking/haproxy/default.nix
+@@ -11,11 +11,11 @@ assert usePcre -> pcre != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "haproxy";
+-  version = "2.3.10";
++  version = "2.3.13";
+ 
+   src = fetchurl {
+     url = "https://www.haproxy.org/download/${lib.versions.majorMinor version}/src/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-mUbgz8g/KQcrNDHjckYiHPnUqdKKFYwHVxTTRSZvTzU=";
++    sha256 = "0mz2vga8wwhqa8n4psphbqfd5q33n4m8ar7ac9chhn0i397s8lf6";
+   };
+ 
+   buildInputs = [ openssl zlib ]
