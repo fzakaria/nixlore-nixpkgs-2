@@ -1,15 +1,65 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Joachim Breitner" <mail@joachim-breitner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Merge release-21.05 into staging-next-21.05
-Date: Sat, 04 Sep 2021 14:22:58 +0000
-Message-ID: <136692.patch.11914a0a3498@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] ocamlPackages.vlq: init at 0.2.1
+Date: Sat, 04 Sep 2021 14:22:59 +0000
+Message-ID: <136692.patch.b720376c7c4d@nixpkgs.nixlore.dev>
 In-Reply-To: <136692@nixpkgs.nixlore.dev>
 References: <136692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/11914a0a349850fd25e89043956a2739bf4ba0f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/b720376c7c4da1663e155b0b2142348c8caddae9
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 11914a0a349850fd25e89043956a2739bf4ba0f6 is a merge and has no patch of its own.]
+(cherry picked from commit 91a55816dda6ac8caef47bfa3ff4bcf832ff4b3b)
+---
+ .../development/ocaml-modules/vlq/default.nix | 25 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/vlq/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/vlq/default.nix b/pkgs/development/ocaml-modules/vlq/default.nix
+new file mode 100644
+index 000000000000..41991cbf7486
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/vlq/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildDunePackage, fetchurl
++, dune-configurator
++}:
++
++buildDunePackage rec {
++  pname = "vlq";
++  version = "0.2.1";
++
++  src = fetchurl {
++    url = "https://github.com/flowtype/ocaml-vlq/releases/download/v${version}/vlq-v${version}.tbz";
++    sha256 = "02wr9ph4q0nxmqgbc67ydf165hmrdv9b655krm2glc3ahb6larxi";
++  };
++
++  useDune2 = true;
++
++  buildInputs = [ dune-configurator ];
++
++  meta = {
++    description = "encoding variable-length quantities, in particular base64";
++    license = lib.licenses.mit;
++    homepage = "https://github.com/flowtype/ocaml-vlq";
++    maintainers = [ lib.maintainers.nomeata ];
++  };
++
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 618cde4220d1..4da3378b8569 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1214,6 +1214,8 @@ let
+ 
+     vg = callPackage ../development/ocaml-modules/vg { };
+ 
++    vlq = callPackage ../development/ocaml-modules/vlq { };
++
+     visitors = callPackage ../development/ocaml-modules/visitors { };
+ 
+     wasm = callPackage ../development/ocaml-modules/wasm { };
