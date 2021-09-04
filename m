@@ -1,43 +1,15 @@
-From: "willbush" <willbush@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: add rust-gdbgui to rustup
-Date: Sat, 04 Sep 2021 23:33:03 +0000
-Message-ID: <136732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [21.05] postgresql: 9.6.22 -> 9.6.23, 10.17 -> 10.18, 11.12 -> 11.13, 12.7 -> 12.8, 13.3 -> 13.4
+Date: Sat, 04 Sep 2021 23:43:26 +0000
+Message-ID: <136728.merged.1630799006@nixpkgs.nixlore.dev>
+In-Reply-To: <136728@nixpkgs.nixlore.dev>
+References: <136728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136732
-X-GitHub-Login: willbush
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136728
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add rust-gdbgui to `binlinks` in the post install script of rustup.
-
-rust-gdbgui was recently added to the list of proxied tools in rustup.
-
-https://github.com/rust-lang/rustup/pull/2811
-
-However, the change that's now present in latest master of rustup is not yet part of a tagged release. I'm assuming that updates to a package are only done to tagged releases? I'm also not sure how disruptive updating the `cargoSha256` is.
-
-So, I think this issue cannot be resolved until the next release of rustup.
-
-###### Checklist
-
-- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-
-`nix search` name: rustup
-current version: 1.24.2
-desired version: > 1.24.3 (not yet released)
-
-###### Notify maintainers
-
-maintainers: @Mic92
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/136732
+Merged into staging-21.05 as f4f1a95775851ae17ef6600942b6005bf10991bc.
