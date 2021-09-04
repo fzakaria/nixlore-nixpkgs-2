@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastjet: 3.3.4 -> 3.4.0
-Date: Sat, 04 Sep 2021 10:34:39 +0000
-Message-ID: <136359.rc702267764@nixpkgs.nixlore.dev>
-In-Reply-To: <136359.patch.76f507357347@nixpkgs.nixlore.dev>
-References: <136359@nixpkgs.nixlore.dev> <136359.patch.76f507357347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
+Date: Sat, 04 Sep 2021 10:34:53 +0000
+Message-ID: <136101.rc702267774@nixpkgs.nixlore.dev>
+In-Reply-To: <136101.patch.0b2d9625c20c@nixpkgs.nixlore.dev>
+References: <136101@nixpkgs.nixlore.dev> <136101.patch.0b2d9625c20c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136359#discussion_r702267764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#discussion_r702267774
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/fastjet/default.nix b/pkgs/development/libraries/physics/fastjet/default.nix
-> @@ -2,11 +2,11 @@
+> diff --git a/pkgs/applications/editors/oni2/common.nix b/pkgs/applications/editors/oni2/common.nix
+> @@ -0,0 +1,265 @@
 > [...]
->  
->    src = fetchurl {
->      url = "http://fastjet.fr/repo/fastjet-${version}.tar.gz";
-> -    sha256 = "00zwvmnp2j79z95n9lgnq67q02bqfgirqla8j9y6jd8k3r052as3";
-> +    hash = "sha256-7gfIdHyOrYbYjeSp5OjR6efXYUlz9WMbqCl/egJHi5E=";
->    };
->  
->    buildInputs = [ python2 ];
+> +    runHook postConfigure
+> +  '';
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    # Required by yarn
+> +    export HOME=$NIX_BUILD_TOP/
 
-Can we switch to python3?
+```suggestion
+    export HOME=$(mktemp -d)
+```
