@@ -1,27 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: Replace make-etc.sh with nix and bash
-Date: Sat, 04 Sep 2021 08:50:03 +0000
-Message-ID: <131102.rc702258015@nixpkgs.nixlore.dev>
-In-Reply-To: <131102.rc702198042@nixpkgs.nixlore.dev>
-References: <131102@nixpkgs.nixlore.dev> <131102.rc702198042@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_systemd:_remove_patchelf,_coreutils_from_native?= =?utf-8?q?BuildInputs_as_it_is_p=E2=80=A6?=
+Date: Sat, 04 Sep 2021 15:40:42 +0000
+Message-ID: <131482.rc702298212@nixpkgs.nixlore.dev>
+In-Reply-To: <131482.rc676582095@nixpkgs.nixlore.dev>
+References: <131482@nixpkgs.nixlore.dev> <131482.rc676582095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131102#discussion_r702258015
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131482#discussion_r702298212
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-> @@ -8,21 +8,61 @@ let
-> [...]
-> +        fi
-> +      fi
-> +    }
-> +
-> +    mkdir -p "$out/etc"
-> +    ${concatMapStringsSep "\n" (etcEntry: escapeShellArgs [
-> +      "makeEtcEntry"
-> +      etcEntry.source
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -112,10 +112,10 @@ assert withCryptsetup ->
+>  let
+>    wantCurl = withRemote || withImportd;
+>  
+> -  version = "247.6";
+>  in
+> -stdenv.mkDerivation {
+> -  inherit version pname;
+> +stdenv.mkDerivation rec {
 
-This was fixed in https://github.com/NixOS/nixpkgs/pull/136474
+This is not a justification for using it here.
