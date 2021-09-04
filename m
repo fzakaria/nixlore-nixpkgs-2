@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatty: 0.3.2 -> 0.3.4
-Date: Sat, 04 Sep 2021 18:38:43 +0000
-Message-ID: <136527.merged.1630780723@nixpkgs.nixlore.dev>
-In-Reply-To: <136527@nixpkgs.nixlore.dev>
-References: <136527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] hip: init at 4.3.1
+Date: Sat, 04 Sep 2021 19:14:26 +0000
+Message-ID: <136445.c913025191@nixpkgs.nixlore.dev>
+In-Reply-To: <136445@nixpkgs.nixlore.dev>
+References: <136445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136527
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136445#issuecomment-913025191
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecd1d6745d4b1c7e58109b048b9633763bb22fb0.
+Is there any way to test/review this without hardware?
