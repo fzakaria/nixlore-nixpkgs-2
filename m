@@ -1,36 +1,47 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdis: 5.0.10 -> 5.0.11
-Date: Sat, 04 Sep 2021 13:50:07 +0000
-Message-ID: <136690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdis: 5.0.10 -> 5.0.11
+Date: Sat, 04 Sep 2021 13:50:08 +0000
+Message-ID: <136690.patch.900a26d7cc8c@nixpkgs.nixlore.dev>
+In-Reply-To: <136690@nixpkgs.nixlore.dev>
+References: <136690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136690/commits/900a26d7cc8cf10f3574264e9b159e83ef8ddf73
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump the version of the `xdis` Python package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136690
-base-commit: a51aa6523bd8ee985bc70987909eff235900197a
+ pkgs/development/python-modules/xdis/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+index aec8b13a122c..2927692fd30e 100644
+--- a/pkgs/development/python-modules/xdis/default.nix
++++ b/pkgs/development/python-modules/xdis/default.nix
+@@ -6,14 +6,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "xdis";
+-  version = "5.0.10";
++  version = "5.0.11";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "rocky";
+     repo = "python-xdis";
+     rev = version;
+-    sha256 = "sha256-/3qyMgliua7W4Va1HdRbHyiR/eBQzHK+GrZVAMvMhLA=";
++    sha256 = "sha256-KTPu0+bERLRCVESqJgBPtcftlniWl2+C9GDcf84ssiA=";
+   };
+ 
+   checkInputs = [ pytest ];
+@@ -22,6 +22,7 @@ buildPythonPackage rec {
+   checkPhase = ''
+     make check
+   '';
++
+   pythonImportsCheck = [ "xdis" ];
+ 
+   meta = with lib; {
