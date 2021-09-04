@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.stestr: init 3.2.0
-Date: Sat, 04 Sep 2021 00:11:32 +0000
-Message-ID: <136470.rc702205646@nixpkgs.nixlore.dev>
-In-Reply-To: <136470@nixpkgs.nixlore.dev>
-References: <136470@nixpkgs.nixlore.dev>
+Date: Sat, 04 Sep 2021 00:18:09 +0000
+Message-ID: <136470.rc702206628@nixpkgs.nixlore.dev>
+In-Reply-To: <136470.rc702205646@nixpkgs.nixlore.dev>
+References: <136470@nixpkgs.nixlore.dev> <136470.rc702205646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136470#discussion_r702205646
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136470#discussion_r702206628
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # '';
 > +}
 
-Admirable that you've done this, but until the other package has been merged, this is probably better left out. You'd need another PR or commit to come back and enable these tests anyway. You could just add them then.
+Enabling is less work than typing it all. It acts as a placeholder. I'm trying to port OpenStack and currently I'm upstreaming parts. As I get parts in place I will be enabling tests. The other option I had was to make a huge PR. But there was also a huge PR that failed. I prefer leaving soon to be enabled parts around, commented, if you don't mind. It has proved useful.
