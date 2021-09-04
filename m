@@ -1,15 +1,15 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "fungalcofe" <fungalcofe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darktile: init at 0.0.10
-Date: Sat, 04 Sep 2021 05:29:58 +0000
-Message-ID: <136326.c912911674@nixpkgs.nixlore.dev>
-In-Reply-To: <136326@nixpkgs.nixlore.dev>
-References: <136326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make epmd optionnal with Pleroma service
+Date: Sat, 04 Sep 2021 08:17:15 +0000
+Message-ID: <136405.c912932745@nixpkgs.nixlore.dev>
+In-Reply-To: <136405@nixpkgs.nixlore.dev>
+References: <136405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136326#issuecomment-912911674
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136405#issuecomment-912932745
+X-GitHub-Login: fungalcofe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Could you please review this?
+Should I drop the service modification and edit the package to `-start_epmd false`?
