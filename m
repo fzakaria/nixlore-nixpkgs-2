@@ -1,36 +1,36 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] postgresql_11: 11.12 -> 11.13
-Date: Sat, 04 Sep 2021 23:15:30 +0000
-Message-ID: <136728.patch.1f3805f7bb1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] postgresql_12: 12.7 -> 12.8
+Date: Sat, 04 Sep 2021 23:15:31 +0000
+Message-ID: <136728.patch.d04c1e30be94@nixpkgs.nixlore.dev>
 In-Reply-To: <136728@nixpkgs.nixlore.dev>
 References: <136728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136728/commits/1f3805f7bb1ae940dab14e1b9cb824e2ee7d4e0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136728/commits/d04c1e30be941b5aa7adfda7d2495f5c8a1c72c7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.postgresql.org/docs/release/11.13/
-(cherry picked from commit 34418e4c2a23a2a461b0b3666a6088040b5962e8)
+https://www.postgresql.org/docs/release/12.8/
+(cherry picked from commit 677b27c24ee49f548c5593c7938917824bf1f806)
 ---
  pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index e8cae03d3ff0..2fd940efe092 100644
+index 2fd940efe092..03d1dab4dda4 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -215,9 +215,9 @@ in self: {
+@@ -224,9 +224,9 @@ in self: {
    };
  
-   postgresql_11 = self.callPackage generic {
--    version = "11.12";
-+    version = "11.13";
-     psqlSchema = "11.1"; # should be 11, but changing it is invasive
--    sha256 = "016bacpmqxc676ipzc1l8zv1jj44mjz7dv7jhqazg3ibdfqxiyc7";
-+    sha256 = "0j5wnscnxa3sx8d39s55654df8aikmvkihfb0a02hrgmyygnihx0";
-     this = self.postgresql_11;
-     thisAttr = "postgresql_11";
+   postgresql_12 = self.callPackage generic {
+-    version = "12.7";
++    version = "12.8";
+     psqlSchema = "12";
+-    sha256 = "15frsmsl1n2i4p76ji0wng4lvnlzw6f01br4cs5xr3n88wgp9444";
++    sha256 = "0an6v5bsp26d276wbdx76lsq6cq86hgi2fmkzwawnk63j3h02r72";
+     this = self.postgresql_12;
+     thisAttr = "postgresql_12";
      inherit self;
