@@ -1,17 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudatoolkit_11_{3,4}: init at 11.{3,4}.1
-Date: Sat, 04 Sep 2021 18:58:48 +0000
-Message-ID: <136655.c913022626@nixpkgs.nixlore.dev>
-In-Reply-To: <136655@nixpkgs.nixlore.dev>
-References: <136655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.setuptools-scm: 6.0.1 -> 6.3.1, enable tests
+Date: Sat, 04 Sep 2021 19:08:35 +0000
+Message-ID: <136644.c913024273@nixpkgs.nixlore.dev>
+In-Reply-To: <136644@nixpkgs.nixlore.dev>
+References: <136644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655#issuecomment-913022626
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136644#issuecomment-913024273
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure about updating everything at once, it looks like the cudatoolkits alone have been bumped in the past. I'll defer to @danieldk on this
-
-The package tests are exposed in the `tests` attrset, e.g. `tests.cuda.cuda-library-samples_cudatoolkit_11_4`
+This is pretty baffling, though TBH I generally find `poetry2nix` fairly baffling. I note https://github.com/NixOS/nixpkgs/blob/ecd1d6745d4b1c7e58109b048b9633763bb22fb0/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix#L94 - could it be that this has just broken their workaround?
