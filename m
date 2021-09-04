@@ -1,58 +1,59 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Riey" <Riey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shen-sources: 22.3 -> 22.4
-Date: Sat, 04 Sep 2021 06:57:02 +0000
-Message-ID: <136658.patch.fb1b0dc6cd1e@nixpkgs.nixlore.dev>
-In-Reply-To: <136658@nixpkgs.nixlore.dev>
-References: <136658@nixpkgs.nixlore.dev>
+Subject: Missing hyperlink in option search page
+Date: Sat, 04 Sep 2021 06:58:20 +0000
+Message-ID: <136659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136658/commits/fb1b0dc6cd1e2b4357c79983e12d62619cb4789b
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136659
+X-GitHub-Login: Riey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/shen-sources/default.nix        | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/interpreters/shen-sources/default.nix b/pkgs/development/interpreters/shen-sources/default.nix
-index 84839cf42dee..99e72fbea112 100644
---- a/pkgs/development/interpreters/shen-sources/default.nix
-+++ b/pkgs/development/interpreters/shen-sources/default.nix
-@@ -1,26 +1,28 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchurl
- }:
- 
- stdenv.mkDerivation rec {
--  name = "shen-sources-${version}";
--  version = "22.3";
-+  pname = "shen-sources";
-+  version = "22.4";
- 
-   src = fetchurl {
-     url = "https://github.com/Shen-Language/shen-sources/releases/download/shen-${version}/ShenOSKernel-${version}.tar.gz";
--    sha256 = "16jaliga3bia0f8c8ja1y22wanbnbriv31qfqdc87a4p4dx9c77q";
-+    sha256 = "1wlyh4rbzr615iykq1s779jvq28812rb4dascx1kzpakhw8z0260";
-   };
- 
--  buildInputs = [];
--  buildPhase = "";
-+  dontBuild = true;
-+
-   installPhase = ''
-     mkdir -p $out
-     cp . $out -R
-   '';
- 
-   meta = with lib; {
--    homepage = https://shenlanguage.org;
-+    homepage = "https://shenlanguage.org";
-     description = "Source code for the Shen Language";
-+    changelog = "https://github.com/Shen-Language/shen-sources/raw/shen-${version}/CHANGELOG.md";
-     platforms = platforms.all;
-     maintainers = with maintainers; [ bsima ];
-     license = licenses.bsd3;
+Hyperlink created from `<link xlink:href/>` is missing in option search page
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Make module option description with `<link>`
+
+### Expected behavior
+
+Hyperlink is works
+
+### Screenshots
+
+https://github.com/NixOS/nixpkgs/blob/110a2c9ebbf5d4a94486854f18a37a938cfacbbb/nixos/modules/tasks/filesystems/nfs.nix#L31-L37
+
+https://search.nixos.org/options?channel=21.05&show=services.nfs.idmapd.settings&from=0&size=50&sort=relevance&type=packages&query=nfs
+
+![20210904154922](https://user-images.githubusercontent.com/14910534/132085668-280d5681-0701-494b-8968-1da9e0b71285.png)
+
+### Additional context
+
+### Notify maintainers
+
+### Metadata
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/fs4mvc0f27vhf4jv6hy54vmj7m7m8lqb-nix-info
+copying path '/nix/store/fs4mvc0f27vhf4jv6hy54vmj7m7m8lqb-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.61, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/136659
