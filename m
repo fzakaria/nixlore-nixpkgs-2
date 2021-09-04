@@ -1,42 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "liclac" <liclac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitleaks: 7.5.0 -> 7.6.0
-Date: Sat, 04 Sep 2021 09:12:36 +0000
-Message-ID: <136667.patch.1c1f09c12904@nixpkgs.nixlore.dev>
-In-Reply-To: <136667@nixpkgs.nixlore.dev>
-References: <136667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/mastodon: Fix sidekiq's DB pool size, make concurrency configurable
+Date: Sat, 04 Sep 2021 09:16:39 +0000
+Message-ID: <136668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136667/commits/1c1f09c12904d553d2990854718946e4b8d5f6a0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136668
+X-GitHub-Login: liclac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gitleaks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/gitleaks/default.nix b/pkgs/tools/security/gitleaks/default.nix
-index 13c44c49c61e..b8878cbbb873 100644
---- a/pkgs/tools/security/gitleaks/default.nix
-+++ b/pkgs/tools/security/gitleaks/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "gitleaks";
--  version = "7.5.0";
-+  version = "7.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "zricethezav";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-s7EOCoGciGT5+Fose9BffsHHE/SsSMmNoWGmeAv6Agk=";
-+    sha256 = "sha256-XRpbbtQiF9EnGMICjyXXm2XjuR0jGC7UiY+UHIAMODM=";
-   };
- 
--  vendorSha256 = "sha256-Cc4DJPpOMHxDcH22S7znYo7QHNRXv8jOJhznu09kaE4=";
-+  vendorSha256 = "sha256-86PspExE+T/IuCvpf6LAkWcCRlHPqP5VUbHAckEzALc=";
- 
-   ldflags = [
-     "-s" "-w" "-X github.com/zricethezav/gitleaks/v${lib.versions.major version}/version.Version=${version}"
+The `services.mastodon` module currently hardcodes sidekiq's concurrency to 25, but doesn't set a DB pool size, which means it will default to 5 or the number of configured web threads. (This behaviour is very strange, and arguably a mastodon bug.)
+
+This causes a majority of background tasks to fail due to repeatedly being unable to obtain a database connection.
+
+25 is a tad high for the hardware I'm running this on, so this also adds a knob to make it configurable, and for good measure, adds knobs for the web- and streaming components while I'm at it.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136668
+base-commit: af5e8773c8ead706b4976f065cb5bb64135dc77d
