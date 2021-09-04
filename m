@@ -1,34 +1,46 @@
-From: "spacekookie" <spacekookie@users.noreply.github.com>
+From: "Katharina Fey" <kookie@spacekookie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zef: 0.11.10 -> 0.11.11
-Date: Sat, 04 Sep 2021 17:29:42 +0000
-Message-ID: <136710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zef: 0.11.10 -> 0.11.11
+Date: Sat, 04 Sep 2021 17:29:43 +0000
+Message-ID: <136710.patch.afc2d01372b8@nixpkgs.nixlore.dev>
+In-Reply-To: <136710@nixpkgs.nixlore.dev>
+References: <136710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136710/commits/afc2d01372b8a8dd49508e90bd254b0d13031268
 X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136710
-base-commit: 6b7037bfea1489667a58c935c0f1afabfdf7f824
+ pkgs/development/interpreters/rakudo/zef.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/rakudo/zef.nix b/pkgs/development/interpreters/rakudo/zef.nix
+index c5b622d2761f..b8cfd5a339a5 100644
+--- a/pkgs/development/interpreters/rakudo/zef.nix
++++ b/pkgs/development/interpreters/rakudo/zef.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zef";
+-  version = "0.11.10";
++  version = "0.11.11";
+ 
+   src = fetchFromGitHub {
+     owner = "ugexe";
+     repo = "zef";
+     rev = "v${version}";
+-    sha256 = "sha256-snnvREM2RLssmE55Ea0Imcw12pmyD6+/11ZXmmUY36U=";
++    sha256 = "0jx0jj9rb01x8nv38j4wvcn2d7an1q7iznnm40wdzyn7hffsiq10";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -30,6 +30,6 @@ stdenv.mkDerivation rec {
+     homepage    = "https://github.com/ugexe/zef";
+     license     = licenses.artistic2;
+     platforms   = platforms.unix;
+-    maintainers = with maintainers; [ sgo ];
++    maintainers = with maintainers; [ sgo spacekookie ];
+   };
+ }
