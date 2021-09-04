@@ -1,15 +1,15 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] Merge pull request #134344 from NixOS/backport-132559-to-release-21.05
-Date: Sat, 04 Sep 2021 14:20:49 +0000
-Message-ID: <136691.patch.9001cc3080ca@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_056/100]_Merge_pull_request_#134072_from_risicle/ris-ope?= =?utf-8?q?nvswitch-CVE-2021-3698=E2=80=A6?=
+Date: Sat, 04 Sep 2021 14:20:50 +0000
+Message-ID: <136691.patch.ae2717f11ba3@nixpkgs.nixlore.dev>
 In-Reply-To: <136691@nixpkgs.nixlore.dev>
 References: <136691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136691/commits/9001cc3080ca55f8f6b852698da388ed70ae4ab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136691/commits/ae2717f11ba3d612d659336746c1170e0fad53e6
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9001cc3080ca55f8f6b852698da388ed70ae4ab6 is a merge and has no patch of its own.]
+[nixlore: commit ae2717f11ba3d612d659336746c1170e0fad53e6 is a merge and has no patch of its own.]
