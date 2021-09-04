@@ -1,59 +1,36 @@
-From: "Riey" <Riey@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing hyperlink in option search page
-Date: Sat, 04 Sep 2021 06:58:20 +0000
-Message-ID: <136659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shen-sbcl: rewrite
+Date: Sat, 04 Sep 2021 07:00:34 +0000
+Message-ID: <136660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136659
-X-GitHub-Login: Riey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136660
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
 
-Hyperlink created from `<link xlink:href/>` is missing in option search page
+###### Motivation for this change
+Move sbcl to nativeBuildInputs and separate the check phase correctly.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Make module option description with `<link>`
+###### Things done
 
-### Expected behavior
-
-Hyperlink is works
-
-### Screenshots
-
-https://github.com/NixOS/nixpkgs/blob/110a2c9ebbf5d4a94486854f18a37a938cfacbbb/nixos/modules/tasks/filesystems/nfs.nix#L31-L37
-
-https://search.nixos.org/options?channel=21.05&show=services.nfs.idmapd.settings&from=0&size=50&sort=relevance&type=packages&query=nfs
-
-![20210904154922](https://user-images.githubusercontent.com/14910534/132085668-280d5681-0701-494b-8968-1da9e0b71285.png)
-
-### Additional context
-
-### Notify maintainers
-
-### Metadata
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/fs4mvc0f27vhf4jv6hy54vmj7m7m8lqb-nix-info
-copying path '/nix/store/fs4mvc0f27vhf4jv6hy54vmj7m7m8lqb-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.61, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: 
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/136659
+GitHub: https://github.com/NixOS/nixpkgs/pull/136660
+base-commit: d431839ab4494499714f2b6f001413fe380607eb
