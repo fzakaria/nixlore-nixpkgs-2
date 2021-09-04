@@ -1,36 +1,36 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] linux/hardened/patches/5.13: init at 5.13.13-hardened1
-Date: Sat, 04 Sep 2021 14:21:34 +0000
-Message-ID: <136691.patch.53a62325917b@nixpkgs.nixlore.dev>
-In-Reply-To: <136691@nixpkgs.nixlore.dev>
-References: <136691@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Feature/matrix alertmanager
+Date: Sat, 04 Sep 2021 14:21:38 +0000
+Message-ID: <136692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136691/commits/53a62325917bba1c98204c01e13375cd5993acdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b9f854004e76fd448ca8f41e444593038eaefdff)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 5f550618f0b0..57cd7198d98e 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -17,6 +17,12 @@
-         "sha256": "0hg67w9s6nzfmar8y01cnc46b2m2sa6s1xz85x1z1c46vw9558f0",
-         "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.61-hardened1/linux-hardened-5.10.61-hardened1.patch"
-     },
-+    "5.13": {
-+        "extra": "-hardened1",
-+        "name": "linux-hardened-5.13.13-hardened1.patch",
-+        "sha256": "1rb4jpz8zbpijybpm7dwxr05f9nmf6b9av2b651ffxg5vziw17l3",
-+        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.13.13-hardened1/linux-hardened-5.13.13-hardened1.patch"
-+    },
-     "5.4": {
-         "extra": "-hardened1",
-         "name": "linux-hardened-5.4.142-hardened1.patch",
+I deployed this software in multiple organizations and it would be useful to have the packaging upstreamed.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136692
+base-commit: 4ebe496bad646a9e99f79250f885d7144fe39230
