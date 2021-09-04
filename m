@@ -1,65 +1,40 @@
-From: "Joachim Breitner" <mail@joachim-breitner.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] ocamlPackages.vlq: init at 0.2.1
-Date: Sat, 04 Sep 2021 14:22:59 +0000
-Message-ID: <136692.patch.b720376c7c4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] vorta: 0.7.7 -> 0.7.8
+Date: Sat, 04 Sep 2021 14:23:00 +0000
+Message-ID: <136692.patch.9541ff65ae28@nixpkgs.nixlore.dev>
 In-Reply-To: <136692@nixpkgs.nixlore.dev>
 References: <136692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/b720376c7c4da1663e155b0b2142348c8caddae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/9541ff65ae280ca8dea1bb6f76089ffaef45cfe3
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 91a55816dda6ac8caef47bfa3ff4bcf832ff4b3b)
+ChangeLog: https://github.com/borgbase/vorta/releases/tag/v0.7.8
+(cherry picked from commit 5ab6a61ada45e9d2299869cbef15a7416de46a06)
 ---
- .../development/ocaml-modules/vlq/default.nix | 25 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/vlq/default.nix
+ pkgs/applications/backup/vorta/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/vlq/default.nix b/pkgs/development/ocaml-modules/vlq/default.nix
-new file mode 100644
-index 000000000000..41991cbf7486
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/vlq/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildDunePackage, fetchurl
-+, dune-configurator
-+}:
-+
-+buildDunePackage rec {
-+  pname = "vlq";
-+  version = "0.2.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/flowtype/ocaml-vlq/releases/download/v${version}/vlq-v${version}.tbz";
-+    sha256 = "02wr9ph4q0nxmqgbc67ydf165hmrdv9b655krm2glc3ahb6larxi";
-+  };
-+
-+  useDune2 = true;
-+
-+  buildInputs = [ dune-configurator ];
-+
-+  meta = {
-+    description = "encoding variable-length quantities, in particular base64";
-+    license = lib.licenses.mit;
-+    homepage = "https://github.com/flowtype/ocaml-vlq";
-+    maintainers = [ lib.maintainers.nomeata ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 618cde4220d1..4da3378b8569 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1214,6 +1214,8 @@ let
+diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
+index 347a0de0503f..2313c1e45213 100644
+--- a/pkgs/applications/backup/vorta/default.nix
++++ b/pkgs/applications/backup/vorta/default.nix
+@@ -7,13 +7,13 @@
  
-     vg = callPackage ../development/ocaml-modules/vg { };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "vorta";
+-  version = "0.7.7";
++  version = "0.7.8";
  
-+    vlq = callPackage ../development/ocaml-modules/vlq { };
-+
-     visitors = callPackage ../development/ocaml-modules/visitors { };
+   src = fetchFromGitHub {
+     owner = "borgbase";
+     repo = "vorta";
+     rev = "v${version}";
+-    sha256 = "sha256-AH9CvoWAaNLPLC+NL+VXtYq9CNCMt0AFtC1ZGXSlcHQ=";
++    sha256 = "sha256-qNBswy1dsCE6TEQLr/r7nnZWegDD8BD9pMkcpcuT7Q0=";
+   };
  
-     wasm = callPackage ../development/ocaml-modules/wasm { };
+   postPatch = ''
