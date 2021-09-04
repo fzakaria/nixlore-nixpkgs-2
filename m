@@ -1,36 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] [21.05] nodejs: 12.22.4 -> 12.22.6, 14.17.4 -> 14.17.6, 16.4.1 -> 16.8.0
-Date: Sat, 04 Sep 2021 19:18:41 +0000
-Message-ID: <136717@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] nodejs-16_x: 16.4.2 -> 16.5.0
+Date: Sat, 04 Sep 2021 19:18:42 +0000
+Message-ID: <136717.patch.b8ecf1d1794c@nixpkgs.nixlore.dev>
+In-Reply-To: <136717@nixpkgs.nixlore.dev>
+References: <136717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136717/commits/b8ecf1d1794cbed9f30bf63a652bd6920061508c
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://nodejs.org/en/blog/vulnerability/aug-2021-security-releases2/
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/nodejs/node/releases/tag/v16.5.0
+(cherry picked from commit cf8defb1dd5c4351c5c0e85c1481bb5be58759e0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136717
-base-commit: 074ce6058c611755eeb735d6a1632138144e8b4c
+ pkgs/development/web/nodejs/v16.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
+index 350abed7ec7a..766df734a4aa 100644
+--- a/pkgs/development/web/nodejs/v16.nix
++++ b/pkgs/development/web/nodejs/v16.nix
+@@ -8,6 +8,6 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "16.4.2";
+-    sha256 = "048x4vznpi6dai6fripg0yk21kfxm9s2mw7jb0rzisyv5aw8v2dj";
++    version = "16.5.0";
++    sha256 = "16dapj5pm2y1m3ldrjjlz8rq9axk85nn316iz02nk6qjs66y6drz";
+   }
