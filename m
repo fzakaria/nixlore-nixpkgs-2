@@ -1,15 +1,15 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Feature/matrix alertmanager
+Subject: [PATCH 005/100] Merge staging-next-21.05 into staging-21.05
 Date: Sat, 04 Sep 2021 14:21:43 +0000
-Message-ID: <136692.closed.1630765303@nixpkgs.nixlore.dev>
+Message-ID: <136692.patch.6708356f5e42@nixpkgs.nixlore.dev>
 In-Reply-To: <136692@nixpkgs.nixlore.dev>
 References: <136692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/6708356f5e42528fc7f3172600c741bdc8f98ca4
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[nixlore: commit 6708356f5e42528fc7f3172600c741bdc8f98ca4 is a merge and has no patch of its own.]
