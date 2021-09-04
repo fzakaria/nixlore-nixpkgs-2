@@ -1,15 +1,25 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Sat, 04 Sep 2021 17:41:06 +0000
-Message-ID: <135789.c913011665@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbear: expose optional scp support
+Date: Sat, 04 Sep 2021 17:56:02 +0000
+Message-ID: <136006.rc702311299@nixpkgs.nixlore.dev>
+In-Reply-To: <136006.patch.cb49b9265913@nixpkgs.nixlore.dev>
+References: <136006@nixpkgs.nixlore.dev> <136006.patch.cb49b9265913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-913011665
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136006#discussion_r702311299
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made a wrapper around `requireFile` asking the user to download the deb file from NetAcad, the internet archive link saying that is slow, or somewhere else saying that the file must match the provided sha256 hash.
+> diff --git a/pkgs/tools/networking/dropbear/default.nix b/pkgs/tools/networking/dropbear/default.nix
+> @@ -1,8 +1,27 @@
+> -{ stdenv, lib, fetchurl, glibc, zlib
+> +{ stdenv
+> +, lib
+> +, fetchurl
+> +, glibc
+> +, zlib
+>  , enableStatic ? stdenv.hostPlatform.isStatic
+
+wouldn't it be a better idea to put this support into [`pkgs/top-level/static.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/static.nix)?
