@@ -1,38 +1,49 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "Alexander Nortung" <alex_nortung@live.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmrig: etc ability to add config.json through package overrides
-Date: Sat, 04 Sep 2021 20:32:34 +0000
-Message-ID: <136721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmrig: etc
+Date: Sat, 04 Sep 2021 20:32:35 +0000
+Message-ID: <136721.patch.b3a4f4e49200@nixpkgs.nixlore.dev>
+In-Reply-To: <136721@nixpkgs.nixlore.dev>
+References: <136721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136721/commits/b3a4f4e49200b2897cb611ab835186e3b09da2bf
 X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 By default xmrig looks for a config file in the nix-store. This change makes it possible to override configFile argument which will write the `config.json` file.
 
 I am still new to nix and nixpkgs and I do not know if this is the desired way to make this work, please let me know if should be done in some other way.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136721
-base-commit: b3c692172e5b5241b028a98e1977f9fb12eeaf42
+ pkgs/applications/misc/xmrig/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/xmrig/default.nix b/pkgs/applications/misc/xmrig/default.nix
+index affce3a71aaa..640eb0cdb896 100644
+--- a/pkgs/applications/misc/xmrig/default.nix
++++ b/pkgs/applications/misc/xmrig/default.nix
+@@ -1,7 +1,14 @@
+ { stdenv, lib, fetchFromGitHub, cmake, libuv, libmicrohttpd, openssl, hwloc
++, writeText
++, configFile ? null
+ , donateLevel ? 0
+ }:
+ 
++let
++  configFileWriteCommand = if configFile != null then ''
++    echo "${configFile}" > $out/bin/config.json
++  '' else "";
++in
+ stdenv.mkDerivation rec {
+   pname = "xmrig";
+   version = "6.14.0";
+@@ -25,7 +32,7 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     install -vD xmrig $out/bin/xmrig
+-  '';
++  '' + configFileWriteCommand;
+ 
+   meta = with lib; {
+     description = "Monero (XMR) CPU miner";
