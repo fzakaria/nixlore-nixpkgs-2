@@ -1,27 +1,28 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] [WIP] Qt 5.15 static build, help needed
-Date: Sat, 04 Sep 2021 20:54:31 +0000
-Message-ID: <136107.rc702327487@nixpkgs.nixlore.dev>
-In-Reply-To: <136107.rc702262683@nixpkgs.nixlore.dev>
-References: <136107@nixpkgs.nixlore.dev> <136107.rc702262683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaformatter: fix darwin build
+Date: Sat, 04 Sep 2021 20:55:41 +0000
+Message-ID: <136297.rc702327581@nixpkgs.nixlore.dev>
+In-Reply-To: <136297.rc702235745@nixpkgs.nixlore.dev>
+References: <136297@nixpkgs.nixlore.dev> <136297.rc702235745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136107#discussion_r702327487
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136297#discussion_r702327581
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-> @@ -77,35 +77,251 @@ self: super: let
-> [...]
->    perl = super.perl.override {
->      # Don’t use new stdenv zlib because
->      # it doesn’t like the --disable-shared flag
->      stdenv = super.stdenv;
->    };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14127,10 +14127,7 @@ with pkgs;
 >  
-> +  shared-mime-info = super.shared-mime-info.overrideAttrs (old: {
-> +    NIX_MESON_DEPENDENCY_STATIC = true;
+>    lttv = callPackage ../development/tools/misc/lttv { };
+>  
+> -  luaformatter = callPackage ../development/tools/luaformatter
+> -    (lib.optionalAttrs stdenv.isDarwin {
+> -      stdenv = overrideCC stdenv llvmPackages_latest.clang;
+> -    });
+> +  luaformatter = callPackage ../development/tools/luaformatter { };
 
-I will add this logic in the makeStaticLibraries adapter. BTW I don't  know why it's called like that because it's applied to both libraries and executables.
+it works! thanks
+
+weird that llvmPackages_latest doesn't work
