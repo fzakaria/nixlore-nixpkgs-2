@@ -1,15 +1,37 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-09-01 -> 2021-09-03
-Date: Sat, 04 Sep 2021 09:08:55 +0000
-Message-ID: <136661.merged.1630746535@nixpkgs.nixlore.dev>
-In-Reply-To: <136661@nixpkgs.nixlore.dev>
-References: <136661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitleaks: 7.5.0 -> 7.6.0
+Date: Sat, 04 Sep 2021 09:12:35 +0000
+Message-ID: <136667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136667
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15922f081239227b7fe2fb33e68edc5ffa58becb.
+###### Motivation for this change
+Update to latest upstream release 7.6.0
+
+Change log: https://github.com/zricethezav/gitleaks/releases/tag/v7.6.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136667
+base-commit: 15922f081239227b7fe2fb33e68edc5ffa58becb
