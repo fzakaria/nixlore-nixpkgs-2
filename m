@@ -1,23 +1,23 @@
-From: "0oAstro" <0oAstro@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] siduck76-st: init at 0.8.4
-Date: Sat, 04 Sep 2021 10:41:57 +0000
-Message-ID: <136675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [21.05] Electron updates
+Date: Sat, 04 Sep 2021 10:49:46 +0000
+Message-ID: <136676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136675
-X-GitHub-Login: 0oAstro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136676
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Motivation for this change
-I love NixOS and wanted to contribute to the project. This is a popular custom build of st by creator of NvChad.
+
+- backport of https://github.com/NixOS/nixpkgs/pull/136531 to stable
 
 ###### Things done
-Add package: siduck76-st.nix (A very popular custom build of st)
 
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -29,13 +29,8 @@ Add package: siduck76-st.nix (A very popular custom build of st)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-#### Note
-Sorry all commits do not match CONTRIBUTING guideline :p
-I ran this command to test compilation `nix-shell -E 'with import <nixpkgs> {}; callPackage ./siduck76-st.nix {}'`
-Sorry for any bad code , this was my first time making a package for nixos repos.
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136675
-base-commit: efcfe3676268c789e78a22b20a94c00227d20bc8
+GitHub: https://github.com/NixOS/nixpkgs/pull/136676
+base-commit: ac1fe4e3d71e3542a05ecb0af3f45b0a834900fa
