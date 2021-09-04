@@ -1,23 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libvirt: 7.0.0 -> 7.7.0
-Date: Fri, 03 Sep 2021 19:15:20 +0000
-Message-ID: <130805.rc702114137@nixpkgs.nixlore.dev>
-In-Reply-To: <130805.rc681733510@nixpkgs.nixlore.dev>
-References: <130805@nixpkgs.nixlore.dev> <130805.rc681733510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffsitter: init at 0.7.1
+Date: Sat, 04 Sep 2021 15:12:24 +0000
+Message-ID: <130835.c912989732@nixpkgs.nixlore.dev>
+In-Reply-To: <130835@nixpkgs.nixlore.dev>
+References: <130835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130805#discussion_r702114137
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#issuecomment-912989732
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -19684,10 +19684,10 @@ let
->  
->    SysVirt = buildPerlModule rec {
->      pname = "Sys-Virt";
-> -    version = "7.0.0";
-> +    version = "7.5.0";
+**Reminder: Please review!**
 
-Sys-Virt and libvirt are now at 7.7.0
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
