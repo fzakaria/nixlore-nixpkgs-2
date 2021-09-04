@@ -1,35 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiolifx: 0.6.10 -> 0.7.0
-Date: Sat, 04 Sep 2021 09:41:28 +0000
-Message-ID: <136673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiolifx: 0.6.10 -> 0.7.0
+Date: Sat, 04 Sep 2021 09:41:29 +0000
+Message-ID: <136673.patch.40eae2c9159a@nixpkgs.nixlore.dev>
+In-Reply-To: <136673@nixpkgs.nixlore.dev>
+References: <136673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136673/commits/40eae2c9159a06bcbdcbd9482b7f66a87dafb6bf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.7.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136673
-base-commit: 81ba8bbd675bc7bd296863a99185843b604e5335
+ .../python-modules/aiolifx/default.nix        | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiolifx/default.nix b/pkgs/development/python-modules/aiolifx/default.nix
+index 23fb3ef3fc99..100405c1abed 100644
+--- a/pkgs/development/python-modules/aiolifx/default.nix
++++ b/pkgs/development/python-modules/aiolifx/default.nix
+@@ -1,31 +1,36 @@
+ { lib
+ , fetchPypi
+ , buildPythonPackage
+-, isPy3k
++, pythonOlder
+ , ifaddr
+ , bitstring
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiolifx";
+-  version = "0.6.10";
++  version = "0.7.0";
++
++  disabled = pythonOlder "3.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b3aaf814dbc03666b22b08103990f260e58616ea64f2a28396653ef3b5fad4f9";
++    sha256 = "sha256-9FwTYcaXwGMMnhp+MXe1Iu8Og5aHL6qo9SVKWHFtc7o=";
+   };
+ 
++  propagatedBuildInputs = [
++    bitstring
++    ifaddr
++  ];
++
+   # tests are not implemented
+   doCheck = false;
+ 
+-  disabled = !isPy3k;
+-
+-  propagatedBuildInputs = [ bitstring ifaddr ];
++  pythonImportsCheck = [ "aiolifx" ];
+ 
+   meta = with lib; {
++    description = "API for local communication with LIFX devices over a LAN";
+     homepage = "https://github.com/frawau/aiolifx";
+     license = licenses.mit;
+-    description = "API for local communication with LIFX devices over a LAN with asyncio";
+     maintainers = with maintainers; [ netixx ];
+   };
+ }
