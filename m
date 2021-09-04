@@ -1,49 +1,39 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gitlab: Does not rotate log files
-Date: Sat, 04 Sep 2021 20:41:52 +0000
-Message-ID: <136723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] inetutils: add patch for CVE-2021-40491
+Date: Sat, 04 Sep 2021 21:04:00 +0000
+Message-ID: <136724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136723
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136724
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The gitlab service does rotate its log files which has potential of filling up the partition.
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2021-40491
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `services.gitlab.enable = true;`
-2. Do something that causes a lot of logs to be written.
-3. Eventually the partition runs full.
+Fixed in master in #136473
 
-### Expected behavior
-Rotation of the logs similar to [omnibus](https://gitlab.com/gitlab-org/omnibus-gitlab/-/blob/master/files/gitlab-cookbooks/gitlab/attributes/default.rb#L754)
+Patch assumed valid because this is the first change `ftp.c` has seen since 2.0, and all the involved interfaces are standard socket structures.
 
-### Notify maintainers
+###### Things done
 
-@fpletz @globin @krav @talyz @yu-re-ka
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.13, NixOS, 21.05pre-git (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - nixpkgs: `/etc/src/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: gitlab
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/136723
+GitHub: https://github.com/NixOS/nixpkgs/pull/136724
+base-commit: 074ce6058c611755eeb735d6a1632138144e8b4c
