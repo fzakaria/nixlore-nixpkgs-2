@@ -1,15 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] imapsync: 1.727 -> 2.140
-Date: Fri, 03 Sep 2021 09:26:37 +0000
-Message-ID: <128462.c912396786@nixpkgs.nixlore.dev>
-In-Reply-To: <128462@nixpkgs.nixlore.dev>
-References: <128462@nixpkgs.nixlore.dev>
+Subject: Re: Unable to enable OpenCL with AMD Radeon VII
+Date: Sat, 04 Sep 2021 15:02:35 +0000
+Message-ID: <128078.c912988350@nixpkgs.nixlore.dev>
+In-Reply-To: <128078@nixpkgs.nixlore.dev>
+References: <128078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128462#issuecomment-912396786
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128078#issuecomment-912988350
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build imapsync perlPackages.EncodeIMAPUTF7
+I'm on 5.10.61 and still experiencing this problem on RVII.
+
+This is definitely something specific to Nix, same card and same kernel works perfectly on gentoo and ubuntu.
