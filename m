@@ -1,27 +1,34 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudatoolkit_11_{3,4}: init at 11.{3,4}.1
-Date: Sat, 04 Sep 2021 06:55:50 +0000
-Message-ID: <136655.rc702246986@nixpkgs.nixlore.dev>
-In-Reply-To: <136655.patch.0981d9473f64@nixpkgs.nixlore.dev>
-References: <136655@nixpkgs.nixlore.dev> <136655.patch.0981d9473f64@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shen-sources: 22.3 -> 22.4
+Date: Sat, 04 Sep 2021 06:57:01 +0000
+Message-ID: <136658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655#discussion_r702246986
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136658
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
-> @@ -56,5 +57,19 @@ in rec {
-> [...]
-> +    gcc = gcc9;
-> +  };
-> +
-> +  cudatoolkit_11_4 = common {
-> +    version = "11.4.1";
-> +    url = "https://developer.download.nvidia.com/compute/cuda/11.4.1/local_installers/cuda_11.4.1_470.57.02_linux.run";
-> +    sha256 = "sha256:0180pb1zfajb9l6blr467xkx01yp3snfwm2xix8x52crf6d36v6x";
-> +    gcc = gcc11;
+###### Motivation for this change
 
-When we're forced to use an older gcc for cuda, it can sometimes cause linking errors, because the cuda code and pure c++ code are using different versions of libstdc++. So maybe when possible we should use stdenv.cc here, instead of the newest available cc?
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136658
+base-commit: d431839ab4494499714f2b6f001413fe380607eb
