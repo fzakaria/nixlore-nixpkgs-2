@@ -1,40 +1,55 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stdenv/setup.sh: fix read -N 0 for bash 5
-Date: Sat, 04 Sep 2021 10:56:39 +0000
-Message-ID: <136677.patch.cf49c9126f28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bash: 4.4 -> 5.1
+Date: Sat, 04 Sep 2021 10:56:40 +0000
+Message-ID: <136677.patch.78aa74718c93@nixpkgs.nixlore.dev>
 In-Reply-To: <136677@nixpkgs.nixlore.dev>
 References: <136677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136677/commits/cf49c9126f281b7a083f681838d2e59d05021ba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136677/commits/78aa74718c937e66a4336709cb56130a83ba6621
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-somehow `read -N 0` behavior changed in bash 5. `read -d ''` has identical behavior
-the purpose of the function is to read stdin and exit 1 on a null byte (i.e. if stdin is the content of a binary)
-
-(cherry picked from commit 5d0acf20f88b1820cb8b641cfc5a43e973122701)
-(cherry picked from commit ede0ece05d470d3ea9fc04e8bf80cc5dafe152df)
+(cherry picked from commit b0502f9b421ce8f8f4a6777d2c781033328d91d6)
 ---
- pkgs/stdenv/generic/setup.sh | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index ec5a5e6dcb9d..84f7eefa2cfc 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -716,9 +716,11 @@ substituteStream() {
-     printf "%s" "${!var}"
- }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc9973bf4d7c..b58515201a66 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10592,24 +10592,24 @@ with pkgs;
  
-+# put the content of a file in a variable
-+# fail loudly if provided with a binary (containing null bytes)
- consumeEntire() {
-     # read returns non-0 on EOF, so we want read to fail
--    if IFS='' read -r -N 0 $1; then
-+    if IFS='' read -r -d '' $1 ; then
-         echo "consumeEntire(): ERROR: Input null bytes, won't process" >&2
-         return 1
-     fi
+   any-nix-shell = callPackage ../shells/any-nix-shell { };
+ 
+-  bash = lowPrio (callPackage ../shells/bash/4.4.nix {
++  bash_4 = lowPrio (callPackage ../shells/bash/4.4.nix {
+     binutils = stdenv.cc.bintools;
+   });
+-  bash_5 = lowPrio (callPackage ../shells/bash/5.1.nix {
++  bash = lowPrio (callPackage ../shells/bash/5.1.nix {
+     binutils = stdenv.cc.bintools;
+   });
+-  bashInteractive_5 = lowPrio (callPackage ../shells/bash/5.1.nix {
++  # WARNING: this attribute is used by nix-shell so it shouldn't be removed/renamed
++  bashInteractive = callPackage ../shells/bash/5.1.nix {
+     binutils = stdenv.cc.bintools;
+     interactive = true;
+     withDocs = true;
+-  });
++  };
+ 
+-  # WARNING: this attribute is used by nix-shell so it shouldn't be removed/renamed
+-  bashInteractive = callPackage ../shells/bash/4.4.nix {
++  bashInteractive_4 = lowPrio (callPackage ../shells/bash/4.4.nix {
+     binutils = stdenv.cc.bintools;
+     interactive = true;
+     withDocs = true;
+-  };
++  });
+ 
+   bash-completion = callPackage ../shells/bash/bash-completion { };
+ 
