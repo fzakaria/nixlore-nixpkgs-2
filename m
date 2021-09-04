@@ -1,15 +1,15 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] Merge release-21.05 into staging-next-21.05
-Date: Sat, 04 Sep 2021 14:21:57 +0000
-Message-ID: <136692.patch.7f5fb8d34570@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] Merge staging-next-21.05 into staging-21.05
+Date: Sat, 04 Sep 2021 14:21:58 +0000
+Message-ID: <136692.patch.200313cca5e5@nixpkgs.nixlore.dev>
 In-Reply-To: <136692@nixpkgs.nixlore.dev>
 References: <136692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/7f5fb8d345708871eb449628c7c3fa46896d8e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/200313cca5e57de3332185a8deaaafa9ddf0c0d7
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7f5fb8d345708871eb449628c7c3fa46896d8e9e is a merge and has no patch of its own.]
+[nixlore: commit 200313cca5e57de3332185a8deaaafa9ddf0c0d7 is a merge and has no patch of its own.]
