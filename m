@@ -1,38 +1,35 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Marc Seeger" <mseeger@fb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] icinga2: 2.12.4 -> 2.12.6
-Date: Sat, 04 Sep 2021 14:22:50 +0000
-Message-ID: <136692.patch.6a01d735d9b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] unixODBC: Add additional URL
+Date: Sat, 04 Sep 2021 14:22:51 +0000
+Message-ID: <136692.patch.2fcab1758345@nixpkgs.nixlore.dev>
 In-Reply-To: <136692@nixpkgs.nixlore.dev>
 References: <136692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/6a01d735d9b98192e261e41757de09ee9c80e13e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136692/commits/2fcab17583451191bcf2a82bf4f3aced6bca9b05
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 811af99f75f55097207020678d4dd0ec479040ca)
 ---
- pkgs/servers/monitoring/icinga2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/unixODBC/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/icinga2/default.nix b/pkgs/servers/monitoring/icinga2/default.nix
-index 44c512196c65..0adddb29e75f 100644
---- a/pkgs/servers/monitoring/icinga2/default.nix
-+++ b/pkgs/servers/monitoring/icinga2/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/libraries/unixODBC/default.nix b/pkgs/development/libraries/unixODBC/default.nix
+index ef70f4b2c37f..2ab717782e51 100644
+--- a/pkgs/development/libraries/unixODBC/default.nix
++++ b/pkgs/development/libraries/unixODBC/default.nix
+@@ -5,7 +5,10 @@ stdenv.mkDerivation rec {
+   version = "2.3.9";
  
- stdenv.mkDerivation rec {
-   pname = "icinga2${nameSuffix}";
--  version = "2.12.4";
-+  version = "2.12.6";
- 
-   src = fetchFromGitHub {
-     owner = "icinga";
-     repo = "icinga2";
-     rev = "v${version}";
--    sha256 = "sha256-SJBOZzLbmW4525G3w6BVS53kOd2bJ5rEbwwb4Lo5q8I=";
-+    sha256 = "1xgcwdqv6qzay5qhy25jr858kgszsy84ym8v9py53rnblj1rlcpn";
+   src = fetchurl {
+-    url = "ftp://ftp.unixodbc.org/pub/unixODBC/${pname}-${version}.tar.gz";
++    urls = [
++      "ftp://ftp.unixodbc.org/pub/unixODBC/${pname}-${version}.tar.gz"
++      "http://www.unixodbc.org/${pname}-${version}.tar.gz"
++    ];
+     sha256 = "sha256-UoM+rD1oHIsMmlpl8uvXRbOpZPII/HSPl35EAVoxsgc=";
    };
  
-   patches = [
