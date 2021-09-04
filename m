@@ -1,17 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron_{11,12,13,14}: updates
-Date: Sat, 04 Sep 2021 10:49:55 +0000
-Message-ID: <136531.c912952730@nixpkgs.nixlore.dev>
-In-Reply-To: <136531@nixpkgs.nixlore.dev>
-References: <136531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastjet: 3.3.4 -> 3.4.0
+Date: Sat, 04 Sep 2021 10:52:30 +0000
+Message-ID: <136359.rc702269428@nixpkgs.nixlore.dev>
+In-Reply-To: <136359.rc702267764@nixpkgs.nixlore.dev>
+References: <136359@nixpkgs.nixlore.dev> <136359.rc702267764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136531#issuecomment-912952730
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136359#discussion_r702269428
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/development/libraries/physics/fastjet/default.nix b/pkgs/development/libraries/physics/fastjet/default.nix
+> @@ -2,11 +2,11 @@
+> [...]
+>  
+>    src = fetchurl {
+>      url = "http://fastjet.fr/repo/fastjet-${version}.tar.gz";
+> -    sha256 = "00zwvmnp2j79z95n9lgnq67q02bqfgirqla8j9y6jd8k3r052as3";
+> +    hash = "sha256-7gfIdHyOrYbYjeSp5OjR6efXYUlz9WMbqCl/egJHi5E=";
+>    };
+>  
+>    buildInputs = [ python2 ];
 
-Backport to stable in https://github.com/NixOS/nixpkgs/pull/136676
+Yes
