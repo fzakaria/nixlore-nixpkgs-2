@@ -1,32 +1,32 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim-plugins.direnv.vim: fix directory for substitution
-Date: Sat, 04 Sep 2021 19:45:08 +0000
-Message-ID: <136718.patch.3bae4a54e28d@nixpkgs.nixlore.dev>
-In-Reply-To: <136718@nixpkgs.nixlore.dev>
-References: <136718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symlinkJoin: use mkDerivation instead of runCommand
+Date: Sat, 04 Sep 2021 19:45:46 +0000
+Message-ID: <136597.rc702321411@nixpkgs.nixlore.dev>
+In-Reply-To: <136597.patch.dcfd5b5523ff@nixpkgs.nixlore.dev>
+References: <136597@nixpkgs.nixlore.dev> <136597.patch.dcfd5b5523ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136718/commits/3bae4a54e28dfa952e550277c9f80602edc11617
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136597#discussion_r702321411
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes regression introduced by 0a913855a1ac
----
- pkgs/misc/vim-plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -313,27 +313,27 @@ rec {
+> [...]
+> -        done
+> -        ${postBuild}
+> -      '';
+> +      defaultAttr = {
+> +        inherit preferLocalBuild allowSubstitutes;
+> +        dontUnpack = true;
+> +        passAsFile = [ "paths" ];
+> +        installPhase = ''
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index f26258de3ba4..3e1219946618 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -203,7 +203,7 @@ self: super: {
- 
-   direnv-vim = super.direnv-vim.overrideAttrs (oa: {
-     preFixup = oa.preFixup or "" + ''
--      substituteInPlace $out/share/vim-plugins/direnv-vim/autoload/direnv.vim \
-+      substituteInPlace $out/share/vim-plugins/direnv.vim/autoload/direnv.vim \
-         --replace "let s:direnv_cmd = get(g:, 'direnv_cmd', 'direnv')" \
-           "let s:direnv_cmd = get(g:, 'direnv_cmd', '${lib.getBin direnv}/bin/direnv')"
-     '';
+This should keep semantics as similar to before as possible, specifically we want to avoid that specifying ordinary phases can work (this would be quite confusing, since `postBuild` is executed in `installPhase` here for example), also running things like `fixupPhase` and `configurePhase` as well as `buildPhase` which then no op is unnecessary.
+
+```suggestion
+        passAsFile = [ "paths" ];
+        buildCommand = ''
+```
