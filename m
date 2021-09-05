@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "P. R. d. O" <d.ol.rod@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] sstp: 1.0.13 -> 1.0.15
-Date: Sun, 05 Sep 2021 16:53:01 +0000
-Message-ID: <136797.patch.bfeebdf0fac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] winetricks: 20210206 -> 20210825
+Date: Sun, 05 Sep 2021 16:53:02 +0000
+Message-ID: <136797.patch.53b917498bc2@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/bfeebdf0fac06f13927a8f7d62ba5ba49109d1aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/53b917498bc2887c0a6f99a61fbb8fe1665e574c
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/sstp/default.nix | 4 ++--
+ pkgs/misc/emulators/wine/sources.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/sstp/default.nix b/pkgs/tools/networking/sstp/default.nix
-index 97e35949b15a..2fb82871c2b7 100644
---- a/pkgs/tools/networking/sstp/default.nix
-+++ b/pkgs/tools/networking/sstp/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
+index 59a24c106654..9d505ae34038 100644
+--- a/pkgs/misc/emulators/wine/sources.nix
++++ b/pkgs/misc/emulators/wine/sources.nix
+@@ -75,8 +75,8 @@ in rec {
  
- stdenv.mkDerivation rec {
-   pname = "sstp-client";
--  version = "1.0.13";
-+  version = "1.0.15";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/sstp-client/sstp-client/sstp-client-${version}.tar.gz";
--    sha256 = "06rjyncmgdy212xf9l9z6mfh4gdmgk7l4y841gb8lpbrl3y5h4ln";
-+    sha256 = "sha256-hISqUfv75Big661YrSCo7hxG7XH4AL4YvNI7Qua6rWQ=";
-   };
- 
-   patchPhase =
+   winetricks = fetchFromGitHub rec {
+     # https://github.com/Winetricks/winetricks/releases
+-    version = "20210206";
+-    sha256 = "sha256-tnwownY9A05nYlkYaoCQZjeGGHuE+kJYzA7MPE2bXnQ=";
++    version = "20210825";
++    sha256 = "sha256-exMhj3dS8uXCEgOaWbftaq94mBOmtZIXsXb9xNX5ha8=";
+     owner = "Winetricks";
+     repo = "winetricks";
+     rev = version;
