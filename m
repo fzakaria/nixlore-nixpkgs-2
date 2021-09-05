@@ -1,85 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] cowpatty: 4.6 -> 4.8
-Date: Sun, 05 Sep 2021 16:53:10 +0000
-Message-ID: <136797.patch.f452146df8a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python38Packages.google-cloud-firestore: 2.3.0 -> 2.3.1
+Date: Sun, 05 Sep 2021 16:53:11 +0000
+Message-ID: <136797.patch.5acfdf2ce072@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/f452146df8a5b6ac8920ddecbcec41a817dffff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/5acfdf2ce072838c475c9929462b75c0bb205073
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/cowpatty/default.nix | 50 +++++++++++++++++-------
- 1 file changed, 36 insertions(+), 14 deletions(-)
+ .../python-modules/google-cloud-firestore/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/cowpatty/default.nix b/pkgs/tools/security/cowpatty/default.nix
-index 4cd420650f3b..934b31a35da6 100644
---- a/pkgs/tools/security/cowpatty/default.nix
-+++ b/pkgs/tools/security/cowpatty/default.nix
-@@ -1,26 +1,48 @@
--{ lib, stdenv, fetchurl, openssl, libpcap
-+{ lib
-+, stdenv
-+, clang
-+, fetchFromGitHub
-+, installShellFiles
-+, openssl
-+, libpcap
- }:
+diff --git a/pkgs/development/python-modules/google-cloud-firestore/default.nix b/pkgs/development/python-modules/google-cloud-firestore/default.nix
+index 8c4b964b2b83..00276d581761 100644
+--- a/pkgs/development/python-modules/google-cloud-firestore/default.nix
++++ b/pkgs/development/python-modules/google-cloud-firestore/default.nix
+@@ -13,11 +13,11 @@
  
--with lib;
--
- stdenv.mkDerivation rec {
-   pname = "cowpatty";
--  version = "4.6";
--
--  buildInputs = [ openssl libpcap ];
-+  version = "4.8";
+ buildPythonPackage rec {
+   pname = "google-cloud-firestore";
+-  version = "2.3.0";
++  version = "2.3.1";
  
--  src = fetchurl {
--    url = "http://www.willhackforsushi.com/code/cowpatty/${version}/${pname}-${version}.tgz";
--    sha256 = "1hivh3bq2maxvqzwfw06fr7h8bbpvxzah6mpibh3wb85wl9w2gyd";
-+  src = fetchFromGitHub {
-+    owner = "joswr1ght";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0fvwwghhd7wsx0lw2dj9rdsjnirawnq3c6silzvhi0yfnzn5fs0s";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-gc68S+utdcO2OSCRAxyTCjnXBfUxWN/D7PfNg3cUzQ8=";
++    sha256 = "8f8e513cae105ba17c4d3949091bd816cbf6075c6ac91b1f7acb4d40359f8a5a";
    };
  
--  installPhase = "make DESTDIR=$out BINDIR=/bin install";
-+  nativeBuildInputs = [
-+    clang
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+    libpcap
-+  ];
-+
-+  makeFlags = [
-+    "DESTDIR=$(out)"
-+    "BINDIR=/bin"
-+  ];
-+
-+  postInstall = ''
-+    installManPage cowpatty.1
-+    installManPage genpmk.1
-+  '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "Offline dictionary attack against WPA/WPA2 networks";
--    license = licenses.gpl2;
--    homepage = "https://www.willhackforsushi.com/?page_id=50";
--    maintainers = with maintainers; [ nico202 ];
-+    homepage = "https://github.com/joswr1ght/cowpatty";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ nico202 fab ];
-     platforms = platforms.linux;
-   };
- }
+   propagatedBuildInputs = [
