@@ -1,62 +1,69 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python39Packages.isounidecode: init at 0.3
-Date: Sun, 05 Sep 2021 01:25:52 +0000
-Message-ID: <136737.patch.137f19d1d48b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python39Packages.pylyrics: init at 1.1.0
+Date: Sun, 05 Sep 2021 01:25:53 +0000
+Message-ID: <136737.patch.7d23657cf373@nixpkgs.nixlore.dev>
 In-Reply-To: <136737@nixpkgs.nixlore.dev>
 References: <136737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136737/commits/137f19d1d48b6d7c7901bb86729a2bce3588d4e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136737/commits/7d23657cf3732072652707a307f3660dd0c90dab
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/isounidecode/default.nix   | 23 +++++++++++++++++++
+ .../python-modules/pylyrics/default.nix       | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/isounidecode/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylyrics/default.nix
 
-diff --git a/pkgs/development/python-modules/isounidecode/default.nix b/pkgs/development/python-modules/isounidecode/default.nix
+diff --git a/pkgs/development/python-modules/pylyrics/default.nix b/pkgs/development/python-modules/pylyrics/default.nix
 new file mode 100644
-index 000000000000..388b7be391e0
+index 000000000000..df511b1c4c0f
 --- /dev/null
-+++ b/pkgs/development/python-modules/isounidecode/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/pylyrics/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildPythonPackage, fetchPypi, beautifulsoup4, requests }:
 +
 +buildPythonPackage rec {
-+  pname = "isounidecode";
-+  version = "0.3";
++  pname = "pylyrics";
++  version = "1.1.0";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-TbCpYsY0GCbJpprKq8L5I6WxJNU6M1voku8pFzvDHFs=";
++    pname = "PyLyrics";
++    inherit version;
++    extension = "zip";
++    sha256 = "sha256-xfNujvDtO0h6kkLONMGfloTkGKW7/9XTZ9wdFgS0zQs=";
 +  };
 +
-+  pythonImportsCheck = [ "isounidecode" ];
++  propagatedBuildInputs = [
++    beautifulsoup4
++    requests
++  ];
 +
-+  # no real tests included, fails to run
++  pythonImportsCheck = [ "PyLyrics" ];
++
++  # tries to connect to lyrics.wikia.com
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Python package for conversion and transliteration of unicode into ascii or iso-8859-1";
-+    homepage = "https://github.com/redvasily/isounidecode";
-+    license = licenses.bsd3;
++    description = "A Pythonic Implementation of lyrics.wikia.com for getting lyrics of songs ";
++    homepage = "https://github.com/geekpradd/PyLyrics";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dcd3f7d2312a..aa754138daf1 100644
+index aa754138daf1..69923489c0ff 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3692,6 +3692,8 @@ in {
+@@ -6305,6 +6305,8 @@ in {
  
-   isort = callPackage ../development/python-modules/isort { };
+   pylutron-caseta = callPackage ../development/python-modules/pylutron-caseta { };
  
-+  isounidecode = callPackage ../development/python-modules/isounidecode { };
++  pylyrics = callPackage ../development/python-modules/pylyrics { };
 +
-   isoweek = callPackage ../development/python-modules/isoweek { };
+   pylxd = callPackage ../development/python-modules/pylxd { };
  
-   itanium_demangler = callPackage ../development/python-modules/itanium_demangler { };
+   pylzma = callPackage ../development/python-modules/pylzma { };
