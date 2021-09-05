@@ -1,26 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octoprint.python.pkgs.octolapse: init at 0.4.1
-Date: Sun, 05 Sep 2021 08:31:42 +0000
-Message-ID: <136513.rc702388498@nixpkgs.nixlore.dev>
-In-Reply-To: <136513@nixpkgs.nixlore.dev>
-References: <136513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.datasette-publish-fly: init at 1.0.2
+Date: Sun, 05 Sep 2021 08:33:32 +0000
+Message-ID: <136484.c913110176@nixpkgs.nixlore.dev>
+In-Reply-To: <136484@nixpkgs.nixlore.dev>
+References: <136484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136513#discussion_r702388498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136484#issuecomment-913110176
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/file_read_backwards/default.nix b/pkgs/development/python-modules/file_read_backwards/default.nix
-> @@ -0,0 +1,20 @@
-> +{ lib, buildPythonPackage, fetchPypi, mock }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "file_read_backwards";
+Result of `nixpkgs-review pr 136484` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  pname = "file-read-backwards";
-```
+  2 packages built:
 
-Naming should follow PEP 0503 -> https://nixos.org/manual/nixpkgs/unstable/#contributing
+- python38Packages.datasette-publish-fly
+- python39Packages.datasette-publish-fly
