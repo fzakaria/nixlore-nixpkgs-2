@@ -1,39 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyezviz: 0.1.9.2 -> 0.1.9.3
-Date: Sun, 05 Sep 2021 08:08:39 +0000
-Message-ID: <136757.patch.7357a87d93e0@nixpkgs.nixlore.dev>
-In-Reply-To: <136757@nixpkgs.nixlore.dev>
-References: <136757@nixpkgs.nixlore.dev>
+Subject: Re: `enableDebugging` does not work anymore: `error: attribute 'override' missing`
+Date: Sun, 05 Sep 2021 08:08:51 +0000
+Message-ID: <136756.c913106711@nixpkgs.nixlore.dev>
+In-Reply-To: <136756@nixpkgs.nixlore.dev>
+References: <136756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136757/commits/7357a87d93e090d32971a93fc4d46e5f59888605
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136756#issuecomment-913106711
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyezviz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It worked in Aug 2018: https://discourse.nixos.org/t/debug-symbols-for-nix-shell-and-nix-build/804/2?u=trofi
 
-diff --git a/pkgs/development/python-modules/pyezviz/default.nix b/pkgs/development/python-modules/pyezviz/default.nix
-index 1c2593d5a6df..47337335fb6c 100644
---- a/pkgs/development/python-modules/pyezviz/default.nix
-+++ b/pkgs/development/python-modules/pyezviz/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyezviz";
--  version = "0.1.9.2";
-+  version = "0.1.9.3";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "baqs";
-     repo = "pyEzviz";
-     rev = version;
--    sha256 = "sha256-t5b2PuHC+ZY2uh+ryS+bjTS7kReZi0Rvlvkr98JFyH4=";
-+    sha256 = "sha256-TDFkEz8I0/YoAFhWSYkLqL4+R4yiqAu+QncEieAlh2A=";
-   };
- 
-   propagatedBuildInputs = [
+Bisected down to breakage at f110a182a66005782c0e58091bcda7243bf2a0ae:
+```
+$ git bisect bad
+f110a182a66005782c0e58091bcda7243bf2a0ae is the first bad commit
+commit f110a182a66005782c0e58091bcda7243bf2a0ae
+Author: John Ericson <John.Ericson@Obsidian.Systems>
+Date:   Mon Aug 16 21:16:29 2021 -0400
+
+    stdenv: Fix overriding + `overrideAttrs`
+
+    The old stdenv adapters were subtly wrong in two ways:
+
+     - `overrideAttrs` leaked the original, unoverridden `mkDerivation`.
+
+     - `stdenv.override` would throw away any manually-set `mkDerivation`
+       from a stdenv reverting to the original.
+
+    Now, `mkDerivation` is controlled (nearly directly) via an argument, and
+    always correctly closes over the final ("self") stdenv. This means the
+    adapters can work entirely via `.override` without any manual `stdenv //
+    ...`, and both those issues are fixed.
+
+    Note hashes are changed, because stdenvs no previously overridden like
+    `stdenvNoCC` and `crossLibcStdenv` now are. I had to add some
+    `dontDisableStatic = true` accordingly. The flip side however is that
+    since the overrides compose, we no longer need to override anything but
+    the default `stdenv` from which all the others are created.
+
+ pkgs/os-specific/linux/musl/default.nix |   1 +
+ pkgs/stdenv/adapters.nix                | 125 +++++++++++++++++++-------------
+ pkgs/stdenv/generic/default.nix         |   8 +-
+ pkgs/stdenv/generic/make-derivation.nix |  13 ++--
+ pkgs/top-level/stage.nix                |   7 +-
+ pkgs/top-level/static.nix               |  24 ------
+ 6 files changed, 94 insertions(+), 84 deletions(-)
+ ```
+ Looks like it stems from the fact that `hello.stdenv` does not expose `.override` anymore, only `.overrides`.
+
+/cc @Ericson2314 https://github.com/NixOS/nixpkgs/pull/134463
