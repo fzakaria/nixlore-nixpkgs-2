@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hck: 0.5.4 -> 0.6.1
-Date: Sat, 04 Sep 2021 23:16:00 +0000
-Message-ID: <136539.merged.1630797360@nixpkgs.nixlore.dev>
-In-Reply-To: <136539@nixpkgs.nixlore.dev>
-References: <136539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint.python.pkgs.ender3v2tempfix: init at unstable-2021-04-27
+Date: Sun, 05 Sep 2021 00:49:12 +0000
+Message-ID: <136349.rc702345925@nixpkgs.nixlore.dev>
+In-Reply-To: <136349.rc702267860@nixpkgs.nixlore.dev>
+References: <136349@nixpkgs.nixlore.dev> <136349.rc702267860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136539
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136349#discussion_r702345925
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e826b693a19cf039dc7b8e0bb2349c5f8a40a8e1.
+> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+> @@ -107,6 +107,24 @@ let
+> [...]
+> +        # Built-in dependency
+> +        (
+> +          self: super: {
+> +            file-read-backwards = self.buildPythonPackage rec {
+> +              pname = "file-read-backwards";
+> +              version = "2.0.0";
+> +
+> +              src = pkgs.python38Packages.fetchPypi {
+
+> Do we really need python38?
+
+Yes. We currently need python38.
