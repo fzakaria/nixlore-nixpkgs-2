@@ -1,15 +1,19 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] icewm: fix empty -I flag
-Date: Sun, 05 Sep 2021 16:08:21 +0000
-Message-ID: <136791.merged.1630858101@nixpkgs.nixlore.dev>
-In-Reply-To: <136791@nixpkgs.nixlore.dev>
-References: <136791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: nix.sshServe: add write option
+Date: Sun, 05 Sep 2021 16:10:04 +0000
+Message-ID: <136703.r746665203@nixpkgs.nixlore.dev>
+In-Reply-To: <136703@nixpkgs.nixlore.dev>
+References: <136703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136791
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136703#pullrequestreview-746665203
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 03e2d4870812f69ea3b6ccb3c8ed33b06c62ffc3.
+Approved.
+
+LGTM.
+
+Reviewed-by: L-as <L-as@users.noreply.github.com>
