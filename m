@@ -1,36 +1,85 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python38Packages.google-cloud-kms: 2.5.0 -> 2.6.0
-Date: Sun, 05 Sep 2021 16:53:09 +0000
-Message-ID: <136797.patch.b00e4cb94264@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] cowpatty: 4.6 -> 4.8
+Date: Sun, 05 Sep 2021 16:53:10 +0000
+Message-ID: <136797.patch.f452146df8a5@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/b00e4cb942648fef36a30617e9fc4197652e10d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/f452146df8a5b6ac8920ddecbcec41a817dffff0
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google-cloud-kms/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/cowpatty/default.nix | 50 +++++++++++++++++-------
+ 1 file changed, 36 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-kms/default.nix b/pkgs/development/python-modules/google-cloud-kms/default.nix
-index 9992dc7bc76f..98c4fc55044d 100644
---- a/pkgs/development/python-modules/google-cloud-kms/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-kms/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/tools/security/cowpatty/default.nix b/pkgs/tools/security/cowpatty/default.nix
+index 4cd420650f3b..934b31a35da6 100644
+--- a/pkgs/tools/security/cowpatty/default.nix
++++ b/pkgs/tools/security/cowpatty/default.nix
+@@ -1,26 +1,48 @@
+-{ lib, stdenv, fetchurl, openssl, libpcap
++{ lib
++, stdenv
++, clang
++, fetchFromGitHub
++, installShellFiles
++, openssl
++, libpcap
+ }:
  
- buildPythonPackage rec {
-   pname = "google-cloud-kms";
--  version = "2.5.0";
-+  version = "2.6.0";
+-with lib;
+-
+ stdenv.mkDerivation rec {
+   pname = "cowpatty";
+-  version = "4.6";
+-
+-  buildInputs = [ openssl libpcap ];
++  version = "4.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-OuvpnIJeG+O+2Teopq8FYJOHIyi1V3RdlmJEq/fFSxM=";
-+    sha256 = "44be4673ad0a327ea6447967216e124fcd4c7487ca886f000446f6db209988af";
+-  src = fetchurl {
+-    url = "http://www.willhackforsushi.com/code/cowpatty/${version}/${pname}-${version}.tgz";
+-    sha256 = "1hivh3bq2maxvqzwfw06fr7h8bbpvxzah6mpibh3wb85wl9w2gyd";
++  src = fetchFromGitHub {
++    owner = "joswr1ght";
++    repo = pname;
++    rev = version;
++    sha256 = "0fvwwghhd7wsx0lw2dj9rdsjnirawnq3c6silzvhi0yfnzn5fs0s";
    };
  
-   propagatedBuildInputs = [ grpc-google-iam-v1 google-api-core libcst proto-plus ];
+-  installPhase = "make DESTDIR=$out BINDIR=/bin install";
++  nativeBuildInputs = [
++    clang
++    installShellFiles
++  ];
++
++  buildInputs = [
++    openssl
++    libpcap
++  ];
++
++  makeFlags = [
++    "DESTDIR=$(out)"
++    "BINDIR=/bin"
++  ];
++
++  postInstall = ''
++    installManPage cowpatty.1
++    installManPage genpmk.1
++  '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Offline dictionary attack against WPA/WPA2 networks";
+-    license = licenses.gpl2;
+-    homepage = "https://www.willhackforsushi.com/?page_id=50";
+-    maintainers = with maintainers; [ nico202 ];
++    homepage = "https://github.com/joswr1ght/cowpatty";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ nico202 fab ];
+     platforms = platforms.linux;
+   };
+ }
