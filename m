@@ -1,57 +1,42 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/modules/jenkins: Test the CLI
-Date: Sun, 05 Sep 2021 15:00:01 +0000
-Message-ID: <136790.patch.4fc6ec50c55c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] jenkins: 2.289.2 -> 2.289.3
+Date: Sun, 05 Sep 2021 15:00:02 +0000
+Message-ID: <136790.patch.f8c9de28ebd3@nixpkgs.nixlore.dev>
 In-Reply-To: <136790@nixpkgs.nixlore.dev>
 References: <136790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136790/commits/4fc6ec50c55c816a31f95f0fba3dbbef112b86f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136790/commits/f8c9de28ebd31d32f467c64361f09afcf9a8c99d
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Pamplemousse <xav.maso@gmail.com>
-(cherry picked from commit 4f093b8fdb3e6b7102ad99089712beca2ae49abb)
+(cherry picked from commit 7bc3dafc445c303c28b364aedeca5f130cde4159)
 ---
- nixos/tests/jenkins-cli.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 nixos/tests/jenkins-cli.nix
+ .../tools/continuous-integration/jenkins/default.nix     | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/jenkins-cli.nix b/nixos/tests/jenkins-cli.nix
-new file mode 100644
-index 000000000000..f25e1604da33
---- /dev/null
-+++ b/nixos/tests/jenkins-cli.nix
-@@ -0,0 +1,30 @@
-+import ./make-test-python.nix ({ pkgs, ...} : rec {
-+  name = "jenkins-cli";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ pamplemousse ];
-+  };
-+
-+  nodes = {
-+    machine =
-+      { ... }:
-+      {
-+        services.jenkins = {
-+          enable = true;
-+          withCLI = true;
-+        };
-+      };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+
-+    machine.wait_for_unit("jenkins")
-+
-+    assert "JENKINS_URL" in machine.succeed("env")
-+    assert "http://0.0.0.0:8080" in machine.succeed("echo $JENKINS_URL")
-+
-+    machine.succeed(
-+        "jenkins-cli -auth admin:$(cat /var/lib/jenkins/secrets/initialAdminPassword)"
-+    )
-+  '';
-+})
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index 88156f815ab8..4af5738d91b5 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -1,13 +1,14 @@
+-{ lib, stdenv, fetchurl, common-updater-scripts, coreutils, git, gnused, makeWrapper, nix
+-, nixfmt, openjdk, writeScript, nixosTests, jq, cacert, curl }:
++{ lib, stdenv, fetchurl, common-updater-scripts, coreutils, git, gnused
++, makeWrapper, nix, nixfmt, openjdk, writeScript, nixosTests, jq, cacert, curl
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "jenkins";
+-  version = "2.289.2";
++  version = "2.289.3";
+ 
+   src = fetchurl {
+     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
+-    sha256 = "0413ymfrb00ifxl8ww8nn8y4k07jhgsaxaw2h0qnfh9s6yxifpbf";
++    sha256 = "11wb4kqy1hja2fgnqsr6p0khdyvinclprxz9z5m58czrsllzsvcr";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
