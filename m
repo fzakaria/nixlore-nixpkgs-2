@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.14.5 -> 0.14.7
-Date: Sun, 05 Sep 2021 13:02:06 +0000
-Message-ID: <136745.merged.1630846926@nixpkgs.nixlore.dev>
-In-Reply-To: <136745@nixpkgs.nixlore.dev>
-References: <136745@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_android-studio:_2020.3.1.23_=E2=86=92_2020.3.1.?= =?utf-8?q?24?=
+Date: Sun, 05 Sep 2021 13:39:47 +0000
+Message-ID: <136606.merged.1630849187@nixpkgs.nixlore.dev>
+In-Reply-To: <136606@nixpkgs.nixlore.dev>
+References: <136606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136745
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136606
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f287467eda5ed7f6752bd5f52e533cc5d502211.
+Merged into master as 1f11d5dcd2bf8c999fa351392198fae1e860bf4a.
