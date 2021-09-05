@@ -1,26 +1,15 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: restore OpenCL support.
-Date: Sun, 05 Sep 2021 19:46:08 +0000
-Message-ID: <136402.rc702468545@nixpkgs.nixlore.dev>
-In-Reply-To: <136402.rc702449323@nixpkgs.nixlore.dev>
-References: <136402@nixpkgs.nixlore.dev> <136402.rc702449323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octoprint.python.pkgs.octolapse: init at 0.4.1
+Date: Sun, 05 Sep 2021 20:06:16 +0000
+Message-ID: <136513.c913219616@nixpkgs.nixlore.dev>
+In-Reply-To: <136513@nixpkgs.nixlore.dev>
+References: <136513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136402#discussion_r702468545
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136513#issuecomment-913219616
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -116,6 +117,10 @@ self = stdenv.mkDerivation {
->      "-Dgallium-nine=${boolToString enableGalliumNine}" # Direct3D in Wine
->      "-Dosmesa=${boolToString enableOSMesa}" # used by wine
->      "-Dmicrosoft-clc=disabled" # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
-> +
-> +    # OpenCL
-> +    "-Dgallium-opencl=icd" # Enable the gallium OpenCL frontend
-> +    "-Dclang-libdir=${llvmPackages.clang-unwrapped.lib}/lib"
->    ] ++ optionals stdenv.isLinux [
-
-Good point. I moved the options to the Linux-specific ones.
+It's better to have file-read-backwards added this way. Use this PR for octolapse, I'll drop it from mine.
