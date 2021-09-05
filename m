@@ -1,38 +1,42 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] black: remove appdirs dependency
-Date: Sun, 05 Sep 2021 15:41:59 +0000
-Message-ID: <136792.patch.05cb210e9fa6@nixpkgs.nixlore.dev>
-In-Reply-To: <136792@nixpkgs.nixlore.dev>
-References: <136792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/terminfo: inherit TERMINFO* env vars also for doas
+Date: Sun, 05 Sep 2021 15:57:12 +0000
+Message-ID: <136793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136792/commits/05cb210e9fa637a3926caa230b3b2800489d630a
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136793
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/black/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+This should mirror the behavior we implement for sudo: The TERMINFO and
+TERMINFO_DIRS variables are inherited from the normal user's
+environment, so terminfo files installed in the user's profile can be
+found by ncurses applications running as root.
 
-diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-index 775e42e1ed72..772ad57e7fe3 100644
---- a/pkgs/development/python-modules/black/default.nix
-+++ b/pkgs/development/python-modules/black/default.nix
-@@ -2,7 +2,6 @@
- , buildPythonPackage, fetchPypi, pythonOlder, setuptools-scm, pytestCheckHook
- , aiohttp
- , aiohttp-cors
--, appdirs
- , attrs
- , click
- , colorama
-@@ -60,7 +59,6 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     aiohttp
-     aiohttp-cors
--    appdirs
-     attrs
-     click
-     colorama
+Unfortunately we can't do this in `config/terminfo.nix` like we do for
+sudo — instead we need to inline this like we do for `SSH_AUTH_SOCK`.
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136793
+base-commit: d924c2327b5a0b083035c168549aa40685ed47a8
