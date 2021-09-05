@@ -1,19 +1,20 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yadm: 3.1.0 -> 3.1.1
-Date: Sun, 05 Sep 2021 12:28:37 +0000
-Message-ID: <136748.r746646424@nixpkgs.nixlore.dev>
-In-Reply-To: <136748@nixpkgs.nixlore.dev>
-References: <136748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.05] libarchive: 3.5.1 -> 3.5.2
+Date: Sun, 05 Sep 2021 12:33:33 +0000
+Message-ID: <136785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136748#pullrequestreview-746646424
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136785
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-21.05`, triggered by a label in #135521.
 
-Tested a few basic commands with executable. LGTM.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: abathur <abathur@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136785
+base-commit: 60cf7c25271a5090c1d22dd7f84ecdadf9f43dc4
