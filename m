@@ -1,36 +1,31 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rdfind: 1.4.1 -> 1.5.0
-Date: Sun, 05 Sep 2021 08:20:01 +0000
-Message-ID: <136764.patch.4a49353e9b2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rdfind: clarify license
+Date: Sun, 05 Sep 2021 08:20:02 +0000
+Message-ID: <136764.patch.434b9bde9368@nixpkgs.nixlore.dev>
 In-Reply-To: <136764@nixpkgs.nixlore.dev>
 References: <136764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136764/commits/4a49353e9b2bd896c13c826a70dc49686363cb74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136764/commits/434b9bde936866887c7fa9f9fa7c080d56e352eb
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/rdfind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/rdfind/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/filesystems/rdfind/default.nix b/pkgs/tools/filesystems/rdfind/default.nix
-index 08562aed3635..7be3bed48bf2 100644
+index 7be3bed48bf2..912456154744 100644
 --- a/pkgs/tools/filesystems/rdfind/default.nix
 +++ b/pkgs/tools/filesystems/rdfind/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rdfind";
--  version = "1.4.1";
-+  version = "1.5.0";
- 
-   src = fetchurl {
-     url = "https://rdfind.pauldreik.se/${pname}-${version}.tar.gz";
--    sha256 = "132y3wwgnbpdx6f90q0yahd3nkr4cjzcy815ilc8p97b4vn17iih";
-+    sha256 = "103hfqzgr6izmj57fcy4jsa2nmb1ax43q4b5ij92pcgpaq9fsl21";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://rdfind.pauldreik.se/";
+     description = "Removes or hardlinks duplicate files very swiftly";
+-    license = lib.licenses.gpl2;
++    license = licenses.gpl2Plus;
+     maintainers = [ maintainers.wmertens ];
+     platforms = platforms.all;
    };
- 
-   buildInputs = [ nettle ];
