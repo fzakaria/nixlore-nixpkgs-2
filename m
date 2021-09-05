@@ -1,54 +1,36 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icewm: fix trailing -I compilation errors
-Date: Sun, 05 Sep 2021 15:27:30 +0000
-Message-ID: <136791.patch.010096974f03@nixpkgs.nixlore.dev>
-In-Reply-To: <136791@nixpkgs.nixlore.dev>
-References: <136791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] black: 21.7b0 -> 21.8b0
+Date: Sun, 05 Sep 2021 15:41:56 +0000
+Message-ID: <136792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136791/commits/010096974f03009d221b533dd5c16c3d8b794ba1
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136792
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes
+###### Motivation for this change
 
-cc1plus: error: to generate dependencies you must specify either '-M' or
-'-MM'
+Bumped black and pathspec (due to a new requirement from black)
 
-errors which occur while compiling due to trailing -I for libintl,
-which appears to be found now but without requiring any include/link
-flags.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/window-managers/icewm/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/applications/window-managers/icewm/default.nix b/pkgs/applications/window-managers/icewm/default.nix
-index 1584b7fed019..e4efc13262d2 100644
---- a/pkgs/applications/window-managers/icewm/default.nix
-+++ b/pkgs/applications/window-managers/icewm/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , asciidoc
- , cmake
- , expat
-@@ -48,6 +49,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-R06tiWS9z6K5Nbi+vvk7DyozpcFdrHleMeh7Iq/FfHQ=";
-   };
- 
-+  patches = [
-+    # https://github.com/ice-wm/icewm/pull/57
-+    # Fix trailing -I that leads to "to generate dependencies you must specify either '-M' or '-MM'"
-+    (fetchpatch {
-+      url = "https://github.com/ice-wm/icewm/pull/57/commits/ebd2c45341cc31755758a423392a0f78a64d2d37.patch";
-+      sha256 = "16m9znd3ijcfl7la3l27ac3clx8l9qng3fprkpxqcifd89ny1ml5";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     asciidoc
-     cmake
+GitHub: https://github.com/NixOS/nixpkgs/pull/136792
+base-commit: 84bf8623f74d0ac74dddb02e9e7812162a1d5ac9
