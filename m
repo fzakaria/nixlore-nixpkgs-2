@@ -1,36 +1,36 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] black: 21.7b0 -> 21.8b0
-Date: Sun, 05 Sep 2021 15:41:56 +0000
-Message-ID: <136792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pathspec: 0.8.1 -> 0.9.0
+Date: Sun, 05 Sep 2021 15:41:57 +0000
+Message-ID: <136792.patch.d4ab63cc2a62@nixpkgs.nixlore.dev>
+In-Reply-To: <136792@nixpkgs.nixlore.dev>
+References: <136792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136792/commits/d4ab63cc2a624184718c6be9492ecb55839e36ee
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bumped black and pathspec (due to a new requirement from black)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136792
-base-commit: 84bf8623f74d0ac74dddb02e9e7812162a1d5ac9
+ pkgs/development/python-modules/pathspec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pathspec/default.nix b/pkgs/development/python-modules/pathspec/default.nix
+index cd51747d5678..1ad8a7564dd0 100644
+--- a/pkgs/development/python-modules/pathspec/default.nix
++++ b/pkgs/development/python-modules/pathspec/default.nix
+@@ -5,11 +5,11 @@
+ 
+ buildPythonPackage rec {
+   pname   = "pathspec";
+-  version = "0.8.1";
++  version = "0.9.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "86379d6b86d75816baba717e64b1a3a3469deb93bb76d613c9ce79edc5cb68fd";
++    sha256 = "sha256-5WRJlDWiZz1Yb2shMLtblfBKO6Bvgbj4lbZRo8dqq7E=";
+   };
+ 
+   meta = {
