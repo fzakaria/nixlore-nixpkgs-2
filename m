@@ -1,54 +1,48 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "Vladimir Serov" <me@cab404.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] emacs.pkgs.bqn-mode: init at unstable-2021-09-04
-Date: Sun, 05 Sep 2021 16:53:29 +0000
-Message-ID: <136797.patch.287383c61e51@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] super-slicer: 2.3.56.5 -> 2.3.56.8
+Date: Sun, 05 Sep 2021 16:53:30 +0000
+Message-ID: <136797.patch.c879a416bbcf@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/287383c61e51b1e11f933550e4a9acfe9d3477c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/c879a416bbcf94f2895bc80ec970f8dd2b4f3cf8
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs/elisp-packages/manual-packages.nix  | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/applications/misc/prusa-slicer/super-slicer.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 015a8e27f8e1..1140eb42c9c8 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -78,6 +78,31 @@
+diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+index 2bf28aa892f5..bc9b83178da0 100644
+--- a/pkgs/applications/misc/prusa-slicer/super-slicer.nix
++++ b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchFromGitHub, makeDesktopItem, prusa-slicer }:
+ let
+   appname = "SuperSlicer";
+-  version = "2.3.56.5";
++  version = "2.3.56.8";
+   pname = "super-slicer";
+   description = "PrusaSlicer fork with more features and faster development cycle";
+   override = super: {
+@@ -10,13 +10,15 @@ let
+     src = fetchFromGitHub {
+       owner = "supermerill";
+       repo = "SuperSlicer";
+-      sha256 = "sha256-Gg+LT1YKyUGNJE9XvWE1LSlIQ6Vq5GfVBTUw/A7Qx7E=";
++      sha256 = "sha256-em0OgrcPaV2VYM8DpvtVJjgdojStMF/ROUEtZ8iLZfo=";
+       rev = version;
+       fetchSubmodules = true;
      };
-   };
  
-+  # may be part of MELPA in the future, see
-+  # https://github.com/mlochbaum/BQN/issues/10#issuecomment-912982874
-+  bqn-mode = self.trivialBuild {
-+    pname = "bqn-mode";
-+    version = "unstable-2021-09-04";
-+
-+    src = pkgs.fetchFromGitHub {
-+      owner = "mlochbaum";
-+      repo = "BQN";
-+      rev = "e623a2fcafdf5fd6c8d31570175284805c4f34d9";
-+      sha256 = "1a2lpxy3bak4724r0ns4la5d0j6484ngi73kcwp82vgbbpk7lcrp";
-+    };
-+
-+    postUnpack = ''
-+      sourceRoot="$sourceRoot/editors/emacs"
-+    '';
-+
-+    meta = {
-+      description = "Emacs mode for BQN";
-+      license = lib.licenses.gpl3Only;
-+      maintainers = [ lib.maintainers.sternenseemann ];
-+      homepage = "https://mlochbaum.github.io/BQN/editors/index.html";
-+    };
-+  };
-+
-   ghc-mod = melpaBuild {
-     pname = "ghc";
-     version = pkgs.haskellPackages.ghc-mod.version;
+     # We don't need PS overrides anymore, and gcode-viewer is embedded in the binary.
+     postInstall = null;
++    dontStrip = true;
++    separateDebugInfo = true;
+ 
+     # See https://github.com/supermerill/SuperSlicer/issues/432
+     cmakeFlags = super.cmakeFlags ++ [
