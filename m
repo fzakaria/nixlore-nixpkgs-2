@@ -1,36 +1,62 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tauon: init at 6.7.1
-Date: Sun, 05 Sep 2021 01:25:51 +0000
-Message-ID: <136737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python39Packages.isounidecode: init at 0.3
+Date: Sun, 05 Sep 2021 01:25:52 +0000
+Message-ID: <136737.patch.137f19d1d48b@nixpkgs.nixlore.dev>
+In-Reply-To: <136737@nixpkgs.nixlore.dev>
+References: <136737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136737/commits/137f19d1d48b6d7c7901bb86729a2bce3588d4e9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/136735
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136737
-base-commit: 5881fc5a6e2e6802ce8611e2c1bdb976e0935537
+ .../python-modules/isounidecode/default.nix   | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/isounidecode/default.nix
+
+diff --git a/pkgs/development/python-modules/isounidecode/default.nix b/pkgs/development/python-modules/isounidecode/default.nix
+new file mode 100644
+index 000000000000..388b7be391e0
+--- /dev/null
++++ b/pkgs/development/python-modules/isounidecode/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "isounidecode";
++  version = "0.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-TbCpYsY0GCbJpprKq8L5I6WxJNU6M1voku8pFzvDHFs=";
++  };
++
++  pythonImportsCheck = [ "isounidecode" ];
++
++  # no real tests included, fails to run
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Python package for conversion and transliteration of unicode into ascii or iso-8859-1";
++    homepage = "https://github.com/redvasily/isounidecode";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dcd3f7d2312a..aa754138daf1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3692,6 +3692,8 @@ in {
+ 
+   isort = callPackage ../development/python-modules/isort { };
+ 
++  isounidecode = callPackage ../development/python-modules/isounidecode { };
++
+   isoweek = callPackage ../development/python-modules/isoweek { };
+ 
+   itanium_demangler = callPackage ../development/python-modules/itanium_demangler { };
