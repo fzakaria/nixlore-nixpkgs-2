@@ -1,35 +1,37 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [21.05] Jenkins updates
-Date: Sun, 05 Sep 2021 14:59:56 +0000
-Message-ID: <136790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] jenkins: 2.277.4 -> 2.289.1
+Date: Sun, 05 Sep 2021 14:59:57 +0000
+Message-ID: <136790.patch.901a42ea21fe@nixpkgs.nixlore.dev>
+In-Reply-To: <136790@nixpkgs.nixlore.dev>
+References: <136790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136790/commits/901a42ea21fea87a5960b2900dfccf60ac586488
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Get the latest (stable) jenkins. (And to ease cherry-picking, the `jenkins-cli` changes are included.)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 14a6aedeeacac931e2ab96395de82831298f3188)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136790
-base-commit: 1e5c35dfbc8e0ad8c35aa1a6446f442ca1ec5234
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index 67074d435435..415b22894cbe 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jenkins";
+-  version = "2.277.4";
++  version = "2.289.1";
+ 
+   src = fetchurl {
+     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
+-    sha256 = "19z72d0rkxpvl03aqz102in9ln08r9831lj3ymsgmglk8c37ici6";
++    sha256 = "1wkm1y2bj245b9i51vhns9qfxc6xm44hg60vhgmswndcy5pwrybh";
+   };
+ 
+   buildCommand = ''
