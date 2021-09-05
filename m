@@ -1,26 +1,23 @@
 From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Formula request: fheroes2
-Date: Sun, 05 Sep 2021 12:03:10 +0000
-Message-ID: <136781@nixpkgs.nixlore.dev>
+Subject: Brother 9020CDW support
+Date: Sun, 05 Sep 2021 12:05:40 +0000
+Message-ID: <136782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136782
 X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**fheroes2**
-_Free Heroes of Might and Magic II (fheroes2) is a recreation of HoMM2 game engine._
+**CUPSwrapper printer driver for Brother 9020CDW**
 
 **Metadata**
 
-* homepage URL: https://github.com/ihhub/fheroes2
-* source URL: https://github.com/ihhub/fheroes2/i
+* homepage URL: https://support.brother.com/g/b/downloadend.aspx?c=eu_ot&lang=en&prod=dcp9020cdw_eu&os=128&dlid=dlf100443_000&flang=4&type3=561
+* source URL: https://support.brother.com/g/b/downloadend.aspx?c=eu_ot&lang=en&prod=dcp9020cdw_eu&os=128&dlid=dlf100443_000&flang=4&type3=561
 * license: gpl2
-* platforms: linux, darwin
-
-Relevant ticket: https://github.com/ihhub/fheroes2/issues/4169
+* platforms: linux
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/136781
+GitHub: https://github.com/NixOS/nixpkgs/issues/136782
