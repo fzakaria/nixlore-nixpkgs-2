@@ -1,41 +1,38 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] sstp: clarify license
-Date: Sun, 05 Sep 2021 16:54:10 +0000
-Message-ID: <136797.patch.d705ef6521cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] sstp: rename phase
+Date: Sun, 05 Sep 2021 16:54:11 +0000
+Message-ID: <136797.patch.420797fe78ce@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/d705ef6521cfc764d9028d0ab8f51618c37ec69a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/420797fe78cef3c38e724492a32230020f37ce42
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/sstp/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/sstp/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/networking/sstp/default.nix b/pkgs/tools/networking/sstp/default.nix
-index 2fb82871c2b7..63b3cc21e0c4 100644
+index 63b3cc21e0c4..151538462a35 100644
 --- a/pkgs/tools/networking/sstp/default.nix
 +++ b/pkgs/tools/networking/sstp/default.nix
-@@ -22,13 +22,14 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [ libevent openssl ppp ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "SSTP client for Linux";
-     homepage = "http://sstp-client.sourceforge.net/";
--    platforms = lib.platforms.linux;
--    maintainers = [ lib.maintainers.ktosiek ];
--    license = lib.licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ktosiek ];
-+    license = licenses.gpl2Plus;
+@@ -9,11 +9,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-hISqUfv75Big661YrSCo7hxG7XH4AL4YvNI7Qua6rWQ=";
    };
- }
+ 
+-  patchPhase =
+-    ''
+-      sed 's,/usr/sbin/pppd,${ppp}/sbin/pppd,' -i src/sstp-pppd.c
+-      sed "s,sstp-pppd-plugin.so,$out/lib/pppd/sstp-pppd-plugin.so," -i src/sstp-pppd.c
+-    '';
++  postPatch = ''
++    sed 's,/usr/sbin/pppd,${ppp}/sbin/pppd,' -i src/sstp-pppd.c
++    sed "s,sstp-pppd-plugin.so,$out/lib/pppd/sstp-pppd-plugin.so," -i src/sstp-pppd.c
++  '';
+ 
+   configureFlags = [
+     "--with-openssl=${openssl.dev}"
