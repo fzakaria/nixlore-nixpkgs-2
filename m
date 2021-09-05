@@ -1,32 +1,36 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sasquatch: support cross-compilation
-Date: Sun, 05 Sep 2021 08:53:39 +0000
-Message-ID: <136772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sasquatch: support cross-compilation
+Date: Sun, 05 Sep 2021 08:53:40 +0000
+Message-ID: <136772.patch.219d3e437e55@nixpkgs.nixlore.dev>
+In-Reply-To: <136772@nixpkgs.nixlore.dev>
+References: <136772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136772/commits/219d3e437e55741d7d8e2ce1265ba48b0e05afd0
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation for sasquatch, used e.g. by mobile-nixos: https://hydra.nixos.org/build/152116607
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136772
-base-commit: f35d7abb7573319e6ba2b752d0804592cc485e76
+ pkgs/tools/filesystems/sasquatch/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/filesystems/sasquatch/default.nix b/pkgs/tools/filesystems/sasquatch/default.nix
+index b14dc620e421..238223c4981e 100644
+--- a/pkgs/tools/filesystems/sasquatch/default.nix
++++ b/pkgs/tools/filesystems/sasquatch/default.nix
+@@ -48,7 +48,12 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = [ "INSTALL_DIR=\${out}/bin" ];
+ 
+-  makeFlags = [ "XZ_SUPPORT=1" ]
++  makeFlags = [
++    "XZ_SUPPORT=1"
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "CXX=${stdenv.cc.targetPrefix}c++"
++    "AR=${stdenv.cc.targetPrefix}ar"
++  ]
+     ++ lib.optional lz4Support "LZ4_SUPPORT=1";
+ 
+   meta = with lib; {
