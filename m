@@ -1,15 +1,22 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bamf: 0.5.4 -> 0.5.5
-Date: Sun, 05 Sep 2021 11:24:56 +0000
-Message-ID: <136750.c913135145@nixpkgs.nixlore.dev>
-In-Reply-To: <136750@nixpkgs.nixlore.dev>
-References: <136750@nixpkgs.nixlore.dev>
+Subject: Megasync: autostart doesn't work
+Date: Sun, 05 Sep 2021 11:50:30 +0000
+Message-ID: <136778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136750#issuecomment-913135145
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136778
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the `0.5.5+21.10.20210710` version contains useful patches, we can use it, but let the nix package version be `0.5.5`. It does not need to show that we have additional patches.
+Megasync creates .desktop file with pre-hardcoded path to its binary in /usr/bin. /usr/bin is empty on NixOS and the path needs to be retrieved programmatically instead of being hardcoded.
+
+I've created an upstream ticket: https://github.com/meganz/MEGAsync/issues/616
+
+Though it makes sense to patch the applicaiton on nixpkgs level, mega is known to be hesitant to deliver minor patches.
+
+Possibly related: Possibly related: NixOS/nixpkgs#94954
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/136778
