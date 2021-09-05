@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-cluster: 0.14.0 -> 0.14.1
-Date: Thu, 02 Sep 2021 19:36:27 +0000
-Message-ID: <134342.merged.1630611387@nixpkgs.nixlore.dev>
-In-Reply-To: <134342@nixpkgs.nixlore.dev>
-References: <134342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jibri: init at 8.0-93-g51fe7a2
+Date: Sun, 05 Sep 2021 01:50:03 +0000
+Message-ID: <134237.merged.1630806603@nixpkgs.nixlore.dev>
+In-Reply-To: <134237@nixpkgs.nixlore.dev>
+References: <134237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134342
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134237
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b12705711cc7c135014a0122ce50b0f526b27a63.
+Merged into master as 9716b08f49c49c616be1d915b54468bb05a69f0f.
