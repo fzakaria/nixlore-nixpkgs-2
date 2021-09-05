@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.python-nomad: 1.2.1 -> 1.3.0
-Date: Sun, 05 Sep 2021 09:04:09 +0000
-Message-ID: <136423.c913113935@nixpkgs.nixlore.dev>
-In-Reply-To: <136423@nixpkgs.nixlore.dev>
-References: <136423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nimpackages / buildNimPackage
+Date: Sun, 05 Sep 2021 09:13:49 +0000
+Message-ID: <136489.rc702393557@nixpkgs.nixlore.dev>
+In-Reply-To: <136489.rc702264513@nixpkgs.nixlore.dev>
+References: <136489@nixpkgs.nixlore.dev> <136489.rc702264513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136423#issuecomment-913113935
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136489#discussion_r702393557
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136423` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/nim-packages/build-nim-package/default.nix b/pkgs/development/nim-packages/build-nim-package/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    '';
+> +  };
+> +
+> +in { nativeBuildInputs ? [ ], configurePhase ? null, buildPhase ? null
+> +, checkPhase ? null, installPhase ? null, meta ? { }, ... }@attrs:
+> +
+> +stdenv.mkDerivation (attrs // {
+> +  nativeBuildInputs = [ nim nim_builder ] ++ nativeBuildInputs;
 
-  2 packages built:
-
-- python38Packages.python-nomad
-- python39Packages.python-nomad
+Good idea.
