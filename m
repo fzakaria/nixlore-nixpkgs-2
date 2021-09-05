@@ -1,33 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update vcsh to 2.x
-Date: Sun, 05 Sep 2021 07:41:59 +0000
-Message-ID: <136720.rc702382464@nixpkgs.nixlore.dev>
-In-Reply-To: <136720.patch.074ef76e99b3@nixpkgs.nixlore.dev>
-References: <136720@nixpkgs.nixlore.dev> <136720.patch.074ef76e99b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hck: 0.6.1 -> 0.6.2
+Date: Sun, 05 Sep 2021 07:45:36 +0000
+Message-ID: <136736.c913103050@nixpkgs.nixlore.dev>
+In-Reply-To: <136736@nixpkgs.nixlore.dev>
+References: <136736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136720#discussion_r702382464
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136736#issuecomment-913103050
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/vcsh/default.nix b/pkgs/applications/version-management/vcsh/default.nix
-> @@ -1,26 +1,42 @@
-> [...]
-> +, pkg-config
-> +, autoconf
-> +, automake
-> +, git
-> +, perlPackages
-> +}:
->  
->  stdenv.mkDerivation {
+Result of `nixpkgs-review pr 136736` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Maybe use `mkDerivation rec` to re-use `version` in `src`.
+  1 package built:
 
-(Also will be nice to squash all the commits into one)
-
-```suggestion
-stdenv.mkDerivation rec {
-```
+- hck
