@@ -1,55 +1,113 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bamf: 0.5.4 -> 0.5.5
-Date: Sun, 05 Sep 2021 05:21:03 +0000
-Message-ID: <136750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bamf: 0.5.4 -> 0.5.5
+Date: Sun, 05 Sep 2021 05:21:04 +0000
+Message-ID: <136750.patch.7559cd660120@nixpkgs.nixlore.dev>
+In-Reply-To: <136750@nixpkgs.nixlore.dev>
+References: <136750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136750/commits/7559cd66012025da118062d3c8b32dbfc4a9d41e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://git.launchpad.net/~unity-team/bamf/tree/debian/changelog
-
-  * debian/control:
-    - update default vcs to git
-    - Drop B-D on dbus-x11, rather versioned build-depend on dbus (>= 1.8)
-    - Bump Standards-Version: to 4.1.5.
-  * debian/gbp.conf: added default settings
-  * [bamf-tab: Fix spelling](https://git.launchpad.net/~unity-team/bamf/commit/?id=ce74bf28e145c954e216512e4298dd3064b82895)
-  * [bamf-view: avoid overriding the `timeout` variables after setting them](https://git.launchpad.net/~unity-team/bamf/commit/?id=312c9a29db2d4b33b96d4da71393f4a95f5e78a0)
-  * [Remove remnants of long-removed mono stuff.](https://git.launchpad.net/~unity-team/bamf/commit/?id=c58537994a99afe9b545e13aa1ed93dcb8bdc9dd)
-  * [Run gtester2xunit.py with Python3, port libxml2/libxslt to lxml module..](https://git.launchpad.net/~unity-team/bamf/commit/?id=e397ac429ca3ba50645ee9b05e4dcf7a8d79d99e)
-  * debian/control: Update B-D python-libxslt1 -> python3-lxml.
-  * [_add-compile-warning-flags](https://git.launchpad.net/~unity-team/bamf/commit/?id=dc18c114c709e1342471c9748f54ad172b88fb89)
-
-
-Besides things mentioned in changelog, the update also:
-
-- [configure.ac: bump glib requirement to >= 2.38](https://git.launchpad.net/~unity-team/bamf/commit/?id=b3d127965f9b9522b4e3674a40bcb4bd76691b41) (0.5.5+21.10.20210710)
-- [Fixes `g_type_class_add_private()` deprecated](https://git.launchpad.net/~unity-team/bamf/commit/?id=3caeba5e15a72adc79db2f1159de1e74dd3d58c8) (0.5.5+21.10.20210710)
-
-###### Things done
-
-- [x] Tested Pantheon 5.1 and Pantheon 6 with `nixos-rebuild build-vm`.
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136750
-base-commit: 5c28c234b39514ec86ce951e71463120c1793738
+ pkgs/development/libraries/bamf/default.nix   | 11 ++--
+ .../bamf/gtester2xunit-python3.patch          | 53 -------------------
+ 2 files changed, 3 insertions(+), 61 deletions(-)
+ delete mode 100644 pkgs/development/libraries/bamf/gtester2xunit-python3.patch
+
+diff --git a/pkgs/development/libraries/bamf/default.nix b/pkgs/development/libraries/bamf/default.nix
+index f1a7420fbce7..f53ea0d705cc 100644
+--- a/pkgs/development/libraries/bamf/default.nix
++++ b/pkgs/development/libraries/bamf/default.nix
+@@ -23,14 +23,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bamf";
+-  version = "0.5.4";
++  version = "0.5.5";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchgit {
+     url = "https://git.launchpad.net/~unity-team/bamf";
+-    rev = version;
+-    sha256 = "1klvij1wyhdj5d8sr3b16pfixc1yk8ihglpjykg7zrr1f50jfgsz";
++    rev = "${version}+21.10.20210710-0ubuntu1";
++    sha256 = "0iwz5z5cz9r56pmfjvjd2kcjlk416dw6g38svs33ynssjgsqbdm0";
+   };
+ 
+   nativeBuildInputs = [
+@@ -57,11 +57,6 @@ stdenv.mkDerivation rec {
+     libwnck
+   ];
+ 
+-  patches = [
+-    # Port tests and checks to python3 lxml.
+-    ./gtester2xunit-python3.patch
+-  ];
+-
+   # Fix hard-coded path
+   # https://bugs.launchpad.net/bamf/+bug/1780557
+   postPatch = ''
+diff --git a/pkgs/development/libraries/bamf/gtester2xunit-python3.patch b/pkgs/development/libraries/bamf/gtester2xunit-python3.patch
+deleted file mode 100644
+index 8dc478541943..000000000000
+--- a/pkgs/development/libraries/bamf/gtester2xunit-python3.patch
++++ /dev/null
+@@ -1,53 +0,0 @@
+-diff --git a/configure.ac b/configure.ac
+-index 41cb7db..93ef0ec 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -115,9 +115,9 @@ GTK_DOC_CHECK(1.0)
+- 
+- AC_PATH_PROG([PYTHON],[python])
+- AC_MSG_CHECKING(for gtester2xunit dependencies)
+--if !($PYTHON -c "import libxslt, libxml2" 2> /dev/null); then
+-+if !($PYTHON -c "import lxml" 2> /dev/null); then
+-   AC_MSG_RESULT([no])
+--  AC_MSG_ERROR([You need to install python-libxslt1 and python-libxml2]);
+-+  AC_MSG_ERROR([You need to install python-lxml]);
+- fi
+- AC_MSG_RESULT([yes])
+- 
+-@@ -189,6 +189,6 @@ ${PACKAGE}-${VERSION}
+-     Introspection:        ${enable_introspection}
+-     Headless tests:       ${enable_headless_tests}
+-     Coverage Reporting:   ${use_gcov}
+--    Export actions menus: ${enable_export_actions_menu} 
+-+    Export actions menus: ${enable_export_actions_menu}
+- 
+- EOF
+-diff --git a/tests/gtester2xunit.py b/tests/gtester2xunit.py
+-index fbe3c66..861d541 100755
+---- a/tests/gtester2xunit.py
+-+++ b/tests/gtester2xunit.py
+-@@ -1,18 +1,17 @@
+- #! /usr/bin/python
+- from argparse import ArgumentParser
+--import libxslt
+--import libxml2
+- import sys
+- import os
+-+from lxml import etree
+- 
+- XSL_TRANSFORM='/usr/share/gtester2xunit/gtester.xsl'
+- 
+- def transform_file(input_filename, output_filename, xsl_file):
+--    gtester = libxml2.parseFile(xsl_file)
+--    style = libxslt.parseStylesheetDoc(gtester)
+--    doc = libxml2.parseFile(input_filename)
+--    result = style.applyStylesheet(doc, None)
+--    result.saveFormatFile(filename=output_filename, format=True)
+-+    gtester = etree.parse(xsl_file)
+-+    style = etree.XSLT(gtester)
+-+    doc = etree.parse(input_filename)
+-+    result = style(doc)
+-+    result.write(filename=output_filename, format=True)
+- 
+- 
+- def get_output_filename(input_filename):
