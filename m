@@ -1,57 +1,36 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] fig2dev: 3.2.8a -> 3.2.8b
-Date: Sun, 05 Sep 2021 16:53:15 +0000
-Message-ID: <136797.patch.4cacbf474659@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python38Packages.cogapp: 3.0.0 -> 3.1.0
+Date: Sun, 05 Sep 2021 16:53:16 +0000
+Message-ID: <136797.patch.10ba2633e48d@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/4cacbf474659a9bb5af4ad8a8474f2dfda2067cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/10ba2633e48d31e03cd9d666e6a7e0ec3b0c8b73
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to fix a serie of buffer overflow.
-https://sourceforge.net/p/mcj/fig2dev/ci/8f11139e53174e90e5132cc7633327ae92b65322/
 ---
- pkgs/applications/graphics/fig2dev/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/cogapp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/fig2dev/default.nix b/pkgs/applications/graphics/fig2dev/default.nix
-index 31d14185dcd9..8fa85803bfd8 100644
---- a/pkgs/applications/graphics/fig2dev/default.nix
-+++ b/pkgs/applications/graphics/fig2dev/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchurl
--, fetchpatch
- , ghostscript
- , libpng
- , makeWrapper
-@@ -14,22 +13,13 @@
+diff --git a/pkgs/development/python-modules/cogapp/default.nix b/pkgs/development/python-modules/cogapp/default.nix
+index c996c23d9ae8..022ab5a0b29c 100644
+--- a/pkgs/development/python-modules/cogapp/default.nix
++++ b/pkgs/development/python-modules/cogapp/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "fig2dev";
--  version = "3.2.8a";
-+  version = "3.2.8b";
+ buildPythonPackage rec {
+   pname = "cogapp";
+-  version = "3.0.0";
++  version = "3.1.0";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/mcj/fig2dev-${version}.tar.xz";
--    sha256 = "1bm75lf9j54qpbjx8hzp6ixaayp1x9w4v3yxl6vxyw8g5m4sqdk3";
-+    sha256 = "1jv8rg71dsy00lpg434r5zqs5qrg8mxqvv2gpcjjvmzsm551d2j1";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "5e5da2bcfc4e4750c66cecb80ea4eaed1ef4fddd3787c989d4f5bfffb1152d6a";
++    sha256 = "c43e374ee5ca2a35fbc68556f598bd8578eabe8a890487980bba56945b5ce9c6";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "CVE-2021-3561.patch";
--      # Using Debian patch since it is not possible to download it directly from Sourceforge
--      url = "https://sources.debian.org/data/main/f/fig2dev/1:3.2.8-3/debian/patches/33_sanitize-color.patch";
--      sha256 = "1bppr3li03nj4qjibnddr2f38mpk55pcn5z6k98pf00gabq33fgs";
--    })
--  ];
--
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ libpng ];
- 
+   # there are no tests
