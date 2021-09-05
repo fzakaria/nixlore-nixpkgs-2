@@ -1,29 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update vcsh to 2.x
-Date: Sun, 05 Sep 2021 01:58:09 +0000
-Message-ID: <136720.rc702351293@nixpkgs.nixlore.dev>
-In-Reply-To: <136720.patch.074ef76e99b3@nixpkgs.nixlore.dev>
-References: <136720@nixpkgs.nixlore.dev> <136720.patch.074ef76e99b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix build times
+Date: Sun, 05 Sep 2021 02:00:50 +0000
+Message-ID: <136696.c913071064@nixpkgs.nixlore.dev>
+In-Reply-To: <136696@nixpkgs.nixlore.dev>
+References: <136696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136720#discussion_r702351293
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136696#issuecomment-913071064
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/vcsh/default.nix b/pkgs/applications/version-management/vcsh/default.nix
-> @@ -1,26 +1,42 @@
-> [...]
->  
->    meta = with lib; {
->      description = "Version Control System for $HOME";
->      homepage = "https://github.com/RichiH/vcsh";
-> +    changelog = "https://github.com/RichiH/vcsh/blob/v${version}/changelog";
->      license = licenses.gpl2Plus;
-> -    maintainers = with maintainers; [ ttuegel ];
-> +    maintainers = with maintainers; [ ttuegel, alerque ];
+I’m guessing we don’t actually need the `$NIX_BUILD_TOP/.times` file. `$NIX_BUILD_TOP` is a temporary directory; the `.times` file looks like it’s just a side effect of how the existing code was written, and there are no other references to it.
 
-```suggestion
-    maintainers = with maintainers; [ ttuegel alerque ];
-```
+Not sure if anything cares about the format of the `build time elapsed:` line.
