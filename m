@@ -1,115 +1,59 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] timetable: drop package
-Date: Sun, 05 Sep 2021 16:53:58 +0000
-Message-ID: <136797.patch.e507ca593330@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] intel-gmmlib: add x686-linux to meta.platforms (#136738)
+Date: Sun, 05 Sep 2021 16:53:59 +0000
+Message-ID: <136797.patch.c32fa3f10853@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/e507ca593330a24f0de49cdeb60d4074e5bb3ab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/c32fa3f108532b19b6482078dc10b99f752001f2
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/office/timetable/default.nix | 63 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 65 deletions(-)
- delete mode 100644 pkgs/applications/office/timetable/default.nix
+* intel-gmmlib: set meta.platforms ot linux to unbreak it on i686
 
-diff --git a/pkgs/applications/office/timetable/default.nix b/pkgs/applications/office/timetable/default.nix
-deleted file mode 100644
-index 9c9df892a047..000000000000
---- a/pkgs/applications/office/timetable/default.nix
-+++ /dev/null
-@@ -1,63 +0,0 @@
--{ lib, stdenv
--, fetchFromGitHub
--, nix-update-script
--, glib
--, gtk3
--, vala
--, json-glib
--, libgee
--, meson
--, ninja
--, pkg-config
--, pantheon
--, python3
--, wrapGAppsHook
--}:
--
--
--stdenv.mkDerivation rec {
--  pname = "timetable";
--  version = "1.1.0";
--
--  src = fetchFromGitHub {
--    owner = "lainsce";
--    repo = pname;
--    rev = version;
--    sha256 = "12c8kdrbz6x2mlrvr0nq9y5khj0qiiwlxf7aqc2z3dnrawjgy1rb";
--  };
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--    vala
--    python3
--    wrapGAppsHook
--  ];
--
--  buildInputs = [
--    glib
--    gtk3
--    json-glib
--    libgee
--    pantheon.granite
--  ];
--
--  postPatch = ''
--    chmod +x meson/post_install.py
--    patchShebangs meson/post_install.py
--  '';
--
--  passthru = {
--    updateScript = nix-update-script {
--      attrPath = pname;
--    };
--  };
--
--  meta = with lib; {
--    description = "Plot out your own timetable for the week and organize it";
--    homepage = "https://github.com/lainsce/timetable";
--    maintainers = [ maintainers.xiorcale ] ++ pantheon.maintainers;
--    license = licenses.gpl2Plus;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8ea5ac90350a..ffe10c44bb95 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -893,6 +893,7 @@ mapAliases ({
-   tex-gyre-termes-math = tex-gyre-math.termes; # added 2018-04-03
-   tftp_hpa = tftp-hpa; # added 2015-04-03
-   timescale-prometheus = promscale; # added 2020-09-29
-+  timetable = throw "timetable has been removed, as the upstream project has been abandoned"; # added 2021-09-05
-   tomcat7 = throw "tomcat7 has been removed from nixpkgs as it has reached end of life."; # added 2022-06-16
-   tomcat8 = throw "tomcat8 has been removed from nixpkgs as it has reached end of life."; # added 2022-06-16
-   tomcat85 = throw "tomcat85 has been removed from nixpkgs as it has reached end of life."; # added 2020-03-11
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7760da4a00b9..9602f3d6fda9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9478,8 +9478,6 @@ with pkgs;
+* Update pkgs/development/libraries/intel-gmmlib/default.nix
+
+Co-authored-by: r-burns <52847440+r-burns@users.noreply.github.com>
+
+Co-authored-by: r-burns <52847440+r-burns@users.noreply.github.com>
+---
+ pkgs/development/libraries/intel-gmmlib/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/intel-gmmlib/default.nix b/pkgs/development/libraries/intel-gmmlib/default.nix
+index 23e4b2b3508d..71c1efe3f914 100644
+--- a/pkgs/development/libraries/intel-gmmlib/default.nix
++++ b/pkgs/development/libraries/intel-gmmlib/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, fetchFromGitHub
++{ lib
++, stdenv
++, fetchFromGitHub
+ , cmake
+ }:
  
-   timetrap = callPackage ../applications/office/timetrap { };
+@@ -7,9 +9,9 @@ stdenv.mkDerivation rec {
+   version = "21.2.2";
  
--  timetable = callPackage ../applications/office/timetable { };
--
-   timekeeper = callPackage ../applications/office/timekeeper { };
+   src = fetchFromGitHub {
+-    owner  = "intel";
+-    repo   = "gmmlib";
+-    rev    = "${pname}-${version}";
++    owner = "intel";
++    repo = "gmmlib";
++    rev = "${pname}-${version}";
+     sha256 = "134l0d74ai4mqlp244nvkvg3mgzbzy20mjd274yay8g8hvb1g90v";
+   };
  
-   timezonemap = callPackage ../development/libraries/timezonemap { };
+@@ -24,7 +26,7 @@ stdenv.mkDerivation rec {
+       and buffer management for the Intel(R) Graphics Compute Runtime for
+       OpenCL(TM) and the Intel(R) Media Driver for VAAPI.
+     '';
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "i686-linux" ];
+     maintainers = with maintainers; [ primeos ];
+   };
+ }
