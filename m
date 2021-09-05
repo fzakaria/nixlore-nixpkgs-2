@@ -1,49 +1,54 @@
-From: "Katharina Fey" <kookie@spacekookie.de>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] kak-lsp: 10.0.0 -> 11.0.0
-Date: Sun, 05 Sep 2021 16:53:28 +0000
-Message-ID: <136797.patch.5f84dad75d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] emacs.pkgs.bqn-mode: init at unstable-2021-09-04
+Date: Sun, 05 Sep 2021 16:53:29 +0000
+Message-ID: <136797.patch.287383c61e51@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/5f84dad75d24322ffe361a635e76839eee4aaa1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/287383c61e51b1e11f933550e4a9acfe9d3477c5
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/kak-lsp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../emacs/elisp-packages/manual-packages.nix  | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/pkgs/tools/misc/kak-lsp/default.nix b/pkgs/tools/misc/kak-lsp/default.nix
-index 86d858153746..bd955b8136ec 100644
---- a/pkgs/tools/misc/kak-lsp/default.nix
-+++ b/pkgs/tools/misc/kak-lsp/default.nix
-@@ -2,22 +2,22 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "kak-lsp";
--  version = "10.0.0";
-+  version = "11.0.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-SmK4G9AoKGqKGbXucn5AO5DTOeVNq3gCBGvDTIJQgRU=";
-+    sha256 = "198y2k3vi8dh9kfqgl7vpgkxvjlfvryi9c8hmb43m0lpwsja0010";
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 015a8e27f8e1..1140eb42c9c8 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -78,6 +78,31 @@
+     };
    };
  
--  cargoSha256 = "sha256-iY5xT8e/gRN/mBT9v5LhMcl9g1/SyrH/glPBP+toZ9o=";
-+  cargoSha256 = "0sv1a2k5rcf4hl1w50mh041r3w3nir6avyl6xa3rlcc7cy19q21y";
- 
-   buildInputs = lib.optional stdenv.isDarwin [ Security ];
- 
-   meta = with lib; {
-     description = "Kakoune Language Server Protocol Client";
--    homepage = "https://github.com/ul/kak-lsp";
-+    homepage = "https://github.com/kak-lsp/kak-lsp";
-     license = with licenses; [ unlicense /* or */ mit ];
-     maintainers = [ maintainers.spacekookie ];
-   };
++  # may be part of MELPA in the future, see
++  # https://github.com/mlochbaum/BQN/issues/10#issuecomment-912982874
++  bqn-mode = self.trivialBuild {
++    pname = "bqn-mode";
++    version = "unstable-2021-09-04";
++
++    src = pkgs.fetchFromGitHub {
++      owner = "mlochbaum";
++      repo = "BQN";
++      rev = "e623a2fcafdf5fd6c8d31570175284805c4f34d9";
++      sha256 = "1a2lpxy3bak4724r0ns4la5d0j6484ngi73kcwp82vgbbpk7lcrp";
++    };
++
++    postUnpack = ''
++      sourceRoot="$sourceRoot/editors/emacs"
++    '';
++
++    meta = {
++      description = "Emacs mode for BQN";
++      license = lib.licenses.gpl3Only;
++      maintainers = [ lib.maintainers.sternenseemann ];
++      homepage = "https://mlochbaum.github.io/BQN/editors/index.html";
++    };
++  };
++
+   ghc-mod = melpaBuild {
+     pname = "ghc";
+     version = pkgs.haskellPackages.ghc-mod.version;
