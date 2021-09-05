@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: rename openmpt123 to libopenmpt to match the name in other distros
-Date: Sun, 05 Sep 2021 08:49:43 +0000
-Message-ID: <136735.c913112089@nixpkgs.nixlore.dev>
-In-Reply-To: <136735@nixpkgs.nixlore.dev>
-References: <136735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.05] python3Packages.pillow: 8.3.1 -> 8.3.2
+Date: Sun, 05 Sep 2021 08:51:12 +0000
+Message-ID: <136770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136735#issuecomment-913112089
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136770
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Too large for me to nixpkgs-review rn but the change looks okay. Should the rename get mentioned in the release notes under Backward Incompatibilities?
+Bot-based backport to `staging-21.05`, triggered by a label in #136635.
 
-not required. We have added an alias and except if you turned them off you will notice nothing.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136770
+base-commit: 60cf7c25271a5090c1d22dd7f84ecdadf9f43dc4
