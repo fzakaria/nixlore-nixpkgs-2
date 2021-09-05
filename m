@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [DRAFT] Add librewolf
-Date: Sun, 05 Sep 2021 01:34:52 +0000
-Message-ID: <136343.c913068115@nixpkgs.nixlore.dev>
-In-Reply-To: <136343@nixpkgs.nixlore.dev>
-References: <136343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-speech: 2.7.0 -> 2.8.0
+Date: Sun, 05 Sep 2021 01:42:47 +0000
+Message-ID: <136319.merged.1630806167@nixpkgs.nixlore.dev>
+In-Reply-To: <136319@nixpkgs.nixlore.dev>
+References: <136319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136343#issuecomment-913068115
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136319
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/using-readfile-on-derivation-output/14868/1
+Merged into master as 7c551b7788c41f6f49e363f3127b45336caf8b90.
