@@ -1,36 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] pax-utils: 1.2.8 -> 1.3.3
-Date: Sun, 05 Sep 2021 16:53:03 +0000
-Message-ID: <136797.patch.a693aca24d35@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] tfk8s: 0.1.6 -> 0.1.7
+Date: Sun, 05 Sep 2021 16:53:04 +0000
+Message-ID: <136797.patch.e1ce3ce0c457@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/a693aca24d35d1f560b47c74820ac4a779b024ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/e1ce3ce0c457ef2e46e66947f657705793c51707
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/pax-utils/default.nix | 4 ++--
+ pkgs/tools/misc/tfk8s/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/pax-utils/default.nix b/pkgs/os-specific/linux/pax-utils/default.nix
-index 40159cd2acd8..2e757b8d2a1d 100644
---- a/pkgs/os-specific/linux/pax-utils/default.nix
-+++ b/pkgs/os-specific/linux/pax-utils/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/misc/tfk8s/default.nix b/pkgs/tools/misc/tfk8s/default.nix
+index 8ca102444a9d..71c6129b0ef9 100644
+--- a/pkgs/tools/misc/tfk8s/default.nix
++++ b/pkgs/tools/misc/tfk8s/default.nix
+@@ -2,14 +2,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "pax-utils";
--  version = "1.2.8";
-+  version = "1.3.3";
+ buildGoModule rec {
+   pname = "tfk8s";
+-  version = "0.1.6";
++  version = "0.1.7";
+   tag = "v${version}";
  
-   src = fetchurl {
-     url = "http://distfiles.gentoo.org/distfiles/${pname}-${version}.tar.xz";
--    sha256 = "sha256-urTIhG4dLMNmnPqSMdIdszWEHX1Y+eGc0Jn+bOYmsVc=";
-+    sha256 = "sha256-7sp/vZi8Zr6tSncADCAl2fF+qCAbhCRYgkBs4AubaxQ=";
+   src = fetchFromGitHub {
+     owner = "jrhouston";
+     repo = "tfk8s";
+     rev = tag;
+-    sha256 = "sha256-pjgacKyOAlaFqHCKcLmjTl/uWpjMzkHH0UcaIEb+IZI=";
++    sha256 = "0mkfggwjrsp0rzh7ll6nmp9kqcw4fl8q81vk67z5mbd276dkyxrb";
    };
  
-   makeFlags = [ "PREFIX=$(out)" ];
+   vendorSha256 = "sha256-eLPmghs05pMMtys97Ja7YGdVMZmMmiaFeMwzaWNxW0I=";
