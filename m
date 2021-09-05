@@ -1,81 +1,59 @@
-From: "Xinglu Chen" <public@yoctocell.xyz>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.hg-commitsigs: init at unstable-2021-01-08
-Date: Sun, 05 Sep 2021 16:52:48 +0000
-Message-ID: <136797.patch.ec0dc734c3f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] Revert "neovim: use luajit_openresty on aarch64-darwin"
+Date: Sun, 05 Sep 2021 16:52:49 +0000
+Message-ID: <136797.patch.20b48c37275f@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/ec0dc734c3f0644ea653749eb65c368a66025c5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/20b48c37275fe931a46233a7f3f2cb6aa8cf68e2
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A Mercurial extension for signing changesets.
+This reverts commit fb5156c0e8508d82ac4e750c134cb8f4fc92c9f8.
 ---
- .../python-modules/hg-commitsigs/default.nix  | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/hg-commitsigs/default.nix
+ pkgs/top-level/all-packages.nix | 28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hg-commitsigs/default.nix b/pkgs/development/python-modules/hg-commitsigs/default.nix
-new file mode 100644
-index 000000000000..5c195bfe19f1
---- /dev/null
-+++ b/pkgs/development/python-modules/hg-commitsigs/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, fetchhg
-+, stdenv
-+, python3
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "hg-commitsigs";
-+  # Latest tag is 11 years old.
-+  version = "unstable-2021-01-08";
-+
-+  src = fetchhg {
-+    url = "https://foss.heptapod.net/mercurial/commitsigs";
-+    rev = "b53eb6862bff";
-+    sha256 = "sha256-PS1OhC9MiVFD7WYlIn6FavD5TyhM50WoV6YagI2pLxU=";
-+  };
-+
-+  # Not sure how the tests are supposed to be run, and they 10 years old...
-+  doCheck = false;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    mkdir -p $out/lib/${python3.libPrefix}/site-packages/hgext3rd/
-+    install -D $src/commitsigs.py \
-+               $out/lib/${python3.libPrefix}/site-packages/hgext3rd/
-+  '';
-+
-+  meta = with lib; {
-+    description = "Automatic signing of changeset hashes";
-+    longDescription = ''
-+      This packages provides a Mercurial extension that lets you sign
-+      the changeset hash when you commit.  The signature is embedded
-+      directly in the changeset itself; there wont be any extra
-+      commits.  Either GnuPG or OpenSSL can be used to sign the hashes.
-+    '';
-+    homepage = "https://foss.heptapod.net/mercurial/commitsigs";
-+    maintainers = with maintainers; [ yoctocell ];
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix; # same as Mercurial
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33559777930e..d3a2a8b8c53f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3025,6 +3025,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 982122bf59ed..b2b6e710314f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28017,11 +28017,31 @@ with pkgs;
+   wrapNeovimUnstable = callPackage ../applications/editors/neovim/wrapper.nix { };
+   wrapNeovim = neovim-unwrapped: lib.makeOverridable (neovimUtils.legacyWrapper neovim-unwrapped);
+   neovim-unwrapped = callPackage ../applications/editors/neovim {
+-    # See:
+-    #   - https://github.com/NixOS/nixpkgs/issues/129099
+-    #   - https://github.com/NixOS/nixpkgs/issues/128959
++    # neovim doesn't build with luajit on aarch64-darwin :
++    # ./luarocks init
++    # PANIC: unprotected error in call to Lua API (module 'luarocks.core.hardcoded' not found:
++    #         no field package.preload['luarocks.core.hardcoded']
++    #         no file '/private/tmp/nix-build-luarocks-3.2.1.drv-0/source/src/luarocks/core/hardcoded.lua'
++    #         no file './luarocks/core/hardcoded.lua'
++    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/share/luajit-2.1.0-beta3/luarocks/core/hardcoded.lua'
++    #         no file '/usr/local/share/lua/5.1/luarocks/core/hardcoded.lua'
++    #         no file '/usr/local/share/lua/5.1/luarocks/core/hardcoded/init.lua'
++    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/share/lua/5.1/luarocks/core/hardcoded.lua'
++    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/share/lua/5.1/luarocks/core/hardcoded/init.lua'
++    #         no file './luarocks/core/hardcoded.so'
++    #         no file '/usr/local/lib/lua/5.1/luarocks/core/hardcoded.so'
++    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/lib/lua/5.1/luarocks/core/hardcoded.so'
++    #         no file '/usr/local/lib/lua/5.1/loadall.so'
++    #         no file './luarocks.so'
++    #         no file '/usr/local/lib/lua/5.1/luarocks.so'
++    #         no file '/nix/store/3s6c509q9vvq3db87rfi7qa38wzxwz8w-luajit-2.1.0-2021-05-29/lib/lua/5.1/luarocks.so'
++    #         no file '/usr/local/lib/lua/5.1/loadall.so')
++    # make: *** [GNUmakefile:57: luarocks] Error 1
++    #
++    # See https://github.com/NixOS/nixpkgs/issues/129099
++    # Possibly related: https://github.com/neovim/neovim/issues/7879
+     lua =
+-      if (stdenv.isDarwin && stdenv.isAarch64) then luajit_openresty else
++      if (stdenv.isDarwin && stdenv.isAarch64) then lua5_1 else
+       luajit;
+   };
  
-   heudiconv = callPackage ../development/python-modules/heudiconv { };
- 
-+  hg-commitsigs = callPackage ../development/python-modules/hg-commitsigs { };
-+
-   hg-evolve = callPackage ../development/python-modules/hg-evolve { };
- 
-   hglib = callPackage ../development/python-modules/hglib { };
