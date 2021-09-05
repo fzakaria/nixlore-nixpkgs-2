@@ -1,42 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xplr: 0.14.5 -> 0.14.7
-Date: Sun, 05 Sep 2021 04:08:48 +0000
-Message-ID: <136745.patch.2d1908ac0b1c@nixpkgs.nixlore.dev>
-In-Reply-To: <136745@nixpkgs.nixlore.dev>
-References: <136745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: rename openmpt123 to libopenmpt to match the name in other distros
+Date: Sun, 05 Sep 2021 04:09:09 +0000
+Message-ID: <136735.r746611085@nixpkgs.nixlore.dev>
+In-Reply-To: <136735@nixpkgs.nixlore.dev>
+References: <136735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136745/commits/2d1908ac0b1c32cfa2e793212b9f10d0f7be75ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136735#pullrequestreview-746611085
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xplr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/xplr/default.nix b/pkgs/applications/misc/xplr/default.nix
-index b84da33df40d..9ac39d722b56 100644
---- a/pkgs/applications/misc/xplr/default.nix
-+++ b/pkgs/applications/misc/xplr/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "xplr";
--  version = "0.14.5";
-+  version = "0.14.7";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "00kgxc4pn07p335dl3d53shiyw4f4anw64qc8axz9nspdq734nj5";
-+    sha256 = "sha256-rGU9Jf+MHDs3pnuddqxLaWc8YqL+Ka7Rex+fTuU62sM=";
-   };
- 
-   buildInputs = lib.optional stdenv.isDarwin libiconv;
- 
--  cargoSha256 = "1wmc4frjllj8dgcg4yw4cigm4mhq807pmp3l3ysi70q490g24gwh";
-+  cargoSha256 = "sha256-GwepsY7PcWjKZpJ7H4D9vtXwd2XGFgG1c+QvinMAG4Q=";
- 
-   meta = with lib; {
-     description = "A hackable, minimal, fast TUI file explorer";
+Repology agrees: https://repology.org/projects/?search=openmpt
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
