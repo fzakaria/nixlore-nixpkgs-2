@@ -1,28 +1,37 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reddsaver: 0.3.3 -> 0.4.0
-Date: Sun, 05 Sep 2021 08:00:49 +0000
-Message-ID: <136754.c913105299@nixpkgs.nixlore.dev>
-In-Reply-To: <136754@nixpkgs.nixlore.dev>
-References: <136754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyezviz: 0.1.9.2 -> 0.1.9.3
+Date: Sun, 05 Sep 2021 08:08:38 +0000
+Message-ID: <136757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136754#issuecomment-913105299
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136757
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Reviewed points
+###### Motivation for this change
+Update to latest upstream release 0.1.9.3
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
+Change log: https://github.com/BaQs/pyEzviz/releases/tag/0.1.9.3
 
-##### Possible improvements
+###### Things done
 
-none
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-##### Comments
-
-Builds fine and `reddsaver --help` runs fine.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136757
+base-commit: 7a08a9b2fba56b23d4a076727ffa0c1e74f083e5
