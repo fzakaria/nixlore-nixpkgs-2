@@ -1,28 +1,27 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix build times
-Date: Sun, 05 Sep 2021 02:16:24 +0000
-Message-ID: <136696.c913072863@nixpkgs.nixlore.dev>
-In-Reply-To: <136696@nixpkgs.nixlore.dev>
-References: <136696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: simplify nix_build_core guess
+Date: Sun, 05 Sep 2021 02:18:19 +0000
+Message-ID: <136689.rc702352900@nixpkgs.nixlore.dev>
+In-Reply-To: <136689.rc702351090@nixpkgs.nixlore.dev>
+References: <136689@nixpkgs.nixlore.dev> <136689.rc702351090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136696#issuecomment-913072863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136689#discussion_r702352900
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was about to post the same thing. I don't think we need the file as well.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -660,15 +660,10 @@ export NIX_INDENT_MAKE=1
+> [...]
+> -    :
+> -  else
+> -    NIX_BUILD_CORES="1"
+> -  fi
+> +NIX_BUILD_CORES="${NIX_BUILD_CORES:-1}"
+> +if ((NIX_BUILD_CORES <= 0 )); then
+> +  guess=$(nproc 2>/dev/null || true)
+> +  (( NIX_BUILD_CORES = guess <= 0 ? 1 : guess))
 
-Regarding the format comment, are you referring to the spaces introduced to make it prettier ? I can remove those.
-
-There is a comment in the code that says
-```
-        # Print the following statistics:
-        # - user time for the shell
-        # - system time for the shell
-        # - user time for all child processes
-        # - system time for all child processes
-```
-
-I was thinking that by adding the text in the after the `:` then we could get rid of it and it would be clearer to the user. I mostly added the empty spaces to make it easier to read.
+haha, happy to fix this. I'll squash the commits after.
