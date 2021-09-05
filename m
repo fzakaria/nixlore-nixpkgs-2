@@ -1,28 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qownnotes: 21.7.4 -> 21.8.12
-Date: Sun, 05 Sep 2021 02:02:07 +0000
-Message-ID: <135941.rc702351617@nixpkgs.nixlore.dev>
-In-Reply-To: <135941.patch.535609a15b57@nixpkgs.nixlore.dev>
-References: <135941@nixpkgs.nixlore.dev> <135941.patch.535609a15b57@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winetricks: 20210206 -> 20210825
+Date: Sun, 05 Sep 2021 02:25:52 +0000
+Message-ID: <136044.c913073619@nixpkgs.nixlore.dev>
+In-Reply-To: <136044@nixpkgs.nixlore.dev>
+References: <136044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135941#discussion_r702351617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136044#issuecomment-913073619
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-> @@ -1,15 +1,18 @@
-> -{ mkDerivation, lib, stdenv, fetchurl, qmake, qttools, qtbase, qtsvg, qtdeclarative, qtxmlpatterns, qtwebsockets, qtx11extras
-> -, qtwayland }:
-> +{ mkDerivation, lib, stdenv, fetchurl,
-> +qmake, qttools, qtbase, qtsvg, qtdeclarative, qtxmlpatterns, qtwebsockets,
-> +qtx11extras,
-> +qtwayland
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-{ mkDerivation, lib, stdenv, fetchurl
-, qmake, qttools, qtbase, qtsvg, qtdeclarative, qtxmlpatterns, qtwebsockets
-, qtx11extras, qtwayland
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/398
