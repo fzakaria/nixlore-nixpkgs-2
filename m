@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pillow: 8.3.1 -> 8.3.2
-Date: Sun, 05 Sep 2021 08:47:40 +0000
-Message-ID: <136635.merged.1630831660@nixpkgs.nixlore.dev>
-In-Reply-To: <136635@nixpkgs.nixlore.dev>
-References: <136635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: rename openmpt123 to libopenmpt to match the name in other distros
+Date: Sun, 05 Sep 2021 08:49:43 +0000
+Message-ID: <136735.c913112089@nixpkgs.nixlore.dev>
+In-Reply-To: <136735@nixpkgs.nixlore.dev>
+References: <136735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136735#issuecomment-913112089
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7848ea3adcd6e1fb07c5c17ff5791aaa432c0ee1.
+> Too large for me to nixpkgs-review rn but the change looks okay. Should the rename get mentioned in the release notes under Backward Incompatibilities?
+
+not required. We have added an alias and except if you turned them off you will notice nothing.
