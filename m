@@ -1,31 +1,39 @@
-From: "Luka Blaskovic" <lblasc@tvbeat.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] luajit_2_0: make it unsupported on all aarch64 platform variants
-Date: Sun, 05 Sep 2021 16:52:57 +0000
-Message-ID: <136797.patch.13a1ac542178@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] tempo: 1.0.1 -> 1.1.0
+Date: Sun, 05 Sep 2021 16:52:58 +0000
+Message-ID: <136797.patch.477dc156477e@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/13a1ac5421780914bb35569a72956b8c5bf90c54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/477dc156477ef10650ca3a5a5e41be61ade6e3f6
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/luajit/2.0.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/tracing/tempo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
-index d66f6af5e751..efae91c17bc7 100644
---- a/pkgs/development/interpreters/luajit/2.0.nix
-+++ b/pkgs/development/interpreters/luajit/2.0.nix
-@@ -6,7 +6,7 @@ callPackage ./default.nix {
-   isStable = true;
-   sha256 = "0q187vn6bspn9i33hrvfy59mh83nd8jjmik5qkkkc3vls13jxr6z";
-   extraMeta = { # this isn't precise but it at least stops the useless Hydra build
--    platforms = with lib; filter (p: p != "aarch64-linux")
-+    platforms = with lib; filter (p: !hasPrefix "aarch64-" p)
-       (platforms.linux ++ platforms.darwin);
+diff --git a/pkgs/servers/tracing/tempo/default.nix b/pkgs/servers/tracing/tempo/default.nix
+index b22e8c29b9ab..3380a0e99d12 100644
+--- a/pkgs/servers/tracing/tempo/default.nix
++++ b/pkgs/servers/tracing/tempo/default.nix
+@@ -1,14 +1,14 @@
+ { lib, buildGoModule, fetchFromGitHub }:
+ 
+ buildGoModule rec {
+-  version = "1.0.1";
++  version = "1.1.0";
+   pname = "tempo";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "tempo";
+-    sha256 = "sha256-4QrCoz4taNXV13g+Pi0j7pTWy0hLY/qAdTOIMMuDWIA=";
++    sha256 = "sha256-qKsgcc62HTwl7Usmp8zk4vKDo4XEJnwL+A3hoLhgBkk=";
    };
- }
+ 
+   vendorSha256 = null;
