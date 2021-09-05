@@ -1,19 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dorkscout: init at 1.0
-Date: Sun, 05 Sep 2021 21:22:14 +0000
-Message-ID: <136813.c913229703@nixpkgs.nixlore.dev>
-In-Reply-To: <136813@nixpkgs.nixlore.dev>
-References: <136813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysklogd: support cross-compilation
+Date: Sun, 05 Sep 2021 21:22:15 +0000
+Message-ID: <136771.r746684673@nixpkgs.nixlore.dev>
+In-Reply-To: <136771@nixpkgs.nixlore.dev>
+References: <136771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136813#issuecomment-913229703
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136771#pullrequestreview-746684673
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Result of `nixpkgs-review pr 136771` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- dorkscout
+- sysklogd
+
+Also built cross for `aarch64-multiplatform` and `muslpi`
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
