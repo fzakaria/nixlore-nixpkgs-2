@@ -1,35 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.numpy-stl: use pytestCheckHook
-Date: Sun, 05 Sep 2021 09:46:24 +0000
-Message-ID: <136775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.numpy-stl: use pytestCheckHook
+Date: Sun, 05 Sep 2021 09:46:25 +0000
+Message-ID: <136775.patch.019200160c25@nixpkgs.nixlore.dev>
+In-Reply-To: <136775@nixpkgs.nixlore.dev>
+References: <136775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136775/commits/019200160c257bf5cd4880d2501e03c9868ed89b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Cleanup and switch to `pytestCheckHook`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136775
-base-commit: ae93ef67ce87b636d35d1575b4d4da11116e4b43
+ .../python-modules/numpy-stl/default.nix      | 26 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/numpy-stl/default.nix b/pkgs/development/python-modules/numpy-stl/default.nix
+index bc8f6159bbba..040c34ee8006 100644
+--- a/pkgs/development/python-modules/numpy-stl/default.nix
++++ b/pkgs/development/python-modules/numpy-stl/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, buildPythonPackage, fetchPypi, cython, numpy, nine, pytest, pytest-runner, python-utils, enum34 }:
++{ lib
++, buildPythonPackage
++, cython
++, enum34
++, fetchPypi
++, nine
++, numpy
++, pytestCheckHook
++, python-utils
++}:
+ 
+ buildPythonPackage rec {
+   pname = "numpy-stl";
+@@ -9,15 +18,24 @@ buildPythonPackage rec {
+     sha256 = "3e635b6fb6112a3c5e00e9e20eedab93b9b0c45ff1cc34eb7bdc0b3e922e2d77";
+   };
+ 
+-  checkInputs = [ pytest pytest-runner ];
++  propagatedBuildInputs = [
++    cython
++    enum34
++    nine
++    numpy
++    python-utils
++  ];
+ 
+-  checkPhase = "py.test";
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  propagatedBuildInputs = [ cython numpy nine python-utils enum34 ];
++  pythonImportsCheck = [ "stl" ];
+ 
+   meta = with lib; {
+     description = "Library to make reading, writing and modifying both binary and ascii STL files easy";
+     homepage = "https://github.com/WoLpH/numpy-stl/";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
+   };
+ }
