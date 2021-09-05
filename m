@@ -1,34 +1,80 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] A plethora of ST forks!
-Date: Sun, 05 Sep 2021 03:59:48 +0000
-Message-ID: <136744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] st: small cosmetic rewrite
+Date: Sun, 05 Sep 2021 03:59:49 +0000
+Message-ID: <136744.patch.d26f8c444f86@nixpkgs.nixlore.dev>
+In-Reply-To: <136744@nixpkgs.nixlore.dev>
+References: <136744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136744/commits/d26f8c444f868278b1dfe764daa049b40a986694
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136744
-base-commit: fc7e18562b96026e28e52a01dae318a1af0673f5
+ .../terminal-emulators/st/default.nix         | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/st/default.nix b/pkgs/applications/terminal-emulators/st/default.nix
+index 591b68b49ab0..3a2180ce8d82 100644
+--- a/pkgs/applications/terminal-emulators/st/default.nix
++++ b/pkgs/applications/terminal-emulators/st/default.nix
+@@ -2,34 +2,33 @@
+ , stdenv
+ , fetchurl
+ , pkg-config
+-, writeText
+-, libX11
+-, ncurses
+ , fontconfig
+ , freetype
++, libX11
+ , libXft
++, ncurses
++, writeText
+ , conf ? null
+ , patches ? [ ]
+ , extraLibs ? [ ]
+ }:
+ 
+-with lib;
+-
+ stdenv.mkDerivation rec {
+   pname = "st";
+   version = "0.8.4";
+ 
+   src = fetchurl {
+     url = "https://dl.suckless.org/st/${pname}-${version}.tar.gz";
+-    sha256 = "19j66fhckihbg30ypngvqc9bcva47mp379ch5vinasjdxgn3qbfl";
++    hash = "sha256-1C087OtNamXjLpClM249RG22EsP72evBeAvGyaAzRqY=";
+   };
+ 
+   inherit patches;
+ 
+-  configFile = optionalString (conf != null) (writeText "config.def.h" conf);
++  configFile = lib.optionalString (conf != null)
++    (writeText "config.def.h" conf);
+ 
+-  postPatch = optionalString (conf != null) "cp ${configFile} config.def.h"
+-    + optionalString stdenv.isDarwin ''
++  postPatch = lib.optionalString (conf != null) "cp ${configFile} config.def.h"
++    + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace config.mk --replace "-lrt" ""
+   '';
+ 
+@@ -52,11 +51,13 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     runHook preInstall
++
+     TERMINFO=$out/share/terminfo make install PREFIX=$out
++
+     runHook postInstall
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     homepage = "https://st.suckless.org/";
+     description = "Simple Terminal for X from Suckless.org Community";
+     license = licenses.mit;
