@@ -1,36 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] intel-gmmlib: set meta.platforms ot linux to unbreak it on i686
-Date: Sun, 05 Sep 2021 01:29:55 +0000
-Message-ID: <136738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] intel-gmmlib: set meta.platforms ot linux to unbreak it on i686
+Date: Sun, 05 Sep 2021 01:29:56 +0000
+Message-ID: <136738.patch.dd68c1dadd5b@nixpkgs.nixlore.dev>
+In-Reply-To: <136738@nixpkgs.nixlore.dev>
+References: <136738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136738/commits/dd68c1dadd5b8bb06b490022f24a6253f71a1c46
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/guibou/nixGL/pull/79
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136738
-base-commit: 7a5789c8e36706af4ef84140f49b68ef5fdc936b
+ pkgs/development/libraries/intel-gmmlib/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/intel-gmmlib/default.nix b/pkgs/development/libraries/intel-gmmlib/default.nix
+index 23e4b2b3508d..456d434569e0 100644
+--- a/pkgs/development/libraries/intel-gmmlib/default.nix
++++ b/pkgs/development/libraries/intel-gmmlib/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, fetchFromGitHub
++{ lib
++, stdenv
++, fetchFromGitHub
+ , cmake
+ }:
+ 
+@@ -7,9 +9,9 @@ stdenv.mkDerivation rec {
+   version = "21.2.2";
+ 
+   src = fetchFromGitHub {
+-    owner  = "intel";
+-    repo   = "gmmlib";
+-    rev    = "${pname}-${version}";
++    owner = "intel";
++    repo = "gmmlib";
++    rev = "${pname}-${version}";
+     sha256 = "134l0d74ai4mqlp244nvkvg3mgzbzy20mjd274yay8g8hvb1g90v";
+   };
+ 
+@@ -24,7 +26,7 @@ stdenv.mkDerivation rec {
+       and buffer management for the Intel(R) Graphics Compute Runtime for
+       OpenCL(TM) and the Intel(R) Media Driver for VAAPI.
+     '';
+-    platforms = [ "x86_64-linux" ];
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ primeos ];
+   };
+ }
