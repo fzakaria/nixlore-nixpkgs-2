@@ -1,31 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libopenmpt: split lib and dev output
-Date: Sun, 05 Sep 2021 00:58:06 +0000
-Message-ID: <136735.patch.6a53e71df9c6@nixpkgs.nixlore.dev>
-In-Reply-To: <136735@nixpkgs.nixlore.dev>
-References: <136735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix ShellCheck warnings in /etc/bashrc
+Date: Sun, 05 Sep 2021 01:00:00 +0000
+Message-ID: <136727.rc702346737@nixpkgs.nixlore.dev>
+In-Reply-To: <136727.patch.3d22ff149f25@nixpkgs.nixlore.dev>
+References: <136727@nixpkgs.nixlore.dev> <136727.patch.3d22ff149f25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136735/commits/6a53e71df9c65ce4972f16945ffb3a007ba3e1de
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136727#discussion_r702346737
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/libopenmpt/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
+> @@ -78,10 +78,10 @@ in
+>        promptInit = mkOption {
+>          default = ''
+>            # Provide a nice prompt if the terminal supports it.
+> -          if [ "$TERM" != "dumb" -o -n "$INSIDE_EMACS" ]; then
+> +          if [ "$TERM" != "dumb" ] || [ -n "$INSIDE_EMACS" ]; then
 
-diff --git a/pkgs/applications/audio/libopenmpt/default.nix b/pkgs/applications/audio/libopenmpt/default.nix
-index af3f9f60ff0f..521c9ba2339a 100644
---- a/pkgs/applications/audio/libopenmpt/default.nix
-+++ b/pkgs/applications/audio/libopenmpt/default.nix
-@@ -5,6 +5,8 @@ stdenv.mkDerivation rec {
-   pname = "libopenmpt";
-   version = "0.5.10";
- 
-+  outputs = [ "out" "lib" "dev" ];
-+
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
-     sha256 = "sha256-Waj6KNi432nLf6WXK9+TEIHatOHhFWxpoaU7ZcK+n/o=";
+Do you think it's too different to switch from `[ .. -o .. ]` to `[[ .. || .. ]]` ?
