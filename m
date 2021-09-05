@@ -1,36 +1,34 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "manojkarthick" <manojkarthick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: only configure IDE to "no" pre-5.14
-Date: Sun, 05 Sep 2021 06:20:30 +0000
-Message-ID: <136753.patch.71254658c917@nixpkgs.nixlore.dev>
-In-Reply-To: <136753@nixpkgs.nixlore.dev>
-References: <136753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reddsaver: 0.3.3 -> 0.4.0
+Date: Sun, 05 Sep 2021 06:26:01 +0000
+Message-ID: <136754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136753/commits/71254658c917ba3747c386ca8b9a58ec54b9edba
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136754
+X-GitHub-Login: manojkarthick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When trying to build a 5.14 (rc-*), this fails to build otherwise:
+###### Motivation for this change
 
-> error: unused option: IDE
+###### Things done
 
-(cherry picked from commit ced7721191dbc31b29f467a432a590e9df8385be)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index d1524761b172..bcaaa05d528d 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -758,7 +758,7 @@ let
-       POSIX_MQUEUE        = yes;
-       FRONTSWAP           = yes;
-       FUSION              = yes; # Fusion MPT device support
--      IDE                 = no; # deprecated IDE support
-+      IDE                 = whenOlder "5.14" no; # deprecated IDE support, removed in 5.14
-       IDLE_PAGE_TRACKING  = yes;
-       IRDA_ULTRA          = whenOlder "4.17" yes; # Ultra (connectionless) protocol
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/136754
+base-commit: 33d3282b12347a139d1d7804738b8ea9b642e60b
