@@ -1,39 +1,60 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] tempo: 1.0.1 -> 1.1.0
-Date: Sun, 05 Sep 2021 16:52:58 +0000
-Message-ID: <136797.patch.477dc156477e@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] fluxcd: 0.16.2 -> 0.17.0
+Date: Sun, 05 Sep 2021 16:52:59 +0000
+Message-ID: <136797.patch.c460e15a46bb@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/477dc156477ef10650ca3a5a5e41be61ade6e3f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/c460e15a46bb3c0655400e7a309542b0c2f31df1
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/tracing/tempo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/fluxcd/default.nix            | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/tracing/tempo/default.nix b/pkgs/servers/tracing/tempo/default.nix
-index b22e8c29b9ab..3380a0e99d12 100644
---- a/pkgs/servers/tracing/tempo/default.nix
-+++ b/pkgs/servers/tracing/tempo/default.nix
-@@ -1,14 +1,14 @@
- { lib, buildGoModule, fetchFromGitHub }:
+diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
+index 729f7e472280..9afc9f02c898 100644
+--- a/pkgs/applications/networking/cluster/fluxcd/default.nix
++++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
+@@ -1,11 +1,11 @@
+ { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
  
- buildGoModule rec {
--  version = "1.0.1";
-+  version = "1.1.0";
-   pname = "tempo";
+ let
+-  version = "0.16.2";
++  version = "0.17.0";
  
-   src = fetchFromGitHub {
+   manifests = fetchzip {
+     url = "https://github.com/fluxcd/flux2/releases/download/v${version}/manifests.tar.gz";
+-    sha256 = "05khmpbv42wjpkdb4n51pnq678la6hjfhkyy49d0j2kcnvfd1m5p";
++    sha256 = "15ffb8damn935sfnqpshiyaazpldjcq411xrcfngpp7ncl9vbgwm";
+     stripRoot = false;
+   };
+ in
+@@ -19,10 +19,10 @@ buildGoModule rec {
+     owner = "fluxcd";
+     repo = "flux2";
      rev = "v${version}";
-     owner = "grafana";
-     repo = "tempo";
--    sha256 = "sha256-4QrCoz4taNXV13g+Pi0j7pTWy0hLY/qAdTOIMMuDWIA=";
-+    sha256 = "sha256-qKsgcc62HTwl7Usmp8zk4vKDo4XEJnwL+A3hoLhgBkk=";
+-    sha256 = "sha256-hP2HQI9Oc7IlzVS5r7yqGAgSgqECOSZVe2B3vO2sgKA=";
++    sha256 = "1pw558d64c6ynqnnadhg8vbi4ql6f5y81l9hpxi0ki5myj2kx6an";
    };
  
-   vendorSha256 = null;
+-  vendorSha256 = "sha256-6ABnX0GV3HmhpUpPWS0bigubRqpXGoikEeQ/LqO6Ybs=";
++  vendorSha256 = "sha256-FUASe7EQ8YVv3R6fPPLtsvMibe00Ox596GoTyKt0S+E=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -34,6 +34,10 @@ buildGoModule rec {
+     cp -r ${manifests} source/cmd/flux/manifests
+   '';
+ 
++  # Required to workaround test error:
++  #   panic: mkdir /homeless-shelter: permission denied
++  HOME="$TMPDIR";
++
+   doInstallCheck = true;
+   installCheckPhase = ''
+     $out/bin/flux --version | grep ${version} > /dev/null
