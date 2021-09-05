@@ -1,72 +1,36 @@
-From: "Vanilla" <neko@hydev.org>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] pipes-rs: init at 1.4.4
-Date: Sun, 05 Sep 2021 16:53:05 +0000
-Message-ID: <136797.patch.7a750b53e538@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python38Packages.google-cloud-speech: 2.7.0 -> 2.8.0
+Date: Sun, 05 Sep 2021 16:53:06 +0000
+Message-ID: <136797.patch.38d0c7c35a40@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/7a750b53e53804b971d9b197473b2dc460e28a47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/38d0c7c35a407cff1ce95621ed68ac72090dc18f
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/screensavers/pipes-rs/default.nix | 33 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/misc/screensavers/pipes-rs/default.nix
+ .../python-modules/google-cloud-speech/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/screensavers/pipes-rs/default.nix b/pkgs/misc/screensavers/pipes-rs/default.nix
-new file mode 100644
-index 000000000000..5e55f13c2b43
---- /dev/null
-+++ b/pkgs/misc/screensavers/pipes-rs/default.nix
-@@ -0,0 +1,33 @@
-+{ rustPlatform, fetchFromGitHub, lib }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "pipes-rs";
-+  version = "1.4.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "lhvy";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "drqoKkju1EkcWGNnliEah37wVhtU2ddJSOZ5MnCNbuo=";
-+  };
-+
-+  cargoSha256 = "0j6b5697ichw4ly7lsj3nbm0mw6bvjma81nd0fl7v1ra9kbmsysk";
-+
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    if [[ "$("$out/bin/${pname}" --version)" == "${pname} ${version}" ]]; then
-+      echo '${pname} smoke check passed'
-+    else
-+      echo '${pname} smoke check failed'
-+      return 1
-+    fi
-+  '';
-+
-+  meta = with lib; {
-+    description = "An over-engineered rewrite of pipes.sh in Rust";
-+    homepage = "https://github.com/lhvy/pipes-rs";
-+    license = with licenses; [ asl20 mit ];
-+    maintainers = [ maintainers.vanilla ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 982122bf59ed..d8d0d421b0fd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21947,6 +21947,8 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/google-cloud-speech/default.nix b/pkgs/development/python-modules/google-cloud-speech/default.nix
+index 80f53182843b..7c414cc1321f 100644
+--- a/pkgs/development/python-modules/google-cloud-speech/default.nix
++++ b/pkgs/development/python-modules/google-cloud-speech/default.nix
+@@ -11,11 +11,11 @@
  
-   pipes = callPackage ../misc/screensavers/pipes { };
+ buildPythonPackage rec {
+   pname = "google-cloud-speech";
+-  version = "2.7.0";
++  version = "2.8.0";
  
-+  pipes-rs = callPackage ../misc/screensavers/pipes-rs { };
-+
-   pipework = callPackage ../os-specific/linux/pipework { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3c2d533a524d35c036d0387e8b2e0c7ce6aa7cdaa80392ec7fe68bce6cd2f152";
++    sha256 = "3750fd988082b880ed1ec6f3d59c4f29f4cd0df3804a58d6c151d4bf15d3a597";
+   };
  
-   pktgen = callPackage ../os-specific/linux/pktgen { };
+   propagatedBuildInputs = [ libcst google-api-core proto-plus ];
