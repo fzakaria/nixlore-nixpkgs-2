@@ -1,15 +1,22 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octoprint.python.pkgs.octolapse: init at 0.4.1
-Date: Sun, 05 Sep 2021 20:18:25 +0000
-Message-ID: <136513.c913221269@nixpkgs.nixlore.dev>
-In-Reply-To: <136513@nixpkgs.nixlore.dev>
-References: <136513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: restore OpenCL support.
+Date: Sun, 05 Sep 2021 20:24:11 +0000
+Message-ID: <136402.rc702472564@nixpkgs.nixlore.dev>
+In-Reply-To: <136402.patch.b41d29dd3172@nixpkgs.nixlore.dev>
+References: <136402@nixpkgs.nixlore.dev> <136402.patch.b41d29dd3172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136513#issuecomment-913221269
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136402#discussion_r702472564
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@illustris would you like me to add you as a maintainer for octolapse as well?
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -13,6 +13,7 @@
+>  , withValgrind ? !stdenv.isDarwin && lib.meta.availableOn stdenv.hostPlatform valgrind-light, valgrind-light
+>  , enableGalliumNine ? stdenv.isLinux
+>  , enableOSMesa ? stdenv.isLinux
+> +, libclc
+
+Note to self: We probably want to package this as `llvmPackages*.libclc` to keep it up-to-date, etc. (outside the scope of this PR but in case anyone has an opinion on that).
