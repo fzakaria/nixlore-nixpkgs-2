@@ -1,19 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudatoolkit_11_{3,4}: init at 11.{3,4}.1
-Date: Sun, 05 Sep 2021 05:38:21 +0000
-Message-ID: <136655.c913090465@nixpkgs.nixlore.dev>
-In-Reply-To: <136655@nixpkgs.nixlore.dev>
-References: <136655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] siduck76-st: init at 0.8.4
+Date: Sun, 05 Sep 2021 05:40:22 +0000
+Message-ID: <136675.c913090625@nixpkgs.nixlore.dev>
+In-Reply-To: <136675@nixpkgs.nixlore.dev>
+References: <136675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655#issuecomment-913090465
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136675#issuecomment-913090625
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I actually wasn't planning on updating the `cudatoolkit_11` alias in this PR since it may have cudnn/etc conflicts.
-
-I'd say, don't update it in this PR, just introduce the new toolkit versions. Then a separate PR for cuDNN and then finally a third (or added to the cuDNN PR) to update the aliases.
-
-IMO it also only makes sense to update the aliases after checking that major libraries (PyTorch, Tensorflow if it buidls) work correctly. It would be bad if something major like PyTorch doesn't work with our default CUDA 11.
+Probably related: https://github.com/NixOS/nixpkgs/pull/136744
