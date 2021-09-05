@@ -1,15 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "gilescope" <gilescope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] fig2dev: 3.2.8a -> 3.2.8b
-Date: Sun, 05 Sep 2021 16:36:35 +0000
-Message-ID: <136787.merged.1630859795@nixpkgs.nixlore.dev>
-In-Reply-To: <136787@nixpkgs.nixlore.dev>
-References: <136787@nixpkgs.nixlore.dev>
+Subject: jetbrains.teamcity
+Date: Sun, 05 Sep 2021 16:43:31 +0000
+Message-ID: <136796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136787
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136796
+X-GitHub-Login: gilescope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 8ecb35368aacb62d7d3de5ae2a3a1aa0432cfd76.
+**Project description**
+CI server. Free to use for up to 3 agents.
+
+**Metadata**
+Can be downloaded from here:
+https://www.jetbrains.com/teamcity/download/download-thanks.html?platform=linux
+
+* homepage URL: https://www.jetbrains.com/teamcity/
+* source URL:
+* license: not open sourced yet by JetBrains. One day hopefully.
+* platforms: linux, darwin, windows
+
+The `data` dir would need to point to somewhere read/writable and not temporary.
+
+It remains the easiest CI to use (especially if you want to run a personal-CI on your box - I'm claiming that personal-CIs are a thing).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/136796
