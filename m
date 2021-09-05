@@ -1,15 +1,16 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] haskellPackages.lambdabot-social-plugins,lambdabot: unbreak, add myself as maintainer
-Date: Sun, 05 Sep 2021 16:58:27 +0000
-Message-ID: <136797.c913190038@nixpkgs.nixlore.dev>
+Date: Sun, 05 Sep 2021 17:00:02 +0000
+Message-ID: <136797.c913190235@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797#issuecomment-913190038
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797#issuecomment-913190235
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That’s exactly right. Thx!
+@ofborg build lambdabot
+Not sure why I need to do this
