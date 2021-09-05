@@ -1,72 +1,35 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDl2_mixer: fix MIDI playback by adding timidity paths
-Date: Sun, 05 Sep 2021 14:02:02 +0000
-Message-ID: <136788.patch.f11d1d91cb73@nixpkgs.nixlore.dev>
-In-Reply-To: <136788@nixpkgs.nixlore.dev>
-References: <136788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome.gnome-boxes: add qemu to path
+Date: Sun, 05 Sep 2021 14:39:56 +0000
+Message-ID: <136789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136788/commits/f11d1d91cb734a51e1138c6a8f71a0158dd1fa59
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136789
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed on fheroes2 package: before the change fheroes2 was not able to
-play MIDI samples and complained as:
-    PlayMusic:  music parameter was NULL
+###### Motivation for this change
+Closes #136636
 
-It happens because default search paths for 'timidity.cfg'
-did not include any of nixos's paths in 'timidity/options.h':
+###### Things done
 
-    getenv("TIMIDITY_CFG")
-    "."
-    #define DEFAULT_PATH    "/etc/timidity"
-    #define DEFAULT_PATH1   "/usr/share/timidity"
-    #define DEFAULT_PATH2   "/usr/local/share/timidity"
-    #define DEFAULT_PATH3   "/usr/local/lib/timidity"
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-As a result even with globally installed timidity MIDI can't be played.
-abuse package also has the same problem and works it around by changing
-directory to local copy of 'timidity.cfg':
-
-    # The timidity bundled into SDL_mixer looks in . and in several global places
-    # like /etc for its configuration file.
-    cd @out@/etc
-    exec @out@/bin/.abuse-bin "$@"
-
-The change fixes SDL2_mixer by changing "/usr/share/timidity" path
-to nix's timidity store path. Tested on fheroes2 with MIDI files.
 ---
- pkgs/development/libraries/SDL2_mixer/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/libraries/SDL2_mixer/default.nix b/pkgs/development/libraries/SDL2_mixer/default.nix
-index 7e1d097ba5cb..2d1ef9853819 100644
---- a/pkgs/development/libraries/SDL2_mixer/default.nix
-+++ b/pkgs/development/libraries/SDL2_mixer/default.nix
-@@ -13,6 +13,7 @@
- , mpg123
- , opusfile
- , smpeg2
-+, timidity
- }:
- 
- stdenv.mkDerivation rec {
-@@ -42,8 +43,16 @@ stdenv.mkDerivation rec {
-     mpg123
-     opusfile
-     smpeg2
-+    # MIDI patterns
-+    timidity
-   ];
- 
-+  # fix default path to timidity.cfg so MIDI files could be played
-+  postPatch = ''
-+    substituteInPlace timidity/options.h \
-+      --replace "/usr/share/timidity" "${timidity}/share/timidity"
-+  '';
-+
-   configureFlags = [
-     "--disable-music-ogg-shared"
-     "--disable-music-flac-shared"
+GitHub: https://github.com/NixOS/nixpkgs/pull/136789
+base-commit: 23d5823337f4502dfa17e192d8c53a47cabcb6b4
