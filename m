@@ -1,36 +1,29 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana: add meta.mainProgram
-Date: Sun, 05 Sep 2021 20:52:46 +0000
-Message-ID: <136811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana: add meta.mainProgram
+Date: Sun, 05 Sep 2021 20:52:47 +0000
+Message-ID: <136811.patch.8666c95a0e66@nixpkgs.nixlore.dev>
+In-Reply-To: <136811@nixpkgs.nixlore.dev>
+References: <136811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136811/commits/8666c95a0e66f91ba3d67d0d31e1c04c2c12035f
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds `meta.mainProgram` so `grafana-server` can be launched directly with `nix run nixpkgs#grafana`.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@offlinehacker @fpletz @WilliButz @globin @Ma27 @Frostman
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136811
-base-commit: 89b176219ab5b17cfe888e28a68bd663cafd0ae7
+ pkgs/servers/monitoring/grafana/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index c252747c2fcf..379a50770447 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -71,5 +71,6 @@ buildGoModule rec {
+     homepage = "https://grafana.com";
+     maintainers = with maintainers; [ offline fpletz willibutz globin ma27 Frostman ];
+     platforms = platforms.linux ++ platforms.darwin;
++    mainProgram = "grafana-server";
+   };
+ }
