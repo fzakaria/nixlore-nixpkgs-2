@@ -1,36 +1,115 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] rdfind: 1.4.1 -> 1.5.0
-Date: Sun, 05 Sep 2021 16:53:57 +0000
-Message-ID: <136797.patch.4a49353e9b2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] timetable: drop package
+Date: Sun, 05 Sep 2021 16:53:58 +0000
+Message-ID: <136797.patch.e507ca593330@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/4a49353e9b2bd896c13c826a70dc49686363cb74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/e507ca593330a24f0de49cdeb60d4074e5bb3ab9
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/rdfind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications/office/timetable/default.nix | 63 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 65 deletions(-)
+ delete mode 100644 pkgs/applications/office/timetable/default.nix
 
-diff --git a/pkgs/tools/filesystems/rdfind/default.nix b/pkgs/tools/filesystems/rdfind/default.nix
-index 08562aed3635..7be3bed48bf2 100644
---- a/pkgs/tools/filesystems/rdfind/default.nix
-+++ b/pkgs/tools/filesystems/rdfind/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/office/timetable/default.nix b/pkgs/applications/office/timetable/default.nix
+deleted file mode 100644
+index 9c9df892a047..000000000000
+--- a/pkgs/applications/office/timetable/default.nix
++++ /dev/null
+@@ -1,63 +0,0 @@
+-{ lib, stdenv
+-, fetchFromGitHub
+-, nix-update-script
+-, glib
+-, gtk3
+-, vala
+-, json-glib
+-, libgee
+-, meson
+-, ninja
+-, pkg-config
+-, pantheon
+-, python3
+-, wrapGAppsHook
+-}:
+-
+-
+-stdenv.mkDerivation rec {
+-  pname = "timetable";
+-  version = "1.1.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "lainsce";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "12c8kdrbz6x2mlrvr0nq9y5khj0qiiwlxf7aqc2z3dnrawjgy1rb";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    vala
+-    python3
+-    wrapGAppsHook
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gtk3
+-    json-glib
+-    libgee
+-    pantheon.granite
+-  ];
+-
+-  postPatch = ''
+-    chmod +x meson/post_install.py
+-    patchShebangs meson/post_install.py
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script {
+-      attrPath = pname;
+-    };
+-  };
+-
+-  meta = with lib; {
+-    description = "Plot out your own timetable for the week and organize it";
+-    homepage = "https://github.com/lainsce/timetable";
+-    maintainers = [ maintainers.xiorcale ] ++ pantheon.maintainers;
+-    license = licenses.gpl2Plus;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8ea5ac90350a..ffe10c44bb95 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -893,6 +893,7 @@ mapAliases ({
+   tex-gyre-termes-math = tex-gyre-math.termes; # added 2018-04-03
+   tftp_hpa = tftp-hpa; # added 2015-04-03
+   timescale-prometheus = promscale; # added 2020-09-29
++  timetable = throw "timetable has been removed, as the upstream project has been abandoned"; # added 2021-09-05
+   tomcat7 = throw "tomcat7 has been removed from nixpkgs as it has reached end of life."; # added 2022-06-16
+   tomcat8 = throw "tomcat8 has been removed from nixpkgs as it has reached end of life."; # added 2022-06-16
+   tomcat85 = throw "tomcat85 has been removed from nixpkgs as it has reached end of life."; # added 2020-03-11
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7760da4a00b9..9602f3d6fda9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9478,8 +9478,6 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "rdfind";
--  version = "1.4.1";
-+  version = "1.5.0";
+   timetrap = callPackage ../applications/office/timetrap { };
  
-   src = fetchurl {
-     url = "https://rdfind.pauldreik.se/${pname}-${version}.tar.gz";
--    sha256 = "132y3wwgnbpdx6f90q0yahd3nkr4cjzcy815ilc8p97b4vn17iih";
-+    sha256 = "103hfqzgr6izmj57fcy4jsa2nmb1ax43q4b5ij92pcgpaq9fsl21";
-   };
+-  timetable = callPackage ../applications/office/timetable { };
+-
+   timekeeper = callPackage ../applications/office/timekeeper { };
  
-   buildInputs = [ nettle ];
+   timezonemap = callPackage ../development/libraries/timezonemap { };
