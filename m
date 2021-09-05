@@ -1,36 +1,40 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysklogd: support cross-compilation
-Date: Sun, 05 Sep 2021 08:52:27 +0000
-Message-ID: <136771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysklogd: support cross-compilation
+Date: Sun, 05 Sep 2021 08:52:28 +0000
+Message-ID: <136771.patch.780956e7cf95@nixpkgs.nixlore.dev>
+In-Reply-To: <136771@nixpkgs.nixlore.dev>
+References: <136771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136771/commits/780956e7cf9545c334da188501b99f9d0f8fe75f
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation for sysklogd, used by e.g. mobile-nixos: https://hydra.nixos.org/build/152116658
-
-Built for aarch64-multiplatform using cross-compilation:
-
-`nix-build -A pkgsCross.aarch64-multiplatform.sysklogd`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136771
-base-commit: f35d7abb7573319e6ba2b752d0804592cc485e76
+ pkgs/os-specific/linux/sysklogd/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/sysklogd/default.nix b/pkgs/os-specific/linux/sysklogd/default.nix
+index af180b5e5241..78992a0f870a 100644
+--- a/pkgs/os-specific/linux/sysklogd/default.nix
++++ b/pkgs/os-specific/linux/sysklogd/default.nix
+@@ -14,6 +14,17 @@ stdenv.mkDerivation {
+ 
+   installFlags = [ "BINDIR=$(out)/sbin" "MANDIR=$(out)/share/man" "INSTALL=install" ];
+ 
++  makeFlags = [
++    "CC=${stdenv.cc.targetPrefix}cc"
++  ];
++
++  postPatch = ''
++    # Disable stripping during installation, stripping will be done anyway.
++    # Fixes cross-compilation.
++    substituteInPlace Makefile \
++      --replace "-m 500 -s" "-m 500"
++  '';
++
+   preConfigure =
+     ''
+       sed -e 's@-o \''${MAN_USER} -g \''${MAN_GROUP} -m \''${MAN_PERMS} @@' -i Makefile
