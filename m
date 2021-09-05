@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 2.4pre20210802_47e96bb -> 2.4pre20210908_3c56f62
-Date: Sun, 05 Sep 2021 18:14:51 +0000
-Message-ID: <136463.r746672915@nixpkgs.nixlore.dev>
-In-Reply-To: <136463@nixpkgs.nixlore.dev>
-References: <136463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: restore OpenCL support.
+Date: Sun, 05 Sep 2021 19:46:08 +0000
+Message-ID: <136402.rc702468545@nixpkgs.nixlore.dev>
+In-Reply-To: <136402.rc702449323@nixpkgs.nixlore.dev>
+References: <136402@nixpkgs.nixlore.dev> <136402.rc702449323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136463#pullrequestreview-746672915
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136402#discussion_r702468545
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some ideas from the other PR
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -116,6 +117,10 @@ self = stdenv.mkDerivation {
+>      "-Dgallium-nine=${boolToString enableGalliumNine}" # Direct3D in Wine
+>      "-Dosmesa=${boolToString enableOSMesa}" # used by wine
+>      "-Dmicrosoft-clc=disabled" # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
+> +
+> +    # OpenCL
+> +    "-Dgallium-opencl=icd" # Enable the gallium OpenCL frontend
+> +    "-Dclang-libdir=${llvmPackages.clang-unwrapped.lib}/lib"
+>    ] ++ optionals stdenv.isLinux [
+
+Good point. I moved the options to the Linux-specific ones.
