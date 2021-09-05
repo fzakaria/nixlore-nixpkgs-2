@@ -1,27 +1,26 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nimpackages / buildNimPackage
-Date: Sun, 05 Sep 2021 09:13:49 +0000
-Message-ID: <136489.rc702393557@nixpkgs.nixlore.dev>
-In-Reply-To: <136489.rc702264513@nixpkgs.nixlore.dev>
-References: <136489@nixpkgs.nixlore.dev> <136489.rc702264513@nixpkgs.nixlore.dev>
+Date: Sun, 05 Sep 2021 09:15:33 +0000
+Message-ID: <136489.rc702393758@nixpkgs.nixlore.dev>
+In-Reply-To: <136489.rc702264725@nixpkgs.nixlore.dev>
+References: <136489@nixpkgs.nixlore.dev> <136489.rc702264725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136489#discussion_r702393557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136489#discussion_r702393758
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/nim-packages/build-nim-package/default.nix b/pkgs/development/nim-packages/build-nim-package/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    '';
-> +  };
+> diff --git a/pkgs/development/nim-packages/packedjson/default.nix b/pkgs/development/nim-packages/packedjson/default.nix
+> @@ -0,0 +1,8 @@
+> +{ fetchFromGitHub }:
 > +
-> +in { nativeBuildInputs ? [ ], configurePhase ? null, buildPhase ? null
-> +, checkPhase ? null, installPhase ? null, meta ? { }, ... }@attrs:
-> +
-> +stdenv.mkDerivation (attrs // {
-> +  nativeBuildInputs = [ nim nim_builder ] ++ nativeBuildInputs;
+> +fetchFromGitHub {
+> +  owner = "Araq";
+> +  repo = "packedjson";
+> +  rev = "7198cc8";
+> +  sha256 = "1ay2zd88q8hvpvigsg8h0y5vc65hk3lk0d48fy9hwg4lcng19mp1";
+> +}
 
-Good idea.
+Yes, but for now not a regression as these dependencies were completely hidden.
