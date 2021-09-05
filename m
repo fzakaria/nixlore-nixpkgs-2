@@ -1,42 +1,28 @@
-From: "figsoda" <figsoda@pm.me>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hck: 0.6.1 -> 0.6.2
-Date: Sun, 05 Sep 2021 01:15:04 +0000
-Message-ID: <136736.patch.96f5319abb21@nixpkgs.nixlore.dev>
-In-Reply-To: <136736@nixpkgs.nixlore.dev>
-References: <136736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix build times
+Date: Sun, 05 Sep 2021 01:19:20 +0000
+Message-ID: <136696.c913065820@nixpkgs.nixlore.dev>
+In-Reply-To: <136696@nixpkgs.nixlore.dev>
+References: <136696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136736/commits/96f5319abb2195c877453696c6a906c0b29df3d3
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136696#issuecomment-913065820
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/hck/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks a lot for this!
 
-diff --git a/pkgs/tools/text/hck/default.nix b/pkgs/tools/text/hck/default.nix
-index ab8f461d7616..46c786693a8e 100644
---- a/pkgs/tools/text/hck/default.nix
-+++ b/pkgs/tools/text/hck/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hck";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "sstadick";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1l1v02rvb30bcq13ww56k04nc231f7q73zgf281974d6s2qwjdwh";
-+    sha256 = "1xjp56asfn37kr0fsrjkil20nf372q70cijqb5ll2sq2zwjnyyzn";
-   };
- 
--  cargoSha256 = "1isgbzi8afbr2xkw70nxakwcb5zjzw28rgp4p7ammhfxjjxw7y93";
-+  cargoSha256 = "12n33gwxcym5z5n762wmzcck4zmmn42kh04nwpdb3az4apghdp3z";
- 
-   nativeBuildInputs = [ cmake ];
- 
+What do you think about the following
+```
+local times
+times="$(times)"
+printf '%s\n' "$times" > .times
+read -r -d '' -a buildTimes <<<"$times"
+echo "build time elapsed: user time for the shell               ${buildTimes[0]}"
+echo "build time elapsed: system time for the shell             ${buildTimes[1]}"
+echo "build time elapsed: user time for all child processes     ${buildTimes[2]}"
+echo "build time elapsed: system time for all child processes   ${buildTimes[3]}"
+```
+That way we get rid of the comment at the same time ?
