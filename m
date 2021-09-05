@@ -1,80 +1,57 @@
 From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/modules/jenkins: Add option to add CLI
-Date: Sun, 05 Sep 2021 15:00:00 +0000
-Message-ID: <136790.patch.c69f2d9be629@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/modules/jenkins: Test the CLI
+Date: Sun, 05 Sep 2021 15:00:01 +0000
+Message-ID: <136790.patch.4fc6ec50c55c@nixpkgs.nixlore.dev>
 In-Reply-To: <136790@nixpkgs.nixlore.dev>
 References: <136790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136790/commits/c69f2d9be6293ea3a7f8a58956477fa3206eafc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136790/commits/4fc6ec50c55c816a31f95f0fba3dbbef112b86f1
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Pamplemousse <xav.maso@gmail.com>
-(cherry picked from commit 4265efef54bd5e2fe6d7dff3241d69ef3e86b161)
+(cherry picked from commit 4f093b8fdb3e6b7102ad99089712beca2ae49abb)
 ---
- .../jenkins/default.nix                       | 31 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ nixos/tests/jenkins-cli.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 nixos/tests/jenkins-cli.nix
 
-diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
-index cdc3b4b5c58f..889688a26853 100644
---- a/nixos/modules/services/continuous-integration/jenkins/default.nix
-+++ b/nixos/modules/services/continuous-integration/jenkins/default.nix
-@@ -2,6 +2,7 @@
- with lib;
- let
-   cfg = config.services.jenkins;
-+  jenkinsUrl = "http://${cfg.listenAddress}:${toString cfg.port}${cfg.prefix}";
- in {
-   options = {
-     services.jenkins = {
-@@ -141,14 +142,34 @@ in {
-           Additional command line arguments to pass to the Java run time (as opposed to Jenkins).
-         '';
-       };
+diff --git a/nixos/tests/jenkins-cli.nix b/nixos/tests/jenkins-cli.nix
+new file mode 100644
+index 000000000000..f25e1604da33
+--- /dev/null
++++ b/nixos/tests/jenkins-cli.nix
+@@ -0,0 +1,30 @@
++import ./make-test-python.nix ({ pkgs, ...} : rec {
++  name = "jenkins-cli";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ pamplemousse ];
++  };
 +
-+      withCLI = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to make the CLI available.
-+
-+          More info about the CLI available at
-+          <link xlink:href="https://www.jenkins.io/doc/book/managing/cli">
-+          https://www.jenkins.io/doc/book/managing/cli</link> .
-+        '';
-+      };
-     };
-   };
- 
-   config = mkIf cfg.enable {
--    # server references the dejavu fonts
--    environment.systemPackages = [
--      pkgs.dejavu_fonts
--    ];
-+    environment = {
-+      # server references the dejavu fonts
-+      systemPackages = [
-+        pkgs.dejavu_fonts
-+      ] ++ optional cfg.withCLI cfg.package;
-+
-+      variables = {}
-+        // optionalAttrs cfg.withCLI {
-+          # Make it more convenient to use the `jenkins-cli`.
-+          JENKINS_URL = jenkinsUrl;
++  nodes = {
++    machine =
++      { ... }:
++      {
++        services.jenkins = {
++          enable = true;
++          withCLI = true;
 +        };
-+    };
- 
-     users.groups = optionalAttrs (cfg.group == "jenkins") {
-       jenkins.gid = config.ids.gids.jenkins;
-@@ -215,7 +236,7 @@ in {
-       '';
- 
-       postStart = ''
--        until [[ $(${pkgs.curl.bin}/bin/curl -L -s --head -w '\n%{http_code}' http://${cfg.listenAddress}:${toString cfg.port}${cfg.prefix} | tail -n1) =~ ^(200|403)$ ]]; do
-+        until [[ $(${pkgs.curl.bin}/bin/curl -L -s --head -w '\n%{http_code}' ${jenkinsUrl} | tail -n1) =~ ^(200|403)$ ]]; do
-           sleep 1
-         done
-       '';
++      };
++  };
++
++  testScript = ''
++    start_all()
++
++    machine.wait_for_unit("jenkins")
++
++    assert "JENKINS_URL" in machine.succeed("env")
++    assert "http://0.0.0.0:8080" in machine.succeed("echo $JENKINS_URL")
++
++    machine.succeed(
++        "jenkins-cli -auth admin:$(cat /var/lib/jenkins/secrets/initialAdminPassword)"
++    )
++  '';
++})
