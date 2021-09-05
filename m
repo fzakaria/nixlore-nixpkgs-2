@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] inetutils: add patch for CVE-2021-40491
-Date: Sun, 05 Sep 2021 12:12:17 +0000
-Message-ID: <136724.merged.1630843937@nixpkgs.nixlore.dev>
-In-Reply-To: <136724@nixpkgs.nixlore.dev>
-References: <136724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yadm: 3.1.0 -> 3.1.1
+Date: Sun, 05 Sep 2021 12:28:37 +0000
+Message-ID: <136748.r746646424@nixpkgs.nixlore.dev>
+In-Reply-To: <136748@nixpkgs.nixlore.dev>
+References: <136748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136724
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136748#pullrequestreview-746646424
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as fdf3828d6b9ee99db507d6fcf9cb08f20721511e.
+Approved.
+
+Tested a few basic commands with executable. LGTM.
+
+Reviewed-by: abathur <abathur@users.noreply.github.com>
