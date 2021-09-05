@@ -1,118 +1,114 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] Revert "luajit_openresty: init"
-Date: Sun, 05 Sep 2021 16:52:50 +0000
-Message-ID: <136797.patch.d5fe0d2b6e21@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] luajit: format with nixpkgs-fmt
+Date: Sun, 05 Sep 2021 16:52:51 +0000
+Message-ID: <136797.patch.a15ee4845bec@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/d5fe0d2b6e2117b08d5c1adac86a2e42ca93c5c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/a15ee4845bec7dd5dfe74971d23b788cb2d49885
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0b467dfa956485833713374d015bc2a8dcbd9133.
 ---
- pkgs/development/interpreters/lua-5/default.nix    |  5 -----
- pkgs/development/interpreters/luajit/2.0.nix       |  2 --
- pkgs/development/interpreters/luajit/2.1.nix       |  2 --
- pkgs/development/interpreters/luajit/default.nix   |  6 +++---
- pkgs/development/interpreters/luajit/openresty.nix | 10 ----------
- pkgs/top-level/all-packages.nix                    |  2 +-
- 6 files changed, 4 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/development/interpreters/luajit/openresty.nix
+ .../interpreters/luajit/default.nix           | 47 ++++++++++---------
+ 1 file changed, 26 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
-index f2b2961c4c77..3e36f77dab43 100644
---- a/pkgs/development/interpreters/lua-5/default.nix
-+++ b/pkgs/development/interpreters/lua-5/default.nix
-@@ -54,9 +54,4 @@ rec {
-     inherit callPackage;
-   };
- 
--  luajit_openresty = import ../luajit/openresty.nix {
--    self = luajit_openresty;
--    inherit callPackage;
--  };
--
- }
-diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
-index ceb796f0433e..153b11aaa5fc 100644
---- a/pkgs/development/interpreters/luajit/2.0.nix
-+++ b/pkgs/development/interpreters/luajit/2.0.nix
-@@ -1,8 +1,6 @@
- { self, callPackage, lib }:
- callPackage ./default.nix {
-   inherit self;
--  owner = "LuaJIT";
--  repo = "LuaJIT";
-   version = "2.0.5-2021-06-08";
-   rev = "98f95f69180d48ce49289d6428b46a9ccdd67a46";
-   isStable = true;
-diff --git a/pkgs/development/interpreters/luajit/2.1.nix b/pkgs/development/interpreters/luajit/2.1.nix
-index 87976a45dfe1..d11514c07c62 100644
---- a/pkgs/development/interpreters/luajit/2.1.nix
-+++ b/pkgs/development/interpreters/luajit/2.1.nix
-@@ -1,8 +1,6 @@
- { self, callPackage }:
- callPackage ./default.nix {
-   inherit self;
--  owner = "LuaJIT";
--  repo = "LuaJIT";
-   version = "2.1.0-2021-06-25";
-   rev = "e957737650e060d5bf1c2909b741cc3dffe073ac";
-   isStable = false;
 diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-index 728161598282..860642b0fd2f 100644
+index 860642b0fd2f..2a94f9f69e7c 100644
 --- a/pkgs/development/interpreters/luajit/default.nix
 +++ b/pkgs/development/interpreters/luajit/default.nix
-@@ -1,8 +1,6 @@
- { lib, stdenv, fetchFromGitHub, buildPackages
+@@ -1,13 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub, buildPackages
++{ lib
++, stdenv
++, fetchFromGitHub
++, buildPackages
  , name ? "luajit-${version}"
  , isStable
--, owner
--, repo
  , sha256
  , rev
  , version
-@@ -43,7 +41,9 @@ in
+-, extraMeta ? {}
++, extraMeta ? { }
+ , callPackage
+ , self
+-, packageOverrides ? (self: super: {})
++, packageOverrides ? (self: super: { })
+ , enableFFI ? true
+ , enableJIT ? true
+ , enableJITDebugModule ? enableJIT
+@@ -24,25 +27,25 @@ assert enableJITDebugModule -> enableJIT;
+ assert enableGDBJITSupport -> enableJIT;
+ assert enableValgrindSupport -> valgrind != null;
+ let
+-  luaPackages = callPackage ../../lua-modules {lua=self; overrides=packageOverrides;};
++  luaPackages = callPackage ../../lua-modules { lua = self; overrides = packageOverrides; };
+ 
+   XCFLAGS = with lib;
+-     optional (!enableFFI) "-DLUAJIT_DISABLE_FFI"
+-  ++ optional (!enableJIT) "-DLUAJIT_DISABLE_JIT"
+-  ++ optional enable52Compat "-DLUAJIT_ENABLE_LUA52COMPAT"
+-  ++ optional (!enableGC64) "-DLUAJIT_DISABLE_GC64"
+-  ++ optional useSystemMalloc "-DLUAJIT_USE_SYSMALLOC"
+-  ++ optional enableValgrindSupport "-DLUAJIT_USE_VALGRIND"
+-  ++ optional enableGDBJITSupport "-DLUAJIT_USE_GDBJIT"
+-  ++ optional enableAPICheck "-DLUAJIT_USE_APICHECK"
+-  ++ optional enableVMAssertions "-DLUAJIT_USE_ASSERT"
++    optional (!enableFFI) "-DLUAJIT_DISABLE_FFI"
++    ++ optional (!enableJIT) "-DLUAJIT_DISABLE_JIT"
++    ++ optional enable52Compat "-DLUAJIT_ENABLE_LUA52COMPAT"
++    ++ optional (!enableGC64) "-DLUAJIT_DISABLE_GC64"
++    ++ optional useSystemMalloc "-DLUAJIT_USE_SYSMALLOC"
++    ++ optional enableValgrindSupport "-DLUAJIT_USE_VALGRIND"
++    ++ optional enableGDBJITSupport "-DLUAJIT_USE_GDBJIT"
++    ++ optional enableAPICheck "-DLUAJIT_USE_APICHECK"
++    ++ optional enableVMAssertions "-DLUAJIT_USE_ASSERT"
+   ;
+ in
  stdenv.mkDerivation rec {
    inherit name version;
    src = fetchFromGitHub {
--    inherit owner repo sha256 rev;
-+    owner  = "LuaJIT";
-+    repo   = "LuaJIT";
-+    inherit sha256 rev;
+-    owner  = "LuaJIT";
+-    repo   = "LuaJIT";
++    owner = "LuaJIT";
++    repo = "LuaJIT";
+     inherit sha256 rev;
    };
  
-   luaversion = "5.1";
-diff --git a/pkgs/development/interpreters/luajit/openresty.nix b/pkgs/development/interpreters/luajit/openresty.nix
-deleted file mode 100644
-index 78e06f46f1d0..000000000000
---- a/pkgs/development/interpreters/luajit/openresty.nix
-+++ /dev/null
-@@ -1,10 +0,0 @@
--{ self, callPackage }:
--callPackage ./default.nix rec {
--  inherit self;
--  owner = "openresty";
--  repo = "luajit2";
--  version = "2.1-20210510";
--  rev = "v${version}";
--  isStable = true;
--  sha256 = "1h21w5axwka2j9jb86yc69qrprcavccyr2qihiw4b76r1zxzalvd";
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b2b6e710314f..40d4d549004a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12691,7 +12691,7 @@ with pkgs;
+@@ -82,8 +85,10 @@ stdenv.mkDerivation rec {
+   '';
  
-   ### LUA interpreters
-   luaInterpreters = callPackage ./../development/interpreters/lua-5 {};
--  inherit (luaInterpreters) lua5_1 lua5_2 lua5_2_compat lua5_3 lua5_3_compat lua5_4 lua5_4_compat luajit_openresty luajit_2_1 luajit_2_0;
-+  inherit (luaInterpreters) lua5_1 lua5_2 lua5_2_compat lua5_3 lua5_3_compat lua5_4 lua5_4_compat luajit_2_1 luajit_2_0;
+   LuaPathSearchPaths = [
+-    "lib/lua/${luaversion}/?.lua" "share/lua/${luaversion}/?.lua"
+-    "share/lua/${luaversion}/?/init.lua" "lib/lua/${luaversion}/?/init.lua"
++    "lib/lua/${luaversion}/?.lua"
++    "share/lua/${luaversion}/?.lua"
++    "share/lua/${luaversion}/?/init.lua"
++    "lib/lua/${luaversion}/?/init.lua"
+     "share/${name}/?.lua"
+   ];
+   LuaCPathSearchPaths = [ "lib/lua/${luaversion}/?.so" "share/lua/${luaversion}/?.so" ];
+@@ -94,16 +99,16 @@ stdenv.mkDerivation rec {
+       lua = self;
+       inherit (luaPackages) requiredLuaModules;
+     };
+-    withPackages = import ../lua-5/with-packages.nix { inherit buildEnv luaPackages;};
++    withPackages = import ../lua-5/with-packages.nix { inherit buildEnv luaPackages; };
+     pkgs = luaPackages;
+     interpreter = "${self}/bin/lua";
+   };
  
-   lua5 = lua5_2_compat;
-   lua = lua5;
+   meta = with lib; {
+     description = "High-performance JIT compiler for Lua 5.1";
+-    homepage    = "http://luajit.org";
+-    license     = licenses.mit;
+-    platforms   = platforms.linux ++ platforms.darwin;
++    homepage = "http://luajit.org";
++    license = licenses.mit;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ thoughtpolice smironov vcunat andir lblasc ];
+   } // extraMeta;
+ }
