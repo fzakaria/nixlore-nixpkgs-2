@@ -1,39 +1,57 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.uproot: 4.0.8 -> 4.1.1
-Date: Sun, 05 Sep 2021 16:53:14 +0000
-Message-ID: <136797.patch.5f16358e0159@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] fig2dev: 3.2.8a -> 3.2.8b
+Date: Sun, 05 Sep 2021 16:53:15 +0000
+Message-ID: <136797.patch.4cacbf474659@nixpkgs.nixlore.dev>
 In-Reply-To: <136797@nixpkgs.nixlore.dev>
 References: <136797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/5f16358e015926e2cb980102cd1d160b8a3ae28a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136797/commits/4cacbf474659a9bb5af4ad8a8474f2dfda2067cf
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This appears to fix a serie of buffer overflow.
+https://sourceforge.net/p/mcj/fig2dev/ci/8f11139e53174e90e5132cc7633327ae92b65322/
 ---
- pkgs/development/python-modules/uproot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/fig2dev/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index 8a687534005e..120a0fc436fd 100644
---- a/pkgs/development/python-modules/uproot/default.nix
-+++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/applications/graphics/fig2dev/default.nix b/pkgs/applications/graphics/fig2dev/default.nix
+index 31d14185dcd9..8fa85803bfd8 100644
+--- a/pkgs/applications/graphics/fig2dev/default.nix
++++ b/pkgs/applications/graphics/fig2dev/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch
+ , ghostscript
+ , libpng
+ , makeWrapper
+@@ -14,22 +13,13 @@
  
- buildPythonPackage rec {
-   pname = "uproot";
--  version = "4.0.8";
-+  version = "4.1.1";
+ stdenv.mkDerivation rec {
+   pname = "fig2dev";
+-  version = "3.2.8a";
++  version = "3.2.8b";
  
-   # fetch from github for tests
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "uproot4";
-     rev = version;
--    sha256 = "sha256-E9BRgyMz+3Xl8Q1zsnVtvW44FXTqs29U1oK4te0myq4=";
-+    sha256 = "sha256-qh/rtZDE6L1IQJjzE+ns0eSG1BKbES7s3A/35hc+tXg=";
+   src = fetchurl {
+     url = "mirror://sourceforge/mcj/fig2dev-${version}.tar.xz";
+-    sha256 = "1bm75lf9j54qpbjx8hzp6ixaayp1x9w4v3yxl6vxyw8g5m4sqdk3";
++    sha256 = "1jv8rg71dsy00lpg434r5zqs5qrg8mxqvv2gpcjjvmzsm551d2j1";
    };
  
-   propagatedBuildInputs = [
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2021-3561.patch";
+-      # Using Debian patch since it is not possible to download it directly from Sourceforge
+-      url = "https://sources.debian.org/data/main/f/fig2dev/1:3.2.8-3/debian/patches/33_sanitize-color.patch";
+-      sha256 = "1bppr3li03nj4qjibnddr2f38mpk55pcn5z6k98pf00gabq33fgs";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ libpng ];
+ 
