@@ -1,36 +1,31 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sasquatch: support cross-compilation
-Date: Sun, 05 Sep 2021 08:53:40 +0000
-Message-ID: <136772.patch.219d3e437e55@nixpkgs.nixlore.dev>
-In-Reply-To: <136772@nixpkgs.nixlore.dev>
-References: <136772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rdfind: 1.4.1 -> 1.5.0
+Date: Sun, 05 Sep 2021 08:54:47 +0000
+Message-ID: <136764.r746628522@nixpkgs.nixlore.dev>
+In-Reply-To: <136764@nixpkgs.nixlore.dev>
+References: <136764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136772/commits/219d3e437e55741d7d8e2ce1265ba48b0e05afd0
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136764#pullrequestreview-746628522
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/sasquatch/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/filesystems/sasquatch/default.nix b/pkgs/tools/filesystems/sasquatch/default.nix
-index b14dc620e421..238223c4981e 100644
---- a/pkgs/tools/filesystems/sasquatch/default.nix
-+++ b/pkgs/tools/filesystems/sasquatch/default.nix
-@@ -48,7 +48,12 @@ stdenv.mkDerivation rec {
- 
-   installFlags = [ "INSTALL_DIR=\${out}/bin" ];
- 
--  makeFlags = [ "XZ_SUPPORT=1" ]
-+  makeFlags = [
-+    "XZ_SUPPORT=1"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "CXX=${stdenv.cc.targetPrefix}c++"
-+    "AR=${stdenv.cc.targetPrefix}ar"
-+  ]
-     ++ lib.optional lz4Support "LZ4_SUPPORT=1";
- 
-   meta = with lib; {
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/136764#issuecomment-913112588)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-136764]$ ./results/rdfind/bin/rdfind 
+Usage: rdfind [options] FILE ...
+
+Finds duplicate files recursively in the given FILEs (directories),
+[...]
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
