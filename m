@@ -1,35 +1,46 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newsflash: 1.4.2 -> 1.4.3
-Date: Mon, 06 Sep 2021 09:50:38 +0000
-Message-ID: <136874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newsflash: 1.4.2 -> 1.4.3
+Date: Mon, 06 Sep 2021 09:50:39 +0000
+Message-ID: <136874.patch.997ad14b0dea@nixpkgs.nixlore.dev>
+In-Reply-To: <136874@nixpkgs.nixlore.dev>
+References: <136874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136874/commits/997ad14b0deae498c720b1a95da6407bf632ec04
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://gitlab.com/news-flash/news_flash_gtk/-/tags/v.1.4.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136874
-base-commit: 8b76d20f6660f2df2045d0fda3c68c92bb8456c1
+ .../networking/feedreaders/newsflash/default.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
+index 24ec320cc431..012d00026cf5 100644
+--- a/pkgs/applications/networking/feedreaders/newsflash/default.nix
++++ b/pkgs/applications/networking/feedreaders/newsflash/default.nix
+@@ -21,19 +21,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "newsflash";
+-  version = "1.4.2";
++  version = "1.4.3";
+ 
+   src = fetchFromGitLab {
+     owner = "news-flash";
+     repo = "news_flash_gtk";
+-    rev = version;
+-    hash = "sha256-8W158GrvVGu5b3TG5bomK+hAF6jttZuImkmtcZOl91o=";
++    rev = "v.${version}";
++    hash = "sha256-c/zT+FNRDu7jdooNTEYbeG9jLrL+9txe+aC7nSy4bB0=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-zHtD3NVWYQ5njg17Z2YmEttiK2oiq01OiAXIZofIqKI=";
++    hash = "sha256-yTElaPSoTiJpfIGzuNJCWxVzdWBzim5rt0N2r0ARhvM=";
+   };
+ 
+   patches = [
