@@ -1,66 +1,35 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reckon: 0.7.1 -> 0.8.0
-Date: Mon, 06 Sep 2021 20:27:15 +0000
-Message-ID: <136928.patch.43ff4fde4385@nixpkgs.nixlore.dev>
-In-Reply-To: <136928@nixpkgs.nixlore.dev>
-References: <136928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calamares: 3.2.39 -> 3.2.42
+Date: Mon, 06 Sep 2021 20:28:40 +0000
+Message-ID: <136929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136928/commits/43ff4fde4385e5d438f0502215a8f3a28476efd0
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136929
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/reckon/Gemfile.lock | 4 ++--
- pkgs/tools/text/reckon/default.nix  | 1 +
- pkgs/tools/text/reckon/gemset.nix   | 4 ++--
- 3 files changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/reckon/Gemfile.lock b/pkgs/tools/text/reckon/Gemfile.lock
-index b1bfe4aaa8bd..18dc624c3da1 100644
---- a/pkgs/tools/text/reckon/Gemfile.lock
-+++ b/pkgs/tools/text/reckon/Gemfile.lock
-@@ -4,7 +4,7 @@ GEM
-     chronic (0.10.2)
-     highline (2.0.3)
-     rchardet (1.8.0)
--    reckon (0.7.1)
-+    reckon (0.8.0)
-       chronic (>= 0.3.0)
-       highline (>= 1.5.2)
-       rchardet (>= 1.8.0)
-@@ -16,4 +16,4 @@ DEPENDENCIES
-   reckon
- 
- BUNDLED WITH
--   1.17.2
-+   2.2.20
-diff --git a/pkgs/tools/text/reckon/default.nix b/pkgs/tools/text/reckon/default.nix
-index 3af64e39ed17..91233dfe97b4 100644
---- a/pkgs/tools/text/reckon/default.nix
-+++ b/pkgs/tools/text/reckon/default.nix
-@@ -28,5 +28,6 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ nicknovitski ];
-     platforms = platforms.unix;
-+    changelog = "https://github.com/cantino/reckon/blob/v${version}/CHANGELOG.md";
-   };
- }
-diff --git a/pkgs/tools/text/reckon/gemset.nix b/pkgs/tools/text/reckon/gemset.nix
-index 09a4e704d08e..0e2cc48886a4 100644
---- a/pkgs/tools/text/reckon/gemset.nix
-+++ b/pkgs/tools/text/reckon/gemset.nix
-@@ -35,9 +35,9 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0hsmzjxj1f5ma816gag1b3bdjbynhj2szgar955fcs3gbbzv4sk7";
-+      sha256 = "0qnghypb9pj7888096xwyrx7myhzk85x69ympxkxki3kxcgcrdfn";
-       type = "gem";
-     };
--    version = "0.7.1";
-+    version = "0.8.0";
-   };
- }
+###### Things done
+Updated and added python support to boost
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136929
+base-commit: d9de842f58b20c35e4e71831c865e308ed00a8d7
