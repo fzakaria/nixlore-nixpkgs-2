@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] pythonPackages.openstack: init
-Date: Mon, 06 Sep 2021 01:33:48 +0000
-Message-ID: <136825.rc702512274@nixpkgs.nixlore.dev>
-In-Reply-To: <136825.patch.fb9d2d1cf2f5@nixpkgs.nixlore.dev>
-References: <136825@nixpkgs.nixlore.dev> <136825.patch.fb9d2d1cf2f5@nixpkgs.nixlore.dev>
+Date: Mon, 06 Sep 2021 01:36:13 +0000
+Message-ID: <136825.rc702512743@nixpkgs.nixlore.dev>
+In-Reply-To: <136825.rc702512274@nixpkgs.nixlore.dev>
+References: <136825@nixpkgs.nixlore.dev> <136825.rc702512274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825#discussion_r702512274
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825#discussion_r702512743
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > -}
 
-Removing/replacing the package needs an explanation.
+`pbr` is part of Openstack. Explanation where?
