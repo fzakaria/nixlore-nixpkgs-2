@@ -1,38 +1,35 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liblinear: fix static build
-Date: Mon, 06 Sep 2021 05:14:09 +0000
-Message-ID: <136849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liblinear: fix static build
+Date: Mon, 06 Sep 2021 05:14:10 +0000
+Message-ID: <136849.patch.d06f8fcc394c@nixpkgs.nixlore.dev>
+In-Reply-To: <136849@nixpkgs.nixlore.dev>
+References: <136849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136849/commits/d06f8fcc394cd8363c6cd2423d3fed9f6e297845
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes the build of liblinear, allowing the static compilation of e.g. nmap.
-
-###### Things done
-Updated the static overlay, tested compilation & execution of dependant nmap.
-
-nmap can be compiled using `nix-build -A pkgsStatic.nmap`.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136849
-base-commit: 9fcf2a8a2cb0f5b78edc8ec7ca877240e7fe3009
+ pkgs/top-level/static.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index 73d8d9e53032..449f825be0b6 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -93,6 +93,12 @@ in {
+     gssSupport = false;
+   };
+ 
++  liblinear = super.liblinear.override {
++    # Don’t use new stdenv zlib because
++    # it doesn’t like the --disable-shared flag
++    stdenv = super.stdenv;
++  };
++
+   ocaml-ng = self.lib.mapAttrs (_: set:
+     if set ? overrideScope' then set.overrideScope' ocamlStaticAdapter else set
+   ) super.ocaml-ng;
