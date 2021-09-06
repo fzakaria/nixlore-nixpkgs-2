@@ -1,16 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.stestr: init 3.2.0
-Date: Mon, 06 Sep 2021 00:49:19 +0000
-Message-ID: <136470.c913261895@nixpkgs.nixlore.dev>
+Date: Mon, 06 Sep 2021 01:32:08 +0000
+Message-ID: <136470.c913275019@nixpkgs.nixlore.dev>
 In-Reply-To: <136470@nixpkgs.nixlore.dev>
 References: <136470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136470#issuecomment-913261895
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136470#issuecomment-913275019
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be merged?
-I need this for the OpenStack PR. I have already 25 openstack packages working that I want to upstream.
+Any reason you don't include the openstack-hacking package in this pr, so we can work on the infinite recursion here?
