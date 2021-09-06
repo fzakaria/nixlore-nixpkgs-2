@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.12.2 -> 1.12.3
-Date: Mon, 06 Sep 2021 16:54:35 +0000
-Message-ID: <136854.merged.1630947275@nixpkgs.nixlore.dev>
-In-Reply-To: <136854@nixpkgs.nixlore.dev>
-References: <136854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/documentation: expose manualPages as a hidden option
+Date: Mon, 06 Sep 2021 16:54:55 +0000
+Message-ID: <136915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136854
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136915
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a24f458578d1b9d0b82a8194d62f7d1983f16552.
+Allows advanced users to select what packages they want to generate the man cache for, and even more advanced users to make `manualPages` content-addressed to avoid needless rebuilds.
+
+@rnhmjoj
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136915
+base-commit: 11aedaec1f545d6b02cbe5fedc79629ee1dca557
