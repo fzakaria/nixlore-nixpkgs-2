@@ -1,35 +1,20 @@
-From: "Shaw Vrana" <shaw@vranix.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins: minimap-vim: fix plugin paths
-Date: Mon, 06 Sep 2021 20:33:11 +0000
-Message-ID: <136930.patch.fba65bf29cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <136930@nixpkgs.nixlore.dev>
-References: <136930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.xkcdpass: 1.19.2 -> 1.19.3
+Date: Mon, 06 Sep 2021 20:40:26 +0000
+Message-ID: <136898.c913846117@nixpkgs.nixlore.dev>
+In-Reply-To: <136898@nixpkgs.nixlore.dev>
+References: <136898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136930/commits/fba65bf29cf00866d7d8522b8d215b513cadef20
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136898#issuecomment-913846117
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build failing b/c the path does not exist.
----
- pkgs/misc/vim-plugins/overrides.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 136898` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index f52d708359fb..f4263d12161f 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -387,9 +387,9 @@ self: super: {
- 
-   minimap-vim = super.minimap-vim.overrideAttrs (old: {
-     preFixup = ''
--      substituteInPlace $out/share/vim-plugins/minimap-vim/plugin/minimap.vim \
-+      substituteInPlace $out/share/vim-plugins/minimap.vim/plugin/minimap.vim \
-         --replace "code-minimap" "${code-minimap}/bin/code-minimap"
--      substituteInPlace $out/share/vim-plugins/minimap-vim/bin/minimap_generator.sh \
-+      substituteInPlace $out/share/vim-plugins/minimap.vim/bin/minimap_generator.sh \
-         --replace "code-minimap" "${code-minimap}/bin/code-minimap"
-     '';
-   });
+  2 packages built:
+
+- python38Packages.xkcdpass
+- xkcdpass (python39Packages.xkcdpass)
