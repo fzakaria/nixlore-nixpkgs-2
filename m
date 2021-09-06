@@ -1,32 +1,49 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ocamlPackages.extlib: fix build
-Date: Mon, 06 Sep 2021 00:01:33 +0000
-Message-ID: <136821.patch.4cd8540e13e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ocamlPackages.erm_xmpp: fix build
+Date: Mon, 06 Sep 2021 00:01:34 +0000
+Message-ID: <136821.patch.fa7562608bee@nixpkgs.nixlore.dev>
 In-Reply-To: <136821@nixpkgs.nixlore.dev>
 References: <136821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136821/commits/4cd8540e13e644b252fa94d56c878cc66571e80e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136821/commits/fa7562608bee9f117c9aa4887620a389f0260d5c
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can no longer set dontConfigure, because findlib
-now sets up a necessary preConfigure hook
+Add missing pre/post hooks - preConfigure is now required,
+as findlib sets a necessary preConfigure hook
 ---
- pkgs/development/ocaml-modules/extlib/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../ocaml-modules/erm_xmpp/default.nix         | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/extlib/default.nix b/pkgs/development/ocaml-modules/extlib/default.nix
-index 5c7d36fcc08d..d1860788838a 100644
---- a/pkgs/development/ocaml-modules/extlib/default.nix
-+++ b/pkgs/development/ocaml-modules/extlib/default.nix
-@@ -15,7 +15,6 @@ stdenv.mkDerivation rec {
-   buildInputs = [ ocaml findlib cppo ];
+diff --git a/pkgs/development/ocaml-modules/erm_xmpp/default.nix b/pkgs/development/ocaml-modules/erm_xmpp/default.nix
+index cff155f47098..9eaad7575ec3 100644
+--- a/pkgs/development/ocaml-modules/erm_xmpp/default.nix
++++ b/pkgs/development/ocaml-modules/erm_xmpp/default.nix
+@@ -16,9 +16,21 @@ stdenv.mkDerivation rec {
+   buildInputs = [ ocaml findlib ocamlbuild camlp4 ];
+   propagatedBuildInputs = [ erm_xml mirage-crypto mirage-crypto-rng base64 ];
+ 
+-  configurePhase = "ocaml setup.ml -configure --prefix $out";
+-  buildPhase = "ocaml setup.ml -build";
+-  installPhase = "ocaml setup.ml -install";
++  configurePhase = ''
++    runHook preConfigure
++    ocaml setup.ml -configure --prefix $out
++    runHook postConfigure
++  '';
++  buildPhase = ''
++    runHook preBuild
++    ocaml setup.ml -build
++    runHook postBuild
++  '';
++  installPhase = ''
++    runHook preInstall
++    ocaml setup.ml -install
++    runHook postInstall
++  '';
  
    createFindlibDestdir = true;
--  dontConfigure = true;
- 
-   makeFlags = lib.optional minimal "minimal=1";
  
