@@ -1,45 +1,36 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "charlieshanley" <charlieshanley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm_12: fix cross-compilation
-Date: Mon, 06 Sep 2021 19:12:34 +0000
-Message-ID: <136923.patch.f3534b7b2d9a@nixpkgs.nixlore.dev>
-In-Reply-To: <136923@nixpkgs.nixlore.dev>
-References: <136923@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] update blink and add related tool sipclients3
+Date: Mon, 06 Sep 2021 19:13:07 +0000
+Message-ID: <136924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136923/commits/f3534b7b2d9a8ae08e7edfc25d10e9bf0fe9452c
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924
+X-GitHub-Login: charlieshanley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-compilation is broken because the method of finding ncurses has
-changed, causing the build for the 'build system' to fail with a linking
-error due to ncurses being for the 'host system' (where you're compiling
-for).
+###### Motivation for this change
 
-This patch disables ncurses, which is not a very neat solution, but will
-do until someone takes this upstream and gets it fixed properly.
+Blink and sipclients3 are packaged on behalf of NGI as a Summer of Nix deliverable.
 
-Closes https://github.com/NixOS/nixpkgs/issues/127946.
+###### Things done
 
-Error that's seen before applying this:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-/nix/store/hash-binutils-2.35.1/bin/ld: /nix/store/hash-ncurses-6.2-aarch64-unknown-linux-gnu/lib/libtinfo.so: error adding symbols: file in wrong format
 ---
- pkgs/development/compilers/llvm/12/llvm/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/llvm/12/llvm/default.nix b/pkgs/development/compilers/llvm/12/llvm/default.nix
-index 7ac5031c36bb..30a1a7a16df8 100644
---- a/pkgs/development/compilers/llvm/12/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/12/llvm/default.nix
-@@ -54,7 +54,8 @@ in stdenv.mkDerivation (rec {
-   buildInputs = [ libxml2 libffi ]
-     ++ optional enablePFM libpfm; # exegesis
- 
--  propagatedBuildInputs = [ ncurses zlib ];
-+  propagatedBuildInputs = optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ ncurses ]
-+    ++ [ zlib ];
- 
-   patches = [
-     ./gnu-install-dirs.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/136924
+base-commit: e0ce3c683ae677cf5aab597d645520cddd13392b
