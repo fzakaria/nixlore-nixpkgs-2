@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aegyo" <Aegyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioeagle: init at 1.1.0, python3Packages.ueagle: init at 0.0.2
-Date: Mon, 06 Sep 2021 22:05:30 +0000
-Message-ID: <136936.c913868061@nixpkgs.nixlore.dev>
-In-Reply-To: <136936@nixpkgs.nixlore.dev>
-References: <136936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taoup: init at 1.1.14
+Date: Mon, 06 Sep 2021 22:06:50 +0000
+Message-ID: <136751.rc703080786@nixpkgs.nixlore.dev>
+In-Reply-To: <136751.patch.6c6435090571@nixpkgs.nixlore.dev>
+References: <136751@nixpkgs.nixlore.dev> <136751.patch.6c6435090571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136936#issuecomment-913868061
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136751#discussion_r703080786
+X-GitHub-Login: Aegyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/taoup/default.nix b/pkgs/tools/misc/taoup/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +      --replace "/bin/bash" "${bash}/bin/bash"
+> +  '';
+> +
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +        mkdir -p $out/{bin,lib/taoup}
 
-  2 packages built:
-
-- python38Packages.ueagle
-- python39Packages.ueagle
+This section looks like it has been indented too far, is that intentional?
