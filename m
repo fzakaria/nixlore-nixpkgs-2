@@ -1,17 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix build times
-Date: Mon, 06 Sep 2021 07:04:35 +0000
-Message-ID: <136696.c913396663@nixpkgs.nixlore.dev>
-In-Reply-To: <136696@nixpkgs.nixlore.dev>
-References: <136696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dorkscout: init at 1.0
+Date: Mon, 06 Sep 2021 07:05:56 +0000
+Message-ID: <136813.rc702643136@nixpkgs.nixlore.dev>
+In-Reply-To: <136813.rc702559124@nixpkgs.nixlore.dev>
+References: <136813@nixpkgs.nixlore.dev> <136813.rc702559124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136696#issuecomment-913396663
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136813#discussion_r702643136
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you! I completely agree with you point.
-I see what you mean here. I'm a little on the fence for changing this, leaning on the leaving it like this side.
-let me know if you feel like changing it.
+> diff --git a/pkgs/tools/security/dorkscout/default.nix b/pkgs/tools/security/dorkscout/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  vendorSha256 = "05vn9hd5r8cy45b3ixjch17v38p08k8di8gclq0i9rkz9bvy1nph";
+> +
+> +  meta = with lib; {
+> +    description = "Tool to automate the work with Google dorks";
+> +    homepage = "https://github.com/R4yGM/dorkscout";
+> +    license = licenses.mit;
+
+Fixed, thanks.
