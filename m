@@ -1,75 +1,102 @@
 From: "Charlie Hanley" <charles.scott.hanley+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] sipclients3: init at 5.2.3
-Date: Mon, 06 Sep 2021 19:13:17 +0000
-Message-ID: <136924.patch.c52fc3a74da3@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] blink and deps: apply suggested changes from code review
+Date: Mon, 06 Sep 2021 19:13:18 +0000
+Message-ID: <136924.patch.7e48cc9be6a3@nixpkgs.nixlore.dev>
 In-Reply-To: <136924@nixpkgs.nixlore.dev>
 References: <136924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924/commits/c52fc3a74da3f09a5c7c34001a6cd2c9b0d3e0ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924/commits/7e48cc9be6a3e8d51f2938945990962487957634
 X-GitHub-Login: charlieshanley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/sipclients3/default.nix | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/tools/networking/sipclients3/default.nix
+ .../networking/instant-messengers/blink/default.nix   | 11 +++++------
+ .../python-modules/python3-gnutls/default.nix         |  2 --
+ .../python-modules/python3-msrplib/default.nix        |  2 --
+ .../python-modules/python3-otr/default.nix            |  2 +-
+ 4 files changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/networking/sipclients3/default.nix b/pkgs/tools/networking/sipclients3/default.nix
-new file mode 100644
-index 000000000000..36fc4cde6de8
---- /dev/null
-+++ b/pkgs/tools/networking/sipclients3/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, python3, fetchdarcs }:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "sipclients3";
-+  version = "5.2.3";
-+
-+  src = fetchdarcs {
-+    url = "http://devel.ag-projects.com/repositories/sipclients3";
-+    rev = version;
-+    sha256 = "sha256-ejx9/+EGWoQ5/J147YX1tK+l00uzgKTOxIYmz2o4j6c=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    python3-application
-+    python3-eventlib
-+    python3-sipsimple
-+    requests
-+    twisted
-+    zope_interface
-+  ];
-+
-+  pythonImportsCheck = [ "sipclient" "sipclient.configuration" ];
-+
-+  meta = with lib; {
-+    homepage = "https://sipsimpleclient.org/testing/";
-+    description = "SIP SIMPLE Command Line Clients";
-+    longDescription = ''
-+      This package contains Command Line Clients for testing SIP SIMPLE client
-+      SDK from http://sipsimpleclient.org. They demonstrate the SDK capabilities
-+      and can be used as examples or for testing purposes.
-+    '';
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ chanley ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e2e006407a7a..827df7e9a538 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9057,6 +9057,8 @@ with pkgs;
+diff --git a/pkgs/applications/networking/instant-messengers/blink/default.nix b/pkgs/applications/networking/instant-messengers/blink/default.nix
+index 260b2117e60a..95f204135a23 100644
+--- a/pkgs/applications/networking/instant-messengers/blink/default.nix
++++ b/pkgs/applications/networking/instant-messengers/blink/default.nix
+@@ -1,5 +1,5 @@
+-{ lib, python3, libvncserver, xorg, makeDesktopItem, mkDerivationWith
+-, fetchdarcs, callPackage }:
++{ lib, python3, libvncserver, xorg, makeDesktopItem, copyDesktopItems
++, mkDerivationWith, fetchdarcs, callPackage }:
  
-   simplescreenrecorder = libsForQt5.callPackage ../applications/video/simplescreenrecorder { };
+ with python3.pkgs;
+ mkDerivationWith buildPythonApplication rec {
+@@ -23,6 +23,7 @@ mkDerivationWith buildPythonApplication rec {
  
-+  sipclients3 = callPackage ../tools/networking/sipclients3 { };
-+
-   sipsak = callPackage ../tools/networking/sipsak { };
+   nativeBuildInputs = [
+     cython
++    copyDesktopItems
+   ];
  
-   sipvicious = python3Packages.callPackage ../tools/security/sipvicious { };
+   buildInputs = [
+@@ -40,13 +41,11 @@ mkDerivationWith buildPythonApplication rec {
+   '';
+ 
+   postInstall = ''
+-    ln -s "${desktopItem}/share/applications" "$out/share/applications"
+-
+     mkdir -p "$out/share/pixmaps"
+     cp "$out"/share/blink/icons/blink.* "$out/share/pixmaps"
+   '';
+ 
+-  desktopItem = makeDesktopItem {
++  desktopItems = [ (makeDesktopItem {
+     name = "Blink";
+     desktopName = "Blink";
+     genericName = "SIP client";
+@@ -57,7 +56,7 @@ mkDerivationWith buildPythonApplication rec {
+     startupNotify = false;
+     terminal = false;
+     categories = "Qt;Network;Telephony";
+-  };
++  }) ];
+ 
+   meta = with lib; {
+     homepage = "https://icanblink.com/";
+diff --git a/pkgs/development/python-modules/python3-gnutls/default.nix b/pkgs/development/python-modules/python3-gnutls/default.nix
+index 33f8a360bbb9..629627dedef2 100644
+--- a/pkgs/development/python-modules/python3-gnutls/default.nix
++++ b/pkgs/development/python-modules/python3-gnutls/default.nix
+@@ -16,8 +16,6 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ twisted pyopenssl service-identity ];
+ 
+-  buildInputs = [ ];
+-
+   patches = [ ./libgnutls-path.patch ];
+   postPatch = ''
+     sed -i 's|@gnutlslib@|'"${lib.getLib gnutls}/lib"'|g' gnutls/library/__init__.py
+diff --git a/pkgs/development/python-modules/python3-msrplib/default.nix b/pkgs/development/python-modules/python3-msrplib/default.nix
+index b1ffd5d0e0aa..01e5f4cf4698 100644
+--- a/pkgs/development/python-modules/python3-msrplib/default.nix
++++ b/pkgs/development/python-modules/python3-msrplib/default.nix
+@@ -16,8 +16,6 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ python3-application python3-gnutls python3-eventlib twisted zope_interface ];
+ 
+-  buildInputs = [ ];
+-
+   meta = with lib; {
+     description = "Message Session Relay Protocol (MSRP)";
+     homepage = "https://github.com/AGProjects/python3-msrplib";
+diff --git a/pkgs/development/python-modules/python3-otr/default.nix b/pkgs/development/python-modules/python3-otr/default.nix
+index 0ff25e144579..bf0561d8d4a4 100644
+--- a/pkgs/development/python-modules/python3-otr/default.nix
++++ b/pkgs/development/python-modules/python3-otr/default.nix
+@@ -1,5 +1,5 @@
+ { lib, fetchFromGitHub, buildPythonPackage, isPy3k, zope_interface
+-, python3-application, cryptography,  gmpy2 }:
++, python3-application, cryptography, gmpy2 }:
+ 
+ buildPythonPackage rec {
+   pname = "python3-otr";
