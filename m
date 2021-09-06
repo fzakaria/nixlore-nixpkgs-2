@@ -1,39 +1,21 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.mathcomp-analysis: 0.3.9 -> 0.3.10
-Date: Mon, 06 Sep 2021 21:50:49 +0000
-Message-ID: <136938.patch.714c90ee5f04@nixpkgs.nixlore.dev>
-In-Reply-To: <136938@nixpkgs.nixlore.dev>
-References: <136938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: minimap-vim: fix plugin paths
+Date: Mon, 06 Sep 2021 21:51:57 +0000
+Message-ID: <136930.c913864818@nixpkgs.nixlore.dev>
+In-Reply-To: <136930@nixpkgs.nixlore.dev>
+References: <136930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136938/commits/714c90ee5f04c1a0628cb5a708c3c70b869e7c05
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136930#issuecomment-913864818
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/mathcomp-analysis/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 136930` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
-index b06f057f82e4..76a5a84cc233 100644
---- a/pkgs/development/coq-modules/mathcomp-analysis/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
-@@ -8,6 +8,7 @@ let mca = mkCoqDerivation {
-   pname = "analysis";
-   owner = "math-comp";
- 
-+  release."0.3.10".sha256 = "sha256-FBH2c8QRibq5Ycw/ieB8mZl0fDiPrYdIzZ6W/A3pIhI=";
-   release."0.3.9".sha256 = "sha256-uUU9diBwUqBrNRLiDc0kz0CGkwTZCUmigPwLbpDOeg4=";
-   release."0.3.6".sha256 = "0g2j7b2hca4byz62ssgg90bkbc8wwp7xkb2d3225bbvihi92b4c5";
-   release."0.3.4".sha256 = "18mgycjgg829dbr7ps77z6lcj03h3dchjbj5iir0pybxby7gd45c";
-@@ -17,7 +18,7 @@ let mca = mkCoqDerivation {
- 
-   inherit version;
-   defaultVersion = with versions; switch [ coq.version mathcomp.version ]  [
--      { cases = [ (range "8.11" "8.13") "1.12.0" ];             out = "0.3.9"; }
-+      { cases = [ (range "8.11" "8.13") "1.12.0" ];             out = "0.3.10"; }
-       { cases = [ (range "8.11" "8.13") "1.11.0" ];             out = "0.3.4"; }
-       { cases = [ (range "8.10" "8.12") "1.11.0" ];             out = "0.3.3"; }
-       { cases = [ (range "8.10" "8.11") "1.11.0" ];             out = "0.3.1"; }
+  3 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.minimap-vim
