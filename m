@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: nix.sshServe: add write option
-Date: Mon, 06 Sep 2021 18:04:50 +0000
-Message-ID: <136703.c913795392@nixpkgs.nixlore.dev>
-In-Reply-To: <136703@nixpkgs.nixlore.dev>
-References: <136703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-ruby: 0.8.0 -> 0.8.1
+Date: Mon, 06 Sep 2021 18:05:43 +0000
+Message-ID: <136769.merged.1630951543@nixpkgs.nixlore.dev>
+In-Reply-To: <136769@nixpkgs.nixlore.dev>
+References: <136769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136703#issuecomment-913795392
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136769
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks good to me, but I've not tested or used the sshServe options too often. I don't have a strong opinion either way. ( i tend to throw things into an S3 binary cache)
+Merged into master as 3df6e665fbf34d21528f8443d8dec14858f8cb1d.
