@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ciso8601: 2.1.3 -> 2.2.0
-Date: Mon, 06 Sep 2021 09:54:34 +0000
-Message-ID: <133325.reopened.1630922074@nixpkgs.nixlore.dev>
-In-Reply-To: <133325@nixpkgs.nixlore.dev>
-References: <133325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Don't default to nogroup for the primary group of users.
+Date: Mon, 06 Sep 2021 19:51:37 +0000
+Message-ID: <133166.c913829709@nixpkgs.nixlore.dev>
+In-Reply-To: <133166@nixpkgs.nixlore.dev>
+References: <133166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133325
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133166#issuecomment-913829709
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I think all reviews were addressed. I would like to merge next week unless someone speaks up.
