@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: 3.1.3 -> 3.1.4
-Date: Mon, 06 Sep 2021 12:31:58 +0000
-Message-ID: <136730.merged.1630931518@nixpkgs.nixlore.dev>
-In-Reply-To: <136730@nixpkgs.nixlore.dev>
-References: <136730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.7.0 -> 3.7.3
+Date: Mon, 06 Sep 2021 12:32:08 +0000
+Message-ID: <136871.c913613142@nixpkgs.nixlore.dev>
+In-Reply-To: <136871@nixpkgs.nixlore.dev>
+References: <136871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136730
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136871#issuecomment-913613142
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8edd75867499bb2654cd1fdc611591bac1f76045.
+Result of `nixpkgs-review pr 136871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- go-task
