@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bidict: 0.21.2 -> 0.21.3
-Date: Mon, 06 Sep 2021 07:03:26 +0000
-Message-ID: <136812.merged.1630911806@nixpkgs.nixlore.dev>
-In-Reply-To: <136812@nixpkgs.nixlore.dev>
-References: <136812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix build times
+Date: Mon, 06 Sep 2021 07:04:35 +0000
+Message-ID: <136696.c913396663@nixpkgs.nixlore.dev>
+In-Reply-To: <136696@nixpkgs.nixlore.dev>
+References: <136696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136812
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136696#issuecomment-913396663
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8cd39a4ca025236efb7fe4011cfd88a2081578e.
+thank you! I completely agree with you point.
+I see what you mean here. I'm a little on the fence for changing this, leaning on the leaving it like this side.
+let me know if you feel like changing it.
