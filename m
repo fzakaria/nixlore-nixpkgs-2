@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ell: 0.42 -> 0.43, iwd: 1.16 -> 1.17
-Date: Mon, 06 Sep 2021 09:26:01 +0000
-Message-ID: <136284.merged.1630920361@nixpkgs.nixlore.dev>
-In-Reply-To: <136284@nixpkgs.nixlore.dev>
-References: <136284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update SILE to 0.11.0, bump Lua Penlight and Cassowary
+Date: Mon, 06 Sep 2021 09:48:22 +0000
+Message-ID: <136453.c913509422@nixpkgs.nixlore.dev>
+In-Reply-To: <136453@nixpkgs.nixlore.dev>
+References: <136453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136284
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136453#issuecomment-913509422
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2f6c17537d4eb0dce9131b62f162eaeb2f23aa7d.
+Everything looks pretty good @alerque but there are still some subtleties I changed in the history, now pushed to the branch here. I hope it's OK with you that there's a single commit updating `sile` straight to 0.11.1.
