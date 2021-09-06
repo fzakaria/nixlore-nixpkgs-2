@@ -1,21 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dcp9020cdw{lpr,-cupswrapper}: init at 1.1.2
-Date: Mon, 06 Sep 2021 14:02:30 +0000
-Message-ID: <136897.c913673490@nixpkgs.nixlore.dev>
-In-Reply-To: <136897@nixpkgs.nixlore.dev>
-References: <136897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CursesUIGrid: init at 0.15
+Date: Mon, 06 Sep 2021 14:02:32 +0000
+Message-ID: <136664.rc702924538@nixpkgs.nixlore.dev>
+In-Reply-To: <136664.patch.c7ff04b7996f@nixpkgs.nixlore.dev>
+References: <136664@nixpkgs.nixlore.dev> <136664.patch.c7ff04b7996f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136897#issuecomment-913673490
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136664#discussion_r702924538
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/55531
-this format looks quite good
-```
-  mfcl3770cdwlpr = (callPackage ../misc/cups/drivers/brother/mfcl3770cdw/default.nix { }).driver;
-  mfcl3770cdwcupswrapper = (callPackage ../misc/cups/drivers/brother/mfcl3770cdw/default.nix { }).cupswrapper;
-```
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/cups/drivers/brother/mfcl3770cdw/default.nix
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -4657,6 +4657,20 @@ let
+> [...]
+> +  CursesUIGrid = buildPerlPackage {
+> +    pname = "Curses-UI-Grid";
+> +    version = "0.15";
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/A/AD/ADRIANWIT/Curses-UI-Grid-0.15.tar.gz";
+> +      sha256 = "0820ca4a9fb949ba8faf97af574018baeffb694e980c5087bb6522aa70b9dbec";
+> +    };
+> +    propagatedBuildInputs = with perlPackages; [ CursesUI TestPod TestPodCoverage ];
+
+`with perlPackages;` is not needed here
