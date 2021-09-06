@@ -1,19 +1,27 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dcp9020cdw{lpr,-cupswrapper}: init at 1.1.2
-Date: Mon, 06 Sep 2021 13:54:07 +0000
-Message-ID: <136897.c913668065@nixpkgs.nixlore.dev>
-In-Reply-To: <136897@nixpkgs.nixlore.dev>
-References: <136897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirakurun: build with yarn2nix
+Date: Mon, 06 Sep 2021 13:56:18 +0000
+Message-ID: <136794.rc702920471@nixpkgs.nixlore.dev>
+In-Reply-To: <136794.rc702495182@nixpkgs.nixlore.dev>
+References: <136794@nixpkgs.nixlore.dev> <136794.rc702495182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136897#issuecomment-913668065
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136794#discussion_r702920471
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could it be packaged like how was done here?
-> https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/cups/drivers/mfc9140cdnlpr/default.nix
-> https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/cups/drivers/mfc9140cdncupswrapper/default.nix
+> diff --git a/pkgs/applications/video/mirakurun/default.nix b/pkgs/applications/video/mirakurun/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  phases = [ "installPhase" ];
+> +
+> +  mirakurun = mkYarnPackage rec {
+> +    inherit pname version src;
+> +
+> +    yarnNix = ./yarn.nix;
+> +    yarnLock = ./yarn.lock;
+> +    packageJSON = ./package.json;
 
-Actually I've just copypasted and fixed the driver for one of HL printers. I believe that both the packages are necessary for the printer to work, so it makes no sense to split them.
+I brought this back because removing it made the evaluation checks unhappy for whatever reason.
