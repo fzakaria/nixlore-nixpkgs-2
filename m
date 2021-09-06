@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: snapper-timeline.timer not started after reboot
-Date: Mon, 06 Sep 2021 19:14:28 +0000
-Message-ID: <136570.c913818948@nixpkgs.nixlore.dev>
-In-Reply-To: <136570@nixpkgs.nixlore.dev>
-References: <136570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm_12: fix cross-compilation
+Date: Mon, 06 Sep 2021 19:14:49 +0000
+Message-ID: <136923.c913819071@nixpkgs.nixlore.dev>
+In-Reply-To: <136923@nixpkgs.nixlore.dev>
+References: <136923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136570#issuecomment-913818948
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136923#issuecomment-913819071
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#136925
+cc @alyssais
