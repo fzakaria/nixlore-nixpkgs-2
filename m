@@ -1,71 +1,76 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/27] pythonPackages.openstack-oslo_serialization: init 4.2.0
-Date: Mon, 06 Sep 2021 00:54:43 +0000
-Message-ID: <136825.patch.04630ee6c375@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/27] pythonPackages.openstack-oslo_utils: init 4.10.0
+Date: Mon, 06 Sep 2021 00:54:44 +0000
+Message-ID: <136825.patch.e00599f3185d@nixpkgs.nixlore.dev>
 In-Reply-To: <136825@nixpkgs.nixlore.dev>
 References: <136825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/04630ee6c37507271d4a1da79b14277a5379e718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/e00599f3185d1de3c79cababc11cf65b1d981be4
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openstack/oslo_serialization/default.nix  | 33 +++++++++++++++++++
+ .../openstack/oslo_utils/default.nix          | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/openstack/oslo_serialization/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openstack/oslo_utils/default.nix
 
-diff --git a/pkgs/development/python-modules/openstack/oslo_serialization/default.nix b/pkgs/development/python-modules/openstack/oslo_serialization/default.nix
+diff --git a/pkgs/development/python-modules/openstack/oslo_utils/default.nix b/pkgs/development/python-modules/openstack/oslo_utils/default.nix
 new file mode 100644
-index 000000000000..0c942d2f93b7
+index 000000000000..f71f56e9293f
 --- /dev/null
-+++ b/pkgs/development/python-modules/openstack/oslo_serialization/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildPythonApplication, fetchPypi
-+, pbr, msgpack, openstack-oslo_utils, pytz
++++ b/pkgs/development/python-modules/openstack/oslo_utils/default.nix
+@@ -0,0 +1,38 @@
++{ lib, buildPythonApplication, fetchPypi, callPackage
++, pbr, iso8601, openstack-oslo_i18n, pytz, netaddr, netifaces, openstack-debtcollector, pyparsing, packaging
 +}:
 +
 +buildPythonApplication rec {
-+  pname = "openstack-oslo_serialization";
-+  version = "4.2.0";
++  pname = "openstack-oslo_utils";
++  version = "4.10.0";
 +
 +  src = fetchPypi {
-+    pname = "oslo.serialization";
++    pname = "oslo.utils";
 +    inherit version;
-+    sha256 = "3007e1b017ad3754cce54def894054cbcd05887e85928556657434b0fc7e4d83";
++    sha256 = "9646e6570ed08a79f21b03acfb60d32a3ac453d76304f8759b1211a59ce372cb";
 +  };
 +
 +  propagatedBuildInputs = [
 +    pbr
-+    msgpack
-+    openstack-oslo_utils
++    iso8601
++    openstack-oslo_i18n
 +    pytz
++    netaddr
++    netifaces
++    openstack-debtcollector
++    pyparsing
++    packaging
 +  ];
 +
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "oslo_serialization" ];
++  pythonImportsCheck = [ "oslo_utils" ];
 +
 +  meta = with lib; {
-+    description = "A library providing support for representing objects in transmittable and storable formats, such as Base64, JSON and MessagePack";
-+    downloadPage = "https://pypi.org/project/oslo.serialization/";
-+    homepage = "https://github.com/openstack/oslo.serialization/";
++    description = "Oslo utility library";
++    downloadPage = "https://pypi.org/project/oslo.utils/";
++    homepage = "https://github.com/openstack/oslo.utils";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ superherointj ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee9b442b95ec..0b88f1424e83 100644
+index 0b88f1424e83..b17ce3540b30 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5093,6 +5093,7 @@ in {
-   openstack-oslo_context = callPackage ../development/python-modules/openstack/oslo_context { };
+@@ -5094,6 +5094,7 @@ in {
    openstack-oslo_i18n = callPackage ../development/python-modules/openstack/oslo_i18n { };
    openstack-oslo_log = callPackage ../development/python-modules/openstack/oslo_log { };
-+  openstack-oslo_serialization = callPackage ../development/python-modules/openstack/oslo_serialization { };
+   openstack-oslo_serialization = callPackage ../development/python-modules/openstack/oslo_serialization { };
++  openstack-oslo_utils = callPackage ../development/python-modules/openstack/oslo_utils { };
    openstack-pbr = callPackage ../development/python-modules/openstack/pbr { };
      pbr = self.openstack-pbr; # Alias added 2021-09-05
  
