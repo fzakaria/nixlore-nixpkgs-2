@@ -1,85 +1,56 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] draft: yarn2nix: handle codeload.github.com uris
-Date: Mon, 06 Sep 2021 18:44:39 +0000
-Message-ID: <136922.patch.2605661aa04a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] implement suggestion
+Date: Mon, 06 Sep 2021 18:44:40 +0000
+Message-ID: <136922.patch.b0ee1caddfcf@nixpkgs.nixlore.dev>
 In-Reply-To: <136922@nixpkgs.nixlore.dev>
 References: <136922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136922/commits/2605661aa04a557d7f2d4897e0e3addf287a14de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136922/commits/b0ee1caddfcfa7fbbacb9203f75ee5c00de38bd7
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js   | 10 +++++-----
- .../yarn2nix-moretea/yarn2nix/lib/generateNix.js      | 11 ++++++++---
- 2 files changed, 13 insertions(+), 8 deletions(-)
+ .../yarn2nix/lib/generateNix.js                 | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js
-index d4f160b124d7..d6b4dcf358c3 100755
---- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js
-+++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js
-@@ -53,7 +53,7 @@ if (json.type !== 'success') {
- 
- // Check for missing hashes in the yarn.lock and patch if necessary
- 
--const pkgs = R.pipe(
-+let pkgs = R.pipe(
-   mapObjIndexedReturnArray((value, key) => ({
-     ...value,
-     nameWithVersion: key,
-@@ -61,10 +61,10 @@ const pkgs = R.pipe(
-   R.uniqBy(R.prop('resolved')),
- )(json.object)
- 
--const fixedPkgsPromises = R.map(fixPkgAddMissingSha1, pkgs)
--
- ;(async () => {
--  const fixedPkgs = await Promise.all(fixedPkgsPromises)
-+  if (!options['--no-patch']) {
-+    pkgs = await R.map(fixPkgAddMissingSha1, pkgs)
-+  }
- 
-   const origJson = lockfile.parse(data)
- 
-@@ -81,7 +81,7 @@ const fixedPkgsPromises = R.map(fixPkgAddMissingSha1, pkgs)
- 
-   if (!options['--no-nix']) {
-     // print to stdout
--    console.log(generateNix(fixedPkgs, options['--builtin-fetchgit']))
-+    console.log(generateNix(pkgs, options['--builtin-fetchgit']))
-   }
- })().catch(error => {
-   console.error(error)
 diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
-index 407a602dc5a7..7f06b61a3da1 100644
+index 7f06b61a3da1..7df4679a1308 100644
 --- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
 +++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
 @@ -67,7 +67,7 @@ function fetchgit(fileName, url, rev, branch, builtinFetchGit) {
  
  function fetchLockedDep(builtinFetchGit) {
    return function (pkg) {
--    const { nameWithVersion, resolved } = pkg
-+    let { nameWithVersion, resolved } = pkg
+-    let { nameWithVersion, resolved } = pkg
++    const { nameWithVersion, resolved } = pkg
  
      if (!resolved) {
        console.error(
-@@ -76,9 +76,14 @@ function fetchLockedDep(builtinFetchGit) {
+@@ -76,14 +76,19 @@ function fetchLockedDep(builtinFetchGit) {
        return ''
      }
  
--    const [url, sha1OrRev] = resolved.split('#')
-+    const fileName = urlToName(resolved.split('#')[0])
-+
-+    if (resolved.startsWith('https://codeload.github.com/')) {
-+      let s = resolved.split('/')
-+      resolved = `git+https://github.com/${s[3]}/${s[4]}.git#${s[6]}`
-+    }
- 
--    const fileName = urlToName(url)
+-    const fileName = urlToName(resolved.split('#')[0])
 +    const [url, sha1OrRev] = resolved.split('#')
++
++    const fileName = urlToName(url)
+ 
+     if (resolved.startsWith('https://codeload.github.com/')) {
+-      let s = resolved.split('/')
+-      resolved = `git+https://github.com/${s[3]}/${s[4]}.git#${s[6]}`
+-    }
++      const s = resolved.split('/')
++      const githubUrl = `https://github.com/${s[3]}/${s[4]}.git`
++      const githubRev = s[6]
+ 
+-    const [url, sha1OrRev] = resolved.split('#')
++      const [_, branch] = nameWithVersion.split('#')
++
++      return fetchgit(fileName, githubUrl, rev, branch || 'master', builtinFetchGit)
++    }
  
      if (url.startsWith('git+') || url.startsWith("git:")) {
        const rev = sha1OrRev
