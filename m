@@ -1,18 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] A plethora of ST forks!
-Date: Mon, 06 Sep 2021 00:40:50 +0000
-Message-ID: <136744.c913259663@nixpkgs.nixlore.dev>
-In-Reply-To: <136744@nixpkgs.nixlore.dev>
-References: <136744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vikunja: -> 0.18.0
+Date: Mon, 06 Sep 2021 00:53:50 +0000
+Message-ID: <136801.merged.1630889630@nixpkgs.nixlore.dev>
+In-Reply-To: <136801@nixpkgs.nixlore.dev>
+References: <136801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136744#issuecomment-913259663
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136801
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> May I ask what's the deeper reason behind packaging numerous forks of effectively the same software?
-
-Nothing special.
-I just think they are interesting, in that they are among the most actively maintained forks of ST.
+Merged into master as f81ea682cf041c7cef1824b959b6b5c74dd6e3be.
