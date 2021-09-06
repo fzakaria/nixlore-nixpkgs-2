@@ -1,42 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-task: 3.7.0 -> 3.7.3
-Date: Mon, 06 Sep 2021 09:12:35 +0000
-Message-ID: <136871.patch.f5a162c2cae1@nixpkgs.nixlore.dev>
-In-Reply-To: <136871@nixpkgs.nixlore.dev>
-References: <136871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fclones: init at 0.14.0
+Date: Mon, 06 Sep 2021 09:17:01 +0000
+Message-ID: <136806.c913488395@nixpkgs.nixlore.dev>
+In-Reply-To: <136806@nixpkgs.nixlore.dev>
+References: <136806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136871/commits/f5a162c2cae1c487c2ad058994c85ac392fc840c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136806#issuecomment-913488395
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-task/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> @msfjarvis packaged `fclones` at https://github.com/msfjarvis/custom-nixpkgs/blob/ca9a34702d34953ce90dd836f297961646d31f15/pkgs/fclones/default.nix with a derivation that also addresses Darwin support.
+> 
+> @msfjarvis would you like to contribute the Darwin support here, and be co-maintainer?
 
-diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-index 4c7d20bb74b9..3887a1591483 100644
---- a/pkgs/development/tools/go-task/default.nix
-+++ b/pkgs/development/tools/go-task/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-task";
--  version = "3.7.0";
-+  version = "3.7.3";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "task";
-     rev = "v${version}";
--    sha256 = "sha256-EksCnhSde25hradmKaDSOfIa/QnMAlIbgbQWX6k5v+4=";
-+    sha256 = "sha256-/NeOMLfYU37Ra7RG/vofq+45Thky6kfGDcgnQxVLVGo=";
-   };
- 
--  vendorSha256 = "sha256-Y2Yuc2pcxW0M1CJfN3dezPB9cg6MvOUg5A+yFHCwntk=";
-+  vendorSha256 = "sha256-NU0Mgt8TJE/uE9/f2pFLRT0x6ZgCDbRcomlMFkA+juA=";
- 
-   doCheck = false;
- 
+I'd love to, @cyounkins would you accept a PR to your branch adding Darwin support or should I open a separate one once this lands?
