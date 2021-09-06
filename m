@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.18.59 -> 0.18.68
-Date: Mon, 06 Sep 2021 23:13:04 +0000
-Message-ID: <136848.c913893304@nixpkgs.nixlore.dev>
-In-Reply-To: <136848@nixpkgs.nixlore.dev>
-References: <136848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llvmlite: 0.36.0 -> 0.37.0
+Date: Mon, 06 Sep 2021 23:37:58 +0000
+Message-ID: <136918.c913898885@nixpkgs.nixlore.dev>
+In-Reply-To: <136918@nixpkgs.nixlore.dev>
+References: <136918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136848#issuecomment-913893304
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136918#issuecomment-913898885
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Looks like the next numba release will actually leapfrog llvmlite 0.37.0, so I'll close this one.
