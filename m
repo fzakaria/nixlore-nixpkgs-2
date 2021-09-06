@@ -1,43 +1,16 @@
-From: "Heph" <srht@mrkeebs.eu>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.CursesUIGrid: init at 0.15
-Date: Mon, 06 Sep 2021 14:57:14 +0000
-Message-ID: <136907.patch.391f22eae45b@nixpkgs.nixlore.dev>
-In-Reply-To: <136907@nixpkgs.nixlore.dev>
-References: <136907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CursesUIGrid: init at 0.15
+Date: Mon, 06 Sep 2021 14:58:18 +0000
+Message-ID: <136664.c913709755@nixpkgs.nixlore.dev>
+In-Reply-To: <136664@nixpkgs.nixlore.dev>
+References: <136664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136907/commits/391f22eae45b8d3a643c84f883234b68047ef1d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136664#issuecomment-913709755
 X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e4331bc9bc4c..89877c5ab9f6 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -4657,6 +4657,20 @@ let
-     propagatedBuildInputs = [ Curses TermReadKey ];
-   };
- 
-+  CursesUIGrid = buildPerlPackage {
-+    pname = "Curses-UI-Grid";
-+    version = "0.15";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/A/AD/ADRIANWIT/Curses-UI-Grid-0.15.tar.gz";
-+      sha256 = "0820ca4a9fb949ba8faf97af574018baeffb694e980c5087bb6522aa70b9dbec";
-+    };
-+    propagatedBuildInputs = [ CursesUI TestPod TestPodCoverage ];
-+    meta = {
-+      description = "Create and manipulate data in grid model";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   CryptX = buildPerlPackage {
-     pname = "CryptX";
-     version = "0.069";
+Closing PR because i've deleted my nixpkgs fork and lost the branch :/
+New PR here: https://github.com/NixOS/nixpkgs/pull/136907
