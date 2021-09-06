@@ -1,17 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "danielphan2003" <danielphan2003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.stestr: init 3.2.0
-Date: Mon, 06 Sep 2021 02:42:13 +0000
-Message-ID: <136470.c913295931@nixpkgs.nixlore.dev>
-In-Reply-To: <136470@nixpkgs.nixlore.dev>
-References: <136470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotify-unwrapped: 1.1.55.498.gf9a83c60 -> 1.1.67.586.gbb5ef64e
+Date: Mon, 06 Sep 2021 02:47:19 +0000
+Message-ID: <136374.c913297269@nixpkgs.nixlore.dev>
+In-Reply-To: <136374@nixpkgs.nixlore.dev>
+References: <136374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136470#issuecomment-913295931
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136374#issuecomment-913297269
+X-GitHub-Login: danielphan2003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any reason you don't include the openstack-hacking package in this pr, so we can work on the infinite recursion here?
+This build requires adding `xorg.libxshmfence` to its [`deps`][deps], and overriding `curl` with `{ gnutlsSupport = true; sslSupport = false; }` for it to launch.
 
-In a few packages tests work properly. But as tests are enabled in more packages it is going to loop. Even using (openstack-hacking.overridePythonAttrs (oldAttrs: rec { doCheck = false; })) and `passthru.tests`. I have a lot of working tests already. Do you want me to push them as well? But as I said, as we add more of them, and workaround things, it is still going to break, at least this was my experience. It gets ugly. :)
+[deps]: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/audio/spotify/default.nix#L22
