@@ -1,77 +1,83 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/27] pythonPackages.openstack-python-keystoneclient: init 4.2.0
-Date: Mon, 06 Sep 2021 00:54:49 +0000
-Message-ID: <136825.patch.eacb4d5f53bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/27] pythonPackages.openstack-python-manilaclient: init 3.0.0
+Date: Mon, 06 Sep 2021 00:54:50 +0000
+Message-ID: <136825.patch.4dcb04733888@nixpkgs.nixlore.dev>
 In-Reply-To: <136825@nixpkgs.nixlore.dev>
 References: <136825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/eacb4d5f53bcb8eb9b8b026e681366a395e2d084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/4dcb04733888039d4a737ee6ba12bb86d0eb2d4a
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-keystoneclient/default.nix         | 39 +++++++++++++++++++
+ .../openstack/python-manilaclient/default.nix | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/openstack/python-keystoneclient/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openstack/python-manilaclient/default.nix
 
-diff --git a/pkgs/development/python-modules/openstack/python-keystoneclient/default.nix b/pkgs/development/python-modules/openstack/python-keystoneclient/default.nix
+diff --git a/pkgs/development/python-modules/openstack/python-manilaclient/default.nix b/pkgs/development/python-modules/openstack/python-manilaclient/default.nix
 new file mode 100644
-index 000000000000..f42b0319bee8
+index 000000000000..72b5e08637bf
 --- /dev/null
-+++ b/pkgs/development/python-modules/openstack/python-keystoneclient/default.nix
-@@ -0,0 +1,39 @@
-+{ lib, buildPythonApplication, fetchPypi
-+, pbr, openstack-debtcollector, openstack-keystoneauth1, openstack-oslo_config, openstack-oslo_i18n, openstack-oslo_serialization, openstack-oslo_utils, requests, six, stevedore
++++ b/pkgs/development/python-modules/openstack/python-manilaclient/default.nix
+@@ -0,0 +1,45 @@
++{ lib, buildPythonApplication, fetchPypi, callPackage
++, openstack-pbr, openstack-oslo_config, openstack-oslo_log, openstack-oslo_serialization, openstack-oslo_utils, prettytable, requests, simplejson, Babel, openstack-osc-lib, openstack-python-keystoneclient, openstack-debtcollector
 +}:
 +
 +buildPythonApplication rec {
-+  pname = "openstack-python-keystoneclient";
-+  version = "4.2.0";
++  pname = "openstack-python-manilaclient";
++  version = "3.0.0";
 +
 +  src = fetchPypi {
-+    pname = "python-keystoneclient";
++    pname = "python-manilaclient";
 +    inherit version;
-+    sha256 = "0248426e483b95de395086482c077d48e45990d3b1a3e334b2ec8b2e108f5a8a";
++    sha256 = "2d90af35c5beccc53fa6b0f5a3c4b330a065e86924c33c42b017f18943ab2b05";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pbr
-+    openstack-debtcollector
-+    openstack-keystoneauth1
++    openstack-pbr
 +    openstack-oslo_config
-+    openstack-oslo_i18n
++    openstack-oslo_log
 +    openstack-oslo_serialization
 +    openstack-oslo_utils
++    prettytable
 +    requests
-+    six
-+    stevedore
++    simplejson
++    Babel
++    openstack-osc-lib
++    openstack-python-keystoneclient
++    openstack-debtcollector
 +  ];
 +
-+  doCheck = false;
++  checkPhase = ''
++    runHook preCheck
++    $out/bin/manila --version | grep ${version} > /dev/null
++    runHook postCheck
++  '';
 +
-+  pythonImportsCheck = [ "keystoneclient" ];
++  pythonImportsCheck = [ "manilaclient" ];
 +
 +  meta = with lib; {
-+    description = "Python bindings to the OpenStack Identity API (Keystone)";
-+    downloadPage = "https://pypi.org/project/python-keystoneclient/";
-+    homepage = "https://docs.openstack.org/python-keystoneclient/latest/";
++    description = "Client library for OpenStack Manila API";
++    downloadPage = "https://pypi.org/project/python-manilaclient/";
++    homepage = "https://github.com/openstack/python-manilaclient";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ superherointj ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 87e853c96c18..94756783be6b 100644
+index 94756783be6b..9474cb2fb739 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5101,6 +5101,7 @@ in {
-     pbr = self.openstack-pbr; # Alias added 2021-09-05
+@@ -5102,6 +5102,7 @@ in {
    openstack-python-cinderclient = callPackage ../development/python-modules/openstack/python-cinderclient { };
    openstack-python-client = callPackage ../development/python-modules/openstack/python-client { };
-+  openstack-python-keystoneclient = callPackage ../development/python-modules/openstack/python-keystoneclient { };
+   openstack-python-keystoneclient = callPackage ../development/python-modules/openstack/python-keystoneclient { };
++  openstack-python-manilaclient = callPackage ../development/python-modules/openstack/python-manilaclient { };
  
    opentimestamps = callPackage ../development/python-modules/opentimestamps { };
  
