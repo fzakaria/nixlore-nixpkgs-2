@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] gnome.gnome-boxes: add qemu to path
-Date: Mon, 06 Sep 2021 21:02:36 +0000
-Message-ID: <136933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome.gnome-boxes: add qemu to path
+Date: Mon, 06 Sep 2021 21:02:37 +0000
+Message-ID: <136933.patch.26522be52660@nixpkgs.nixlore.dev>
+In-Reply-To: <136933@nixpkgs.nixlore.dev>
+References: <136933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136933/commits/26522be526607e7428e5285e0921a9c7ba4d9057
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #136789.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit ba1ecbea398cd28341c422f3a15e09a54fecfbd9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136933
-base-commit: fd6dba47199a7c249e64c1aa1fef01ee78e58481
+ pkgs/desktops/gnome/apps/gnome-boxes/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+index 8d0e86b1a93b..966bca44c5ed 100644
+--- a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+@@ -50,6 +50,7 @@
+ , vte
+ , glib-networking
+ , qemu-utils
++, qemu
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -121,7 +122,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   preFixup = ''
+-    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ mtools cdrkit libcdio qemu-utils ]}")
++    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ mtools cdrkit libcdio qemu-utils qemu ]}")
+   '';
+ 
+   postPatch = ''
