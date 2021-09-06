@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Don't default to nogroup for the primary group of users.
-Date: Fri, 03 Sep 2021 20:56:00 +0000
-Message-ID: <133166.rc702156812@nixpkgs.nixlore.dev>
-In-Reply-To: <133166.rc702126382@nixpkgs.nixlore.dev>
-References: <133166@nixpkgs.nixlore.dev> <133166.rc702126382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ciso8601: 2.1.3 -> 2.2.0
+Date: Mon, 06 Sep 2021 09:53:59 +0000
+Message-ID: <133325.c913513021@nixpkgs.nixlore.dev>
+In-Reply-To: <133325@nixpkgs.nixlore.dev>
+References: <133325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133166#discussion_r702156812
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133325#issuecomment-913513021
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/rtkit.nix b/nixos/modules/security/rtkit.nix
-> @@ -35,9 +35,12 @@ with lib;
-> [...]
->      users.users.rtkit =
-> -      { uid = config.ids.uids.rtkit;
-> +      {
-> +        uid = config.ids.uids.rtkit;
-> +        group = "rtkit";
->          description = "RealtimeKit daemon";
->        };
-> +    users.groups.rtkit.gid = config.ids.gids.rtkit;
-
-done.
+<s>Part of #135832</s>
