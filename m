@@ -1,15 +1,19 @@
-From: "0oAstro" <0oAstro@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] siduck76-st: init at 0.8.4
-Date: Mon, 06 Sep 2021 15:24:41 +0000
-Message-ID: <136675.closed.1630941881@nixpkgs.nixlore.dev>
-In-Reply-To: <136675@nixpkgs.nixlore.dev>
-References: <136675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fondo: 1.5.2 -> 1.6.1
+Date: Mon, 06 Sep 2021 15:26:30 +0000
+Message-ID: <136906.r747317554@nixpkgs.nixlore.dev>
+In-Reply-To: <136906@nixpkgs.nixlore.dev>
+References: <136906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136675
-X-GitHub-Login: 0oAstro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136906#pullrequestreview-747317554
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
