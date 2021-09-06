@@ -1,29 +1,36 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dcp9020cdw{lpr,-cupswrapper}: init at 1.1.2
-Date: Mon, 06 Sep 2021 15:48:50 +0000
-Message-ID: <136897.rc702986122@nixpkgs.nixlore.dev>
-In-Reply-To: <136897.patch.bc4d8649d9de@nixpkgs.nixlore.dev>
-References: <136897@nixpkgs.nixlore.dev> <136897.patch.bc4d8649d9de@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_protontricks:_1.5.2_=E2=86=92_1.6.0?=
+Date: Mon, 06 Sep 2021 15:51:12 +0000
+Message-ID: <136910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136897#discussion_r702986122
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136910
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31428,6 +31428,10 @@ with pkgs;
->  
->    cups-bjnp = callPackage ../misc/cups/drivers/cups-bjnp { };
->  
-> +  cups-brother-dcp9020cdw-driver = (pkgsi686Linux.callPackage ../misc/cups/drivers/brother/dcp9020cdw { }).driver;
-> +
-> +  cups-brother-dcp9020cdw-cups = (pkgsi686Linux.callPackage ../misc/cups/drivers/brother/dcp9020cdw { }).cupswrapper;
+###### Motivation for this change
+Update to the latest version: https://github.com/Matoking/protontricks/releases/tag/1.6.0
 
-```suggestion
-  dcp9020cdwlpr = (pkgsi686Linux.callPackage ../misc/cups/drivers/brother/dcp9020cdw { }).driver;
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - Verified with bwrap container (default behaviour)
+  - Verified without bwrap container (--no-bwrap)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  dcp9020cdw-cupswrapper = (callPackage ../misc/cups/drivers/brother/dcp9020cdw { }).cupswrapper;
-```
-looking at other packages it seems that the cupswrapper doesn't need pkgsi686Linux.callPackage
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136910
+base-commit: 8e778c6df06ab73862b9abc71f40489f9bbf6c40
