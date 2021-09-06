@@ -1,15 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Add overrides to unit derivations
-Date: Sat, 04 Sep 2021 11:00:48 +0000
-Message-ID: <120925.closed.1630753248@nixpkgs.nixlore.dev>
-In-Reply-To: <120925@nixpkgs.nixlore.dev>
-References: <120925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exaile: init at 4.1.1
+Date: Mon, 06 Sep 2021 15:27:36 +0000
+Message-ID: <120761.rc702975598@nixpkgs.nixlore.dev>
+In-Reply-To: <120761.patch.2a7446d521d2@nixpkgs.nixlore.dev>
+References: <120761@nixpkgs.nixlore.dev> <120761.patch.2a7446d521d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120925
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120761#discussion_r702975598
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/audio/exaile/default.nix b/pkgs/applications/audio/exaile/default.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/exaile \
+> +      --set PYTHONPATH $PYTHONPATH \
+> +      ${lib.optionalString streamripperSupport "--prefix PATH : ${lib.makeBinPath [ streamripper ]}"}
+> +  '';
+> +
+> +  meta = with lib; {
+
+How about adding `meta.platforms`?
