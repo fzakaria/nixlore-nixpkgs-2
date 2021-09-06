@@ -1,10 +1,12 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm_12: fix cross-compilation
-Date: Mon, 06 Sep 2021 19:12:33 +0000
-Message-ID: <136923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm_12: fix cross-compilation
+Date: Mon, 06 Sep 2021 19:12:34 +0000
+Message-ID: <136923.patch.f3534b7b2d9a@nixpkgs.nixlore.dev>
+In-Reply-To: <136923@nixpkgs.nixlore.dev>
+References: <136923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136923/commits/f3534b7b2d9a8ae08e7edfc25d10e9bf0fe9452c
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,27 +25,21 @@ Closes https://github.com/NixOS/nixpkgs/issues/127946.
 Error that's seen before applying this:
 
 /nix/store/hash-binutils-2.35.1/bin/ld: /nix/store/hash-ncurses-6.2-aarch64-unknown-linux-gnu/lib/libtinfo.so: error adding symbols: file in wrong format
-
-###### Motivation for this change
-
-I want llvm_12 to cross-compile, which is a dependency of mesa (which also doesn't cross-compile anymore :(.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - [x] with qemu-aarch64
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-The ordering with the cross-compiled deps is done deliberately, to prevent reordering resulting in a mass rebuild. Can change if that's preferred, but then I think I'd have to target staging as well.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136923
-base-commit: 84bf8623f74d0ac74dddb02e9e7812162a1d5ac9
+ pkgs/development/compilers/llvm/12/llvm/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/12/llvm/default.nix b/pkgs/development/compilers/llvm/12/llvm/default.nix
+index 7ac5031c36bb..30a1a7a16df8 100644
+--- a/pkgs/development/compilers/llvm/12/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/12/llvm/default.nix
+@@ -54,7 +54,8 @@ in stdenv.mkDerivation (rec {
+   buildInputs = [ libxml2 libffi ]
+     ++ optional enablePFM libpfm; # exegesis
+ 
+-  propagatedBuildInputs = [ ncurses zlib ];
++  propagatedBuildInputs = optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ ncurses ]
++    ++ [ zlib ];
+ 
+   patches = [
+     ./gnu-install-dirs.patch
