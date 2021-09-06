@@ -1,26 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] update blink and add related tool sipclients3
-Date: Mon, 06 Sep 2021 22:03:01 +0000
-Message-ID: <136924.rc703080246@nixpkgs.nixlore.dev>
-In-Reply-To: <136924.patch.7e48cc9be6a3@nixpkgs.nixlore.dev>
-References: <136924@nixpkgs.nixlore.dev> <136924.patch.7e48cc9be6a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.youless-api: init at 0.12
+Date: Mon, 06 Sep 2021 22:03:17 +0000
+Message-ID: <136939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924#discussion_r703080246
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136939
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/blink/default.nix b/pkgs/applications/networking/instant-messengers/blink/default.nix
-> @@ -1,68 +1,93 @@
-> -{ lib, fetchdarcs, python2Packages, libvncserver, zlib
-> -, gnutls, libvpx, makeDesktopItem, mkDerivationWith }:
-> -
-> -mkDerivationWith python2Packages.buildPythonApplication rec {
-> +{ lib, python37Packages, libvncserver, xorg, makeDesktopItem
+###### Motivation for this change
+Python library for YouLess sensors
 
-generally it's easier to override the interpreter. The package set can be referenced through `python.pkgs`
-```suggestion
-{ lib, python37, libvncserver, xorg, makeDesktopItem
-```
+https://pypi.org/project/youless-api/
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136939
+base-commit: 4f0bc6d71d1fbabf6e1684035290b65893982da5
