@@ -1,138 +1,109 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] thunderbird-78, firefox-esr-78: remove
-Date: Mon, 06 Sep 2021 12:03:09 +0000
-Message-ID: <136889.patch.84b9fa23ab9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rust_1_45: remove
+Date: Mon, 06 Sep 2021 12:03:10 +0000
+Message-ID: <136889.patch.9e68116bb2a4@nixpkgs.nixlore.dev>
 In-Reply-To: <136889@nixpkgs.nixlore.dev>
 References: <136889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136889/commits/84b9fa23ab9cffa81626a4bee6bc6b09131d104f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136889/commits/9e68116bb2a410d99321ac4789bd331852f3d92c
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/firefox/common.nix    | 35 ++++---------------
- pkgs/top-level/all-packages.nix               |  8 ++---
- 2 files changed, 9 insertions(+), 34 deletions(-)
+ pkgs/development/compilers/rust/1_45.nix | 54 ------------------------
+ pkgs/top-level/all-packages.nix          | 11 -----
+ 2 files changed, 65 deletions(-)
+ delete mode 100644 pkgs/development/compilers/rust/1_45.nix
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index fdd4dbb9b1da..bfeedd988e12 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -5,12 +5,12 @@
- 
- { lib, stdenv, pkg-config, pango, perl, python3, zip
- , libjpeg, zlib, dbus, dbus-glib, bzip2, xorg
--, freetype, fontconfig, file, nspr, nss, nss_3_53
-+, freetype, fontconfig, file, nspr, nss
- , yasm, libGLU, libGL, sqlite, unzip, makeWrapper
- , hunspell, libevent, libstartup_notification
- , libvpx_1_8
- , icu69, libpng, jemalloc, glib, pciutils
--, autoconf213, which, gnused, rustPackages, rustPackages_1_45
-+, autoconf213, which, gnused, rustPackages
- , rust-cbindgen, nodejs, nasm, fetchpatch
- , gnum4
- , gtk2, gtk3, wrapGAppsHook
-@@ -90,20 +90,15 @@ let
-             then "/Applications/${binaryNameCapitalized}.app/Contents/MacOS"
-             else "/bin";
- 
--  # 78 ESR won't build with rustc 1.47
--  inherit (if lib.versionAtLeast version "82" then rustPackages else rustPackages_1_45)
--    rustc cargo;
-+  inherit (rustPackages) rustc cargo;
- 
-   # Darwin's stdenv provides the default llvmPackages version, match that since
-   # clang LTO on Darwin is broken so the stdenv is not being changed.
-   # Target the LLVM version that rustc -Vv reports it is built with for LTO.
--  # rustPackages_1_45 -> LLVM 10, rustPackages -> LLVM 11
-   llvmPackages0 =
-     /**/ if stdenv.isDarwin
-       then buildPackages.llvmPackages
--    else if lib.versionAtLeast rustc.llvm.version "11"
--      then buildPackages.llvmPackages_11
--    else buildPackages.llvmPackages_10;
-+    else buildPackages.llvmPackages_11;
-   # Force the use of lld and other llvm tools for LTO
-   llvmPackages = llvmPackages0.override {
-     bootBintoolsNoLibc = null;
-@@ -118,7 +113,7 @@ let
- 
-   # Disable p11-kit support in nss until our cacert packages has caught up exposing CKA_NSS_MOZILLA_CA_POLICY
-   # https://github.com/NixOS/nixpkgs/issues/126065
--  nss_pkg = if lib.versionOlder version "83" then nss_3_53 else nss.override { useP11kit = false; };
-+  nss_pkg = nss.override { useP11kit = false; };
- 
-   # --enable-release adds -ffunction-sections & LTO that require a big amount of
-   # RAM and the 32-bit memory space cannot handle that linking
-@@ -185,11 +180,10 @@ buildStdenv.mkDerivation ({
-   ++ lib.optional  gssSupport libkrb5
-   ++ lib.optionals waylandSupport [ libxkbcommon libdrm ]
-   ++ lib.optional  pipewireSupport pipewire
--  ++ lib.optional  (lib.versionAtLeast version "82") gnum4
-+  ++ [ gnum4 ]
-   ++ lib.optionals buildStdenv.isDarwin [ CoreMedia ExceptionHandling Kerberos
-                                           AVFoundation MediaToolbox CoreLocation
--                                          Foundation libobjc AddressBook cups ]
--  ++ lib.optional  (lib.versionOlder version "90") gtk2;
-+                                          Foundation libobjc AddressBook cups ];
- 
-   NIX_LDFLAGS = lib.optionalString ltoSupport ''
-     -rpath ${llvmPackages.libunwind.out}/lib
-@@ -201,21 +195,6 @@ buildStdenv.mkDerivation ({
-     rm -rf obj-x86_64-pc-linux-gnu
-     substituteInPlace toolkit/xre/glxtest.cpp \
-       --replace 'dlopen("libpci.so' 'dlopen("${pciutils}/lib/libpci.so'
--  '' + lib.optionalString (pipewireSupport && lib.versionOlder version "83") ''
--    # substitute the /usr/include/ lines for the libraries that pipewire provides.
--    # The patch we pick from fedora only contains the generated moz.build files
--    # which hardcode the dependency paths instead of running pkg_config.
--    substituteInPlace \
--      media/webrtc/trunk/webrtc/modules/desktop_capture/desktop_capture_generic_gn/moz.build \
--      --replace /usr/include ${pipewire.dev}/include
--  '' + lib.optionalString (lib.versionAtLeast version "80" && lib.versionOlder version "81") ''
--    substituteInPlace dom/system/IOUtils.h \
--      --replace '#include "nspr/prio.h"'          '#include "prio.h"'
+diff --git a/pkgs/development/compilers/rust/1_45.nix b/pkgs/development/compilers/rust/1_45.nix
+deleted file mode 100644
+index f499fc9e9b08..000000000000
+--- a/pkgs/development/compilers/rust/1_45.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-# New rust versions should first go to staging.
+-# Things to check after updating:
+-# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
+-#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
+-#    This testing can be also done by other volunteers as part of the pull
+-#    request review, in case platforms cannot be covered.
+-# 2. The LLVM version used for building should match with rust upstream.
+-# 3. Firefox and Thunderbird should still build on x86_64-linux.
 -
--    substituteInPlace dom/system/IOUtils.cpp \
--      --replace '#include "nspr/prio.h"'          '#include "prio.h"' \
--      --replace '#include "nspr/private/pprio.h"' '#include "private/pprio.h"' \
--      --replace '#include "nspr/prtypes.h"'       '#include "prtypes.h"'
-   '';
- 
-   nativeBuildInputs =
+-{ stdenv, lib
+-, buildPackages
+-, newScope, callPackage
+-, CoreFoundation, Security
+-, pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
+-, makeRustPlatform
+-, llvmPackages_5, llvm_10
+-} @ args:
+-
+-import ./default.nix {
+-  rustcVersion = "1.45.2";
+-  rustcSha256 = "0273a1g3f59plyi1n0azf21qjzwml1yqdnj5z472crz37qggr8xp";
+-
+-  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_10.libllvm.override { enableSharedLibraries = true; };
+-  llvmSharedForHost = pkgsBuildHost.llvmPackages_10.libllvm.override { enableSharedLibraries = true; };
+-  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_10.libllvm.override { enableSharedLibraries = true; };
+-
+-  llvmBootstrapForDarwin = llvmPackages_5;
+-
+-  # For use at runtime
+-  llvmShared = llvm_10.override { enableSharedLibraries = true; };
+-
+-  # Note: the version MUST be one version prior to the version we're
+-  # building
+-  bootstrapVersion = "1.44.1";
+-
+-  # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
+-  bootstrapHashes = {
+-    i686-unknown-linux-gnu = "e69689b0a1b66599cf83e7dd54f839419007e44376195e93e301a3175da3d854";
+-    x86_64-unknown-linux-gnu = "a41df89a461a580536aeb42755e43037556fba2e527dd13a1e1bb0749de28202";
+-    x86_64-unknown-linux-musl = "7eeef2b7488ee96015db10bc52c43f6e023debc9a955ccb8efb382522bf35be9";
+-    arm-unknown-linux-gnueabihf = "ea18ccdfb62a153c2d43d013fdec56993cc9267f1cdc6f3834df8a2b9b468f08";
+-    armv7-unknown-linux-gnueabihf = "d44294732cf268ea84908f1135f574ab9489132a332eaa9d5bda547374b15d54";
+-    aarch64-unknown-linux-gnu = "a2d74ebeec0b6778026b6c37814cdc91d14db3b0d8b6d69d036216f4d9cf7e49";
+-    x86_64-apple-darwin = "a5464e7bcbce9647607904a4afa8362382f1fc55d39e7bbaf4483ac00eb5d56a";
+-    powerpc64le-unknown-linux-gnu = "22deeca259459db31065af7c862fcab7fbfb623200520c65002ed2ba93d87ad2";
+-  };
+-
+-  selectRustPackage = pkgs: pkgs.rust_1_45;
+-
+-  rustcPatches = [
+-  ];
+-}
+-
+-(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_5" "llvm_10" ])
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ee1d7976001..0a6e0cab375d 100644
+index 0a6e0cab375d..634cc619bb49 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24627,15 +24627,13 @@ with pkgs;
-   });
+@@ -12191,16 +12191,6 @@ with pkgs;
+     inherit (darwin) apple_sdk;
+   };
  
-   firefox-unwrapped = firefoxPackages.firefox;
--  firefox-esr-78-unwrapped = firefoxPackages.firefox-esr-78;
-   firefox-esr-91-unwrapped = firefoxPackages.firefox-esr-91;
-   firefox = wrapFirefox firefox-unwrapped { };
-   firefox-wayland = wrapFirefox firefox-unwrapped { forceWayland = true; };
--  firefox-esr-78 = wrapFirefox firefox-esr-78-unwrapped { };
-   firefox-esr-91 = wrapFirefox firefox-esr-91-unwrapped { };
+-  # Because rustc-1.46.0 enables static PIE by default for
+-  # `x86_64-unknown-linux-musl` this release will suffer from:
+-  #
+-  # https://github.com/NixOS/nixpkgs/issues/94228
+-  #
+-  # So this commit doesn't remove the 1.45.2 release.
+-  rust_1_45 = callPackage ../development/compilers/rust/1_45.nix {
+-    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+-    llvm_10 = llvmPackages_10.libllvm;
+-  };
+   rust_1_53 = callPackage ../development/compilers/rust/1_53.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+     llvm_12 = llvmPackages_12.libllvm;
+@@ -12211,7 +12201,6 @@ with pkgs;
+   mrustc-minicargo = callPackage ../development/compilers/mrustc/minicargo.nix { };
+   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
  
--  firefox-esr = firefox-esr-78;
--  firefox-esr-unwrapped = firefoxPackages.firefox-esr-78;
-+  firefox-esr = firefox-esr-91;
-+  firefox-esr-unwrapped = firefoxPackages.firefox-esr-91;
-   firefox-esr-wayland = wrapFirefox firefox-esr-91-unwrapped { forceWayland = true; };
+-  rustPackages_1_45 = rust_1_45.packages.stable;
+   rustPackages_1_53 = rust_1_53.packages.stable;
+   rustPackages = rustPackages_1_53;
  
-   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
-@@ -27828,9 +27826,7 @@ with pkgs;
-   });
- 
-   thunderbird-unwrapped = thunderbirdPackages.thunderbird;
--  thunderbird-78-unwrapped = thunderbirdPackages.thunderbird-78;
-   thunderbird = wrapThunderbird thunderbird-unwrapped { };
--  thunderbird-78 = wrapThunderbird thunderbird-78-unwrapped { };
-   thunderbird-wayland = wrapThunderbird thunderbird-unwrapped { forceWayland = true; };
- 
-   thunderbolt = callPackage ../os-specific/linux/thunderbolt {};
