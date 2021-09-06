@@ -1,76 +1,71 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/27] pythonPackages.openstack-oslo_utils: init 4.10.0
-Date: Mon, 06 Sep 2021 00:54:44 +0000
-Message-ID: <136825.patch.e00599f3185d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/27] pythonPackages.openstack-oslotest: init 4.4.1
+Date: Mon, 06 Sep 2021 00:54:45 +0000
+Message-ID: <136825.patch.78538866ead3@nixpkgs.nixlore.dev>
 In-Reply-To: <136825@nixpkgs.nixlore.dev>
 References: <136825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/e00599f3185d1de3c79cababc11cf65b1d981be4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/78538866ead33405d0fd94798fb8b852dd4d198a
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openstack/oslo_utils/default.nix          | 38 +++++++++++++++++++
+ .../openstack/oslotest/default.nix            | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/openstack/oslo_utils/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openstack/oslotest/default.nix
 
-diff --git a/pkgs/development/python-modules/openstack/oslo_utils/default.nix b/pkgs/development/python-modules/openstack/oslo_utils/default.nix
+diff --git a/pkgs/development/python-modules/openstack/oslotest/default.nix b/pkgs/development/python-modules/openstack/oslotest/default.nix
 new file mode 100644
-index 000000000000..f71f56e9293f
+index 000000000000..9b96b4040b84
 --- /dev/null
-+++ b/pkgs/development/python-modules/openstack/oslo_utils/default.nix
-@@ -0,0 +1,38 @@
-+{ lib, buildPythonApplication, fetchPypi, callPackage
-+, pbr, iso8601, openstack-oslo_i18n, pytz, netaddr, netifaces, openstack-debtcollector, pyparsing, packaging
++++ b/pkgs/development/python-modules/openstack/oslotest/default.nix
+@@ -0,0 +1,33 @@
++{ lib, buildPythonApplication, fetchPypi, pythonOlder
++, fixtures, subunit, six, testtools
 +}:
 +
 +buildPythonApplication rec {
-+  pname = "openstack-oslo_utils";
-+  version = "4.10.0";
++  pname = "openstack-oslotest";
++  version = "4.4.1";
 +
 +  src = fetchPypi {
-+    pname = "oslo.utils";
++    pname = "oslotest";
 +    inherit version;
-+    sha256 = "9646e6570ed08a79f21b03acfb60d32a3ac453d76304f8759b1211a59ce372cb";
++    sha256 = "b1c4f6530685a1872c446b1a9e2ec138861f11bafacc30b7d892a25acad7a064";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pbr
-+    iso8601
-+    openstack-oslo_i18n
-+    pytz
-+    netaddr
-+    netifaces
-+    openstack-debtcollector
-+    pyparsing
-+    packaging
++    fixtures
++    subunit
++    six
++    testtools
 +  ];
 +
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "oslo_utils" ];
++  pythonImportsCheck = [ "oslotest" ];
 +
 +  meta = with lib; {
-+    description = "Oslo utility library";
-+    downloadPage = "https://pypi.org/project/oslo.utils/";
-+    homepage = "https://github.com/openstack/oslo.utils";
++    description = "Oslo test framework";
++    downloadPage = "https://pypi.org/project/oslotest/";
++    homepage = "https://github.com/openstack/oslotest/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ superherointj ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b88f1424e83..b17ce3540b30 100644
+index b17ce3540b30..c03ac2753547 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5094,6 +5094,7 @@ in {
-   openstack-oslo_i18n = callPackage ../development/python-modules/openstack/oslo_i18n { };
+@@ -5095,6 +5095,7 @@ in {
    openstack-oslo_log = callPackage ../development/python-modules/openstack/oslo_log { };
    openstack-oslo_serialization = callPackage ../development/python-modules/openstack/oslo_serialization { };
-+  openstack-oslo_utils = callPackage ../development/python-modules/openstack/oslo_utils { };
+   openstack-oslo_utils = callPackage ../development/python-modules/openstack/oslo_utils { };
++  openstack-oslotest = callPackage ../development/python-modules/openstack/oslotest { };
    openstack-pbr = callPackage ../development/python-modules/openstack/pbr { };
      pbr = self.openstack-pbr; # Alias added 2021-09-05
  
