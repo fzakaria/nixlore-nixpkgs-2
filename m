@@ -1,69 +1,39 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "tshaynik" <tshaynik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/documentation: expose manualPages
-Date: Mon, 06 Sep 2021 16:54:56 +0000
-Message-ID: <136915.patch.459957f9d4d2@nixpkgs.nixlore.dev>
-In-Reply-To: <136915@nixpkgs.nixlore.dev>
-References: <136915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kaidan: add long description
+Date: Mon, 06 Sep 2021 17:07:38 +0000
+Message-ID: <136916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136915/commits/459957f9d4d2e82424c7819eb36de4ec7644ef8d
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136916
+X-GitHub-Login: tshaynik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows advanced users to select what packages they want to generate the
-man cache for, and even more advanced users to make manualPages
-content-addressed to avoid needless rebuilds.
----
- nixos/modules/misc/documentation.nix | 30 ++++++++++++++++++----------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+Adding a long description based on the about section
+at https://www.kaidan.im/
 
-diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-index 7e04f0f16a99..f22ea5f9aeb8 100644
---- a/nixos/modules/misc/documentation.nix
-+++ b/nixos/modules/misc/documentation.nix
-@@ -120,6 +120,24 @@ in
-         '';
-       };
- 
-+      man.manualPages = mkOption {
-+        type = types.path;
-+        default = pkgs.buildEnv {
-+          name = "man-paths";
-+          paths = config.environment.systemPackages;
-+          pathsToLink = [ "/share/man" ];
-+          extraOutputsToInstall = ["man"];
-+          ignoreCollisions = true;
-+        };
-+        defaultText = "all man pages in config.environment.systemPackages";
-+        description = ''
-+          The manual pages to generate caches for if <option>generateCaches</option>
-+          is enabled. Must be a path to a directory with man pages under
-+          <literal>/share/man</literal>; see the source for an example.
-+          Advanced users can make this a content-addressed derivation to save a few rebuilds.
-+        '';
-+      };
-+
-       info.enable = mkOption {
-         type = types.bool;
-         default = true;
-@@ -207,16 +225,8 @@ in
-       environment.extraOutputsToInstall = [ "man" ] ++ optional cfg.dev.enable "devman";
-       environment.etc."man_db.conf".text =
-         let
--          manualPages = pkgs.buildEnv {
--            name = "man-paths";
--            paths = config.environment.systemPackages;
--            pathsToLink = [ "/share/man" ];
--            extraOutputsToInstall = ["man"];
--            ignoreCollisions = true;
--          };
--          manualCache = pkgs.runCommandLocal "man-cache" { }
--          ''
--            echo "MANDB_MAP ${manualPages}/share/man $out" > man.conf
-+          manualCache = pkgs.runCommandLocal "man-cache" { } ''
-+            echo "MANDB_MAP ${cfg.man.manualPages}/share/man $out" > man.conf
-             ${pkgs.man-db}/bin/mandb -C man.conf -psc >/dev/null 2>&1
-           '';
-         in
+###### Motivation for this change
+
+Missing long description for kaidan
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136916
+base-commit: a24f458578d1b9d0b82a8194d62f7d1983f16552
