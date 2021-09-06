@@ -1,47 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hurl: 1.2.0 -> 1.3.0
-Date: Mon, 06 Sep 2021 10:22:58 +0000
-Message-ID: <136876.patch.7632e207ea4a@nixpkgs.nixlore.dev>
-In-Reply-To: <136876@nixpkgs.nixlore.dev>
-References: <136876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.envoy-reader: 0.19.0 -> 0.20.0
+Date: Mon, 06 Sep 2021 10:31:23 +0000
+Message-ID: <136877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136876/commits/7632e207ea4ab25d699632d97839fd27a6d56dec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136877
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/hurl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.20.0
 
-diff --git a/pkgs/tools/networking/hurl/default.nix b/pkgs/tools/networking/hurl/default.nix
-index 6ecff2e6e389..de3b08bee2ad 100644
---- a/pkgs/tools/networking/hurl/default.nix
-+++ b/pkgs/tools/networking/hurl/default.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hurl";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "Orange-OpenSource";
-     repo = pname;
-     rev = version;
--    sha256 = "0hbyqj794pvvfrg6jgz63mih73bnmnvgmwbv705c2238w7wsgk9w";
-+    sha256 = "sha256-bAUuNKaS0BQ31GxTd8C2EVZiD8ryevFBOfxLCq6Ccz4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
-   # Tests require network access to a test server
-   doCheck = false;
- 
--  cargoSha256 = "09ndgm6kmqwdz7yn2rqxk5xr1qkai87zm1k138cng4wq135c3w6g";
-+  cargoSha256 = "sha256-dc1hu5vv2y4S1sskO7YN7bm+l2j5Jp5xOLMvXzX8Ago=";
- 
-   meta = with lib; {
-     description = "Command line tool that performs HTTP requests defined in a simple plain text format.";
+Change log: https://github.com/jesserizzo/envoy_reader/releases/tag/0.20.0
+
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/55822
+- Target Home Assistant release: current (only dependency update, no code changes)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136877
+base-commit: e422b490c51634d0ffe18b76d352afb58c3aae90
