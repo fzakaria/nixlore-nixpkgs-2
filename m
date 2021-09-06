@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "oppiliappan" <oppiliappan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Elasticsearch 7.8.1
-Date: Tue, 31 Aug 2021 02:36:48 +0000
-Message-ID: <96533.closed.1630377408@nixpkgs.nixlore.dev>
-In-Reply-To: <96533@nixpkgs.nixlore.dev>
-References: <96533@nixpkgs.nixlore.dev>
+Subject: Re: Request to add ocaml-print-intf
+Date: Mon, 06 Sep 2021 12:12:29 +0000
+Message-ID: <96376.c913600112@nixpkgs.nixlore.dev>
+In-Reply-To: <96376@nixpkgs.nixlore.dev>
+References: <96376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96533
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96376#issuecomment-913600112
+X-GitHub-Login: oppiliappan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed in  #134110.
