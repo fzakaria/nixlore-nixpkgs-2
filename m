@@ -1,33 +1,23 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/trivial: Optimize pipe, showWarnings and toHexString
-Date: Mon, 06 Sep 2021 17:40:06 +0000
-Message-ID: <135840.c913787662@nixpkgs.nixlore.dev>
+Date: Mon, 06 Sep 2021 18:20:31 +0000
+Message-ID: <135840.c913801225@nixpkgs.nixlore.dev>
 In-Reply-To: <135840@nixpkgs.nixlore.dev>
 References: <135840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135840#issuecomment-913787662
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135840#issuecomment-913801225
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nixpkgs/NixOS make very few calls, <~100, so I don't think so. If you have a relevant use case, it can be discussed.
+Please understand that there's value in keeping a language or library simple, for learning, understanding and more importantly in the case of a C++ implementation, reproducibility of the Nix language itself.
 
-That's is an egg and chicken problem.
-Few calls because it is unconvenient to use.
+I firmly believe that in over 99% of use cases, either native string interpolation will do or you can work with functions from attrset to string; plain function application instead of sprintf. This is the real reason why lib doesn't have an sprintf and I believe we are better off without it.
 
-> We can already concatenate and format in Nix. We can not reuse libc `sprintf`, because those aren't rigorously standardized, killing any hopes for reproducibility, we don't have a good way to pass variadic arguments anyway and the name is awful: it does not print nor does it sprint. It also does not follow the camelCase naming convention we usually maintain for builtins.
+> we would also commit ourself to boost for eternity.
 
-Of course `libc`s sprintf is not a option.
-`builtins.sprintf` supposes to be a 1-ary function returning a function whose arity is the count of `%` in its argument.
-A naive demo is something like
-```nix
-  sprintf = fmt:
-     if fmt == "%s" then id
-     else if fmt == "%d" then toString
-     else if fmt == "%x" then toHexString
-     else if fmt == "%X" then a: toUpper (toHexString a)
-     else if fmt == "Hello %xth %s!" then (a: b: "Hello ${toHexString a}th ${toString b}")
-     else ..
-```that's why it is too tricky (but possible) to implement something like this in pure Nix to cover comprex formatting, but trivial as C++ builtins
+And if we accept a standalone variation into Nix, we're committed to a buggy and incomplete implementation for eternity. Reproducibility of the language across Nix versions is essential.
+
+I will unsubscribe this thread. My apologies.
