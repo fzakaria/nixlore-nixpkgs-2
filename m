@@ -1,34 +1,39 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] arcan: rename everyone-wrapped to all-wrapped
-Date: Mon, 06 Sep 2021 07:48:16 +0000
-Message-ID: <136865.patch.30154ecd9518@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] arcan.arcan: 0.6.1pre1+unstable=2021-07-30 -> 0.6.1pre1+unstable=2021-09-05
+Date: Mon, 06 Sep 2021 07:48:17 +0000
+Message-ID: <136865.patch.ef4ca107cbc1@nixpkgs.nixlore.dev>
 In-Reply-To: <136865@nixpkgs.nixlore.dev>
 References: <136865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136865/commits/30154ecd9518d645920bfed053f1888d22f2c6f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136865/commits/ef4ca107cbc14883980977f9e62008768953c279
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An easier and more sensible name for this aglutination.
 ---
- pkgs/desktops/arcan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/arcan/arcan.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/arcan/default.nix b/pkgs/desktops/arcan/default.nix
-index 874035c4801e..39d3e489c592 100644
---- a/pkgs/desktops/arcan/default.nix
-+++ b/pkgs/desktops/arcan/default.nix
-@@ -35,8 +35,8 @@ rec {
+diff --git a/pkgs/desktops/arcan/arcan.nix b/pkgs/desktops/arcan/arcan.nix
+index 6cd31001fa76..a0d037725ed0 100644
+--- a/pkgs/desktops/arcan/arcan.nix
++++ b/pkgs/desktops/arcan/arcan.nix
+@@ -52,13 +52,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "arcan";
+-  version = "0.6.1pre1+unstable=2021-07-30";
++  version = "0.6.1pre1+unstable=2021-09-05";
  
-   # One Expression to SymlinkJoin Them All
- 
--  everyone-wrapped = callPackage ./wrapper.nix {
--    name = "everyone-wrapped";
-+  all-wrapped = callPackage ./wrapper.nix {
-+    name = "all-wrapped";
-     appls = [ durden pipeworld ];
+   src = fetchFromGitHub {
+     owner = "letoram";
+     repo = "arcan";
+-    rev = "885b2f0c9e031fd157af21302af2027ecbe3fe1f";
+-    hash = "sha256-tj5kPa5OWCGt7LTzo4ZYV1UjBpOrjQHER/K+ZfL3h+8=";
++    rev = "525521177e4458199d7a57f8e6d37d41c04a988d";
++    hash = "sha256-RsvTHPIvF9TeOfjPGcArptIiF9g42BfZkVMCbjJcXnE=";
    };
- }
+ 
+   postUnpack = ''
