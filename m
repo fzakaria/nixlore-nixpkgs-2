@@ -1,74 +1,81 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/27] pythonPackages.openstack-python-swiftclient: init 3.12.0
-Date: Mon, 06 Sep 2021 00:54:52 +0000
-Message-ID: <136825.patch.7a1308de3414@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/27] pythonPackages.openstack-sdk: init 0.59.0
+Date: Mon, 06 Sep 2021 00:54:53 +0000
+Message-ID: <136825.patch.4ec1f09b6bb8@nixpkgs.nixlore.dev>
 In-Reply-To: <136825@nixpkgs.nixlore.dev>
 References: <136825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/7a1308de3414133202dd5ea23c25ba147a9acab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/4ec1f09b6bb85e702e7e3cb16ec5ea81d62b1be0
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openstack/python-swiftclient/default.nix  | 36 +++++++++++++++++++
+ .../python-modules/openstack/sdk/default.nix  | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/openstack/python-swiftclient/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openstack/sdk/default.nix
 
-diff --git a/pkgs/development/python-modules/openstack/python-swiftclient/default.nix b/pkgs/development/python-modules/openstack/python-swiftclient/default.nix
+diff --git a/pkgs/development/python-modules/openstack/sdk/default.nix b/pkgs/development/python-modules/openstack/sdk/default.nix
 new file mode 100644
-index 000000000000..3a07fd7734bf
+index 000000000000..7196b1c637a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/openstack/python-swiftclient/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, buildPythonApplication, fetchPypi
-+, requests, six, pbr
++++ b/pkgs/development/python-modules/openstack/sdk/default.nix
+@@ -0,0 +1,43 @@
++{ lib, buildPythonPackage, fetchPypi, pythonOlder
++, pbr, pyyaml, appdirs, requestsexceptions, jsonpatch, openstack-os-service-types, openstack-keystoneauth1, munch, decorator, jmespath, iso8601, netifaces, dogpile_cache, cryptography, importlib-metadata
 +}:
 +
-+buildPythonApplication rec {
-+  pname = "python-swiftclient";
-+  version = "3.12.0";
++buildPythonPackage rec {
++  pname = "openstack-sdk";
++  version = "0.59.0";
 +
 +  src = fetchPypi {
-+    pname = "python-swiftclient";
++    pname = "openstacksdk";
 +    inherit version;
-+    sha256 = "313b444a14d0f9b628cbf3e8c52f2c4271658f9e8a33d4222851c2e4f0f7b7a0";
++    sha256 = "3df760cd272398abfac8cebe62eeb82cbc497bb25d4dd707576f74a8ce9abf0d";
 +  };
 +
 +  propagatedBuildInputs = [
 +    pbr
-+    requests
-+    six
++    pyyaml
++    appdirs
++    requestsexceptions
++    jsonpatch
++    openstack-os-service-types
++    openstack-keystoneauth1
++    munch
++    decorator
++    jmespath
++    iso8601
++    netifaces
++    dogpile_cache
++    cryptography
 +  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+    $out/bin/swift --version | grep ${version} > /dev/null
-+    runHook postCheck
-+  '';
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "swiftclient" ];
++  pythonImportsCheck = [ "openstack" ];
 +
 +  meta = with lib; {
-+    description = "A python client for the Swift API, includes a Python API module (swiftclient) and a CLI application (swift). ";
-+    downloadPage = "https://github.com/openstack/python-swiftclient";
-+    homepage = "https://docs.openstack.org/python-swiftclient/";
++    description = "An SDK for building applications to work with OpenStack";
++    downloadPage = "https://pypi.org/project/openstacksdk/";
++    homepage = "https://docs.openstack.org/openstacksdk/latest/";
 +    license = licenses.asl20;
-+    maintainers = with maintainers; [ superherointj ];
++    maintainers = with maintainers; [ superherointj];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e77ec8d537af..ecea365b41c1 100644
+index ecea365b41c1..a66ad759b1fe 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5104,6 +5104,7 @@ in {
-   openstack-python-keystoneclient = callPackage ../development/python-modules/openstack/python-keystoneclient { };
+@@ -5105,6 +5105,7 @@ in {
    openstack-python-manilaclient = callPackage ../development/python-modules/openstack/python-manilaclient { };
    openstack-python-novaclient = callPackage ../development/python-modules/openstack/python-novaclient { };
-+  openstack-python-swiftclient = callPackage ../development/python-modules/openstack/python-swiftclient { };
+   openstack-python-swiftclient = callPackage ../development/python-modules/openstack/python-swiftclient { };
++  openstack-sdk = callPackage ../development/python-modules/openstack/sdk { };
  
    opentimestamps = callPackage ../development/python-modules/opentimestamps { };
  
