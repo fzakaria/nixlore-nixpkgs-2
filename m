@@ -1,83 +1,79 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/27] pythonPackages.openstack-python-manilaclient: init 3.0.0
-Date: Mon, 06 Sep 2021 00:54:50 +0000
-Message-ID: <136825.patch.4dcb04733888@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/27] pythonPackages.openstack-python-novaclient: init 17.6.0
+Date: Mon, 06 Sep 2021 00:54:51 +0000
+Message-ID: <136825.patch.1813a58b0d4f@nixpkgs.nixlore.dev>
 In-Reply-To: <136825@nixpkgs.nixlore.dev>
 References: <136825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/4dcb04733888039d4a737ee6ba12bb86d0eb2d4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/1813a58b0d4f63f3af400935bc9da29ae20bbb39
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openstack/python-manilaclient/default.nix | 45 +++++++++++++++++++
+ .../openstack/python-novaclient/default.nix   | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/openstack/python-manilaclient/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openstack/python-novaclient/default.nix
 
-diff --git a/pkgs/development/python-modules/openstack/python-manilaclient/default.nix b/pkgs/development/python-modules/openstack/python-manilaclient/default.nix
+diff --git a/pkgs/development/python-modules/openstack/python-novaclient/default.nix b/pkgs/development/python-modules/openstack/python-novaclient/default.nix
 new file mode 100644
-index 000000000000..72b5e08637bf
+index 000000000000..3c3a4534f048
 --- /dev/null
-+++ b/pkgs/development/python-modules/openstack/python-manilaclient/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/openstack/python-novaclient/default.nix
+@@ -0,0 +1,41 @@
 +{ lib, buildPythonApplication, fetchPypi, callPackage
-+, openstack-pbr, openstack-oslo_config, openstack-oslo_log, openstack-oslo_serialization, openstack-oslo_utils, prettytable, requests, simplejson, Babel, openstack-osc-lib, openstack-python-keystoneclient, openstack-debtcollector
++, pbr, openstack-keystoneauth1, iso8601, openstack-oslo_i18n, openstack-oslo_serialization, openstack-oslo_utils, prettytable, stevedore
 +}:
 +
 +buildPythonApplication rec {
-+  pname = "openstack-python-manilaclient";
-+  version = "3.0.0";
++  pname = "openstack-python-novaclient";
++  version = "17.6.0";
 +
 +  src = fetchPypi {
-+    pname = "python-manilaclient";
++    pname = "python-novaclient";
 +    inherit version;
-+    sha256 = "2d90af35c5beccc53fa6b0f5a3c4b330a065e86924c33c42b017f18943ab2b05";
++    sha256 = "c910c2085310da635fb343585f1070712ff0f9cb3c8f79d44ca3d632c4f230f5";
 +  };
 +
 +  propagatedBuildInputs = [
-+    openstack-pbr
-+    openstack-oslo_config
-+    openstack-oslo_log
++    pbr
++    openstack-keystoneauth1
++    iso8601
++    openstack-oslo_i18n
 +    openstack-oslo_serialization
 +    openstack-oslo_utils
 +    prettytable
-+    requests
-+    simplejson
-+    Babel
-+    openstack-osc-lib
-+    openstack-python-keystoneclient
-+    openstack-debtcollector
++    stevedore
 +  ];
 +
 +  checkPhase = ''
 +    runHook preCheck
-+    $out/bin/manila --version | grep ${version} > /dev/null
++    $out/bin/nova --version | grep ${version} > /dev/null
 +    runHook postCheck
 +  '';
 +
-+  pythonImportsCheck = [ "manilaclient" ];
++  pythonImportsCheck = [ "novaclient" ];
 +
 +  meta = with lib; {
-+    description = "Client library for OpenStack Manila API";
-+    downloadPage = "https://pypi.org/project/python-manilaclient/";
-+    homepage = "https://github.com/openstack/python-manilaclient";
++    description = "A client for the OpenStack Compute API";
++    downloadPage = "https://pypi.org/project/python-novaclient/";
++    homepage = "https://github.com/openstack/python-novaclient";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ superherointj ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 94756783be6b..9474cb2fb739 100644
+index 9474cb2fb739..e77ec8d537af 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5102,6 +5102,7 @@ in {
-   openstack-python-cinderclient = callPackage ../development/python-modules/openstack/python-cinderclient { };
+@@ -5103,6 +5103,7 @@ in {
    openstack-python-client = callPackage ../development/python-modules/openstack/python-client { };
    openstack-python-keystoneclient = callPackage ../development/python-modules/openstack/python-keystoneclient { };
-+  openstack-python-manilaclient = callPackage ../development/python-modules/openstack/python-manilaclient { };
+   openstack-python-manilaclient = callPackage ../development/python-modules/openstack/python-manilaclient { };
++  openstack-python-novaclient = callPackage ../development/python-modules/openstack/python-novaclient { };
  
    opentimestamps = callPackage ../development/python-modules/opentimestamps { };
  
