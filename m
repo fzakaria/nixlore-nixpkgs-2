@@ -1,140 +1,86 @@
 From: "Charlie Hanley" <charles.scott.hanley+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3-gnutls: init at 3.1.9
-Date: Mon, 06 Sep 2021 19:13:11 +0000
-Message-ID: <136924.patch.cc6c13c35ba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3-msrplib: init at 0.21.1
+Date: Mon, 06 Sep 2021 19:13:12 +0000
+Message-ID: <136924.patch.afd65bdc6213@nixpkgs.nixlore.dev>
 In-Reply-To: <136924@nixpkgs.nixlore.dev>
 References: <136924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924/commits/cc6c13c35ba330c571644111880dcacb9b3cec61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924/commits/afd65bdc6213147547523374d83c11d3f30346dd
 X-GitHub-Login: charlieshanley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python3-gnutls/default.nix | 52 +++++++++++++++++++
- .../python3-gnutls/libgnutls-path.patch       | 42 +++++++++++++++
+ .../python3-msrplib/default.nix               | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 96 insertions(+)
- create mode 100644 pkgs/development/python-modules/python3-gnutls/default.nix
- create mode 100644 pkgs/development/python-modules/python3-gnutls/libgnutls-path.patch
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python3-msrplib/default.nix
 
-diff --git a/pkgs/development/python-modules/python3-gnutls/default.nix b/pkgs/development/python-modules/python3-gnutls/default.nix
+diff --git a/pkgs/development/python-modules/python3-msrplib/default.nix b/pkgs/development/python-modules/python3-msrplib/default.nix
 new file mode 100644
-index 000000000000..33f8a360bbb9
+index 000000000000..b1ffd5d0e0aa
 --- /dev/null
-+++ b/pkgs/development/python-modules/python3-gnutls/default.nix
-@@ -0,0 +1,52 @@
-+{ lib, fetchFromGitHub, buildPythonPackage, isPy3k, gnutls, twisted, pyopenssl
-+, service-identity }:
++++ b/pkgs/development/python-modules/python3-msrplib/default.nix
+@@ -0,0 +1,48 @@
++{ lib, fetchFromGitHub, buildPythonPackage, isPy3k, python3-application
++, python3-gnutls, python3-eventlib, twisted, zope_interface }:
 +
 +buildPythonPackage rec {
-+  pname = "python3-gnutls";
-+  version = "3.1.9";
++  pname = "python3-msrplib";
++  version = "0.21.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "AGProjects";
-+    repo = "python3-gnutls";
-+    rev = "324b78f7cd3d9fe58c89c7f0b2bf94199bd6a6e5";
-+    sha256 = "sha256-18T8bAHlNERHobsspUFvSC6ulN55nrFFb5aqNwU8T00=";
++    repo = "python3-msrplib";
++    rev = "5bd069620d436d5a65e1c369e43cc6b88857fb9e";
++    sha256 = "sha256-z0gF/oQW/h3qiCL1cFWBPK7JYzLCNAD7/dg7HfY4rig=";
 +  };
 +
 +  disabled = !isPy3k;
 +
-+  propagatedBuildInputs = [ twisted pyopenssl service-identity ];
++  propagatedBuildInputs = [ python3-application python3-gnutls python3-eventlib twisted zope_interface ];
 +
 +  buildInputs = [ ];
 +
-+  patches = [ ./libgnutls-path.patch ];
-+  postPatch = ''
-+    sed -i 's|@gnutlslib@|'"${lib.getLib gnutls}/lib"'|g' gnutls/library/__init__.py
-+  '';
-+
-+  pythonImportsCheck = [ "gnutls" ];
-+
 +  meta = with lib; {
-+    description = "Python wrapper for the GnuTLS library";
-+    homepage = "https://github.com/AGProjects/python3-gnutls";
++    description = "Message Session Relay Protocol (MSRP)";
++    homepage = "https://github.com/AGProjects/python3-msrplib";
 +    license = licenses.lgpl21Plus;
 +    maintainers = with maintainers; [ chanley ];
 +    longDescription = ''
-+      This package provides a high level object oriented wrapper around libgnutls,
-+      as well as low level bindings to the GnuTLS types and functions via ctypes.
-+      The high level wrapper hides the details of accessing the GnuTLS library via
-+      ctypes behind a set of classes that encapsulate GnuTLS sessions, certificates
-+      and credentials and expose them to python applications using a simple API.
++      Message Session Relay Protocol (MSRP) is a protocol for transmitting a
++      series of related instant messages in the context of a session. Message
++      sessions are treated like any other media stream when set up via a
++      rendezvous or session creation protocol such as the Session Initiation
++      Protocol (SIP).
 +
-+      The package also includes a Twisted interface that has seamless intergration
-+      with Twisted, providing connectTLS and listenTLS methods on the Twisted
-+      reactor once imported (the methods are automatically attached to the reactor
-+      by simply importing the GnuTLS Twisted interface module).
++      A series of related instant messages between two or more parties can be
++      viewed as part of a "message session", that is, a conversational exchange of
++      messages with a definite beginning and end. This is in contrast to
++      individual messages each sent independently. Messaging schemes that track
++      only individual messages can be described as "page-mode" messaging, whereas
++      messaging that is part of a "session" with a definite start and end is
++      called "session-mode" messaging.
 +
-+      The high level wrapper is written using the GnuTLS library bindings that are
-+      made available via ctypes. This makes the wrapper very powerful and flexible
-+      as it has direct access to all the GnuTLS internals and is also very easy to
-+      extend without any need to write C code or recompile anything.
-+
++      Page-mode messaging is enabled in SIP via the SIP MESSAGE method, as defined
++      in RFC 3428. Session-mode messaging has a number of benefits over page-mode
++      messaging, however, such as explicit rendezvous, tighter integration with
++      other media-types, direct client-to-client operation, and brokered privacy
++      and security.
 +    '';
 +  };
 +}
-diff --git a/pkgs/development/python-modules/python3-gnutls/libgnutls-path.patch b/pkgs/development/python-modules/python3-gnutls/libgnutls-path.patch
-new file mode 100644
-index 000000000000..ff9b3aa69328
---- /dev/null
-+++ b/pkgs/development/python-modules/python3-gnutls/libgnutls-path.patch
-@@ -0,0 +1,42 @@
-+diff --git a/gnutls/library/__init__.py b/gnutls/library/__init__.py
-+index c1d898a..b87bd2e 100644
-+--- a/gnutls/library/__init__.py
-++++ b/gnutls/library/__init__.py
-+@@ -18,35 +18,19 @@ def _library_locations(abi_version):
-+     system = _get_system_name()
-+     if system == "darwin":
-+         library_names = ["libgnutls.%d.dylib" % abi_version]
-+-        dynamic_loader_env_vars = ["DYLD_LIBRARY_PATH", "LD_LIBRARY_PATH"]
-+-        additional_paths = ["/usr/local/lib", "/opt/local/lib", "/sw/lib"]
-+     elif system == "windows":
-+         library_names = ["libgnutls-%d.dll" % abi_version]
-+-        dynamic_loader_env_vars = ["PATH"]
-+-        additional_paths = ["."]
-+     elif system == "cygwin":
-+         library_names = ["cyggnutls-%d.dll" % abi_version]
-+-        dynamic_loader_env_vars = ["LD_LIBRARY_PATH"]
-+-        additional_paths = ["/usr/bin"]
-+     else:
-+         # Debian uses libgnutls-deb0.so.28, go figure
-+         library_names = [
-+             "libgnutls.so.%d" % abi_version,
-+             "libgnutls-deb0.so.%d" % abi_version,
-+         ]
-+-        dynamic_loader_env_vars = ["LD_LIBRARY_PATH"]
-+-        additional_paths = ["/usr/local/lib"]
-+     for library_name in library_names:
-+-        for path in (
-+-            path
-+-            for env_var in dynamic_loader_env_vars
-+-            for path in os.environ.get(env_var, "").split(":")
-+-            if os.path.isdir(path)
-+-        ):
-+-            yield os.path.join(path, library_name)
-+-        yield library_name
-+-        for path in additional_paths:
-+-            yield os.path.join(path, library_name)
-++        path = "@gnutlslib@"
-++        yield os.path.join(path, library_name)
-+ 
-+ 
-+ def _load_library(abi_versions):
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 048dcf9e3bd7..05693a9a4f48 100644
+index 05693a9a4f48..ec491fd2b6c3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7154,6 +7154,8 @@ in {
+@@ -7156,6 +7156,8 @@ in {
  
-   python3-eventlib = callPackage ../development/python-modules/python3-eventlib { };
+   python3-gnutls = callPackage ../development/python-modules/python3-gnutls { };
  
-+  python3-gnutls = callPackage ../development/python-modules/python3-gnutls { };
++  python3-msrplib = callPackage ../development/python-modules/python3-msrplib { };
 +
    python3-openid = callPackage ../development/python-modules/python3-openid { };
  
