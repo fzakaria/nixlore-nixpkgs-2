@@ -1,19 +1,38 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fclones: init at 0.14.0
-Date: Mon, 06 Sep 2021 09:17:01 +0000
-Message-ID: <136806.c913488395@nixpkgs.nixlore.dev>
-In-Reply-To: <136806@nixpkgs.nixlore.dev>
-References: <136806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] himalaya-vim: fix broken build
+Date: Mon, 06 Sep 2021 09:26:15 +0000
+Message-ID: <136872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136806#issuecomment-913488395
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136872
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @msfjarvis packaged `fclones` at https://github.com/msfjarvis/custom-nixpkgs/blob/ca9a34702d34953ce90dd836f297961646d31f15/pkgs/fclones/default.nix with a derivation that also addresses Darwin support.
-> 
-> @msfjarvis would you like to contribute the Darwin support here, and be co-maintainer?
+I think something about the build for Vim plugins has changed that made
+this build break. Moving the fixup step up to configure made it build
+again on my local machine.
 
-I'd love to, @cyounkins would you accept a PR to your branch adding Darwin support or should I open a separate one once this lands?
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136872
+base-commit: c8cd39a4ca025236efb7fe4011cfd88a2081578e
