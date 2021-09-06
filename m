@@ -1,40 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etcher: 1.5.121 -> 1.5.122
-Date: Mon, 06 Sep 2021 06:17:50 +0000
-Message-ID: <136856.patch.61d6e35a39c6@nixpkgs.nixlore.dev>
-In-Reply-To: <136856@nixpkgs.nixlore.dev>
-References: <136856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] black: 21.7b0 -> 21.8b0
+Date: Mon, 06 Sep 2021 06:40:20 +0000
+Message-ID: <136792.rc702626830@nixpkgs.nixlore.dev>
+In-Reply-To: <136792.rc702548774@nixpkgs.nixlore.dev>
+References: <136792@nixpkgs.nixlore.dev> <136792.rc702548774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136856/commits/61d6e35a39c6bba7311de26c771f76db49b8915e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136792#discussion_r702626830
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/etcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
+> @@ -20,13 +21,13 @@
+> [...]
+> +  version = "21.8b0";
+>  
+>    disabled = pythonOlder "3.6";
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "06d27adq6v6p8wspi0wwqz2pnq34p5jhnqvijbin54yyj5j3qdy8";
+> +    sha256 = "sha256-VwYI0oqjrxeSuYxKM326xjZ4d7R7EriKtCCVz8GmJ8I=";
 
-diff --git a/pkgs/tools/misc/etcher/default.nix b/pkgs/tools/misc/etcher/default.nix
-index 6834179cfe9a..1e5fefaf6451 100644
---- a/pkgs/tools/misc/etcher/default.nix
-+++ b/pkgs/tools/misc/etcher/default.nix
-@@ -10,7 +10,7 @@
- 
- let
-   sha256 = {
--    "x86_64-linux" = "sha256-FRZTUOlOK1bIbrHdR9yQv45zMhby3tWbMPpaPPq3L9s=";
-+    "x86_64-linux" = "sha256-Tasynkzyy8UIalQn6qhIuPWDflf4pL76D2czgEijrPw=";
-     "i686-linux" = "0z6y45sz086njpywg7f0jn6n02qynb1qbi889g2kcgwbfjvmcpm1";
-   }."${stdenv.system}";
- 
-@@ -25,7 +25,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "etcher";
--  version = "1.5.121";
-+  version = "1.5.122";
- 
-   src = fetchurl {
-     url = "https://github.com/balena-io/etcher/releases/download/v${version}/balena-etcher-electron_${version}_${arch}.deb";
+We should stick to `sha256` for now. As long as there is no decision made about this (https://github.com/NixOS/nixpkgs/pull/112388) and support present in the tools for auto-conversion (e.g., `nix-update`).
