@@ -1,22 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.12.2 -> 1.12.3
-Date: Mon, 06 Sep 2021 15:45:59 +0000
-Message-ID: <136854.c913737766@nixpkgs.nixlore.dev>
-In-Reply-To: <136854@nixpkgs.nixlore.dev>
-References: <136854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcp9020cdw{lpr,-cupswrapper}: init at 1.1.2
+Date: Mon, 06 Sep 2021 15:48:50 +0000
+Message-ID: <136897.rc702986122@nixpkgs.nixlore.dev>
+In-Reply-To: <136897.patch.bc4d8649d9de@nixpkgs.nixlore.dev>
+References: <136897@nixpkgs.nixlore.dev> <136897.patch.bc4d8649d9de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136854#issuecomment-913737766
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136897#discussion_r702986122
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136854` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31428,6 +31428,10 @@ with pkgs;
+>  
+>    cups-bjnp = callPackage ../misc/cups/drivers/cups-bjnp { };
+>  
+> +  cups-brother-dcp9020cdw-driver = (pkgsi686Linux.callPackage ../misc/cups/drivers/brother/dcp9020cdw { }).driver;
+> +
+> +  cups-brother-dcp9020cdw-cups = (pkgsi686Linux.callPackage ../misc/cups/drivers/brother/dcp9020cdw { }).cupswrapper;
 
-  4 packages built:
+```suggestion
+  dcp9020cdwlpr = (pkgsi686Linux.callPackage ../misc/cups/drivers/brother/dcp9020cdw { }).driver;
 
-- elixir (elixir_1_12)
-- elixir_ls
-- plausible
-- rabbitmq-server
+  dcp9020cdw-cupswrapper = (callPackage ../misc/cups/drivers/brother/dcp9020cdw { }).cupswrapper;
+```
+looking at other packages it seems that the cupswrapper doesn't need pkgsi686Linux.callPackage
