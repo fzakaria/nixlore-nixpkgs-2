@@ -1,39 +1,88 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] atkmm, cairomm, glibmm, pangomm: bump and rename
-Date: Mon, 06 Sep 2021 12:43:34 +0000
-Message-ID: <136893@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] atkmm: 2.28.0 -> 2.28.2
+Date: Mon, 06 Sep 2021 12:43:35 +0000
+Message-ID: <136893.patch.bf8e3e079d41@nixpkgs.nixlore.dev>
+In-Reply-To: <136893@nixpkgs.nixlore.dev>
+References: <136893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136893/commits/bf8e3e079d41e2d8c59dd3cd09dcebd4dd235c72
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Individual commits link to changelogs (when available). For the sake of consistency, I renamed the packages to include the ABI version (following how GNOME refers to them), largely in anticipation of this becoming more annoying/confusing otherwise later.
-
-All version bumps are in line with what GNOME 40.4 expects so I'm not concerned about doing this ahead of 41.
-
-I think I'm kinda messing up on the update script for `atkmm_2_36`... I'll look at fixing that later, unless someone knows off the top of their head how to do it right :)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- https://gitlab.gnome.org/GNOME/atkmm/-/blob/2.28.2/NEWS
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136893
-base-commit: 57ea0f613d573b9cd05e3bace8aaf073540ad180
+ pkgs/development/libraries/atkmm/2.36.nix    | 33 ++++++++++++++++++++
+ pkgs/development/libraries/atkmm/default.nix |  8 ++---
+ 2 files changed, 37 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/libraries/atkmm/2.36.nix
+
+diff --git a/pkgs/development/libraries/atkmm/2.36.nix b/pkgs/development/libraries/atkmm/2.36.nix
+new file mode 100644
+index 000000000000..77699340c357
+--- /dev/null
++++ b/pkgs/development/libraries/atkmm/2.36.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchurl, atk, glibmm, pkg-config, gnome }:
++
++stdenv.mkDerivation rec {
++  pname = "atkmm";
++  version = "2.36.1";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "sha256-4RMkv+0bbjMKAtslzswUXcoD+w3/R/BxDIXjF2h9pFg=";
++  };
++
++  outputs = [ "out" "dev" ];
++
++  propagatedBuildInputs = [ atk glibmm ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  doCheck = true;
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = pname;
++      versionPolicy = "odd-unstable";
++    };
++  };
++
++  meta = {
++    description = "C++ wrappers for ATK accessibility toolkit";
++    license = lib.licenses.lgpl21Plus;
++    homepage = "https://gtkmm.org";
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/atkmm/default.nix b/pkgs/development/libraries/atkmm/default.nix
+index b357ed047259..0657a340d0b6 100644
+--- a/pkgs/development/libraries/atkmm/default.nix
++++ b/pkgs/development/libraries/atkmm/default.nix
+@@ -1,19 +1,19 @@
+-{ lib, stdenv, fetchurl, atk, glibmm, pkg-config, gnome }:
++{ lib, stdenv, fetchurl, atk, glibmm, pkg-config, gnome, meson, ninja, python3 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "atkmm";
+-  version = "2.28.0";
++  version = "2.28.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0fnxrspxkhhbrjphqrpvl3zjm66n50s4cywrrrwkhbflgy8zqk2c";
++    sha256 = "sha256-oLtJdlzszCk6ssZzW6EAQxgH04T/oUwuvTDgeZP9L6Q=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+ 
+   propagatedBuildInputs = [ atk glibmm ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ pkg-config meson python3 ninja ];
+ 
+   doCheck = true;
+ 
