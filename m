@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm_12: fix cross-compilation
-Date: Mon, 06 Sep 2021 19:14:49 +0000
-Message-ID: <136923.c913819071@nixpkgs.nixlore.dev>
-In-Reply-To: <136923@nixpkgs.nixlore.dev>
-References: <136923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/snapper: change timer wantedBy to timers.target & add snapshotOnBoot
+Date: Mon, 06 Sep 2021 19:14:53 +0000
+Message-ID: <136925.c913819084@nixpkgs.nixlore.dev>
+In-Reply-To: <136925@nixpkgs.nixlore.dev>
+References: <136925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136923#issuecomment-913819071
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136925#issuecomment-913819084
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @alyssais
+@helma to test: https://nixos.wiki/wiki/Nixpkgs/Reviewing_changes
