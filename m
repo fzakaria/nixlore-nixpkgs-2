@@ -1,27 +1,15 @@
 From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coqPackages: etc
-Date: Mon, 06 Sep 2021 14:49:44 +0000
-Message-ID: <116690.rc702953707@nixpkgs.nixlore.dev>
-In-Reply-To: <116690.rc670548803@nixpkgs.nixlore.dev>
-References: <116690@nixpkgs.nixlore.dev> <116690.rc670548803@nixpkgs.nixlore.dev>
+Date: Mon, 06 Sep 2021 14:51:38 +0000
+Message-ID: <116690.c913705668@nixpkgs.nixlore.dev>
+In-Reply-To: <116690@nixpkgs.nixlore.dev>
+References: <116690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116690#discussion_r702953707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116690#issuecomment-913705668
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
-> @@ -4,106 +4,112 @@ with builtins; with lib;
-> [...]
-> +      optional (match ".*doc$" (args.installTargets or "") != null)
-> +        "DOCDIR=$(out)/share/coq/${coq.coq-version}/" ++
-> +      extraInstallFlags;
-> +  })
-> +  // (optionalAttrs useDune2 {
-> +    installPhase = ''
-> +      runHook preInstall
-> +      dune install --prefix=$out
-
-This was fixed in another PR.
+IMHO it's too bad that this PR has waited for so long. I think only the version number change `dev` -> `999` needs more thinking so should be removed from this PR and discussed separately. The rest is almost ready, I've already reviewed it (see comments above) and only minor changes (mostly in the doc) are needed.
