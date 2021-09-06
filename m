@@ -1,36 +1,46 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] thunderbird-78, firefox-esr-78: remove; cleanups
-Date: Mon, 06 Sep 2021 12:03:07 +0000
-Message-ID: <136889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] xmlsec: use latest nss
+Date: Mon, 06 Sep 2021 12:03:08 +0000
+Message-ID: <136889.patch.b7828a4df148@nixpkgs.nixlore.dev>
+In-Reply-To: <136889@nixpkgs.nixlore.dev>
+References: <136889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136889/commits/b7828a4df1485b5476632332edd5a90575ee4891
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Once Firefox/Thunderbird 78 is EOL we can hopefully clean up old versions of rust and nss
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The issues mentioned seem to be fixed in the latest xmlsec release
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136889
-base-commit: 863e6e8820ac213ab1baf14d7cb408d599bd359f
+ pkgs/development/libraries/xmlsec/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/xmlsec/default.nix b/pkgs/development/libraries/xmlsec/default.nix
+index 2dceaeda6490..b86189306b8a 100644
+--- a/pkgs/development/libraries/xmlsec/default.nix
++++ b/pkgs/development/libraries/xmlsec/default.nix
+@@ -1,7 +1,5 @@
+ { stdenv, fetchurl, libxml2, gnutls, libxslt, pkg-config, libgcrypt, libtool
+-# nss_3_53 is used instead of the latest due to a number of issues:
+-# https://github.com/lsh123/xmlsec/issues?q=is%3Aissue+is%3Aopen+nss
+-, openssl, nss_3_53, lib, runCommandCC, writeText }:
++, openssl, nss, lib, runCommandCC, writeText }:
+ 
+ lib.fix (self:
+ stdenv.mkDerivation rec {
+@@ -24,11 +22,11 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ libxml2 gnutls libxslt libgcrypt libtool openssl nss_3_53 ];
++  buildInputs = [ libxml2 gnutls libxslt libgcrypt libtool openssl nss ];
+ 
+   enableParallelBuilding = true;
+   doCheck = true;
+-  checkInputs = [ nss_3_53.tools ];
++  checkInputs = [ nss.tools ];
+   preCheck = ''
+   substituteInPlace tests/testrun.sh \
+     --replace 'timestamp=`date +%Y%m%d_%H%M%S`' 'timestamp=19700101_000000' \
