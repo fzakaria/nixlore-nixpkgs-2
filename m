@@ -1,8 +1,8 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] imake: do not skip Linux* vendor definitions
-Date: Mon, 06 Sep 2021 06:48:09 +0000
-Message-ID: <135414.closed.1630910889@nixpkgs.nixlore.dev>
+Date: Mon, 06 Sep 2021 06:51:55 +0000
+Message-ID: <135414.reopened.1630911115@nixpkgs.nixlore.dev>
 In-Reply-To: <135414@nixpkgs.nixlore.dev>
 References: <135414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
