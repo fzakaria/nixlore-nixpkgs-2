@@ -1,29 +1,19 @@
-From: "Aegyo" <Aegyo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taoup: init at 1.1.14
-Date: Mon, 06 Sep 2021 22:10:45 +0000
-Message-ID: <136751.rc703081485@nixpkgs.nixlore.dev>
-In-Reply-To: <136751.patch.6c6435090571@nixpkgs.nixlore.dev>
-References: <136751@nixpkgs.nixlore.dev> <136751.patch.6c6435090571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitty: init at 0.3.0
+Date: Mon, 06 Sep 2021 22:14:58 +0000
+Message-ID: <136940.c913871172@nixpkgs.nixlore.dev>
+In-Reply-To: <136940@nixpkgs.nixlore.dev>
+References: <136940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136751#discussion_r703081485
-X-GitHub-Login: Aegyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136940#issuecomment-913871172
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/taoup/default.nix b/pkgs/tools/misc/taoup/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +        cp taoup-fortune $out/bin
-> +        chmod +x $out/bin/taoup-fortune
-> +  '';
-> +
-> +  meta = {
-> +    description = "The Tao of Unix Programming (Ruby-powered ANSI colored fortunes)";
-> +    homepage = "https://github.com/globalcitizen/taoup";
-> +    license = lib.licenses.gpl3;
+Result of `nixpkgs-review pr 136940` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    license = lib.licenses.gpl3Plus;
-```
+  1 package built:
+
+- gitty
