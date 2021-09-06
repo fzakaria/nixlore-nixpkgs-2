@@ -1,27 +1,39 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm_12: fix cross-compilation
-Date: Mon, 06 Sep 2021 19:53:36 +0000
-Message-ID: <136923.rc703055877@nixpkgs.nixlore.dev>
-In-Reply-To: <136923.patch.f3534b7b2d9a@nixpkgs.nixlore.dev>
-References: <136923@nixpkgs.nixlore.dev> <136923.patch.f3534b7b2d9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lispPackages: add varjo
+Date: Mon, 06 Sep 2021 20:20:07 +0000
+Message-ID: <136927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136923#discussion_r703055877
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136927
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/12/llvm/default.nix b/pkgs/development/compilers/llvm/12/llvm/default.nix
-> @@ -54,7 +54,8 @@ in stdenv.mkDerivation (rec {
->    buildInputs = [ libxml2 libffi ]
->      ++ optional enablePFM libpfm; # exegesis
->  
-> -  propagatedBuildInputs = [ ncurses zlib ];
-> +  propagatedBuildInputs = optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ ncurses ]
+###### Motivation for this change
 
-```suggestion
-  propagatedBuildInputs = optionals (stdenv.buildPlatform.isCompatible stdenv.hostPlatform) [ ncurses ]
-```
+Varjo is a "Lisp to GLSL Language Translator".
 
-Haven't checked, but I think we can keep ncurses for sets like pkgsStatic.llvm_12 and pkgsCross.gnu32 where we can still run the host's llvm-config on the build system.
+https://github.com/cbaggers/varjo
+
+###### Things done
+
+I have used this for about two weeks without problems. Also, I have sorted the system list alphabetically, that's why the diff is so noisy.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] macOS
+  - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136927
+base-commit: d9de842f58b20c35e4e71831c865e308ed00a8d7
