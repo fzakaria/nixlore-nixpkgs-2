@@ -1,27 +1,21 @@
 From: "luna-spirito" <luna-spirito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
-Date: Mon, 06 Sep 2021 13:03:39 +0000
-Message-ID: <136101.rc702885795@nixpkgs.nixlore.dev>
-In-Reply-To: <136101.rc699996521@nixpkgs.nixlore.dev>
-References: <136101@nixpkgs.nixlore.dev> <136101.rc699996521@nixpkgs.nixlore.dev>
+Date: Mon, 06 Sep 2021 13:08:48 +0000
+Message-ID: <136101.c913637999@nixpkgs.nixlore.dev>
+In-Reply-To: <136101@nixpkgs.nixlore.dev>
+References: <136101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#discussion_r702885795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#issuecomment-913637999
 X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/oni2/common.nix b/pkgs/applications/editors/oni2/common.nix
-> @@ -0,0 +1,265 @@
-> [...]
-> +    set BASH $(which bash)
-> +    echo "#!$BASH" > wrapped-bash/bash
-> +    export | sed 's/PATH="/PATH="$PATH:/' >> wrapped-bash/bash
-> +    echo "exec $BASH \"\$@\"" >> wrapped-bash/bash
-> +    chmod +x wrapped-bash/bash
-> +
-> +    # Use custom builder for Oni2 to provide necessary environment to it
-> +    echo 'declare -x NIX_LDFLAGS="$NIX_LDFLAGS -lXext -lharfbuzz -ljpeg -lpthread -lpng -lexpat"' > build.sh
+>     * I have tested this package on the other machine, and applied some changes including removing the `recurseIntoAttrs`.  This is the patch-all diff since [f38c09d](https://github.com/NixOS/nixpkgs/commit/f38c09d53cc21314fcac328d2e7dd483f3c73890) (the `init` commit). How's this?
 
-I think that no. Building `esy_skia`, which also happens in this `buildPhase`, does not need these LD flags. At least it failed last time I tested.
+The patch is broken, but I believe everything from it is already included in the current version, isn't it?
+
+P.S: Sorry, my fault, I forgot to add you as a co-author. I guess I will when I finally squash all those temporary commits, if you don't mind.
+
+Currently working on Wayland.
