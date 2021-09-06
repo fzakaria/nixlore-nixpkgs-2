@@ -1,27 +1,24 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update SILE to 0.11.0, bump Lua Penlight and Cassowary
-Date: Mon, 06 Sep 2021 05:05:51 +0000
-Message-ID: <136453.rc702584252@nixpkgs.nixlore.dev>
-In-Reply-To: <136453.patch.9d753f27043a@nixpkgs.nixlore.dev>
-References: <136453@nixpkgs.nixlore.dev> <136453.patch.9d753f27043a@nixpkgs.nixlore.dev>
+Date: Mon, 06 Sep 2021 05:07:41 +0000
+Message-ID: <136453.rc702586236@nixpkgs.nixlore.dev>
+In-Reply-To: <136453.patch.bf18449d63ed@nixpkgs.nixlore.dev>
+References: <136453@nixpkgs.nixlore.dev> <136453.patch.bf18449d63ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136453#discussion_r702584252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136453#discussion_r702586236
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -160,25 +160,27 @@ busted = buildLuarocksPackage {
-> [...]
->    "deepClone": false,
->    "leaveDotGit": false
->  }
->   '') ["date" "path"]) ;
->  
->    disabled = (luaOlder "5.1");
->    propagatedBuildInputs = [ lua penlight ];
-> +  checkInputs = [ busted busted ];
+> diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
+> @@ -109,6 +109,7 @@ stdenv.mkDerivation rec {
+>        such as InDesign.
+>      '';
+>      homepage = "https://sile-typesetter.org";
+> +    changelog = "https://github.com/sile-typesetter/sile/raw/v${version}/CHANGELOG.md";
 
-Why are you using two `busted` `checkInputs`? I'm aware it doesn't matter that much, if `doCheck = false;` but I'm intrigued.
+The Changelog commit should be part of the sile update commit. You can still keep the credit to @marsam with:
+
+https://docs.github.com/en/free-pro-team@latest/github/committing-changes-to-your-project/creating-a-commit-with-multiple-authors
