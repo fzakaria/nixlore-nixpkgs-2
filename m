@@ -1,72 +1,74 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/27] pythonPackages.openstack-oslo_concurrency: init 4.4.0
-Date: Mon, 06 Sep 2021 00:54:39 +0000
-Message-ID: <136825.patch.40e68ede89bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/27] pythonPackages.openstack-oslo_config: init 8.7.1
+Date: Mon, 06 Sep 2021 00:54:40 +0000
+Message-ID: <136825.patch.32806db20f9b@nixpkgs.nixlore.dev>
 In-Reply-To: <136825@nixpkgs.nixlore.dev>
 References: <136825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/40e68ede89bb12cab9ef531ca3b9d09c972c024c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136825/commits/32806db20f9bed19997c0b59f2aae8ee45029bce
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openstack/oslo_concurrency/default.nix    | 34 +++++++++++++++++++
+ .../openstack/oslo_config/default.nix         | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/openstack/oslo_concurrency/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openstack/oslo_config/default.nix
 
-diff --git a/pkgs/development/python-modules/openstack/oslo_concurrency/default.nix b/pkgs/development/python-modules/openstack/oslo_concurrency/default.nix
+diff --git a/pkgs/development/python-modules/openstack/oslo_config/default.nix b/pkgs/development/python-modules/openstack/oslo_config/default.nix
 new file mode 100644
-index 000000000000..3b03d3aceb51
+index 000000000000..778a0deba32b
 --- /dev/null
-+++ b/pkgs/development/python-modules/openstack/oslo_concurrency/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/openstack/oslo_config/default.nix
+@@ -0,0 +1,36 @@
 +{ lib, buildPythonApplication, fetchPypi
-+, pbr, openstack-oslo_config, openstack-oslo_i18n, openstack-oslo_utils, fasteners
++, openstack-debtcollector, netaddr, stevedore, openstack-oslo_i18n, rfc3986, pyyaml, requests, importlib-metadata
 +}:
 +
 +buildPythonApplication rec {
-+  pname = "openstack-oslo_concurrency";
-+  version = "4.4.0";
++  pname = "oslo_config";
++  version = "8.7.1";
 +
 +  src = fetchPypi {
-+    pname = "oslo.concurrency";
++    pname = "oslo.config";
 +    inherit version;
-+    sha256 = "0d1d0a341ead03f4e5638c368de99baacd943011c5cceece43106885470edf69";
++    sha256 = "a0c346d778cdc8870ab945e438bea251b5f45fae05d6d99dfe4953cca2277b60";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pbr
-+    openstack-oslo_config
++    openstack-debtcollector
++    netaddr
++    stevedore
 +    openstack-oslo_i18n
-+    openstack-oslo_utils
-+    fasteners
++    rfc3986
++    pyyaml
++    requests
 +  ];
 +
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "oslo_concurrency" ];
++  pythonImportsCheck = [ "oslo_config" ];
 +
 +  meta = with lib; {
-+    description = "A library with utilities for safely running multi-thread, multi-process applications using locking mechanisms and for running external processes.";
-+    downloadPage = "https://github.com/openstack/oslo.concurrency";
-+    homepage = "https://docs.openstack.org/oslo.concurrency/latest/";
++    description = "The Oslo configuration API supports parsing command line arguments and .ini style configuration files";
++    downloadPage = "https://pypi.org/project/oslo.config/";
++    homepage = "https://github.com/openstack/oslo.config";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ superherointj ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 44ea572c41f0..d6f1b651ae9b 100644
+index d6f1b651ae9b..51dcc4828d2e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5088,6 +5088,7 @@ in {
-   openstack-os-client-config = callPackage ../development/python-modules/openstack/os-client-config { };
+@@ -5089,6 +5089,7 @@ in {
    openstack-os-service-types = callPackage ../development/python-modules/openstack/os-service-types { };
    openstack-osc-lib = callPackage ../development/python-modules/openstack/osc-lib { };
-+  openstack-oslo_concurrency = callPackage ../development/python-modules/openstack/oslo_concurrency { };
+   openstack-oslo_concurrency = callPackage ../development/python-modules/openstack/oslo_concurrency { };
++  openstack-oslo_config = callPackage ../development/python-modules/openstack/oslo_config { };
    openstack-oslo_i18n = callPackage ../development/python-modules/openstack/oslo_i18n { };
    openstack-pbr = callPackage ../development/python-modules/openstack/pbr { };
      pbr = self.openstack-pbr; # Alias added 2021-09-05
