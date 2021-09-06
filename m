@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.HTF is broken
-Date: Tue, 24 Aug 2021 22:54:59 +0000
-Message-ID: <99963.closed.1629845699@nixpkgs.nixlore.dev>
-In-Reply-To: <99963@nixpkgs.nixlore.dev>
-References: <99963@nixpkgs.nixlore.dev>
+Subject: Re: valgrind: mmap-FIXED(...) failed in UME (load_unixthread1) with error 22 (Invalid argument) errors on macOS
+Date: Mon, 06 Sep 2021 20:24:43 +0000
+Message-ID: <99900.c913841657@nixpkgs.nixlore.dev>
+In-Reply-To: <99900@nixpkgs.nixlore.dev>
+References: <99900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99963
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99900#issuecomment-913841657
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
