@@ -1,34 +1,85 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yarn2nix: handle codeload.github.com uris in IFD mode
-Date: Mon, 06 Sep 2021 18:44:38 +0000
-Message-ID: <136922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] draft: yarn2nix: handle codeload.github.com uris
+Date: Mon, 06 Sep 2021 18:44:39 +0000
+Message-ID: <136922.patch.2605661aa04a@nixpkgs.nixlore.dev>
+In-Reply-To: <136922@nixpkgs.nixlore.dev>
+References: <136922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136922/commits/2605661aa04a557d7f2d4897e0e3addf287a14de
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136922
-base-commit: e8409249d9b3cb3c6944c028203c0fd7a99eb382
+ .../tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js   | 10 +++++-----
+ .../yarn2nix-moretea/yarn2nix/lib/generateNix.js      | 11 ++++++++---
+ 2 files changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js
+index d4f160b124d7..d6b4dcf358c3 100755
+--- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js
++++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js
+@@ -53,7 +53,7 @@ if (json.type !== 'success') {
+ 
+ // Check for missing hashes in the yarn.lock and patch if necessary
+ 
+-const pkgs = R.pipe(
++let pkgs = R.pipe(
+   mapObjIndexedReturnArray((value, key) => ({
+     ...value,
+     nameWithVersion: key,
+@@ -61,10 +61,10 @@ const pkgs = R.pipe(
+   R.uniqBy(R.prop('resolved')),
+ )(json.object)
+ 
+-const fixedPkgsPromises = R.map(fixPkgAddMissingSha1, pkgs)
+-
+ ;(async () => {
+-  const fixedPkgs = await Promise.all(fixedPkgsPromises)
++  if (!options['--no-patch']) {
++    pkgs = await R.map(fixPkgAddMissingSha1, pkgs)
++  }
+ 
+   const origJson = lockfile.parse(data)
+ 
+@@ -81,7 +81,7 @@ const fixedPkgsPromises = R.map(fixPkgAddMissingSha1, pkgs)
+ 
+   if (!options['--no-nix']) {
+     // print to stdout
+-    console.log(generateNix(fixedPkgs, options['--builtin-fetchgit']))
++    console.log(generateNix(pkgs, options['--builtin-fetchgit']))
+   }
+ })().catch(error => {
+   console.error(error)
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
+index 407a602dc5a7..7f06b61a3da1 100644
+--- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
++++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
+@@ -67,7 +67,7 @@ function fetchgit(fileName, url, rev, branch, builtinFetchGit) {
+ 
+ function fetchLockedDep(builtinFetchGit) {
+   return function (pkg) {
+-    const { nameWithVersion, resolved } = pkg
++    let { nameWithVersion, resolved } = pkg
+ 
+     if (!resolved) {
+       console.error(
+@@ -76,9 +76,14 @@ function fetchLockedDep(builtinFetchGit) {
+       return ''
+     }
+ 
+-    const [url, sha1OrRev] = resolved.split('#')
++    const fileName = urlToName(resolved.split('#')[0])
++
++    if (resolved.startsWith('https://codeload.github.com/')) {
++      let s = resolved.split('/')
++      resolved = `git+https://github.com/${s[3]}/${s[4]}.git#${s[6]}`
++    }
+ 
+-    const fileName = urlToName(url)
++    const [url, sha1OrRev] = resolved.split('#')
+ 
+     if (url.startsWith('git+') || url.startsWith("git:")) {
+       const rev = sha1OrRev
