@@ -1,10 +1,12 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] himalaya-vim: fix broken build
-Date: Mon, 06 Sep 2021 09:26:15 +0000
-Message-ID: <136872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] himalaya-vim: fix broken build
+Date: Mon, 06 Sep 2021 09:26:16 +0000
+Message-ID: <136872.patch.99e969ab1502@nixpkgs.nixlore.dev>
+In-Reply-To: <136872@nixpkgs.nixlore.dev>
+References: <136872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136872/commits/99e969ab15023d5a9565c8b6acd5575520d48abd
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,26 +15,55 @@ Content-Transfer-Encoding: 8bit
 I think something about the build for Vim plugins has changed that made
 this build break. Moving the fixup step up to configure made it build
 again on my local machine.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136872
-base-commit: c8cd39a4ca025236efb7fe4011cfd88a2081578e
+ pkgs/misc/vim-plugins/overrides.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 22adcb743166..f52d708359fb 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -51,7 +51,7 @@
+ , CoreFoundation
+ , CoreServices
+ 
+-# nvim-treesitter dependencies
++  # nvim-treesitter dependencies
+ , tree-sitter
+ 
+   # sved dependencies
+@@ -66,7 +66,7 @@
+ , openssl
+ , pkg-config
+ 
+-# vim-go dependencies
++  # vim-go dependencies
+ , asmfmt
+ , delve
+ , errcheck
+@@ -86,7 +86,7 @@
+ , iferr
+ , impl
+ , reftools
+-# must be lua51Packages
++  # must be lua51Packages
+ , luaPackages
+ }:
+ 
+@@ -311,13 +311,9 @@ self: super: {
+     pname = "himalaya-vim";
+     inherit (himalaya) src version;
+     dependencies = with self; [ himalaya ];
+-    patchPhase = ''
+-      rm -rf !"vim/"
+-      cp -vaR vim/. .
+-      rm -rf vim/
+-    '';
+-    preFixup = ''
+-      substituteInPlace $out/share/vim-plugins/himalaya-vim/plugin/himalaya.vim \
++    configurePhase = ''
++      cd vim
++      substituteInPlace plugin/himalaya.vim \
+         --replace 'if !executable("himalaya")' 'if v:false'
+     '';
+     postFixup = ''
