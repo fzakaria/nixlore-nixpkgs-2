@@ -1,220 +1,29 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] atkmm, cairomm, glibmm, pangomm: bump and rename
-Date: Mon, 06 Sep 2021 15:53:36 +0000
-Message-ID: <136893.c913741382@nixpkgs.nixlore.dev>
-In-Reply-To: <136893@nixpkgs.nixlore.dev>
-References: <136893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcp9020cdw{lpr,-cupswrapper}: init at 1.1.2
+Date: Mon, 06 Sep 2021 15:55:32 +0000
+Message-ID: <136897.rc702989377@nixpkgs.nixlore.dev>
+In-Reply-To: <136897.patch.bc4d8649d9de@nixpkgs.nixlore.dev>
+References: <136897@nixpkgs.nixlore.dev> <136897.patch.bc4d8649d9de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136893#issuecomment-913741382
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136897#discussion_r702989377
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/cups/drivers/brother/dcp9020cdw/default.nix b/pkgs/misc/cups/drivers/brother/dcp9020cdw/default.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +    platforms = platforms.linux;
+> +    downloadPage = "https://support.brother.com/g/b/downloadlist.aspx?c=gb&lang=en&prod=${model}_eu&os=128";
+> +    maintainers = [ ];
+> +  };
+> +};
+> +
+> +cupswrapper = stdenv.mkDerivation {
+> +  pname = "brother-${model}-cups";
 
-  5 packages marked as broken and skipped:
-
-- gnome.gnome-documents
-- jucipp
-- synfigstudio
-- webbrowser
-- xfce.xfce4-hardware-monitor-plugin
-
-  155 packages failed to build:
-
-- adapta-gtk-theme
-- adriconf
-- ahoviewer
-- aj-snapshot
-- arc-theme
-- ardour_5
-- arx-libertatis
-- asciidocFull (asciidoc-full)
-- asciidoc-full-with-plugins
-- astroid
-- audiality2
-- bibata-cursors
-- bibata-cursors-translucent
-- bibata-extra-cursors
-- blueberry
-- bombono
-- btrbk
-- capitaine-cursors
-- carla
-- cherrytree
-- chrome-gnome-shell
-- cinnamon.cinnamon-screensaver
-- cinnamon.iso-flags-png-320x420
-- cinnamon.iso-flags-svg
-- clevis
-- collectd
-- collectd-data
-- dablin
-- dblatexFull
-- disorderfs
-- easyeffects (pulseeffects-pw)
-- emojione
-- faust2jack
-- faust2jaqt
-- faustPhysicalModeling
-- faustStk
-- ffado (ffadoFull)
-- fim
-- flowblade
-- gImageReader
-- giada
-- gigedit
-- glom
-- gnome.gnome-session
-- gnome.gnome-shell
-- gnome.gnome-system-monitor
-- gnome.gnome-terminal
-- gnome.gnome-tweak-tool
-- gnome.gtkmm
-- gnome.gtksourceviewmm
-- gnome.nemiver
-- gnome.orca
-- gnome.pomodoro
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- gobby (gobby5)
-- goocanvasmm2
-- gparted
-- gsmartcontrol
-- gtkmm4
-- gtksourceviewmm4
-- gtkspellmm
-- guitarix
-- horizon-eda
-- inkscape
-- inkscape-extensions.applytransforms
-- inkscape-with-extensions
-- iso-flags
-- jack1
-- jack2 (jack2Full)
-- jackmix_jack1
-- jstest-gtk
-- kakounePlugins.rep
-- koboredux
-- koboredux-free
-- kotatogram-desktop
-- libgdamm
-- littlegptracker
-- lsp-plugins
-- ltc-tools
-- luksmeta
-- luppp
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.ConstantDetuneChorus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.VoiceOfFaust
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- mapmap
-- mate.mate-system-monitor
-- mate.mate-utils
-- mlt
-- mojave-gtk-theme
-- mooSpace
-- nextcloud-client
-- numix-cursor-theme
-- numix-solarized-gtk-theme
-- nwg-launchers
-- obs-studio-plugins.obs-gstreamer
-- octavePackages.audio
-- open-vm-tools
-- pantheon.elementary-session-settings
-- paprefs
-- pavucontrol
-- pcb2gcode
-- pdfchain
-- pdfslicer
-- performous
-- phosh
-- photoflow
-- plata-theme
-- pop-gtk-theme
-- pulseeffects-legacy
-- pulseview
-- purple-mm-sms
-- python38Packages.diagrams
-- python38Packages.graph-tool
-- python38Packages.inkex
-- python38Packages.mlt
-- python39Packages.diagrams
-- python39Packages.graph-tool
-- python39Packages.inkex
-- python39Packages.mlt
-- radiotray-ng
-- rawtherapee
-- shotcut
-- solvespace
-- sonic-pi
-- soundtracker
-- spring
-- springLobby
-- subtitleeditor
-- tambura
-- tang
-- tdesktop
-- tetraproc
-- tuxguitar
-- udiskie
-- utsushi
-- vimix-gtk-themes
-- waybar
-- wayfire
-- wayfireApplications-unwrapped.wayfirePlugins.wf-shell
-- wayfireApplications-unwrapped.wcm
-- wcm
-- webcamoid
-- whatsapp-for-linux
-- whitesur-gtk-theme
-- workrave
-- wpa_supplicant_gui
-
-  36 packages built:
-
-- ams-lv2
-- ardour
-- artyFX
-- atkmm
-- atkmm_2_36
-- cairomm
-- eq10q
-- fme
-- fmsynth
-- ganv
-- glibmm
-- gnome2.gtkmm
-- gnome2.libglademm
-- gnome2.libgnomecanvasmm
-- gnome2.pangomm_1_4
-- gst_all_1.gstreamermm
-- infamousPlugins
-- ingen
-- k3d
-- libsigrok
-- libsigrok_0_3
-- libxmlxx
-- libxmlxx3
-- lightspark
-- lv2-cpp-tools
-- lvtk
-- lxpanel
-- nitrogen
-- pangomm_2_48
-- patchage
-- rhvoice
-- seq24
-- sigrok-cli
-- sorcer
-- timekeeper
-- vocproc
+```suggestion
+  pname = "${model}-cupswrapper";
+```
