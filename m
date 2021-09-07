@@ -1,34 +1,42 @@
-From: "jacobfoard" <jacobfoard@users.noreply.github.com>
+From: "Jacob Foard" <jacobfoard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golangci-lint: 1.42.0 -> 1.42.1
-Date: Tue, 07 Sep 2021 18:10:21 +0000
-Message-ID: <137010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golangci-lint: 1.42.0 -> 1.42.1
+Date: Tue, 07 Sep 2021 18:10:22 +0000
+Message-ID: <137010.patch.ec4c589e8da9@nixpkgs.nixlore.dev>
+In-Reply-To: <137010@nixpkgs.nixlore.dev>
+References: <137010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137010/commits/ec4c589e8da964edbdbba5f9942c549227d10665
 X-GitHub-Login: jacobfoard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137010
-base-commit: 82d19cb068d7213c8beaa96220f1d81d57a28381
+ pkgs/development/tools/golangci-lint/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
+index 3512c1bf087c..2c37a5281b73 100644
+--- a/pkgs/development/tools/golangci-lint/default.nix
++++ b/pkgs/development/tools/golangci-lint/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "golangci-lint";
+-  version = "1.42.0";
++  version = "1.42.1";
+ 
+   src = fetchFromGitHub {
+     owner = "golangci";
+     repo = "golangci-lint";
+     rev = "v${version}";
+-    sha256 = "sha256-xwJZfWDtA/6HkYZmGyhL/44xU8qLmJ2kk3Uqft0yivE=";
++    sha256 = "sha256-lhpljK4odn+j+Cb3sp1/cMnBRrLNhWxVoRIO2PDqMHo=";
+   };
+ 
+-  vendorSha256 = "sha256-lOVGyxQcWG99hO+Eff2cNA5gW4DhsDrBY5Ejj0s4v4Q=";
++  vendorSha256 = "sha256-Z4lNGWLKagKHbVOy6MiKyuSlXwUCYlkvnvk5zS4vl1A=";
+ 
+   doCheck = false;
+ 
