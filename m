@@ -1,22 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Alexey-T" <Alexey-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa doesn't cross-compile anymore
-Date: Tue, 07 Sep 2021 11:57:35 +0000
-Message-ID: <136926.c914240913@nixpkgs.nixlore.dev>
-In-Reply-To: <136926@nixpkgs.nixlore.dev>
-References: <136926@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatext:_1.142.0_=E2=86=92_1.143.0?=
+Date: Tue, 07 Sep 2021 12:10:52 +0000
+Message-ID: <136912.c914250693@nixpkgs.nixlore.dev>
+In-Reply-To: <136912@nixpkgs.nixlore.dev>
+References: <136912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136926#issuecomment-914240913
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136912#issuecomment-914250693
+X-GitHub-Login: Alexey-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried on current master (2e30d4c721) but llvm wouldn't build already:
-```
-/nix/store/v8imx1nvyz0hgvx9cbcmh6gp4ngw3ffj-binutils-2.35.1/bin/ld: /nix/store/ysi7nyk16g05mzghpp0c5f9iwknf8mw
-n-ncurses-6.2-aarch64-unknown-linux-gnu/lib/libtinfo.so: error adding symbols: file in wrong format
-collect2: error: ld returned 1 exit status
+> I get
+> 
+> ```
+> [FORMS.PP] ExceptionOccurred 
+>   Sender=EAccessViolation
+>   Exception=Access violation
+>   Stack trace:
+>   $00000000006329A3
+>   $00000000006117F9
+>   $0000000000796CAD
 
-builder for '/nix/store/ahy0bpa060gyy97wzl1kmlrxk1nd6dwg-llvm-aarch64-unknown-linux-gnu-12.0.1.drv' failed
-```
+You can help (a little) if you compile the Cud __with debug information On__ (IDE dialog "Project options"). Then on crash you will see more detailed  crash log.  Show it to us. @Mic92 
+
+![ddd](https://user-images.githubusercontent.com/4154978/132342452-fdc196a0-c0d4-4a11-98cf-f1bfb425f4ac.png)
