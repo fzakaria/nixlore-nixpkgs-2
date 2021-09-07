@@ -1,15 +1,22 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libspng: init at 0.7.0-rc3
-Date: Tue, 07 Sep 2021 16:15:49 +0000
-Message-ID: <136274.c914442427@nixpkgs.nixlore.dev>
-In-Reply-To: <136274@nixpkgs.nixlore.dev>
-References: <136274@nixpkgs.nixlore.dev>
+Subject: Re: awscli2 build fails on nixpkgs-unstable on Darwin
+Date: Tue, 07 Sep 2021 17:17:38 +0000
+Message-ID: <136214.c914483506@nixpkgs.nixlore.dev>
+In-Reply-To: <136214@nixpkgs.nixlore.dev>
+References: <136214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136274#issuecomment-914442427
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136214#issuecomment-914483506
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked and formatted the changes from @DavHau
+Alright, got it passing on my machine with two tweaks:
+
+1. Set `num_threads` to 1 (disable multithreading) in `awscrt`: https://github.com/awslabs/aws-crt-python/blob/df54d9529a2b645efaab865b02ee4c6b9faddd71/awscrt/io.py#L68
+2. In `awscli2` `checkPhase`:
+   ```
+   export TMPDIR="/tmp"
+   export HOME="$TMPDIR"
+   ```
