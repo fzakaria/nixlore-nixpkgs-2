@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm_12: fix cross-compilation
-Date: Tue, 07 Sep 2021 15:33:19 +0000
-Message-ID: <136923.c914410788@nixpkgs.nixlore.dev>
-In-Reply-To: <136923@nixpkgs.nixlore.dev>
-References: <136923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/nixos: convert top-level release notes file to CommonMark
+Date: Tue, 07 Sep 2021 15:38:54 +0000
+Message-ID: <136985.c914415094@nixpkgs.nixlore.dev>
+In-Reply-To: <136985@nixpkgs.nixlore.dev>
+References: <136985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136923#issuecomment-914410788
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136985#issuecomment-914415094
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably not good either: https://github.com/NixOS/nixpkgs/issues/136926#issuecomment-914373157
+Replaced by https://github.com/NixOS/nixpkgs/pull/136987/
