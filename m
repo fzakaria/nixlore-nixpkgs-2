@@ -1,30 +1,34 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.RclusTool: add to packges requiring X
-Date: Tue, 07 Sep 2021 06:36:54 +0000
-Message-ID: <136964.patch.006c32f161d2@nixpkgs.nixlore.dev>
-In-Reply-To: <136964@nixpkgs.nixlore.dev>
-References: <136964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 5.14.1-zen1 -> 5.14.1-zen2
+Date: Tue, 07 Sep 2021 06:42:22 +0000
+Message-ID: <136965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136964/commits/006c32f161d23af58a730643c7bd1d6b09348045
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136965
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 40ffae5e80fd..0536f9d108c0 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -575,6 +575,7 @@ let
-     "RandomFields"
-     "rareNMtests"
-     "rAverage"
-+    "RclusTool"
-     "Rcmdr"
-     "RcmdrPlugin_coin"
-     "RcmdrPlugin_depthTools"
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136965
+base-commit: 238d2f84ae71eafa1807662744ec115ca0466096
