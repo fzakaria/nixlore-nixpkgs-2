@@ -1,19 +1,17 @@
-From: "mikepurvis" <mikepurvis@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boost171: remove
-Date: Tue, 07 Sep 2021 17:14:50 +0000
-Message-ID: <134930.c914481656@nixpkgs.nixlore.dev>
+Date: Tue, 07 Sep 2021 18:25:39 +0000
+Message-ID: <134930.c914525439@nixpkgs.nixlore.dev>
 In-Reply-To: <134930@nixpkgs.nixlore.dev>
 References: <134930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134930#issuecomment-914481656
-X-GitHub-Login: mikepurvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134930#issuecomment-914525439
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm bummed about this change since boost 1.71 is the version in Ubuntu Focal, so it's a handy benchmark for stuff known to be source-compatible with that:
+> since boost 1.71 is the version in Ubuntu Focal
 
-https://packages.ubuntu.com/focal/libboost-dev
-
-I'm expecting 1.72 will be a fine replacement.
+The software versions in Ubuntu 20.04 hardly match those of the ones in nixpkgs. Do you have a particular example of a package that is only source compatible up to boost 1.71 ?
