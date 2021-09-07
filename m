@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages: top-level: {} -> { }
-Date: Tue, 07 Sep 2021 04:35:03 +0000
-Message-ID: <115373.c913983495@nixpkgs.nixlore.dev>
-In-Reply-To: <115373@nixpkgs.nixlore.dev>
-References: <115373@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container start fails if tha container was built with flakes
+Date: Tue, 07 Sep 2021 10:18:15 +0000
+Message-ID: <115257.c914181907@nixpkgs.nixlore.dev>
+In-Reply-To: <115257@nixpkgs.nixlore.dev>
+References: <115257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115373#issuecomment-913983495
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115257#issuecomment-914181907
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Ok, not it seems to work
