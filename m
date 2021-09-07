@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa doesn't cross-compile anymore
-Date: Tue, 07 Sep 2021 15:45:13 +0000
-Message-ID: <136926.c914419870@nixpkgs.nixlore.dev>
-In-Reply-To: <136926@nixpkgs.nixlore.dev>
-References: <136926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/md-to-db.sh: handle Docbook inclues in CommonMark
+Date: Tue, 07 Sep 2021 15:46:46 +0000
+Message-ID: <136987.c914421012@nixpkgs.nixlore.dev>
+In-Reply-To: <136987@nixpkgs.nixlore.dev>
+References: <136987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136926#issuecomment-914419870
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136987#issuecomment-914421012
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-llvm-config-native is an x86_64 executable though, I think that one should be used. And this worked with an older version of mesa, so I still think it's something that changed on mesa's side, not llvm's side. I'l try with the older mesa version to see if that builds with llvm_12 (with the patch I made to llvm).
+The build result (and the rendered content) this time looks good (https://github.com/bobby285271/nixpkgs/commit/450886eac02f42f12b42058a82d4fc8dc3e10e08), thanks for your work!
