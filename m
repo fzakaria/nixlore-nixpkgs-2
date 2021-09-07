@@ -1,34 +1,19 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] github-runner: adapt to latest lttng-ust
-Date: Tue, 07 Sep 2021 14:20:24 +0000
-Message-ID: <136988.patch.1614fc6eb63d@nixpkgs.nixlore.dev>
-In-Reply-To: <136988@nixpkgs.nixlore.dev>
-References: <136988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/md-to-db.sh: handle Docbook inclues in CommonMark
+Date: Tue, 07 Sep 2021 14:20:38 +0000
+Message-ID: <136987.c914347951@nixpkgs.nixlore.dev>
+In-Reply-To: <136987@nixpkgs.nixlore.dev>
+References: <136987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136988/commits/1614fc6eb63d012b704cbb34b9c53c823d51c32c
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136987#issuecomment-914347951
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref: ab2501bd171f2c930ebd3f3bf6b6a1a228477a08
----
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 3cfd7d6015a0..b7da1970da2b 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -237,6 +237,10 @@ stdenv.mkDerivation rec {
-   # Stripping breaks the binaries
-   dontStrip = true;
- 
-+  preFixup = ''
-+    patchelf --replace-needed liblttng-ust.so.0 liblttng-ust.so $out/lib/libcoreclrtraceptprovider.so
-+  '';
-+
-   postFixup = ''
-     fix_rpath() {
-       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/lib/$1
+I tested converting `nixos/doc/manual/configuration/profiles.xml` and this is the result https://github.com/bobby285271/nixpkgs/commit/4c38d74dad1ccf8def5aaace413a683f7a901f51, I got something like:
+```
+&lt;xi:include href=<quote>all-hardware.section.xml</quote> /&gt;
+```
+The manual builds without errors, but the rendered content is a mess. Not sure if I am doing something wrong.
