@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Staging next
-Date: Tue, 07 Sep 2021 15:00:10 +0000
-Message-ID: <135477.c914380226@nixpkgs.nixlore.dev>
+Date: Tue, 07 Sep 2021 15:02:46 +0000
+Message-ID: <135477.c914385497@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477#issuecomment-914380226
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477#issuecomment-914385497
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/blob/v1.41.1/synapse/python_dependencies.py#L52
-
-Then this should be taken to the upstream. <s>Also I'm pretty sure matrix-synapse built on python-unstable.</s> Nope, didn't.
-
-Synapse should be fixed with an override IMO.
+Okay, can we revert frozendict to 1.2 until upstream has fixed the issue? Or does something else need frozendict 2.x?
