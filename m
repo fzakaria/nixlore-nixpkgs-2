@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.9684 -> 9.0.9792
-Date: Tue, 07 Sep 2021 22:05:08 +0000
-Message-ID: <137018.merged.1631052308@nixpkgs.nixlore.dev>
-In-Reply-To: <137018@nixpkgs.nixlore.dev>
-References: <137018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pyfma: 0.1.4 -> 0.1.6
+Date: Tue, 07 Sep 2021 22:05:20 +0000
+Message-ID: <136981.r748467806@nixpkgs.nixlore.dev>
+In-Reply-To: <136981@nixpkgs.nixlore.dev>
+References: <136981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137018
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136981#pullrequestreview-748467806
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 547a70efe0fcbfaac954e4a7c1760e6f7bb1ffa3.
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64 .
+
+Though this does make me realize that `dufte`'s tests currently hang on macos, so should perhaps fix that...
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
