@@ -1,17 +1,35 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lispPackages: add varjo
-Date: Tue, 07 Sep 2021 05:37:48 +0000
-Message-ID: <136927.c914004654@nixpkgs.nixlore.dev>
-In-Reply-To: <136927@nixpkgs.nixlore.dev>
-References: <136927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taoup: init at 1.1.14
+Date: Tue, 07 Sep 2021 05:41:20 +0000
+Message-ID: <136751.rc703190846@nixpkgs.nixlore.dev>
+In-Reply-To: <136751.rc703081485@nixpkgs.nixlore.dev>
+References: <136751@nixpkgs.nixlore.dev> <136751.rc703081485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136927#issuecomment-914004654
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136751#discussion_r703190846
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now that you have included a new package, its future upgrades are handled automatically (using something like ./update-lisp-packages.sh) or they need manual intervention?
+> diff --git a/pkgs/tools/misc/taoup/default.nix b/pkgs/tools/misc/taoup/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +        cp taoup-fortune $out/bin
+> +        chmod +x $out/bin/taoup-fortune
+> +  '';
+> +
+> +  meta = {
+> +    description = "The Tao of Unix Programming (Ruby-powered ANSI colored fortunes)";
+> +    homepage = "https://github.com/globalcitizen/taoup";
+> +    license = lib.licenses.gpl3;
 
-They are handled automatically. All I did was add a new line with "varjo" to `quicklisp-to-nix-systems.txt` and rerun the update script as described in the README in that folder.
+Let me recheck - there's no "or later" provision in https://github.com/globalcitizen/taoup/blob/master/LICENSE so this might actually be
+
+```suggestion
+    license = lib.licenses.gpl3Only;
+```
+
+instead.
+
+(https://github.com/globalcitizen/taoup/blob/master/taoup itself doesn't have the recommended notice from the end of the LICENSE file - probably worth an issue to upstream.)
