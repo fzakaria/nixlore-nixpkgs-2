@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mold: 0.9.2 -> 0.9.3, apply patch: "Intercept all invocations of ld, ld.gold or ld.lld"
-Date: Mon, 06 Sep 2021 14:51:33 +0000
-Message-ID: <131830.c913705624@nixpkgs.nixlore.dev>
-In-Reply-To: <131830@nixpkgs.nixlore.dev>
-References: <131830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Various crystal improvements
+Date: Tue, 07 Sep 2021 19:25:54 +0000
+Message-ID: <131808.c914567332@nixpkgs.nixlore.dev>
+In-Reply-To: <131808@nixpkgs.nixlore.dev>
+References: <131808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131830#issuecomment-913705624
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131808#issuecomment-914567332
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it, thanks for chiming in. In the next PR the platforms attribute should be adjusted accordingly then.
+ opinions on removing old crystal versions?
