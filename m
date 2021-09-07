@@ -1,40 +1,44 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xserver: fix extraLayouts with displayManager.sx.enable
-Date: Tue, 07 Sep 2021 23:10:32 +0000
-Message-ID: <137039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xserver: fix extraLayouts with displayManager.sx.enable
+Date: Tue, 07 Sep 2021 23:10:33 +0000
+Message-ID: <137039.patch.9c82ab55b1ae@nixpkgs.nixlore.dev>
+In-Reply-To: <137039@nixpkgs.nixlore.dev>
+References: <137039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137039/commits/9c82ab55b1ae40c162aaf7d91c9314f66ad4e075
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-currently setting `services.xserver.extraLayouts` and `services.xserver.displayManager.sx.enable` will create a conflict on `services.xserver.exportConfiguration`
-
-also adds me as a maintainer for `services.xserver.displayManager.sx` since i forgot it in #133438
-
-This pull request is equivalent to https://github.com/NixOS/nixpkgs/commit/e57c0f3bf9625d0cf6f4b0c3cf65aa086d3f8a50 but for `sx` instead of `startx` because I didn't notice it in #133438
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137039
-base-commit: 6e4c36b3f7ec1400bd92ef42567b687f20f3c3c4
+ nixos/modules/services/x11/display-managers/sx.nix | 2 ++
+ nixos/modules/services/x11/extra-layouts.nix       | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/sx.nix b/nixos/modules/services/x11/display-managers/sx.nix
+index 132531c0ddc0..73d27390a580 100644
+--- a/nixos/modules/services/x11/display-managers/sx.nix
++++ b/nixos/modules/services/x11/display-managers/sx.nix
+@@ -34,4 +34,6 @@ in {
+     };
+     systemd.services.display-manager.enable = false;
+   };
++
++  meta.maintainers = with maintainers; [ figsoda ];
+ }
+diff --git a/nixos/modules/services/x11/extra-layouts.nix b/nixos/modules/services/x11/extra-layouts.nix
+index f48216ff446f..0e2edc6a5309 100644
+--- a/nixos/modules/services/x11/extra-layouts.nix
++++ b/nixos/modules/services/x11/extra-layouts.nix
+@@ -166,7 +166,8 @@ in
+ 
+     services.xserver = {
+       xkbDir = "${pkgs.xkb_patched}/etc/X11/xkb";
+-      exportConfiguration = config.services.xserver.displayManager.startx.enable;
++      exportConfiguration = config.services.xserver.displayManager.startx.enable
++        || config.services.xserver.displayManager.sx.enable;
+     };
+ 
+   };
