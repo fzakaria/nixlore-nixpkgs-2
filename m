@@ -1,27 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssl3: init at 3.0.0
-Date: Tue, 07 Sep 2021 22:56:21 +0000
-Message-ID: <137004.rc703906542@nixpkgs.nixlore.dev>
-In-Reply-To: <137004.rc703875311@nixpkgs.nixlore.dev>
-References: <137004@nixpkgs.nixlore.dev> <137004.rc703875311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-irc 0.26.1 -> 0.30.0
+Date: Tue, 07 Sep 2021 22:56:30 +0000
+Message-ID: <137035.c914678732@nixpkgs.nixlore.dev>
+In-Reply-To: <137035@nixpkgs.nixlore.dev>
+References: <137035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137004#discussion_r703906542
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137035#issuecomment-914678732
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -205,4 +205,16 @@ in {
-> [...]
-> +  openssl_3_0 = common {
-> +    version = "3.0.0";
-> +    sha256 = "sha256-We7fy0bCUhTJvTftYHgpe03wHQEiZ/6enu4x9hvHBTY=";
-> +    patches = [
-> +      ./3.0/nix-ssl-cert-file.patch
-> +      (if stdenv.hostPlatform.isDarwin
-> +       then ./1.1/use-etc-ssl-certs-darwin.patch
-> +       else ./1.1/use-etc-ssl-certs.patch)
+> ```diff
+> nixos/tests/matrix-appservice-irc.nix
+> ```
+Thanks. I overlooked the test.
+After fixing the import, still erroring out with:
+```
+client # Traceback (most recent call last):
+client #   File "/run/current-system/sw/bin/do_test", line 7, in <module>
+client #     matrix.register_with_password(username="alice", password="foobar")
+client #   File "/nix/store/630jdrv3dxh67gvzd3ca9xmc2cn7an4w-python3-3.9.6-env/lib/python3.9/site-packages/matrix_client/client.py", line 203, in register_with_password
+client #     response = self.api.register(
+client #   File "/nix/store/630jdrv3dxh67gvzd3ca9xmc2cn7an4w-python3-3.9.6-env/lib/python3.9/site-packages/matrix_client/api.py", line 160, in register
+client #     return self._send(
+client #   File "/nix/store/630jdrv3dxh67gvzd3ca9xmc2cn7an4w-python3-3.9.6-env/lib/python3.9/site-packages/matrix_client/api.py", line 748, in _send
+client #     raise MatrixRequestError(
+client # matrix_client.errors.MatrixRequestError: 400: {"errcode":"M_UNKNOWN","error":"An access token should not be provided on requests to /register (except if type is m.login.application_service)"}
+```
+For me it looks like a bug in the matrix_client python package.
+Our code is very simple and we do definitely not pass any access token:
+```python
+import socket
+from matrix_client.client import MatrixClient
+from time import sleep
 
-Or we move them up one directory.
+matrix = MatrixClient("${homeserverUrl}")
+matrix.register_with_password(username="alice", password="foobar")  // <-- it fails here
+...
+```
