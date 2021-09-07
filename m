@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: add experimental support
-Date: Tue, 07 Sep 2021 15:47:33 +0000
-Message-ID: <136980.c914421605@nixpkgs.nixlore.dev>
-In-Reply-To: <136980@nixpkgs.nixlore.dev>
-References: <136980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: pin electron 13
+Date: Tue, 07 Sep 2021 15:50:13 +0000
+Message-ID: <136995.c914423473@nixpkgs.nixlore.dev>
+In-Reply-To: <136995@nixpkgs.nixlore.dev>
+References: <136995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136980#issuecomment-914421605
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136995#issuecomment-914423473
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What exactly does this enable? / Do you have a specific use case that needs this?
+@prusnak done. thanks.
