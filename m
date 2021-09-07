@@ -1,16 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.xserver.displayManager.startx.enable = true; does not work on i686 linux
-Date: Tue, 07 Sep 2021 02:37:10 +0000
-Message-ID: <136140.c913947143@nixpkgs.nixlore.dev>
-In-Reply-To: <136140@nixpkgs.nixlore.dev>
-References: <136140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
+Date: Tue, 07 Sep 2021 07:30:23 +0000
+Message-ID: <136101.c914062002@nixpkgs.nixlore.dev>
+In-Reply-To: <136101@nixpkgs.nixlore.dev>
+References: <136101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136140#issuecomment-913947143
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#issuecomment-914062002
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried without hardening such as apparmor
-And please send a minimal reproducible config
+Can confirm unsetting those variables work.
+
+not sure if it makes it run on XWayland, though.
