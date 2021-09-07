@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obsidian: blank window
-Date: Tue, 07 Sep 2021 15:33:01 +0000
-Message-ID: <136992.c914410560@nixpkgs.nixlore.dev>
-In-Reply-To: <136992@nixpkgs.nixlore.dev>
-References: <136992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm_12: fix cross-compilation
+Date: Tue, 07 Sep 2021 15:33:19 +0000
+Message-ID: <136923.c914410788@nixpkgs.nixlore.dev>
+In-Reply-To: <136923@nixpkgs.nixlore.dev>
+References: <136923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136992#issuecomment-914410560
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136923#issuecomment-914410788
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak `electron_13` works. PR sent.
+This is probably not good either: https://github.com/NixOS/nixpkgs/issues/136926#issuecomment-914373157
