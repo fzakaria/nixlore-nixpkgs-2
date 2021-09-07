@@ -1,36 +1,19 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgcrypt: 1.9.3 -> 1.9.4
-Date: Tue, 07 Sep 2021 20:08:28 +0000
-Message-ID: <137025.patch.e75b181a6a73@nixpkgs.nixlore.dev>
-In-Reply-To: <137025@nixpkgs.nixlore.dev>
-References: <137025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/snapper: change timer wantedBy to timers.target & add snapshotOnBoot
+Date: Tue, 07 Sep 2021 20:12:33 +0000
+Message-ID: <136925.rc703798517@nixpkgs.nixlore.dev>
+In-Reply-To: <136925.patch.7001a46766ee@nixpkgs.nixlore.dev>
+References: <136925@nixpkgs.nixlore.dev> <136925.patch.7001a46766ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137025/commits/e75b181a6a732e942f7ce66901e1fb806dde0204
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136925#discussion_r703798517
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgcrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+> @@ -142,7 +150,7 @@ in
+>      systemd.timers.snapper-timeline = {
 
-diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
-index 506b1a5b25fb..6b0f4aad4449 100644
---- a/pkgs/development/libraries/libgcrypt/default.nix
-+++ b/pkgs/development/libraries/libgcrypt/default.nix
-@@ -4,11 +4,11 @@ assert enableCapabilities -> stdenv.isLinux;
- 
- stdenv.mkDerivation rec {
-   pname = "libgcrypt";
--  version = "1.9.3";
-+  version = "1.9.4";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/libgcrypt/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-l+vk+U4vfjW3UhlM4VoPPGYyTg/2ryZlm7+1/y7DKP0=";
-+    sha256 = "1xxabjv45zlxyryiwhmbfblsx41kl267wsb78bny6m14ly1rr17a";
-   };
- 
-   outputs = [ "out" "dev" "info" ];
+I think we can remove `systemd.timers.snapper-timeline` and instead add `startAt` to `systemd.services.snapper-timeline`.
