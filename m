@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ospd: init at 21.4.3
-Date: Tue, 07 Sep 2021 21:58:54 +0000
-Message-ID: <137034.c914655364@nixpkgs.nixlore.dev>
-In-Reply-To: <137034@nixpkgs.nixlore.dev>
-References: <137034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.python-nomad: 1.3.0 -> 1.4.1
+Date: Tue, 07 Sep 2021 22:00:23 +0000
+Message-ID: <137006.r748465032@nixpkgs.nixlore.dev>
+In-Reply-To: <137006@nixpkgs.nixlore.dev>
+References: <137006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137034#issuecomment-914655364
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137006#pullrequestreview-748465032
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137034` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
-- python38Packages.ospd
-- python39Packages.ospd
+Reviewed-by: risicle <risicle@users.noreply.github.com>
