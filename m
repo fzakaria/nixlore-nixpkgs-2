@@ -1,21 +1,61 @@
-From: "cherusk" <cherusk@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: option boot.loader.grub.memtest86.enable not taking effect for iso image builds
-Date: Tue, 07 Sep 2021 08:12:58 +0000
-Message-ID: <136891.c914090004@nixpkgs.nixlore.dev>
-In-Reply-To: <136891@nixpkgs.nixlore.dev>
-References: <136891@nixpkgs.nixlore.dev>
+Subject: picom fails to start
+Date: Tue, 07 Sep 2021 08:26:11 +0000
+Message-ID: <136969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136891#issuecomment-914090004
-X-GitHub-Login: cherusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136969
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr
-yes, that's also what they do in memtest.nix, as mentioned above:
-https://github.com/NixOS/nixpkgs/blob/863e6e8820ac213ab1baf14d7cb408d599bd359f/nixos/modules/system/boot/loader/grub/memtest.nix#L25
+### Describe the bug
 
-`nixpkgs.config.allowUnfree = true;` is a must for passmark memtest to work there.
+Picom crashes on start.
 
-`nixpkgs.config.allowUnfree` could be well used as discriminator in iso-image.nix as well.
+
+### Steps To Reproduce
+
+```
+$ picom
+[ 07/09/21 11:23:35.398 glx_has_extension ERROR ] Failed get GLX extension list.
+[ 07/09/21 11:23:35.400 glx_has_extension ERROR ] Failed get GLX extension list.
+[ 07/09/21 11:23:35.401 glx_has_extension ERROR ] Failed get GLX extension list.
+[ 07/09/21 11:23:35.403 glx_has_extension ERROR ] Failed get GLX extension list.
+[ 07/09/21 11:23:35.405 glx_has_extension ERROR ] Failed get GLX extension list.
+[ 07/09/21 11:23:35.406 glx_has_extension ERROR ] Failed get GLX extension list.
+[ 07/09/21 11:23:35.408 glx_has_extension ERROR ] Failed get GLX extension list.
+[ 07/09/21 11:23:35.410 glx_has_extension ERROR ] Failed get GLX extension list.
+[ 07/09/21 11:23:35.412 glx_init ERROR ] Root visual is not a GL visual.
+[ 07/09/21 11:23:35.412 session_init FATAL ERROR ] Failed to initialize the backend
+```
+
+### Expected behavior
+
+Picom is expected to start without crashing.
+
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.60, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - nixpkgs: `/etc/nixpkgs`
+
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: picom
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/136969
