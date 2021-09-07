@@ -1,41 +1,15 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.h2o: disable JAR fetching while in nix build
-Date: Tue, 07 Sep 2021 04:55:00 +0000
-Message-ID: <136959.patch.e26f35b8cedb@nixpkgs.nixlore.dev>
-In-Reply-To: <136959@nixpkgs.nixlore.dev>
-References: <136959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bibletime: 3.0.1 -> 3.0.2
+Date: Tue, 07 Sep 2021 04:55:24 +0000
+Message-ID: <136829.merged.1630990524@nixpkgs.nixlore.dev>
+In-Reply-To: <136829@nixpkgs.nixlore.dev>
+References: <136829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136959/commits/e26f35b8cedbf072ef5003c8b3a9d9e2cda487ec
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136829
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index d1309024613e..6bd4ada845fd 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1065,6 +1065,18 @@ let
-       }) ];
-     });
- 
-+    h2o = old.h2o.overrideDerivation (attrs: {
-+      preConfigure = ''
-+        # prevent download of jar file during install and postpone to first use
-+        sed -i '/downloadJar()/d' R/zzz.R
-+
-+        # during runtime the package directory is not writable as it's in the
-+        # nix store, so store the jar in the user's cache directory instead
-+        substituteInPlace R/connection.R --replace \
-+          'dest_file <- file.path(dest_folder, "h2o.jar")' \
-+          'dest_file <- file.path("~/.cache/", "h2o.jar")'
-+      '';
-+    });
-   };
- in
-   self
+Merged into master as 2be182ab81d7cac34e01ad8858658b571bbb7e16.
