@@ -1,20 +1,19 @@
-From: "tomprince" <tomprince@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add a way to get the main program of a derivation.
-Date: Tue, 07 Sep 2021 21:35:59 +0000
-Message-ID: <137032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mediafile: 0.6.0 -> 0.8.0
+Date: Tue, 07 Sep 2021 21:36:26 +0000
+Message-ID: <136955.r748446919@nixpkgs.nixlore.dev>
+In-Reply-To: <136955@nixpkgs.nixlore.dev>
+References: <136955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137032
-X-GitHub-Login: tomprince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136955#pullrequestreview-748446919
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a couple of different ways this is determined:
-- `nix run` use `meta.mainProgram` or splits the derivation name
-- [`pkgs.testVersion`](https://github.com/NixOS/nixpkgs/blob/a83b9d3a5896d166d8372017f194880ffcd42fd1/pkgs/build-support/trivial-builders.nix#L613) uses `package.meta.mainProgram or package.pname or package.name`
+Approved.
 
-It would be nice if there were a helper to get this value in a consistent way, and perhaps also a way to directly get an absolute path to it.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137032
+Reviewed-by: risicle <risicle@users.noreply.github.com>
