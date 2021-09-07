@@ -1,34 +1,48 @@
-From: "rguevara84" <rguevara84@users.noreply.github.com>
+From: "Ricardo G" <fuzztkd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccloud-cli: 1.25 > 1.39
-Date: Tue, 07 Sep 2021 18:39:30 +0000
-Message-ID: <137016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccloud-cli: 1.25 > 1.39
+Date: Tue, 07 Sep 2021 18:39:31 +0000
+Message-ID: <137016.patch.a9e174c1ad7b@nixpkgs.nixlore.dev>
+In-Reply-To: <137016@nixpkgs.nixlore.dev>
+References: <137016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137016/commits/a9e174c1ad7bd8ed2ac88891742bdcf01404e72a
 X-GitHub-Login: rguevara84
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137016
-base-commit: 82d19cb068d7213c8beaa96220f1d81d57a28381
+ pkgs/development/tools/ccloud-cli/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ccloud-cli/default.nix b/pkgs/development/tools/ccloud-cli/default.nix
+index 3095d661ab35..5814ab90e6d9 100644
+--- a/pkgs/development/tools/ccloud-cli/default.nix
++++ b/pkgs/development/tools/ccloud-cli/default.nix
+@@ -2,20 +2,22 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ccloud-cli";
+-  version = "1.25.0";
++  version = "1.39.0";
+ 
+   # To get the latest version:
+   # curl -L https://cnfl.io/ccloud-cli | sh -s -- -l | grep -v latest | sort -V | tail -n1
+   src = fetchurl (if stdenv.hostPlatform.isDarwin then {
+       url = "https://s3-us-west-2.amazonaws.com/confluent.cloud/ccloud-cli/archives/${version}/ccloud_v${version}_darwin_amd64.tar.gz";
+-      sha256 = "0306jg36dpccwyy239r2xvw3bvsrnrdc88390g26fhcb0048qmgb";
++      sha256 = "0jqpmnx3izl4gv02zpx03z6ayi3cb5if4rnyl1374yaclx44k1gd";
+     } else {
+       url = "https://s3-us-west-2.amazonaws.com/confluent.cloud/ccloud-cli/archives/${version}/ccloud_v${version}_linux_amd64.tar.gz";
+-      sha256 = "02sly7cxqlrfd6chamlp05k9ar93mpfrkx5183js0hf595nlki61";
++      sha256 = "0936hipcl37w4mzzsnjlz4q1z4j9094i4irigzqwg14gdbs7p11s";
+     });
+ 
+   nativeBuildInputs = [ autoPatchelfHook ];
+ 
++  dontStrip = stdenv.isDarwin;
++
+   installPhase = ''
+     mkdir -p $out/{bin,share/doc/ccloud-cli}
+     cp ccloud $out/bin/
