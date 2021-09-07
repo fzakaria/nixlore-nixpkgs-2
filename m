@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logrotate: allow hourly frequency
-Date: Tue, 07 Sep 2021 20:29:14 +0000
-Message-ID: <136630.r748369921@nixpkgs.nixlore.dev>
-In-Reply-To: <136630@nixpkgs.nixlore.dev>
-References: <136630@nixpkgs.nixlore.dev>
+Subject: Re: python39Packages.pylint fails to build on Darwin
+Date: Tue, 07 Sep 2021 20:29:42 +0000
+Message-ID: <137017.c914609889@nixpkgs.nixlore.dev>
+In-Reply-To: <137017@nixpkgs.nixlore.dev>
+References: <137017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136630#pullrequestreview-748369921
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137017#issuecomment-914609889
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+The update to 2.10.2 is currently in staging-next and will hit master in a few days.
