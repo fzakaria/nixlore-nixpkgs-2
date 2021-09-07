@@ -1,22 +1,24 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "sss123next" <sss123next@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: awscli2 build fails on nixpkgs-unstable on Darwin
-Date: Tue, 07 Sep 2021 17:17:38 +0000
-Message-ID: <136214.c914483506@nixpkgs.nixlore.dev>
-In-Reply-To: <136214@nixpkgs.nixlore.dev>
-References: <136214@nixpkgs.nixlore.dev>
+Subject: Re: services.xserver.displayManager.startx.enable = true; does not work on i686 linux
+Date: Tue, 07 Sep 2021 18:15:57 +0000
+Message-ID: <136140.c914519831@nixpkgs.nixlore.dev>
+In-Reply-To: <136140@nixpkgs.nixlore.dev>
+References: <136140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136214#issuecomment-914483506
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136140#issuecomment-914519831
+X-GitHub-Login: sss123next
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, got it passing on my machine with two tweaks:
-
-1. Set `num_threads` to 1 (disable multithreading) in `awscrt`: https://github.com/awslabs/aws-crt-python/blob/df54d9529a2b645efaab865b02ee4c6b9faddd71/awscrt/io.py#L68
-2. In `awscli2` `checkPhase`:
-   ```
-   export TMPDIR="/tmp"
-   export HOME="$TMPDIR"
-   ```
+[livecd-i686.nix.txt](https://github.com/NixOS/nixpkgs/files/7123553/livecd-i686.nix.txt)
+[livecd-packages-common.nix.txt](https://github.com/NixOS/nixpkgs/files/7123554/livecd-packages-common.nix.txt)
+[livecd-packages-i686.nix.txt](https://github.com/NixOS/nixpkgs/files/7123555/livecd-packages-i686.nix.txt)
+[livecd-packages-x86_64.nix.txt](https://github.com/NixOS/nixpkgs/files/7123556/livecd-packages-x86_64.nix.txt)
+[livecd-shared.nix.txt](https://github.com/NixOS/nixpkgs/files/7123557/livecd-shared.nix.txt)
+[livecd-x86_64.nix.txt](https://github.com/NixOS/nixpkgs/files/7123558/livecd-x86_64.nix.txt)
+```
+nix-build '<nixpkgs/nixos>' --no-out-link -A config.system.build.isoImage -I nixos-config=livecd-i686.nix --arg system \"i686-linux\"
+```
+problem still occurs without apparamor
