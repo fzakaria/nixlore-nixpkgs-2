@@ -1,36 +1,31 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mylvmbackup: remove meta.homepage from fetch url
-Date: Tue, 07 Sep 2021 21:44:24 +0000
-Message-ID: <137033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mylvmbackup: remove meta.homepage from fetch url
+Date: Tue, 07 Sep 2021 21:44:25 +0000
+Message-ID: <137033.patch.d90bafbcad56@nixpkgs.nixlore.dev>
+In-Reply-To: <137033@nixpkgs.nixlore.dev>
+References: <137033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137033/commits/d90bafbcad568697336790eebd9fd1a9d268a9ea
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/136500#discussion_r703858281 cc @SuperSandro2000
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137033
-base-commit: 81a989982b9c1a14cb39d0e84f41df675fe3ab2e
+ pkgs/tools/backup/mylvmbackup/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/backup/mylvmbackup/default.nix b/pkgs/tools/backup/mylvmbackup/default.nix
+index ba25c56c28fe..6c87fca05672 100644
+--- a/pkgs/tools/backup/mylvmbackup/default.nix
++++ b/pkgs/tools/backup/mylvmbackup/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   version = "0.16";
+ 
+   src = fetchurl {
+-    url = "${meta.homepage}/${pname}-${version}.tar.gz";
++    url = "https://www.lenzg.net/mylvmbackup/${pname}-${version}.tar.gz";
+     sha256 = "sha256-vb7M3EPIrxIz6jUwm241fzaEz2czqdCObrFgSOSgJRU=";
+   };
+ 
