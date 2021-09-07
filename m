@@ -1,17 +1,16 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legendary-gl: 0.20.6 -> 0.20.10
-Date: Mon, 06 Sep 2021 21:18:30 +0000
-Message-ID: <136502.r747424937@nixpkgs.nixlore.dev>
-In-Reply-To: <136502@nixpkgs.nixlore.dev>
-References: <136502@nixpkgs.nixlore.dev>
+Subject: Re: services.xserver.displayManager.startx.enable = true; does not work on i686 linux
+Date: Tue, 07 Sep 2021 02:37:10 +0000
+Message-ID: <136140.c913947143@nixpkgs.nixlore.dev>
+In-Reply-To: <136140@nixpkgs.nixlore.dev>
+References: <136140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136502#pullrequestreview-747424937
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136140#issuecomment-913947143
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: equirosa <equirosa@users.noreply.github.com>
+Have you tried without hardening such as apparmor
+And please send a minimal reproducible config
