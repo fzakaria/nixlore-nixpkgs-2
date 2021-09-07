@@ -1,44 +1,29 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos test ref/05 class ify test driver
-Date: Tue, 07 Sep 2021 20:18:45 +0000
-Message-ID: <126713.c914597319@nixpkgs.nixlore.dev>
-In-Reply-To: <126713@nixpkgs.nixlore.dev>
-References: <126713@nixpkgs.nixlore.dev>
+Date: Tue, 07 Sep 2021 21:02:02 +0000
+Message-ID: <126713.rc703827475@nixpkgs.nixlore.dev>
+In-Reply-To: <126713.rc692999571@nixpkgs.nixlore.dev>
+References: <126713@nixpkgs.nixlore.dev> <126713.rc692999571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126713#issuecomment-914597319
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126713#discussion_r703827475
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tfc @nlewo Since this time, we actually don't modify the test execution env, while more changed lines of code, this might actually be the less riskier change.
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -245,110 +229,252 @@ def _perform_ocr_on_screenshot(
+> [...]
+> -        if "netFrontendArgs" in args:
+> -            net_frontend += "," + args["netFrontendArgs"]
+> +class NixStartScript(StartCommand):
+> +    """A start script from nixos/modules/virtualiation/qemu-vm.nix
+> +    that also satisfies the requirement of the BaseStartCommand.
+> +    These nix command have the particular charactersitic that the
+> +    machine name can be extracted out of them via a regex match.
+> +    (Admittedly a _very_ implicit contract, evtl. TODO fix)
 
-The "uncleanest" code-path i.m.o. remains with tests that make use of `create_machine`. But those have been instructed for testing here: https://github.com/NixOS/nixpkgs/pull/126713#issuecomment-902446538
+:+1: on scoping this out.
 
-I'll rerun the tests after the rebase I just did.
-
-```
-@GrahamcOfBorg test bittorrent
-@GrahamcOfBorg test login
-@GrahamcOfBorg test boot.biosCdrom
-@GrahamcOfBorg test boot.biosNetboot
-@GrahamcOfBorg test boot.biosUsb
-@GrahamcOfBorg test boot.uefiCdrom
-@GrahamcOfBorg test boot.uefiNetboot
-@GrahamcOfBorg test boot.uefiUsb
-@GrahamcOfBorg test installer.bcache
-@GrahamcOfBorg test installer.btrfsSimple
-@GrahamcOfBorg test installer.btrfsSubvolDefault
-@GrahamcOfBorg test installer.btrfsSubvols
-@GrahamcOfBorg test installer.encryptedFSWithKeyfile
-@GrahamcOfBorg test installer.grub1
-@GrahamcOfBorg test installer.luksroot
-@GrahamcOfBorg test installer.lvm
-@GrahamcOfBorg test installer.separateBoot
-@GrahamcOfBorg test installer.simple
-@GrahamcOfBorg test installer.swraid
-@GrahamcOfBorg test installer.fsroot
-@GrahamcOfBorg test common.ec2
-@GrahamcOfBorg test hibernate
-```
+It'd be nice to have a new NixOS option `system.labels = mkOption {type = json;}` for the "sole" purpose of being written to a file `$toplevel/labels.json`. A nice interface for passing data from `config` to NixOS 'consumers'. The name borrows from k8s, fwiw. Not `system.`_`nixos`_`.labels` because `nix-darwin` should be able to do the same.
