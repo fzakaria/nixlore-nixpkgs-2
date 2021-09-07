@@ -1,47 +1,47 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libnvidia-container: 1.3.3 -> 1.5.0
-Date: Tue, 07 Sep 2021 04:28:03 +0000
-Message-ID: <136958.patch.f77daccd528d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nvidia-container-runtime: 3.4.0 -> 3.5.0
+Date: Tue, 07 Sep 2021 04:28:04 +0000
+Message-ID: <136958.patch.0f7d54ab9778@nixpkgs.nixlore.dev>
 In-Reply-To: <136958@nixpkgs.nixlore.dev>
 References: <136958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136958/commits/f77daccd528ddc8db479a744b7588fa2da39fb96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136958/commits/0f7d54ab97781cf41c001e4a9bb73d841583b464
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/libnvidia-container/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../virtualization/nvidia-container-runtime/default.nix    | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/libnvidia-container/default.nix b/pkgs/applications/virtualization/libnvidia-container/default.nix
-index dd16fb4d25a7..c7743bf44fc0 100644
---- a/pkgs/applications/virtualization/libnvidia-container/default.nix
-+++ b/pkgs/applications/virtualization/libnvidia-container/default.nix
-@@ -20,13 +20,13 @@ let
+diff --git a/pkgs/applications/virtualization/nvidia-container-runtime/default.nix b/pkgs/applications/virtualization/nvidia-container-runtime/default.nix
+index 43eb1639b43e..71621d6cd942 100644
+--- a/pkgs/applications/virtualization/nvidia-container-runtime/default.nix
++++ b/pkgs/applications/virtualization/nvidia-container-runtime/default.nix
+@@ -25,21 +25,20 @@ let
  in
- stdenv.mkDerivation rec {
-   pname = "libnvidia-container";
--  version = "1.3.3";
-+  version = "1.5.0";
+ buildGoPackage rec {
+   pname = "nvidia-container-runtime";
+-  version = "3.4.0";
++  version = "3.5.0";
  
    src = fetchFromGitHub {
      owner = "NVIDIA";
      repo = pname;
      rev = "v${version}";
--    sha256 = "0rr6ngkzqgw250nilv36fz7fhsqxcgl4nhld2hnr0sr4ngirqcjp";
-+    sha256 = "sha256-b9yQ1mEo1EkjXMguV0t98OvFEQO4h76EVu154MsB2II=";
+-    sha256 = "095mks0r4079vawi50pk4zb5jk0g6s9idg2s1w55a0d27jkknldr";
++    sha256 = "sha256-+LZjsN/tKqsPJamoI8xo9LFv14c3e9vVlSP4NJhElcs=";
    };
  
-   patches = [
-@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+-  goPackagePath = "github.com/${pname}/src";
++  goPackagePath = "github.com/nvidia/nvidia-container-runtime";
+   ldflags = [ "-s" "-w" ];
+   nativeBuildInputs = [ makeWrapper ];
  
-   postPatch = ''
-     sed -i \
--      -e 's/^REVISION :=.*/REVISION = ${src.rev}/' \
-+      -e 's/^REVISION ?=.*/REVISION = ${src.rev}/' \
-       -e 's/^COMPILER :=.*/COMPILER = $(CC)/' \
-       mk/common.mk
+   postInstall = ''
+-    mv $out/bin/{src,nvidia-container-runtime}
+     mkdir -p $out/etc/nvidia-container-runtime
  
+     # nvidia-container-runtime invokes docker-runc or runc if that isn't
