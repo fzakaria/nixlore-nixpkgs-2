@@ -1,15 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-21.05] linux_{4_14,4_19,5_4,5_10,5_13}_hardened: update patches
-Date: Tue, 07 Sep 2021 21:25:28 +0000
-Message-ID: <137029.merged.1631049928@nixpkgs.nixlore.dev>
-In-Reply-To: <137029@nixpkgs.nixlore.dev>
-References: <137029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-gvm: init at 21.6.0, python3Packages.gvm-tools: init at 21.6.1
+Date: Tue, 07 Sep 2021 21:29:42 +0000
+Message-ID: <137031.c914641972@nixpkgs.nixlore.dev>
+In-Reply-To: <137031@nixpkgs.nixlore.dev>
+References: <137031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137029
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137031#issuecomment-914641972
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 93a7cb4aa5ec2a653569540c3fc05f3f353c9f60.
+Result of `nixpkgs-review pr 137031` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.python-gvm
+- python39Packages.python-gvm
