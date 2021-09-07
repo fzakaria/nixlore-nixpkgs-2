@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vmware-guest: Use vmware-vmblock-fuse for drag-and-drop synchronization
-Date: Tue, 07 Sep 2021 18:08:50 +0000
-Message-ID: <131278.rc703726326@nixpkgs.nixlore.dev>
-In-Reply-To: <131278.patch.95c13d91c910@nixpkgs.nixlore.dev>
-References: <131278@nixpkgs.nixlore.dev> <131278.patch.95c13d91c910@nixpkgs.nixlore.dev>
+Date: Tue, 07 Sep 2021 21:01:32 +0000
+Message-ID: <131278.rc703827184@nixpkgs.nixlore.dev>
+In-Reply-To: <131278.rc703726326@nixpkgs.nixlore.dev>
+References: <131278@nixpkgs.nixlore.dev> <131278.rc703726326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131278#discussion_r703726326
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131278#discussion_r703827184
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        documentation = [ "https://github.com/vmware/open-vm-tools/blob/master/open-vm-tools/vmblock-fuse/design.txt" ];
 > +        before = [ "umounts.service" "vmware.service" ];
 
-Why umounts.service
-It should be umounts.target and it is added by default to before https://www.freedesktop.org/software/systemd/man/systemd.mount.html#Default%20Dependencies so there is no need to add it
+Good catch. This is based on https://kb.vmware.com/s/article/74671 and I have been running it locally for some time.
