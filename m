@@ -1,37 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.asyncssh: 2.7.0 -> 2.7.1
-Date: Tue, 07 Sep 2021 02:42:51 +0000
-Message-ID: <136951.patch.d83697e44877@nixpkgs.nixlore.dev>
-In-Reply-To: <136951@nixpkgs.nixlore.dev>
-References: <136951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: 0.32.3 -> 0.33
+Date: Tue, 07 Sep 2021 02:43:13 +0000
+Message-ID: <136917.rc703138215@nixpkgs.nixlore.dev>
+In-Reply-To: <136917.rc703127096@nixpkgs.nixlore.dev>
+References: <136917@nixpkgs.nixlore.dev> <136917.rc703127096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136951/commits/d83697e448777cd846cecb639f39c865137e679d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136917#discussion_r703138215
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncssh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+> @@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+>      gnupg                     # undefined dependencies
+>      xapian gmime talloc zlib  # dependencies described in INSTALL
+>      perl
+> -    pythonPackages.python
+> +    (pythonPackages.python.withPackages (ps: [ps.setuptools ps.cffi]))
 
-diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
-index 160a90a0e6d0..5afd91f52f3e 100644
---- a/pkgs/development/python-modules/asyncssh/default.nix
-+++ b/pkgs/development/python-modules/asyncssh/default.nix
-@@ -18,12 +18,12 @@
- 
- buildPythonPackage rec {
-   pname = "asyncssh";
--  version = "2.7.0";
-+  version = "2.7.1";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-GFAT2OZ3R8PA8BtyQWuL14QX2h30jHH3baU8YH71QbY=";
-+    sha256 = "8c8852eb00a09e45c403086e10965cb6d13e5cd203a1688d91e9c81aa080d052";
-   };
- 
-   propagatedBuildInputs = [
+I’ll double check. I’ve been using a 0.33 RC, and I noticed an error somewhere that was resolved by this change but I don’t recall where it was (eg on the `notmuch` package, or the associated Python module?). I might not get keyboard time until Wednesday, so if anyone has a chance to check, we can fix this if it needs fixing.
