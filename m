@@ -1,27 +1,29 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos test ref/05 class ify test driver
-Date: Mon, 06 Sep 2021 19:29:46 +0000
-Message-ID: <126713.rc703050403@nixpkgs.nixlore.dev>
-In-Reply-To: <126713.rc693010232@nixpkgs.nixlore.dev>
-References: <126713@nixpkgs.nixlore.dev> <126713.rc693010232@nixpkgs.nixlore.dev>
+Date: Tue, 07 Sep 2021 20:17:26 +0000
+Message-ID: <126713.rc703801368@nixpkgs.nixlore.dev>
+In-Reply-To: <126713.rc692999571@nixpkgs.nixlore.dev>
+References: <126713@nixpkgs.nixlore.dev> <126713.rc692999571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126713#discussion_r703050403
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126713#discussion_r703801368
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -908,47 +1011,223 @@ def unblock(self) -> None:
+> @@ -245,110 +229,252 @@ def _perform_ocr_on_screenshot(
 > [...]
-> +        self.pid = self.process.pid
-> +        self.fd = os.fdopen(pty_master, "w")
-> +        self.fd.write("version\n")
-> +
-> +        # TODO: perl version checks if this can be read from
-> +        # an if not, dies. we could hang here forever. Fix it.
-> +        assert self.process.stdout is not None
-> +        self.process.stdout.readline()
+> -        if "netFrontendArgs" in args:
+> -            net_frontend += "," + args["netFrontendArgs"]
+> +class NixStartScript(StartCommand):
+> +    """A start script from nixos/modules/virtualiation/qemu-vm.nix
+> +    that also satisfies the requirement of the BaseStartCommand.
+> +    These nix command have the particular charactersitic that the
+> +    machine name can be extracted out of them via a regex match.
+> +    (Admittedly a _very_ implicit contract, evtl. TODO fix)
 
-Because the current PR already improves the current implementation, i would suggest to postpone this ;)
+I think, we should probably starting on resolving this issue immediately after getting this PR through since it promises another cleanup of the code path.
+
+Maybe indeed the best here is to use the machine name of the `nodes` attribute as exported symbols, but also hold fqdn in a `machines` dict.
