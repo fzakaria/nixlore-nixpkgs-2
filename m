@@ -1,47 +1,35 @@
-From: "Brian Ryall" <brian@brianryall.xyz>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logseq: 0.3.5 -> 0.4.2
-Date: Tue, 07 Sep 2021 20:03:47 +0000
-Message-ID: <137023.patch.e5e037378b2c@nixpkgs.nixlore.dev>
-In-Reply-To: <137023@nixpkgs.nixlore.dev>
-References: <137023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka-bin: make it possible to use sgr-iosevka variants
+Date: Tue, 07 Sep 2021 20:03:57 +0000
+Message-ID: <137024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137023/commits/e5e037378b2c4a9204da268e96378d309975cf41
-X-GitHub-Login: polarmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137024
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/logseq/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Closes #132562
 
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index 949eb48f392c..7e34ec0a36d9 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -1,12 +1,12 @@
--{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron }:
-+{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron_13 }:
- 
- stdenv.mkDerivation rec {
-   pname = "logseq";
--  version = "0.3.5";
-+  version = "0.4.2";
- 
-   src = fetchurl {
-     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
--    sha256 = "ruJALAI0YQNwG8An5VzoJX06Qu/pXZ9zsrPZ7EH+5Pk=";
-+    sha256 = "BEDScQtGfkp74Gx3RKK8ItNQ9JD8AJkl1zdS/gZqyXk=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postFixup = ''
--    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
-+    makeWrapper ${electron_13}/bin/electron $out/bin/${pname} \
-       --add-flags $out/share/${pname}/resources/app
-   '';
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137024
+base-commit: 1e75936926bafb8c517eb3f0d73f9e963ae6c441
