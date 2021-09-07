@@ -1,13 +1,13 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop takes 30s to show the main window with pipewire
-Date: Sun, 05 Sep 2021 15:54:39 +0000
-Message-ID: <128514.closed.1630857279@nixpkgs.nixlore.dev>
-In-Reply-To: <128514@nixpkgs.nixlore.dev>
-References: <128514@nixpkgs.nixlore.dev>
+Subject: Re: nixos/doc/configuration/profiles/all-hardware.xml to CommonMark
+Date: Tue, 07 Sep 2021 02:54:22 +0000
+Message-ID: <128226.closed.1630983262@nixpkgs.nixlore.dev>
+In-Reply-To: <128226@nixpkgs.nixlore.dev>
+References: <128226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128514
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128226
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
