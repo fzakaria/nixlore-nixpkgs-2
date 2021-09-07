@@ -1,45 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-gvm: init at 21.6.0
-Date: Tue, 07 Sep 2021 21:20:43 +0000
-Message-ID: <137031.patch.d51bf751c1dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.gvm-tools: init at 21.6.1
+Date: Tue, 07 Sep 2021 21:20:44 +0000
+Message-ID: <137031.patch.47caf58b2ce3@nixpkgs.nixlore.dev>
 In-Reply-To: <137031@nixpkgs.nixlore.dev>
 References: <137031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137031/commits/d51bf751c1dd1df76d04b2a2919ad82fc2184649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137031/commits/47caf58b2ce3f59bc5d37d230876ba6c9ae20a67
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-gvm/default.nix     | 66 +++++++++++++++++++
+ .../python-modules/gvm-tools/default.nix      | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-gvm/default.nix
+ 3 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gvm-tools/default.nix
 
-diff --git a/pkgs/development/python-modules/python-gvm/default.nix b/pkgs/development/python-modules/python-gvm/default.nix
+diff --git a/pkgs/development/python-modules/gvm-tools/default.nix b/pkgs/development/python-modules/gvm-tools/default.nix
 new file mode 100644
-index 000000000000..27b85215e655
+index 000000000000..6c946b826252
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-gvm/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/python-modules/gvm-tools/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
-+, stdenv
 +, buildPythonPackage
 +, fetchFromGitHub
 +, fetchpatch
 +, poetry-core
 +, pytestCheckHook
++, python-gvm
 +, pythonOlder
-+, paramiko
-+, lxml
-+, defusedxml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-gvm";
-+  version = "21.6.0";
++  pname = "gvm-tools";
++  version = "21.6.1";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
@@ -48,7 +46,7 @@ index 000000000000..27b85215e655
 +    owner = "greenbone";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "070qpj2y7834i50lhkkbv93s77j91js06zs1bpbmplppiraxqmyz";
++    sha256 = "1n9alryf52xkwxwagmq8bdn3a8scnmgh3qfdjwj6jybcyk36rv6n";
 +  };
 +
 +  nativeBuildInputs = [
@@ -56,9 +54,7 @@ index 000000000000..27b85215e655
 +  ];
 +
 +  propagatedBuildInputs = [
-+    paramiko
-+    lxml
-+    defusedxml
++    python-gvm
 +  ];
 +
 +  checkInputs = [
@@ -66,40 +62,46 @@ index 000000000000..27b85215e655
 +  ];
 +
 +  patches = [
-+    # Switch to poetry-core, https://github.com/greenbone/python-gvm/pull/552
++    # Switch to poetry-core, https://github.com/greenbone/gvm-tools/pull/520
 +    (fetchpatch {
 +      name = "switch-to-poetry-core.patch";
-+      url = "https://github.com/greenbone/python-gvm/commit/e48afa614ba9cf69d9b22ce1a4642c625acbaa06.patch";
-+      sha256 = "0f5wfdymp5dcjk1xb7ynsf0g6idjg2ifwgggp4agic5nkh1k1inl";
++      url = "https://github.com/greenbone/gvm-tools/commit/db65495181ca339610b1007a33cc13285a470242.patch";
++      sha256 = "069rg742pxjd36vap0xp6367rd69pji4yfxbycc7z0b8gvf80w5z";
 +    })
 +  ];
 +
-+  disabledTests = [
-+    # No running SSH available
-+    "test_connect_error"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    "test_feed_xml_error"
-+  ];
-+
-+  pythonImportsCheck = [ "gvm" ];
++  pythonImportsCheck = [ "gvmtools" ];
 +
 +  meta = with lib; {
 +    description = "Collection of APIs that help with remote controlling a Greenbone Security Manager";
-+    homepage = "https://github.com/greenbone/python-gvm";
++    homepage = "https://github.com/greenbone/gvm-tools";
 +    license = with licenses; [ gpl3Plus ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 122658d0848d..be014d4f4c2b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5785,6 +5785,8 @@ with pkgs;
+ 
+   gupnp-tools = callPackage ../tools/networking/gupnp-tools {};
+ 
++  gvm-tools = with python3.pkgs; toPythonApplication gvm-tools;
++
+   gvpe = callPackage ../tools/networking/gvpe {
+     openssl = openssl_1_0_2;
+   };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 924b56765e6d..49ddc8b97850 100644
+index 49ddc8b97850..e20cd3f4929d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7133,6 +7133,8 @@ in {
+@@ -3241,6 +3241,8 @@ in {
  
-   python-gnupg = callPackage ../development/python-modules/python-gnupg { };
+   guzzle_sphinx_theme = callPackage ../development/python-modules/guzzle_sphinx_theme { };
  
-+  python-gvm = callPackage ../development/python-modules/python-gvm { };
++  gvm-tools = callPackage ../development/python-modules/gvm-tools {};
 +
-   python-hosts = callPackage ../development/python-modules/python-hosts { };
+   gviz-api = callPackage ../development/python-modules/gviz-api {};
  
-   python-hpilo = callPackage ../development/python-modules/python-hpilo { };
+   gym = callPackage ../development/python-modules/gym { };
