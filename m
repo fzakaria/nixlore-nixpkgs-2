@@ -1,12 +1,12 @@
 From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gl-gsync-demo: init at 2020-12-27
-Date: Sat, 04 Sep 2021 15:12:25 +0000
-Message-ID: <107730.c912989735@nixpkgs.nixlore.dev>
+Date: Tue, 07 Sep 2021 17:13:39 +0000
+Message-ID: <107730.c914480882@nixpkgs.nixlore.dev>
 In-Reply-To: <107730@nixpkgs.nixlore.dev>
 References: <107730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730#issuecomment-912989735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730#issuecomment-914480882
 X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
