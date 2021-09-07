@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Split outputs of "openssh"
-Date: Mon, 06 Sep 2021 18:25:21 +0000
-Message-ID: <114824.c913802926@nixpkgs.nixlore.dev>
-In-Reply-To: <114824@nixpkgs.nixlore.dev>
-References: <114824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-occ: replace sudo with su
+Date: Tue, 07 Sep 2021 20:51:28 +0000
+Message-ID: <114966.c914621261@nixpkgs.nixlore.dev>
+In-Reply-To: <114966@nixpkgs.nixlore.dev>
+References: <114966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114824#issuecomment-913802926
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114966#issuecomment-914621261
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I agree with @lukegb here.
