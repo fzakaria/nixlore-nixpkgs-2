@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa doesn't cross-compile anymore
-Date: Tue, 07 Sep 2021 14:52:43 +0000
-Message-ID: <136926.c914373157@nixpkgs.nixlore.dev>
-In-Reply-To: <136926@nixpkgs.nixlore.dev>
-References: <136926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 0.52.0 -> 0.54.1
+Date: Tue, 07 Sep 2021 15:08:37 +0000
+Message-ID: <136625.c914390820@nixpkgs.nixlore.dev>
+In-Reply-To: <136625@nixpkgs.nixlore.dev>
+References: <136625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136926#issuecomment-914373157
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136625#issuecomment-914390820
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With that `llvm-config` is an aarch64 executable, so it can't work when cross-compiling from x86_64.
+Result of `nixpkgs-review pr 136625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- buf
