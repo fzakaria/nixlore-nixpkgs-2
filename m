@@ -1,29 +1,44 @@
 From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos test ref/05 class ify test driver
-Date: Tue, 07 Sep 2021 20:17:26 +0000
-Message-ID: <126713.rc703801368@nixpkgs.nixlore.dev>
-In-Reply-To: <126713.rc692999571@nixpkgs.nixlore.dev>
-References: <126713@nixpkgs.nixlore.dev> <126713.rc692999571@nixpkgs.nixlore.dev>
+Date: Tue, 07 Sep 2021 20:18:45 +0000
+Message-ID: <126713.c914597319@nixpkgs.nixlore.dev>
+In-Reply-To: <126713@nixpkgs.nixlore.dev>
+References: <126713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126713#discussion_r703801368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126713#issuecomment-914597319
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -245,110 +229,252 @@ def _perform_ocr_on_screenshot(
-> [...]
-> -        if "netFrontendArgs" in args:
-> -            net_frontend += "," + args["netFrontendArgs"]
-> +class NixStartScript(StartCommand):
-> +    """A start script from nixos/modules/virtualiation/qemu-vm.nix
-> +    that also satisfies the requirement of the BaseStartCommand.
-> +    These nix command have the particular charactersitic that the
-> +    machine name can be extracted out of them via a regex match.
-> +    (Admittedly a _very_ implicit contract, evtl. TODO fix)
+@tfc @nlewo Since this time, we actually don't modify the test execution env, while more changed lines of code, this might actually be the less riskier change.
 
-I think, we should probably starting on resolving this issue immediately after getting this PR through since it promises another cleanup of the code path.
+The "uncleanest" code-path i.m.o. remains with tests that make use of `create_machine`. But those have been instructed for testing here: https://github.com/NixOS/nixpkgs/pull/126713#issuecomment-902446538
 
-Maybe indeed the best here is to use the machine name of the `nodes` attribute as exported symbols, but also hold fqdn in a `machines` dict.
+I'll rerun the tests after the rebase I just did.
+
+```
+@GrahamcOfBorg test bittorrent
+@GrahamcOfBorg test login
+@GrahamcOfBorg test boot.biosCdrom
+@GrahamcOfBorg test boot.biosNetboot
+@GrahamcOfBorg test boot.biosUsb
+@GrahamcOfBorg test boot.uefiCdrom
+@GrahamcOfBorg test boot.uefiNetboot
+@GrahamcOfBorg test boot.uefiUsb
+@GrahamcOfBorg test installer.bcache
+@GrahamcOfBorg test installer.btrfsSimple
+@GrahamcOfBorg test installer.btrfsSubvolDefault
+@GrahamcOfBorg test installer.btrfsSubvols
+@GrahamcOfBorg test installer.encryptedFSWithKeyfile
+@GrahamcOfBorg test installer.grub1
+@GrahamcOfBorg test installer.luksroot
+@GrahamcOfBorg test installer.lvm
+@GrahamcOfBorg test installer.separateBoot
+@GrahamcOfBorg test installer.simple
+@GrahamcOfBorg test installer.swraid
+@GrahamcOfBorg test installer.fsroot
+@GrahamcOfBorg test common.ec2
+@GrahamcOfBorg test hibernate
+```
