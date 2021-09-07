@@ -1,48 +1,35 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "remgodow" <remgodow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zig: 0.8.0 -> 0.8.1
-Date: Tue, 07 Sep 2021 16:00:02 +0000
-Message-ID: <136997.patch.a3e393a32fce@nixpkgs.nixlore.dev>
-In-Reply-To: <136997@nixpkgs.nixlore.dev>
-References: <136997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jdownloader2: init at 2.0
+Date: Tue, 07 Sep 2021 16:06:18 +0000
+Message-ID: <136998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136997/commits/a3e393a32fced946d627388679b3eb04d9ed4681
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136998
+X-GitHub-Login: remgodow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/zig/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
+JDownloader is a popular file downloader. Nix package downloads only bootstraping file and creates a wrapper for it. Inspired by JDownloader flatpak. Unfortunately there is no way to package it "the nix way" due to how the app is designed (mandatory selfupdate + writes configs/logs in its dir, and no way to change that). The upside is that this package should not require any updates.
+Resolves: #41321 and #76568
+###### Things done
 
-diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
-index 60ca574f1ccb..385b68a79291 100644
---- a/pkgs/development/compilers/zig/default.nix
-+++ b/pkgs/development/compilers/zig/default.nix
-@@ -11,13 +11,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "zig";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "ziglang";
-     repo = pname;
-     rev = version;
--    hash = "sha256-bILjcKX8jPl2n1HRYvYRb7jJkobwqmSJ+hHXSn9n2ag=";
-+    hash = "sha256-zMSOH8ZWcvzHRwOgGIbLO9Q6jf1P5QL5KCMD+frp+JA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -51,8 +51,7 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ andrewrk AndersonTorres ];
-     platforms = platforms.unix;
--    # See https://github.com/NixOS/nixpkgs/issues/86299
--    broken = stdenv.isDarwin;
-+    broken = stdenv.isDarwin; # See https://github.com/NixOS/nixpkgs/issues/86299
-   };
- }
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136998
+base-commit: ea59da44e84ac92d5eebc7d6e5dd5a2873fe5379
