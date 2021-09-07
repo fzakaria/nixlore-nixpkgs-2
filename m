@@ -1,15 +1,24 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: nix.sshServe: add write option
-Date: Tue, 07 Sep 2021 07:32:29 +0000
-Message-ID: <136703.c914063270@nixpkgs.nixlore.dev>
-In-Reply-To: <136703@nixpkgs.nixlore.dev>
-References: <136703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mediafile: 0.6.0 -> 0.8.0
+Date: Tue, 07 Sep 2021 07:35:55 +0000
+Message-ID: <136955.c914065414@nixpkgs.nixlore.dev>
+In-Reply-To: <136955@nixpkgs.nixlore.dev>
+References: <136955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136703#issuecomment-914063270
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136955#issuecomment-914065414
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's strictly necessary.
+Result of `nixpkgs-review pr 136955` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- beets
+- beetsExternalPlugins.alternatives
+- beetsExternalPlugins.copyartifacts
+- beetsExternalPlugins.extrafiles
+- python38Packages.mediafile
+- python39Packages.mediafile
