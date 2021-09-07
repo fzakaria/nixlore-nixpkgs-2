@@ -1,17 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvidia-{docker,podman}: update
-Date: Tue, 07 Sep 2021 21:41:52 +0000
-Message-ID: <136958.c914647566@nixpkgs.nixlore.dev>
-In-Reply-To: <136958@nixpkgs.nixlore.dev>
-References: <136958@nixpkgs.nixlore.dev>
+Subject: Re: python37.pkgs.pyroma: test fails with segmentation fault
+Date: Tue, 07 Sep 2021 21:42:37 +0000
+Message-ID: <136901.c914647919@nixpkgs.nixlore.dev>
+In-Reply-To: <136901@nixpkgs.nixlore.dev>
+References: <136901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136958#issuecomment-914647566
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136901#issuecomment-914647919
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've been having loads of issues with podman and nvidia support (before and after this patch), docker works fine
-
-Harumph. I can probably help you bisect that, since it used to work :/
+I believe the issue is https://nedbatchelder.com/blog/201010/surprising_getattr_recursion.html, and also https://bugs.python.org/issue41909. I opened https://github.com/regebro/pyroma/pull/66 which fixes it.
