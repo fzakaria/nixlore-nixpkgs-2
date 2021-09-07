@@ -1,12 +1,12 @@
 From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests: ensure nix can fetch data from sandbox
-Date: Tue, 07 Sep 2021 04:14:30 +0000
-Message-ID: <135689.rc703163185@nixpkgs.nixlore.dev>
-In-Reply-To: <135689.patch.bdd2eb1000a4@nixpkgs.nixlore.dev>
-References: <135689@nixpkgs.nixlore.dev> <135689.patch.bdd2eb1000a4@nixpkgs.nixlore.dev>
+Date: Tue, 07 Sep 2021 04:28:40 +0000
+Message-ID: <135689.rc703167118@nixpkgs.nixlore.dev>
+In-Reply-To: <135689.rc703163185@nixpkgs.nixlore.dev>
+References: <135689@nixpkgs.nixlore.dev> <135689.rc703163185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135689#discussion_r703163185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135689#discussion_r703167118
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              ''"tarballs.nixos.org. IN A 192.168.0.1"''
 > +              ''"tarballs.nixos.org. IN AAAA fd21::1"''
 
-removing `hashed-mirrors` from the `nix.conf` makes the test not trigger the bug.
+could an empty hashed-mirrors trigger a dns lookup or something?
