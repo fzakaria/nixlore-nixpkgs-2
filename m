@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffsitter: init at 0.7.1
-Date: Tue, 07 Sep 2021 17:13:38 +0000
-Message-ID: <130835.c914480875@nixpkgs.nixlore.dev>
-In-Reply-To: <130835@nixpkgs.nixlore.dev>
-References: <130835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] black: Disable failing tests on Darwin
+Date: Tue, 07 Sep 2021 22:56:46 +0000
+Message-ID: <130785.c914678818@nixpkgs.nixlore.dev>
+In-Reply-To: <130785@nixpkgs.nixlore.dev>
+References: <130785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#issuecomment-914480875
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130785#issuecomment-914678818
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+What's the way forward here? This is still an issue for me.
