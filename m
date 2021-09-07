@@ -1,25 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: dont set headers in static web-app nix file or make them replaceable
-Date: Fri, 27 Aug 2021 18:04:42 +0000
-Message-ID: <120223.c907378934@nixpkgs.nixlore.dev>
-In-Reply-To: <120223@nixpkgs.nixlore.dev>
-References: <120223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dupeguru: 4.0.4 -> 4.1.1
+Date: Tue, 07 Sep 2021 02:54:52 +0000
+Message-ID: <120322.c913952111@nixpkgs.nixlore.dev>
+In-Reply-To: <120322@nixpkgs.nixlore.dev>
+References: <120322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120223#issuecomment-907378934
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120322#issuecomment-913952111
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we can set headers in an RFC42-style way such as:
+Also fixes https://github.com/NixOS/nixpkgs/issues/120203.
 
-``` nix
-{
-  headers = {
-    "Referrer-Policy" = "no-referrer";
-  };
-}
-```
-
-This would be an addition that should be in the `nginx`-module itself though. Unfortunately I already have way too much other todos right now, so I don't really want to start another (IMHO) non-trivial task here, so feel free to take over @nivadis @aanderse :)
+@SCOTT-HAMILTON are you still planning on finishing this?
