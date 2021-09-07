@@ -1,34 +1,65 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.mediafile: 0.6.0 -> 0.8.0
-Date: Tue, 07 Sep 2021 03:40:50 +0000
-Message-ID: <136955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mediafile: 0.6.0 -> 0.8.0
+Date: Tue, 07 Sep 2021 03:40:51 +0000
+Message-ID: <136955.patch.1e75d0e22e07@nixpkgs.nixlore.dev>
+In-Reply-To: <136955@nixpkgs.nixlore.dev>
+References: <136955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136955/commits/1e75d0e22e070c9640dfaec1cfb17274673144e4
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136955
-base-commit: 82d19cb068d7213c8beaa96220f1d81d57a28381
+ .../python-modules/mediafile/default.nix      | 25 +++----------------
+ 1 file changed, 3 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mediafile/default.nix b/pkgs/development/python-modules/mediafile/default.nix
+index 5d11d253b6d9..eb7fc8ca60ff 100644
+--- a/pkgs/development/python-modules/mediafile/default.nix
++++ b/pkgs/development/python-modules/mediafile/default.nix
+@@ -1,8 +1,5 @@
+ { buildPythonPackage
+-, enum34
+-, fetchpatch
+ , fetchPypi
+-, isPy27
+ , lib
+ , mutagen
+ , six
+@@ -10,30 +7,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mediafile";
+-  version = "0.6.0";
++  version = "0.8.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-o/tSAHu8FTr6LZoMHvegr9uCZovNLHS9KkP2U9y4uko=";
++    sha256 = "sha256-19K5DZMstRWu/6+N/McEdM1swedI5qr15kmnIAMA60Y=";
+   };
+ 
+-  propagatedBuildInputs = [ mutagen six ] ++ lib.optional isPy27 enum34;
+-
+-  # NB: Remove in the next release
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/beetbox/mediafile/commit/0ff753d493a1a7f406cb3378545ffe2c85a9afa3.patch";
+-      sha256 = "sha256-AQ7YedoYPmLqt4a/odgghIKOY61i9YfA0To0RVFqlk8=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/beetbox/mediafile/commit/f0fb4e5111d9dfaa3b38d196ec41fcd237d97953.patch";
+-      sha256 = "sha256-5O6RiAqkQEz3Bvqjwwv/LOS33nSIBnT2H/vasGGVrpI=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/beetbox/mediafile/commit/d2fc3b59f77c515b02dfe7ad936f89264375d2b4.patch";
+-      sha256 = "sha256-SMH0XhCaKLDNB4M8VmZWfGuuelfY5xladZyQYtXtP18=";
+-    })
+-  ];
++  propagatedBuildInputs = [ mutagen six ];
+ 
+   meta = with lib; {
+     description = "MediaFile is a simple interface to the metadata tags for many audio file formats.";
