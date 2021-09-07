@@ -1,52 +1,52 @@
 From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/sane: add `services.saned.openFirewall` option
-Date: Tue, 07 Sep 2021 20:55:48 +0000
-Message-ID: <137028.patch.674b67b67de8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/sane: add `sane-wrap` helper
+Date: Tue, 07 Sep 2021 20:55:49 +0000
+Message-ID: <137028.patch.e4d9e15b13b5@nixpkgs.nixlore.dev>
 In-Reply-To: <137028@nixpkgs.nixlore.dev>
 References: <137028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137028/commits/674b67b67de88401753c64ebfe52055b948aaca2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137028/commits/e4d9e15b13b527ead8b816ab0002dac0f5e15482
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is more predictable than setting the sessionVariables as
+configuration changes are applied immediately after rebuild, and
+not after a relog.
 ---
- nixos/modules/services/hardware/sane.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ nixos/modules/services/hardware/sane.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
-index 0fba22bda057..bd596f356dba 100644
+index bd596f356dba..36438e3df00b 100644
 --- a/nixos/modules/services/hardware/sane.nix
 +++ b/nixos/modules/services/hardware/sane.nix
-@@ -161,6 +161,12 @@ in
-       '';
-     };
+@@ -36,6 +36,17 @@ let
+     scanSnapDriversPackage = config.hardware.sane.drivers.scanSnap.package;
+   };
  
-+    services.saned.openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = "Configure the firewall to allow saned traffic to pass.";
-+    };
++  # We no longer expose `env` in the system sessionVariables, so
++  # we'll need a way for users to run SANE-depending programs (xsane, etc)
++  # with the correct environment.
++  wrapHelper = pkgs.writeScriptBin "sane-wrap" ''
++    ${
++      concatStringsSep "\n"
++        (mapAttrsToList (name: value: ''export ${name}="${value}"'') env)
++    }
 +
-     services.saned.extraConfig = mkOption {
-       type = types.lines;
-       default = "";
-@@ -186,6 +192,7 @@ in
++    exec $@
++  '';
  
-     (mkIf config.services.saned.enable {
-       networking.firewall.connectionTrackingModules = [ "sane" ];
-+      networking.firewall.allowedTCPPorts = mkIf config.services.saned.openFirewall [ 6566 ];
+   wrappedPkg = pkgs.runCommand "sane-backends-wrapper"
+     {
+@@ -59,7 +70,7 @@ let
+   baseDerivs = [ netConf ]
+     ++ optional config.services.saned.enable sanedConf
+     ++ config.hardware.sane.extraBackends;
+-  derivsToInstall = baseDerivs ++ (singleton wrappedPkg);
++  derivsToInstall = baseDerivs ++ [ wrappedPkg wrapHelper ];
  
-       systemd.services."saned@" = {
-         description = "Scanner Service";
-@@ -193,7 +200,7 @@ in
-         serviceConfig = {
-           User = "scanner";
-           Group = "scanner";
--          ExecStart = "${pkg}/bin/saned";
-+          ExecStart = "${wrappedPkg}/bin/saned";
-         };
-       };
+   enabled = config.hardware.sane.enable || config.services.saned.enable;
  
