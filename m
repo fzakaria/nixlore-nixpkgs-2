@@ -1,63 +1,50 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] Update comments about automatic generation of elisp packages
-Date: Tue, 07 Sep 2021 03:09:20 +0000
-Message-ID: <136953.patch.1195d52ad758@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] org-packages 2021-09-06
+Date: Tue, 07 Sep 2021 03:09:21 +0000
+Message-ID: <136953.patch.45f2cb502b6f@nixpkgs.nixlore.dev>
 In-Reply-To: <136953@nixpkgs.nixlore.dev>
 References: <136953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136953/commits/1195d52ad7587390f26447302924473b7a11996c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136953/commits/45f2cb502b6f476d4dc86df22fa0e218cd4e41f4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs/elisp-packages/elpa-packages.nix           | 2 +-
- .../editors/emacs/elisp-packages/nongnu-packages.nix         | 5 +++--
- .../editors/emacs/elisp-packages/org-packages.nix            | 3 ++-
- 3 files changed, 6 insertions(+), 4 deletions(-)
+ .../editors/emacs/elisp-packages/org-generated.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-index 495a3cbfd0f5..b7f861a4cd7a 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-@@ -6,7 +6,7 @@ To update the list of packages from MELPA,
- 
- 1. Run `./update-elpa`.
- 2. Check for evaluation errors:
--     `nix-instantiate ../../../../../ -A emacs.pkgs.elpaPackages`.
-+     env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate ../../../../../ -A emacs.pkgs.elpaPackages
- 3. Run `git commit -m "elpa-packages $(date -Idate)" -- elpa-generated.nix`
- 
- ## Update from overlay
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-index 66ca61499d96..dcd7e92c642d 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-@@ -5,8 +5,9 @@
- To update the list of packages from nongnu (ELPA),
- 
- 1. Run `./update-nongnu`.
--2. Check for evaluation errors: `nix-instantiate ../../../../.. -A emacs.pkgs.nongnuPackages`.
--3. Run `git commit -m "org-packages $(date -Idate)" -- nongnu-generated.nix`
-+2. Check for evaluation errors:
-+     env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate ../../../../.. -A emacs.pkgs.nongnuPackages
-+3. Run `git commit -m "nongnu-packages $(date -Idate)" -- nongnu-generated.nix`
- 
- */
- 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/org-packages.nix
-index dcddbe71af8b..12680336e0e8 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/org-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/org-packages.nix
-@@ -5,7 +5,8 @@
- To update the list of packages from Org (ELPA),
- 
- 1. Run `./update-org`.
--2. Check for evaluation errors: `nix-instantiate ../../../../.. -A emacs.pkgs.orgPackages`.
-+2. Check for evaluation errors:
-+     env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate ../../../../.. -A emacs.pkgs.orgPackages
- 3. Run `git commit -m "org-packages $(date -Idate)" -- org-generated.nix`
- 
- */
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+index 10c63bc0b887..3eae4bc52ce9 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+@@ -4,10 +4,10 @@
+       elpaBuild {
+         pname = "org";
+         ename = "org";
+-        version = "20210823";
++        version = "20210906";
+         src = fetchurl {
+-          url = "https://orgmode.org/elpa/org-20210823.tar";
+-          sha256 = "0yd2ydkkfy9lmlnb0lpsm8ywbk88sq9n4i7dasfzslv7czgccyh7";
++          url = "https://orgmode.org/elpa/org-20210906.tar";
++          sha256 = "04aqniwix4w0iap38dsdskndknhw9k6apkmkrc79yfs3c4jcsszq";
+         };
+         packageRequires = [];
+         meta = {
+@@ -19,10 +19,10 @@
+       elpaBuild {
+         pname = "org-plus-contrib";
+         ename = "org-plus-contrib";
+-        version = "20210823";
++        version = "20210906";
+         src = fetchurl {
+-          url = "https://orgmode.org/elpa/org-plus-contrib-20210823.tar";
+-          sha256 = "17lyhsi22wg3l3j4k67glvq9p12r3nlc7fs6ka5jr2xrvfypb5aj";
++          url = "https://orgmode.org/elpa/org-plus-contrib-20210906.tar";
++          sha256 = "1v0yy92x8shwp36qfyzmvk8ayz9amkdis967gqacq5jxcyq7mhbn";
+         };
+         packageRequires = [];
+         meta = {
