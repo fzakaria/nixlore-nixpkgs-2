@@ -1,38 +1,152 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] github-runner: 2.279.0 -> 2.281.1
-Date: Tue, 07 Sep 2021 14:20:21 +0000
-Message-ID: <136988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] github-runner: make derivation easier to override
+Date: Tue, 07 Sep 2021 14:20:22 +0000
+Message-ID: <136988.patch.0d1e42786e6b@nixpkgs.nixlore.dev>
+In-Reply-To: <136988@nixpkgs.nixlore.dev>
+References: <136988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136988/commits/0d1e42786e6bc5249248e50793f9f8537aaad857
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Make it easier to override the `github-runner` derivation (#134661)
-- Fix build of the derivation which stopped working after the update of `lttng-ust` (cf. ab2501bd171f2c930ebd3f3bf6b6a1a228477a08)
-- Update the runner to the latest version. Closes #133698
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136988
-base-commit: bc06c93905f60a82d6ebbb78f78cf289257860cc
+ .../github-runner/default.nix                 | 97 +++++++++----------
+ 1 file changed, 47 insertions(+), 50 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+index e2d40630905c..459b68fa6b2b 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+@@ -19,9 +19,6 @@
+ , zlib
+ }:
+ let
+-  pname = "github-actions-runner";
+-  version = "2.279.0";
+-
+   deps = (import ./deps.nix { inherit fetchurl; });
+   nugetPackages = map
+     (x: {
+@@ -29,57 +26,14 @@ let
+       path = "${x}";
+     })
+     deps;
+-  nugetSource = linkFarm "${pname}-${version}-packages" nugetPackages;
++  nugetSource = linkFarm "nuget-packages" nugetPackages;
+ 
+   dotnetSdk = dotnetCorePackages.sdk_3_1;
+   runtimeId = "linux-x64";
+-
+-  disabledTest = [
+-    # Self-updating is patched out, hence this test will fail
+-    "FullyQualifiedName!=GitHub.Runner.Common.Tests.Listener.RunnerL0.TestRunOnceHandleUpdateMessage"
+-  ] ++ map
+-    # Online tests
+-    (x: "FullyQualifiedName!=GitHub.Runner.Common.Tests.Worker.ActionManagerL0.PrepareActions_${x}")
+-    [
+-      "CompositeActionWithActionfile_CompositeContainerNested"
+-      "CompositeActionWithActionfile_CompositePrestepNested"
+-      "CompositeActionWithActionfile_MaxLimit"
+-      "CompositeActionWithActionfile_Node"
+-      "DownloadActionFromGraph"
+-      "DownloadActionFromGraph_Legacy"
+-      "NotPullOrBuildImagesMultipleTimes"
+-      "NotPullOrBuildImagesMultipleTimes_Legacy"
+-      "RepositoryActionWithActionYamlFile_DockerHubImage"
+-      "RepositoryActionWithActionYamlFile_DockerHubImage_Legacy"
+-      "RepositoryActionWithActionfileAndDockerfile"
+-      "RepositoryActionWithActionfileAndDockerfile_Legacy"
+-      "RepositoryActionWithActionfile_DockerHubImage"
+-      "RepositoryActionWithActionfile_DockerHubImage_Legacy"
+-      "RepositoryActionWithActionfile_Dockerfile"
+-      "RepositoryActionWithActionfile_Dockerfile_Legacy"
+-      "RepositoryActionWithActionfile_DockerfileRelativePath"
+-      "RepositoryActionWithActionfile_DockerfileRelativePath_Legacy"
+-      "RepositoryActionWithActionfile_Node"
+-      "RepositoryActionWithActionfile_Node_Legacy"
+-      "RepositoryActionWithDockerfile"
+-      "RepositoryActionWithDockerfile_Legacy"
+-      "RepositoryActionWithDockerfileInRelativePath"
+-      "RepositoryActionWithDockerfileInRelativePath_Legacy"
+-      "RepositoryActionWithDockerfilePrepareActions_Repository"
+-      "RepositoryActionWithInvalidWrapperActionfile_Node"
+-      "RepositoryActionWithInvalidWrapperActionfile_Node_Legacy"
+-      "RepositoryActionWithWrapperActionfile_PreSteps"
+-      "RepositoryActionWithWrapperActionfile_PreSteps_Legacy"
+-    ] ++ map
+-    (x: "FullyQualifiedName!=GitHub.Runner.Common.Tests.DotnetsdkDownloadScriptL0.${x}")
+-    [
+-      "EnsureDotnetsdkBashDownloadScriptUpToDate"
+-      "EnsureDotnetsdkPowershellDownloadScriptUpToDate"
+-    ];
+-  testFilterXml = lib.concatStringsSep "&amp;" disabledTest;
+ in
+ stdenv.mkDerivation rec {
+-  inherit pname version;
++  pname = "github-runner";
++  version = "2.279.0";
+ 
+   src = fetchFromGitHub {
+     owner = "actions";
+@@ -125,7 +79,7 @@ stdenv.mkDerivation rec {
+     # Disable specific tests
+     substituteInPlace src/dir.proj \
+       --replace 'dotnet test Test/Test.csproj' \
+-                "dotnet test Test/Test.csproj --filter '${testFilterXml}'"
++                "dotnet test Test/Test.csproj --filter '${lib.concatStringsSep "&amp;" disabledTests}'"
+ 
+     # We don't use a Git checkout
+     substituteInPlace src/dir.proj \
+@@ -180,6 +134,49 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  disabledTests = [
++    # Self-updating is patched out, hence this test will fail
++    "FullyQualifiedName!=GitHub.Runner.Common.Tests.Listener.RunnerL0.TestRunOnceHandleUpdateMessage"
++  ] ++ map
++    # Online tests
++    (x: "FullyQualifiedName!=GitHub.Runner.Common.Tests.Worker.ActionManagerL0.PrepareActions_${x}")
++    [
++      "CompositeActionWithActionfile_CompositeContainerNested"
++      "CompositeActionWithActionfile_CompositePrestepNested"
++      "CompositeActionWithActionfile_MaxLimit"
++      "CompositeActionWithActionfile_Node"
++      "DownloadActionFromGraph"
++      "DownloadActionFromGraph_Legacy"
++      "NotPullOrBuildImagesMultipleTimes"
++      "NotPullOrBuildImagesMultipleTimes_Legacy"
++      "RepositoryActionWithActionYamlFile_DockerHubImage"
++      "RepositoryActionWithActionYamlFile_DockerHubImage_Legacy"
++      "RepositoryActionWithActionfileAndDockerfile"
++      "RepositoryActionWithActionfileAndDockerfile_Legacy"
++      "RepositoryActionWithActionfile_DockerHubImage"
++      "RepositoryActionWithActionfile_DockerHubImage_Legacy"
++      "RepositoryActionWithActionfile_Dockerfile"
++      "RepositoryActionWithActionfile_Dockerfile_Legacy"
++      "RepositoryActionWithActionfile_DockerfileRelativePath"
++      "RepositoryActionWithActionfile_DockerfileRelativePath_Legacy"
++      "RepositoryActionWithActionfile_Node"
++      "RepositoryActionWithActionfile_Node_Legacy"
++      "RepositoryActionWithDockerfile"
++      "RepositoryActionWithDockerfile_Legacy"
++      "RepositoryActionWithDockerfileInRelativePath"
++      "RepositoryActionWithDockerfileInRelativePath_Legacy"
++      "RepositoryActionWithDockerfilePrepareActions_Repository"
++      "RepositoryActionWithInvalidWrapperActionfile_Node"
++      "RepositoryActionWithInvalidWrapperActionfile_Node_Legacy"
++      "RepositoryActionWithWrapperActionfile_PreSteps"
++      "RepositoryActionWithWrapperActionfile_PreSteps_Legacy"
++    ] ++ map
++    (x: "FullyQualifiedName!=GitHub.Runner.Common.Tests.DotnetsdkDownloadScriptL0.${x}")
++    [
++      "EnsureDotnetsdkBashDownloadScriptUpToDate"
++      "EnsureDotnetsdkPowershellDownloadScriptUpToDate"
++    ];
++
+   checkInputs = [ git ];
+ 
+   checkPhase = ''
