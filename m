@@ -1,35 +1,32 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iosevka-bin: make it possible to use sgr-iosevka variants
-Date: Tue, 07 Sep 2021 20:03:57 +0000
-Message-ID: <137024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iosevka-bin: make it possible to use sgr-iosevka variants
+Date: Tue, 07 Sep 2021 20:03:58 +0000
+Message-ID: <137024.patch.81d44553591d@nixpkgs.nixlore.dev>
+In-Reply-To: <137024@nixpkgs.nixlore.dev>
+References: <137024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137024/commits/81d44553591da2e75096d837b55e0b31f491f2af
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #132562
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137024
-base-commit: 1e75936926bafb8c517eb3f0d73f9e963ae6c441
+ pkgs/data/fonts/iosevka/bin.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
+index cd12033b505f..ced17e2cc8e0 100644
+--- a/pkgs/data/fonts/iosevka/bin.nix
++++ b/pkgs/data/fonts/iosevka/bin.nix
+@@ -3,7 +3,8 @@
+ }:
+ 
+ let
+-  name = "iosevka" + lib.optionalString (variant != "") "-" + variant;
++  name = if lib.hasPrefix "sgr" variant then variant
++    else "iosevka" + lib.optionalString (variant != "") "-" + variant;
+ 
+   variantHashes = import ./variants.nix;
+   validVariants = map (lib.removePrefix "iosevka-")
