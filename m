@@ -1,39 +1,22 @@
-From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bluez: add experimental support
-Date: Tue, 07 Sep 2021 11:32:27 +0000
-Message-ID: <136979.patch.e98b3aa2af28@nixpkgs.nixlore.dev>
-In-Reply-To: <136979@nixpkgs.nixlore.dev>
-References: <136979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] use buildcatrust to generate trust stores
+Date: Tue, 07 Sep 2021 11:34:55 +0000
+Message-ID: <136777.rc703430471@nixpkgs.nixlore.dev>
+In-Reply-To: <136777.rc702428063@nixpkgs.nixlore.dev>
+References: <136777@nixpkgs.nixlore.dev> <136777.rc702428063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136979/commits/e98b3aa2af282fcfb787461161ca3bc8eb54d5b8
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136777#discussion_r703430471
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/bluez/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/security/ca.nix b/nixos/modules/security/ca.nix
+> @@ -8,12 +8,9 @@ let
+>  
+>    cacertPackage = pkgs.cacert.override {
+>      blacklist = cfg.caCertificateBlacklist;
+> +    extraCertificates = cfg.certificateFiles ++ cfg.certificates;
 
-diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-index e3bce469ee9e..dad4815e0494 100644
---- a/pkgs/os-specific/linux/bluez/default.nix
-+++ b/pkgs/os-specific/linux/bluez/default.nix
-@@ -13,6 +13,7 @@
- , readline
- , systemd
- , udev
-+, enableExperimental ? false
- }:
- let
-   pythonPath = with python3.pkgs; [
-@@ -86,7 +87,7 @@ stdenv.mkDerivation rec {
-     # To provide ciptool, sdptool, and rfcomm (unmaintained)
-     # superseded by new D-Bus APIs
-     "--enable-deprecated"
--  ];
-+  ] ++ lib.optional enableExperimental "--enable-experimental";
- 
-   # Work around `make install' trying to create /var/lib/bluetooth.
-   installFlags = [ "statedir=$(TMPDIR)/var/lib/bluetooth" ];
+I did the simpler thing you suggested because that's less effort ;)
