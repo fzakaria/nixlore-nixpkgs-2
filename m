@@ -1,44 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xserver: fix extraLayouts with displayManager.sx.enable
-Date: Tue, 07 Sep 2021 23:10:33 +0000
-Message-ID: <137039.patch.9c82ab55b1ae@nixpkgs.nixlore.dev>
-In-Reply-To: <137039@nixpkgs.nixlore.dev>
-References: <137039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssl3: init at 3.0.0
+Date: Tue, 07 Sep 2021 23:11:13 +0000
+Message-ID: <137004.rc703911802@nixpkgs.nixlore.dev>
+In-Reply-To: <137004.rc703874263@nixpkgs.nixlore.dev>
+References: <137004@nixpkgs.nixlore.dev> <137004.rc703874263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137039/commits/9c82ab55b1ae40c162aaf7d91c9314f66ad4e075
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137004#discussion_r703911802
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/display-managers/sx.nix | 2 ++
- nixos/modules/services/x11/extra-layouts.nix       | 3 ++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -205,4 +205,16 @@ in {
+> [...]
+> +
+> +  openssl_3_0 = common {
+> +    version = "3.0.0";
+> +    sha256 = "sha256-We7fy0bCUhTJvTftYHgpe03wHQEiZ/6enu4x9hvHBTY=";
+> +    patches = [
+> +      ./3.0/nix-ssl-cert-file.patch
+> +      (if stdenv.hostPlatform.isDarwin
+> +       then ./1.1/use-etc-ssl-certs-darwin.patch
 
-diff --git a/nixos/modules/services/x11/display-managers/sx.nix b/nixos/modules/services/x11/display-managers/sx.nix
-index 132531c0ddc0..73d27390a580 100644
---- a/nixos/modules/services/x11/display-managers/sx.nix
-+++ b/nixos/modules/services/x11/display-managers/sx.nix
-@@ -34,4 +34,6 @@ in {
-     };
-     systemd.services.display-manager.enable = false;
-   };
-+
-+  meta.maintainers = with maintainers; [ figsoda ];
- }
-diff --git a/nixos/modules/services/x11/extra-layouts.nix b/nixos/modules/services/x11/extra-layouts.nix
-index f48216ff446f..0e2edc6a5309 100644
---- a/nixos/modules/services/x11/extra-layouts.nix
-+++ b/nixos/modules/services/x11/extra-layouts.nix
-@@ -166,7 +166,8 @@ in
- 
-     services.xserver = {
-       xkbDir = "${pkgs.xkb_patched}/etc/X11/xkb";
--      exportConfiguration = config.services.xserver.displayManager.startx.enable;
-+      exportConfiguration = config.services.xserver.displayManager.startx.enable
-+        || config.services.xserver.displayManager.sx.enable;
-     };
- 
-   };
+They're the same, I just copied them and forgot to update the reference.
