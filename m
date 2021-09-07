@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /config/users-groups: moving from `users...hashedPassword` to `passwordFile` breaks `/etc/shadow`
-Date: Sun, 22 Aug 2021 17:27:26 +0000
-Message-ID: <99433.c903302621@nixpkgs.nixlore.dev>
-In-Reply-To: <99433@nixpkgs.nixlore.dev>
-References: <99433@nixpkgs.nixlore.dev>
+Subject: Re: Shared lib error at runtime with planor R package
+Date: Tue, 07 Sep 2021 02:08:25 +0000
+Message-ID: <99281.c913938276@nixpkgs.nixlore.dev>
+In-Reply-To: <99281@nixpkgs.nixlore.dev>
+References: <99281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99433#issuecomment-903302621
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99281#issuecomment-913938276
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Planor was removed from CRAN and hence isn't in rPackages.
