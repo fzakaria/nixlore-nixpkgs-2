@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
-Date: Tue, 07 Sep 2021 04:35:02 +0000
-Message-ID: <115328.c913983489@nixpkgs.nixlore.dev>
-In-Reply-To: <115328@nixpkgs.nixlore.dev>
-References: <115328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages: top-level: {} -> { }
+Date: Tue, 07 Sep 2021 04:35:03 +0000
+Message-ID: <115373.c913983495@nixpkgs.nixlore.dev>
+In-Reply-To: <115373@nixpkgs.nixlore.dev>
+References: <115373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328#issuecomment-913983489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115373#issuecomment-913983495
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
