@@ -1,302 +1,119 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/invidious: init
-Date: Tue, 07 Sep 2021 15:23:20 +0000
-Message-ID: <136993.patch.f1447fdaa852@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/invidious: add test
+Date: Tue, 07 Sep 2021 15:23:21 +0000
+Message-ID: <136993.patch.fa0bfdbe0906@nixpkgs.nixlore.dev>
 In-Reply-To: <136993@nixpkgs.nixlore.dev>
 References: <136993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136993/commits/f1447fdaa852ea4d3685d3b7883af64789ab2a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136993/commits/fa0bfdbe0906d26ff29fdaf62cadf43700145ba7
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Simon Bruder <simon@sbruder.de>
 ---
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/web-apps/invidious.nix | 263 ++++++++++++++++++
- 2 files changed, 264 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/invidious.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/invidious.nix | 81 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 82 insertions(+)
+ create mode 100644 nixos/tests/invidious.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 5610813d9ad0..00d0103e6b79 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -992,6 +992,7 @@
-   ./services/web-apps/jitsi-meet.nix
-   ./services/web-apps/keycloak.nix
-   ./services/web-apps/lemmy.nix
-+  ./services/web-apps/invidious.nix
-   ./services/web-apps/limesurvey.nix
-   ./services/web-apps/mastodon.nix
-   ./services/web-apps/mattermost.nix
-diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 906b652e1b8e..b3f6425763ca 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -173,6 +173,7 @@ in
+   hedgedoc = handleTest ./hedgedoc.nix {};
+   herbstluftwm = handleTest ./herbstluftwm.nix {};
+   installed-tests = pkgs.recurseIntoAttrs (handleTest ./installed-tests {});
++  invidious = handleTest ./invidious.nix {};
+   oci-containers = handleTestOn ["x86_64-linux"] ./oci-containers.nix {};
+   # 9pnet_virtio used to mount /nix partition doesn't support
+   # hibernation. This test happens to work on x86_64-linux but
+diff --git a/nixos/tests/invidious.nix b/nixos/tests/invidious.nix
 new file mode 100644
-index 000000000000..7fb826af5835
+index 000000000000..8b831715a441
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/invidious.nix
-@@ -0,0 +1,263 @@
-+{ lib, config, pkgs, options, ... }:
-+let
-+  cfg = config.services.invidious;
-+  # To allow injecting secrets with jq, json (instead of yaml) is used
-+  settingsFormat = pkgs.formats.json { };
-+  inherit (lib) types;
++++ b/nixos/tests/invidious.nix
+@@ -0,0 +1,81 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "invidious";
 +
-+  settingsFile = settingsFormat.generate "invidious-settings" cfg.settings;
-+
-+  serviceConfig = {
-+    systemd.services.invidious = {
-+      description = "Invidious (An alternative YouTube front-end)";
-+      wants = [ "network-online.target" ];
-+      after = [ "syslog.target" "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      script =
-+        let
-+          jqFilter = "."
-+            + lib.optionalString (cfg.database.host != null) "[0].db.password = \"'\"'\"$(cat ${lib.escapeShellArg cfg.database.passwordFile})\"'\"'\""
-+            + " | .[0]"
-+            + lib.optionalString (cfg.extraSettingsFile != null) " * .[1]";
-+          jqFiles = [ settingsFile ] ++ lib.optional (cfg.extraSettingsFile != null) cfg.extraSettingsFile;
-+        in
-+        ''
-+          export INVIDIOUS_CONFIG="$(${pkgs.jq}/bin/jq -s "${jqFilter}" ${lib.escapeShellArgs jqFiles})"
-+          exec ${cfg.package}/bin/invidious
-+        '';
-+
-+      serviceConfig = {
-+        RestartSec = "2s";
-+        DynamicUser = true;
-+
-+        CapabilityBoundingSet = "";
-+        PrivateDevices = true;
-+        PrivateUsers = true;
-+        ProtectHome = true;
-+        ProtectKernelLogs = true;
-+        ProtectProc = "invisible";
-+        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
-+        RestrictNamespaces = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [ "@system-service" "~@privileged" "~@resources" ];
-+      };
-+    };
-+
-+    services.invidious.settings = {
-+      inherit (cfg) port;
-+
-+      # Automatically initialises and migrates the database if necessary
-+      check_tables = true;
-+
-+      db = {
-+        user = lib.mkDefault "kemal";
-+        dbname = lib.mkDefault "invidious";
-+        port = cfg.database.port;
-+        # Blank for unix sockets, see
-+        # https://github.com/will/crystal-pg/blob/1548bb255210/src/pq/conninfo.cr#L100-L108
-+        host = if cfg.database.host == null then "" else cfg.database.host;
-+        # Not needed because peer authentication is enabled
-+        password = lib.mkIf (cfg.database.host == null) "";
-+      };
-+    } // (lib.optionalAttrs (cfg.domain != null) {
-+      inherit (cfg) domain;
-+    });
-+
-+    assertions = [{
-+      assertion = cfg.database.host != null -> cfg.database.passwordFile != null;
-+      message = "If database host isn't null, database password needs to be set";
-+    }];
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ sbruder ];
 +  };
 +
-+  # Settings necessary for running with an automatically managed local database
-+  localDatabaseConfig = lib.mkIf cfg.database.createLocally {
-+    # Default to using the local database if we create it
-+    services.invidious.database.host = lib.mkDefault null;
-+
-+    services.postgresql = {
++  machine = { config, lib, pkgs, ... }: {
++    services.invidious = {
 +      enable = true;
-+      ensureDatabases = lib.singleton cfg.settings.db.dbname;
-+      ensureUsers = lib.singleton {
-+        name = cfg.settings.db.user;
-+        ensurePermissions = {
-+          "DATABASE ${cfg.settings.db.dbname}" = "ALL PRIVILEGES";
++    };
++
++    specialisation = {
++      nginx.configuration = {
++        services.invidious = {
++          nginx.enable = true;
++          domain = "invidious.example.com";
 +        };
++        services.nginx.virtualHosts."invidious.example.com" = {
++          forceSSL = false;
++          enableACME = false;
++        };
++        networking.hosts."127.0.0.1" = [ "invidious.example.com" ];
 +      };
-+      # This is only needed because the unix user invidious isn't the same as
-+      # the database user. This tells postgres to map one to the other.
-+      identMap = ''
-+        invidious invidious ${cfg.settings.db.user}
-+      '';
-+      # And this specifically enables peer authentication for only this
-+      # database, which allows passwordless authentication over the postgres
-+      # unix socket for the user map given above.
-+      authentication = ''
-+        local ${cfg.settings.db.dbname} ${cfg.settings.db.user} peer map=invidious
-+      '';
-+    };
-+
-+    systemd.services.invidious-db-clean = {
-+      description = "Invidious database cleanup";
-+      documentation = [ "https://docs.invidious.io/Database-Information-and-Maintenance.md" ];
-+      startAt = lib.mkDefault "weekly";
-+      path = [ config.services.postgresql.package ];
-+      script = ''
-+        psql ${cfg.settings.db.dbname} ${cfg.settings.db.user} -c "DELETE FROM nonces * WHERE expire < current_timestamp"
-+        psql ${cfg.settings.db.dbname} ${cfg.settings.db.user} -c "TRUNCATE TABLE videos"
-+      '';
-+      serviceConfig = {
-+        DynamicUser = true;
-+        User = "invidious";
-+      };
-+    };
-+
-+    systemd.services.invidious = {
-+      requires = [ "postgresql.service" ];
-+      after = [ "postgresql.service" ];
-+
-+      serviceConfig = {
-+        User = "invidious";
++      postgres-tcp.configuration = {
++        services.invidious = {
++          database = {
++            createLocally = false;
++            host = "127.0.0.1";
++            passwordFile = toString (pkgs.writeText "database-password" "correct horse battery staple");
++          };
++        };
++        # Normally not needed because when connecting to postgres over TCP/IP
++        # the database is most likely on another host.
++        systemd.services.invidious = {
++          after = [ "postgresql.service" ];
++          requires = [ "postgresql.service" ];
++        };
++        services.postgresql =
++          let
++            inherit (config.services.invidious.settings.db) dbname user;
++          in
++          {
++            enable = true;
++            initialScript = pkgs.writeText "init-postgres-with-password" ''
++              CREATE USER kemal WITH PASSWORD 'correct horse battery staple';
++              CREATE DATABASE invidious;
++              GRANT ALL PRIVILEGES ON DATABASE invidious TO kemal;
++            '';
++          };
 +      };
 +    };
 +  };
 +
-+  nginxConfig = lib.mkIf cfg.nginx.enable {
-+    services.invidious.settings = {
-+      https_only = config.services.nginx.virtualHosts.${cfg.domain}.forceSSL;
-+      external_port = 80;
-+    };
++  testScript = { nodes, ... }: ''
++    def curl_assert_status_code(url, code, form=None):
++        assert int(machine.succeed(f"curl -s -o /dev/null -w %{{http_code}} {'-F ' + form + ' ' if form else '''}{url}")) == code
 +
-+    services.nginx = {
-+      enable = true;
-+      virtualHosts.${cfg.domain} = {
-+        locations."/".proxyPass = "http://127.0.0.1:${toString cfg.port}";
 +
-+        enableACME = lib.mkDefault true;
-+        forceSSL = lib.mkDefault true;
-+      };
-+    };
++    def activate_specialisation(name: str):
++        machine.succeed(f"${nodes.machine.config.system.build.toplevel}/specialisation/{name}/bin/switch-to-configuration test >&2")
 +
-+    assertions = [{
-+      assertion = cfg.domain != null;
-+      message = "To use services.invidious.nginx, you need to set services.invidious.domain";
-+    }];
-+  };
-+in
-+{
-+  options.services.invidious = {
-+    enable = lib.mkEnableOption "Invidious";
 +
-+    package = lib.mkOption {
-+      type = types.package;
-+      default = pkgs.invidious;
-+      defaultText = "pkgs.invidious";
-+      description = "The Invidious package to use.";
-+    };
++    url = "http://localhost:${toString nodes.machine.config.services.invidious.port}"
++    port = ${toString nodes.machine.config.services.invidious.port}
 +
-+    settings = lib.mkOption {
-+      type = settingsFormat.type;
-+      default = { };
-+      description = ''
-+        The settings Invidious should use.
++    machine.wait_for_open_port(port)
++    curl_assert_status_code(f"{url}/search", 200)
 +
-+        See <link xlink:href="https://github.com/iv-org/invidious/blob/master/config/config.example.yml">config.example.yml</link> for a list of all possible options.
-+      '';
-+    };
++    activate_specialisation("nginx")
++    machine.wait_for_open_port(80)
++    curl_assert_status_code("http://invidious.example.com/search", 200)
 +
-+    extraSettingsFile = lib.mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = ''
-+        A file including Invidious settings.
-+
-+        It gets merged with the setttings specified in <option>services.invidious.settings</option>
-+        and can be used to store secrets like <literal>hmac_key</literal> outside of the nix store.
-+      '';
-+    };
-+
-+    # This needs to be outside of settings to avoid infinite recursion
-+    # (determining if nginx should be enabled and therefore the settings
-+    # modified).
-+    domain = lib.mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = ''
-+        The FQDN Invidious is reachable on.
-+
-+        This is used to configure nginx and for building absolute URLs.
-+      '';
-+    };
-+
-+    port = lib.mkOption {
-+      type = types.port;
-+      # Default from https://docs.invidious.io/Configuration.md
-+      default = 3000;
-+      description = ''
-+        The port Invidious should listen on.
-+
-+        To allow access from outside,
-+        you can use either <option>services.invidious.nginx</option>
-+        or add <literal>config.services.invidious.port</literal> to <option>networking.firewall.allowedTCPPorts</option>.
-+      '';
-+    };
-+
-+    database = {
-+      createLocally = lib.mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether to create a local database with PostgreSQL.
-+        '';
-+      };
-+
-+      host = lib.mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        description = ''
-+          The database host Invidious should use.
-+
-+          If <literal>null</literal>, the local unix socket is used. Otherwise
-+          TCP is used.
-+        '';
-+      };
-+
-+      port = lib.mkOption {
-+        type = types.port;
-+        default = options.services.postgresql.port.default;
-+        description = ''
-+          The port of the database Invidious should use.
-+
-+          Defaults to the the default postgresql port.
-+        '';
-+      };
-+
-+      passwordFile = lib.mkOption {
-+        type = types.nullOr types.str;
-+        apply = lib.mapNullable toString;
-+        default = null;
-+        description = ''
-+          Path to file containing the database password.
-+        '';
-+      };
-+    };
-+
-+    nginx.enable = lib.mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Whether to configure nginx as a reverse proxy for Invidious.
-+
-+        It serves it under the domain specified in <option>services.invidious.settings.domain</option> with enabled TLS and ACME.
-+        Further configuration can be done through <option>services.nginx.virtualHosts.''${config.services.invidious.settings.domain}.*</option>,
-+        which can also be used to disable AMCE and TLS.
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable (lib.mkMerge [
-+    serviceConfig
-+    localDatabaseConfig
-+    nginxConfig
-+  ]);
-+}
++    # Remove the state so the `initialScript` gets run
++    machine.succeed("systemctl stop postgresql")
++    machine.succeed("rm -r /var/lib/postgresql")
++    activate_specialisation("postgres-tcp")
++    machine.wait_for_open_port(port)
++    curl_assert_status_code(f"{url}/search", 200)
++  '';
++})
