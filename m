@@ -1,19 +1,21 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jigasi: init at 1.1-311-g3de47d0 + module
-Date: Tue, 07 Sep 2021 16:37:44 +0000
-Message-ID: <137003.rc703668294@nixpkgs.nixlore.dev>
-In-Reply-To: <137003@nixpkgs.nixlore.dev>
-References: <137003@nixpkgs.nixlore.dev>
+Subject: Re: mesa doesn't cross-compile anymore
+Date: Tue, 07 Sep 2021 16:39:29 +0000
+Message-ID: <136926.c914458775@nixpkgs.nixlore.dev>
+In-Reply-To: <136926@nixpkgs.nixlore.dev>
+References: <136926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137003#discussion_r703668294
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136926#issuecomment-914458775
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/jigasi/sip-communicator.properties b/pkgs/servers/jigasi/sip-communicator.properties
-> @@ -0,0 +1,252 @@
-> +#Sample config with one XMPP and one SIP account configured
-
-Does this file need to be committed in nixpkgs? It looks like it could just be copied from `$src` to `$out`.
+Anyway, meson log doesn't seem very helpful:
+```
+WARNING: Ignoring LLVM CMake dependency because dynamic was requested
+llvm-config binary missing from cross or native file, or env var undefined.
+Default target is not allowed for cross use
+llvm-config found: NO need '>= 3.9.0'
+```
