@@ -1,19 +1,19 @@
-From: "TimPut" <TimPut@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kstars: 3.5.3 -> 3.5.4
-Date: Tue, 07 Sep 2021 21:05:40 +0000
-Message-ID: <137009.r748423537@nixpkgs.nixlore.dev>
-In-Reply-To: <137009@nixpkgs.nixlore.dev>
-References: <137009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pikepdf: 2.16.1 -> 3.0.0
+Date: Tue, 07 Sep 2021 21:06:07 +0000
+Message-ID: <137007.r748424524@nixpkgs.nixlore.dev>
+In-Reply-To: <137007@nixpkgs.nixlore.dev>
+References: <137007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137009#pullrequestreview-748423537
-X-GitHub-Login: TimPut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137007#pullrequestreview-748424524
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-All good.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
-Reviewed-by: TimPut <TimPut@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
