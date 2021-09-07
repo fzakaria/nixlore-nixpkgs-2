@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exaile: init at 4.1.1
-Date: Tue, 07 Sep 2021 10:32:03 +0000
-Message-ID: <120761.rc703389035@nixpkgs.nixlore.dev>
+Date: Tue, 07 Sep 2021 13:35:55 +0000
+Message-ID: <120761.rc703516554@nixpkgs.nixlore.dev>
 In-Reply-To: <120761.rc621104180@nixpkgs.nixlore.dev>
 References: <120761@nixpkgs.nixlore.dev> <120761.rc621104180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120761#discussion_r703389035
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120761#discussion_r703516554
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +, streamripperSupport ? false
 > +, wikipediaSupport ? false
 
-> I guess I don't really accept the premise that it's a package manager's job to test whether the optional dependencies -- as declared by upstream -- are truly optional.
+> In the current setup there is not even a test that exile's build system accepts the libraries that we may pass to it.
 
-When you write an API with a bunch of knobs you usually want those to be tested. In the current setup there is not even a test that exile's build system accepts the libraries that we may pass to it. It will be up to a user to discover if something is broken.
+Is there a simple way to test packages with different combinations of inputs? I'm not familiar, though a hack would be to add another top level package `exaileWithPlugins` in which all the flags are true.
 
-> Also isn't your argument equally valid against any number of options?
+>> Also isn't your argument equally valid against any number of options?
 
-Not sure what you mean by that.
+> Not sure what you mean by that.
+
+I'm working from the assumption that options are not generally tested and if that's the case then it's not clear that many options are worse in principle than fewer options.
