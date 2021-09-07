@@ -1,15 +1,15 @@
-From: "john-consumable" <john-consumable@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] datadog-agent: 6.11.2 -> 7.30.2
-Date: Tue, 07 Sep 2021 21:01:04 +0000
-Message-ID: <136109.c914626227@nixpkgs.nixlore.dev>
-In-Reply-To: <136109@nixpkgs.nixlore.dev>
-References: <136109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mylvmbackup: init at 0.16
+Date: Tue, 07 Sep 2021 21:06:11 +0000
+Message-ID: <136500.merged.1631048771@nixpkgs.nixlore.dev>
+In-Reply-To: <136500@nixpkgs.nixlore.dev>
+References: <136500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136109#issuecomment-914626227
-X-GitHub-Login: john-consumable
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136500
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like I don't understand the integrations very well. Any help would be appreciated to help CI.
+Merged into master as a83b9d3a5896d166d8372017f194880ffcd42fd1.
