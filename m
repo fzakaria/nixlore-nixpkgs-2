@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests: ensure nix can fetch data from sandbox
-Date: Tue, 07 Sep 2021 10:31:37 +0000
-Message-ID: <135689.c914190293@nixpkgs.nixlore.dev>
+Date: Tue, 07 Sep 2021 14:52:08 +0000
+Message-ID: <135689.c914372701@nixpkgs.nixlore.dev>
 In-Reply-To: <135689@nixpkgs.nixlore.dev>
 References: <135689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135689#issuecomment-914190293
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135689#issuecomment-914372701
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somewhat related pr https://github.com/NixOS/nixpkgs/pull/136022 would be complementary.
-
-You could add this test to `passthru.tests` in `nix`. This also works for `nixUnstable` if you write something like `passthru.tests.nix-fetch = (pkgs.extend (final: prev: { nix = .....; })).nixosTests.nix-fetch`. The `....` part is tricky without https://github.com/NixOS/nixpkgs/pull/119942 (unmerged as of now) so it's ok if you only do `nix`.
+This test seems useful to have to me, to prevent nix regressions from passing through.
