@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.python-nomad: 1.3.0 -> 1.4.1
-Date: Tue, 07 Sep 2021 22:00:23 +0000
-Message-ID: <137006.r748465032@nixpkgs.nixlore.dev>
-In-Reply-To: <137006@nixpkgs.nixlore.dev>
-References: <137006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-irc 0.26.1 -> 0.30.0
+Date: Tue, 07 Sep 2021 22:02:53 +0000
+Message-ID: <137035.c914657352@nixpkgs.nixlore.dev>
+In-Reply-To: <137035@nixpkgs.nixlore.dev>
+References: <137035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137006#pullrequestreview-748465032
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137035#issuecomment-914657352
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+@ofborg test matrix-appservice-irc
