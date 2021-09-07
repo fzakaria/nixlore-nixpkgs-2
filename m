@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kotatogram-desktop segfault on voice message recording start
-Date: Tue, 07 Sep 2021 20:53:50 +0000
-Message-ID: <134740.c914622497@nixpkgs.nixlore.dev>
-In-Reply-To: <134740@nixpkgs.nixlore.dev>
-References: <134740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitlbee-plugins: use runCommandLocal instead of mkDerivation
+Date: Tue, 07 Sep 2021 22:57:40 +0000
+Message-ID: <134899.c914679098@nixpkgs.nixlore.dev>
+In-Reply-To: <134899@nixpkgs.nixlore.dev>
+References: <134899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134740#issuecomment-914622497
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134899#issuecomment-914679098
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh its a fork of telegram, alright
-
-i guess we could add a 4_3 package temporarily or override the ffmpeg in tdesktop and kotatogram
+I'll try to test and report on this tomorrow.
