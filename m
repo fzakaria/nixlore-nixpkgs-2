@@ -1,36 +1,61 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "Bastien Riviere" <babathriviere@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qmk: 0.0.52 -> 1.0.0
-Date: Tue, 07 Sep 2021 09:27:05 +0000
-Message-ID: <136976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qmk-dotty-dict: init at 1.3.0.post1
+Date: Tue, 07 Sep 2021 09:27:06 +0000
+Message-ID: <136976.patch.c59ff4e3c5a7@nixpkgs.nixlore.dev>
+In-Reply-To: <136976@nixpkgs.nixlore.dev>
+References: <136976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136976/commits/c59ff4e3c5a7a82fe6c552417dde2968ea394560
 X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update qmk to 1.0.0 
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136976
-base-commit: 3e788570514ec7098f2e7fd00edc673fc89b3a21
+ .../python-modules/qmk-dotty-dict/default.nix | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qmk-dotty-dict/default.nix
+
+diff --git a/pkgs/development/python-modules/qmk-dotty-dict/default.nix b/pkgs/development/python-modules/qmk-dotty-dict/default.nix
+new file mode 100644
+index 000000000000..c67d911a3eda
+--- /dev/null
++++ b/pkgs/development/python-modules/qmk-dotty-dict/default.nix
+@@ -0,0 +1,22 @@
++{ buildPythonPackage, fetchPypi, lib, pytest, setuptools-scm }:
++
++buildPythonPackage rec {
++  pname = "qmk_dotty_dict";
++  version = "1.3.0.post1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-O2EeOTZgv6poNcaOlHhLroD+B7hJCXi17KsDoNL8fqI=";
++  };
++
++  nativeBuildInputs = [ setuptools-scm ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Dictionary wrapper for quick access to deeply nested keys";
++    homepage = "https://github.com/pawelzny/dotty_dict";
++    license = licenses.mit;
++    maintainers = with maintainers; [ babariviere ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 924b56765e6d..0463b7020071 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7563,6 +7563,8 @@ in {
+ 
+   queuelib = callPackage ../development/python-modules/queuelib { };
+ 
++  qmk-dotty-dict = callPackage ../development/python-modules/qmk-dotty-dict {};
++
+   r2pipe = callPackage ../development/python-modules/r2pipe { };
+ 
+   rabbitpy = callPackage ../development/python-modules/rabbitpy { };
