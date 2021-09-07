@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/doc/configuration/adding-custom-packages to CommonMark
+Subject: Re: nixos/doc/configuration/customizing-packages.xml to CommonMark
 Date: Tue, 07 Sep 2021 02:55:22 +0000
-Message-ID: <128222.closed.1630983322@nixpkgs.nixlore.dev>
-In-Reply-To: <128222@nixpkgs.nixlore.dev>
-References: <128222@nixpkgs.nixlore.dev>
+Message-ID: <128225.closed.1630983322@nixpkgs.nixlore.dev>
+In-Reply-To: <128225@nixpkgs.nixlore.dev>
+References: <128225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128225
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
