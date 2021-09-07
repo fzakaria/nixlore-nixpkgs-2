@@ -1,17 +1,34 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: nix.sshServe: add write option
-Date: Tue, 07 Sep 2021 03:27:18 +0000
-Message-ID: <136703.c913963000@nixpkgs.nixlore.dev>
-In-Reply-To: <136703@nixpkgs.nixlore.dev>
-References: <136703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lollypop: 1.4.17 -> 1.4.23
+Date: Tue, 07 Sep 2021 03:38:44 +0000
+Message-ID: <136954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136703#issuecomment-913963000
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136954
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mean to say that in this case, the alice user needs to be added to the trusted users for this to work ? (whatever user key is in the keys thing).
+###### Motivation for this change
 
-@MatthewCroughan I guess when you tested, your user was already in the trusted users part ?
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/136954
+base-commit: 21a7695b8afb29c17ff47fbc0f4798b5a56ac23a
