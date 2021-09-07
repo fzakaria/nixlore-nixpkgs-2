@@ -1,36 +1,36 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obitools3: 3.0.0-beta14 -> 3.0.1b11
-Date: Tue, 07 Sep 2021 07:42:46 +0000
-Message-ID: <136967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obitools3: 3.0.0-beta14 -> 3.0.1b11
+Date: Tue, 07 Sep 2021 07:42:47 +0000
+Message-ID: <136967.patch.3bd1b0ed0de3@nixpkgs.nixlore.dev>
+In-Reply-To: <136967@nixpkgs.nixlore.dev>
+References: <136967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136967/commits/3bd1b0ed0de32ce0eab012ee9c1eea2b01616f40
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bug fixes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/136967
-base-commit: a350fcd078fee573955e0e0e1b36cc6e2a7efaa2
+ pkgs/applications/science/biology/obitools/obitools3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/obitools/obitools3.nix b/pkgs/applications/science/biology/obitools/obitools3.nix
+index 076e459c8f0b..d4a94570a732 100644
+--- a/pkgs/applications/science/biology/obitools/obitools3.nix
++++ b/pkgs/applications/science/biology/obitools/obitools3.nix
+@@ -6,11 +6,11 @@ in
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "obitools3";
+-  version = "3.0.0-beta14";
++  version = "3.0.1b11";
+ 
+   src = fetchurl {
+     url = "https://git.metabarcoding.org/obitools/${pname}/repository/v${version}/archive.tar.gz";
+-    sha256 = "17krklxfvxl6baf2m394gm1a88y0lg0bwqx20cf5q39zyw04z442";
++    sha256 = "1x7a0nrr9agg1pfgq8i1j8r1p6c0jpyxsv196ylix1dd2iivmas1";
+   };
+ 
+   preBuild = ''
