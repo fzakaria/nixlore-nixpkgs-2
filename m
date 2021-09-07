@@ -1,27 +1,15 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taoup: init at 1.1.14
-Date: Tue, 07 Sep 2021 11:47:03 +0000
-Message-ID: <136751.rc703438111@nixpkgs.nixlore.dev>
-In-Reply-To: <136751.rc703081485@nixpkgs.nixlore.dev>
-References: <136751@nixpkgs.nixlore.dev> <136751.rc703081485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lispPackages: add varjo
+Date: Tue, 07 Sep 2021 11:49:49 +0000
+Message-ID: <136927.merged.1631015389@nixpkgs.nixlore.dev>
+In-Reply-To: <136927@nixpkgs.nixlore.dev>
+References: <136927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136751#discussion_r703438111
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136927
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/taoup/default.nix b/pkgs/tools/misc/taoup/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +        cp taoup-fortune $out/bin
-> +        chmod +x $out/bin/taoup-fortune
-> +  '';
-> +
-> +  meta = {
-> +    description = "The Tao of Unix Programming (Ruby-powered ANSI colored fortunes)";
-> +    homepage = "https://github.com/globalcitizen/taoup";
-> +    license = lib.licenses.gpl3;
-
-Yep, this ended up `gpl3Only` now.  Thanks for pointing this out!
+Merged into master as bc06c93905f60a82d6ebbb78f78cf289257860cc.
