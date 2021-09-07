@@ -1,15 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] A plethora of ST forks!
-Date: Tue, 07 Sep 2021 02:00:17 +0000
-Message-ID: <136744.merged.1630980017@nixpkgs.nixlore.dev>
-In-Reply-To: <136744@nixpkgs.nixlore.dev>
-References: <136744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: 0.32.3 -> 0.33
+Date: Tue, 07 Sep 2021 02:03:08 +0000
+Message-ID: <136917.rc703127096@nixpkgs.nixlore.dev>
+In-Reply-To: <136917.patch.8276a5e67712@nixpkgs.nixlore.dev>
+References: <136917@nixpkgs.nixlore.dev> <136917.patch.8276a5e67712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136744
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136917#discussion_r703127096
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 674586d42844e83a803cd63ca9f60574129dbc12.
+> diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+> @@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+>      gnupg                     # undefined dependencies
+>      xapian gmime talloc zlib  # dependencies described in INSTALL
+>      perl
+> -    pythonPackages.python
+> +    (pythonPackages.python.withPackages (ps: [ps.setuptools ps.cffi]))
+
+Is python used at runtime here or at compile time and how is it used?
+`python.withPackages` seems wrong if it was used at runtime.
