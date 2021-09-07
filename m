@@ -1,19 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mikepurvis" <mikepurvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nlohmann_json: 3.9.1 -> 3.10.0
-Date: Mon, 06 Sep 2021 23:07:41 +0000
-Message-ID: <134801.c913891691@nixpkgs.nixlore.dev>
-In-Reply-To: <134801@nixpkgs.nixlore.dev>
-References: <134801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost171: remove
+Date: Tue, 07 Sep 2021 17:14:50 +0000
+Message-ID: <134930.c914481656@nixpkgs.nixlore.dev>
+In-Reply-To: <134930@nixpkgs.nixlore.dev>
+References: <134930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134801#issuecomment-913891691
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134930#issuecomment-914481656
+X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting these failures, haven't checked yet if they are related:
+I'm bummed about this change since boost 1.71 is the version in Ubuntu Focal, so it's a handy benchmark for stuff known to be source-compatible with that:
 
-```
-nixos-install-tools python38Packages.qiskit python38Packages.qiskit-aqua python39Packages.qiskit python39Packages.qiskit-aqua
-```
+https://packages.ubuntu.com/focal/libboost-dev
+
+I'm expecting 1.72 will be a fine replacement.
