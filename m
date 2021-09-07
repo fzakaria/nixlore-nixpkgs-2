@@ -1,12 +1,12 @@
 From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update vcsh to 2.x
-Date: Tue, 07 Sep 2021 09:43:34 +0000
-Message-ID: <136720.rc703354684@nixpkgs.nixlore.dev>
+Date: Tue, 07 Sep 2021 09:47:55 +0000
+Message-ID: <136720.rc703357815@nixpkgs.nixlore.dev>
 In-Reply-To: <136720.rc703324531@nixpkgs.nixlore.dev>
 References: <136720@nixpkgs.nixlore.dev> <136720.rc703324531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136720#discussion_r703354684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136720#discussion_r703357815
 X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +, autoconf
 > +, automake
 
-Hmmm, unless the parts to *run* the autoconf/automake generated bits are included in `makeWrapper` and/or `pkgconfig`. The tarball ships with a `configure` file build from `configure.ac` using `make dist`, so maybe the necessary batteries are included?
+Never mind, since a reconf is not needed to configure and build what is in the source dist taraball those shouldn't be needed, cf. https://github.com/NixOS/nixpkgs/pull/136453#issuecomment-914160411
