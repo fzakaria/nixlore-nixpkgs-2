@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] use buildcatrust to generate trust stores
-Date: Tue, 07 Sep 2021 13:27:41 +0000
-Message-ID: <136777.r747963859@nixpkgs.nixlore.dev>
-In-Reply-To: <136777@nixpkgs.nixlore.dev>
-References: <136777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/nixos: convert top-level release notes file to CommonMark
+Date: Tue, 07 Sep 2021 13:30:50 +0000
+Message-ID: <136985.c914308804@nixpkgs.nixlore.dev>
+In-Reply-To: <136985@nixpkgs.nixlore.dev>
+References: <136985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136777#pullrequestreview-747963859
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136985#issuecomment-914308804
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initial impression, will have a more thorough look later hopefully.
+I've converted this to a draft because it changes the release notes from an appendix to a chapter, which is unwanted.
