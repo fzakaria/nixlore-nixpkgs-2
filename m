@@ -1,35 +1,32 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blackbox: only doCheck on x86_64-linux
-Date: Tue, 07 Sep 2021 20:38:20 +0000
-Message-ID: <137027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blackbox: only doCheck on x86_64-linux
+Date: Tue, 07 Sep 2021 20:38:21 +0000
+Message-ID: <137027.patch.a47005debe81@nixpkgs.nixlore.dev>
+In-Reply-To: <137027@nixpkgs.nixlore.dev>
+References: <137027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137027/commits/a47005debe819fc4fd83024e7be9c268788767a4
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #134445
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137027
-base-commit: 10ce023e3d9c49111a05acb42930535b9d43097d
+ pkgs/applications/version-management/blackbox/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/version-management/blackbox/default.nix b/pkgs/applications/version-management/blackbox/default.nix
+index 5c802d8a300a..06a941de7b46 100644
+--- a/pkgs/applications/version-management/blackbox/default.nix
++++ b/pkgs/applications/version-management/blackbox/default.nix
+@@ -24,7 +24,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ gnupg ];
+ 
+-  doCheck = true;
++  # https://github.com/NixOS/nixpkgs/issues/134445
++  doCheck = !stdenv.isDarwin && stdenv.isx86_64;
+ 
+   checkInputs = [
+     expect
