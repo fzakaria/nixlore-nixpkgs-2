@@ -1,21 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-server: init code-server-module
-Date: Tue, 07 Sep 2021 21:03:06 +0000
-Message-ID: <135601.r748411622@nixpkgs.nixlore.dev>
-In-Reply-To: <135601@nixpkgs.nixlore.dev>
-References: <135601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioesphomeapi: 7.0.0 -> 8.0.0
+Date: Tue, 07 Sep 2021 21:16:15 +0000
+Message-ID: <135669.c914634896@nixpkgs.nixlore.dev>
+In-Reply-To: <135669@nixpkgs.nixlore.dev>
+References: <135669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#pullrequestreview-748411622
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135669#issuecomment-914634896
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Just a few more small things. Also, please squash this down to 2 commits:
-- adding yourself to the maintainers list
-- adding the module
-
-Thanks!
+Yes, I was wrong about the changes. Should have go along with 2021.9.0 not before.
