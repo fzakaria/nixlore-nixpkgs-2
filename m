@@ -1,31 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-toml: fix branch name
-Date: Tue, 07 Sep 2021 16:11:57 +0000
-Message-ID: <136999.patch.cc2c2e378141@nixpkgs.nixlore.dev>
-In-Reply-To: <136999@nixpkgs.nixlore.dev>
-References: <136999@nixpkgs.nixlore.dev>
+Subject: Re: gnum4 is broken on staging
+Date: Tue, 07 Sep 2021 16:14:37 +0000
+Message-ID: <136994.c914441535@nixpkgs.nixlore.dev>
+In-Reply-To: <136994@nixpkgs.nixlore.dev>
+References: <136994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136999/commits/cc2c2e378141c2cd28ff71c7cb3cc637687f0197
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136994#issuecomment-914441535
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c274e414cd50..3bc923211db7 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -56,7 +56,7 @@ camspiers/lens.vim
- camspiers/snap@main
- carlitux/deoplete-ternjs
- ccarpita/rtorrent-syntax-file
--cespare/vim-toml
-+cespare/vim-toml@main
- chaoren/vim-wordmotion
- chikatoike/concealedyank.vim
- chikatoike/sourcemap.vim
+Yeah, this merge seems broken in a number of respects; it rolls a bunch of things back because it merged in 9af75b49ecb672ee64a69ada43360dab89d08e59...
