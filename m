@@ -1,15 +1,19 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "TimPut" <TimPut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvidia-{docker,podman}: update
-Date: Tue, 07 Sep 2021 21:02:05 +0000
-Message-ID: <136958.c914627108@nixpkgs.nixlore.dev>
-In-Reply-To: <136958@nixpkgs.nixlore.dev>
-References: <136958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kstars: 3.5.3 -> 3.5.4
+Date: Tue, 07 Sep 2021 21:05:40 +0000
+Message-ID: <137009.r748423537@nixpkgs.nixlore.dev>
+In-Reply-To: <137009@nixpkgs.nixlore.dev>
+References: <137009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136958#issuecomment-914627108
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137009#pullrequestreview-748423537
+X-GitHub-Login: TimPut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lovesegfault Do you need me to test this on one of my boxen?
+Approved.
+
+All good.
+
+Reviewed-by: TimPut <TimPut@users.noreply.github.com>
