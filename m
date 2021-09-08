@@ -1,36 +1,71 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foreman: 0.78.0 -> 0.87.2
-Date: Wed, 08 Sep 2021 09:45:33 +0000
-Message-ID: <137086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foreman: 0.78.0 -> 0.87.2
+Date: Wed, 08 Sep 2021 09:45:34 +0000
+Message-ID: <137086.patch.50793c3c457d@nixpkgs.nixlore.dev>
+In-Reply-To: <137086@nixpkgs.nixlore.dev>
+References: <137086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137086/commits/50793c3c457d6383b66b352ff185c612617be16f
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-CVE fixes #90776
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #90776
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137086
-base-commit: 02a3844bad2f7e97a5435aef44e27009f38a11ee
+ pkgs/tools/system/foreman/Gemfile.lock |  8 +++-----
+ pkgs/tools/system/foreman/gemset.nix   | 16 +++++-----------
+ 2 files changed, 8 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/tools/system/foreman/Gemfile.lock b/pkgs/tools/system/foreman/Gemfile.lock
+index a2a7824f7aa8..1bafc658cbc0 100644
+--- a/pkgs/tools/system/foreman/Gemfile.lock
++++ b/pkgs/tools/system/foreman/Gemfile.lock
+@@ -1,15 +1,13 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    foreman (0.78.0)
+-      thor (~> 0.19.1)
+-    thor (0.19.1)
++    foreman (0.87.2)
+ 
+ PLATFORMS
+-  ruby
++  x86_64-linux
+ 
+ DEPENDENCIES
+   foreman
+ 
+ BUNDLED WITH
+-   2.1.4
++   2.2.20
+diff --git a/pkgs/tools/system/foreman/gemset.nix b/pkgs/tools/system/foreman/gemset.nix
+index f747a2b0634a..d5b053daf4c0 100644
+--- a/pkgs/tools/system/foreman/gemset.nix
++++ b/pkgs/tools/system/foreman/gemset.nix
+@@ -1,18 +1,12 @@
+ {
+-  thor = {
+-    version = "0.19.1";
+-    source = {
+-      type = "gem";
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "08p5gx18yrbnwc6xc0mxvsfaxzgy2y9i78xq7ds0qmdm67q39y4z";
+-    };
+-  };
+   foreman = {
+-    version = "0.78.0";
++    groups = ["default"];
++    platforms = [];
+     source = {
+-      type = "gem";
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1caz8mi7gq1hs4l1flcyyw1iw1bdvdbhppsvy12akr01k3s17xaq";
++      sha256 = "0szgxvnzwkzrfbq5dkwa98mig78aqglfy6irdsvq1gq045pbq9r7";
++      type = "gem";
+     };
++    version = "0.87.2";
+   };
+ }
