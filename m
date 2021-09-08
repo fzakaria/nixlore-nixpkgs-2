@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.perf-tools: clarify license
-Date: Wed, 08 Sep 2021 17:17:39 +0000
-Message-ID: <136187.merged.1631121459@nixpkgs.nixlore.dev>
-In-Reply-To: <136187@nixpkgs.nixlore.dev>
-References: <136187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] hip: init at 4.3.1
+Date: Wed, 08 Sep 2021 17:36:34 +0000
+Message-ID: <136445.rc704635514@nixpkgs.nixlore.dev>
+In-Reply-To: <136445.rc703006611@nixpkgs.nixlore.dev>
+References: <136445@nixpkgs.nixlore.dev> <136445.rc703006611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136187
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136445#discussion_r704635514
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fb4400c912004a2f83a1c493737165fa9d3b6d8.
+> diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +    repo = "HIP";
+> +    rev = "rocm-${version}";
+> +    sha256 = "sha256-dUdP32H0u6kVItS+VUE549vvxkV1mSN84HvyfeK2hEE=";
+> +  };
+> +
+> +  # FIXME: https://github.com/ROCm-Developer-Tools/HIP/issues/2317
+> +  postPatch = ''
+> +    cp ${rocm-opencl-runtime.src}/amdocl/cl_vk_amd.hpp amdocl/
+
+@acowley Am I cleared to merge this even with this fix?
