@@ -1,15 +1,15 @@
-From: "eliaslfox" <eliaslfox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: Only install nvidia-persistenced when it is enabled as a service
-Date: Mon, 30 Aug 2021 20:01:13 +0000
-Message-ID: <90639.closed.1630353673@nixpkgs.nixlore.dev>
-In-Reply-To: <90639@nixpkgs.nixlore.dev>
-References: <90639@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: foreman-0.78.0: 29 advisories [8.8]
+Date: Wed, 08 Sep 2021 09:59:16 +0000
+Message-ID: <90776.closed.1631095156@nixpkgs.nixlore.dev>
+In-Reply-To: <90776@nixpkgs.nixlore.dev>
+References: <90776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90639
-X-GitHub-Login: eliaslfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90776
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
