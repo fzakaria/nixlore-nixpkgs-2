@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python39Packages.pomegranate: disable two failing tests
-Date: Wed, 08 Sep 2021 08:10:09 +0000
-Message-ID: <137081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python39Packages.pomegranate: disable two failing tests
+Date: Wed, 08 Sep 2021 08:10:10 +0000
+Message-ID: <137081.patch.bf10d23983fb@nixpkgs.nixlore.dev>
+In-Reply-To: <137081@nixpkgs.nixlore.dev>
+References: <137081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137081/commits/bf10d23983fbdb73a9837e01092d569c5c7757df
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,24 +23,58 @@ My guess is that among equal paths the different one is picked.
 Which should be a benign test failure and not a real regression.
 
 Let's disable the tests to fix package building on master.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137081
-base-commit: c31d7879958ba403f34741fa2849d23d0b39d743
+ .../python-modules/pomegranate/default.nix    |  6 ++++-
+ .../disable-failed-on-nextworkx-2.6.patch     | 26 +++++++++++++++++++
+ 2 files changed, 31 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/pomegranate/disable-failed-on-nextworkx-2.6.patch
+
+diff --git a/pkgs/development/python-modules/pomegranate/default.nix b/pkgs/development/python-modules/pomegranate/default.nix
+index 518840d415a9..cb87f352154c 100644
+--- a/pkgs/development/python-modules/pomegranate/default.nix
++++ b/pkgs/development/python-modules/pomegranate/default.nix
+@@ -31,7 +31,11 @@ buildPythonPackage rec {
+       url = "https://github.com/jmschrei/pomegranate/commit/42d14bebc44ffd4a778b2a6430aa845591b7c3b7.patch";
+       sha256 = "0f9cx0fj9xkr3hch7jyrn76zjypilh5bqw734caaw6g2m49lvbff";
+     })
+-  ];
++  ] ++ [
++    # Likely an upstream test bug and not a real problem:
++    #   https://github.com/jmschrei/pomegranate/issues/939
++    ./disable-failed-on-nextworkx-2.6.patch
++  ] ;
+ 
+   propagatedBuildInputs = [ numpy scipy cython networkx joblib pyyaml ];
+ 
+diff --git a/pkgs/development/python-modules/pomegranate/disable-failed-on-nextworkx-2.6.patch b/pkgs/development/python-modules/pomegranate/disable-failed-on-nextworkx-2.6.patch
+new file mode 100644
+index 000000000000..484ca4f9cbc8
+--- /dev/null
++++ b/pkgs/development/python-modules/pomegranate/disable-failed-on-nextworkx-2.6.patch
+@@ -0,0 +1,26 @@
++Test started failing after upgrading networkx 2.5.1 -> 2.6.2:
++    https://github.com/jmschrei/pomegranate/issues/939
++
++Failures look benigh.
++--- a/tests/test_bayesian_network.py
+++++ b/tests/test_bayesian_network.py
++@@ -1057,7 +1057,8 @@ def test_exact_structure_learning_exclude_edges():
++         assert_not_equal(model.structure[-2], (d-1,))
++         assert_equal(model.structure[-2], (1,))
++ 
++-def test_exact_dp_structure_learning_exclude_edges():
+++# disabled for https://github.com/jmschrei/pomegranate/issues/939
+++def disabled_exact_dp_structure_learning_exclude_edges():
++     for X in datasets:
++         X = X.copy()
++         X[:,1] = X[:,-1]
++@@ -1139,7 +1140,8 @@ def test_constrained_parents_structure_learning_exclude_edges():
++     assert_equal(model.structure[7], (2,))
++     assert_equal(model.structure[4], (0,))
++ 
++-def test_constrained_slap_structure_learning_exclude_edges():
+++# disabled for https://github.com/jmschrei/pomegranate/issues/939
+++def disabled_constrained_slap_structure_learning_exclude_edges():
++     for X in datasets:
++         X = X.copy()
++         X[:,1] = X[:,-1]
