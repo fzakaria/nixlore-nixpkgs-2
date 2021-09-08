@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: systemd unit hardening
-Date: Wed, 08 Sep 2021 08:59:07 +0000
-Message-ID: <134174.merged.1631091547@nixpkgs.nixlore.dev>
-In-Reply-To: <134174@nixpkgs.nixlore.dev>
-References: <134174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: remove udev-settle dependency
+Date: Wed, 08 Sep 2021 10:18:41 +0000
+Message-ID: <134302.c915110284@nixpkgs.nixlore.dev>
+In-Reply-To: <134302@nixpkgs.nixlore.dev>
+References: <134302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134174
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134302#issuecomment-915110284
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f96ba73ac0057f5da7920b9635b25938508ad39b.
+ping @NixOS/gnome @dasj19 @maxeaubrey
