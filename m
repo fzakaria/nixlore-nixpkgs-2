@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.corn: c366d3f01ec1812b145117a4da940518b092d3a6 -> 8.13.0
-Date: Wed, 08 Sep 2021 11:15:48 +0000
-Message-ID: <136989.merged.1631099748@nixpkgs.nixlore.dev>
-In-Reply-To: <136989@nixpkgs.nixlore.dev>
-References: <136989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [21.05] Jenkins updates
+Date: Wed, 08 Sep 2021 11:25:08 +0000
+Message-ID: <136790.c915151511@nixpkgs.nixlore.dev>
+In-Reply-To: <136790@nixpkgs.nixlore.dev>
+References: <136790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136989
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136790#issuecomment-915151511
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eebd96344d1603a87263b1709590a5539fd6fbe.
+Result of `nixpkgs-review pr 136790` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  1 package failed to build:
+
+- nixos-install-tools
+
+  1 package built:
+
+- jenkins
