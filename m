@@ -1,27 +1,27 @@
-From: "oppiliappan" <oppiliappan@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htmlq: init at 0.2.0
-Date: Wed, 08 Sep 2021 05:38:49 +0000
-Message-ID: <137064.rc704062433@nixpkgs.nixlore.dev>
-In-Reply-To: <137064.patch.29d262cf7faa@nixpkgs.nixlore.dev>
-References: <137064@nixpkgs.nixlore.dev> <137064.patch.29d262cf7faa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ghcjs: init at 8.10.7
+Date: Wed, 08 Sep 2021 05:39:07 +0000
+Message-ID: <137066.rc704062515@nixpkgs.nixlore.dev>
+In-Reply-To: <137066.patch.feac31b1f05b@nixpkgs.nixlore.dev>
+References: <137066@nixpkgs.nixlore.dev> <137066.patch.feac31b1f05b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137064#discussion_r704062433
-X-GitHub-Login: oppiliappan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137066#discussion_r704062515
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5973,6 +5973,10 @@ with pkgs;
->  
->    html-proofer = callPackage ../tools/misc/html-proofer { };
->  
-> +  htmlq = callPackage ../development/tools/htmlq {
-> +    inherit (pkgs.darwin.apple_sdk.frameworks) Security;
+> diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+> @@ -156,6 +156,10 @@ stdenv.mkDerivation (rec {
+>      # upstream patch. Don't forget to check backport status of the upstream patch
+>      # when adding new GHC releases in nixpkgs.
+>      ./respect-ar-path.patch
+> +
+> +    # In order to build ghcjs packages, the Cabal of the ghc used for the ghcjs
+> +    # needs to be patched. Ref https://github.com/haskell/cabal/pull/7575
+> +    ./cabal-ghcjs-support.patch
 
-```suggestion
-    inherit (darwin.apple_sdk.frameworks) Security;
-```
+Is it possible to `fetchpatch` one of the commits from this PR (or possibly all commits from this PR) instead of adding this patch to nixpkgs?
 
-I think `pkgs` is not required.
+In general, we try not to add raw .patch files to nixpkgs if we can avoid it.
