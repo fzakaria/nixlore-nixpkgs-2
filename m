@@ -1,15 +1,22 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode fails to download
-Date: Wed, 08 Sep 2021 10:20:20 +0000
-Message-ID: <137057.closed.1631096420@nixpkgs.nixlore.dev>
-In-Reply-To: <137057@nixpkgs.nixlore.dev>
-References: <137057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pomegranate: disable two failing tests
+Date: Wed, 08 Sep 2021 10:37:14 +0000
+Message-ID: <137081.c915121658@nixpkgs.nixlore.dev>
+In-Reply-To: <137081@nixpkgs.nixlore.dev>
+References: <137081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137057
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137081#issuecomment-915121658
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 137081` at bf10d239 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python38Packages.cnvkit
+- python38Packages.pomegranate
+- python39Packages.cnvkit
+- python39Packages.pomegranate
