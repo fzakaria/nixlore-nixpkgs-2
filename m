@@ -1,31 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/applications/networking/p2p/tremc/default.nix
-Date: Wed, 08 Sep 2021 14:19:13 +0000
-Message-ID: <137107.patch.bcd9ee5925ed@nixpkgs.nixlore.dev>
-In-Reply-To: <137107@nixpkgs.nixlore.dev>
-References: <137107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipfs: default to not listen on the local network
+Date: Wed, 08 Sep 2021 14:21:32 +0000
+Message-ID: <137070.rc704468599@nixpkgs.nixlore.dev>
+In-Reply-To: <137070.patch.9dadc9a4137d@nixpkgs.nixlore.dev>
+References: <137070@nixpkgs.nixlore.dev> <137070.patch.9dadc9a4137d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137107/commits/bcd9ee5925eddba6c070c35cf8f7a40185da8ef3
-X-GitHub-Login: pborzenkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137070#discussion_r704468599
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/tremc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -142,6 +142,35 @@ in
+>          description = "If set to true, the repo won't be initialized with help files";
 
-diff --git a/pkgs/applications/networking/p2p/tremc/default.nix b/pkgs/applications/networking/p2p/tremc/default.nix
-index 3db7345fdec0..ea6b92c08e7e 100644
---- a/pkgs/applications/networking/p2p/tremc/default.nix
-+++ b/pkgs/applications/networking/p2p/tremc/default.nix
-@@ -24,7 +24,7 @@ python3Packages.buildPythonApplication rec {
-   patches = [
-     # Remove when version >0.9.2 is released
-     (fetchpatch {
--      url = "https://github.com/tremc/tremc/pull/61/commits/bdffff2bd76186a4e3488b83f719fc7f7e3362b6.patch";
-+      url = "https://github.com/tremc/tremc/commit/bdffff2bd76186a4e3488b83f719fc7f7e3362b6.patch";
-       sha256 = "1zip2skh22v0yyv2hmszxn5jshp9m1jpw0fsyfvmqfxzq7m3czy5";
-       name = "replace-decodestring-with-decodebytes.patch";
-     })
+It sounds like the real solution here is just to set the "server" profile which filters these local IPs by default IIUC. I'm not completely opposed to making server the default but I don't think we should be applying this blacklist by default just because some hosting providers get grumpy.
