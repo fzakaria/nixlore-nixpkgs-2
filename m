@@ -1,15 +1,18 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Add dry activation for users/groups
-Date: Wed, 08 Sep 2021 15:58:49 +0000
-Message-ID: <136605.c915364903@nixpkgs.nixlore.dev>
-In-Reply-To: <136605@nixpkgs.nixlore.dev>
-References: <136605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [21.05] Jenkins updates
+Date: Wed, 08 Sep 2021 16:04:43 +0000
+Message-ID: <136790.c915369574@nixpkgs.nixlore.dev>
+In-Reply-To: <136790@nixpkgs.nixlore.dev>
+References: <136790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136605#issuecomment-915364903
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136790#issuecomment-915369574
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test mutableUsers
+> 1 package failed to build:
+>    nixos-install-tools
+
+It built fine here.
