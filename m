@@ -1,63 +1,57 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.scp: 0.13.6 -> 0.14.0
-Date: Wed, 08 Sep 2021 19:08:54 +0000
-Message-ID: <137119.c915497746@nixpkgs.nixlore.dev>
-In-Reply-To: <137119@nixpkgs.nixlore.dev>
-References: <137119@nixpkgs.nixlore.dev>
+Subject: metasploit no longer builds on unstable
+Date: Wed, 08 Sep 2021 19:17:47 +0000
+Message-ID: <137125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137119#issuecomment-915497746
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137125
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137119` at 92257f63 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+Metasploit no longer builds when pulled from unstable branch.
 
-  1 package failed to build:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+`nix run nixpkgs/nixos-unstable#metasploit`
 
-- azure-cli <https://gist.github.com/318d860e61b567b9be896d45122e8d18>
+### Additional context
+The commit https://github.com/NixOS/nixpkgs/commit/ee79ba102299e06b0b3d2cde443c85282a6a8588 seems to be the point at which it stops building.
+[Example of failing build](https://github.com/NixOS/nixpkgs/files/7131266/build.txt)
 
-  12 packages built successfully:
+This fails for me:
+`nix run nixpkgs/ee79ba102299e06b0b3d2cde443c85282a6a8588#metasploit`
+This runs as expected:
+`nix run nixpkgs/c0e1f01e435e69be409a98d92934a51495ceb2c4#metasploit`
 
-- ansible (ansible_2_11 ,python39Packages.ansible-core)
-- ansible-lint (python39Packages.ansible-lint)
-- ansible_2_10 (python39Packages.ansible-base)
-- python38Packages.ansible-base
-- python38Packages.ansible-core
-- python38Packages.ansible-lint
-- python38Packages.junos-eznc
-- python38Packages.robotframework-sshlibrary
-- python38Packages.scp
-- python39Packages.junos-eznc
-- python39Packages.robotframework-sshlibrary
-- python39Packages.scp
+### Notify maintainers
+@makefu
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
---------
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.61, NixOS, 21.05.20210902.6bfe71f (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nixpkgs`
 
-Result of `nixpkgs-review pr 137119` at 92257f63 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```
 
-  1 package failed to build:
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+    metasploit
+# a list of nixos modules affected by the problem
+module:
+```
 
-- azure-cli <https://gist.github.com/82521ca222202758eafa50b24cc77c27>
-
-  12 packages built successfully:
-
-- ansible (ansible_2_11 ,python39Packages.ansible-core)
-- ansible-lint (python39Packages.ansible-lint)
-- ansible_2_10 (python39Packages.ansible-base)
-- python38Packages.ansible-base
-- python38Packages.ansible-core
-- python38Packages.ansible-lint
-- python38Packages.junos-eznc
-- python38Packages.robotframework-sshlibrary
-- python38Packages.scp
-- python39Packages.junos-eznc
-- python39Packages.robotframework-sshlibrary
-- python39Packages.scp
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137125
