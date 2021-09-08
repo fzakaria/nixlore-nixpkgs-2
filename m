@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkShell: exclude inputsFrom from merged inputs
-Date: Wed, 08 Sep 2021 11:53:10 +0000
-Message-ID: <137005.merged.1631101990@nixpkgs.nixlore.dev>
-In-Reply-To: <137005@nixpkgs.nixlore.dev>
-References: <137005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: add experimental support
+Date: Wed, 08 Sep 2021 12:01:58 +0000
+Message-ID: <136980.c915173172@nixpkgs.nixlore.dev>
+In-Reply-To: <136980@nixpkgs.nixlore.dev>
+References: <136980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137005
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136980#issuecomment-915173172
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 087513bc11ed548a98587a7ac6b69472e3323231.
+I'm not opposed to having an option like this, just curious what it is needed for. It would be good to have this option documented and the documentation actively kept up to date if it gets added, so people can better evaluate whether they really need it.
+
+Then again it *is* for experimental stuff, so having a bit of friction to using it is not necessarily a bad thing as far as the stability of the average system is concerned.
