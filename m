@@ -1,18 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 2.4pre20210802_47e96bb -> 2.4pre20210908_3c56f62
-Date: Wed, 08 Sep 2021 10:00:05 +0000
-Message-ID: <136463.c915097810@nixpkgs.nixlore.dev>
-In-Reply-To: <136463@nixpkgs.nixlore.dev>
-References: <136463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/owncast: init at 0.0.8
+Date: Wed, 08 Sep 2021 10:07:07 +0000
+Message-ID: <136233.c915102517@nixpkgs.nixlore.dev>
+In-Reply-To: <136233@nixpkgs.nixlore.dev>
+References: <136233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136463#issuecomment-915097810
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136233#issuecomment-915102517
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a problem with going forward a bit more (when I filed the PR I just used the latest rev of master :)), it should be tested 
-by a few people before merging it.
+@aanderse Thank you for the suggestions!
+They made a lot of sense to me & I applied as much as I could by myself.
 
-However, the Darwin thing is indeed an issue, but neither do I own a Mac nor do I have the capacity to look into this currently. So @ncfavier I guess the easiest thing to do is to set `nix.package = pkgs.nixUnstable.overrideAttrs (old: /* ... */)` and modify the source accordingly if you really need the bugfix you linked (the only rebuild will be `nixUnstable` itself then and that doesn't take too much time, so it shouldn't be such a big deal).
+I noticed, I made a mistake in my PR, it needs to be:
+```nix
+wantedBy = [ "default.target" ];
+```
+Otherwise, the cp workaround won't work. I corrected that as well.
+
+You asked, if there is a way around the preStart script.
+To my knowledge, it's needed: owncast makes the assumption, we execute it from the source directory. It needs read only access to those two folders. If they  do not exist, it tries to create them by itself. Unfortunately, it won't create all the files necessary for the application to work -> it crashes.
+
+Update:
+I was able to make `serviceConfig.StateDirectory` work.
+I'm still trying to find a way arround the preStart workarround.
+
+Thank you for your help!!
