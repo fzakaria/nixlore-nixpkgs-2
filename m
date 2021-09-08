@@ -1,50 +1,55 @@
-From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] hip: add update script
-Date: Wed, 08 Sep 2021 17:46:28 +0000
-Message-ID: <137117.patch.48a54cc8203c@nixpkgs.nixlore.dev>
-In-Reply-To: <137117@nixpkgs.nixlore.dev>
-References: <137117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 8.1.2 -> 8.1.3
+Date: Wed, 08 Sep 2021 17:48:55 +0000
+Message-ID: <137111.c915444528@nixpkgs.nixlore.dev>
+In-Reply-To: <137111@nixpkgs.nixlore.dev>
+References: <137111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137117/commits/48a54cc8203c3a7dab60e3e87132087a9e3d946f
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137111#issuecomment-915444528
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/hip/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Result of `nixpkgs-review pr 137111` at 427403fc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
-index ff5a34330ede..6a1e6383958d 100644
---- a/pkgs/development/compilers/hip/default.nix
-+++ b/pkgs/development/compilers/hip/default.nix
-@@ -20,6 +20,7 @@
- , rocm-runtime
- , rocm-thunk
- , rocminfo
-+, writeScript
- , writeText
- }:
- 
-@@ -163,4 +164,19 @@ stdenv.mkDerivation rec {
-     wrapProgram $out/bin/hipcc --set HIP_PATH $out --set HSA_PATH ${rocm-runtime} --set HIP_CLANG_PATH ${clang}/bin --prefix PATH : ${lld}/bin --set NIX_CC_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt} 1 --prefix NIX_LDFLAGS ' ' -L${compiler-rt}/lib --prefix NIX_LDFLAGS_FOR_TARGET ' ' -L${compiler-rt}/lib
-     wrapProgram $out/bin/hipconfig --set HIP_PATH $out --set HSA_PATH ${rocm-runtime} --set HIP_CLANG_PATH ${clang}/bin
-   '';
-+
-+  passthru.updateScript = writeScript "update.sh" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p curl jq common-updater-scripts
-+    version="$(curl -sL "https://api.github.com/repos/ROCm-Developer-Tools/HIP/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
-+    update-source-version hip "$version"
-+  '';
-+
-+  meta = with lib; {
-+    description = "C++ Heterogeneous-Compute Interface for Portability";
-+    homepage = "https://github.com/ROCm-Developer-Tools/HIP";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ lovesegfault ];
-+    platforms = platforms.linux;
-+  };
- }
+  1 package failed to build:
+
+- grafana <https://gist.github.com/116d4111d9ff1e1975caef6879b66c8c>
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/monitoring/grafana/default.nix:70:5:
+```
+   |
+70 |     license = licenses.agpl3;
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 137111` at 427403fc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- grafana
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/monitoring/grafana/default.nix:70:5:
+```
+   |
+70 |     license = licenses.agpl3;
+   |     ^
+```
