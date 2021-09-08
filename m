@@ -1,39 +1,46 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] rocm: add update scripts
-Date: Wed, 08 Sep 2021 17:46:17 +0000
-Message-ID: <137117@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] rocm-smi: add update script and fix url
+Date: Wed, 08 Sep 2021 17:46:18 +0000
+Message-ID: <137117.patch.52e1574f251c@nixpkgs.nixlore.dev>
+In-Reply-To: <137117@nixpkgs.nixlore.dev>
+References: <137117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137117/commits/52e1574f251cafac2c8520bf48db6353178b0f12
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Tested OpenCL with an example and it still works.
-
-To update everything with the update scripts:
-```shell
-for f in rocm-smi rocm-cmake rocm-thunk rocm-runtime rocm-opencl-runtime rocm-device-libs rocm-comgr rocclr rocminfo llvmPackages_rocm.llvm hip; nix-shell maintainers/scripts/update.nix --argstr commit true --argstr package $f; end
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137117
-base-commit: dd50512f677aed11088ff227e7b3b8801841abed
+ pkgs/tools/system/rocm-smi/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/rocm-smi/default.nix b/pkgs/tools/system/rocm-smi/default.nix
+index bbee315e9c70..52b75b7a4e9e 100644
+--- a/pkgs/tools/system/rocm-smi/default.nix
++++ b/pkgs/tools/system/rocm-smi/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, wrapPython }:
++{ lib, stdenv, fetchFromGitHub, writeScript, cmake, wrapPython }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rocm-smi";
+@@ -42,9 +42,16 @@ stdenv.mkDerivation rec {
+     wrapPythonProgramsIn $out/bin
+   '';
+ 
++  passthru.updateScript = writeScript "update.sh" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p curl jq common-updater-scripts
++    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/rocm_smi_lib/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
++    update-source-version rocm-smi "$version"
++  '';
++
+   meta = with lib; {
+     description = "System management interface for AMD GPUs supported by ROCm";
+-    homepage = "https://github.com/RadeonOpenCompute/ROC-smi";
++    homepage = "https://github.com/RadeonOpenCompute/rocm_smi_lib";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ lovesegfault ];
+     platforms = [ "x86_64-linux" ];
