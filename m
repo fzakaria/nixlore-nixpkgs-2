@@ -1,19 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud Theming Favicon Resets when nextcloud-update-plugins
-Date: Wed, 08 Sep 2021 14:48:20 +0000
-Message-ID: <135899.c915305968@nixpkgs.nixlore.dev>
-In-Reply-To: <135899@nixpkgs.nixlore.dev>
-References: <135899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_4: 4.1.0 -> 4.2.1
+Date: Wed, 08 Sep 2021 15:58:15 +0000
+Message-ID: <136004.c915364460@nixpkgs.nixlore.dev>
+In-Reply-To: <136004@nixpkgs.nixlore.dev>
+References: <136004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135899#issuecomment-915305968
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136004#issuecomment-915364460
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cannot reproduce, at least it doesn't reset when running `nextcloud-update-plugins.service`. Also, "Wait until X" isn't really helpful when having to reproduce something :) 
-
-It would be helpful to know which version of Nextcloud and which apps you're using. Also, are there any helpful logs? And would you mind sharing your config?
-
-I'm also not really sure if that's an actual distro bug. Have you checked if there are similar issues reported in the upstream issue-tracker?
+seeing same debug message for 21.05 4.1.0 in hydra https://hydra.nixos.org/build/151636357#tabs-buildsteps
+cpp example - not sure if it was tested on darwin in hydra yet, here are some pending jobs https://hydra.nixos.org/eval/1702415?filter=bazel_4&compare=1702318&full=#tabs-unfinished
