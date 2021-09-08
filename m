@@ -1,43 +1,44 @@
 From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] rocm-thunk: add update script
-Date: Wed, 08 Sep 2021 17:46:20 +0000
-Message-ID: <137117.patch.ea2a723c00f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] rocm-runtime: add update script
+Date: Wed, 08 Sep 2021 17:46:21 +0000
+Message-ID: <137117.patch.315631dfe364@nixpkgs.nixlore.dev>
 In-Reply-To: <137117@nixpkgs.nixlore.dev>
 References: <137117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137117/commits/ea2a723c00f7c3f083042aa45b967655a74ab6a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137117/commits/315631dfe3645fd92f75de90c39932164a38ebbd
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rocm-thunk/default.nix | 8 ++++++++
+ pkgs/development/libraries/rocm-runtime/default.nix | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/rocm-thunk/default.nix b/pkgs/development/libraries/rocm-thunk/default.nix
-index 432688e1bfb5..4d641f873021 100644
---- a/pkgs/development/libraries/rocm-thunk/default.nix
-+++ b/pkgs/development/libraries/rocm-thunk/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
+diff --git a/pkgs/development/libraries/rocm-runtime/default.nix b/pkgs/development/libraries/rocm-runtime/default.nix
+index fc3c627a5628..ceaa164b867e 100644
+--- a/pkgs/development/libraries/rocm-runtime/default.nix
++++ b/pkgs/development/libraries/rocm-runtime/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
  , fetchFromGitHub
 +, writeScript
+ , addOpenGLRunpath
+ , clang-unwrapped
  , cmake
- , pkg-config
- , numactl
-@@ -28,6 +29,13 @@ stdenv.mkDerivation rec {
-     cp -r $src/include $out
+@@ -41,6 +42,13 @@ stdenv.mkDerivation rec {
+     rm -rf $out/hsa
    '';
  
 +  passthru.updateScript = writeScript "update.sh" ''
 +    #!/usr/bin/env nix-shell
 +    #!nix-shell -i bash -p curl jq common-updater-scripts
-+    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/ROCT-Thunk-Interface/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
-+    update-source-version rocm-thunk "$version"
++    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/ROCR-Runtime/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
++    update-source-version rocm-runtime "$version"
 +  '';
 +
    meta = with lib; {
-     description = "Radeon open compute thunk interface";
-     homepage = "https://github.com/RadeonOpenCompute/ROCT-Thunk-Interface";
+     description = "Platform runtime for ROCm";
+     homepage = "https://github.com/RadeonOpenCompute/ROCR-Runtime";
