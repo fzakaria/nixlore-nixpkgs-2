@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkCoqDerivation: use `COQMF_COQLIB` for dev versions of Coq
-Date: Wed, 08 Sep 2021 13:15:28 +0000
-Message-ID: <136908.merged.1631106928@nixpkgs.nixlore.dev>
-In-Reply-To: <136908@nixpkgs.nixlore.dev>
-References: <136908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: 0.6 -> 0.8
+Date: Wed, 08 Sep 2021 13:49:55 +0000
+Message-ID: <137050.merged.1631108995@nixpkgs.nixlore.dev>
+In-Reply-To: <137050@nixpkgs.nixlore.dev>
+References: <137050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136908
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137050
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7136060765c03921e438c2a4032cb25f40607a11.
+Merged into master as 91d2ebe422fa7f3745c7ef7b73dde8dbb2a0a382.
