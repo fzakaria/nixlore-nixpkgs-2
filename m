@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-asset: 3.4.0 -> 3.5.0
-Date: Wed, 08 Sep 2021 14:56:21 +0000
-Message-ID: <137083.merged.1631112981@nixpkgs.nixlore.dev>
-In-Reply-To: <137083@nixpkgs.nixlore.dev>
-References: <137083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-dns: 3.1.1 -> 3.1.2
+Date: Wed, 08 Sep 2021 14:59:01 +0000
+Message-ID: <137106.rc704505351@nixpkgs.nixlore.dev>
+In-Reply-To: <137106.rc704495771@nixpkgs.nixlore.dev>
+References: <137106@nixpkgs.nixlore.dev> <137106.rc704495771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137083
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137106#discussion_r704505351
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1771675aed872efaf1afa41de644eeffcc97a945.
+> diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+> @@ -26,11 +26,6 @@ stdenv.mkDerivation rec {
+>      # They are later created from NixOS itself.
+>      ./dont-create-run-time-dirs.patch
+>      ./runtime-deps.patch
+> -    # rename task_t to worker_task_t to fix redefinition issues on (aach64-)darwin
+> -    (fetchpatch {
+
+Oh right, thanks.
