@@ -1,17 +1,28 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Tue, 07 Sep 2021 11:41:37 +0000
-Message-ID: <128749.c914231825@nixpkgs.nixlore.dev>
-In-Reply-To: <128749@nixpkgs.nixlore.dev>
-References: <128749@nixpkgs.nixlore.dev>
+Subject: Re: `config.boot.kernelPackages` seemingly ignores nvidia driver override attempts
+Date: Wed, 08 Sep 2021 03:04:05 +0000
+Message-ID: <128895.c914869187@nixpkgs.nixlore.dev>
+In-Reply-To: <128895@nixpkgs.nixlore.dev>
+References: <128895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-914231825
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128895#issuecomment-914869187
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, the output hash differs on aarch64-darwin and x86_64-linux. When `createTarball` is set to `false`, it produces the same hash on both systems. 
+```nix
+     (self: super: {
+        linuxPackages_zen = super.linuxPackages_zen.extend (lpself: lpsuper: {
+          zenpower = lpsuper.callPackage /home/artturin/nixgits/my-nixpkgs/pkgs/os-specific/linux/zenpower { };
+        });
+      })
 
-![screenshot1](https://user-images.githubusercontent.com/86169957/132342622-994d3b2e-e076-4345-877f-cb8257a4b927.png)
+```
+
+```nix
+boot.extraModulePackages = with config.boot.kernelPackages; [ zenpower ]; 
+boot.kernelPackages = pkgs.linuxPackages_zen;
+```
+Not sure if this is helpful but this is how I used a overlay to override zenpower
