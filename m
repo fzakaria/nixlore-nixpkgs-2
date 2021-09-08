@@ -1,71 +1,17 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foreman: 0.78.0 -> 0.87.2
-Date: Wed, 08 Sep 2021 09:45:34 +0000
-Message-ID: <137086.patch.50793c3c457d@nixpkgs.nixlore.dev>
-In-Reply-To: <137086@nixpkgs.nixlore.dev>
-References: <137086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipfs: default to not listen on the local network
+Date: Wed, 08 Sep 2021 09:52:06 +0000
+Message-ID: <137070.c915092561@nixpkgs.nixlore.dev>
+In-Reply-To: <137070@nixpkgs.nixlore.dev>
+References: <137070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137086/commits/50793c3c457d6383b66b352ff185c612617be16f
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137070#issuecomment-915092561
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #90776
----
- pkgs/tools/system/foreman/Gemfile.lock |  8 +++-----
- pkgs/tools/system/foreman/gemset.nix   | 16 +++++-----------
- 2 files changed, 8 insertions(+), 16 deletions(-)
+I'm testing this on my server. If I don't receive a message from the hosting provider within the next few days then it should be good.
 
-diff --git a/pkgs/tools/system/foreman/Gemfile.lock b/pkgs/tools/system/foreman/Gemfile.lock
-index a2a7824f7aa8..1bafc658cbc0 100644
---- a/pkgs/tools/system/foreman/Gemfile.lock
-+++ b/pkgs/tools/system/foreman/Gemfile.lock
-@@ -1,15 +1,13 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    foreman (0.78.0)
--      thor (~> 0.19.1)
--    thor (0.19.1)
-+    foreman (0.87.2)
- 
- PLATFORMS
--  ruby
-+  x86_64-linux
- 
- DEPENDENCIES
-   foreman
- 
- BUNDLED WITH
--   2.1.4
-+   2.2.20
-diff --git a/pkgs/tools/system/foreman/gemset.nix b/pkgs/tools/system/foreman/gemset.nix
-index f747a2b0634a..d5b053daf4c0 100644
---- a/pkgs/tools/system/foreman/gemset.nix
-+++ b/pkgs/tools/system/foreman/gemset.nix
-@@ -1,18 +1,12 @@
- {
--  thor = {
--    version = "0.19.1";
--    source = {
--      type = "gem";
--      remotes = ["https://rubygems.org"];
--      sha256 = "08p5gx18yrbnwc6xc0mxvsfaxzgy2y9i78xq7ds0qmdm67q39y4z";
--    };
--  };
-   foreman = {
--    version = "0.78.0";
-+    groups = ["default"];
-+    platforms = [];
-     source = {
--      type = "gem";
-       remotes = ["https://rubygems.org"];
--      sha256 = "1caz8mi7gq1hs4l1flcyyw1iw1bdvdbhppsvy12akr01k3s17xaq";
-+      sha256 = "0szgxvnzwkzrfbq5dkwa98mig78aqglfy6irdsvq1gq045pbq9r7";
-+      type = "gem";
-     };
-+    version = "0.87.2";
-   };
- }
+My preference would be to just disable this by default.
