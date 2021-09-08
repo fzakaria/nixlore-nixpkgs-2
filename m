@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Nervengift" <Nervengift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.youless-api: 0.12 -> 0.13
-Date: Wed, 08 Sep 2021 06:48:29 +0000
-Message-ID: <137073.patch.14ffc3e3bef9@nixpkgs.nixlore.dev>
-In-Reply-To: <137073@nixpkgs.nixlore.dev>
-References: <137073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ulauncher: patchShebangs and do not double wrap
+Date: Wed, 08 Sep 2021 06:52:16 +0000
+Message-ID: <137056.c914968978@nixpkgs.nixlore.dev>
+In-Reply-To: <137056@nixpkgs.nixlore.dev>
+References: <137056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137073/commits/14ffc3e3bef925374ccfdf43e68eb0f8eefe532f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137056#issuecomment-914968978
+X-GitHub-Login: Nervengift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/youless-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/youless-api/default.nix b/pkgs/development/python-modules/youless-api/default.nix
-index bce08bddf2b9..805f99c02288 100644
---- a/pkgs/development/python-modules/youless-api/default.nix
-+++ b/pkgs/development/python-modules/youless-api/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "youless-api";
--  version = "0.12";
-+  version = "0.13";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "jongsoftdev";
-     repo = "youless-python-bridge";
-     rev = version;
--    sha256 = "18hymahpblq87i7lv479sizj8mgxawjhj31g4j1lyna1mds3887k";
-+    sha256 = "sha256-Vywzd8wZG4eI/U69fPYuLpF54zAeuCv3Q81z5UcMGjc=";
-   };
- 
-   propagatedBuildInputs = [
+could the double wrapping also be the problem in #135936?
