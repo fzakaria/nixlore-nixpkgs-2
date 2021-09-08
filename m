@@ -1,72 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botan2: 2.18.0 -> 2.18.1, add patch for CVE-2021-40529
-Date: Wed, 08 Sep 2021 01:41:18 +0000
-Message-ID: <137041.c914793816@nixpkgs.nixlore.dev>
-In-Reply-To: <137041@nixpkgs.nixlore.dev>
-References: <137041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-16_x: 16.8.0 -> 16.9.0
+Date: Wed, 08 Sep 2021 01:45:31 +0000
+Message-ID: <137048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137041#issuecomment-914793816
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137048
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137041` at 785fa836 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+###### Motivation for this change
+https://github.com/nodejs/node/releases/tag/v16.9.0
 
-- neopg <https://gist.github.com/99072c9a37e148014be4dbe72c151510>
+###### Things done
 
-  1 package skipped due to time constraints:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- kea
-
-  6 packages built successfully:
-
-- biboumi
-- botan2
-- corectrl
-- monotone
-- rnp
-- softhsm
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 137041` at 785fa836 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- neopg <https://gist.github.com/371a68a5dd9a3a4190be0a214af3ebb2>
-- tlspool <https://gist.github.com/71bdd79a79489186e3c1e445da0c87d1>
-
-  1 package skipped due to time constraints:
-
-- kea
-
-  6 packages built successfully:
-
-- biboumi
-- botan2
-- corectrl
-- monotone
-- rnp
-- softhsm
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/development/libraries/botan/generic.nix:32:3:
-```
-   |
-32 |   configurePhase = ''
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137048
+base-commit: 8882ec6ff968a2f10d9d9ec2ab695791859e0852
