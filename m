@@ -1,46 +1,42 @@
 From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] rocm-smi: add update script and fix url
-Date: Wed, 08 Sep 2021 17:46:18 +0000
-Message-ID: <137117.patch.52e1574f251c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] rocm-cmake: add update script
+Date: Wed, 08 Sep 2021 17:46:19 +0000
+Message-ID: <137117.patch.f73811932b7e@nixpkgs.nixlore.dev>
 In-Reply-To: <137117@nixpkgs.nixlore.dev>
 References: <137117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137117/commits/52e1574f251cafac2c8520bf48db6353178b0f12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137117/commits/f73811932b7e149babbbf157a0c29d3b81e144be
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/rocm-smi/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ .../tools/build-managers/rocm-cmake/default.nix          | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/system/rocm-smi/default.nix b/pkgs/tools/system/rocm-smi/default.nix
-index bbee315e9c70..52b75b7a4e9e 100644
---- a/pkgs/tools/system/rocm-smi/default.nix
-+++ b/pkgs/tools/system/rocm-smi/default.nix
+diff --git a/pkgs/development/tools/build-managers/rocm-cmake/default.nix b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
+index 31f4265597fe..ad6ac4fc2e5f 100644
+--- a/pkgs/development/tools/build-managers/rocm-cmake/default.nix
++++ b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, wrapPython }:
-+{ lib, stdenv, fetchFromGitHub, writeScript, cmake, wrapPython }:
+-{ lib, stdenv, fetchFromGitHub, cmake }:
++{ lib, stdenv, fetchFromGitHub, writeScript, cmake }:
  
  stdenv.mkDerivation rec {
-   pname = "rocm-smi";
-@@ -42,9 +42,16 @@ stdenv.mkDerivation rec {
-     wrapPythonProgramsIn $out/bin
-   '';
+   pname = "rocm-cmake";
+@@ -13,6 +13,13 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
  
 +  passthru.updateScript = writeScript "update.sh" ''
 +    #!/usr/bin/env nix-shell
 +    #!nix-shell -i bash -p curl jq common-updater-scripts
-+    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/rocm_smi_lib/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
-+    update-source-version rocm-smi "$version"
++    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/rocm-cmake/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
++    update-source-version rocm-cmake "$version"
 +  '';
 +
    meta = with lib; {
-     description = "System management interface for AMD GPUs supported by ROCm";
--    homepage = "https://github.com/RadeonOpenCompute/ROC-smi";
-+    homepage = "https://github.com/RadeonOpenCompute/rocm_smi_lib";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ lovesegfault ];
-     platforms = [ "x86_64-linux" ];
+     description = "CMake modules for common build tasks for the ROCm stack";
+     homepage = "https://github.com/RadeonOpenCompute/rocm-cmake";
