@@ -1,35 +1,44 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ulauncher: patchShebangs and do not double wrap
-Date: Wed, 08 Sep 2021 02:27:38 +0000
-Message-ID: <137056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ulauncher: patchShebangs and do not double wrap
+Date: Wed, 08 Sep 2021 02:27:39 +0000
+Message-ID: <137056.patch.7df8ba4012d0@nixpkgs.nixlore.dev>
+In-Reply-To: <137056@nixpkgs.nixlore.dev>
+References: <137056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137056/commits/7df8ba4012d0be57d8a4397ac4b1dd6f818e7023
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #136784
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137056
-base-commit: 8882ec6ff968a2f10d9d9ec2ab695791859e0852
+ pkgs/applications/misc/ulauncher/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
+index f9bf70b661ce..0b7a766ba39d 100644
+--- a/pkgs/applications/misc/ulauncher/default.nix
++++ b/pkgs/applications/misc/ulauncher/default.nix
+@@ -77,6 +77,9 @@ python3Packages.buildPythonApplication rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py --subst-var out
++    patchShebangs bin/ulauncher-toggle
++    substituteInPlace bin/ulauncher-toggle \
++      --replace wmctrl ${wmctrl}/bin/wmctrl
+   '';
+ 
+   # https://github.com/Ulauncher/Ulauncher/issues/390
+@@ -99,8 +102,10 @@ python3Packages.buildPythonApplication rec {
+     runHook postCheck
+   '';
+ 
++  # do not double wrap
++  dontWrapGApps = true;
+   preFixup = ''
+-    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ wmctrl ]}")
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}" --prefix PATH : "${lib.makeBinPath [ wmctrl ]}")
+   '';
+ 
+   passthru = {
