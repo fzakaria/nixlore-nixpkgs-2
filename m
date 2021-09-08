@@ -1,36 +1,165 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-asset: 3.4.0 -> 3.5.0
-Date: Wed, 08 Sep 2021 08:38:34 +0000
-Message-ID: <137083.patch.5d56aee6dab0@nixpkgs.nixlore.dev>
-In-Reply-To: <137083@nixpkgs.nixlore.dev>
-References: <137083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-resumable-media: 2.0.1 -> 2.0.2
+Date: Wed, 08 Sep 2021 08:38:55 +0000
+Message-ID: <137074.c915036860@nixpkgs.nixlore.dev>
+In-Reply-To: <137074@nixpkgs.nixlore.dev>
+References: <137074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137083/commits/5d56aee6dab00fe60e9e24ae88aea141ec64ee0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137074#issuecomment-915036860
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-asset/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137074` at 377848dc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-asset/default.nix b/pkgs/development/python-modules/google-cloud-asset/default.nix
-index 4e1dbf8c465a..d2132533c84c 100644
---- a/pkgs/development/python-modules/google-cloud-asset/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-asset/default.nix
-@@ -17,11 +17,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-asset";
--  version = "3.4.0";
-+  version = "3.5.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bd1fe84efd2e45042d95c7e5713e0a0365ec8138df062c07fab761233202ab6f";
-+    sha256 = "7d7218ffdd17d64184e1de69ef016f1f070bb0c888785510c4731948b078067d";
-   };
- 
-   postPatch = ''
+  6 packages marked as broken and skipped:
+
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.textacy
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+
+  16 packages built successfully:
+
+- dvc-with-remotes
+- python38Packages.gensim
+- python38Packages.google-cloud-automl
+- python38Packages.google-cloud-bigquery
+- python38Packages.google-cloud-storage
+- python38Packages.google-resumable-media
+- python38Packages.pathy
+- python38Packages.smart-open
+- python39Packages.gensim
+- python39Packages.google-cloud-automl
+- python39Packages.google-cloud-bigquery
+- python39Packages.google-cloud-storage
+- python39Packages.google-resumable-media
+- python39Packages.pathy
+- python39Packages.smart-open
+- snakemake
+
+  2 suggestions:
+
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- python3.8-google-auth-2.0.1
+
+Near pkgs/development/python-modules/google-resumable-media/default.nix:24:3:
+```
+   |
+24 |   checkInputs = [ google-auth google-cloud-testutils mock pytestCheckHook pytest-asyncio ];
+   |   ^
+```
+Near pkgs/development/python-modules/google-resumable-media/default.nix:22:3:
+```
+   |
+22 |   propagatedBuildInputs = [ google-auth google-crc32c requests ];
+   |   ^
+```
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- python3.9-google-auth-2.0.1
+
+Near pkgs/development/python-modules/google-resumable-media/default.nix:24:3:
+```
+   |
+24 |   checkInputs = [ google-auth google-cloud-testutils mock pytestCheckHook pytest-asyncio ];
+   |   ^
+```
+Near pkgs/development/python-modules/google-resumable-media/default.nix:22:3:
+```
+   |
+22 |   propagatedBuildInputs = [ google-auth google-crc32c requests ];
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 137074` at 377848dc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages failed to build:
+
+- python38Packages.spacy <https://gist.github.com/0ea9ade828c4280ae7593ebf20d59c70>
+- python38Packages.textacy <https://gist.github.com/1479ab3c60be38862e3cbf0fc1873871>
+- python39Packages.spacy <https://gist.github.com/f321a1e09932a929399eacc16b205268>
+- python39Packages.spacy-transformers <https://gist.github.com/91a8534057c3fad55823cdab3e0aef35>
+- python39Packages.textacy <https://gist.github.com/b6d755902f35e27abdec8796833461f0>
+
+  2 packages skipped due to time constraints:
+
+- python38Packages.google-cloud-bigquery
+- python38Packages.spacy-transformers
+
+  15 packages built successfully:
+
+- dvc-with-remotes
+- python38Packages.gensim
+- python38Packages.google-cloud-automl
+- python38Packages.google-cloud-storage
+- python38Packages.google-resumable-media
+- python38Packages.pathy
+- python38Packages.smart-open
+- python39Packages.gensim
+- python39Packages.google-cloud-automl
+- python39Packages.google-cloud-bigquery
+- python39Packages.google-cloud-storage
+- python39Packages.google-resumable-media
+- python39Packages.pathy
+- python39Packages.smart-open
+- snakemake
+
+  2 suggestions:
+
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- python3.9-google-auth-2.0.1
+
+Near pkgs/development/python-modules/google-resumable-media/default.nix:24:3:
+```
+   |
+24 |   checkInputs = [ google-auth google-cloud-testutils mock pytestCheckHook pytest-asyncio ];
+   |   ^
+```
+Near pkgs/development/python-modules/google-resumable-media/default.nix:22:3:
+```
+   |
+22 |   propagatedBuildInputs = [ google-auth google-crc32c requests ];
+   |   ^
+```
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- python3.8-google-auth-2.0.1
+
+Near pkgs/development/python-modules/google-resumable-media/default.nix:24:3:
+```
+   |
+24 |   checkInputs = [ google-auth google-cloud-testutils mock pytestCheckHook pytest-asyncio ];
+   |   ^
+```
+Near pkgs/development/python-modules/google-resumable-media/default.nix:22:3:
+```
+   |
+22 |   propagatedBuildInputs = [ google-auth google-crc32c requests ];
+   |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
