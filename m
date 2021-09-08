@@ -1,19 +1,33 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linode-cli: 5.8.1 -> 5.8.2
-Date: Wed, 08 Sep 2021 00:08:40 +0000
-Message-ID: <137040.r748521286@nixpkgs.nixlore.dev>
-In-Reply-To: <137040@nixpkgs.nixlore.dev>
-References: <137040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jdownloader2: init at 2.0
+Date: Wed, 08 Sep 2021 00:10:20 +0000
+Message-ID: <136998.rc703931797@nixpkgs.nixlore.dev>
+In-Reply-To: <136998.patch.7d075d3b7df0@nixpkgs.nixlore.dev>
+References: <136998@nixpkgs.nixlore.dev> <136998.patch.7d075d3b7df0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137040#pullrequestreview-748521286
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136998#discussion_r703931797
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/jdownloader2/default.nix b/pkgs/applications/networking/jdownloader2/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  icon = fetchurl {
+> +    url = "https://jdownloader.org/_media/vote/trazo.png";
+> +    sha256 = "3ebab992e7dd04ffcb6c30fee1a7e2b43f3537cb2b22124b30325d25bffdac29";
+> +  };
+> +
+> +
+> +
+> +  nativeBuildInputs = [ imagemagick ];
 
-Tested & LGTM (no specVersion changes happened in this release, so all is well.)
+Nit: One empty line is okay.
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+```suggestion
+  };
+
+  nativeBuildInputs = [ imagemagick ];
+```
