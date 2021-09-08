@@ -1,35 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swi-prolog: set meta.mainProgram and 8.3.9 -> 8.3.29
-Date: Wed, 08 Sep 2021 04:54:04 +0000
-Message-ID: <137061.c914912469@nixpkgs.nixlore.dev>
-In-Reply-To: <137061@nixpkgs.nixlore.dev>
-References: <137061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] htmlq: init at 0.2.0
+Date: Wed, 08 Sep 2021 04:56:47 +0000
+Message-ID: <137064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137061#issuecomment-914912469
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137064
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137061` at c1fe21db run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Closes #137037.
 
-  5 packages built successfully:
+###### Things done
 
-- ape
-- apeClex
-- pakcs
-- swiProlog
-- swiPrologWithGui
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 137061` at c1fe21db run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- ape
-- apeClex
-- pakcs
-- swiProlog
-- swiPrologWithGui
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137064
+base-commit: 75ba363f872c39cca5d522538d6a29ba3087e225
