@@ -1,15 +1,26 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa doesn't cross-compile anymore
-Date: Wed, 08 Sep 2021 07:24:58 +0000
-Message-ID: <136926.c914988624@nixpkgs.nixlore.dev>
-In-Reply-To: <136926@nixpkgs.nixlore.dev>
-References: <136926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.18.1 -> 1.18.2
+Date: Wed, 08 Sep 2021 07:25:02 +0000
+Message-ID: <137051.c914988666@nixpkgs.nixlore.dev>
+In-Reply-To: <137051@nixpkgs.nixlore.dev>
+References: <137051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136926#issuecomment-914988624
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137051#issuecomment-914988666
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They do have detection, but it might be that the -native suffix is a nixpkgs thing. I'm not sure though. I don't know if it's defined somewhere else as well, where meson should pick it up?
+Result of `nixpkgs-review pr 137051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- syncthing-gtk
+
+  4 packages built:
+
+- qsyncthingtray
+- syncthing
+- syncthing-discovery
+- syncthing-relay
