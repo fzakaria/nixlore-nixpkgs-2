@@ -1,34 +1,49 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] difftastic: 0.6 -> 0.8
-Date: Wed, 08 Sep 2021 01:50:37 +0000
-Message-ID: <137050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] difftastic: 0.6 -> 0.8
+Date: Wed, 08 Sep 2021 01:50:38 +0000
+Message-ID: <137050.patch.f4c654f24030@nixpkgs.nixlore.dev>
+In-Reply-To: <137050@nixpkgs.nixlore.dev>
+References: <137050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137050/commits/f4c654f240308e0db6d2bd70e198db2a1fa034db
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137050
-base-commit: 8882ec6ff968a2f10d9d9ec2ab695791859e0852
+ pkgs/tools/text/difftastic/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/text/difftastic/default.nix b/pkgs/tools/text/difftastic/default.nix
+index 3a32f855c0c5..bfe430957484 100644
+--- a/pkgs/tools/text/difftastic/default.nix
++++ b/pkgs/tools/text/difftastic/default.nix
+@@ -2,22 +2,22 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "difftastic";
+-  version = "0.6";
++  version = "0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "wilfred";
+     repo = pname;
+     rev = version;
+-    sha256 = "WFvxdRCbTBW1RGn2SvAo2iXn82OO/Z06cZQkIu4eiew=";
++    sha256 = "0103py4v4v7xqv85yiczhd9w9h1aa54svhhdibvbl6x4b35y2mk5";
+   };
+ 
+-  cargoSha256 = "2hRUfIxNVs4uSrEESas3wvvVsZHVocP8aiO7K0NZ+mY=";
++  cargoSha256 = "1k0d7yadicfzfc2m1aqs4c4a2k3srb54fpwarc3kwn26v3vfjai1";
+ 
+   meta = with lib; {
+     description = "A syntax-aware diff";
+     homepage = "https://github.com/Wilfred/difftastic";
++    changelog = "https://github.com/Wilfred/difftastic/raw/${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ethancedwards8 ];
+-    platforms = platforms.unix;
+   };
+ }
