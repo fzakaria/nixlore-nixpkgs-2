@@ -1,47 +1,25 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 8.1.2 -> 8.1.3
-Date: Wed, 08 Sep 2021 15:45:38 +0000
-Message-ID: <137111.patch.427403fc3bf0@nixpkgs.nixlore.dev>
-In-Reply-To: <137111@nixpkgs.nixlore.dev>
-References: <137111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipfs: default to not listen on the local network
+Date: Wed, 08 Sep 2021 15:51:44 +0000
+Message-ID: <137070.c915359292@nixpkgs.nixlore.dev>
+In-Reply-To: <137070@nixpkgs.nixlore.dev>
+References: <137070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137111/commits/427403fc3bf0e4b6b5bec7a882d2e2fe6890f5dd
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137070#issuecomment-915359292
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v8.1.3
----
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+no problem.
+I don't mind waiting a bit longer.
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 379a50770447..a297dd0eea95 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "grafana";
--  version = "8.1.2";
-+  version = "8.1.3";
- 
-   excludedPackages = "\\(alert_webhook_listener\\|clean-swagger\\|release_publisher\\|slow_proxy\\|slow_proxy_mac\\|macaron\\)";
- 
-@@ -10,12 +10,12 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "sha256-xlERuPkhPEHbfX7bVoc9CjqYe/P0Miiyu5c067LLS1M=";
-+    sha256 = "sha256-gJO21qTTiP6/8Oln0w89UYEYWb6pIlXvKfiALAUAjnM=";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "sha256-0fzCwkVHrBFiSKxvyTK0Xu8wHpyo58u+a9c7daaUCc0=";
-+    sha256 = "sha256-1ZZMZEErt/OD55mEu/mF2XrsZcDVk700jRkTcYK14rE=";
-   };
- 
-   vendorSha256 = "sha256-DFD6orsM5oDOLgHbCbrD+zNKVGbQT3Izm1VtNCZO40I=";
+how about adding it in the section `## Other Notable Changes {#sec-release-21.11-notable-changes}`
+
+how about the following
+```
+ipfs now defaults to not listening on you local network. This setting was change as server providers won't accept port scanning on their private network. If you are running on a network you own, feel free to change the setting `ipfs.localDiscovery = true;`
+```
+
+I'm not sure what the benefits of enabling this are, otherwise I would have included them and the disadvantages incurred in having this changed.
