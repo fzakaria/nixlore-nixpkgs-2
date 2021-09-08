@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linode-cli: 5.8.1 -> 5.8.2
-Date: Wed, 08 Sep 2021 00:25:02 +0000
-Message-ID: <137040.merged.1631060702@nixpkgs.nixlore.dev>
-In-Reply-To: <137040@nixpkgs.nixlore.dev>
-References: <137040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.05] libgcrypt: 1.9.3 -> 1.9.4
+Date: Wed, 08 Sep 2021 00:26:32 +0000
+Message-ID: <137042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137040
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137042
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7aa0012bb94b512c26f174c5aa514de2589066b0.
+Bot-based backport to `staging-21.05`, triggered by a label in #137025.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137042
+base-commit: feaee24fe856a38f8cf90c4adcf681d03d469d54
