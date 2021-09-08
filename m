@@ -1,23 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.1.1 -> 3.1.2
-Date: Wed, 08 Sep 2021 14:59:01 +0000
-Message-ID: <137106.rc704505351@nixpkgs.nixlore.dev>
-In-Reply-To: <137106.rc704495771@nixpkgs.nixlore.dev>
-References: <137106@nixpkgs.nixlore.dev> <137106.rc704495771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipfs: default to not listen on the local network
+Date: Wed, 08 Sep 2021 15:01:46 +0000
+Message-ID: <137070.c915317803@nixpkgs.nixlore.dev>
+In-Reply-To: <137070@nixpkgs.nixlore.dev>
+References: <137070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137106#discussion_r704505351
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137070#issuecomment-915317803
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-> @@ -26,11 +26,6 @@ stdenv.mkDerivation rec {
->      # They are later created from NixOS itself.
->      ./dont-create-run-time-dirs.patch
->      ./runtime-deps.patch
-> -    # rename task_t to worker_task_t to fix redefinition issues on (aach64-)darwin
-> -    (fetchpatch {
-
-Oh right, thanks.
+Ok I just changed the default.
+Let me know if you have any objections. (going to sleep now, but planning to merge this tomorrow unless there are objections).
