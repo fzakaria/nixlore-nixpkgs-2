@@ -1,23 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.1.1 -> 3.1.2
-Date: Wed, 08 Sep 2021 14:49:17 +0000
-Message-ID: <137106.rc704495771@nixpkgs.nixlore.dev>
-In-Reply-To: <137106.patch.12c40d9972f6@nixpkgs.nixlore.dev>
-References: <137106@nixpkgs.nixlore.dev> <137106.patch.12c40d9972f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tremc: fix crash with python 3.9
+Date: Wed, 08 Sep 2021 14:49:45 +0000
+Message-ID: <137107.rc704496264@nixpkgs.nixlore.dev>
+In-Reply-To: <137107.patch.bcd9ee5925ed@nixpkgs.nixlore.dev>
+References: <137107@nixpkgs.nixlore.dev> <137107.patch.bcd9ee5925ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137106#discussion_r704495771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137107#discussion_r704496264
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-> @@ -26,11 +26,6 @@ stdenv.mkDerivation rec {
->      # They are later created from NixOS itself.
->      ./dont-create-run-time-dirs.patch
->      ./runtime-deps.patch
-> -    # rename task_t to worker_task_t to fix redefinition issues on (aach64-)darwin
-> -    (fetchpatch {
+> diff --git a/pkgs/applications/networking/p2p/tremc/default.nix b/pkgs/applications/networking/p2p/tremc/default.nix
+> @@ -21,6 +21,17 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +    # Remove when version >0.9.2 is released
+> +    (
+> +      fetchpatch {
+> +        url = "https://github.com/tremc/tremc/pull/61/commits/bdffff2bd76186a4e3488b83f719fc7f7e3362b6.patch";
+> +        sha256 = "1zip2skh22v0yyv2hmszxn5jshp9m1jpw0fsyfvmqfxzq7m3czy5";
+> +        name = "replace-decodestring-with-decodebytes.patch";
+> +      }
+> +    )
 
-Please remove the unused fetchpatch from inputs.
+```suggestion
+    (fetchpatch {
+      url = "https://github.com/tremc/tremc/pull/61/commits/bdffff2bd76186a4e3488b83f719fc7f7e3362b6.patch";
+      sha256 = "1zip2skh22v0yyv2hmszxn5jshp9m1jpw0fsyfvmqfxzq7m3czy5";
+      name = "replace-decodestring-with-decodebytes.patch";
+    })
+```
