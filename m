@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iosevka-bin does not allow to install the term variant
-Date: Tue, 07 Sep 2021 20:04:11 +0000
-Message-ID: <132562.c914587872@nixpkgs.nixlore.dev>
-In-Reply-To: <132562@nixpkgs.nixlore.dev>
-References: <132562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.hyperpotamus: init
+Date: Wed, 08 Sep 2021 07:54:22 +0000
+Message-ID: <132813.c915005938@nixpkgs.nixlore.dev>
+In-Reply-To: <132813@nixpkgs.nixlore.dev>
+References: <132813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132562#issuecomment-914587872
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132813#issuecomment-915005938
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#137024
+> Please rebase. You can also only add the name to the list and wait for the next person to update it.
+
+Okay I managed it ^^ Rebasing done :)
