@@ -1,15 +1,17 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] funkin: init at unstable-2021-04-02
-Date: Mon, 06 Sep 2021 17:49:25 +0000
-Message-ID: <116800.c913790383@nixpkgs.nixlore.dev>
-In-Reply-To: <116800@nixpkgs.nixlore.dev>
-References: <116800@nixpkgs.nixlore.dev>
+Subject: Re: Julia 1.6.0
+Date: Wed, 08 Sep 2021 08:17:45 +0000
+Message-ID: <116697.c915022649@nixpkgs.nixlore.dev>
+In-Reply-To: <116697@nixpkgs.nixlore.dev>
+References: <116697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116800#issuecomment-913790383
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116697#issuecomment-915022649
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without any response, I'll open a new PR with my small desktop change (and double-checking there is no issue too) later today.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/need-special-build-of-nightly-julia-version/14504/4
