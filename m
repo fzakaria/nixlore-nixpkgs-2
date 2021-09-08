@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.trezor: 0.12.3 -> 0.12.4
-Date: Wed, 08 Sep 2021 15:12:34 +0000
-Message-ID: <137109.merged.1631113954@nixpkgs.nixlore.dev>
-In-Reply-To: <137109@nixpkgs.nixlore.dev>
-References: <137109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxc: 5.1.5 -> 5.1.6
+Date: Wed, 08 Sep 2021 15:35:45 +0000
+Message-ID: <137091.merged.1631115345@nixpkgs.nixlore.dev>
+In-Reply-To: <137091@nixpkgs.nixlore.dev>
+References: <137091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137109
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137091
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bc1842f0add59f034df7b3e2f2aa60e2968e453.
+Merged into master as 009b663fe81706a9e5819f1f8c3c2c63eefbaf92.
