@@ -1,54 +1,32 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode fails to download
-Date: Wed, 08 Sep 2021 02:34:40 +0000
-Message-ID: <137057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixopsUnstable: 2.0.0-pre (2021-03-24) -> 2.0.0-pre (2021-08-06)
+Date: Wed, 08 Sep 2021 03:11:44 +0000
+Message-ID: <137058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137057
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137058
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On nixos-21.05 vscode fails to download. It hangs forever. Notice in the screen shot that it's not looking for a particular file to download, just a path. On master this line probably needs the `tar.gz` file specified at the end of the url https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/vscode.nix#L36
+###### Motivation for this change
+Bump nixopsUnstable
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run the following: `NIXPKGS_ALLOW_UNFREE=1 nix-shell -p vscode`
+###### Things done
+./update
 
-### Expected behavior
-vscode should install
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/4325700/132436692-23031bef-a560-4f76-be19-a6b5cdb13355.png)
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@eadwu @synthetica @maxeaubrey
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.61, NixOS, 21.05.2873.6bfe71f2a4e (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
- - channels(root): `"nixos-21.05.2981.1e5c35dfbc8"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+(https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md]
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/137057
+GitHub: https://github.com/NixOS/nixpkgs/pull/137058
+base-commit: 8882ec6ff968a2f10d9d9ec2ab695791859e0852
