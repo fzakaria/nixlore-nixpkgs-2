@@ -1,41 +1,147 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] nixos/doc: Convert more articles to CommonMark
-Date: Wed, 08 Sep 2021 08:31:03 +0000
-Message-ID: <137082@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] nixos: nixos/doc/manual/administration/containers.xml to CommonMark
+Date: Wed, 08 Sep 2021 08:31:04 +0000
+Message-ID: <137082.patch.5aaeddee5f2d@nixpkgs.nixlore.dev>
+In-Reply-To: <137082@nixpkgs.nixlore.dev>
+References: <137082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137082/commits/5aaeddee5f2da59e5664d5c215ff08cfb6a6f252
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR includes a conversion of the 'Installing' section, this is important part of the doc so will be grateful if you can help check that part and provide some feedback.
-
-##### Motivation for this change
-
-See [RFC 0072](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
-
-- [Related GitHub project](https://github.com/NixOS/nixpkgs/projects/37)
-- [Related Discourse post](https://discourse.nixos.org/t/happy-docsgiving/10214/28)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137082
-base-commit: 2ce4d21663113020195f1d953e360213954645b3
+ .../administration/containers.chapter.md      | 28 +++++++++++++++
+ .../doc/manual/administration/containers.xml  | 34 -------------------
+ nixos/doc/manual/administration/running.xml   |  2 +-
+ .../administration/containers.chapter.xml     | 31 +++++++++++++++++
+ 4 files changed, 60 insertions(+), 35 deletions(-)
+ create mode 100644 nixos/doc/manual/administration/containers.chapter.md
+ delete mode 100644 nixos/doc/manual/administration/containers.xml
+ create mode 100644 nixos/doc/manual/from_md/administration/containers.chapter.xml
+
+diff --git a/nixos/doc/manual/administration/containers.chapter.md b/nixos/doc/manual/administration/containers.chapter.md
+new file mode 100644
+index 000000000000..ea51f91f698f
+--- /dev/null
++++ b/nixos/doc/manual/administration/containers.chapter.md
+@@ -0,0 +1,28 @@
++# Container Management {#ch-containers}
++
++NixOS allows you to easily run other NixOS instances as *containers*.
++Containers are a light-weight approach to virtualisation that runs
++software in the container at the same speed as in the host system. NixOS
++containers share the Nix store of the host, making container creation
++very efficient.
++
++::: {.warning}
++Currently, NixOS containers are not perfectly isolated from the host
++system. This means that a user with root access to the container can do
++things that affect the host. So you should not give container root
++access to untrusted users.
++:::
++
++NixOS containers can be created in two ways: imperatively, using the
++command `nixos-container`, and declaratively, by specifying them in your
++`configuration.nix`. The declarative approach implies that containers
++get upgraded along with your host system when you run `nixos-rebuild`,
++which is often not what you want. By contrast, in the imperative
++approach, containers are configured and updated independently from the
++host system.
++
++```{=docbook}
++<xi:include href="imperative-containers.section.xml" />
++<xi:include href="declarative-containers.section.xml" />
++<xi:include href="container-networking.section.xml" />
++```
+diff --git a/nixos/doc/manual/administration/containers.xml b/nixos/doc/manual/administration/containers.xml
+deleted file mode 100644
+index 8e0e300f367b..000000000000
+--- a/nixos/doc/manual/administration/containers.xml
++++ /dev/null
+@@ -1,34 +0,0 @@
+-<chapter xmlns="http://docbook.org/ns/docbook"
+-        xmlns:xlink="http://www.w3.org/1999/xlink"
+-        xmlns:xi="http://www.w3.org/2001/XInclude"
+-        version="5.0"
+-        xml:id="ch-containers">
+- <title>Container Management</title>
+- <para>
+-  NixOS allows you to easily run other NixOS instances as
+-  <emphasis>containers</emphasis>. Containers are a light-weight approach to
+-  virtualisation that runs software in the container at the same speed as in
+-  the host system. NixOS containers share the Nix store of the host, making
+-  container creation very efficient.
+- </para>
+- <warning>
+-  <para>
+-   Currently, NixOS containers are not perfectly isolated from the host system.
+-   This means that a user with root access to the container can do things that
+-   affect the host. So you should not give container root access to untrusted
+-   users.
+-  </para>
+- </warning>
+- <para>
+-  NixOS containers can be created in two ways: imperatively, using the command
+-  <command>nixos-container</command>, and declaratively, by specifying them in
+-  your <filename>configuration.nix</filename>. The declarative approach implies
+-  that containers get upgraded along with your host system when you run
+-  <command>nixos-rebuild</command>, which is often not what you want. By
+-  contrast, in the imperative approach, containers are configured and updated
+-  independently from the host system.
+- </para>
+- <xi:include href="../from_md/administration/imperative-containers.section.xml" />
+- <xi:include href="../from_md/administration/declarative-containers.section.xml" />
+- <xi:include href="../from_md/administration/container-networking.section.xml" />
+-</chapter>
+diff --git a/nixos/doc/manual/administration/running.xml b/nixos/doc/manual/administration/running.xml
+index 24fd864956ff..7d0d56726226 100644
+--- a/nixos/doc/manual/administration/running.xml
++++ b/nixos/doc/manual/administration/running.xml
+@@ -16,6 +16,6 @@
+  <xi:include href="../from_md/administration/control-groups.chapter.xml" />
+  <xi:include href="../from_md/administration/logging.chapter.xml" />
+  <xi:include href="../from_md/administration/cleaning-store.chapter.xml" />
+- <xi:include href="containers.xml" />
++ <xi:include href="../from_md/administration/containers.chapter.xml" />
+  <xi:include href="troubleshooting.xml" />
+ </part>
+diff --git a/nixos/doc/manual/from_md/administration/containers.chapter.xml b/nixos/doc/manual/from_md/administration/containers.chapter.xml
+new file mode 100644
+index 000000000000..afbd5b35aaa5
+--- /dev/null
++++ b/nixos/doc/manual/from_md/administration/containers.chapter.xml
+@@ -0,0 +1,31 @@
++<chapter xmlns="http://docbook.org/ns/docbook"  xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="ch-containers">
++  <title>Container Management</title>
++  <para>
++    NixOS allows you to easily run other NixOS instances as
++    <emphasis>containers</emphasis>. Containers are a light-weight
++    approach to virtualisation that runs software in the container at
++    the same speed as in the host system. NixOS containers share the Nix
++    store of the host, making container creation very efficient.
++  </para>
++  <warning>
++    <para>
++      Currently, NixOS containers are not perfectly isolated from the
++      host system. This means that a user with root access to the
++      container can do things that affect the host. So you should not
++      give container root access to untrusted users.
++    </para>
++  </warning>
++  <para>
++    NixOS containers can be created in two ways: imperatively, using the
++    command <literal>nixos-container</literal>, and declaratively, by
++    specifying them in your <literal>configuration.nix</literal>. The
++    declarative approach implies that containers get upgraded along with
++    your host system when you run <literal>nixos-rebuild</literal>,
++    which is often not what you want. By contrast, in the imperative
++    approach, containers are configured and updated independently from
++    the host system.
++  </para>
++  <xi:include href="imperative-containers.section.xml" />
++  <xi:include href="declarative-containers.section.xml" />
++  <xi:include href="container-networking.section.xml" />
++</chapter>
