@@ -1,27 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fclones: init at 0.14.0
-Date: Wed, 08 Sep 2021 18:22:31 +0000
-Message-ID: <136806.rc704667834@nixpkgs.nixlore.dev>
-In-Reply-To: <136806.rc704654590@nixpkgs.nixlore.dev>
-References: <136806@nixpkgs.nixlore.dev> <136806.rc704654590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp-analysis: 0.3.9 -> 0.3.10
+Date: Wed, 08 Sep 2021 18:32:41 +0000
+Message-ID: <136938.merged.1631125961@nixpkgs.nixlore.dev>
+In-Reply-To: <136938@nixpkgs.nixlore.dev>
+References: <136938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136806#discussion_r704667834
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136938
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fclones/default.nix b/pkgs/tools/misc/fclones/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Efficient Duplicate File Finder and Remover";
-> +    homepage = "https://github.com/pkolaczk/fclones";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ cyounkins ];
-> +  };
-> +}
-> +
-
-that looks like an extra new line to me, github usually displays files without a newline differently
+Merged into master as 228f8bed64f0c681afcb604ee02f10325b9b9d43.
