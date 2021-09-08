@@ -1,54 +1,59 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] venta: 2020-08-20 -> 0.6
-Date: Wed, 08 Sep 2021 12:36:25 +0000
-Message-ID: <137100.patch.0d557fce7db5@nixpkgs.nixlore.dev>
-In-Reply-To: <137100@nixpkgs.nixlore.dev>
-References: <137100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirage-im: 0.6.4 -> 0.7.2
+Date: Wed, 08 Sep 2021 12:46:21 +0000
+Message-ID: <137094.c915207498@nixpkgs.nixlore.dev>
+In-Reply-To: <137094@nixpkgs.nixlore.dev>
+References: <137094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137100/commits/0d557fce7db59364995ddb9b372d3961ccb90b5e
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137094#issuecomment-915207498
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/venta/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 137094` at 6849e862 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/themes/venta/default.nix b/pkgs/data/themes/venta/default.nix
-index cd6791521609..83de638674e9 100644
---- a/pkgs/data/themes/venta/default.nix
-+++ b/pkgs/data/themes/venta/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , gdk-pixbuf
- , gtk-engine-murrine
-@@ -8,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "venta";
--  version = "2020-08-20";
-+  version = "0.6";
- 
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
-     repo = pname;
--    rev = "f9b7ea560def5c9d25a14015d265ba559d3501ca";
--    sha256 = "13rdavspz1q3zk2h04jpd77hxdcifg42kd71qq13ryg4b5yzqqgb";
-+    rev = version;
-+    sha256 = "1fhiq1kji5qmwsh8335rzilvhs30g5jp126czf2rf532iba0ivd7";
-   };
- 
-   buildInputs = [
-@@ -33,7 +34,6 @@ stdenv.mkDerivation rec {
-     runHook preInstall
-     mkdir -p $out/share/themes
-     cp -a Venta* $out/share/themes
--    rm $out/share/themes/*/COPYING
-     runHook postInstall
-   '';
- 
+  2 packages built successfully:
+
+- mirage-im
+- nixos-install-tools
+
+  3 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/networking/instant-messengers/mirage/default.nix:54:5:
+```
+   |
+54 |     license = licenses.lgpl3;
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/instant-messengers/mirage/default.nix:43:15:
+```
+   |
+43 |   patches = [ ./no-plyer.patch ];
+   |               ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/networking/instant-messengers/mirage/default.nix:1:47:
+```
+  |
+1 | { lib, stdenv, mkDerivation, fetchFromGitHub, fetchpatch
+  |                                               ^
+```
+--------
+
+Result of `nixpkgs-review pr 137094` at 9f02032c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- mirage-im
+- nixos-install-tools
