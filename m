@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botan2: 2.18.0 -> 2.18.1, add patch for CVE-2021-40529
-Date: Wed, 08 Sep 2021 05:07:47 +0000
-Message-ID: <137041.c914920986@nixpkgs.nixlore.dev>
-In-Reply-To: <137041@nixpkgs.nixlore.dev>
-References: <137041@nixpkgs.nixlore.dev>
+Subject: Re: htmlq
+Date: Wed, 08 Sep 2021 05:42:09 +0000
+Message-ID: <137037.closed.1631079729@nixpkgs.nixlore.dev>
+In-Reply-To: <137037@nixpkgs.nixlore.dev>
+References: <137037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137041#issuecomment-914920986
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137037
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #137065 for `release-21.05`.
+Closed.
