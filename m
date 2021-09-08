@@ -1,40 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.elementpath: 2.3.0 -> 2.3.1
-Date: Wed, 08 Sep 2021 05:52:37 +0000
-Message-ID: <137072.patch.43a153c671dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.elementpath: update disable
+Date: Wed, 08 Sep 2021 05:52:38 +0000
+Message-ID: <137072.patch.aa8d87c790ea@nixpkgs.nixlore.dev>
 In-Reply-To: <137072@nixpkgs.nixlore.dev>
 References: <137072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137072/commits/43a153c671dc5f1917869bd194500a48c58f91e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137072/commits/aa8d87c790ea883475da73baeaa67475f8edd707
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elementpath/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/elementpath/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
-index ab09f0edf360..19bb37e448a4 100644
+index 19bb37e448a4..538de4ba7de9 100644
 --- a/pkgs/development/python-modules/elementpath/default.nix
 +++ b/pkgs/development/python-modules/elementpath/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildPythonPackage, fetchFromGitHub, isPy27 }:
+@@ -1,9 +1,14 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy27 }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++}:
  
  buildPythonPackage rec {
--  version = "2.3.0";
-+  version = "2.3.1";
+   version = "2.3.1";
    pname = "elementpath";
-   disabled = isPy27; # uses incompatible class syntax
+-  disabled = isPy27; # uses incompatible class syntax
++
++  disabled = pythonOlder "3.6";
  
-@@ -9,7 +9,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "sissaschool";
-     repo = "elementpath";
-     rev = "v${version}";
--    sha256 = "1zghj0v1s03ahynx7sczag7iaam757ypwl1lm0ym6j37dnq8vnxk";
-+    sha256 = "1imjilhmbw08469irlbr3am5zksbg327n7mznxfixrigq9d65qx6";
-   };
- 
-   # avoid circular dependency with xmlschema which directly depends on this
