@@ -1,46 +1,40 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/20] python3Packages.tensorflow: put custom patchelf into nativeBuildInputs
-Date: Wed, 08 Sep 2021 05:35:20 +0000
-Message-ID: <137069.patch.fefedd02e645@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/20] python3Packages.tensorflow: use substituteInPlace instead of sed
+Date: Wed, 08 Sep 2021 05:35:21 +0000
+Message-ID: <137069.patch.228e8203c3b0@nixpkgs.nixlore.dev>
 In-Reply-To: <137069@nixpkgs.nixlore.dev>
 References: <137069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137069/commits/fefedd02e6458ded537cfafa53f1fcdd5e5be076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137069/commits/228e8203c3b07d8f2351c73bc6af90f6fb73cc38
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tensorflow/default.nix         | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ .../development/python-modules/tensorflow/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index d7333156c51c..60cdc0b9830e 100644
+index 60cdc0b9830e..77f1768d5809 100644
 --- a/pkgs/development/python-modules/tensorflow/default.nix
 +++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -399,14 +399,17 @@ in buildPythonPackage {
-     tensorflow-tensorboard_2
-   ];
+@@ -130,11 +130,12 @@ let
  
-+  # NOTE: Switch back to `addOpenGLRunpath "$lib"` and the built-in `patchelf`
-+  # once https://github.com/NixOS/patchelf/pull/256 is merged and released as
-+  # the default version in nixpkgs. By adding our own patchelf to
-+  # nativeBuildInputs, we can use the fixed version.
-+  nativeBuildInputs = [ patchelf ];
-+
-   postFixup = lib.optionalString cudaSupport ''
--    # NOTE: Switch back to `addOpenGLRunpath "$lib"` and the built-in `patchelf`
--    # once https://github.com/NixOS/patchelf/pull/256 is merged and released as
--    # the default version in nixpkgs.
--    patchelf=${patchelf}/bin/patchelf
-+    patchelf --version
-     find $out -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
--      $patchelf --set-rpath "/run/opengl-driver:$($patchelf --print-rpath "$lib")" "$lib"
--      $patchelf --set-rpath "${cudatoolkit}/lib:${cudatoolkit.lib}/lib:${cudnn}/lib:${nccl}/lib:$($patchelf --print-rpath "$lib")" "$lib"
-+      patchelf --set-rpath "/run/opengl-driver:$(patchelf --print-rpath "$lib")" "$lib"
-+      patchelf --set-rpath "${cudatoolkit}/lib:${cudatoolkit.lib}/lib:${cudnn}/lib:${nccl}/lib:$(patchelf --print-rpath "$lib")" "$lib"
-     done
-   '';
+     # Relax too strict Python packages versions dependencies.
+     patchPhase = ''
+-      sed -i 's/typing_extensions ~= 3.7.4/typing_extensions >= 3.7.4/' tensorflow/tools/pip_package/setup.py
+-      sed -i 's/numpy ~= 1.19.2/numpy >= 1.19.2/' tensorflow/tools/pip_package/setup.py
+-      sed -i 's/h5py ~= 3.1.0/h5py >= 3.1.0/' tensorflow/tools/pip_package/setup.py
+-      sed -i 's/six ~= 1.15.0/six >= 1.15.0/' tensorflow/tools/pip_package/setup.py
+-      sed -i 's/wheel ~= 0.35/wheel >= 0.35/' tensorflow/tools/pip_package/setup.py
++      substituteInPlace tensorflow/tools/pip_package/setup.py \
++        --replace "typing_extensions ~= 3.7.4" "typing_extensions >= 3.7.4" \
++        --replace "numpy ~= 1.19.2" "numpy >= 1.19.2" \
++        --replace "h5py ~= 3.1.0" "h5py >= 3.1.0" \
++        --replace "six ~= 1.15.0" "six >= 1.15.0" \
++        --replace "wheel ~= 0.35" "wheel >= 0.35"
+     '';
  
+     # On update, it can be useful to steal the changes from gentoo
