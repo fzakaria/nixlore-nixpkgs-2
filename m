@@ -1,37 +1,27 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.41.1 -> 1.42.0
-Date: Wed, 08 Sep 2021 09:09:40 +0000
-Message-ID: <137084.patch.6ec23d9f3e18@nixpkgs.nixlore.dev>
-In-Reply-To: <137084@nixpkgs.nixlore.dev>
-References: <137084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipfs: default to not listen on the local network
+Date: Wed, 08 Sep 2021 09:18:25 +0000
+Message-ID: <137070.rc704221616@nixpkgs.nixlore.dev>
+In-Reply-To: <137070.patch.9dadc9a4137d@nixpkgs.nixlore.dev>
+References: <137070@nixpkgs.nixlore.dev> <137070.patch.9dadc9a4137d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137084/commits/6ec23d9f3e1815fdc9dea2ebc1be45174001b690
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137070#discussion_r704221616
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8c6e887e750ed2c184e6018a8c3504124a09b1b3)
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -142,6 +142,35 @@ in
+> [...]
+> +          "203.0.113.0/24"
+> +          "240.0.0.0/4"
+> +          "100::/64"
+> +          "2001:2::/48"
+> +          "2001:db8::/32"
+> +          "fc00::/7"
+> +          "fe80::/10"
+> +        ];
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index c60abd945469..bc789dac9771 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -24,11 +24,11 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.41.1";
-+  version = "1.42.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1vaym6mxnwg2xdqjcigi2sb0kkdi0ly5d5ghakfsysxcfn08d1z8";
-+    sha256 = "sha256-wJFjjm9apRqjk5eN/kIEgecHgm/XLbtwXHEpM2pmvO8=";
-   };
- 
-   patches = [
+I think this is the wrong format. You should use the list from https://github.com/ipfs/go-ipfs-config/blob/a412831517bb5ce3672af95e0b63c3633218e80e/profile.go#L24-L44. This is also the list that IPFS itself puts in the config file when executing `ipfs config profile apply server`.
