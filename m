@@ -1,29 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.notus-scanner: init at unstable-2021-09-05
-Date: Wed, 08 Sep 2021 22:34:19 +0000
-Message-ID: <137136.c915618717@nixpkgs.nixlore.dev>
-In-Reply-To: <137136@nixpkgs.nixlore.dev>
-References: <137136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncdns: 2020-11-22 -> 2021-07-18
+Date: Wed, 08 Sep 2021 22:35:14 +0000
+Message-ID: <137137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137136#issuecomment-915618717
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137137
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137136` at 865e59d8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+Mainly switching to `buildGoModule`
 
-- notus-scanner (python39Packages.notus-scanner)
-- python38Packages.notus-scanner
+###### Things done
 
---------
+- Built on platform(s)
+  - [x] x86_64-linux (NixOS)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested via `ncdns.tests`
+- [x] Tested compilation of all packages that depend on this change
+- [x] Tested execution of all binary files
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 137136` at 865e59d8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- notus-scanner (python39Packages.notus-scanner)
-- python38Packages.notus-scanner
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137137
+base-commit: 0171610faad12bdc6757b483b7e7219780123ff1
