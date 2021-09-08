@@ -1,36 +1,42 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/privacyidea: use `sudo(8)` that's configured via the module
-Date: Wed, 08 Sep 2021 21:04:19 +0000
-Message-ID: <137132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/privacyidea: use `sudo(8)` that's configured via the module
+Date: Wed, 08 Sep 2021 21:04:20 +0000
+Message-ID: <137132.patch.69e75754d57b@nixpkgs.nixlore.dev>
+In-Reply-To: <137132@nixpkgs.nixlore.dev>
+References: <137132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137132/commits/69e75754d57b4c9785058d663daa3817745930aa
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I have a `sudo` built with `--enable-static-sudoers` to keep `sudo` working in a user-namespaced `nspawn` container. With privacyidea using the "default" sudo, it didn't start properly, so I figured it makes sense to use the system's "actual" sudo.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137132
-base-commit: dbea1a132b2f07f3e8c5908c3fb67f64cfce6744
+ nixos/modules/services/security/privacyidea.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/security/privacyidea.nix b/nixos/modules/services/security/privacyidea.nix
+index 63271848e943..5f894d0fa691 100644
+--- a/nixos/modules/services/security/privacyidea.nix
++++ b/nixos/modules/services/security/privacyidea.nix
+@@ -228,7 +228,7 @@ in
+         path = with pkgs; [ openssl ];
+         environment.PRIVACYIDEA_CONFIGFILE = "${cfg.stateDir}/privacyidea.cfg";
+         preStart = let
+-          pi-manage = "${pkgs.sudo}/bin/sudo -u privacyidea -HE ${penv}/bin/pi-manage";
++          pi-manage = "${config.security.sudo.package}/bin/sudo -u privacyidea -HE ${penv}/bin/pi-manage";
+           pgsu = config.services.postgresql.superUser;
+           psql = config.services.postgresql.package;
+         in ''
+@@ -239,8 +239,8 @@ in
+                                                    -i "${piCfgFile}"
+           chown ${cfg.user}:${cfg.group} ${cfg.stateDir}/privacyidea.cfg
+           if ! test -e "${cfg.stateDir}/db-created"; then
+-            ${pkgs.sudo}/bin/sudo -u ${pgsu} ${psql}/bin/createuser --no-superuser --no-createdb --no-createrole ${cfg.user}
+-            ${pkgs.sudo}/bin/sudo -u ${pgsu} ${psql}/bin/createdb --owner ${cfg.user} privacyidea
++            ${config.security.sudo.package}/bin/sudo -u ${pgsu} ${psql}/bin/createuser --no-superuser --no-createdb --no-createrole ${cfg.user}
++            ${config.security.sudo.package}/bin/sudo -u ${pgsu} ${psql}/bin/createdb --owner ${cfg.user} privacyidea
+             ${pi-manage} create_enckey
+             ${pi-manage} create_audit_keys
+             ${pi-manage} createdb
