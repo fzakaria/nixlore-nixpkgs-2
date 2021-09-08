@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Kernels 2021-09-07
-Date: Wed, 08 Sep 2021 10:15:58 +0000
-Message-ID: <137026.c915108550@nixpkgs.nixlore.dev>
-In-Reply-To: <137026@nixpkgs.nixlore.dev>
-References: <137026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Testing Purposes only] bash upgrade
+Date: Wed, 08 Sep 2021 10:54:25 +0000
+Message-ID: <136677.c915131923@nixpkgs.nixlore.dev>
+In-Reply-To: <136677@nixpkgs.nixlore.dev>
+References: <136677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137026#issuecomment-915108550
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136677#issuecomment-915131923
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+Jobset: https://hydra.nixos.org/jobset/nixpkgs/bash-5
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-137026-to-release-21.05 origin/release-21.05
-cd .worktree/backport-137026-to-release-21.05
-git checkout -b backport-137026-to-release-21.05
-ancref=$(git merge-base 10ce023e3d9c49111a05acb42930535b9d43097d 5506944f72fa9750a3139c5b2cc415ab034baf7d)
-git cherry-pick -x $ancref..5506944f72fa9750a3139c5b2cc415ab034baf7d
-```
+_aarch64-linux only for now, as x86* probably wouldn't be free within days_
