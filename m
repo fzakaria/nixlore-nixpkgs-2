@@ -1,56 +1,15 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos.ipfs: Fix startup after unclean shutdown.
-Date: Wed, 08 Sep 2021 16:18:19 +0000
-Message-ID: <137113.patch.af354d20497d@nixpkgs.nixlore.dev>
-In-Reply-To: <137113@nixpkgs.nixlore.dev>
-References: <137113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spoof-mac: init at unstable-2018-01-27
+Date: Wed, 08 Sep 2021 16:21:08 +0000
+Message-ID: <137071.merged.1631118068@nixpkgs.nixlore.dev>
+In-Reply-To: <137071@nixpkgs.nixlore.dev>
+References: <137071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137113/commits/af354d20497d68d104b84d888260ca60e66c6683
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137071
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/135684
----
- .../services/network-filesystems/ipfs.nix      | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
-
-diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-index 57f5f6b006c8..3a01c06edc3b 100644
---- a/nixos/modules/services/network-filesystems/ipfs.nix
-+++ b/nixos/modules/services/network-filesystems/ipfs.nix
-@@ -12,6 +12,11 @@ let
-     (optionalString (cfg.defaultMode == "norouting") "--routing=none")
-   ] ++ cfg.extraFlags);
- 
-+  profile =
-+    if cfg.localDiscovery
-+    then "local-discovery"
-+    else "server";
-+
-   splitMulitaddr = addrRaw: lib.tail (lib.splitString "/" addrRaw);
- 
-   multiaddrToListenStream = addrRaw:
-@@ -236,14 +241,13 @@ in
-       environment.IPFS_PATH = cfg.dataDir;
- 
-       preStart = ''
--        if [[ ! -f ${cfg.dataDir}/config ]]; then
--          ipfs init ${optionalString cfg.emptyRepo "-e"} \
--            ${optionalString (! cfg.localDiscovery) "--profile=server"}
-+        if [[ ! -f "$IPFS_PATH/config" ]]; then
-+          ipfs init ${optionalString cfg.emptyRepo "-e"} --profile=${profile}
-         else
--          ${if cfg.localDiscovery
--            then "ipfs --offline config profile apply local-discovery"
--            else "ipfs --offline config profile apply server"
--          }
-+          # After an unclean shutdown this file may exist which will cause the config command to attempt to talk to the daemon. This will hang forever if systemd is holding our sockets open.
-+          rm -vf "$IPFS_PATH/api"
-+
-+          ipfs --offline config profile apply ${profile}
-         fi
-       '' + optionalString cfg.autoMount ''
-         ipfs --offline config Mounts.FuseAllowOther --json true
+Merged into master as 09cd65b33c5653d7d2954fef4b9f0e718c899743.
