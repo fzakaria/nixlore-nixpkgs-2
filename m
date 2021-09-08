@@ -1,34 +1,45 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] age: install manpages
-Date: Wed, 08 Sep 2021 13:46:40 +0000
-Message-ID: <137103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] age: install manpages
+Date: Wed, 08 Sep 2021 13:46:41 +0000
+Message-ID: <137103.patch.78c60fba0a68@nixpkgs.nixlore.dev>
+In-Reply-To: <137103@nixpkgs.nixlore.dev>
+References: <137103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137103/commits/78c60fba0a680ce1d531fb08d508aed8d8e5efb5
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137103
-base-commit: 7136060765c03921e438c2a4032cb25f40607a11
+ pkgs/tools/security/age/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/age/default.nix b/pkgs/tools/security/age/default.nix
+index cff4630dd5db..fd59f9534fe7 100644
+--- a/pkgs/tools/security/age/default.nix
++++ b/pkgs/tools/security/age/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
+ 
+ buildGoModule rec {
+   pname = "age";
+@@ -13,9 +13,15 @@ buildGoModule rec {
+   };
+ 
+   ldflags = [
+-    "-X main.Version=${version}"
++    "-s" "-w" "-X main.Version=${version}"
+   ];
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
++  preInstall = ''
++    installManPage doc/*.1
++  '';
++
+   doInstallCheck = true;
+   installCheckPhase = ''
+     if [[ "$("$out/bin/${pname}" --version)" == "${version}" ]]; then
