@@ -1,86 +1,38 @@
-From: "Matthew Leach" <matthew@mattleach.net>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ite-backlight: init at v1.1
-Date: Wed, 08 Sep 2021 20:39:47 +0000
-Message-ID: <137129.patch.1f9733a07780@nixpkgs.nixlore.dev>
-In-Reply-To: <137129@nixpkgs.nixlore.dev>
-References: <137129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport release-21.05] grocy: 3.1.0 -> 3.1.1
+Date: Wed, 08 Sep 2021 20:50:23 +0000
+Message-ID: <137130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137129/commits/1f9733a07780e5e2f5e10d1b92efcf9a0fed8fb6
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137130
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/ite-backlight/default.nix | 47 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/misc/ite-backlight/default.nix
+(cherry picked from commit e52facaf7575ce3e520b8081523cad96e6fd36a1)
 
-diff --git a/pkgs/misc/ite-backlight/default.nix b/pkgs/misc/ite-backlight/default.nix
-new file mode 100644
-index 000000000000..033ff0f2055d
---- /dev/null
-+++ b/pkgs/misc/ite-backlight/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, pkgs
-+, stdenv
-+, ninja
-+, libusb1
-+, meson
-+, boost
-+, fetchFromGitHub
-+, pkg-config
-+, microsoft_gsl
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ite-backlight";
-+  version = "1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "hexagonal-sun";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1hany4bn93mac9qyz97r1l858d48zdvvmn3mabzr3441ivqr9j0a";
-+  };
-+
-+  nativeBuildInputs = [
-+    ninja
-+    pkg-config
-+    meson
-+    microsoft_gsl
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    libusb1
-+  ];
-+
-+  meta = with lib; {
-+    description = "Commands to control ite-backlight devices";
-+    longDescription = ''
-+      This project aims to provide a set of simple utilities for controlling ITE 8291
-+      keyboard backlight controllers.
-+    '';
-+    license = with licenses; [ mit ];
-+    homepage = "https://github.com/hexagonal-sun/ite-backlight";
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ hexagonal-sun ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 122658d0848d..84c61ba99310 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6212,6 +6212,8 @@ with pkgs;
- 
-   itm-tools = callPackage ../development/tools/misc/itm-tools { };
- 
-+  ite-backlight = callPackage ../misc/ite-backlight { };
-+
-   iwgtk = callPackage ../tools/networking/iwgtk { };
- 
-   ix = callPackage ../tools/misc/ix { };
+###### Motivation for this change
+
+Latest version of Grocy Android app is explicitly not supporting 3.1.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137130
+base-commit: b5c0ce5bef110c66d4cff87289c1b462ea7031ec
