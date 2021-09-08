@@ -1,13 +1,13 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] hip: init at 4.3.1
-Date: Wed, 08 Sep 2021 17:36:34 +0000
-Message-ID: <136445.rc704635514@nixpkgs.nixlore.dev>
+Date: Wed, 08 Sep 2021 17:44:22 +0000
+Message-ID: <136445.rc704641126@nixpkgs.nixlore.dev>
 In-Reply-To: <136445.rc703006611@nixpkgs.nixlore.dev>
 References: <136445@nixpkgs.nixlore.dev> <136445.rc703006611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136445#discussion_r704635514
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136445#discussion_r704641126
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    cp ${rocm-opencl-runtime.src}/amdocl/cl_vk_amd.hpp amdocl/
 
-@acowley Am I cleared to merge this even with this fix?
+Sure!
