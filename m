@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 8.1.2 -> 8.1.3
-Date: Wed, 08 Sep 2021 21:02:02 +0000
-Message-ID: <137111.merged.1631134922@nixpkgs.nixlore.dev>
-In-Reply-To: <137111@nixpkgs.nixlore.dev>
-References: <137111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnomeExtensions: add patch framework and fix extensions
+Date: Wed, 08 Sep 2021 21:03:30 +0000
+Message-ID: <137131.c915568790@nixpkgs.nixlore.dev>
+In-Reply-To: <137131@nixpkgs.nixlore.dev>
+References: <137131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137111
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137131#issuecomment-915568790
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbea1a132b2f07f3e8c5908c3fb67f64cfce6744.
+@jtojnar I'd like to know your opinion about my approach to patching extensions. Generally it is the right move forward, as it will make manual packaging like #134789 obsolete. Having patches on top of automatic packaging means that maintainers don't have to manually track updates.
+
+My main open question however is how should we deal with patches that are more than just a few lines, especially those that require actual patch files (instead of `substituteInplace`).
