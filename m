@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "ebbertd" <ebbertd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages: init 3 perl packages
-Date: Wed, 08 Sep 2021 10:10:09 +0000
-Message-ID: <135667.merged.1631095809@nixpkgs.nixlore.dev>
-In-Reply-To: <135667@nixpkgs.nixlore.dev>
-References: <135667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] owncloud-client: 2.8.4 -> 2.9.0
+Date: Wed, 08 Sep 2021 11:14:16 +0000
+Message-ID: <135876.c915144816@nixpkgs.nixlore.dev>
+In-Reply-To: <135876@nixpkgs.nixlore.dev>
+References: <135876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135667
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135876#issuecomment-915144816
+X-GitHub-Login: ebbertd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ee9590d2ff6061c910056076f6d77fb400cce91.
+@qknight Could you take a look at this?
