@@ -1,120 +1,49 @@
-From: "Uri Baghin" <uri@canva.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluentd: remove fluent-plugin-scribe
-Date: Wed, 08 Sep 2021 07:16:21 +0000
-Message-ID: <137076.patch.36a77bbe7e0e@nixpkgs.nixlore.dev>
-In-Reply-To: <137076@nixpkgs.nixlore.dev>
-References: <137076@nixpkgs.nixlore.dev>
+Subject: Black titlebars on all GTK3 applications
+Date: Wed, 08 Sep 2021 07:40:28 +0000
+Message-ID: <137077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137076/commits/36a77bbe7e0ec366ea8dd513f13a2339a2a18129
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137077
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ruby-modules/gem-config/default.nix       |  7 -------
- pkgs/tools/misc/fluentd/Gemfile               |  1 -
- pkgs/tools/misc/fluentd/Gemfile.lock          |  5 -----
- pkgs/tools/misc/fluentd/gemset.nix            | 21 -------------------
- 4 files changed, 34 deletions(-)
+### Describe the bug
+I've just performed a clean reinstall of NixOS and am using Plasma5 (KDE.) This used to pull in the necessary changes to make GTK3 (I believe) applications like Lutris, Tilix, etc all "fit in" with the Plasma5 theme. However, right now - all of the titlebars are jet black which isn't ideal at all.
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 8111f6e53cdf..d06b362e2ce4 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -623,13 +623,6 @@ in
-     buildInputs = [ taglib ];
-   };
- 
--  thrift = attrs: {
--    # See: https://stackoverflow.com/questions/36378190/cant-install-thrift-gem-on-os-x-el-capitan/36523125#36523125
--    # Note that thrift-0.8.0 is a dependency of fluent-plugin-scribe which is a dependency of fluentd.
--    buildFlags = lib.optional (stdenv.isDarwin && lib.versionOlder attrs.version "0.9.2.0")
--      "--with-cppflags=\"-D_FORTIFY_SOURCE=0 -Wno-macro-redefined -Wno-shift-negative-value\"";
--  };
--
-   timfel-krb5-auth = attrs: {
-     buildInputs = [ libkrb5 ];
-   };
-diff --git a/pkgs/tools/misc/fluentd/Gemfile b/pkgs/tools/misc/fluentd/Gemfile
-index 8cbed0ebac40..0b9993c1f197 100644
---- a/pkgs/tools/misc/fluentd/Gemfile
-+++ b/pkgs/tools/misc/fluentd/Gemfile
-@@ -6,7 +6,6 @@ gem 'fluent-plugin-s3'
- gem 'fluent-plugin-kinesis'
- gem 'fluent-plugin-kafka'
- gem 'fluent-plugin-elasticsearch'
--gem 'fluent-plugin-scribe'
- gem 'fluent-plugin-mongo'
- gem 'fluent-plugin-webhdfs'
- gem 'fluent-plugin-rewrite-tag-filter'
-diff --git a/pkgs/tools/misc/fluentd/Gemfile.lock b/pkgs/tools/misc/fluentd/Gemfile.lock
-index 1b1f6cec622e..6b3c8dd459ec 100644
---- a/pkgs/tools/misc/fluentd/Gemfile.lock
-+++ b/pkgs/tools/misc/fluentd/Gemfile.lock
-@@ -77,9 +77,6 @@ GEM
-       aws-sdk-s3 (~> 1.0)
-       aws-sdk-sqs (~> 1.0)
-       fluentd (>= 0.14.22, < 2)
--    fluent-plugin-scribe (1.0.0)
--      fluentd
--      thrift (~> 0.8.0)
-     fluent-plugin-webhdfs (1.2.4)
-       fluentd (>= 0.14.22)
-       webhdfs (>= 0.6.0)
-@@ -110,7 +107,6 @@ GEM
-       sigdump (~> 0.2.2)
-     sigdump (0.2.4)
-     strptime (0.2.3)
--    thrift (0.8.0)
-     tzinfo (2.0.0)
-       concurrent-ruby (~> 1.0)
-     tzinfo-data (1.2019.2)
-@@ -131,7 +127,6 @@ DEPENDENCIES
-   fluent-plugin-record-reformer
-   fluent-plugin-rewrite-tag-filter
-   fluent-plugin-s3
--  fluent-plugin-scribe
-   fluent-plugin-webhdfs
-   fluentd
- 
-diff --git a/pkgs/tools/misc/fluentd/gemset.nix b/pkgs/tools/misc/fluentd/gemset.nix
-index 67b72d634bcf..ef063663c1a6 100644
---- a/pkgs/tools/misc/fluentd/gemset.nix
-+++ b/pkgs/tools/misc/fluentd/gemset.nix
-@@ -321,17 +321,6 @@
-     };
-     version = "1.1.11";
-   };
--  fluent-plugin-scribe = {
--    dependencies = ["fluentd" "thrift"];
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "19m37d0saknifjg8kva96pgsc7zsmdlwvwiy9gvhi2d6c7bq3q30";
--      type = "gem";
--    };
--    version = "1.0.0";
--  };
-   fluent-plugin-webhdfs = {
-     dependencies = ["fluentd" "webhdfs"];
-     groups = ["default"];
-@@ -487,16 +476,6 @@
-     };
-     version = "0.2.3";
-   };
--  thrift = {
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "0aj23ndh5n5yqcvp4c12y7vl5wvxpl66zncf6n6ax2zvb6ig44cv";
--      type = "gem";
--    };
--    version = "0.8.0";
--  };
-   tzinfo = {
-     dependencies = ["concurrent-ruby"];
-     groups = ["default"];
+I have managed to workaround this by installing this theme https://store.kde.org/p/1197982 in the System Settings => Application Style => GNOME/GTK Application Style. Doesn't quite match the system but no more black bars. This does appear to show that the issue appears to be with the theme or the way it's being applied from NixOS's side though since a manually installed theme works proprly.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install plasma5
+2. Install tilix
+3. Check titlebar of application - in my case it's completely black (which is a problem particularly because the icons are also black until hovered.)
+
+### Expected behavior
+The Plasma5 Breeze GTK theme (which is selected in preferences) should be followed and this should not result in black titlebars.
+
+### Notify maintainers
+@ttuegel
+@nyanloutre 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+# nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/xq77wmzk8d306anyk9rsvl4i4h7ihchw-bash-interactive-4.4-p23-dev
+copying path '/nix/store/xq77wmzk8d306anyk9rsvl4i4h7ihchw-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.9-lqx1, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
+ - channels(root): `"nixos-21.11pre313120.23d5823337f, nixos-small-21.11pre313235.330aeaff794"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137077
