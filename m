@@ -1,36 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.pulsectl: 21.5.18 -> 21.9.1
-Date: Wed, 08 Sep 2021 17:50:02 +0000
-Message-ID: <137118.patch.a2955cd3325c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pulsectl: add comment for substitution
+Date: Wed, 08 Sep 2021 17:50:03 +0000
+Message-ID: <137118.patch.bbdb34ab0416@nixpkgs.nixlore.dev>
 In-Reply-To: <137118@nixpkgs.nixlore.dev>
 References: <137118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137118/commits/a2955cd3325c6afa4317d354cc2ee46808e29755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137118/commits/bbdb34ab0416970de9bc2c4e19c9b4972f79b8a7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pulsectl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pulsectl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/pulsectl/default.nix b/pkgs/development/python-modules/pulsectl/default.nix
-index 83dd2f5fae3c..72c2689d3833 100644
+index 72c2689d3833..19fa273c0466 100644
 --- a/pkgs/development/python-modules/pulsectl/default.nix
 +++ b/pkgs/development/python-modules/pulsectl/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "pulsectl";
--  version = "21.5.18";
-+  version = "21.9.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0n448nkm2i4gnsq48vbj8sldmyx0b7c7rvzijg8h2pxdrmilbqql";
-+    sha256 = "8eef4dbfc97d984e63fd609a3f690d005173ec5342be88d10f67dd507affdf32";
+@@ -10,6 +10,7 @@ buildPythonPackage rec {
    };
  
    patches = [
++    # substitute library paths for libpulse and librt
+     (substituteAll {
+       src = ./library-paths.patch;
+       libpulse = "${libpulseaudio.out}/lib/libpulse${stdenv.hostPlatform.extensions.sharedLibrary}";
