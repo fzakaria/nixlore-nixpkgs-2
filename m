@@ -1,34 +1,42 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbcl_2_1_8: init at 2.1.8
-Date: Wed, 08 Sep 2021 15:07:53 +0000
-Message-ID: <137110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbcl_2_1_8: init at 2.1.8
+Date: Wed, 08 Sep 2021 15:07:54 +0000
+Message-ID: <137110.patch.05020744fbe4@nixpkgs.nixlore.dev>
+In-Reply-To: <137110@nixpkgs.nixlore.dev>
+References: <137110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137110/commits/05020744fbe44b7984c596190808c5a41280ba28
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137110
-base-commit: f5ef6a98f049242fc5951ed011a1e229cdd3c6b4
+ pkgs/development/compilers/sbcl/2.1.8.nix | 4 ++++
+ pkgs/top-level/all-packages.nix           | 1 +
+ 2 files changed, 5 insertions(+)
+ create mode 100644 pkgs/development/compilers/sbcl/2.1.8.nix
+
+diff --git a/pkgs/development/compilers/sbcl/2.1.8.nix b/pkgs/development/compilers/sbcl/2.1.8.nix
+new file mode 100644
+index 000000000000..3c450f1ba196
+--- /dev/null
++++ b/pkgs/development/compilers/sbcl/2.1.8.nix
+@@ -0,0 +1,4 @@
++import ./common.nix {
++  version = "2.1.8";
++  sha256 = "0ijmw8adyf6fgaq4ixdj9v5lfg3cs9wyxhb96wxhfld0rjpppsm3";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 618ec5cdddae..a8fd2ed3b936 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12372,6 +12372,7 @@ with pkgs;
+   sbcl_2_0_9 = callPackage ../development/compilers/sbcl/2.0.9.nix {};
+   sbcl_2_1_1 = callPackage ../development/compilers/sbcl/2.1.1.nix {};
+   sbcl_2_1_2 = callPackage ../development/compilers/sbcl/2.1.2.nix {};
++  sbcl_2_1_8 = callPackage ../development/compilers/sbcl/2.1.8.nix {};
+   sbcl = sbcl_2_1_2;
+ 
+   roswell = callPackage ../development/tools/roswell/default.nix { };
