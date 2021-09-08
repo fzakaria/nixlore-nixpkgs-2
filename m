@@ -1,34 +1,30 @@
-From: "oppiliappan" <oppiliappan@users.noreply.github.com>
+From: "Akshay" <nerdy@peppe.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] htmlq: add nerdypepper as maintainer
-Date: Wed, 08 Sep 2021 08:03:49 +0000
-Message-ID: <137080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] htmlq: add nerdypepper as maintainer
+Date: Wed, 08 Sep 2021 08:03:50 +0000
+Message-ID: <137080.patch.6513c6e88e55@nixpkgs.nixlore.dev>
+In-Reply-To: <137080@nixpkgs.nixlore.dev>
+References: <137080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137080/commits/6513c6e88e5501e79aeb9a4dddee9652a6a4cafe
 X-GitHub-Login: oppiliappan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137080
-base-commit: e32a7566d6980eb5d758e624eb486603d83f38e3
+ pkgs/development/tools/htmlq/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/htmlq/default.nix b/pkgs/development/tools/htmlq/default.nix
+index 232b751c34b6..2dedd39e9419 100644
+--- a/pkgs/development/tools/htmlq/default.nix
++++ b/pkgs/development/tools/htmlq/default.nix
+@@ -21,6 +21,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Like jq, but for HTML";
+     homepage = "https://github.com/mgdm/htmlq";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ siraben ];
++    maintainers = with maintainers; [ siraben nerdypepper ];
+   };
+ }
