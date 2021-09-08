@@ -1,38 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zimg: 3.0.2 -> 3.0.3
-Date: Wed, 08 Sep 2021 23:37:35 +0000
-Message-ID: <137139.patch.8609a1bca367@nixpkgs.nixlore.dev>
-In-Reply-To: <137139@nixpkgs.nixlore.dev>
-References: <137139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: Allow activation scripts to restart units
+Date: Wed, 08 Sep 2021 23:40:51 +0000
+Message-ID: <137124.c915644643@nixpkgs.nixlore.dev>
+In-Reply-To: <137124@nixpkgs.nixlore.dev>
+References: <137124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137139/commits/8609a1bca3675a36f19552897961111eb1f19f73
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137124#issuecomment-915644643
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/zimg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/zimg/default.nix b/pkgs/development/libraries/zimg/default.nix
-index 76334bb3532f..38b106d474b7 100644
---- a/pkgs/development/libraries/zimg/default.nix
-+++ b/pkgs/development/libraries/zimg/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zimg";
--  version = "3.0.2";
-+  version = "3.0.3";
- 
-   src = fetchFromGitHub {
-     owner  = "sekrit-twc";
-     repo   = "zimg";
-     rev    = "release-${version}";
--    sha256 = "19qim6vyfas0m09piiw0pw7i0xjzi8vs6bx716gz472nflsg1604";
-+    sha256 = "0pwgf1mybpa3fs13p6jryzm32vfldyql9biwaypqdcimlnlmyk20";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+wouldn't those examples specifically be better served if they added some sort of hash to the path of the decrypted secret, which would propagate into units and cause restarts?
