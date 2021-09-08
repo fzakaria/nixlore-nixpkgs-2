@@ -1,38 +1,35 @@
-From: "x3rAx" <x3rAx@users.noreply.github.com>
+From: "^x3ro" <git@x3ro.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux-router: init at 0.6.2
-Date: Wed, 08 Sep 2021 21:22:58 +0000
-Message-ID: <137133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add x3ro
+Date: Wed, 08 Sep 2021 21:22:59 +0000
+Message-ID: <137133.patch.151fd8a64cf6@nixpkgs.nixlore.dev>
+In-Reply-To: <137133@nixpkgs.nixlore.dev>
+References: <137133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137133/commits/151fd8a64cf66473b0007f204d7a2fc4a9e804a2
 X-GitHub-Login: x3rAx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add package [`linux-router`](https://github.com/garywill/linux-router)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-This is my first package / contribution to nixpkgs. I'm using NixOS for a relative short time and don't have much experience. So please, if there is anything to improve, give me a hint on how I can improve it.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137133
-base-commit: 92e25e5adad07a1163540bba038c1f31d7cc9532
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c2ff4cec169f..628a42ce1f00 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11838,6 +11838,12 @@
+     githubId = 3992240;
+     name = "Elijah Rum";
+   };
++  x3ro = {
++    name = "^x3ro";
++    email = "nix@x3ro.dev";
++    github = "x3rAx";
++    githubId = 2268851;
++  };
+   xaverdh = {
+     email = "hoe.dom@gmx.de";
+     github = "xaverdh";
