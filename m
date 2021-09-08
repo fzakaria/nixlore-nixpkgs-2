@@ -1,10 +1,12 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffutils: 3.7 -> 3.8
-Date: Wed, 08 Sep 2021 16:51:17 +0000
-Message-ID: <137116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffutils: 3.7 -> 3.8
+Date: Wed, 08 Sep 2021 16:51:18 +0000
+Message-ID: <137116.patch.e85020566d4c@nixpkgs.nixlore.dev>
+In-Reply-To: <137116@nixpkgs.nixlore.dev>
+References: <137116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137116/commits/e85020566d4ca2642207cccfc9e045a55598a58f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,26 +17,25 @@ ChangeLog: https://fossies.org/linux/misc/diffutils-3.8.tar.xz/diffutils-3.8/Cha
 Will be needed to fix its build with glibc-2.34[1].
 
 [1] https://github.com/NixOS/nixpkgs/pull/133431
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137116
-base-commit: d370d9ee99c1ae8e7c5e71d2722309eb645fc3df
+ pkgs/tools/text/diffutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/diffutils/default.nix b/pkgs/tools/text/diffutils/default.nix
+index d95e7ae399db..d5f27747cf1c 100644
+--- a/pkgs/tools/text/diffutils/default.nix
++++ b/pkgs/tools/text/diffutils/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "diffutils";
+-  version = "3.7";
++  version = "3.8";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/diffutils/diffutils-${version}.tar.xz";
+-    sha256 = "09isrg0isjinv8c535nxsi1s86wfdfzml80dbw41dj9x3hiad9xk";
++    sha256 = "sha256-pr3X0bMSZtEcT03mwbdI1GB6sCMa9RiPwlM9CuJDj+w=";
+   };
+ 
+   outputs = [ "out" "info" ];
