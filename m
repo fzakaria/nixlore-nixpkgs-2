@@ -1,19 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gocd-server, gocd-agent: 19.3.0-8959 -> 21.2.0-12498
-Date: Wed, 08 Sep 2021 00:15:49 +0000
-Message-ID: <133901.rc703933568@nixpkgs.nixlore.dev>
+Date: Wed, 08 Sep 2021 00:16:13 +0000
+Message-ID: <133901.rc703933697@nixpkgs.nixlore.dev>
 In-Reply-To: <133901.patch.91025323b6c2@nixpkgs.nixlore.dev>
 References: <133901@nixpkgs.nixlore.dev> <133901.patch.91025323b6c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133901#discussion_r703933568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133901#discussion_r703933697
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gocd-server/default.nix b/nixos/modules/services/continuous-integration/gocd-server/default.nix
-> @@ -67,9 +67,18 @@ in {
+> diff --git a/nixos/modules/services/continuous-integration/gocd-agent/default.nix b/nixos/modules/services/continuous-integration/gocd-agent/default.nix
+> @@ -35,9 +35,18 @@ in {
 > [...]
 > +        '';
 > +      };
