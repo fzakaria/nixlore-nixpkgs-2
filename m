@@ -1,86 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: patchShebangs and do not double wrap
-Date: Wed, 08 Sep 2021 07:10:36 +0000
-Message-ID: <137056.c914979940@nixpkgs.nixlore.dev>
-In-Reply-To: <137056@nixpkgs.nixlore.dev>
-References: <137056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cni-plugins: 1.0.0 -> 1.0.1
+Date: Wed, 08 Sep 2021 07:14:52 +0000
+Message-ID: <137075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137056#issuecomment-914979940
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137075
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137056` at 7df8ba40 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+###### Motivation for this change
+Update to the latest release.
 
-- ulauncher
+cc @NixOS/podman @cstrahan
+###### Things done
 
-  3 suggestions:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/misc/ulauncher/default.nix:75:5:
-```
-   |
-75 |     ./fix-extensions.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/misc/ulauncher/default.nix:73:5:
-```
-   |
-73 |     ./fix-path.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/misc/ulauncher/default.nix:74:5:
-```
-   |
-74 |     ./0001-Adjust-get_data_path-for-NixOS.patch
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 137056` at 7df8ba40 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- ulauncher
-
-  3 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/misc/ulauncher/default.nix:73:5:
-```
-   |
-73 |     ./fix-path.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/misc/ulauncher/default.nix:75:5:
-```
-   |
-75 |     ./fix-extensions.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/misc/ulauncher/default.nix:74:5:
-```
-   |
-74 |     ./0001-Adjust-get_data_path-for-NixOS.patch
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137075
+base-commit: e3b8d8905be6e94e52b676fc7f8a26310f354e0a
