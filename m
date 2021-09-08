@@ -1,92 +1,43 @@
-From: "Brice Waegeneire" <brice@waegenei.re>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove bricewge
-Date: Wed, 08 Sep 2021 10:04:56 +0000
-Message-ID: <137088.patch.a49177e0ce2a@nixpkgs.nixlore.dev>
-In-Reply-To: <137088@nixpkgs.nixlore.dev>
-References: <137088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sc-controller: switch to python3 fork
+Date: Wed, 08 Sep 2021 10:06:34 +0000
+Message-ID: <137089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137088/commits/a49177e0ce2a057bc7429e207db043639d06bfb8
-X-GitHub-Login: bricewge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137089
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So long, and thanks for all the fish!
----
- maintainers/maintainer-list.nix                             | 6 ------
- nixos/tests/miniflux.nix                                    | 2 +-
- pkgs/data/themes/solarc/default.nix                         | 2 +-
- .../tools/continuous-integration/drone-cli/default.nix      | 2 +-
- pkgs/os-specific/linux/ddcci/default.nix                    | 2 +-
- 5 files changed, 4 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 35ccd0b1d983..ea8e4f660a7f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1520,12 +1520,6 @@
-     githubId = 355401;
-     name = "Brian Hicks";
-   };
--  bricewge = {
--    email = "bricewge@gmail.com";
--    github = "bricewge";
--    githubId = 5525646;
--    name = "Brice Waegeneire";
--  };
-   Br1ght0ne = {
-     email = "brightone@protonmail.com";
-     github = "Br1ght0ne";
-diff --git a/nixos/tests/miniflux.nix b/nixos/tests/miniflux.nix
-index 9a25a9e77cc9..1015550fa8c7 100644
---- a/nixos/tests/miniflux.nix
-+++ b/nixos/tests/miniflux.nix
-@@ -11,7 +11,7 @@ in
- with lib;
- {
-   name = "miniflux";
--  meta.maintainers = with pkgs.lib.maintainers; [ bricewge ];
-+  meta.maintainers = with pkgs.lib.maintainers; [ ];
- 
-   nodes = {
-     default =
-diff --git a/pkgs/data/themes/solarc/default.nix b/pkgs/data/themes/solarc/default.nix
-index 3f6932e40a0c..a6ae8ce2e914 100644
---- a/pkgs/data/themes/solarc/default.nix
-+++ b/pkgs/data/themes/solarc/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation {
-     description = "Solarized version of the Arc theme";
-     homepage = "https://github.com/schemar/solarc-theme";
-     license = licenses.gpl3;
--    maintainers = [ maintainers.bricewge ];
-+    maintainers = [ ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/development/tools/continuous-integration/drone-cli/default.nix b/pkgs/development/tools/continuous-integration/drone-cli/default.nix
-index 4ee5870e47cd..6eac6d52b799 100644
---- a/pkgs/development/tools/continuous-integration/drone-cli/default.nix
-+++ b/pkgs/development/tools/continuous-integration/drone-cli/default.nix
-@@ -21,7 +21,7 @@ buildGoModule rec {
-   };
- 
-   meta = with lib; {
--    maintainers = with maintainers; [ bricewge ];
-+    maintainers = with maintainers; [ ];
-     license = licenses.asl20;
-     description = "Command line client for the Drone continuous integration server";
-   };
-diff --git a/pkgs/os-specific/linux/ddcci/default.nix b/pkgs/os-specific/linux/ddcci/default.nix
-index 92c33077d684..5ee5eafb0207 100644
---- a/pkgs/os-specific/linux/ddcci/default.nix
-+++ b/pkgs/os-specific/linux/ddcci/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     description = "Kernel module driver for DDC/CI monitors";
-     homepage = "https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ bricewge ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.linux;
-     broken = kernel.kernelOlder "5.1";
-   };
+The original sc-controller is being rewritten in C, while the current
+version is stuck in maintenance mode and python 2. This fork is based
+entirely on the original kozec's sc-controller and introduces python 3
+support while staying backward-compatible (including versioning up to
+the patch number).
+
+Also, this is the only remaining piece of Python 2 on my computer.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (NixOS)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change
+- [x] Tested execution of all binary files
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc: @timjrd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137089
+base-commit: 9f761047cc4d3a7d6b9bbf498fd4f93864e9b311
