@@ -1,40 +1,123 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Meillisearch: module cleanup
-Date: Wed, 08 Sep 2021 07:40:48 +0000
-Message-ID: <137078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/meilisearch: init
+Date: Wed, 08 Sep 2021 07:40:49 +0000
+Message-ID: <137078.patch.73aff69bb852@nixpkgs.nixlore.dev>
+In-Reply-To: <137078@nixpkgs.nixlore.dev>
+References: <137078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137078/commits/73aff69bb8528ddebfee2dcc00a9b66f546582fb
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-meilisearch module cleanup
-
-- switch noAnalytics default to true since the crate is by default compiled without the analytics feature. (it gave me some problems on compilation when packaging, that is why I haven't included it in the package by default)
-- add some missing environment variables. coming from https://docs.meilisearch.com/reference/features/configuration.html#options . The notable exception is the snapshot feature. I left it out since I don't have time to test it. Hopefully the next person can improve upon this.
-- The one problem where I haven't found a solution is the masterKey secret. Note that by default this is not used. The default running mode is `development` which doesn't require that key. I haven't found a way around the fact that upstream wants to read the secret from an environment variable. I opened an issue asking them to enable reading it from a file, it got moved into a feature request list.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Reviewed-by: Aaron Andersen <aanderse@users.noreply.github.com>
+(cherry picked from commit 5844ea85c3ad96b8a2df9da50374c530e86a904d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137078
-base-commit: fd67a012391bd6bb322d4393afc03d829b4cdefd
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/search/meilisearch.nix | 83 +++++++++++++++++++
+ 2 files changed, 84 insertions(+)
+ create mode 100644 nixos/modules/services/search/meilisearch.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c01c55b26700..a1a54e81a828 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -897,6 +897,7 @@
+   ./services/search/elasticsearch-curator.nix
+   ./services/search/hound.nix
+   ./services/search/kibana.nix
++  ./services/search/meilisearch.nix
+   ./services/search/solr.nix
+   ./services/security/certmgr.nix
+   ./services/security/cfssl.nix
+diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+new file mode 100644
+index 000000000000..f8205fe550ad
+--- /dev/null
++++ b/nixos/modules/services/search/meilisearch.nix
+@@ -0,0 +1,83 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.meilisearch;
++
++in {
++
++  meta.maintainers = with maintainers; [ filalex77 ];
++
++  ###### interface
++
++  options.services.meilisearch = {
++    enable = mkEnableOption "MeiliSearch - a RESTful search API";
++
++    listenAddress = mkOption {
++      description = "MeiliSearch listen address.";
++      default = "127.0.0.1";
++      type = types.str;
++    };
++
++    listenPort = mkOption {
++      description = "MeiliSearch port to listen on.";
++      default = 7700;
++      type = types.port;
++    };
++
++    environment = mkOption {
++      description = "Defines the running environment of MeiliSearch.";
++      default = "development";
++      type = types.enum [ "development" "production" ];
++    };
++
++    masterKeyFile = mkOption {
++      description = ''
++        Path to file which contains the master key.
++        By doing so, all routes will be protected and will require a key to be accessed.
++        If no master key is provided, all routes can be accessed without requiring any key.
++      '';
++      default = null;
++      type = with types; nullOr path;
++    };
++
++    noAnalytics = mkOption {
++      description = ''
++        Deactivates analytics.
++        Analytics allow MeiliSearch to know how many users are using MeiliSearch,
++        which versions and which platforms are used.
++        This process is entirely anonymous.
++      '';
++      default = false;
++      type = types.bool;
++    };
++
++  };
++
++  ###### implementation
++  
++  config = mkIf cfg.enable {
++    systemd.services.meilisearch = {
++      description = "MeiliSearch daemon";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      environment = let
++        masterKey = mkIf (cfg.masterKeyFile != null) (builtins.readFile cfg.masterKeyFile);
++      in {
++        MEILI_DB_PATH = "/var/lib/meilisearch";
++        MEILI_HTTP_ADDR = "${cfg.listenAddress}:${toString cfg.listenPort}";
++        MEILI_MASTER_KEY = masterKey;
++        MEILI_NO_ANALYTICS = toString cfg.noAnalytics;
++        MEILI_ENV = cfg.environment;
++      };
++      serviceConfig = {
++        ExecStart = "${pkgs.meilisearch}/bin/meilisearch";
++        DynamicUser = true;
++        StateDirectory = "meilisearch";
++      };
++    };
++
++    environment.systemPackages = [ pkgs.meilisearch ];
++  };
++}
