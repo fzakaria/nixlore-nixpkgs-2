@@ -1,36 +1,58 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.neorg: fix owner
-Date: Wed, 08 Sep 2021 14:37:43 +0000
-Message-ID: <137108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.neorg: fix owner
+Date: Wed, 08 Sep 2021 14:37:44 +0000
+Message-ID: <137108.patch.4ad1d0ea31e0@nixpkgs.nixlore.dev>
+In-Reply-To: <137108@nixpkgs.nixlore.dev>
+References: <137108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137108/commits/4ad1d0ea31e0cbb4eebac7e00571247dedb3c562
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`pkgs/misc/vim-plugins/update.py` failed with a http 404 error caused by neorg
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137108
-base-commit: 91d2ebe422fa7f3745c7ef7b73dde8dbb2a0a382
+ pkgs/misc/vim-plugins/generated.nix    | 4 ++--
+ pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 8593e6440a84..fbdaefbaaeb1 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -3482,12 +3482,12 @@ final: prev:
+     pname = "neorg";
+     version = "2021-08-26";
+     src = fetchFromGitHub {
+-      owner = "vhyrro";
++      owner = "nvim-neorg";
+       repo = "neorg";
+       rev = "45ded3cbd52da312b71bffd8b8a6b9bed1367500";
+       sha256 = "1792j7h2an4kfc9jp6p8fa7mwri7295rb30siar35c0diapzai32";
+     };
+-    meta.homepage = "https://github.com/vhyrro/neorg/";
++    meta.homepage = "https://github.com/nvim-neorg/neorg/";
+   };
+ 
+   neoscroll-nvim = buildVimPluginFrom2Nix {
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 3bc923211db7..a0dd79ce65ee 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -510,6 +510,7 @@ nvim-lua/lsp-status.nvim
+ nvim-lua/lsp_extensions.nvim
+ nvim-lua/plenary.nvim
+ nvim-lua/popup.nvim
++nvim-neorg/neorg@main
+ nvim-telescope/telescope-dap.nvim
+ nvim-telescope/telescope-frecency.nvim
+ nvim-telescope/telescope-fzf-native.nvim@main
+@@ -788,7 +789,6 @@ urbit/hoon.vim
+ Valloric/MatchTagAlways
+ Valodim/deoplete-notmuch
+ vhda/verilog_systemverilog.vim
+-vhyrro/neorg@main
+ vigoux/LanguageTool.nvim
+ vim-airline/vim-airline
+ vim-airline/vim-airline-themes
