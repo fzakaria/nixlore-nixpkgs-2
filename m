@@ -1,57 +1,56 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: metasploit no longer builds on unstable
-Date: Wed, 08 Sep 2021 19:17:47 +0000
-Message-ID: <137125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.pulsectl: 21.5.18 -> 21.9.1
+Date: Wed, 08 Sep 2021 19:34:11 +0000
+Message-ID: <137118.c915513910@nixpkgs.nixlore.dev>
+In-Reply-To: <137118@nixpkgs.nixlore.dev>
+References: <137118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137125
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137118#issuecomment-915513910
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Metasploit no longer builds when pulled from unstable branch.
+Result of `nixpkgs-review pr 137118` at a2955cd3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-`nix run nixpkgs/nixos-unstable#metasploit`
+  4 packages built successfully:
 
-### Additional context
-The commit https://github.com/NixOS/nixpkgs/commit/ee79ba102299e06b0b3d2cde443c85282a6a8588 seems to be the point at which it stops building.
-[Example of failing build](https://github.com/NixOS/nixpkgs/files/7131266/build.txt)
+- patray
+- python38Packages.pulsectl
+- python39Packages.pulsectl
+- recapp
 
-This fails for me:
-`nix run nixpkgs/ee79ba102299e06b0b3d2cde443c85282a6a8588#metasploit`
-This runs as expected:
-`nix run nixpkgs/c0e1f01e435e69be409a98d92934a51495ceb2c4#metasploit`
+  1 suggestion:
 
-### Notify maintainers
-@makefu
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.61, NixOS, 21.05.20210902.6bfe71f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
- - channels(root): `""`
- - nixpkgs: `/etc/nixpkgs`
-
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/pulsectl/default.nix:13:5:
 ```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-    metasploit
-# a list of nixos modules affected by the problem
-module:
+   |
+13 |     (substituteAll {
+   |     ^
 ```
+--------
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137125
+Result of `nixpkgs-review pr 137118` at a2955cd3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- patray
+- python38Packages.pulsectl
+- python39Packages.pulsectl
+- recapp
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/pulsectl/default.nix:13:5:
+```
+   |
+13 |     (substituteAll {
+   |     ^
+```
