@@ -1,45 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] age: install manpages
-Date: Wed, 08 Sep 2021 13:46:41 +0000
-Message-ID: <137103.patch.78c60fba0a68@nixpkgs.nixlore.dev>
-In-Reply-To: <137103@nixpkgs.nixlore.dev>
-References: <137103@nixpkgs.nixlore.dev>
+Subject: virtualbox: Missing VBoxREM.so
+Date: Wed, 08 Sep 2021 13:53:46 +0000
+Message-ID: <137104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137103/commits/78c60fba0a680ce1d531fb08d508aed8d8e5efb5
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137104
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/age/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/security/age/default.nix b/pkgs/tools/security/age/default.nix
-index cff4630dd5db..fd59f9534fe7 100644
---- a/pkgs/tools/security/age/default.nix
-+++ b/pkgs/tools/security/age/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
- 
- buildGoModule rec {
-   pname = "age";
-@@ -13,9 +13,15 @@ buildGoModule rec {
-   };
- 
-   ldflags = [
--    "-X main.Version=${version}"
-+    "-s" "-w" "-X main.Version=${version}"
-   ];
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  preInstall = ''
-+    installManPage doc/*.1
-+  '';
-+
-   doInstallCheck = true;
-   installCheckPhase = ''
-     if [[ "$("$out/bin/${pname}" --version)" == "${version}" ]]; then
+When starting a VM I get the following error:
+```console
+Oracle VM VirtualBox Headless Interface 6.1.26
+(C) 2008-2021 Oracle Corporation
+All rights reserved.
+
+VBoxHeadless: supR3HardenedVerifyFileFollowSymlinks: Failed to resolve the real path '/nix/store/c6kdfp69cr9830m4kx690rrw1bssj52f-virtualbox-6.1.26/libexec/virtualbox/components/VBoxREM.so': No such file or directory (2)
+```
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.1, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"home-manager, nixos-21.11pre313120.23d5823337f"`
+ - channels(otavio): `"nixos-21.05.2981.1e5c35dfbc8, nixpkgs-21.11pre312229.08ef0f28e3a"`
+ - nixpkgs: `/home/otavio/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137104
