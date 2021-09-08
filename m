@@ -1,56 +1,48 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] python3Packages.tensorflow: don't use "sha256:" prefix
-Date: Wed, 08 Sep 2021 05:35:24 +0000
-Message-ID: <137069.patch.947dc6cbc015@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] python3Packages.tensorflow: metadata touch up
+Date: Wed, 08 Sep 2021 05:35:25 +0000
+Message-ID: <137069.patch.c6aaf3c14bc1@nixpkgs.nixlore.dev>
 In-Reply-To: <137069@nixpkgs.nixlore.dev>
 References: <137069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137069/commits/947dc6cbc0156e394f22e7db3413239f9803553b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137069/commits/c6aaf3c14bc1e00ed4b6f45030c6c713c2128eed
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+Co-authored-by: Robert Schütz <github@dotlambda.de>
 ---
- pkgs/development/python-modules/clang/default.nix | 4 ++--
- pkgs/development/python-modules/gast/default.nix  | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/clang/common.nix | 2 +-
+ pkgs/development/python-modules/gast/common.nix  | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/clang/default.nix b/pkgs/development/python-modules/clang/default.nix
-index de5b7c451b1b..0cc91907b916 100644
---- a/pkgs/development/python-modules/clang/default.nix
-+++ b/pkgs/development/python-modules/clang/default.nix
-@@ -2,11 +2,11 @@ self: rec {
-   # Used by tensorflow 2.6.0
-   clang_5 = self.callPackage ./common.nix {
-     version = "5.0";
--    sha256 = "sha256:0fiklmj68x078hzaap46q8jq691f21hzsbyl8idml8m0xnbsxk6f";
-+    sha256 = "0fiklmj68x078hzaap46q8jq691f21hzsbyl8idml8m0xnbsxk6f";
+diff --git a/pkgs/development/python-modules/clang/common.nix b/pkgs/development/python-modules/clang/common.nix
+index 238a22714592..82a75a6b01a4 100644
+--- a/pkgs/development/python-modules/clang/common.nix
++++ b/pkgs/development/python-modules/clang/common.nix
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   checkInputs = [ nose ];
+ 
+   meta = with lib; {
+-    description = "libclang python bindings";
++    description = "Libclang Python bindings";
+     homepage    = "https://clang.llvm.org/";
+     license     = licenses.ncsa;
+     maintainers = with maintainers; [ samuela ];
+diff --git a/pkgs/development/python-modules/gast/common.nix b/pkgs/development/python-modules/gast/common.nix
+index f2cde13dc829..867534844119 100644
+--- a/pkgs/development/python-modules/gast/common.nix
++++ b/pkgs/development/python-modules/gast/common.nix
+@@ -20,8 +20,8 @@ buildPythonPackage rec {
+   checkInputs = [ astunparse ];
+ 
+   meta = with lib; {
+-    description = "GAST provides a compatibility layer between the AST of various Python versions, as produced by ast.parse from the standard ast module.";
+-    homepage = "https://github.com/serge-sans-paille/gast/";
++    description = "GAST provides a compatibility layer between the AST of various Python versions, as produced by ast.parse from the standard ast module";
++    homepage = "https://github.com/serge-sans-paille/gast";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ jyp cpcloud ];
    };
-   clang_11 = self.callPackage ./common.nix {
-     version = "11.0";
--    sha256 = "sha256:1igqqvnm3yrzy08fz9sszn1r9hr0jkhhms4pzcgckr8zbd3ycf7q";
-+    sha256 = "1igqqvnm3yrzy08fz9sszn1r9hr0jkhhms4pzcgckr8zbd3ycf7q";
-   };
-   clang = clang_11;
- }
-diff --git a/pkgs/development/python-modules/gast/default.nix b/pkgs/development/python-modules/gast/default.nix
-index 160227c74681..844e6599d25a 100644
---- a/pkgs/development/python-modules/gast/default.nix
-+++ b/pkgs/development/python-modules/gast/default.nix
-@@ -2,11 +2,11 @@ self: rec {
-   # Used by tensorflow 2.6.0
-   gast_0_4 = self.callPackage ./common.nix {
-     version = "0.4.0";
--    sha256 = "sha256:0zhca08ij3rgrpcr3w385dfiwng129s44wsnmcxg7jhbqpyz2s5y";
-+    sha256 = "0zhca08ij3rgrpcr3w385dfiwng129s44wsnmcxg7jhbqpyz2s5y";
-   };
-   gast_0_5 = self.callPackage ./common.nix {
-     version = "0.5.2";
--    sha256 = "sha256:05vysdd9hlivq91xyspsjj560xfsjcsjp8491cl0j4p5b1lsmzxa";
-+    sha256 = "05vysdd9hlivq91xyspsjj560xfsjcsjp8491cl0j4p5b1lsmzxa";
-   };
-   gast = gast_0_5;
- }
