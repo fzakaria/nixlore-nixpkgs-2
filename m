@@ -1,27 +1,23 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.6 -> 0.8
-Date: Wed, 08 Sep 2021 02:13:57 +0000
-Message-ID: <137050.rc703972770@nixpkgs.nixlore.dev>
-In-Reply-To: <137050.patch.f4c654f24030@nixpkgs.nixlore.dev>
-References: <137050@nixpkgs.nixlore.dev> <137050.patch.f4c654f24030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Update Release Notes 21.11, adding Dyalog APL to interpreters
+Date: Wed, 08 Sep 2021 02:15:19 +0000
+Message-ID: <137054.rc703973225@nixpkgs.nixlore.dev>
+In-Reply-To: <137054@nixpkgs.nixlore.dev>
+References: <137054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137050#discussion_r703972770
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137054#discussion_r703973225
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/difftastic/default.nix b/pkgs/tools/text/difftastic/default.nix
-> @@ -2,22 +2,22 @@
-> [...]
+> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+> @@ -320,3 +320,5 @@ To be able to access the web UI this port needs to be opened in the firewall.
+>  - GNOME desktop environment now enables `QGnomePlatform` as the Qt platform theme, which should avoid crashes when opening file chooser dialogs in Qt apps by using XDG desktop portal. Additionally, it will make the apps fit better visually.
 >  
->    meta = with lib; {
->      description = "A syntax-aware diff";
->      homepage = "https://github.com/Wilfred/difftastic";
-> +    changelog = "https://github.com/Wilfred/difftastic/raw/${version}/CHANGELOG.md";
->      license = licenses.mit;
->      maintainers = with maintainers; [ ethancedwards8 ];
-> -    platforms = platforms.unix;
+>  - `rofi` has been updated from '1.6.1' to '1.7.0', one important thing is the removal of the old xresources based configuration setup. Read more [in rofi's changelog](https://github.com/davatorium/rofi/blob/cb12e6fc058f4a0f4f/Changelog#L1).
+> +
+> +- added derivation for free version of `dyalog apl` version '18.0.40684'. This is still proprietary software so the user must explicitly set `allowUnfree`.
 
-Why?
+I am not sure if we should mention this in release notes to be honest. However, if someone decide we should do this, will be nice to run `./nixos/doc/manual/md-to-db.sh` to convert this to docbook as noted [here](https://nixos.org/manual/nixos/unstable/index.html#chap-contributing).
