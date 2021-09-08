@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gocd-server, gocd-agent: 19.3.0-8959 -> 21.2.0-12498
-Date: Wed, 08 Sep 2021 00:16:13 +0000
-Message-ID: <133901.rc703933697@nixpkgs.nixlore.dev>
-In-Reply-To: <133901.patch.91025323b6c2@nixpkgs.nixlore.dev>
-References: <133901@nixpkgs.nixlore.dev> <133901.patch.91025323b6c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fragments: init at 1.5
+Date: Wed, 08 Sep 2021 09:02:19 +0000
+Message-ID: <134007.r748869924@nixpkgs.nixlore.dev>
+In-Reply-To: <134007@nixpkgs.nixlore.dev>
+References: <134007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133901#discussion_r703933697
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134007#pullrequestreview-748869924
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gocd-agent/default.nix b/nixos/modules/services/continuous-integration/gocd-agent/default.nix
-> @@ -35,9 +35,18 @@ in {
-> [...]
-> +        '';
-> +      };
-> +
->        packages = mkOption {
-> -        default = [ pkgs.stdenv pkgs.jre pkgs.git config.programs.ssh.package pkgs.nix ];
-> -        defaultText = "[ pkgs.stdenv pkgs.jre pkgs.git config.programs.ssh.package pkgs.nix ]";
-> +        default = [ pkgs.stdenv pkgs.git config.programs.ssh.package pkgs.nix ];
-> +        defaultText = literalExample "[ pkgs.stdenv pkgs.git config.programs.ssh.package pkgs.nix ]";
+Approved.
 
-Isn't stdenv and nix available everywhere by default?
+Reviewed-by: onny <onny@users.noreply.github.com>
