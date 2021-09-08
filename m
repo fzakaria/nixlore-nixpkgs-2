@@ -1,13 +1,13 @@
-From: "dfordivam" <dfordivam@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ghcjs: init at 8.10.7
-Date: Wed, 08 Sep 2021 06:11:27 +0000
-Message-ID: <137066.rc704076612@nixpkgs.nixlore.dev>
+Date: Wed, 08 Sep 2021 06:12:26 +0000
+Message-ID: <137066.rc704077030@nixpkgs.nixlore.dev>
 In-Reply-To: <137066.rc704062515@nixpkgs.nixlore.dev>
 References: <137066@nixpkgs.nixlore.dev> <137066.rc704062515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137066#discussion_r704076612
-X-GitHub-Login: dfordivam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137066#discussion_r704077030
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # needs to be patched. Ref https://github.com/haskell/cabal/pull/7575
 > +    ./cabal-ghcjs-support.patch
 
-Yes there is a commit, but it is in Cabal package, and in the ghc code it is present in "libraries/Cabal" path, so applying patch will not work. (unless we patch the paths in the patch)
+`fetchpatch` has options for changing paths in a `.patch` file.  Will any of them help you here?
