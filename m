@@ -1,34 +1,30 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-dl: remove maintainer
-Date: Thu, 09 Sep 2021 22:53:55 +0000
-Message-ID: <137234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-dl: remove maintainer
+Date: Thu, 09 Sep 2021 22:53:56 +0000
+Message-ID: <137234.patch.0a086c7f73d8@nixpkgs.nixlore.dev>
+In-Reply-To: <137234@nixpkgs.nixlore.dev>
+References: <137234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137234/commits/0a086c7f73d85be28d2b7da2b0abd4e3a4c26e6f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137234
-base-commit: 00a3402ce564fd445a2625a8767c20b994ee0632
+ pkgs/tools/misc/youtube-dl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 7bf0c440a37a..680000b33713 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -63,6 +63,6 @@ buildPythonPackage rec {
+     '';
+     license = licenses.publicDomain;
+     platforms = with platforms; linux ++ darwin;
+-    maintainers = with maintainers; [ bluescreen303 phreedom AndersonTorres fpletz ma27 zowoq ];
++    maintainers = with maintainers; [ bluescreen303 phreedom AndersonTorres fpletz ma27 ];
+   };
+ }
