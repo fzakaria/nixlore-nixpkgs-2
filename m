@@ -1,38 +1,36 @@
-From: "rebeccaskinner" <rebeccaskinner@users.noreply.github.com>
+From: "rebecca skinner" <rebecca@rebeccaskinner.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nixos/modules/hardware/video/nvidia:_Fix_incorrect_?= =?utf-8?q?reference_to_'nvid=E2=80=A6?=
-Date: Thu, 09 Sep 2021 04:36:31 +0000
-Message-ID: <137157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/modules/hardware/video/nvidia: Fix incorrect reference to 'nvidiaSettings'
+Date: Thu, 09 Sep 2021 04:36:32 +0000
+Message-ID: <137157.patch.e7996ab6cef2@nixpkgs.nixlore.dev>
+In-Reply-To: <137157@nixpkgs.nixlore.dev>
+References: <137157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137157/commits/e7996ab6cef26b3885ee0d337bcbd7de75c2988f
 X-GitHub-Login: rebeccaskinner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This patch fixes a bug caused by an incorrect reference to
+'nvidiaSettings' rather than 'cfg.nvidiaSettings'. The bug caused
+the system to not build when using the nvidia drivers.
 
-Running `nixos-rebuild build` would fail due to a bug in `nvidia.nix`
-
-###### Things done
-
-Change a reference to `nvidiaSettings` to be `cfg.nvidiaSettings`
-
-- Built on platform(s)
-  - [X ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Tested on my local machine.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137157
-base-commit: 705ab7dea9f4e3aa8033fd527d253542c612a7b7
+ nixos/modules/hardware/video/nvidia.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index cf87ca5377dd..936bac50e4bb 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -290,7 +290,7 @@ in
+     hardware.opengl.extraPackages32 = optional offloadCfg.enable nvidia_x11.lib32;
+ 
+     environment.systemPackages = [ nvidia_x11.bin ]
+-      ++ optionals nvidiaSettings [ nvidia_x11.settings ]
++      ++ optionals cfg.nvidiaSettings [ nvidia_x11.settings ]
+       ++ optionals nvidiaPersistencedEnabled [ nvidia_x11.persistenced ];
+ 
+     systemd.packages = optional cfg.powerManagement.enable nvidia_x11.out;
