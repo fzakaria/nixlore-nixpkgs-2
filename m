@@ -1,35 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clang-tools: fix missing extra tools
-Date: Thu, 09 Sep 2021 14:08:26 +0000
-Message-ID: <137184.patch.3ad9f79ecae6@nixpkgs.nixlore.dev>
-In-Reply-To: <137184@nixpkgs.nixlore.dev>
-References: <137184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oha: init at 0.4.6
+Date: Thu, 09 Sep 2021 14:22:24 +0000
+Message-ID: <137183.rc705390159@nixpkgs.nixlore.dev>
+In-Reply-To: <137183.patch.7c147222011f@nixpkgs.nixlore.dev>
+References: <137183@nixpkgs.nixlore.dev> <137183.patch.7c147222011f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137184/commits/3ad9f79ecae6101252f4131f1d6508aec9ea4594
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137183#discussion_r705390159
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/issues/128909
+> diff --git a/pkgs/tools/networking/oha/default.nix b/pkgs/tools/networking/oha/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  cargoSha256 = "1nx2lvbjflsjma5q9ck6vq499hf75w91i4h8wlzr83wqk37i7rhc";
+> +
+> +  nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
+> +
+> +  buildInputs = lib.optional stdenv.isLinux openssl
+> +    ++ lib.optional stdenv.isDarwin Security;
+> +
+> +  # tests don't work inside the sandbox
 
-(cherry picked from commit f69522b22745fcb808835a1f4c25d533bc46943d)
----
- pkgs/development/compilers/llvm/12/clang/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/compilers/llvm/12/clang/default.nix b/pkgs/development/compilers/llvm/12/clang/default.nix
-index 4721241730ec..d6ee37524415 100644
---- a/pkgs/development/compilers/llvm/12/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/12/clang/default.nix
-@@ -17,6 +17,9 @@ let
-       mv clang-* clang
-       sourceRoot=$PWD/clang
-       unpackFile ${clang-tools-extra_src}
-+      mv clang-tools-extra-* $sourceRoot/tools/extra
-+      substituteInPlace $sourceRoot/tools/extra/clangd/quality/CompletionModel.cmake \
-+        --replace ' ''${CMAKE_SOURCE_DIR}/../clang-tools-extra' ' ''${CMAKE_SOURCE_DIR}/tools/extra'
-     '';
- 
-     nativeBuildInputs = [ cmake python3 ]
+why? tests don't work inside the sandbox is too generic. If , for example, tests require internet connection then write it.
