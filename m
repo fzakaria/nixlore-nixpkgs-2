@@ -1,19 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `enableDebugging` does not work anymore: `error: attribute 'override' missing`
-Date: Thu, 09 Sep 2021 17:32:19 +0000
-Message-ID: <136756.c916298194@nixpkgs.nixlore.dev>
-In-Reply-To: <136756@nixpkgs.nixlore.dev>
-References: <136756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.plyer: init at 2.0.0
+Date: Thu, 09 Sep 2021 18:03:33 +0000
+Message-ID: <136902.rc705579254@nixpkgs.nixlore.dev>
+In-Reply-To: <136902.rc705076301@nixpkgs.nixlore.dev>
+References: <136902@nixpkgs.nixlore.dev> <136902.rc705076301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136756#issuecomment-916298194
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136902#discussion_r705579254
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also reproduce with stable Nix (2.3.14):
-```
-$ NIX_PATH=nixpkgs=. nix-build -E 'with import <nixpkgs> {}; enableDebugging hello'
-error: attribute 'override' missing, at /home/src/nixpkgs/pkgs/stdenv/adapters.nix:210:5
-```
+> diff --git a/pkgs/development/python-modules/plyer/default.nix b/pkgs/development/python-modules/plyer/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  '';
+> +
+> +  postPatch = ''
+> +    # Fixup this file to
+> +    # - not assume ~/.config/user-dirs.dirs exists
+> +    # - not assume it actually has stuff in it if it does exist
+> +    # - return the path under HOME if user-dirs has no useful info.
+> +    # - use the right name for DOCUMENTS according to the spec
+
+We should link to those in the comment so that people reading in the future can have a paper trail
