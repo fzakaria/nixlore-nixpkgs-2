@@ -1,56 +1,34 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/release-notes: Document dry activation scripts
-Date: Thu, 09 Sep 2021 20:34:00 +0000
-Message-ID: <137224.patch.23b21c77f61a@nixpkgs.nixlore.dev>
-In-Reply-To: <137224@nixpkgs.nixlore.dev>
-References: <137224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python39Packages.python-swiftclient: 3.11.0 -> 3.12.0, convert to python packages
+Date: Thu, 09 Sep 2021 20:44:16 +0000
+Message-ID: <137225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137224/commits/23b21c77f61a49178eb231e560ce95464625da02
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137225
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/from_md/release-notes/rl-2111.section.xml  | 11 +++++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md     |  4 ++++
- 2 files changed, 15 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index 1b0371a0179a..204bcd74dade 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -37,6 +37,17 @@
-           PostgreSQL now defaults to major version 13.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          Activation scripts can now opt int to be run when running
-+          <literal>nixos-rebuild dry-activate</literal> and detect the
-+          dry activation by reading <literal>$NIXOS_ACTION</literal>.
-+          This allows activation scripts to output what they would
-+          change if the activation was really run. The users/modules
-+          activation script supports this and outputs some of is
-+          actions.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-new-services">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 3df77d21d827..5618fe830e3c 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -14,6 +14,10 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - PostgreSQL now defaults to major version 13.
- 
-+- Activation scripts can now opt int to be run when running `nixos-rebuild dry-activate` and detect the dry activation by reading `$NIXOS_ACTION`.
-+  This allows activation scripts to output what they would change if the activation was really run.
-+  The users/modules activation script supports this and outputs some of is actions.
-+
- ## New Services {#sec-release-21.11-new-services}
- 
- - [btrbk](https://digint.ch/btrbk/index.html), a backup tool for btrfs subvolumes, taking advantage of btrfs specific capabilities to create atomic snapshots and transfer them incrementally to your backup locations. Available as [services.btrbk](options.html#opt-services.brtbk.instances).
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137225
+base-commit: 1f78c4ca9f9a942959deb1041361d703a97550dd
