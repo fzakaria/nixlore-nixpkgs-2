@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yadm: 3.1.0 -> 3.1.1
-Date: Thu, 09 Sep 2021 10:31:51 +0000
-Message-ID: <136748.c915965520@nixpkgs.nixlore.dev>
-In-Reply-To: <136748@nixpkgs.nixlore.dev>
-References: <136748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: remove unused function runInMachine
+Date: Thu, 09 Sep 2021 10:32:34 +0000
+Message-ID: <137013.r750165232@nixpkgs.nixlore.dev>
+In-Reply-To: <137013@nixpkgs.nixlore.dev>
+References: <137013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136748#issuecomment-915965520
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137013#pullrequestreview-750165232
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: tfc <tfc@users.noreply.github.com>
