@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rasmus-kirk" <rasmus-kirk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] natscli: 0.0.25 -> 0.0.26
-Date: Thu, 09 Sep 2021 15:25:31 +0000
-Message-ID: <137193.c916201865@nixpkgs.nixlore.dev>
-In-Reply-To: <137193@nixpkgs.nixlore.dev>
-References: <137193@nixpkgs.nixlore.dev>
+Subject: Re: mnamer package broken
+Date: Thu, 09 Sep 2021 15:28:19 +0000
+Message-ID: <137188.c916204091@nixpkgs.nixlore.dev>
+In-Reply-To: <137188@nixpkgs.nixlore.dev>
+References: <137188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137193#issuecomment-916201865
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137188#issuecomment-916204091
+X-GitHub-Login: rasmus-kirk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The issue is also on the master version of mnamer, so it needs to be fixed there not here. Although I'll keep this up as the package should probably be marked as broken until a fix is implemented. I have created an issue on the mnamer github page:
 
-  1 package built:
-
-- natscli
+https://github.com/jkwill87/mnamer/issues/155
