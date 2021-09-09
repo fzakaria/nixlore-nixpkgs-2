@@ -1,12 +1,12 @@
 From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/owncast: init at 0.0.8
-Date: Thu, 09 Sep 2021 10:35:25 +0000
-Message-ID: <136233.rc705204243@nixpkgs.nixlore.dev>
-In-Reply-To: <136233.rc703901335@nixpkgs.nixlore.dev>
-References: <136233@nixpkgs.nixlore.dev> <136233.rc703901335@nixpkgs.nixlore.dev>
+Date: Thu, 09 Sep 2021 12:00:31 +0000
+Message-ID: <136233.rc705260452@nixpkgs.nixlore.dev>
+In-Reply-To: <136233.rc703900267@nixpkgs.nixlore.dev>
+References: <136233@nixpkgs.nixlore.dev> <136233.rc703900267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136233#discussion_r705204243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136233#discussion_r705260452
 X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,100 @@
 > [...]
 > +
-> +    users = mkIf (cfg.user == "owncast") {
-> +      groups."${cfg.group}" = { };
-> +      users.owncast = {
-> +        isSystemUser = true;
-> +        group = "${cfg.group}";
-> +        home = "${cfg.dataDir}";
-> +        createHome = true;
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    systemd.services.owncast = {
+> +      wantedBy = [ "network.target" ];
+> +      preStart = ''
 
-Thank you! Using `serviceConfig.StateDirectory` finally worked!
+@aanderse With the help of @pinpox, I was able to replace the `preStart` block through `systemd.tmpfiles.rules`.
