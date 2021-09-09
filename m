@@ -1,34 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python39Packages.google-cloud-asset: remove unused input, outdated postPatch
-Date: Thu, 09 Sep 2021 08:33:38 +0000
-Message-ID: <137166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python39Packages.google-cloud-asset: remove unused input, outdated postPatch
+Date: Thu, 09 Sep 2021 08:33:39 +0000
+Message-ID: <137166.patch.4b05f3192eb1@nixpkgs.nixlore.dev>
+In-Reply-To: <137166@nixpkgs.nixlore.dev>
+References: <137166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137166/commits/4b05f3192eb1ff2ea07f26b8eeb09278a17f5be8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137166
-base-commit: 57b82a47709c55810b8a36a26669868e4a1514ec
+ .../python-modules/google-cloud-asset/default.nix           | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-cloud-asset/default.nix b/pkgs/development/python-modules/google-cloud-asset/default.nix
+index d2132533c84c..737df80f39a3 100644
+--- a/pkgs/development/python-modules/google-cloud-asset/default.nix
++++ b/pkgs/development/python-modules/google-cloud-asset/default.nix
+@@ -9,7 +9,6 @@
+ , google-cloud-testutils
+ , libcst
+ , proto-plus
+-, pytest
+ , pytest-asyncio
+ , pytestCheckHook
+ , mock
+@@ -24,11 +23,6 @@ buildPythonPackage rec {
+     sha256 = "7d7218ffdd17d64184e1de69ef016f1f070bb0c888785510c4731948b078067d";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace '"google-cloud-org-policy >= 0.1.2, < 0.2.0dev"' '"google-cloud-org-policy >= 0.1.2"'
+-  '';
+-
+   propagatedBuildInputs = [
+     grpc-google-iam-v1
+     google-api-core
