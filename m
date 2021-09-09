@@ -1,54 +1,22 @@
-From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] peertube: Lock esbuild to correct version
-Date: Thu, 09 Sep 2021 20:08:31 +0000
-Message-ID: <137220.patch.6d5cc8563793@nixpkgs.nixlore.dev>
-In-Reply-To: <137220@nixpkgs.nixlore.dev>
-References: <137220@nixpkgs.nixlore.dev>
+Subject: services.wireless and services.hostapd should conflict?
+Date: Thu, 09 Sep 2021 20:14:39 +0000
+Message-ID: <137221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137220/commits/6d5cc8563793504db9e9d82cd96acc32bb989c0b
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137221
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/peertube/client.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+enabling services.wireless and services.hostapd at the same time causes them to fight over the device, predictably. 
 
-diff --git a/pkgs/servers/peertube/client.nix b/pkgs/servers/peertube/client.nix
-index 6b63e672b544..fde8fa4a1e5f 100644
---- a/pkgs/servers/peertube/client.nix
-+++ b/pkgs/servers/peertube/client.nix
-@@ -1,4 +1,4 @@
--{ yarnModulesConfig, mkYarnModulesFixed, server, sources, version, nodejs, stdenv, esbuild }:
-+{ yarnModulesConfig, mkYarnModulesFixed, fetchFromGitHub, server, sources, version, nodejs, stdenv, esbuild }:
- rec {
-   modules = mkYarnModulesFixed rec {
-     inherit version;
-@@ -9,12 +9,23 @@ rec {
-     yarnNix = ./client/yarn.nix;
-     pkgConfig = yarnModulesConfig;
-   };
--  dist = stdenv.mkDerivation {
-+  dist = let
-+    esbuild_locked = esbuild.overrideAttrs (old: rec {
-+      version = "0.12.17";
-+
-+      src = fetchFromGitHub {
-+        owner = "evanw";
-+        repo = "esbuild";
-+        rev = "v${version}";
-+        sha256 = "sha256-wZOBjNOgGmwIQNCrhzwGPmI/fW/yZiDqq8l4oSDTvZs=";
-+      };
-+    });
-+  in stdenv.mkDerivation {
-     inherit version;
-     pname = "peertube-client";
-     src = sources;
-     buildPhase = ''
--      export ESBUILD_BINARY_PATH="${esbuild}/bin/esbuild"
-+      export ESBUILD_BINARY_PATH="${esbuild_locked}/bin/esbuild"
-       ln -s ${server.modules}/node_modules .
-       cp -a ${modules}/node_modules client/
-       chmod -R +w client/node_modules
+Maybe the modules could throw an error if they're both enabled for the same device?
+
+It seems wpa_supplicant scans for all wireless interfaces by default so the device isn't explicit in the config, but then I guess hostapd on any interface should conflict.
+
+I'm pretty new to nix - if this doesn't make any sense let me know :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137221
