@@ -1,34 +1,45 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloud-hypervisor: 17.0 -> 18.0
-Date: Thu, 09 Sep 2021 15:07:42 +0000
-Message-ID: <137192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloud-hypervisor: 17.0 -> 18.0
+Date: Thu, 09 Sep 2021 15:07:43 +0000
+Message-ID: <137192.patch.244e43d52fdf@nixpkgs.nixlore.dev>
+In-Reply-To: <137192@nixpkgs.nixlore.dev>
+References: <137192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137192/commits/244e43d52fdf97cc472dd71f2fc5bb30c551d29b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137192
-base-commit: 3bd130c09f844ddd7942ea177bc4f5af7566d244
+ .../virtualization/cloud-hypervisor/default.nix             | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
+index 3bcb27898cc3..05e468a73228 100644
+--- a/pkgs/applications/virtualization/cloud-hypervisor/default.nix
++++ b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
+@@ -2,19 +2,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cloud-hypervisor";
+-  version = "17.0";
++  version = "18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloud-hypervisor";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1m4v12sjifd5mf1wzjwkndvxg53n7kwd35k6ql45hdpiz3f5ipig";
++    sha256 = "0k9gclkba2bhmyqhyigjgfgcnqpg16v3yczhh08ljxmbrsbs02ig";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optional stdenv.isAarch64 dtc;
+ 
+-  cargoSha256 = "11qspv061y75cyln60727x15gdn9rndi697zr9fmihnwn3dx4hvh";
++  cargoSha256 = "086ldzb1rbbrzjbklay4nvhc18ipyxi9gnp56f06393zvfbhc5dl";
+ 
+   meta = with lib; {
+     homepage = "https://github.com/cloud-hypervisor/cloud-hypervisor";
