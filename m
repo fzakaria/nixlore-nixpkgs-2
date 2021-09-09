@@ -1,35 +1,36 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "alyaeanyx" <alexandra.hollmeier@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] freetube: 0.13.2 -> 0.14.0, add myself as maintainer
-Date: Thu, 09 Sep 2021 18:07:28 +0000
-Message-ID: <137207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] freetube: 0.13.2 -> 0.14.0
+Date: Thu, 09 Sep 2021 18:07:29 +0000
+Message-ID: <137207.patch.1f25007fe66d@nixpkgs.nixlore.dev>
+In-Reply-To: <137207@nixpkgs.nixlore.dev>
+References: <137207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137207/commits/1f25007fe66da0106038fb9c1c773fc2ad79c600
 X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR updates Freetube to the newest version. In addition, I'd like to mark myself as a maintainer in accordance with [https://nixos.org/manual/nixpkgs/unstable/#var-meta-maintainers](https://nixos.org/manual/nixpkgs/unstable/#var-meta-maintainers)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137207
-base-commit: 3212ee3961ef1033c9064a47d52e608c2bfd8a3a
+ pkgs/applications/video/freetube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
+index 5151f1f9e5ee..ef70cb06350a 100644
+--- a/pkgs/applications/video/freetube/default.nix
++++ b/pkgs/applications/video/freetube/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "freetube";
+-  version = "0.13.2";
++  version = "0.14.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/FreeTubeApp/FreeTube/releases/download/v${version}-beta/freetube_${version}_amd64.AppImage";
+-    sha256 = "sha256:0rzx66nshzcrvvd9ky0wamvv5wb0xxlf3zi25xrxmh6haimqbrpv";
++    sha256 = "sha256:0qaghj70ffc90wck1i4217ky5d6cryrmgna2ipsc4v8dcvbyc1lh";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
