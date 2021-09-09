@@ -1,36 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.dropbox: 11.18.0 -> 11.19.0
-Date: Thu, 09 Sep 2021 04:04:56 +0000
-Message-ID: <137156.patch.4a4394ed460f@nixpkgs.nixlore.dev>
-In-Reply-To: <137156@nixpkgs.nixlore.dev>
-References: <137156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwidth: 1.9.4 -> 1.10.1, enable on arm
+Date: Thu, 09 Sep 2021 04:06:30 +0000
+Message-ID: <137154.c915744868@nixpkgs.nixlore.dev>
+In-Reply-To: <137154@nixpkgs.nixlore.dev>
+References: <137154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137156/commits/4a4394ed460fead79fe3d1bb07b36a07e67dacb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137154#issuecomment-915744868
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dropbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137154` at a7081e0f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
-index 7406e6dc21b3..91317eb9f093 100644
---- a/pkgs/development/python-modules/dropbox/default.nix
-+++ b/pkgs/development/python-modules/dropbox/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "dropbox";
--  version = "11.18.0";
-+  version = "11.19.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fa512c87521809e93502fc6a27b1d57ffbcef2281468c8f93575eab6a9ad5f05";
-+    sha256 = "a56d200c47d7cd19f697e232a616342b224079f43abf4748bc55fb0c1de4346f";
-   };
- 
-   postPatch = ''
+  1 package built successfully:
+
+- bandwidth
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/bandwidth/default.nix:45:3:
+```
+   |
+45 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 137154` at a7081e0f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- bandwidth
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/bandwidth/default.nix:45:3:
+```
+   |
+45 |   installPhase = ''
+   |   ^
+```
