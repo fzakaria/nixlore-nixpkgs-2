@@ -1,39 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.sphinxcontrib-bibtex: 2.3.0 -> 2.4.0
-Date: Thu, 09 Sep 2021 15:14:07 +0000
-Message-ID: <137194.patch.042d1c5497e5@nixpkgs.nixlore.dev>
-In-Reply-To: <137194@nixpkgs.nixlore.dev>
-References: <137194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Lemmy UI: init at 0.12.2
+Date: Thu, 09 Sep 2021 15:14:57 +0000
+Message-ID: <137186.rc705445289@nixpkgs.nixlore.dev>
+In-Reply-To: <137186.rc705436263@nixpkgs.nixlore.dev>
+References: <137186@nixpkgs.nixlore.dev> <137186.rc705436263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137194/commits/042d1c5497e58572e2eae46fffb22b8d0c9eafbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137186#discussion_r705445289
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinxcontrib-bibtex/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20013,10 +20013,12 @@ with pkgs;
+>  
+>    leafnode = callPackage ../servers/news/leafnode { };
+>  
+> -  lemmy = callPackage ../servers/web-apps/lemmy {
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix b/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
-index 5930c7e71b7a..34f7b3732d35 100644
---- a/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
-@@ -9,14 +9,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "2.3.0";
-+  version = "2.4.0";
-   pname = "sphinxcontrib-bibtex";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1aae1005935ae8e6499750b4ef1c8251a14ba16e025d0c0154fe2b6bf45defc0";
-+    sha256 = "be503e2437651531e0512dbe732def518ad2b8d0d785c3b4f36508d814d22e46";
-   };
- 
-   propagatedBuildInputs = [ oset pybtex pybtex-docutils sphinx ];
+the package was added a couple of weeks ago though, I think we can save an alias here.
