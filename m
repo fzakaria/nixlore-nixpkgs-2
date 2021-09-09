@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: add experimental support
-Date: Thu, 09 Sep 2021 12:13:09 +0000
-Message-ID: <136980.c916035099@nixpkgs.nixlore.dev>
-In-Reply-To: <136980@nixpkgs.nixlore.dev>
-References: <136980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: 91.0.2 -> 92.0
+Date: Thu, 09 Sep 2021 12:37:00 +0000
+Message-ID: <137047.merged.1631191020@nixpkgs.nixlore.dev>
+In-Reply-To: <137047@nixpkgs.nixlore.dev>
+References: <137047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136980#issuecomment-916035099
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137047
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A comment mentioning what is gated behind that flag and ideally also explaining the confusion you mentioned. Much like is done with `--enable-deprecated` already. If there is a page it can link to to show an up-to-date list of experimental features that's even better.
+Merged into master as 0247d6f9228789ee440d89ac60c3dd81d80e64c6.
