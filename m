@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [21.05] Firefox 92
-Date: Thu, 09 Sep 2021 13:43:54 +0000
-Message-ID: <137180.c916111226@nixpkgs.nixlore.dev>
-In-Reply-To: <137180@nixpkgs.nixlore.dev>
-References: <137180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deltachat-desktop: unstable-2021-08-04 -> 1.21.0
+Date: Thu, 09 Sep 2021 13:45:33 +0000
+Message-ID: <137144.r750362040@nixpkgs.nixlore.dev>
+In-Reply-To: <137144@nixpkgs.nixlore.dev>
+References: <137144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137180#issuecomment-916111226
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137144#pullrequestreview-750362040
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124 My NixOS machine is busy right now, so I haven't built this. Let's wait to see what ofborg says
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
