@@ -1,15 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 91.0.2 -> 92.0
-Date: Thu, 09 Sep 2021 13:34:40 +0000
-Message-ID: <137047.c916103590@nixpkgs.nixlore.dev>
-In-Reply-To: <137047@nixpkgs.nixlore.dev>
-References: <137047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jdownloader2: init at 2.0
+Date: Thu, 09 Sep 2021 13:35:50 +0000
+Message-ID: <136998.rc705338994@nixpkgs.nixlore.dev>
+In-Reply-To: <136998.patch.7d075d3b7df0@nixpkgs.nixlore.dev>
+References: <136998@nixpkgs.nixlore.dev> <136998.patch.7d075d3b7df0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137047#issuecomment-916103590
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136998#discussion_r705338994
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on it
+> diff --git a/pkgs/applications/networking/jdownloader2/default.nix b/pkgs/applications/networking/jdownloader2/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "http://installer.jdownloader.org/JDownloader.jar";
+> +    sha256 = "9951b786e24fc3777a0df0a7b516ba53d0c8e778d6a69ebc29dcff86ee6b5829";
+> +  };
+> +  dontUnpack = true;
+> +
+> +  icon = fetchurl {
+
+Please move this into a let in.
