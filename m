@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudatoolkit_11_{3,4}: init at 11.{3,4}.1
-Date: Thu, 09 Sep 2021 07:16:56 +0000
-Message-ID: <136655.c915828118@nixpkgs.nixlore.dev>
-In-Reply-To: <136655@nixpkgs.nixlore.dev>
-References: <136655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: 0.32.3 -> 0.33
+Date: Thu, 09 Sep 2021 07:23:22 +0000
+Message-ID: <136917.c915832008@nixpkgs.nixlore.dev>
+In-Reply-To: <136917@nixpkgs.nixlore.dev>
+References: <136917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655#issuecomment-915828118
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136917#issuecomment-915832008
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've tested these changes and can confirm they work with the latest emacs notmuch packages.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/584
+FWIW, when overriding `gnupg = gnupg23;` from #121083 building notmuch in version 0.33 still fails, but I suspect that's an upstream bug.
