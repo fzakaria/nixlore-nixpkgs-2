@@ -1,38 +1,97 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] multimc: add Microsoft account support
-Date: Thu, 09 Sep 2021 01:18:46 +0000
-Message-ID: <137147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] multimc: unstable-2021-06-21 -> unstable-2021-09-08
+Date: Thu, 09 Sep 2021 01:18:47 +0000
+Message-ID: <137147.patch.fd48ed5022b6@nixpkgs.nixlore.dev>
+In-Reply-To: <137147@nixpkgs.nixlore.dev>
+References: <137147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137147/commits/fd48ed5022b6c367adbffcfc7aa89a694f5508e6
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Microsoft/Mojang has been progressively pushing people towards using Microsoft accounts instead of Mojang accounts for logging in. MultiMC's source does not contain the necessary OAuth client ID, so I registered a "MC on NixOS" application:
-![permissions request](https://user-images.githubusercontent.com/8355305/132606180-1d48b396-b704-4bde-a07b-c3cce0a0bb9f.png)
-
-The MultiMC source code contains warnings about making the client ID public. From my reading of Microsoft's documentation, I don't believe that this is an issue, but since I registered the application it'd be my problem (and not the NixOS project or MultiMC's).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137147
-base-commit: 7ac53ad7b954c1b349d4172c38767e8e77ac4640
+ .../multimc/0001-pick-latest-java-first.patch    | 16 ++++++++--------
+ pkgs/games/multimc/default.nix                   | 12 ++++++------
+ 2 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/games/multimc/0001-pick-latest-java-first.patch b/pkgs/games/multimc/0001-pick-latest-java-first.patch
+index 31ab0497f8df..a65dcbfd037d 100644
+--- a/pkgs/games/multimc/0001-pick-latest-java-first.patch
++++ b/pkgs/games/multimc/0001-pick-latest-java-first.patch
+@@ -4,14 +4,14 @@ Date: Tue, 22 Jun 2021 21:50:11 +0300
+ Subject: [PATCH] pick latest java first
+ 
+ ---
+- api/logic/java/JavaInstallList.cpp | 4 ++--
+- api/logic/java/JavaUtils.cpp       | 2 +-
++ launcher/java/JavaInstallList.cpp | 4 ++--
++ launcher/java/JavaUtils.cpp       | 2 +-
+  2 files changed, 3 insertions(+), 3 deletions(-)
+ 
+-diff --git a/api/logic/java/JavaInstallList.cpp b/api/logic/java/JavaInstallList.cpp
++diff --git a/launcher/java/JavaInstallList.cpp b/launcher/java/JavaInstallList.cpp
+ index 0bded03c..40898e20 100644
+---- a/api/logic/java/JavaInstallList.cpp
+-+++ b/api/logic/java/JavaInstallList.cpp
++--- a/launcher/java/JavaInstallList.cpp
+++++ b/launcher/java/JavaInstallList.cpp
+ @@ -120,8 +120,8 @@ void JavaInstallList::updateListData(QList<BaseVersionPtr> versions)
+  
+  bool sortJavas(BaseVersionPtr left, BaseVersionPtr right)
+@@ -23,10 +23,10 @@ index 0bded03c..40898e20 100644
+      return (*rleft) > (*rright);
+  }
+  
+-diff --git a/api/logic/java/JavaUtils.cpp b/api/logic/java/JavaUtils.cpp
++diff --git a/launcher/java/JavaUtils.cpp b/launcher/java/JavaUtils.cpp
+ index 5f004a10..6d633631 100644
+---- a/api/logic/java/JavaUtils.cpp
+-+++ b/api/logic/java/JavaUtils.cpp
++--- a/launcher/java/JavaUtils.cpp
+++++ b/launcher/java/JavaUtils.cpp
+ @@ -350,7 +350,6 @@ QList<QString> JavaUtils::FindJavaPaths()
+      qDebug() << "Linux Java detection incomplete - defaulting to \"java\"";
+  
+diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
+index 8e72b9588561..76326b48bb82 100644
+--- a/pkgs/games/multimc/default.nix
++++ b/pkgs/games/multimc/default.nix
+@@ -4,12 +4,12 @@ let
+   libpath = with xorg; lib.makeLibraryPath [ libX11 libXext libXcursor libXrandr libXxf86vm libpulseaudio libGL ];
+ in mkDerivation rec {
+   pname = "multimc";
+-  version = "unstable-2021-06-21";
++  version = "unstable-2021-09-08";
+   src = fetchFromGitHub {
+     owner = "MultiMC";
+     repo = "MultiMC5";
+-    rev = "8179a89103833805d5374399d80a4305be1b8355";
+-    sha256 = "lPz6ZM7TjaixfwWMPaXijKZJQKFPrCegBhvbJ8Xg4P8=";
++    rev = "e2355eb276bf355ca4acf526a0f3cc390aa88f8b";
++    sha256 = "3G9QPoAbC+uVfUYR0Kq6hnxl9c2mvCzIEYGjwfarQJ8=";
+     fetchSubmodules = true;
+   };
+   nativeBuildInputs = [ cmake file makeWrapper ];
+@@ -19,7 +19,7 @@ in mkDerivation rec {
+ 
+   postPatch = ''
+     # hardcode jdk paths
+-    substituteInPlace api/logic/java/JavaUtils.cpp \
++    substituteInPlace launcher/java/JavaUtils.cpp \
+       --replace 'scanJavaDir("/usr/lib/jvm")' 'javas.append("${jdk}/lib/openjdk/bin/java")' \
+       --replace 'scanJavaDir("/usr/lib32/jvm")' 'javas.append("${jdk8}/lib/openjdk/bin/java")'
+   '';
+@@ -27,8 +27,8 @@ in mkDerivation rec {
+   cmakeFlags = [ "-DMultiMC_LAYOUT=lin-system" ];
+ 
+   postInstall = ''
+-    install -Dm644 ../application/resources/multimc/scalable/multimc.svg $out/share/pixmaps/multimc.svg
+-    install -Dm755 ../application/package/linux/multimc.desktop $out/share/applications/multimc.desktop
++    install -Dm644 ../launcher/resources/multimc/scalable/multimc.svg $out/share/pixmaps/multimc.svg
++    install -Dm755 ../launcher/package/linux/multimc.desktop $out/share/applications/multimc.desktop
+ 
+     # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
+     wrapProgram $out/bin/multimc \
