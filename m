@@ -1,29 +1,27 @@
 From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.scikitimage: 0.18.1 -> 0.18.3
-Date: Thu, 09 Sep 2021 10:37:39 +0000
-Message-ID: <137038.rc705205719@nixpkgs.nixlore.dev>
-In-Reply-To: <137038.rc705070815@nixpkgs.nixlore.dev>
-References: <137038@nixpkgs.nixlore.dev> <137038.rc705070815@nixpkgs.nixlore.dev>
+Date: Thu, 09 Sep 2021 10:38:10 +0000
+Message-ID: <137038.rc705206060@nixpkgs.nixlore.dev>
+In-Reply-To: <137038.rc705091623@nixpkgs.nixlore.dev>
+References: <137038@nixpkgs.nixlore.dev> <137038.rc705091623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137038#discussion_r705205719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137038#discussion_r705206060
 X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
-> @@ -43,12 +52,41 @@ buildPythonPackage rec {
+> @@ -11,20 +12,28 @@
 > [...]
 >  
-> -  # No tests in archive
-> -  doCheck = false;
-> +  # See the explanation above
-> +  checkPhase = ''
-> +    rm -r skimage
-> +    export INSTALL_PATH=$out/${python.sitePackages}
-> +    pytest $INSTALL_PATH \
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "fbb618ca911867bce45574c1639618cdfb5d94e207432b19bc19563d80d2f171";
+> +  src = fetchFromGitHub {
+> +    owner = pname;
+> +    repo = pname;
+> +    rev = "v0.18.3";
 
-The reason is to add correct paths to tests, both the root test path and ignore paths. Af far as i understand, `pytestCheckHook` is tailored to execution of tests in the build directory, not in the nix store. Here the problem is twofold: cythonized modules require "tricking" Python to not import build dir's `skimage`, and the tests are inside of the package, not in the separate `tests` dir. `skimage/` can be removed/renamed, but it would still leave relative imports in test scripts broken.
-
-I will add it to the comments.
+Fair enough, thanks!
