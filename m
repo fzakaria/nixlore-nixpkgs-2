@@ -1,26 +1,15 @@
-From: "x3rAx" <x3rAx@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-router: init at 0.6.2
-Date: Thu, 09 Sep 2021 22:43:22 +0000
-Message-ID: <137133.rc705758276@nixpkgs.nixlore.dev>
-In-Reply-To: <137133.rc705736616@nixpkgs.nixlore.dev>
-References: <137133@nixpkgs.nixlore.dev> <137133.rc705736616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-91-esr: 91.0.1esr -> 91.1.0esr; firefox-78-esr: 78.13.0esr -> 78.14.0esr
+Date: Thu, 09 Sep 2021 22:44:10 +0000
+Message-ID: <137189.merged.1631227450@nixpkgs.nixlore.dev>
+In-Reply-To: <137189@nixpkgs.nixlore.dev>
+References: <137189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137133#discussion_r705758276
-X-GitHub-Login: x3rAx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137189
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/linux-router/default.nix b/pkgs/tools/networking/linux-router/default.nix
-> @@ -0,0 +1,89 @@
-> +# SOURCE: https://github.com/NixOS/nixpkgs/pull/92787/files
-> +
-> +{ stdenv, lib, fetchFromGitHub, makeWrapper
-> +
-> +# Dependencies
-> +, bash , procps , iproute2 , dnsmasq , iptables
-> +
-> +# WiFi hotspot dependencies
-
-It's done, thanks :)
+Merged into master as 00a3402ce564fd445a2625a8767c20b994ee0632.
