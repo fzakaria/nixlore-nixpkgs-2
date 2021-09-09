@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: 0.32.3 -> 0.33
-Date: Thu, 09 Sep 2021 08:47:01 +0000
-Message-ID: <136917.merged.1631177221@nixpkgs.nixlore.dev>
-In-Reply-To: <136917@nixpkgs.nixlore.dev>
-References: <136917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imagemagick: 7.1.0-5 -> 7.1.0-6
+Date: Thu, 09 Sep 2021 09:17:20 +0000
+Message-ID: <136990.c915911356@nixpkgs.nixlore.dev>
+In-Reply-To: <136990@nixpkgs.nixlore.dev>
+References: <136990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136990#issuecomment-915911356
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 484bd94a716efe34bf3aab73831b9627dab4c07c.
+@GrahamcOfBorg eval
