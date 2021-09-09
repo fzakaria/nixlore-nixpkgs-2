@@ -1,17 +1,24 @@
-From: "rasmus-kirk" <rasmus-kirk@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mnamer package broken
-Date: Thu, 09 Sep 2021 15:28:19 +0000
-Message-ID: <137188.c916204091@nixpkgs.nixlore.dev>
-In-Reply-To: <137188@nixpkgs.nixlore.dev>
-References: <137188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liburing: 2.0 -> 2.1
+Date: Thu, 09 Sep 2021 15:41:35 +0000
+Message-ID: <137195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137188#issuecomment-916204091
-X-GitHub-Login: rasmus-kirk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137195
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is also on the master version of mnamer, so it needs to be fixed there not here. Although I'll keep this up as the package should probably be marked as broken until a fix is implemented. I have created an issue on the mnamer github page:
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 
-https://github.com/jkwill87/mnamer/issues/155
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137195
+base-commit: 3bd130c09f844ddd7942ea177bc4f5af7566d244
