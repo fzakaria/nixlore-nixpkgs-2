@@ -1,20 +1,52 @@
-From: "jduan" <jduan@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install shellcheck on mac (apple silicon)
-Date: Thu, 09 Sep 2021 17:33:22 +0000
-Message-ID: <137159.c916298981@nixpkgs.nixlore.dev>
-In-Reply-To: <137159@nixpkgs.nixlore.dev>
-References: <137159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroku: 7.51.0 -> 7.59.0
+Date: Thu, 09 Sep 2021 17:37:39 +0000
+Message-ID: <137181.c916302124@nixpkgs.nixlore.dev>
+In-Reply-To: <137181@nixpkgs.nixlore.dev>
+References: <137181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137159#issuecomment-916298981
-X-GitHub-Login: jduan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137181#issuecomment-916302124
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar thanks for your quick response. I just updated my channels and I still couldn't install shellcheck (the errors are exactly the same). Here are channels:
+Result of `nixpkgs-review pr 137181` at 831a99b3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  1 package built successfully:
+
+- heroku
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/heroku/default.nix:16:3:
 ```
-https://github.com/nix-community/home-manager/archive/master.tar.gz home-manager
-https://nixos.org/channels/nixpkgs-unstable nixpkgs
+   |
+16 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 137181` at 831a99b3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- heroku
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/heroku/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
 ```
