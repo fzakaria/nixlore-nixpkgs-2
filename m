@@ -1,17 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: add minimal s390x-linux cross-compile support
-Date: Thu, 09 Sep 2021 10:26:49 +0000
-Message-ID: <136974.r750159938@nixpkgs.nixlore.dev>
-In-Reply-To: <136974@nixpkgs.nixlore.dev>
-References: <136974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudatoolkit_11_{3,4}: init at 11.{3,4}.1
+Date: Thu, 09 Sep 2021 10:30:12 +0000
+Message-ID: <136655.rc705200667@nixpkgs.nixlore.dev>
+In-Reply-To: <136655.patch.0981d9473f64@nixpkgs.nixlore.dev>
+References: <136655@nixpkgs.nixlore.dev> <136655.patch.0981d9473f64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136974#pullrequestreview-750159938
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655#discussion_r705200667
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
+> @@ -56,5 +57,19 @@ in rec {
+>      gcc = gcc9;
+>    };
+>  
+> +  cudatoolkit_11_3 = common {
+> +    version = "11.3.1";
+> +    url = "https://developer.download.nvidia.com/compute/cuda/11.3.1/local_installers/cuda_11.3.1_465.19.01_linux.run";
+> +    sha256 = "sha256:0d19pwcqin76scbw1s5kgj8n0z1p4v1hyfldqmamilyfxycfm4xd";
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Please remove the sha256: prefix.
