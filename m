@@ -1,39 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.1.136 -> 3.1.137
-Date: Thu, 09 Sep 2021 00:25:54 +0000
-Message-ID: <137141.patch.685621be34fe@nixpkgs.nixlore.dev>
-In-Reply-To: <137141@nixpkgs.nixlore.dev>
-References: <137141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipfs: default to not listen on the local network
+Date: Thu, 09 Sep 2021 00:26:03 +0000
+Message-ID: <137070.c915662672@nixpkgs.nixlore.dev>
+In-Reply-To: <137070@nixpkgs.nixlore.dev>
+References: <137070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137141/commits/685621be34fecca351bf0b3af0c91b9d34a981cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137070#issuecomment-915662672
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index dbbcc6596640..8b81d1134353 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -2,14 +2,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.1.136";
-+  version = "3.1.137";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-   src = fetchFromGitHub {
-     owner = "flexget";
-     repo = "flexget";
-     rev = "v${version}";
--    sha256 = "058sja2miwhr6lx5j8r9d97k4ywh6dsxd05nb5w19z6a0sq1vmyb";
-+    sha256 = "15zl97laijn42rhh524rfb3h1rky461hwfnlny2maa3h61889xrv";
-   };
- 
-   postPatch = ''
+Just added it to the docs, happy to wait one more day.
