@@ -1,12 +1,12 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.plyer: init at 2.0.0
-Date: Thu, 09 Sep 2021 18:03:33 +0000
-Message-ID: <136902.rc705579254@nixpkgs.nixlore.dev>
+Date: Thu, 09 Sep 2021 18:06:09 +0000
+Message-ID: <136902.rc705581040@nixpkgs.nixlore.dev>
 In-Reply-To: <136902.rc705076301@nixpkgs.nixlore.dev>
 References: <136902@nixpkgs.nixlore.dev> <136902.rc705076301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136902#discussion_r705579254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136902#discussion_r705581040
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # - return the path under HOME if user-dirs has no useful info.
 > +    # - use the right name for DOCUMENTS according to the spec
 
-We should link to those in the comment so that people reading in the future can have a paper trail
+Also if possible we should actually just patch with that pr using fetchpatch instead of manually doing it with a bunch of string replaces
