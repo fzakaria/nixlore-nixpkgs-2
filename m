@@ -1,27 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-router: init at 0.6.2
-Date: Thu, 09 Sep 2021 20:16:16 +0000
-Message-ID: <137133.rc705666727@nixpkgs.nixlore.dev>
-In-Reply-To: <137133.rc705228691@nixpkgs.nixlore.dev>
-References: <137133@nixpkgs.nixlore.dev> <137133.rc705228691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: enable on aarch64-darwin and aarch64-linux
+Date: Thu, 09 Sep 2021 20:25:16 +0000
+Message-ID: <137223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137133#discussion_r705666727
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137223
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/linux-router/default.nix b/pkgs/tools/networking/linux-router/default.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +  nativeBuildInputs = [ pkgs.makeWrapper ];
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin/ $out/.bin-wrapped
-> +    mv lnxrouter $out/.bin-wrapped/lnxrouter
-> +    makeWrapper $out/.bin-wrapped/lnxrouter $out/bin/lnxrouter --prefix PATH : ${binPath}
+###### Motivation for this change
 
-OK, I see. However, I do not understand why it happens as `makeWrapper/wrapProgram` tries to avoid that by setting the name.
+enable on aarch64-darwin and aarch64-linux
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137223
+base-commit: 23a85ab08499db7e89403120b2d8c69e0b725fe0
