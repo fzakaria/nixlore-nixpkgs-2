@@ -1,19 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csview: init at 0.3.8
-Date: Thu, 09 Sep 2021 11:18:19 +0000
-Message-ID: <137143.c915995478@nixpkgs.nixlore.dev>
-In-Reply-To: <137143@nixpkgs.nixlore.dev>
-References: <137143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-router: init at 0.6.2
+Date: Thu, 09 Sep 2021 11:18:45 +0000
+Message-ID: <137133.rc705232422@nixpkgs.nixlore.dev>
+In-Reply-To: <137133.patch.f6211582a16c@nixpkgs.nixlore.dev>
+References: <137133@nixpkgs.nixlore.dev> <137133.patch.f6211582a16c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137143#issuecomment-915995478
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137133#discussion_r705232422
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/linux-router/default.nix b/pkgs/tools/networking/linux-router/default.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +assert useHaveged        -> !isNull haveged;
+> +assert useNetworkManager -> !isNull networkmanager;
+> +assert useWirelessTools  -> !isNull wirelesstools;
+> +assert useQrencode       -> !isNull qrencode;
+> +
+> +with lib;
+> +
+> +let
 
-  1 package built:
-
-- csview
+This `let` can be moved directly to install phase as `binPath` is only used there. e.g.:
+```
+installPhase = let 
+ ....
+in ''
+```
