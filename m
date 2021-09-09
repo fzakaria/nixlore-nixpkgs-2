@@ -1,36 +1,77 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-os-config: 1.4.0 -> 1.5.0
-Date: Thu, 09 Sep 2021 05:36:46 +0000
-Message-ID: <137160.patch.80a925e7981e@nixpkgs.nixlore.dev>
-In-Reply-To: <137160@nixpkgs.nixlore.dev>
-References: <137160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-storage: 1.42.0 -> 1.42.1
+Date: Thu, 09 Sep 2021 05:37:25 +0000
+Message-ID: <137158.c915778412@nixpkgs.nixlore.dev>
+In-Reply-To: <137158@nixpkgs.nixlore.dev>
+References: <137158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137160/commits/80a925e7981e0689de04e42a3902dfe722a38a94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137158#issuecomment-915778412
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-os-config/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137158` at cfe9aad7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-os-config/default.nix b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-index 33bbb00c306e..b521854c4b18 100644
---- a/pkgs/development/python-modules/google-cloud-os-config/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-os-config";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d12622901fb2ef5b736606fd00e77900105944c35d737ff794a59fd9a3d71325";
-+    sha256 = "69764c406c8e1a95b66a84c042b7023c13eaef3bf79e493e60edd9ce62e8f2e4";
-   };
- 
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+  6 packages marked as broken and skipped:
+
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.textacy
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+
+  14 packages built successfully:
+
+- dvc-with-remotes
+- python38Packages.gensim
+- python38Packages.google-cloud-automl
+- python38Packages.google-cloud-bigquery
+- python38Packages.google-cloud-storage
+- python38Packages.pathy
+- python38Packages.smart-open
+- python39Packages.gensim
+- python39Packages.google-cloud-automl
+- python39Packages.google-cloud-bigquery
+- python39Packages.google-cloud-storage
+- python39Packages.pathy
+- python39Packages.smart-open
+- snakemake
+
+--------
+
+Result of `nixpkgs-review pr 137158` at cfe9aad7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages failed to build:
+
+- python38Packages.spacy <https://gist.github.com/0ee752ad47f729438faad39753edb53c>
+- python38Packages.textacy <https://gist.github.com/e59168dd499d58a3197a6dbbd14c3e4d>
+- python39Packages.spacy <https://gist.github.com/860776152d7debcf28ac6bdfe0aae2bb>
+- python39Packages.spacy-transformers <https://gist.github.com/a1200f7e75217091764f627de0120873>
+- python39Packages.textacy <https://gist.github.com/543842c54816898e38f7b5e7b1f8bfb0>
+
+  2 packages skipped due to time constraints:
+
+- python38Packages.google-cloud-bigquery
+- python38Packages.spacy-transformers
+
+  13 packages built successfully:
+
+- dvc-with-remotes
+- python38Packages.gensim
+- python38Packages.google-cloud-automl
+- python38Packages.google-cloud-storage
+- python38Packages.pathy
+- python38Packages.smart-open
+- python39Packages.gensim
+- python39Packages.google-cloud-automl
+- python39Packages.google-cloud-bigquery
+- python39Packages.google-cloud-storage
+- python39Packages.pathy
+- python39Packages.smart-open
+- snakemake
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
