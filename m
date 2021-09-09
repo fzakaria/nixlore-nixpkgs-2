@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jduan" <jduan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jax: init at 0.2.19, jaxlib: init at 0.1.71
-Date: Thu, 09 Sep 2021 12:43:38 +0000
-Message-ID: <134894.merged.1631191418@nixpkgs.nixlore.dev>
-In-Reply-To: <134894@nixpkgs.nixlore.dev>
-References: <134894@nixpkgs.nixlore.dev>
+Subject: Re: google-cloud-sdk crashes on Apple M1
+Date: Thu, 09 Sep 2021 17:57:30 +0000
+Message-ID: <135045.c916315914@nixpkgs.nixlore.dev>
+In-Reply-To: <135045@nixpkgs.nixlore.dev>
+References: <135045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134894
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135045#issuecomment-916315914
+X-GitHub-Login: jduan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1f9d5fdacab743f1be513ed462010f23a983ffd.
+I've encountered the same problem for my m1 laptop when trying to install `google-cloud-sdk`.
