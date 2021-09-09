@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyvicare: 2.8 -> 2.8.1
-Date: Thu, 09 Sep 2021 14:57:57 +0000
-Message-ID: <137191.patch.f864697d5367@nixpkgs.nixlore.dev>
-In-Reply-To: <137191@nixpkgs.nixlore.dev>
-References: <137191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oha: init at 0.4.6
+Date: Thu, 09 Sep 2021 15:04:53 +0000
+Message-ID: <137183.rc705435996@nixpkgs.nixlore.dev>
+In-Reply-To: <137183.rc705390159@nixpkgs.nixlore.dev>
+References: <137183@nixpkgs.nixlore.dev> <137183.rc705390159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137191/commits/f864697d5367a5c0f26a7d84a8ff08e6bed345b7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137183#discussion_r705435996
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvicare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/oha/default.nix b/pkgs/tools/networking/oha/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  cargoSha256 = "1nx2lvbjflsjma5q9ck6vq499hf75w91i4h8wlzr83wqk37i7rhc";
+> +
+> +  nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
+> +
+> +  buildInputs = lib.optional stdenv.isLinux openssl
+> +    ++ lib.optional stdenv.isDarwin Security;
+> +
+> +  # tests don't work inside the sandbox
 
-diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
-index 50a0b4130225..7016fbbb9576 100644
---- a/pkgs/development/python-modules/pyvicare/default.nix
-+++ b/pkgs/development/python-modules/pyvicare/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyvicare";
--  version = "2.8";
-+  version = "2.8.1";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "somm15";
-     repo = "PyViCare";
-     rev = version;
--    sha256 = "sha256-mVuwajfY5IAhu6giGrgWw17MDexmR2JDT/9iL3nqJrM=";
-+    sha256 = "sha256-SmbsEN6vZ28ihgUggtcF2AjbmUVaqLLweh7cKipr6u4=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+[this mutex](https://github.com/hatoo/oha/blob/v0.4.6/tests/tests.rs#L6) consistently gets poisoned inside the sandbox and works otherwise. i don't know what is causing the issue but i'm sure it has something to do with sandboxing
