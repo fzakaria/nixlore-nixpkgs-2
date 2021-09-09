@@ -1,15 +1,17 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] vivaldi: 4.0.2312.38-1 -> 4.1.2369.18-1
-Date: Wed, 08 Sep 2021 21:40:39 +0000
-Message-ID: <134496.c915592373@nixpkgs.nixlore.dev>
-In-Reply-To: <134496@nixpkgs.nixlore.dev>
-References: <134496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Fix overriding + `overrideAttrs`
+Date: Thu, 09 Sep 2021 08:48:07 +0000
+Message-ID: <134463.c915889330@nixpkgs.nixlore.dev>
+In-Reply-To: <134463@nixpkgs.nixlore.dev>
+References: <134463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134496#issuecomment-915592373
-X-GitHub-Login: herrwiese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134463#issuecomment-915889330
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build vivaldi
+We should seriously consider simplifying the problem away. https://github.com/NixOS/nixpkgs/issues/136903#issuecomment-915883835
+I have no confidence that we can use a redundant layer of overriding correctly.
+tl;dr: we can remove the fixpoint we don't need by improving the one we do need, making`overrideAttrs` more powerful.
