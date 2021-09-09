@@ -1,31 +1,47 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_josm:_18118_=E2=86=92_18193?=
-Date: Thu, 09 Sep 2021 08:38:35 +0000
-Message-ID: <137167@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_josm:_18118_=E2=86=92_18193?=
+Date: Thu, 09 Sep 2021 08:38:36 +0000
+Message-ID: <137167.patch.4681cd125f3d@nixpkgs.nixlore.dev>
+In-Reply-To: <137167@nixpkgs.nixlore.dev>
+References: <137167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137167/commits/4681cd125f3dfb3f9e5ca85fd58f56bea888fbad
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[2021-09-02: Stable release 18193](https://josm.openstreetmap.de/wiki/Changelog#stable-release-21.08)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137167
-base-commit: 57b82a47709c55810b8a36a26669868e4a1514ec
+ pkgs/applications/misc/josm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
+index 71d70774b11a..93e08b660787 100644
+--- a/pkgs/applications/misc/josm/default.nix
++++ b/pkgs/applications/misc/josm/default.nix
+@@ -3,20 +3,20 @@
+ }:
+ let
+   pname = "josm";
+-  version = "18118";
++  version = "18193";
+   srcs = {
+     jar = fetchurl {
+       url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
+-      sha256 = "01wcbf1mh1gqxnqkc3j6h64h9sz0yd5wiwpyx4ic4d5fwkh65qym";
++      sha256 = "sha256-55lrPOlQQx1rmmIzBJ522zSia7RmVNTeHuE20vE1d6A=";
+     };
+     macosx = fetchurl {
+       url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java16.zip";
+-      sha256 = "0i1vglqg49fd3w2bny01l92wj4hvr3y35rrmd1mdff0lc1zhi397";
++      sha256 = "sha256-OoDX5tPTLrUgGfBa11dFVyeuXSai8QJNeQLWwot2ksk=";
+     };
+     pkg = fetchsvn {
+       url = "https://josm.openstreetmap.de/svn/trunk/native/linux/tested";
+       rev = version;
+-      sha256 = "0gyj9kdzl920mjdmqjgiscqxyqhnvh22l6sjicf059ga0fsr3ki1";
++      sha256 = "sha256-uXXS+urNCrGnalIAj49Bp1S+pXya/XhdfEWvPmcKKII=";
+     };
+   };
+ in
