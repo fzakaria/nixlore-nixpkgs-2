@@ -1,17 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] systemd v249
-Date: Thu, 09 Sep 2021 07:21:09 +0000
-Message-ID: <131618.c915830709@nixpkgs.nixlore.dev>
-In-Reply-To: <131618@nixpkgs.nixlore.dev>
-References: <131618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Various crystal improvements
+Date: Thu, 09 Sep 2021 08:22:17 +0000
+Message-ID: <131808.c915871319@nixpkgs.nixlore.dev>
+In-Reply-To: <131808@nixpkgs.nixlore.dev>
+References: <131808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#issuecomment-915830709
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131808#issuecomment-915871319
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `@vcunat`: Feel free to merge it in whenever you thinks is the best point in time.
+Result of `nixpkgs-review pr 131808` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-`staging-next` builds at that point progressed faster than expected, and this causes quite lots of rebuilds so... I assume it should simply get included in the next staging batch along the other changes?  In that case I expect it can be merged to `staging` now so "we" don't forget?
+  2 packages failed to build:
+
+- oq
+- thicket
+
+  9 packages built:
+
+- ameba
+- crystal (crystal_1_0)
+- crystal2nix
+- crystal_0_36
+- icr
+- lucky-cli
+- mint
+- scry
+- shards (shards_0_15)
