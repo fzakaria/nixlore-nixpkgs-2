@@ -1,33 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-os-config: 1.4.0 -> 1.5.0
-Date: Thu, 09 Sep 2021 06:35:24 +0000
-Message-ID: <137160.c915804858@nixpkgs.nixlore.dev>
-In-Reply-To: <137160@nixpkgs.nixlore.dev>
-References: <137160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.tensorflow: 2.4.2 -> 2.6.0
+Date: Thu, 09 Sep 2021 07:16:55 +0000
+Message-ID: <137069.c915828108@nixpkgs.nixlore.dev>
+In-Reply-To: <137069@nixpkgs.nixlore.dev>
+References: <137069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137160#issuecomment-915804858
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137069#issuecomment-915828108
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137160` at 80a925e7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  4 packages built successfully:
-
-- python38Packages.google-cloud-asset
-- python38Packages.google-cloud-os-config
-- python39Packages.google-cloud-asset
-- python39Packages.google-cloud-os-config
-
---------
-
-Result of `nixpkgs-review pr 137160` at 80a925e7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- python38Packages.google-cloud-asset
-- python38Packages.google-cloud-os-config
-- python39Packages.google-cloud-asset
-- python39Packages.google-cloud-os-config
+https://discourse.nixos.org/t/prs-ready-for-review/3032/584
