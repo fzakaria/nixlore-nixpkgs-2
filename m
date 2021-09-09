@@ -1,27 +1,16 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: fixup sandbox dns resolution failure
-Date: Thu, 09 Sep 2021 18:31:14 +0000
-Message-ID: <137197.rc705597799@nixpkgs.nixlore.dev>
-In-Reply-To: <137197.rc705493922@nixpkgs.nixlore.dev>
-References: <137197@nixpkgs.nixlore.dev> <137197.rc705493922@nixpkgs.nixlore.dev>
+Subject: Podman: Add support for rootless sockets
+Date: Thu, 09 Sep 2021 18:32:58 +0000
+Message-ID: <137212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137197#discussion_r705597799
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137212
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nix-fetch.nix b/nixos/tests/nix-fetch.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +
-> +    with subtest("nix-build can lookup dns and fetch data"):
-> +        client.succeed("""
-> +          nix-build -E 'derivation {
-> +              builder = "builtin:fetchurl";
-> +
-> +              # New-style output content requirements.
-> +              outputHash = "0ix4jahrkll5zg01wandq78jw3ab30q4nscph67rniqg5x7r0j59";
+Currently the podman package doesn't install a user podman systemd socket. Adding support for user this would make it possible to use docker-compose with rootless podman containers
 
-I read that earlier and totally forgot. Then it's indeed all good :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137212
