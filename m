@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firewall: support multicast
-Date: Thu, 02 Sep 2021 01:51:49 +0000
-Message-ID: <111531.c911023718@nixpkgs.nixlore.dev>
-In-Reply-To: <111531@nixpkgs.nixlore.dev>
-References: <111531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gromacs: 2020.4 -> 2021
+Date: Thu, 09 Sep 2021 11:28:18 +0000
+Message-ID: <111229.c916001825@nixpkgs.nixlore.dev>
+In-Reply-To: <111229@nixpkgs.nixlore.dev>
+References: <111229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111531#issuecomment-911023718
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111229#issuecomment-916001825
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has bit me a number of times, including with Avahi.
+Closing this for now as there is already 2021.3.
