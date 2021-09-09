@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tv: init at 0.5.1
-Date: Thu, 09 Sep 2021 11:27:56 +0000
-Message-ID: <137148.c916001597@nixpkgs.nixlore.dev>
-In-Reply-To: <137148@nixpkgs.nixlore.dev>
-References: <137148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocm: add update scripts
+Date: Thu, 09 Sep 2021 11:28:37 +0000
+Message-ID: <137117.c916002010@nixpkgs.nixlore.dev>
+In-Reply-To: <137117@nixpkgs.nixlore.dev>
+References: <137117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137148#issuecomment-916001597
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137117#issuecomment-916002010
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137148` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tv
+Oh my, even hip is in there. Thanks for the heads up, I’ll rebase.
