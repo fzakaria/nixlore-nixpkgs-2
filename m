@@ -1,37 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] natscli: 0.0.25 -> 0.0.26
-Date: Thu, 09 Sep 2021 15:08:52 +0000
-Message-ID: <137193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] natscli: 0.0.25 -> 0.0.26
+Date: Thu, 09 Sep 2021 15:08:53 +0000
+Message-ID: <137193.patch.2f7a46c1ea3d@nixpkgs.nixlore.dev>
+In-Reply-To: <137193@nixpkgs.nixlore.dev>
+References: <137193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137193/commits/2f7a46c1ea3db5931148f88d9bc6a74f1d232498
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.0.26
-
-Change log: https://github.com/nats-io/natscli/releases/tag/0.0.26
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137193
-base-commit: 3bd130c09f844ddd7942ea177bc4f5af7566d244
+ pkgs/tools/system/natscli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/natscli/default.nix b/pkgs/tools/system/natscli/default.nix
+index a7f4337ce815..226528782e5f 100644
+--- a/pkgs/tools/system/natscli/default.nix
++++ b/pkgs/tools/system/natscli/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "natscli";
+-  version = "0.0.25";
++  version = "0.0.26";
+ 
+   src = fetchFromGitHub {
+     owner = "nats-io";
+     repo = pname;
+     rev = version;
+-    sha256 = "180511x3sciqs0njz80qc1a785m84ks9l338qi3liv7bcd541xcr";
++    sha256 = "sha256-w0a2BzfRKf55hFgdaDLsR2YeC5Jqa2uynlRN2oGPX8g=";
+   };
+ 
+-  vendorSha256 = "1j2a6wmyb9akndiwq79jqy5lz84bz2k01xp505j60ynsflim7shq";
++  vendorSha256 = "sha256-kt6KflivmsG6prxWXtODcXSP2sNn4daH8ruZMxYLk3g=";
+ 
+   meta = with lib; {
+     description = "NATS Command Line Interface";
