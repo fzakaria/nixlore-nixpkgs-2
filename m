@@ -1,61 +1,44 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mschneiderwng" <mschneiderwng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS always imports all modules
-Date: Thu, 09 Sep 2021 09:07:53 +0000
-Message-ID: <137168@nixpkgs.nixlore.dev>
+Subject: ulauncher: .ulauncher-toggle-wrapped wants /usr/bin/sh
+Date: Thu, 09 Sep 2021 09:21:09 +0000
+Message-ID: <137169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137168
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137169
+X-GitHub-Login: mschneiderwng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-
-NixOS always imports all modules, leading to degrading performance as NixOS grows.
+ulauncher-toggle expects  /usr/bin/sh
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. Add many modules
-2. Watch performance drop
+1. install `ulauncher`
+2. run `ulauncher --hide-window `
+3. run `ulauncher-toggle `
 
-But to really see the potential:
-
-1. Make significant cuts in `modules-list.nix` and fix a few broken options references
-2. Watch instantiation of `toplevel` go down from 4.0 to 1.4 seconds.
-
-See proof of concept: https://github.com/hercules-ci/nixpkgs/commit/97dcbe8698b1332c90ba16cb5736e11d0097b061
-
-### Expected behavior
-
-New modules don't reduce NixOS evaluation performance. NixOS can scale in complexity.
-
-### Additional context
-
-I'll probably write an RFC suggesting the required refactorings and module authoring guidelines. This can all be achieved in a backcompatible manner, but the performance gains may be require some opting in.
-
+> /etc/profiles/per-user/me/bin/ulauncher-toggle: /nix/store/sxl12mx7a5d91qjhjrhky2hldh75abvf-ulauncher-5.11.0/bin/.ulauncher-toggle-wrapped: /usr/bin/sh: bad interpreter: No such file or directory
+> /etc/profiles/per-user/me/bin/ulauncher-toggle: line 5: /nix/store/sxl12mx7a5d91qjhjrhky2hldh75abvf-ulauncher-5.11.0/bin/.ulauncher-toggle-wrapped: Success
 
 ### Notify maintainers
-
-@Infinisil 
+@aaronjanse
 
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - nixos
- - lib.nixosSystem
-# a list of nixos modules affected by the problem
-module: # most of them
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.13, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
+ - channels(root): `"nixos-21.05.2549.a1007637cea"`
+ - channels(mschneider): `"home-manager-21.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/137168
+GitHub: https://github.com/NixOS/nixpkgs/issues/137169
