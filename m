@@ -1,16 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Podman: Add support for rootless sockets
-Date: Thu, 09 Sep 2021 18:32:58 +0000
-Message-ID: <137212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fakeredis: 1.6.0 -> 1.6.1
+Date: Thu, 09 Sep 2021 18:35:49 +0000
+Message-ID: <137200.c916342247@nixpkgs.nixlore.dev>
+In-Reply-To: <137200@nixpkgs.nixlore.dev>
+References: <137200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137212
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137200#issuecomment-916342247
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the podman package doesn't install a user podman systemd socket. Adding support for user this would make it possible to use docker-compose with rootless podman containers
+Result of `nixpkgs-review pr 137200` at 4e0cf0e3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137212
+  2 packages built successfully:
+
+- python38Packages.fakeredis
+- python39Packages.fakeredis
+
+--------
+
+Result of `nixpkgs-review pr 137200` at 4e0cf0e3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.fakeredis
+- python39Packages.fakeredis
