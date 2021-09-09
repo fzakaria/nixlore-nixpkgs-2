@@ -1,25 +1,35 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl_2_1_8: init at 2.1.8
-Date: Thu, 09 Sep 2021 12:55:55 +0000
-Message-ID: <137110.rc705303239@nixpkgs.nixlore.dev>
-In-Reply-To: <137110.rc704894233@nixpkgs.nixlore.dev>
-References: <137110@nixpkgs.nixlore.dev> <137110.rc704894233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flynt: init at 0.66
+Date: Thu, 09 Sep 2021 12:57:26 +0000
+Message-ID: <137177.c916067132@nixpkgs.nixlore.dev>
+In-Reply-To: <137177@nixpkgs.nixlore.dev>
+References: <137177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137110#discussion_r705303239
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137177#issuecomment-916067132
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12372,6 +12372,7 @@ with pkgs;
->    sbcl_2_0_9 = callPackage ../development/compilers/sbcl/2.0.9.nix {};
->    sbcl_2_1_1 = callPackage ../development/compilers/sbcl/2.1.1.nix {};
->    sbcl_2_1_2 = callPackage ../development/compilers/sbcl/2.1.2.nix {};
-> +  sbcl_2_1_8 = callPackage ../development/compilers/sbcl/2.1.8.nix {};
->    sbcl = sbcl_2_1_2;
+Result of `nixpkgs-review pr 137177` at 47112f1a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Haven't done any sort of testing on `lispPackages` with that sbcl version. As far as I know SBCL 2.1.8 changes some warnings (likely the versions before as well) which tends to break compilation for some packages.
+  2 packages failed to build:
 
-I've done tests with out of tree packages though and those seemed to cause no issues.
+- python38Packages.flynt <https://gist.github.com/7aa96fb4b6c0d8521cae6ec8ddd454c8>
+- python39Packages.flynt <https://gist.github.com/b386fa4e816ff35634f1dfc6e5c91f4f>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 137177` at 47112f1a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python38Packages.flynt <https://gist.github.com/fb7ee9993f666e4bab7453bda0dc3f3e>
+- python39Packages.flynt <https://gist.github.com/3190a70636fe0ca57fab585bc1267097>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
