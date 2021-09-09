@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python3Packages.tensorflow: 2.4.2 -> 2.6.0
-Date: Thu, 09 Sep 2021 07:16:55 +0000
-Message-ID: <137069.c915828108@nixpkgs.nixlore.dev>
-In-Reply-To: <137069@nixpkgs.nixlore.dev>
-References: <137069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dpath: 2.0.2 -> 2.0.3
+Date: Thu, 09 Sep 2021 07:33:54 +0000
+Message-ID: <137138.r749983850@nixpkgs.nixlore.dev>
+In-Reply-To: <137138@nixpkgs.nixlore.dev>
+References: <137138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137069#issuecomment-915828108
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137138#pullrequestreview-749983850
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/584
+Reviewed-by: samuela <samuela@users.noreply.github.com>
