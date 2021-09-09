@@ -1,12 +1,12 @@
 From: "remgodow" <remgodow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jdownloader2: init at 2.0
-Date: Thu, 09 Sep 2021 18:40:00 +0000
-Message-ID: <136998.rc705603548@nixpkgs.nixlore.dev>
-In-Reply-To: <136998.rc705341841@nixpkgs.nixlore.dev>
-References: <136998@nixpkgs.nixlore.dev> <136998.rc705341841@nixpkgs.nixlore.dev>
+Date: Thu, 09 Sep 2021 18:42:56 +0000
+Message-ID: <136998.rc705605525@nixpkgs.nixlore.dev>
+In-Reply-To: <136998.rc705340429@nixpkgs.nixlore.dev>
+References: <136998@nixpkgs.nixlore.dev> <136998.rc705340429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136998#discussion_r705603548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136998#discussion_r705605525
 X-GitHub-Login: remgodow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/jdownloader2/default.nix b/pkgs/applications/networking/jdownloader2/default.nix
 > @@ -0,0 +1,69 @@
 > [...]
-> +    JDJAR=''${JDDIR}/JDownloader.jar
-> +    dir=`dirname "$0"`
+> +  '';
 > +
-> +    if [ ! -f ''${JDJAR} ]; then
-> +        install -Dm755 $dir/JDownloader.jar ''${JDJAR}
-> +    fi
+> +in stdenv.mkDerivation rec {
+> +  pname = "jdownloader2";
+> +  version = "2.0";
 > +
-> +    ${jre}/bin/java -jar ''${JDDIR}/JDownloader.jar "''${@}"
+> +  src = fetchurl {
+> +    url = "http://installer.jdownloader.org/JDownloader.jar";
 
-I could not find a way, even with help from NixOS discord channel. The problem is that JDDIR value must remain unchanged/unsubstituted, so that bash can do the substitution on runtime.
+https://web.archive.org/web/2020*/https://installer.jdownloader.org/JDownloader.jar seems like its already there
