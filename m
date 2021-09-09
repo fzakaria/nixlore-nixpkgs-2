@@ -1,73 +1,54 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bandwidth: 1.9.4 -> 1.10.1, enable on arm
-Date: Thu, 09 Sep 2021 03:48:50 +0000
-Message-ID: <137154.patch.a45c76d73ddb@nixpkgs.nixlore.dev>
-In-Reply-To: <137154@nixpkgs.nixlore.dev>
-References: <137154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fishPlugins.fzf-fish: 5.6 -> 7.3
+Date: Thu, 09 Sep 2021 03:49:20 +0000
+Message-ID: <137153.c915739295@nixpkgs.nixlore.dev>
+In-Reply-To: <137153@nixpkgs.nixlore.dev>
+References: <137153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137154/commits/a45c76d73ddb01e6d7aa9c5f6c9d67a4ef4e0ed0
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137153#issuecomment-915739295
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add make flags needed for cross-compilation
-tested on pkgsCross.{aarch64-multiplatform,armv7l-hf-multiplatform}
----
- pkgs/tools/misc/bandwidth/default.nix | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 137153` at 3bd4ec4e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/bandwidth/default.nix b/pkgs/tools/misc/bandwidth/default.nix
-index 677a9ddef514..710382fe8267 100644
---- a/pkgs/tools/misc/bandwidth/default.nix
-+++ b/pkgs/tools/misc/bandwidth/default.nix
-@@ -6,21 +6,35 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "bandwidth";
--  version = "1.9.4";
-+  version = "1.10.1";
- 
-   src = fetchurl {
-     url = "https://zsmith.co/archives/${pname}-${version}.tar.gz";
--    sha256 = "0x798xj3vhiwq2hal0vmf92sq4h7yalp3i6ylqwhnnpv99m2zws4";
-+    sha256 = "sha256-trya+/cBNIittQAc5tcykZbImeISqIolO/Y8uOI0jGk=";
-   };
- 
-   postPatch = ''
--    sed -i 's,^CC=gcc .*,,' OOC/Makefile Makefile*
-     sed -i 's,ar ,$(AR) ,g' OOC/Makefile
-+    # Remove unnecessary -m32 for 32-bit targets
-+    sed -i 's,-m32,,g' OOC/Makefile
-+    # Fix wrong comment character
-+    sed -i 's,# 32,; 32,g' routines-x86-32bit.asm
-+    # Fix missing symbol exports for macOS clang
-+    echo global _VectorToVector128 >> routines-x86-64bit.asm
-+    echo global _VectorToVector256 >> routines-x86-64bit.asm
-   '';
- 
-   nativeBuildInputs = [ nasm ];
- 
--  buildFlags = [ arch ];
-+  buildFlags = [
-+    "AR=${stdenv.cc.targetPrefix}ar"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "ARM_AS=${stdenv.cc.targetPrefix}as"
-+    "ARM_CC=$(CC)"
-+    "UNAMEPROC=${stdenv.hostPlatform.parsed.cpu.name}"
-+    "UNAMEMACHINE=${stdenv.hostPlatform.parsed.cpu.name}"
-+    arch
-+  ];
- 
-   installPhase = ''
-     mkdir -p $out/bin
-@@ -31,7 +45,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://zsmith.co/bandwidth.html";
-     description = "Artificial benchmark for identifying weaknesses in the memory subsystem";
-     license = licenses.gpl2Plus;
--    platforms = platforms.x86;
-+    platforms = platforms.x86 ++ platforms.arm ++ platforms.aarch64;
-     maintainers = with maintainers; [ r-burns ];
-   };
- }
+  1 package failed to build:
+
+- fishPlugins.fzf-fish <https://gist.github.com/a012a5fec13144abed5fa46f7f55bcd1>
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/shells/fish/plugins/build-fish-plugin.nix:37:10:
+```
+   |
+37 |   inherit unpackPhase configurePhase buildPhase;
+   |          ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/shells/fish/plugins/build-fish-plugin.nix:37:10:
+```
+   |
+37 |   inherit unpackPhase configurePhase buildPhase;
+   |          ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/shells/fish/plugins/build-fish-plugin.nix:69:3:
+```
+   |
+69 |   checkPhase = ''
+   |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
