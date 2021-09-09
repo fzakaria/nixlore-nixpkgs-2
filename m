@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.setuptools-scm: 6.0.1 -> 6.3.1, enable tests
-Date: Thu, 09 Sep 2021 13:39:16 +0000
-Message-ID: <136644.rc705342414@nixpkgs.nixlore.dev>
-In-Reply-To: <136644.rc705082030@nixpkgs.nixlore.dev>
-References: <136644@nixpkgs.nixlore.dev> <136644.rc705082030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jdownloader2: init at 2.0
+Date: Thu, 09 Sep 2021 13:39:23 +0000
+Message-ID: <136998.rc705342490@nixpkgs.nixlore.dev>
+In-Reply-To: <136998.patch.7d075d3b7df0@nixpkgs.nixlore.dev>
+References: <136998@nixpkgs.nixlore.dev> <136998.patch.7d075d3b7df0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136644#discussion_r705342414
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136998#discussion_r705342490
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/setuptools-scm/default.nix b/pkgs/development/python-modules/setuptools-scm/default.nix
-> @@ -1,29 +1,36 @@
+> diff --git a/pkgs/applications/networking/jdownloader2/default.nix b/pkgs/applications/networking/jdownloader2/default.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +  pythonImportsCheck = [
-> +    "setuptools_scm"
-> +  ];
->  
-> -  # Requires pytest, circular dependency
-> +  # check in passhtru.tests.pytest to escape infinite recursion on pytest
->    doCheck = false;
-> -  pythonImportsCheck = [ "setuptools_scm" ];
+> +    name = "JDownloader 2";
+> +    exec = wrapper;
+> +    icon = "jdownloader";
+> +    comment = "Free, open-source download management tool.";
+> +    desktopName = "JDownloader 2";
+> +    genericName = "JDownloader 2";
+> +    categories = "Network;";
+> +  };
 
-It is not removed, it is just moved above checkPhase, because it is executed before it.
+This can be inlined with copyDesktopItems.
