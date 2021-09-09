@@ -1,31 +1,24 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: add myself to lib/systems
-Date: Thu, 09 Sep 2021 10:20:25 +0000
-Message-ID: <137173.patch.c58f87e70e72@nixpkgs.nixlore.dev>
-In-Reply-To: <137173@nixpkgs.nixlore.dev>
-References: <137173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.tensorflow: 2.4.2 -> 2.6.0
+Date: Thu, 09 Sep 2021 10:20:38 +0000
+Message-ID: <137069.rc705194361@nixpkgs.nixlore.dev>
+In-Reply-To: <137069.patch.c29885ef82a6@nixpkgs.nixlore.dev>
+References: <137069@nixpkgs.nixlore.dev> <137069.patch.c29885ef82a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137173/commits/c58f87e70e72f55481befa09d317f6fb3f7d558b
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137069#discussion_r705194361
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8710,6 +8722,16 @@ in {
+>  
+>    tensorflowWithCuda = self.tensorflow.override {
+>      cudaSupport = true;
+> +    # See https://github.com/NixOS/patchelf/pull/256#issuecomment-915617721.
+> +    # This can be removed once that PR is merged and released.
+> +    patchelf = pkgs.patchelfUnstable.overrideAttrs(old: {
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index aac92be3a4a0..51bda5f04385 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -19,7 +19,7 @@
- 
- # Libraries
- /lib                        @edolstra @nbp @infinisil
--/lib/systems                @nbp @ericson2314 @matthewbauer
-+/lib/systems                @alyssais @nbp @ericson2314 @matthewbauer
- /lib/generators.nix         @edolstra @nbp @Profpatsch
- /lib/cli.nix                @edolstra @nbp @Profpatsch
- /lib/debug.nix              @edolstra @nbp @Profpatsch
+Please adjust name.
