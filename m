@@ -1,40 +1,35 @@
 From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] github-runner: 2.279.0 -> 2.281.1
-Date: Thu, 09 Sep 2021 07:40:24 +0000
-Message-ID: <137162.patch.ae4d181d6a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] github-runner: adapt to latest lttng-ust
+Date: Thu, 09 Sep 2021 07:40:25 +0000
+Message-ID: <137162.patch.364426a01d22@nixpkgs.nixlore.dev>
 In-Reply-To: <137162@nixpkgs.nixlore.dev>
 References: <137162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137162/commits/ae4d181d6a870bb2c2ed37440adcc4056b01f2a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137162/commits/364426a01d22acab4734ffb2914552298a35c954
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ebcf2468ac67b473821946a6d5539c001861b465)
+ref: ab2501bd171f2c930ebd3f3bf6b6a1a228477a08
+(cherry picked from commit 1614fc6eb63d012b704cbb34b9c53c823d51c32c)
 ---
- .../tools/continuous-integration/github-runner/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/continuous-integration/github-runner/default.nix    | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 459b68fa6b2b..3cfd7d6015a0 100644
+index 3cfd7d6015a0..b7da1970da2b 100644
 --- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
 +++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -33,13 +33,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "github-runner";
--  version = "2.279.0";
-+  version = "2.281.1";
+@@ -237,6 +237,10 @@ stdenv.mkDerivation rec {
+   # Stripping breaks the binaries
+   dontStrip = true;
  
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
--    rev = "6b75179ec79e2041b3b5b4e9206b73db2d206aac"; # v${version}
--    sha256 = "sha256-d7LAHL8Ff7R++d1HuLxWjtiBZRogySe7xHY/xJAcFms=";
-+    rev = "c8caf59bb7adaa87c4cf8f61372670d338a13f2d"; # v${version}
-+    sha256 = "sha256-Nl1FSjwweVqdQEVhqt4PEcqZbF7htNT279yx1nGuAe0=";
-   };
- 
-   nativeBuildInputs = [
++  preFixup = ''
++    patchelf --replace-needed liblttng-ust.so.0 liblttng-ust.so $out/lib/libcoreclrtraceptprovider.so
++  '';
++
+   postFixup = ''
+     fix_rpath() {
+       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/lib/$1
