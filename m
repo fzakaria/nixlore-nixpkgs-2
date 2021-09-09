@@ -1,30 +1,27 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cairo: enable debug info
-Date: Thu, 09 Sep 2021 18:17:28 +0000
-Message-ID: <137210.patch.77e06fcb7f8d@nixpkgs.nixlore.dev>
-In-Reply-To: <137210@nixpkgs.nixlore.dev>
-References: <137210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: fixup sandbox dns resolution failure
+Date: Thu, 09 Sep 2021 18:19:23 +0000
+Message-ID: <137197.rc705589935@nixpkgs.nixlore.dev>
+In-Reply-To: <137197.rc705493922@nixpkgs.nixlore.dev>
+References: <137197@nixpkgs.nixlore.dev> <137197.rc705493922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137210/commits/77e06fcb7f8d895ee52255c260fd6ceaa75bee05
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137197#discussion_r705589935
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cairo/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/tests/nix-fetch.nix b/nixos/tests/nix-fetch.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +
+> +    with subtest("nix-build can lookup dns and fetch data"):
+> +        client.succeed("""
+> +          nix-build -E 'derivation {
+> +              builder = "builtin:fetchurl";
+> +
+> +              # New-style output content requirements.
+> +              outputHash = "0ix4jahrkll5zg01wandq78jw3ab30q4nscph67rniqg5x7r0j59";
 
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index 414194acb830..8f65bd6c5cd7 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -59,6 +59,7 @@ in stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev"; # very small
-+  separateDebugInfo = true;
- 
-   nativeBuildInputs = [
-     pkg-config
+I pushed a rewritten version making that explicit.
