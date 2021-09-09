@@ -1,34 +1,32 @@
-From: "arkeros" <arkeros@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pulumi-bin: 3.10.0 -> 3.12.0
-Date: Thu, 09 Sep 2021 09:35:34 +0000
-Message-ID: <137170@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_18118_=E2=86=92_18193?=
+Date: Thu, 09 Sep 2021 09:36:50 +0000
+Message-ID: <137167.c915925826@nixpkgs.nixlore.dev>
+In-Reply-To: <137167@nixpkgs.nixlore.dev>
+References: <137167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137170
-X-GitHub-Login: arkeros
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137167#issuecomment-915925826
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Result of `nixpkgs-review pr 137167` at 4681cd12 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+  1 package built successfully:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+- josm
 
-###### Project name
-`nix search` name: pulumi-bin
+  1 suggestion:
 
-current version: 3.10.0
-desired version: 3.12.0
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-###### Notify maintainers
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-maintainers: @ghuntley @peterromfeldhk  @jlesquembre @cpcloud
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137170
+Near pkgs/applications/misc/josm/default.nix:31:3:
+```
+   |
+31 |   installPhase =
+   |   ^
+```
