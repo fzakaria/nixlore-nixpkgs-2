@@ -1,15 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv unpacker cannot unpack .nar, .nar.gz, nar.xz
-Date: Thu, 09 Sep 2021 07:49:04 +0000
-Message-ID: <136931.c915847611@nixpkgs.nixlore.dev>
-In-Reply-To: <136931@nixpkgs.nixlore.dev>
-References: <136931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.plyer: init at 2.0.0
+Date: Thu, 09 Sep 2021 07:49:05 +0000
+Message-ID: <136902.rc705076636@nixpkgs.nixlore.dev>
+In-Reply-To: <136902.patch.cbb73d41dfd5@nixpkgs.nixlore.dev>
+References: <136902@nixpkgs.nixlore.dev> <136902.patch.cbb73d41dfd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136931#issuecomment-915847611
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136902#discussion_r705076636
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't address the reason for a setup hook over stdenv. Stdenv doesn't depend on Nix and should remain as small as feasible for bootstrapping reasons. (Of course stdenv requires Nix to be useful, but that is not the kind of dependency that's relevant here, because the sandbox cannot access the Nix that created the sandbox for hermeticity reasons)
+> diff --git a/pkgs/development/python-modules/plyer/default.nix b/pkgs/development/python-modules/plyer/default.nix
+> @@ -0,0 +1,77 @@
+> +{ lib, buildPythonPackage, fetchFromGitHub, mock, python3Packages, python, stdenv }:
+> +
+> +buildPythonPackage rec {
+> +
+> +  pname = "plyer";
+
+```suggestion
+buildPythonPackage rec {
+  pname = "plyer";
+```
