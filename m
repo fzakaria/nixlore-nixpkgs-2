@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Various crystal improvements
-Date: Thu, 09 Sep 2021 08:58:13 +0000
-Message-ID: <131808.c915896556@nixpkgs.nixlore.dev>
-In-Reply-To: <131808@nixpkgs.nixlore.dev>
-References: <131808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] systemd v249
+Date: Thu, 09 Sep 2021 10:43:38 +0000
+Message-ID: <131618.c915972659@nixpkgs.nixlore.dev>
+In-Reply-To: <131618@nixpkgs.nixlore.dev>
+References: <131618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131808#issuecomment-915896556
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#issuecomment-915972659
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> opinions on removing old crystal versions?
-
-I don't think that is a problem if they are unused.
+This should definitely target staging. I know that staging cycles are slow but restarting the current one will just slow it down overall.
