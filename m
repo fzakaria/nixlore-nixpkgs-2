@@ -1,32 +1,36 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] helm: replace /usr/share reference with $out/share
-Date: Thu, 09 Sep 2021 01:17:34 +0000
-Message-ID: <137146.patch.e029c7295f6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] helm: remove buildPhase
+Date: Thu, 09 Sep 2021 01:17:35 +0000
+Message-ID: <137146.patch.3be85746c344@nixpkgs.nixlore.dev>
 In-Reply-To: <137146@nixpkgs.nixlore.dev>
 References: <137146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137146/commits/e029c7295f6ef9dfa04ad91cd6be9f9af765091c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137146/commits/3be85746c344e26d330c2a6da6d79cb347a94071
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with the stock path helm will always determine that it is not installed
-properly and thus refuse to save/load settings, preset and builtin presets.
+the default is adequate since using `make install` during installPhase will
+build the remaining targets anyway.
 ---
- pkgs/applications/audio/helm/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/audio/helm/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/applications/audio/helm/default.nix b/pkgs/applications/audio/helm/default.nix
-index 86497e090f43..6ffaf9feef74 100644
+index 6ffaf9feef74..a630bcd18923 100644
 --- a/pkgs/applications/audio/helm/default.nix
 +++ b/pkgs/applications/audio/helm/default.nix
-@@ -41,6 +41,7 @@
- 
-   prePatch = ''
-     sed -i 's|usr/||g' Makefile
-+    sed -i "s|/usr/share/|$out/share/|" src/common/load_save.cpp
+@@ -44,11 +44,6 @@
+     sed -i "s|/usr/share/|$out/share/|" src/common/load_save.cpp
    '';
  
-   buildPhase = ''
+-  buildPhase = ''
+-    make lv2
+-    make standalone
+-  '';
+-
+   installPhase = ''
+    make DESTDIR="$out" install
+   '';
