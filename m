@@ -1,43 +1,41 @@
 From: "tshaynik" <tshaynik@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] jitsi-meet: add passthru.updateScript
-Date: Thu, 09 Sep 2021 17:26:19 +0000
-Message-ID: <137202.patch.fcc29f959968@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] jitsi-meet-prosody: add passthru.updateScript
+Date: Thu, 09 Sep 2021 17:26:20 +0000
+Message-ID: <137202.patch.328f25d17f35@nixpkgs.nixlore.dev>
 In-Reply-To: <137202@nixpkgs.nixlore.dev>
 References: <137202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137202/commits/fcc29f9599681ecc201208c2409ae82f0737ee4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137202/commits/328f25d17f35e3d071b0369fa33e6a244253ea8b
 X-GitHub-Login: tshaynik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pull version number from stable releases, to ensure
-that the latest stable release is used.
 ---
- pkgs/servers/web-apps/jitsi-meet/default.nix |  2 ++
- pkgs/servers/web-apps/jitsi-meet/update.sh   | 12 ++++++++++++
+ pkgs/misc/jitsi-meet-prosody/default.nix |  2 ++
+ pkgs/misc/jitsi-meet-prosody/update.sh   | 12 ++++++++++++
  2 files changed, 14 insertions(+)
- create mode 100755 pkgs/servers/web-apps/jitsi-meet/update.sh
+ create mode 100755 pkgs/misc/jitsi-meet-prosody/update.sh
 
-diff --git a/pkgs/servers/web-apps/jitsi-meet/default.nix b/pkgs/servers/web-apps/jitsi-meet/default.nix
-index cfe00e59a2ed..70d91dba5c9e 100644
---- a/pkgs/servers/web-apps/jitsi-meet/default.nix
-+++ b/pkgs/servers/web-apps/jitsi-meet/default.nix
-@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
-     single-host-smoke-test = nixosTests.jitsi-meet;
+diff --git a/pkgs/misc/jitsi-meet-prosody/default.nix b/pkgs/misc/jitsi-meet-prosody/default.nix
+index 0ab939af0f78..9098ed2ac573 100644
+--- a/pkgs/misc/jitsi-meet-prosody/default.nix
++++ b/pkgs/misc/jitsi-meet-prosody/default.nix
+@@ -23,6 +23,8 @@ stdenv.mkDerivation rec {
+     single-node-smoke-test = nixosTests.jitsi-meet;
    };
  
 +  passthru.updateScript = ./update.sh;
 +
    meta = with lib; {
-     description = "Secure, Simple and Scalable Video Conferences";
+     description = "Prosody configuration for Jitsi Meet";
      longDescription = ''
-diff --git a/pkgs/servers/web-apps/jitsi-meet/update.sh b/pkgs/servers/web-apps/jitsi-meet/update.sh
+diff --git a/pkgs/misc/jitsi-meet-prosody/update.sh b/pkgs/misc/jitsi-meet-prosody/update.sh
 new file mode 100755
-index 000000000000..9c80fa4e6039
+index 000000000000..bc039d1ba8e8
 --- /dev/null
-+++ b/pkgs/servers/web-apps/jitsi-meet/update.sh
++++ b/pkgs/misc/jitsi-meet-prosody/update.sh
 @@ -0,0 +1,12 @@
 +#!/usr/bin/env nix-shell
 +#!nix-shell -i bash -p curl pup common-updater-scripts
@@ -46,8 +44,8 @@ index 000000000000..9c80fa4e6039
 +
 +version="$(curl https://download.jitsi.org/stable/ | \
 +    pup 'a[href] text{}' | \
-+    awk -F'[_-]' '/jitsi-meet-web_/ {printf $4"\n"}' | \
++    awk -F'[_-]' '/jitsi-meet-prosody/ {printf $4"\n"}' | \
 +    sort -u | \
 +    tail -n 1)"
 +
-+update-source-version jitsi-meet "$version"
++update-source-version jitsi-meet-prosody "$version"
