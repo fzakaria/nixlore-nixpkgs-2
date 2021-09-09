@@ -1,32 +1,42 @@
 From: "Bill Ewanick" <bill@ewanick.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lemmy-ui: init at 0.12.2
-Date: Thu, 09 Sep 2021 14:35:52 +0000
-Message-ID: <137186.patch.33e30169c5d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lemmy-server: 0.11.3 -> 0.12.2
+Date: Thu, 09 Sep 2021 14:35:53 +0000
+Message-ID: <137186.patch.58bc85145c54@nixpkgs.nixlore.dev>
 In-Reply-To: <137186@nixpkgs.nixlore.dev>
 References: <137186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137186/commits/33e30169c5d277484008a7e62379c09779c5213d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137186/commits/58bc85145c54374708a5d56fd76d269c20a17f19
 X-GitHub-Login: billewanick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/lemmy/package.json |  113 +
- pkgs/servers/web-apps/lemmy/ui.nix       |   74 +
- pkgs/servers/web-apps/lemmy/yarn.nix     | 9221 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |    2 +
- 4 files changed, 9410 insertions(+)
- create mode 100644 pkgs/servers/web-apps/lemmy/package.json
- create mode 100644 pkgs/servers/web-apps/lemmy/ui.nix
- create mode 100644 pkgs/servers/web-apps/lemmy/yarn.nix
+ pkgs/servers/web-apps/lemmy/server.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-[nixlore: this patch is 369637 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/web-apps/lemmy/package.json b/pkgs/servers/web-apps/lemmy/package.json
-diff --git a/pkgs/servers/web-apps/lemmy/ui.nix b/pkgs/servers/web-apps/lemmy/ui.nix
-diff --git a/pkgs/servers/web-apps/lemmy/yarn.nix b/pkgs/servers/web-apps/lemmy/yarn.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/33e30169c5d277484008a7e62379c09779c5213d.patch
+diff --git a/pkgs/servers/web-apps/lemmy/server.nix b/pkgs/servers/web-apps/lemmy/server.nix
+index c07865688f99..0f4e8ebc0c5f 100644
+--- a/pkgs/servers/web-apps/lemmy/server.nix
++++ b/pkgs/servers/web-apps/lemmy/server.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lemmy-server";
+-  version = "0.11.3";
++  version = "0.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "LemmyNet";
+     repo = "lemmy";
+     rev = version;
+-    sha256 = "sha256-AFVipxzKwNiillVmMA+Q7nMKajN9mzw37mBpqzf+XpM=";
++    sha256 = "sha256-jhUpQ2f+b0BEXVfQOIujxam2PQA44wluUraJVJxL6LU=";
+   };
+ 
+-  cargoSha256 = "sha256-nxuynzQRUqne1KZIvP152afWbG2Zb9zyCqy7Bx4PeJ8=";
++  cargoSha256 = "sha256-2i8zCwd33LtUKxOChx/SLP9sWMRmxGkKK8xzaJImMHM=";
+ 
+   buildInputs = [ postgresql ]
+     ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
