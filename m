@@ -1,19 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mathaou" <mathaou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikitimage: 0.18.1 -> 0.18.3
-Date: Thu, 09 Sep 2021 20:51:21 +0000
-Message-ID: <137038.c916427118@nixpkgs.nixlore.dev>
-In-Reply-To: <137038@nixpkgs.nixlore.dev>
-References: <137038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termdbms: init at 2021-09-04
+Date: Thu, 09 Sep 2021 20:53:13 +0000
+Message-ID: <136961.c916428192@nixpkgs.nixlore.dev>
+In-Reply-To: <136961@nixpkgs.nixlore.dev>
+References: <136961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137038#issuecomment-916427118
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136961#issuecomment-916428192
+X-GitHub-Login: mathaou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Still uncertain whether we need to be shipping 16M of image files in this package (see `lib/python3.8/site-packages/skimage/data`)
-> 
-> Though, of course, I always applaud efforts at enabling tests.
-
-Could the image files just be removed in `postCheck`?
+Thanks for the consideration!
