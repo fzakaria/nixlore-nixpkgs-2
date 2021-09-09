@@ -1,18 +1,23 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv unpacker cannot unpack .nar, .nar.gz, nar.xz
-Date: Thu, 09 Sep 2021 16:56:24 +0000
-Message-ID: <136931.c916272638@nixpkgs.nixlore.dev>
-In-Reply-To: <136931@nixpkgs.nixlore.dev>
-References: <136931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imagemagick: 7.1.0-5 -> 7.1.0-6
+Date: Thu, 09 Sep 2021 17:18:57 +0000
+Message-ID: <136990.c916288392@nixpkgs.nixlore.dev>
+In-Reply-To: <136990@nixpkgs.nixlore.dev>
+References: <136990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136931#issuecomment-916272638
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136990#issuecomment-916288392
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's your use case for this functionality?
+Okay, I think I get it now. The https://github.com/NixOS/nixpkgs/commit/610232bc765c0ae340b6248bf89391d453a9f417 shows to be present on branches: `python-unstable (#135031) staging (#135031) staging-next `
+And git agrees with that
+```
+git log origin/staging-next | grep 610232bc765c0ae340b6248bf89391d453a9f417 | head -n1
+commit 610232bc765c0ae340b6248bf89391d453a9f417
+```
+But it's probably because b041b2e1b25a0ed55d0943030c9da1b5f68ab3c6 was merged and reverted in 610232bc765c0ae340b6248bf89391d453a9f417.
 
-1. keep sources in Nix Store compressed. Just like it is already done with `qtwebengine`. It is not only to save space, but more to reduce huge number of small files (`nix-optimize` woes, and `nix-collect-garbage` works 30 minutes on a nvme disk)
-2. (not mentioned here, but influenced the idea on small `nar` ): nix-lustrate from initrd (NixOS's initrd has ssh server, allowing to repartition/reinstall NixOS) `nar xf` is needed there to unpack files downloaded from the cache. This is not just a crazy idea, it is in production for more than a year. unpacking `nar`s is implemented just as function in a scripting language, and absence of a native nar unpacker was frustrating even back then. the big Nix is unacceptable huge for initrd. /nix/store is just a regular directory from initrd perspective, while there is no Nix Daemon yet.
+Long story short, this will have to go to staging after all.
