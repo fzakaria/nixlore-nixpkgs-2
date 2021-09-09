@@ -1,42 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefox-91-esr: 91.0.1esr -> 91.1.0esr; firefox-78-esr: 78.13.0esr -> 78.14.0esr
-Date: Thu, 09 Sep 2021 14:54:46 +0000
-Message-ID: <137189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox-91-esr: 91.0.1esr -> 91.1.0esr
+Date: Thu, 09 Sep 2021 14:54:47 +0000
+Message-ID: <137189.patch.b31a7ba0029e@nixpkgs.nixlore.dev>
+In-Reply-To: <137189@nixpkgs.nixlore.dev>
+References: <137189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137189/commits/b31a7ba0029e6aac3ff6cf9b94df3e61a9ef4cf4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.mozilla.org/en-US/firefox/91.1.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2021-40/
-
-https://www.mozilla.org/en-US/firefox/78.14.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2021-39/
-
-Built and tested on x86_64-linux/aarch64-linux
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137189
-base-commit: 3bd130c09f844ddd7942ea177bc4f5af7566d244
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 5802a339baf5..4c96df42b817 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -32,10 +32,10 @@ rec {
+ 
+   firefox-esr-91 = common rec {
+     pname = "firefox-esr";
+-    version = "91.0.1esr";
++    version = "91.1.0esr";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "79703b3ec615d10957350719b2c034df10fd47d140c3557cd7de665ef4430973b97c1906d5408ddaf8855c1424e87eb9b1b568322ad8fbdb956fca219a865d66";
++      sha512 = "dad0249eb2ce66eb90ff5daf0dfb63105a19790dd45661d977f7cc889644e86b33b9b0c472f46d4032ae2e4fe02c2cf69d552156fb0ad4cf77a15b3542556ed3";
+     };
+ 
+     meta = {
