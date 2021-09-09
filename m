@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] github-runner: 2.279.0 -> 2.281.1
-Date: Thu, 09 Sep 2021 07:40:24 +0000
-Message-ID: <136988.c915842454@nixpkgs.nixlore.dev>
-In-Reply-To: <136988@nixpkgs.nixlore.dev>
-References: <136988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikitimage: 0.18.1 -> 0.18.3
+Date: Thu, 09 Sep 2021 07:40:35 +0000
+Message-ID: <137038.rc705070656@nixpkgs.nixlore.dev>
+In-Reply-To: <137038.patch.7f7525794ae9@nixpkgs.nixlore.dev>
+References: <137038@nixpkgs.nixlore.dev> <137038.patch.7f7525794ae9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136988#issuecomment-915842454
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137038#discussion_r705070656
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #137162 for `release-21.05`.
+> diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
+> @@ -11,20 +12,28 @@
+> [...]
+> +    rev = "v0.18.3";
+> +    sha256 = "0a2h3bw5rkk23k4r04qc9maccg00nddssd7lfsps8nhp5agk1vyh";
+>    };
+>  
+> +  # (1) The package has cythonized modules, whose .so libs will appear only in the wheel, i.e. in nix store;
+> +  # (2) To stop Python from importing the wrong directory, i.e. the one in the build dir, not the one in nix store, `skimage` dir should be (re)moved;
+> +  # (3) Therefore, tests should be run on the nix-store version.
+> +  # Because of that, a custom checkPhase is needed along with the patch to add all the data/image files for testing, not only the "legacy" set.
+
+This doesn't make sense to me... What exactly is wrong?
