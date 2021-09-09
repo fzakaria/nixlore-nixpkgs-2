@@ -1,17 +1,42 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: Allow activation scripts to restart units
-Date: Thu, 09 Sep 2021 14:50:31 +0000
-Message-ID: <137124.c916171844@nixpkgs.nixlore.dev>
-In-Reply-To: <137124@nixpkgs.nixlore.dev>
-References: <137124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox-91-esr: 91.0.1esr -> 91.1.0esr; firefox-78-esr: 78.13.0esr -> 78.14.0esr
+Date: Thu, 09 Sep 2021 14:54:46 +0000
+Message-ID: <137189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137124#issuecomment-916171844
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137189
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That would expose the secrets to the nix store, which defeats the purpose of those tools in the first place. Even if we take the hash of encrypted secrets this is still not optimal as some people might prefer to even expose those to the nix store (in sops-nix its optional to add encrypted secrets to the nix store).
+###### Motivation for this change
 
-if you want to keep any and all secret information, including hashes of the encrypted secrets, out of the nix store, then yes. that won't work well. but if you're fine with having the hash of the encrypted secret in the store you can extract to, say, `/run/secrets/${some name)-${hash of encrypted secret}` instead of `/run/secrets/${some name}` regardless of where the encrypted secret actually lives and get automatic reload/restart for free. but eh, mostly just wondering whether there isn't a simpler way to get this kind of functionality :)
+https://www.mozilla.org/en-US/firefox/91.1.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2021-40/
+
+https://www.mozilla.org/en-US/firefox/78.14.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2021-39/
+
+Built and tested on x86_64-linux/aarch64-linux
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137189
+base-commit: 3bd130c09f844ddd7942ea177bc4f5af7566d244
