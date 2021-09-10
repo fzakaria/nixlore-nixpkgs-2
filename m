@@ -1,158 +1,44 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ursi" <ursi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] clang-tools: fix missing extra tools
-Date: Fri, 10 Sep 2021 00:18:16 +0000
-Message-ID: <137184.c916529314@nixpkgs.nixlore.dev>
-In-Reply-To: <137184@nixpkgs.nixlore.dev>
-References: <137184@nixpkgs.nixlore.dev>
+Subject: vimPlugins.markdown-preview-nvim not working
+Date: Fri, 10 Sep 2021 00:27:26 +0000
+Message-ID: <137239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137184#issuecomment-916529314
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137239
+X-GitHub-Login: ursi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137184` at 3ad9f79e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  15 packages skipped due to time constraints:
-
-- chromium
-- clang_12 (llvmPackages_12.clang ,llvmPackages_12.libstdcxxClang)
-- lldb_12 (llvmPackages_12.lldb)
-- llvmPackages_12.clang-manpages
-- llvmPackages_12.clangNoCompilerRt
-- llvmPackages_12.clangNoCompilerRtWithLibc
-- llvmPackages_12.clangNoLibc
-- llvmPackages_12.clangNoLibcxx
-- llvmPackages_12.clangUseLLVM
-- llvmPackages_12.libcxxClang
-- ...
-
-  1 package built successfully:
-
-- llvmPackages_12.libclang (llvmPackages_12.clang-unwrapped)
-
-  4 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/compilers/llvm/12/clang/default.nix:47:7:
+When running `:MarkdownPreview` I get the following error (silently, I have to run `:mes` to see it)
 ```
-   |
-47 |       ./purity.patch
-   |       ^
+internal/modules/cjs/loader.js:892
+  throw err;
+  ^
+Error: Cannot find module 'tslib'
+Require stack:
+- /nix/store/5pvg3ncxdr0iqs8qm8j2163khsrl43y5-vimplugin-markdown-preview-nvim-2021-03-10/share/vim-plugins/markdown-preview-nvim/app/lib/app/index.js
+- /nix/store/5pvg3ncxdr0iqs8qm8j2163khsrl43y5-vimplugin-markdown-preview-nvim-2021-03-10/share/vim-plugins/markdown-preview-nvim/app/index.js
+    at Function.Module._resolveFilename (internal/modules/cjs/loader.js:889:15)
+    at Function.Module._load (internal/modules/cjs/loader.js:745:27)
+    at Module.require (internal/modules/cjs/loader.js:961:19)
+    at require (internal/modules/cjs/helpers.js:92:18)
+    at Object.<anonymous> (/nix/store/5pvg3ncxdr0iqs8qm8j2163khsrl43y5-vimplugin-markdown-preview-nvim-2021-03-10/share/vim-plugins/markdown-preview-nvim/app/lib/app/index.js:3:17)
+    at Module._compile (internal/modules/cjs/loader.js:1072:14)
+    at Object.Module._extensions..js (internal/modules/cjs/loader.js:1101:10)
+    at Module.load (internal/modules/cjs/loader.js:937:32)
+    at Function.Module._load (internal/modules/cjs/loader.js:778:12)
+    at Module.require (internal/modules/cjs/loader.js:961:19) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/nix/store/5pvg3ncxdr0iqs8qm8j2163khsrl43y5-vimplugin-markdown-preview-nvim-2021-03-10/share/vim-plugins/markdown-preview-nvim/app/lib/app/index.js',
+    '/nix/store/5pvg3ncxdr0iqs8qm8j2163khsrl43y5-vimplugin-markdown-preview-nvim-2021-03-10/share/vim-plugins/markdown-preview-nvim/app/index.js'
+  ]
+}
 ```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+building my system with 8d8a28b47b7c41aeb4ad01a2bd8b7d26986c3512
 
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '${_IMPORT_PREFIX}/lib/libclang-cpp.' doesn't match anything in file '/nix/store/9367iikl6dxzh4204nhd81cfrwwx9ryx-clang-12.0.1/lib/cmake/clang/ClangTargets-release.cmake'
-Near pkgs/development/compilers/llvm/12/clang/default.nix:98:0:
-```
-   |
-98 |       description = "A C language family frontend for LLVM";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+@ing @SuperSandro2000 since you're the last person to touch `generated.nix` and I don't know who specifically to @.
 
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern ' ${CMAKE_SOURCE_DIR}/../clang-tools-extra' doesn't match anything in file '/build/clang/tools/extra/clangd/quality/CompletionModel.cmake'
-Near pkgs/development/compilers/llvm/12/clang/default.nix:98:0:
-```
-   |
-98 |       description = "A C language family frontend for LLVM";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '${_IMPORT_PREFIX}/lib/libclang.' doesn't match anything in file '/nix/store/9367iikl6dxzh4204nhd81cfrwwx9ryx-clang-12.0.1/lib/cmake/clang/ClangTargets-release.cmake'
-Near pkgs/development/compilers/llvm/12/clang/default.nix:98:0:
-```
-   |
-98 |       description = "A C language family frontend for LLVM";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 137184` at 3ad9f79e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  15 packages skipped due to time constraints:
-
-- chromium
-- clang_12 (llvmPackages_12.clang ,llvmPackages_12.libstdcxxClang)
-- lldb_12 (llvmPackages_12.lldb)
-- llvmPackages_12.clang-manpages
-- llvmPackages_12.clangNoCompilerRt
-- llvmPackages_12.clangNoCompilerRtWithLibc
-- llvmPackages_12.clangNoLibc
-- llvmPackages_12.clangNoLibcxx
-- llvmPackages_12.clangUseLLVM
-- llvmPackages_12.libcxxClang
-- ...
-
-  1 package built successfully:
-
-- llvmPackages_12.libclang (llvmPackages_12.clang-unwrapped)
-
-  6 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/compilers/llvm/12/clang/default.nix:47:7:
-```
-   |
-47 |       ./purity.patch
-   |       ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/compilers/llvm/12/clang/default.nix:118:5:
-```
-    |
-118 |     installPhase = ''
-    |     ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '${_IMPORT_PREFIX}/lib/libclang.' doesn't match anything in file '/nix/store/z72n6ca8sv4ahrxvmprf8q1s7rhqf22k-clang-12.0.1/lib/cmake/clang/ClangTargets-release.cmake'
-Near pkgs/development/compilers/llvm/12/clang/default.nix:98:0:
-```
-   |
-98 |       description = "A C language family frontend for LLVM";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '${_IMPORT_PREFIX}/lib/libclang-cpp.' doesn't match anything in file '/nix/store/z72n6ca8sv4ahrxvmprf8q1s7rhqf22k-clang-12.0.1/lib/cmake/clang/ClangTargets-release.cmake'
-Near pkgs/development/compilers/llvm/12/clang/default.nix:98:0:
-```
-   |
-98 |       description = "A C language family frontend for LLVM";
-   | ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/development/compilers/llvm/12/clang/default.nix:114:5:
-```
-    |
-114 |     buildPhase = ''
-    |     ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern ' ${CMAKE_SOURCE_DIR}/../clang-tools-extra' doesn't match anything in file '/build/clang/tools/extra/clangd/quality/CompletionModel.cmake'
-Near pkgs/development/compilers/llvm/12/clang/default.nix:98:0:
-```
-   |
-98 |       description = "A C language family frontend for LLVM";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137239
