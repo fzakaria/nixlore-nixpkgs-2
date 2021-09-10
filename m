@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libqmi: 1.28.8 -> 1.30.2, modemmanager: 1.16.10 -> 1.18.2
-Date: Fri, 10 Sep 2021 00:03:37 +0000
-Message-ID: <137233.c916521329@nixpkgs.nixlore.dev>
-In-Reply-To: <137233@nixpkgs.nixlore.dev>
-References: <137233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python39Packages.python-swiftclient: 3.11.0 -> 3.12.0, convert to python packages
+Date: Fri, 10 Sep 2021 00:14:10 +0000
+Message-ID: <137225.merged.1631232850@nixpkgs.nixlore.dev>
+In-Reply-To: <137225@nixpkgs.nixlore.dev>
+References: <137225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137233#issuecomment-916521329
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137225
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we still need `--filter-policy` in `nixos/modules/services/networking/networkmanager.nix`?
+Merged into master as d42b3dbc05d0e7657b6e923b4520143f81529922.
