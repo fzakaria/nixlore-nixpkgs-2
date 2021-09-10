@@ -1,23 +1,19 @@
-From: "x3rAx" <x3rAx@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-router: init at 0.6.2
-Date: Fri, 10 Sep 2021 11:30:48 +0000
-Message-ID: <137133.rc706107299@nixpkgs.nixlore.dev>
-In-Reply-To: <137133.patch.f6211582a16c@nixpkgs.nixlore.dev>
-References: <137133@nixpkgs.nixlore.dev> <137133.patch.f6211582a16c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.05] Firefox: 78.13.0esr -> 78.14.0er; 91.0.1esr -> 91.1.0esr; 91.0.2 -> 92.0
+Date: Fri, 10 Sep 2021 11:32:42 +0000
+Message-ID: <137236.r751315199@nixpkgs.nixlore.dev>
+In-Reply-To: <137236@nixpkgs.nixlore.dev>
+References: <137236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137133#discussion_r706107299
-X-GitHub-Login: x3rAx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137236#pullrequestreview-751315199
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -893,6 +893,9 @@ with pkgs;
->  
->    gobgp = callPackage ../tools/networking/gobgp { };
->  
-> +  linux-router = callPackage ../tools/networking/linux-router { };
-> +  linux-router-no-wifi = callPackage ../tools/networking/linux-router { useWifiDependencies = false; };
+Approved.
 
-@markuskowa Would it be better to use `linux-router-no-wifi = linux-router.override { useWifiDependencies = false; };` here? (I have just seen the `override` usage with another package)
+Still builds. NixOS tests still pass. Diff LGTM.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
