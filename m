@@ -1,92 +1,49 @@
-From: "Etienne Wodey" <airwoodix@posteo.me>
+From: "dcbaker" <dcbaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.wavedrom: init at 2.0.3.post2
-Date: Fri, 10 Sep 2021 19:52:15 +0000
-Message-ID: <137313.patch.b0555f018760@nixpkgs.nixlore.dev>
-In-Reply-To: <137313@nixpkgs.nixlore.dev>
-References: <137313@nixpkgs.nixlore.dev>
+Subject: vscode-extensions.ms-python from unstable cannot be built due to too new lttng-ust
+Date: Fri, 10 Sep 2021 19:58:45 +0000
+Message-ID: <137314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137313/commits/b0555f0187607a34fa9a2516b75159efb6acc298
-X-GitHub-Login: airwoodix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137314
+X-GitHub-Login: dcbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/wavedrom/default.nix       | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/wavedrom/default.nix
+### Describe the bug
+vscode-extensions.ms-python fails to build from unstable, as it requires liblttng-ust.so.0, but the latest version of the lttng-ust derivation (2.13.0) provides only liblttng-ust.so.1, and patchelf fails to to fix up the binaries from the vscode extension.
 
-diff --git a/pkgs/development/python-modules/wavedrom/default.nix b/pkgs/development/python-modules/wavedrom/default.nix
-new file mode 100644
-index 000000000000..906829363108
---- /dev/null
-+++ b/pkgs/development/python-modules/wavedrom/default.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, attrdict
-+, cairosvg
-+, pillow
-+, pytestCheckHook
-+, setuptools-scm
-+, six
-+, svgwrite
-+, xmldiff
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "wavedrom";
-+  version = "2.0.3.post2";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "239b3435ff116b09007d5517eed755fc8591891b7271a1cd40db9e400c02448d";
-+  };
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    attrdict
-+    svgwrite
-+    six
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    xmldiff
-+    pillow
-+    cairosvg
-+  ];
-+
-+  disabledTests = [
-+    "test_upstream"  # requires to clone a full git repository
-+  ];
-+
-+  pythonImportsCheck = [ "wavedrom" ];
-+
-+  meta = {
-+    description = "WaveDrom compatible Python command line";
-+    homepage = "https://github.com/wallento/wavedrompy";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ airwoodix ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 22d654a489fe..dcb0b26a8073 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9347,6 +9347,8 @@ in {
- 
-   waterfurnace = callPackage ../development/python-modules/waterfurnace { };
- 
-+  wavedrom = callPackage ../development/python-modules/wavedrom { };
-+
-   WazeRouteCalculator = callPackage ../development/python-modules/WazeRouteCalculator { };
- 
-   wcmatch = callPackage ../development/python-modules/wcmatch { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. attempt to build vscode-extensions.ms-python from unstable
+
+### Expected behavior
+Package builds
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@jraygauthier
+@bjornfor 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.1, NixOS, 21.05.3001.12eb1d16ae3 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-unstable-21.11pre313614.09cd65b33c5, home-manager-21.05, nixos-21.05.3001.12eb1d16ae3, nixos-hardware"`
+ - channels(dylan): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137314
