@@ -1,39 +1,35 @@
-From: "CameronNemo" <CameronNemo@users.noreply.github.com>
+From: "Cameron Nemo" <cnemo@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] loksh: init at 6.9
-Date: Fri, 10 Sep 2021 20:56:18 +0000
-Message-ID: <137319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add cameronnemo
+Date: Fri, 10 Sep 2021 20:56:19 +0000
+Message-ID: <137319.patch.7b7342d6484f@nixpkgs.nixlore.dev>
+In-Reply-To: <137319@nixpkgs.nixlore.dev>
+References: <137319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137319/commits/7b7342d6484f3d88b150b96a8b4e191e2ae01ee4
 X-GitHub-Login: CameronNemo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- maintainers: add cameronnemo
-- loksh: init at 6.9
-
-###### Motivation for this change
-
-loksh has some nice extra features that oksh does not.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137319
-base-commit: 790559422e7740c5539111b1431557c10a373908
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 43968e4d80d8..550a28b4eada 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1671,6 +1671,12 @@
+     githubId = 7435854;
+     name = "Victor Calvert";
+   };
++  cameronnemo = {
++    email = "cnemo@tutanota.com";
++    github = "cameronnemo";
++    githubId = 3212452;
++    name = "Cameron Nemo";
++  };
+   campadrenalin = {
+     email = "campadrenalin@gmail.com";
+     github = "campadrenalin";
