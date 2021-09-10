@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bitonic" <bitonic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] senv: 0.5.0 -> 0.7.0
-Date: Fri, 10 Sep 2021 17:28:01 +0000
-Message-ID: <135282.merged.1631294881@nixpkgs.nixlore.dev>
-In-Reply-To: <135282@nixpkgs.nixlore.dev>
-References: <135282@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica stuck on initialization
+Date: Fri, 10 Sep 2021 20:34:10 +0000
+Message-ID: <135068.c917194623@nixpkgs.nixlore.dev>
+In-Reply-To: <135068@nixpkgs.nixlore.dev>
+References: <135068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135282
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135068#issuecomment-917194623
+X-GitHub-Login: bitonic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18d57944aa2a0a980820b2c96e4452b21fa6bfe2.
+I kept running into issues and noticed that the `java` bundled binary wasn't being patched correctly. I tried to use the auto patch elf hook, but it was incredibly slow and I needed to tweak it a bit. So I ended up redoing it in Python. Here's the gist: https://gist.github.com/bitonic/75db0139605839706b346ca7f43ef308 . Now things work smoothly for me, although I haven't checked the activation phase.
+
+Some libraries are still missing but they don't seem to impede working with Mathematica.
+
+CC  @herberteuler
