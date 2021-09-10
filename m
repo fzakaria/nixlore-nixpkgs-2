@@ -1,25 +1,48 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: patch path of pkill binary
-Date: Fri, 10 Sep 2021 12:29:21 +0000
-Message-ID: <137264.c916868117@nixpkgs.nixlore.dev>
-In-Reply-To: <137264@nixpkgs.nixlore.dev>
-References: <137264@nixpkgs.nixlore.dev>
+Subject: Cannot see the documentation in Evince
+Date: Fri, 10 Sep 2021 12:30:17 +0000
+Message-ID: <137269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137264#issuecomment-916868117
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137269
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+### Describe the bug
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-137264-to-release-21.05 origin/release-21.05
-cd .worktree/backport-137264-to-release-21.05
-git checkout -b backport-137264-to-release-21.05
-ancref=$(git merge-base 653038c38dee95539f74480e955a2c95000be732 36304fc89dffe99fc1e05e2b9865fbf562d43650)
-git cherry-pick -x $ancref..36304fc89dffe99fc1e05e2b9865fbf562d43650
+When evince is installed (via nix-env for example, or in systemPackages) trying to open the Help is a no-op
+
+### Additional context
+Found this when working on https://github.com/NixOS/nixpkgs/issues/60361
+
+### Notify maintainers
+
+@hedning @jtojnar @maxeaubrey @dasj19 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.60, NixOS, 21.05.2734.74d017edb67 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.2734.74d017edb67"`
+ - channels(zarel): `"nixpkgs-21.11pre306804.bd807ed5dec"`
+ - nixpkgs: `/home/zarel/.nix-defexpr/channels/nixpkgs`
+
 ```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137269
