@@ -1,44 +1,27 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vimPlugins.markdown-preview-nvim not working
-Date: Fri, 10 Sep 2021 00:27:26 +0000
-Message-ID: <137239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysma: 0.6.5 -> 0.6.6
+Date: Fri, 10 Sep 2021 00:36:23 +0000
+Message-ID: <137190.c916538223@nixpkgs.nixlore.dev>
+In-Reply-To: <137190@nixpkgs.nixlore.dev>
+References: <137190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137239
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137190#issuecomment-916538223
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running `:MarkdownPreview` I get the following error (silently, I have to run `:mes` to see it)
-```
-internal/modules/cjs/loader.js:892
-  throw err;
-  ^
-Error: Cannot find module 'tslib'
-Require stack:
-- /nix/store/5pvg3ncxdr0iqs8qm8j2163khsrl43y5-vimplugin-markdown-preview-nvim-2021-03-10/share/vim-plugins/markdown-preview-nvim/app/lib/app/index.js
-- /nix/store/5pvg3ncxdr0iqs8qm8j2163khsrl43y5-vimplugin-markdown-preview-nvim-2021-03-10/share/vim-plugins/markdown-preview-nvim/app/index.js
-    at Function.Module._resolveFilename (internal/modules/cjs/loader.js:889:15)
-    at Function.Module._load (internal/modules/cjs/loader.js:745:27)
-    at Module.require (internal/modules/cjs/loader.js:961:19)
-    at require (internal/modules/cjs/helpers.js:92:18)
-    at Object.<anonymous> (/nix/store/5pvg3ncxdr0iqs8qm8j2163khsrl43y5-vimplugin-markdown-preview-nvim-2021-03-10/share/vim-plugins/markdown-preview-nvim/app/lib/app/index.js:3:17)
-    at Module._compile (internal/modules/cjs/loader.js:1072:14)
-    at Object.Module._extensions..js (internal/modules/cjs/loader.js:1101:10)
-    at Module.load (internal/modules/cjs/loader.js:937:32)
-    at Function.Module._load (internal/modules/cjs/loader.js:778:12)
-    at Module.require (internal/modules/cjs/loader.js:961:19) {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: [
-    '/nix/store/5pvg3ncxdr0iqs8qm8j2163khsrl43y5-vimplugin-markdown-preview-nvim-2021-03-10/share/vim-plugins/markdown-preview-nvim/app/lib/app/index.js',
-    '/nix/store/5pvg3ncxdr0iqs8qm8j2163khsrl43y5-vimplugin-markdown-preview-nvim-2021-03-10/share/vim-plugins/markdown-preview-nvim/app/index.js'
-  ]
-}
-```
-building my system with 8d8a28b47b7c41aeb4ad01a2bd8b7d26986c3512
+Result of `nixpkgs-review pr 137190` at f56975ac run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@ing @SuperSandro2000 since you're the last person to touch `generated.nix` and I don't know who specifically to @.
+  1 package failed to build:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137239
+- home-assistant <https://gist.github.com/6b6ddef31c7ed9c069a33e36d4bfe693>
+
+  2 packages built successfully:
+
+- python38Packages.pysma
+- python39Packages.pysma
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
