@@ -1,15 +1,37 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl_2_1_8: init at 2.1.8
-Date: Fri, 10 Sep 2021 12:43:23 +0000
-Message-ID: <137110.c916875834@nixpkgs.nixlore.dev>
-In-Reply-To: <137110@nixpkgs.nixlore.dev>
-References: <137110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiohttp-swagger: 1.0.5 -> 1.0.15
+Date: Fri, 10 Sep 2021 12:48:23 +0000
+Message-ID: <137271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137110#issuecomment-916875834
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137271
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, let's get this now and play with versions on next Quicklisp bump when rechecking `lispPackages` would be needed anyway…
+###### Motivation for this change
+Update to latest upstream release 1.0.15
+
+Change log: https://github.com/cr0hn/aiohttp-swagger/blob/master/CHANGELOG
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137271
+base-commit: b72ad04a8a324697d3fb92e19cd840379a902813
