@@ -1,36 +1,138 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octavePackages: add documentation
-Date: Fri, 10 Sep 2021 02:35:37 +0000
-Message-ID: <137243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octavePackages: add documentation
+Date: Fri, 10 Sep 2021 02:35:38 +0000
+Message-ID: <137243.patch.a75b1fa5a9df@nixpkgs.nixlore.dev>
+In-Reply-To: <137243@nixpkgs.nixlore.dev>
+References: <137243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137243/commits/a75b1fa5a9df17fe30ad986aef53010400a1888c
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Should finish off Issue #65398
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137243
-base-commit: 80ab542af868455cda81718e134d726dc8348e76
+ doc/languages-frameworks/index.xml         |   1 +
+ doc/languages-frameworks/octave.section.md | 100 +++++++++++++++++++++
+ 2 files changed, 101 insertions(+)
+ create mode 100644 doc/languages-frameworks/octave.section.md
+
+diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
+index 49cdf94a44ab..29a1e089692f 100644
+--- a/doc/languages-frameworks/index.xml
++++ b/doc/languages-frameworks/index.xml
+@@ -24,6 +24,7 @@
+  <xi:include href="lua.section.xml" />
+  <xi:include href="maven.section.xml" />
+  <xi:include href="ocaml.section.xml" />
++ <xi:include href="octave.section.xml" />
+  <xi:include href="perl.section.xml" />
+  <xi:include href="php.section.xml" />
+  <xi:include href="python.section.xml" />
+diff --git a/doc/languages-frameworks/octave.section.md b/doc/languages-frameworks/octave.section.md
+new file mode 100644
+index 000000000000..ff872f4a7558
+--- /dev/null
++++ b/doc/languages-frameworks/octave.section.md
+@@ -0,0 +1,100 @@
++# Octave {#sec-octave}
++
++## Introduction {#ssec-octave-introduction}
++
++Octave is a modular scientific programming language and environment.
++A majority of the packages supported by Octave from their [website](https://octave.sourceforge.io/packages.php) are packaged in nixpkgs.
++
++## Structure {#ssec-octave-structure}
++
++All Octave add-on packages are available in two ways:
++1. Under the top-level `Octave` attribute, `octave.pkgs`.
++2. As a top-level attribute, `octavePackages`.
++
++## Packaging Octave Packages {#ssec-octave-packaging}
++
++Nixpkgs provides a function `buildOctavePackage`, a generic package builder function for any Octave package that complies with the Octave's current packaging format.
++
++All Octave packages are defined in [pkgs/top-level/octave-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/octave-packages.nix) rather than `pkgs/all-packages.nix`.
++Each package is defined in their own file in the [pkgs/development/octave-modules](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/octave-modules) directory.
++Octave packages are made available through `all-packages.nix` through both the attribute `octavePackages` and `octave.pkgs`.
++You can test building an Octave package as follows:
++
++```ShellSession
++$ nix-build -A octavePackages.symbolic
++```
++
++When building Octave packages with `nix-build`, the `buildOctavePackage` function adds `octave-octaveVersion` to; the start of the package's name attribute.
++
++This can be required when installing the package using `nix-env`:
++
++```ShellSession
++$ nix-env -i octave-6.2.0-symbolic
++```
++
++Although, you can also install it using the attribute name:
++
++```ShellSession
++$ nix-env -i -A octavePackages.symbolic
++```
++
++You can build Octave with packages by using the `withPackages` passed-through function.
++
++```ShellSession
++$ nix-shell -p 'octave.withPackages (ps: with ps; [ symbolic ])'
++```
++
++This will also work in a `shell.nix` file.
++
++```nix
++{ pkgs ? import <nixpkgs> { }}:
++
++pkgs.mkShell {
++  nativeBuildInputs = with pkgs; [
++    (octave.withPackages (opkgs: with opkgs; [ symbolic ]))
++  ];
++}
++```
++
++### `buildOctavePackage` Steps {#sssec-buildOctavePackage-steps}
++
++The `buildOctavePackage` does several things to make sure things work properly.
++
++1. Sets the environment variable `OCTAVE_HISTFILE` to `/dev/null` during package compilation so that the commands run through the Octave interpreter directly are not logged.
++2. Skips the configuration step, because the packages are stored as gzipped tarballs, which Octave itself handles directly.
++3. Change the hierarchy of the tarball so that only a single directory is at the top-most level of the tarball.
++4. Use Octave itself to run the `pkg build` command, which unzips the tarball, extracts the necessary files written in Octave, and compiles any code written in C++ or Fortran, and places the fully compiled artifact in `$out`.
++
++`buildOctavePackage` is built on top of `stdenv` in a standard way, allowing most things to be customized.
++
++### Handling Dependencies {#sssec-octave-handling-dependencies}
++
++In Octave packages, there are four sets of dependencies that can be specified:
++
++`nativeBuildInputs`
++: Just like other packages, `nativeBuildInputs` is intended for architecture-dependent build-time-only dependencies.
++
++`buildInputs`
++: Like other packages, `buildInputs` is intended for architecture-independent build-time-only dependencies.
++
++`propagatedBuildInputs`
++: Similar to other packages, `propagatedBuildInputs` is intended for packages that are required for both building and running of the package.
++See [Symbolic](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/octave-modules/symbolic/default.nix) for how this works and why it is needed.
++
++`requiredOctavePackages`
++: This is a special dependency that ensures the specified Octave packages are dependent on others, and are made available simultaneously when loading them in Octave.
++
++### Installing Octave Packages {#sssec-installing-octave-packages}
++
++By default, the `buildOctavePackage` function does _not_ install the requested package into Octave for use.
++The function will only build the requested package.
++This is due to Octave maintaining an text-based database about which packages are installed where.
++To this end, when all the requested packages have been built, the Octave package and all its add-on packages are put together into an environment, similar to Python.
++
++1. First, all the Octave binaries are wrapped with the environment variable `OCTAVE_SITE_INITFILE` set to a file in `$out`, which is required for Octave to be able to find the non-standard package database location.
++2. Because of the way `buildEnv` works, all tarballs that are present (which should be all Octave packages to install) should be removed.
++3. The path down to the default install location of Octave packages is recreated so that Nix-operated Octave can install the packages.
++4. Install the packages into the `$out` environment while writing package entries to the database file.
++This database file is unique for each different (according to Nix) environment invocation.
++5. Rewrite the Octave-wide startup file to read from the list of packages installed in that particular environment.
++6. Wrap any programs that are required by the Octave packages so that they work with all the paths defined within the environment.
