@@ -1,31 +1,31 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.backports-entry-points-selectable: use backports namespace
-Date: Fri, 10 Sep 2021 16:07:58 +0000
-Message-ID: <137294.patch.02633095e3c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.backports-functools-lru-cache: use backports namespace
+Date: Fri, 10 Sep 2021 16:07:59 +0000
+Message-ID: <137294.patch.b38002202580@nixpkgs.nixlore.dev>
 In-Reply-To: <137294@nixpkgs.nixlore.dev>
 References: <137294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137294/commits/02633095e3c292cedf8ea35a3e55cbd2cbd4cb37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137294/commits/b3800220258053131be289f6225d2bb8561a7f9d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../backports-entry-points-selectable/default.nix               | 2 ++
+ .../python-modules/backports_functools_lru_cache/default.nix    | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
-index 2c1fa41f469b..abf6774ddef2 100644
---- a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
-+++ b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
-@@ -21,6 +21,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "backports.entry_points_selectable" ];
+diff --git a/pkgs/development/python-modules/backports_functools_lru_cache/default.nix b/pkgs/development/python-modules/backports_functools_lru_cache/default.nix
+index cb5665363f9c..21920c32b4d2 100644
+--- a/pkgs/development/python-modules/backports_functools_lru_cache/default.nix
++++ b/pkgs/development/python-modules/backports_functools_lru_cache/default.nix
+@@ -30,6 +30,8 @@ buildPythonPackage rec {
+   # Test fail on Python 2
+   doCheck = isPy3k;
  
 +  pythonNamespaces = [ "backports" ];
 +
-   meta = with lib; {
-     description = "Compatibility shim providing selectable entry points for older implementations";
-     homepage = "https://github.com/jaraco/backports.entry_points_selectable";
+   meta = {
+     description = "Backport of functools.lru_cache";
+     homepage = "https://github.com/jaraco/backports.functools_lru_cache";
