@@ -1,63 +1,38 @@
 From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.skytemple-files: 1.2.4 -> 1.3.0
-Date: Fri, 10 Sep 2021 19:31:11 +0000
-Message-ID: <137310.patch.09d99a9f4951@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.skytemple-ssb-debugger: 1.2.5 -> 1.3.0
+Date: Fri, 10 Sep 2021 19:31:12 +0000
+Message-ID: <137310.patch.97456cb46ad0@nixpkgs.nixlore.dev>
 In-Reply-To: <137310@nixpkgs.nixlore.dev>
 References: <137310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137310/commits/09d99a9f49519b4a61a921006a4b7b1d875dd610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137310/commits/97456cb46ad0cffec86e1b59c75984929df5dc68
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../skytemple-files/default.nix               | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ .../python-modules/skytemple-ssb-debugger/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skytemple-files/default.nix b/pkgs/development/python-modules/skytemple-files/default.nix
-index 90fae07c475d..d1ea00b7f3e5 100644
---- a/pkgs/development/python-modules/skytemple-files/default.nix
-+++ b/pkgs/development/python-modules/skytemple-files/default.nix
-@@ -1,26 +1,19 @@
--{ lib, buildPythonPackage, fetchFromGitHub, appdirs, explorerscript, ndspy, pillow, setuptools, skytemple-rust, tilequant, armips, fetchpatch }:
-+{ lib, buildPythonPackage, fetchFromGitHub, appdirs, dungeon-eos, explorerscript
-+, ndspy, pillow, setuptools, skytemple-rust, tilequant, armips
-+}:
+diff --git a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
+index 745e2775985d..bb91bad3ff1d 100644
+--- a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
++++ b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
+@@ -5,13 +5,13 @@
  
  buildPythonPackage rec {
-   pname = "skytemple-files";
--  version = "1.2.4";
+   pname = "skytemple-ssb-debugger";
+-  version = "1.2.5";
 +  version = "1.3.0";
  
    src = fetchFromGitHub {
      owner = "SkyTemple";
      repo = pname;
      rev = version;
--    sha256 = "1i3045bqg9h7kcx83nlrm1pmikfpi817n0gb8da29m3mqzk7lwws";
-+    sha256 = "1gpmgdas7x1zmszs9hlxjb6nk683901cy1kc0gyhz0rzdn5jg3lb";
-     fetchSubmodules = true;
+-    sha256 = "0jkx75z8j03jfr9kzd40ip0fy24sfc7f2x430mf48xin272mc87q";
++    sha256 = "12v0071125m8xjcp2hxm9qvs0qw4hdhkx8r3gbl0plm22vl3fk0d";
    };
  
--  patches = [
--    # fix patching https://github.com/SkyTemple/skytemple-files/pull/128
--    # merged, remove for next update
--    (fetchpatch {
--      url = "http://github.com/SkyTemple/skytemple-files/commit/71dd71e6abb7435405e30225e8a37592b990d692.patch";
--      sha256 = "sha256-CSBaT+LVP9J0C1FlUCduTJroq9z2EAJG6lruvlHlQLI=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace skytemple_files/patch/arm_patcher.py \
-       --replace "exec_name = os.getenv('SKYTEMPLE_ARMIPS_EXEC', f'{prefix}armips')" "exec_name = \"${armips}/bin/armips\""
-@@ -28,7 +21,7 @@ buildPythonPackage rec {
- 
-   buildInputs = [ armips ];
- 
--  propagatedBuildInputs = [ appdirs explorerscript ndspy pillow setuptools skytemple-rust tilequant ];
-+  propagatedBuildInputs = [ appdirs dungeon-eos explorerscript ndspy pillow setuptools skytemple-rust tilequant ];
- 
-   doCheck = false; # requires Pokémon Mystery Dungeon ROM
-   pythonImportsCheck = [ "skytemple_files" ];
+   buildInputs = [ gobject-introspection gtk3 gtksourceview3 ];
