@@ -1,58 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] vimPlugins.neorg: fix owner
-Date: Fri, 10 Sep 2021 16:33:45 +0000
-Message-ID: <137297.patch.4ad1d0ea31e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] sbcl_2_1_8: init at 2.1.8
+Date: Fri, 10 Sep 2021 16:33:46 +0000
+Message-ID: <137297.patch.05020744fbe4@nixpkgs.nixlore.dev>
 In-Reply-To: <137297@nixpkgs.nixlore.dev>
 References: <137297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/4ad1d0ea31e0cbb4eebac7e00571247dedb3c562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/05020744fbe44b7984c596190808c5a41280ba28
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 4 ++--
- pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/sbcl/2.1.8.nix | 4 ++++
+ pkgs/top-level/all-packages.nix           | 1 +
+ 2 files changed, 5 insertions(+)
+ create mode 100644 pkgs/development/compilers/sbcl/2.1.8.nix
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 8593e6440a84..fbdaefbaaeb1 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3482,12 +3482,12 @@ final: prev:
-     pname = "neorg";
-     version = "2021-08-26";
-     src = fetchFromGitHub {
--      owner = "vhyrro";
-+      owner = "nvim-neorg";
-       repo = "neorg";
-       rev = "45ded3cbd52da312b71bffd8b8a6b9bed1367500";
-       sha256 = "1792j7h2an4kfc9jp6p8fa7mwri7295rb30siar35c0diapzai32";
-     };
--    meta.homepage = "https://github.com/vhyrro/neorg/";
-+    meta.homepage = "https://github.com/nvim-neorg/neorg/";
-   };
+diff --git a/pkgs/development/compilers/sbcl/2.1.8.nix b/pkgs/development/compilers/sbcl/2.1.8.nix
+new file mode 100644
+index 000000000000..3c450f1ba196
+--- /dev/null
++++ b/pkgs/development/compilers/sbcl/2.1.8.nix
+@@ -0,0 +1,4 @@
++import ./common.nix {
++  version = "2.1.8";
++  sha256 = "0ijmw8adyf6fgaq4ixdj9v5lfg3cs9wyxhb96wxhfld0rjpppsm3";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 618ec5cdddae..a8fd2ed3b936 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12372,6 +12372,7 @@ with pkgs;
+   sbcl_2_0_9 = callPackage ../development/compilers/sbcl/2.0.9.nix {};
+   sbcl_2_1_1 = callPackage ../development/compilers/sbcl/2.1.1.nix {};
+   sbcl_2_1_2 = callPackage ../development/compilers/sbcl/2.1.2.nix {};
++  sbcl_2_1_8 = callPackage ../development/compilers/sbcl/2.1.8.nix {};
+   sbcl = sbcl_2_1_2;
  
-   neoscroll-nvim = buildVimPluginFrom2Nix {
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 3bc923211db7..a0dd79ce65ee 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -510,6 +510,7 @@ nvim-lua/lsp-status.nvim
- nvim-lua/lsp_extensions.nvim
- nvim-lua/plenary.nvim
- nvim-lua/popup.nvim
-+nvim-neorg/neorg@main
- nvim-telescope/telescope-dap.nvim
- nvim-telescope/telescope-frecency.nvim
- nvim-telescope/telescope-fzf-native.nvim@main
-@@ -788,7 +789,6 @@ urbit/hoon.vim
- Valloric/MatchTagAlways
- Valodim/deoplete-notmuch
- vhda/verilog_systemverilog.vim
--vhyrro/neorg@main
- vigoux/LanguageTool.nvim
- vim-airline/vim-airline
- vim-airline/vim-airline-themes
+   roswell = callPackage ../development/tools/roswell/default.nix { };
