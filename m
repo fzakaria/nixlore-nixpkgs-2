@@ -1,20 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/clickhouse: add package option
-Date: Fri, 10 Sep 2021 01:14:54 +0000
-Message-ID: <137176.c916556341@nixpkgs.nixlore.dev>
-In-Reply-To: <137176@nixpkgs.nixlore.dev>
-References: <137176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioesphomeapi: 8.0.0 -> 9.0.0
+Date: Fri, 10 Sep 2021 01:17:30 +0000
+Message-ID: <137206.c916557225@nixpkgs.nixlore.dev>
+In-Reply-To: <137206@nixpkgs.nixlore.dev>
+References: <137206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137176#issuecomment-916556341
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137206#issuecomment-916557225
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once you've made the change do you know how to test it on your machine (server or laptop) ?
-if you are using flakes, you can change the input.url of the nixpkgs flake.
-if you are using channels, you can probably change the channel to point to this PR.
+Result of `nixpkgs-review pr 137206` at 162b7df8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Let me know if anything doesn't make sense.
-Thank you for your contribution!
+  1 package failed to build:
+
+- home-assistant <https://gist.github.com/6184a2382205b8fe1e043b9c25fd8e32>
+
+  2 packages built successfully:
+
+- python38Packages.aioesphomeapi
+- python39Packages.aioesphomeapi
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
