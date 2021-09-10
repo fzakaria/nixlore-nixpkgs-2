@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.rq: 1.9.0 -> 1.10
-Date: Fri, 10 Sep 2021 17:04:47 +0000
-Message-ID: <137270.merged.1631293487@nixpkgs.nixlore.dev>
-In-Reply-To: <137270@nixpkgs.nixlore.dev>
-References: <137270@nixpkgs.nixlore.dev>
+Subject: Packaging request: UnReal World
+Date: Fri, 10 Sep 2021 17:05:01 +0000
+Message-ID: <137300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137270
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137300
+X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54ebfe5fcceae76709dc0de3fe57974d79029324.
+**Project description**
+UnReal World is a roguelike game.
+It has available .deb, .rpm, .pkg and a release build for download.
+
+**Metadata**
+
+* homepage URL: http://www.unrealworld.fi/
+* source URL: http://www.unrealworld.fi/urw_linuxmirror.html
+* license: not sure, probably unfree
+* platforms: linux and (maybe) darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137300
