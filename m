@@ -1,32 +1,36 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ppx=5Fjs=5Fstyle:_0.14.0_=E2=86=92_0.?= =?utf-8?q?14.1?=
-Date: Fri, 10 Sep 2021 04:54:15 +0000
-Message-ID: <137250.patch.b6e350d901cd@nixpkgs.nixlore.dev>
-In-Reply-To: <137250@nixpkgs.nixlore.dev>
-References: <137250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqls: init at 0.2.19
+Date: Fri, 10 Sep 2021 05:05:34 +0000
+Message-ID: <137251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137250/commits/b6e350d901cd57fe18675bf6012fe1ce67d3eb5b
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137251
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/janestreet/0.14.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.14.nix b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-index 23f2cb5cd651..8f7262b47760 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.14.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-@@ -514,7 +514,8 @@ with self;
- 
-   ppx_js_style = janePackage {
-     pname = "ppx_js_style";
--    hash = "1ahk4mv63s9cw8ji62598ggw6b3lqpaljqa2ya7w91lify3lb76q";
-+    version = "0.14.1";
-+    hash = "16ax6ww9h36xyn9acbm8zxv0ajs344sm37lgj2zd2bvgsqv24kxj";
-     minimumOCamlVersion = "4.04.2";
-     meta.description = "Code style checker for Jane Street Packages";
-     propagatedBuildInputs = [ octavius ppxlib ];
+Add https://github.com/lighttiger2505/sqls
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137251
+base-commit: 55add811b7b0d087d02fc3caf70e8153336e93a4
