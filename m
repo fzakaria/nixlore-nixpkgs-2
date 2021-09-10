@@ -1,84 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3Packages.thriftpy2: init at 0.4.14
-Date: Fri, 10 Sep 2021 13:30:07 +0000
-Message-ID: <137276.patch.ef307af08ec1@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python3Packages.parquet: init at 1.3.1
+Date: Fri, 10 Sep 2021 13:30:08 +0000
+Message-ID: <137276.patch.ff34dbb4fa08@nixpkgs.nixlore.dev>
 In-Reply-To: <137276@nixpkgs.nixlore.dev>
 References: <137276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137276/commits/ef307af08ec1d13692dfefd7616bba878bb67301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137276/commits/ff34dbb4fa08488edc5c563f39bdb49e58b4e464
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/thriftpy2/default.nix      | 45 +++++++++++++++++++
+ .../python-modules/parquet/default.nix        | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/thriftpy2/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/parquet/default.nix
 
-diff --git a/pkgs/development/python-modules/thriftpy2/default.nix b/pkgs/development/python-modules/thriftpy2/default.nix
+diff --git a/pkgs/development/python-modules/parquet/default.nix b/pkgs/development/python-modules/parquet/default.nix
 new file mode 100644
-index 000000000000..0d5f5afe4a5c
+index 000000000000..ceaba917e832
 --- /dev/null
-+++ b/pkgs/development/python-modules/thriftpy2/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/parquet/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
-+, cython
 +, fetchFromGitHub
++, pytestCheckHook
++, python-snappy
 +, pythonOlder
-+, ply
-+, six
-+, tornado
++, thriftpy2
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "thriftpy2";
-+  version = "0.4.14";
-+
-+  disabled = pythonOlder "3.6";
++  pname = "parquet";
++  version = "1.3.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "Thriftpy";
-+    repo = pname;
++    owner = "jcrobak";
++    repo = "parquet-python";
 +    rev = "v${version}";
-+    sha256 = "17f57vsbym4c9yax128bhrwg2zjxcsgl3ja6422y8hyb38v5mdc3";
++    sha256 = "1ahvg4dz9fzi4vdm9jmslq3v3jahjj17fdcc5fljgcw6h9yxyl2r";
 +  };
 +
-+  nativeBuildInputs = [
-+    cython
-+  ];
-+
 +  propagatedBuildInputs = [
-+    ply
-+    six
-+    tornado
++    python-snappy
++    thriftpy2
 +  ];
 +
-+  # Not all needed files seems to be present
-+  doCheck = false;
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Fails with AttributeError
++    "test_bson"
++    "testFromExample"
++  ];
 +
 +  pythonImportsCheck = [ "thriftpy2" ];
 +
 +  meta = with lib; {
-+    description = "Python module for Apache Thrift";
-+    homepage = "https://github.com/Thriftpy/thriftpy2";
-+    license = licenses.mit;
++    description = "Python implementation of the parquet columnar file format";
++    homepage = "https://github.com/jcrobak/parquet-python";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c005de4611b..19352cde22dc 100644
+index 19352cde22dc..f3834b61c382 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8897,6 +8897,8 @@ in {
+@@ -5265,6 +5265,8 @@ in {
  
-   thrift = callPackage ../development/python-modules/thrift { };
+   parfive = callPackage ../development/python-modules/parfive { };
  
-+  thriftpy2 = callPackage ../development/python-modules/thriftpy2 { };
++  parquet = callPackage ../development/python-modules/parquet { };
 +
-   thumborPexif = callPackage ../development/python-modules/thumborpexif { };
+   parse = callPackage ../development/python-modules/parse { };
  
-   tkinter = let
+   parsedatetime = callPackage ../development/python-modules/parsedatetime { };
