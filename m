@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python38Packages.pulsectl: 21.5.18 -> 21.9.1
-Date: Fri, 10 Sep 2021 16:34:09 +0000
-Message-ID: <137297.patch.a2955cd3325c@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] nixos/top-level: Check activation script syntax
+Date: Fri, 10 Sep 2021 16:34:10 +0000
+Message-ID: <137297.patch.2bcd3dad866e@nixpkgs.nixlore.dev>
 In-Reply-To: <137297@nixpkgs.nixlore.dev>
 References: <137297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/a2955cd3325c6afa4317d354cc2ee46808e29755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/2bcd3dad866e70b0dc4943d3ff32ffcd487ec301
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pulsectl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/system/activation/top-level.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pulsectl/default.nix b/pkgs/development/python-modules/pulsectl/default.nix
-index 83dd2f5fae3c..72c2689d3833 100644
---- a/pkgs/development/python-modules/pulsectl/default.nix
-+++ b/pkgs/development/python-modules/pulsectl/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index 80835d9688f2..616e1422aa8c 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -61,6 +61,8 @@ let
+       substituteInPlace $out/dry-activate --subst-var out
+       chmod u+x $out/activate $out/dry-activate
+       unset activationScript dryActivationScript
++      ${pkgs.runtimeShell} -n $out/activate
++      ${pkgs.runtimeShell} -n $out/dry-activate
  
- buildPythonPackage rec {
-   pname = "pulsectl";
--  version = "21.5.18";
-+  version = "21.9.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0n448nkm2i4gnsq48vbj8sldmyx0b7c7rvzijg8h2pxdrmilbqql";
-+    sha256 = "8eef4dbfc97d984e63fd609a3f690d005173ec5342be88d10f67dd507affdf32";
-   };
- 
-   patches = [
+       cp ${config.system.build.bootStage2} $out/init
+       substituteInPlace $out/init --subst-var-by systemConfig $out
