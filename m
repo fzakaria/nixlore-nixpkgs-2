@@ -1,67 +1,40 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] htmlq: init at 0.2.0
-Date: Fri, 10 Sep 2021 16:32:58 +0000
-Message-ID: <137297.patch.29d262cf7faa@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python38Packages.elementpath: 2.3.0 -> 2.3.1
+Date: Fri, 10 Sep 2021 16:32:59 +0000
+Message-ID: <137297.patch.43a153c671dc@nixpkgs.nixlore.dev>
 In-Reply-To: <137297@nixpkgs.nixlore.dev>
 References: <137297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/29d262cf7faae3370f45ce2eaff8f7f92f1a35ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/43a153c671dc5f1917869bd194500a48c58f91e7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/htmlq/default.nix | 26 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  4 ++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/tools/htmlq/default.nix
+ pkgs/development/python-modules/elementpath/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/htmlq/default.nix b/pkgs/development/tools/htmlq/default.nix
-new file mode 100644
-index 000000000000..232b751c34b6
---- /dev/null
-+++ b/pkgs/development/tools/htmlq/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, Security }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "htmlq";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mgdm";
-+    repo = "htmlq";
-+    rev = "v${version}";
-+    sha256 = "sha256-Q2zjrHKFWowx2yB1cdGxPnNnc8yQJz65HaX0yIqbHks=";
-+  };
-+
-+  cargoSha256 = "sha256-pPtKPVSdEtEPmQPpNRJ4uyguDRAW0YvKgdUw5OAtbjA=";
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Like jq, but for HTML";
-+    homepage = "https://github.com/mgdm/htmlq";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ siraben ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 298fe3cee44f..92c1f7e32a76 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5973,6 +5973,10 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
+index ab09f0edf360..19bb37e448a4 100644
+--- a/pkgs/development/python-modules/elementpath/default.nix
++++ b/pkgs/development/python-modules/elementpath/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildPythonPackage, fetchFromGitHub, isPy27 }:
  
-   html-proofer = callPackage ../tools/misc/html-proofer { };
+ buildPythonPackage rec {
+-  version = "2.3.0";
++  version = "2.3.1";
+   pname = "elementpath";
+   disabled = isPy27; # uses incompatible class syntax
  
-+  htmlq = callPackage ../development/tools/htmlq {
-+    inherit (pkgs.darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   htpdate = callPackage ../tools/networking/htpdate { };
+@@ -9,7 +9,7 @@ buildPythonPackage rec {
+     owner = "sissaschool";
+     repo = "elementpath";
+     rev = "v${version}";
+-    sha256 = "1zghj0v1s03ahynx7sczag7iaam757ypwl1lm0ym6j37dnq8vnxk";
++    sha256 = "1imjilhmbw08469irlbr3am5zksbg327n7mznxfixrigq9d65qx6";
+   };
  
-   http-prompt = callPackage ../tools/networking/http-prompt { };
+   # avoid circular dependency with xmlschema which directly depends on this
