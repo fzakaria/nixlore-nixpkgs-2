@@ -1,17 +1,17 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cypress: EACCESS when running project in browser
-Date: Mon, 06 Sep 2021 05:48:52 +0000
-Message-ID: <122425.c913361248@nixpkgs.nixlore.dev>
-In-Reply-To: <122425@nixpkgs.nixlore.dev>
-References: <122425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/croc: harden ProtectProc
+Date: Fri, 10 Sep 2021 15:13:50 +0000
+Message-ID: <122460.c916981358@nixpkgs.nixlore.dev>
+In-Reply-To: <122460@nixpkgs.nixlore.dev>
+References: <122460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122425#issuecomment-913361248
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122460#issuecomment-916981358
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disclaimer: I am not using Cypress, but I just checked the issue.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-As a workaround `chmod u+w ~/.config/Cypress/cy/production/browsers/chrome-stable/interactive/CypressExtension` made the error go away. I am not sure though if Cypress' thing actually worked.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/400
