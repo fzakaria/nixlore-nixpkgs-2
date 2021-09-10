@@ -1,80 +1,36 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] emacsPackages.isearch-prop: cosmetic rewriting
-Date: Fri, 10 Sep 2021 04:14:00 +0000
-Message-ID: <137248.patch.4e6b7c3756b9@nixpkgs.nixlore.dev>
-In-Reply-To: <137248@nixpkgs.nixlore.dev>
-References: <137248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: 2.5.1 -> 2.5.2
+Date: Fri, 10 Sep 2021 04:15:18 +0000
+Message-ID: <137249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137248/commits/4e6b7c3756b920132b4038dadd0cbe18589841c5
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137249
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/isearch-prop/default.nix   | 22 ++++++++++++-------
- .../emacs/elisp-packages/manual-packages.nix  |  2 ++
- 2 files changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix b/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
-index 0db28255f70c..67a4c87b95d4 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
-@@ -1,17 +1,23 @@
--{ stdenv, fetchFromGitHub, emacs, lib }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, emacs
-+}:
- 
- stdenv.mkDerivation {
-   pname = "isearch-prop";
--  version = "2019-05-01";
-+  version = "0.0.0+unstable=2019-05-01";
- 
-   src = fetchFromGitHub {
-     owner = "emacsmirror";
-     repo = "isearch-prop";
-     rev = "4a2765f835dd115d472142da05215c4c748809f4";
--    sha256 = "sha256-A1Kt4nm7iRV9J5yaLupwiNL5g7ddZvQs79dggmqZ7Rk=";
-+    hash = "sha256-A1Kt4nm7iRV9J5yaLupwiNL5g7ddZvQs79dggmqZ7Rk=";
-   };
- 
--  buildInputs = [ emacs ];
-+  buildInputs = [
-+    emacs
-+  ];
- 
-   buildPhase = ''
-     runHook preBuild
-@@ -26,11 +32,11 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
--  meta = {
-+  meta = with lib; {
-+    homepage = "https://www.emacswiki.org/emacs/IsearchPlus";
-     description = "Search text- or overlay-property contexts";
--    homepage = "https://www.emacswiki.org/emacs/download/isearch-prop.el";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ leungbk ];
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ leungbk ];
-     platforms = emacs.meta.platforms;
-   };
- }
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 352b84f7bf7c..d792793d3643 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -274,6 +274,8 @@
- 
-   isearch-plus = callPackage ./isearch-plus { };
- 
-+  isearch-prop = callPackage ./isearch-prop { };
-+
-   jam-mode = callPackage ./jam-mode { };
- 
-   nano-theme = callPackage ./nano-theme { };
+###### Motivation for this change
+https://github.com/traefik/traefik/releases/tag/v2.5.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137249
+base-commit: 55add811b7b0d087d02fc3caf70e8153336e93a4
