@@ -1,21 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
-Date: Fri, 10 Sep 2021 13:05:40 +0000
-Message-ID: <114449.c916889267@nixpkgs.nixlore.dev>
-In-Reply-To: <114449@nixpkgs.nixlore.dev>
-References: <114449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyberpunk-neon: init at unstable-2021-02-02
+Date: Fri, 10 Sep 2021 17:00:54 +0000
+Message-ID: <114522.rc706336295@nixpkgs.nixlore.dev>
+In-Reply-To: <114522.patch.9b5127408a01@nixpkgs.nixlore.dev>
+References: <114522@nixpkgs.nixlore.dev> <114522.patch.9b5127408a01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#issuecomment-916889267
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114522#discussion_r706336295
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but then I found I couldn't extend gerbil with pop if pop was itself in gerbil (or at least it was trickier and uglier).
+> diff --git a/pkgs/data/themes/cyberpunk-neon/default.nix b/pkgs/data/themes/cyberpunk-neon/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    mkdir -p $out/share/konsole
+> +    cp terminal/konsole/cyberpunk-neon.colorscheme $out/share/konsole
+> +    mkdir -p $out/share/tilix/schemes
+> +    cp terminal/tilix/cyberpunk-neon.json $out/share/tilix/schemes
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Themes for KDE Plasma, GTK, Telegram, Tilix, Vim, Zim and more.";
 
-I still don't get it (and we don't have enough shepherd volunteers to reopen global-POP RFC so it makes sense to revisit the least-impact approach).
-
-Let POP live in gerbil directory tree, every version of Gerbil just imports POP and uses it, and then reexports it. If you need POP to extend Gerbil, you just grab it (and it doesn't matter where you grab it from, it is the same import)
-
-I guess you could also have `default.nix` for Gerbil doing just general composition and defining attributes for various versions, then the top level would just inherit the attributes from it. Then POP can also be taken from gebrilVersions too, if desired.
+```suggestion
+    description = "Themes for KDE Plasma, GTK, Telegram, Tilix, Vim, Zim and more";
+```
