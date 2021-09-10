@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meld displays nothing in right pane when comparing directories
-Date: Sat, 28 Aug 2021 15:27:09 +0000
-Message-ID: <106844.c907641915@nixpkgs.nixlore.dev>
-In-Reply-To: <106844@nixpkgs.nixlore.dev>
-References: <106844@nixpkgs.nixlore.dev>
+Subject: Re: ``services.redmine.settings.production.email_delivery.smtp_settings`` has no effect
+Date: Fri, 10 Sep 2021 23:19:01 +0000
+Message-ID: <106992.c917268813@nixpkgs.nixlore.dev>
+In-Reply-To: <106992@nixpkgs.nixlore.dev>
+References: <106992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106844#issuecomment-907641915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106992#issuecomment-917268813
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
