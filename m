@@ -1,15 +1,25 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 2.5.1 -> 2.5.2
-Date: Fri, 10 Sep 2021 09:49:12 +0000
-Message-ID: <137249.merged.1631267352@nixpkgs.nixlore.dev>
-In-Reply-To: <137249@nixpkgs.nixlore.dev>
-References: <137249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: 1.54.0 -> 1.55.0
+Date: Fri, 10 Sep 2021 09:50:35 +0000
+Message-ID: <137198.rc706051376@nixpkgs.nixlore.dev>
+In-Reply-To: <137198.patch.a43efb9884f7@nixpkgs.nixlore.dev>
+References: <137198@nixpkgs.nixlore.dev> <137198.patch.a43efb9884f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137249
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137198#discussion_r706051376
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d0bc837e562b28aa6abb99447a69307e2f9b1bf.
+> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+> @@ -16,7 +17,10 @@ rustPlatform.buildRustPackage {
+>    # changes hash of vendor directory otherwise
+>    dontUpdateAutotoolsGnuConfigScripts = true;
+>  
+> -  nativeBuildInputs = [ pkg-config cmake installShellFiles makeWrapper ];
+> +  nativeBuildInputs = [
+> +    pkg-config cmake installShellFiles makeWrapper
+> +    (lib.getDev pkgsHostHost.curl)
+
+curious, did you run into troubles with the normal curl as a nativeBuildInputs ?
