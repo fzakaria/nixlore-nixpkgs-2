@@ -1,20 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-router: init at 0.6.2
-Date: Fri, 10 Sep 2021 08:11:04 +0000
-Message-ID: <137133.rc705985355@nixpkgs.nixlore.dev>
-In-Reply-To: <137133.patch.f6211582a16c@nixpkgs.nixlore.dev>
-References: <137133@nixpkgs.nixlore.dev> <137133.patch.f6211582a16c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: 1.54.0 -> 1.55.0
+Date: Fri, 10 Sep 2021 08:12:44 +0000
+Message-ID: <137198.c916719093@nixpkgs.nixlore.dev>
+In-Reply-To: <137198@nixpkgs.nixlore.dev>
+References: <137198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137133#discussion_r705985355
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137198#issuecomment-916719093
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/linux-router/default.nix b/pkgs/tools/networking/linux-router/default.nix
-> @@ -0,0 +1,87 @@
-> +
+did you mean `until` instead of `unless` ?
 
-```suggestion
-```
+I really wonder why it's trying to compile curl.
+Perhaps we can try the fix that has been applied https://github.com/NixOS/nixpkgs/pull/135030/files
+so that it uses curl from the environment rather than trying to compile it.
