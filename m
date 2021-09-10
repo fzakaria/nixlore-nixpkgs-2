@@ -1,15 +1,307 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deemix: 3.4.3 -> 3.4.4
-Date: Fri, 10 Sep 2021 17:43:25 +0000
-Message-ID: <137274.merged.1631295805@nixpkgs.nixlore.dev>
-In-Reply-To: <137274@nixpkgs.nixlore.dev>
-References: <137274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beautifulsoup4: 4.9.3 -> 4.10.0
+Date: Fri, 10 Sep 2021 17:44:49 +0000
+Message-ID: <137273.c917091817@nixpkgs.nixlore.dev>
+In-Reply-To: <137273@nixpkgs.nixlore.dev>
+References: <137273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137274
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137273#issuecomment-917091817
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5498e7eb836989410d31b5c76d7b6d76b82b1fc4.
+Result of `nixpkgs-review pr 137273` at 16d26f8a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  33 packages marked as broken and skipped:
+
+- python38Packages.caffe
+- python38Packages.cnvkit
+- python38Packages.dask-gateway
+- python38Packages.dask-jobqueue
+- python38Packages.dask-ml
+- python38Packages.dask-mpi
+- python38Packages.dask-xgboost
+- python38Packages.datashader
+- python38Packages.ignite
+- python38Packages.pygmt
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.streamz
+- python38Packages.stumpy
+- python38Packages.textacy
+- python38Packages.thinc
+- python39Packages.caffe
+- python39Packages.cnvkit
+- python39Packages.dask-gateway
+- python39Packages.dask-jobqueue
+- python39Packages.dask-ml
+- python39Packages.dask-mpi
+- python39Packages.dask-xgboost
+- python39Packages.datashader
+- python39Packages.ignite
+- python39Packages.pygmt
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.streamz
+- python39Packages.stumpy
+- python39Packages.textacy
+- python39Packages.thinc
+- truvari
+
+  12 packages failed to build:
+
+- csvs-to-sqlite <https://gist.github.com/24fa01d09b8fca7f1c7f6733415ec7b2> (python39Packages.csvs-to-sqlite)
+- mlflow-server <https://gist.github.com/78ffdc868e0ef71c5b11014cf0e6c5c4>
+- nagstamon <https://gist.github.com/a85a86c29d7538ddf7637f89b7dba6fa>
+- python38Packages.csvs-to-sqlite <https://gist.github.com/3b9267aa7ebc6981be56cbed93a60a61>
+- python38Packages.mlflow <https://gist.github.com/f998404e7fb6a14acf852e8209c7aa9e>
+- python38Packages.synergy <https://gist.github.com/e56c3927be5518f9eebb58443330b90f>
+- python38Packages.trackpy <https://gist.github.com/3f679ceef6cf6bec7978f1b3f0fc0186>
+- python39Packages.dask <https://gist.github.com/d5fb76cbcb4d59aea5a801de5d3c84f0>
+- python39Packages.mlflow <https://gist.github.com/4ab802805ecc74757853edb3289d1990>
+- snscrape <https://gist.github.com/49b7330f8207a9fe482b8780100d8001> (python39Packages.snscrape)
+- python39Packages.synergy <https://gist.github.com/2225f211cd237df1cd22de64e52dc83a>
+- python39Packages.trackpy <https://gist.github.com/dee24275f1a8dbbd9af7b9b9cb312823>
+
+  483 packages skipped due to time constraints:
+
+- aiodnsbrute
+- ansible (ansible_2_11 ,python39Packages.ansible-core)
+- ansible-lint (python39Packages.ansible-lint)
+- ansible_2_10 (python39Packages.ansible-base)
+- apache-airflow
+- apio
+- appdaemon
+- backblaze-b2
+- bareos
+- beets
+- ...
+
+  221 packages built successfully:
+
+- anki
+- ankisyncd
+- archivy
+- aws-google-auth
+- beancount (python39Packages.beancount)
+- clevercsv (python39Packages.clevercsv)
+- coursera-dl
+- cum
+- datasette (python39Packages.datasette)
+- deepdiff (python39Packages.deepdiff)
+- fanficfare
+- flexget
+- gnomecast
+- graph-cli
+- hydra-check (python39Packages.hydra-check)
+- json-schema-for-humans (python39Packages.json-schema-for-humans)
+- knockpy
+- ledger-autosync
+- ledger2beancount
+- linkchecker
+- mailman-rss
+- mlarchive2maildir
+- mopidy-youtube
+- mpdevil
+- pferd
+- pylode
+- python38Packages.Quandl (python38Packages.quandl)
+- python38Packages.WSME
+- python38Packages.aioinflux
+- python38Packages.alectryon
+- python38Packages.alpha-vantage
+- python38Packages.apptools
+- python38Packages.authcaptureproxy
+- python38Packages.beancount
+- python38Packages.beancount_docverif
+- python38Packages.beautifulsoup4
+- python38Packages.bkcharts
+- python38Packages.certbot-dns-cloudflare
+- python38Packages.clevercsv
+- python38Packages.cloudflare
+- python38Packages.cloudsplaining
+- python38Packages.commoncode
+- python38Packages.datasette
+- python38Packages.debian-inspector
+- python38Packages.drms
+- python38Packages.enocean
+- python38Packages.entrance
+- python38Packages.entrance-with-router-features
+- python38Packages.favicon
+- python38Packages.flametree
+- python38Packages.flammkuchen
+- python38Packages.furo
+- python38Packages.google-cloud-monitoring
+- python38Packages.gtts
+- python38Packages.habanero
+- python38Packages.hangups
+- python38Packages.holoviews
+- python38Packages.html-sanitizer
+- python38Packages.huggingface-hub
+- python38Packages.hvplot
+- python38Packages.hydra-check
+- python38Packages.influxdb
+- python38Packages.json-schema-for-humans
+- python38Packages.lyricwikia
+- python38Packages.mechanicalsoup
+- python38Packages.micawber
+- python38Packages.monty
+- python38Packages.mplfinance
+- python38Packages.ofxclient
+- python38Packages.ofxparse
+- python38Packages.pandas
+- python38Packages.pandas-datareader
+- python38Packages.panel
+- python38Packages.parfive
+- python38Packages.partd
+- python38Packages.pecan
+- python38Packages.phik
+- python38Packages.plugincode
+- python38Packages.policy-sentry
+- python38Packages.ppscore
+- python38Packages.pyathena
+- python38Packages.pycaption
+- python38Packages.pyezviz
+- python38Packages.pykrakenapi
+- python38Packages.pymeteoclimatic
+- python38Packages.pymyq
+- python38Packages.pyramid
+- python38Packages.pyramid_hawkauth
+- python38Packages.pyramid_jinja2
+- python38Packages.pyramid_mako
+- python38Packages.pysychonaut
+- python38Packages.pytest-regressions
+- python38Packages.python-daemon
+- python38Packages.python-lsp-server
+- python38Packages.python_fedora
+- python38Packages.pytrends
+- python38Packages.sanic
+- python38Packages.sanic-auth
+- python38Packages.sanic-testing
+- python38Packages.schiene
+- python38Packages.seaborn
+- python38Packages.snscrape
+- python38Packages.subliminal
+- python38Packages.suseapi
+- python38Packages.tqdm
+- python38Packages.translatepy
+- python38Packages.twine
+- python38Packages.typecode
+- python38Packages.typecode-libmagic
+- python38Packages.vega
+- python38Packages.vega_datasets
+- python38Packages.vidstab
+- python38Packages.webargs
+- python38Packages.webtest
+- python38Packages.webtest-aiohttp
+- python38Packages.yfinance
+- python39Packages.Quandl (python39Packages.quandl)
+- python39Packages.aioinflux
+- python39Packages.alectryon
+- python39Packages.alpha-vantage
+- python39Packages.apptools
+- python39Packages.beautifulsoup4
+- python39Packages.bkcharts
+- python39Packages.cloudflare
+- python39Packages.cloudsplaining
+- python39Packages.commoncode
+- python39Packages.debian-inspector
+- python39Packages.drms
+- python39Packages.enocean
+- python39Packages.entrance
+- python39Packages.entrance-with-router-features
+- python39Packages.favicon
+- python39Packages.flametree
+- python39Packages.flammkuchen
+- python39Packages.furo
+- python39Packages.gtts
+- python39Packages.habanero
+- python39Packages.hangups
+- python39Packages.holoviews
+- python39Packages.html-sanitizer
+- python39Packages.huggingface-hub
+- python39Packages.hvplot
+- python39Packages.influxdb
+- python39Packages.json-logging
+- python39Packages.lyricwikia
+- python39Packages.mechanicalsoup
+- python39Packages.micawber
+- python39Packages.monty
+- python39Packages.mplfinance
+- python39Packages.ofxclient
+- python39Packages.ofxparse
+- python39Packages.pandas
+- python39Packages.pandas-datareader
+- python39Packages.panel
+- python39Packages.parfive
+- python39Packages.partd
+- python39Packages.pecan
+- python39Packages.pelican
+- python39Packages.phik
+- python39Packages.plexapi
+- python39Packages.plugincode
+- python39Packages.policy-sentry
+- python39Packages.ppscore
+- python39Packages.pyathena
+- python39Packages.pycaption
+- python39Packages.pyezviz
+- python39Packages.pykrakenapi
+- python39Packages.pymeteoclimatic
+- python39Packages.pymyq
+- python39Packages.pyppeteer
+- python39Packages.pyramid
+- python39Packages.pyramid_hawkauth
+- python39Packages.pyramid_jinja2
+- python39Packages.pyramid_mako
+- python39Packages.pysychonaut
+- python39Packages.pytest-regressions
+- python39Packages.python-daemon
+- python39Packages.python-lsp-server
+- python39Packages.python-miio
+- python39Packages.python_fedora
+- python39Packages.pytomlpp
+- python39Packages.pytrends
+- python39Packages.sanic
+- python39Packages.sanic-auth
+- python39Packages.sanic-testing
+- python39Packages.schiene
+- python39Packages.seaborn
+- python39Packages.subliminal
+- python39Packages.suseapi
+- python39Packages.tqdm
+- translatepy (python39Packages.translatepy)
+- twine (python39Packages.twine)
+- python39Packages.typecode
+- python39Packages.typecode-libmagic
+- python39Packages.vega
+- python39Packages.vega_datasets
+- python39Packages.vidstab
+- python39Packages.webargs
+- python39Packages.webtest
+- python39Packages.webtest-aiohttp
+- python39Packages.yfinance
+- rst2html5
+- snallygaster
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- spotify-cli-linux
+- styx
+- toot
+- tuir
+- visidata
+- wikicurses
+- ytmdl
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
