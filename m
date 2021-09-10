@@ -1,36 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.rnc2rng: 2.6.5 -> 2.6.6
-Date: Fri, 10 Sep 2021 14:58:14 +0000
-Message-ID: <137287.patch.c627dd26a4fa@nixpkgs.nixlore.dev>
-In-Reply-To: <137287@nixpkgs.nixlore.dev>
-References: <137287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma: #135934 follow-up corrections
+Date: Fri, 10 Sep 2021 15:03:34 +0000
+Message-ID: <137277.rc706256300@nixpkgs.nixlore.dev>
+In-Reply-To: <137277.patch.aea164d298a2@nixpkgs.nixlore.dev>
+References: <137277@nixpkgs.nixlore.dev> <137277.patch.aea164d298a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137287/commits/c627dd26a4fa2e9f333d1e7b6e26ee675d52c707
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137277#discussion_r706256300
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rnc2rng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -273,7 +273,7 @@ let
+>          wrapProgram "$out/bin/prisma" \
+>            --prefix PRISMA_MIGRATION_ENGINE_BINARY : "${prisma-engines}/bin/migration-engine" \
+>            --prefix PRISMA_QUERY_ENGINE_BINARY : "${prisma-engines}/bin/query-engine" \
+> -          --prefix PRISMA_QUERY_ENGINE_LIBRARY : "${lib.getLib prisma-engines}/libquery_engine.so.node"
+> +          --prefix PRISMA_QUERY_ENGINE_LIBRARY : "${lib.getLib prisma-engines}/libquery_engine.so.node" \
 
-diff --git a/pkgs/development/python-modules/rnc2rng/default.nix b/pkgs/development/python-modules/rnc2rng/default.nix
-index 62cdb5bbf32e..104a6f12a675 100644
---- a/pkgs/development/python-modules/rnc2rng/default.nix
-+++ b/pkgs/development/python-modules/rnc2rng/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "rnc2rng";
--  version = "2.6.5";
-+  version = "2.6.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d354afcf0bf8e3b1e8f8d37d71a8fe5b1c0cf75cbd4b71364a9d90b5108a16e5";
-+    sha256 = "5a01d157857b5f010a94167e7092cc49efe2531d58e013f12c4e60b8c4df78f1";
-   };
- 
-   propagatedBuildInputs = [ rply ];
+```suggestion
+          --prefix PRISMA_QUERY_ENGINE_LIBRARY : "${prisma-engines}/lib/libquery_engine.so.node" \
+```
+or add a lib output (both not tested)
