@@ -1,39 +1,49 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prisma: #135934 follow-up corrections
-Date: Fri, 10 Sep 2021 13:36:46 +0000
-Message-ID: <137277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prisma-engines: #135934 follow-up corrections
+Date: Fri, 10 Sep 2021 13:36:47 +0000
+Message-ID: <137277.patch.464043876d67@nixpkgs.nixlore.dev>
+In-Reply-To: <137277@nixpkgs.nixlore.dev>
+References: <137277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137277/commits/464043876d671f51d30c08753b5e7303f6b1a101
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#135934 was incomplete:
-* `prisma-engines` actually fails to build
-* and so did `nodePackages.prisma`
-cc @mohe2015
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137277
-base-commit: ded7b6cb1bf3d6d03328b3f592069f2c4956a97f
+ pkgs/development/tools/database/prisma-engines/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
+index a7021411b4c3..3f54428bb9b1 100644
+--- a/pkgs/development/tools/database/prisma-engines/default.nix
++++ b/pkgs/development/tools/database/prisma-engines/default.nix
+@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
+     owner = "prisma";
+     repo = "prisma-engines";
+     rev = version;
+-    sha256 = "sha256-i4r+TRC8454awbqe35Kg3M9xN2NnP8Sbd/dITtm9MDg=";
++    sha256 = "sha256-39+pEjve7evxcjcBK1JLTRNNjfUMoCgSgtYcdJ3zIKE=";
+   };
+ 
+   cargoPatches = [
+@@ -28,8 +28,6 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "sha256-BldEj8+tzY0dIA/fdrPLsFn3ZdfoGq6GsomCUhQBoLM=";
+ 
+-  outputs = [ "out" "lib" "bin" ];
+-
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl protobuf ];
+ 
+@@ -45,7 +43,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   postInstall = ''
+-    cp target/release/libquery_engine.so $out/lib/libquery_engine.so.node
++    cp target/x86_64-unknown-linux-gnu/release/libquery_engine.so $out/lib/libquery_engine.so.node
+   '';
+ 
+   # Tests are long to compile
