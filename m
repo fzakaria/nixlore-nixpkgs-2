@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: init at 1.0.64
-Date: Fri, 10 Sep 2021 08:54:26 +0000
-Message-ID: <136613.merged.1631264066@nixpkgs.nixlore.dev>
-In-Reply-To: <136613@nixpkgs.nixlore.dev>
-References: <136613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkip: init at 0.2.2
+Date: Fri, 10 Sep 2021 08:55:14 +0000
+Message-ID: <136617.merged.1631264114@nixpkgs.nixlore.dev>
+In-Reply-To: <136617@nixpkgs.nixlore.dev>
+References: <136617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136617
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de58215164bcf717392e1617ecb5ef8a56014dda.
+Merged into master as c678e050c1978110badd975274785265fc953a66.
