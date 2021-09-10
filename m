@@ -1,19 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wike: init at 1.5.6
-Date: Fri, 10 Sep 2021 17:27:30 +0000
-Message-ID: <137254.c917081052@nixpkgs.nixlore.dev>
-In-Reply-To: <137254@nixpkgs.nixlore.dev>
-References: <137254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] python3Packages.backports*: use pythonNamespaces
+Date: Fri, 10 Sep 2021 17:31:48 +0000
+Message-ID: <137294.r751643081@nixpkgs.nixlore.dev>
+In-Reply-To: <137294@nixpkgs.nixlore.dev>
+References: <137294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137254#issuecomment-917081052
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137294#pullrequestreview-751643081
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137254` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+Ceph builds and single-node-bluestore test is looking fine.
 
-- wike
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
