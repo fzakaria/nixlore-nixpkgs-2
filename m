@@ -1,27 +1,40 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioesphomeapi: 8.0.0 -> 9.0.0
-Date: Fri, 10 Sep 2021 01:17:30 +0000
-Message-ID: <137206.c916557225@nixpkgs.nixlore.dev>
-In-Reply-To: <137206@nixpkgs.nixlore.dev>
-References: <137206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] openjfx11: fix build
+Date: Fri, 10 Sep 2021 01:18:46 +0000
+Message-ID: <137241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137206#issuecomment-916557225
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137241
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137206` at 162b7df8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Remove -Werror=implicit-function-declaration, which when passed to cmake
+for webkit build breaks C++ compiler configuration due to spurious warnings:
+`cc1plus: warning: '-Werror=' argument '-Werror=implicit-function-declaration' is not valid for C++`
 
-  1 package failed to build:
+For https://github.com/NixOS/nixpkgs/pull/135477
 
-- home-assistant <https://gist.github.com/6184a2382205b8fe1e043b9c25fd8e32>
+###### Motivation for this change
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.aioesphomeapi
-- python39Packages.aioesphomeapi
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137241
+base-commit: 912b8082dfe009f82fd6733069dc440a0dd4b067
