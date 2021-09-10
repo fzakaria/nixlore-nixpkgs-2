@@ -1,15 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root5: fix for gcc10
-Date: Fri, 10 Sep 2021 19:54:29 +0000
-Message-ID: <136369.merged.1631303669@nixpkgs.nixlore.dev>
-In-Reply-To: <136369@nixpkgs.nixlore.dev>
-References: <136369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/owncast: init at 0.0.8
+Date: Fri, 10 Sep 2021 20:32:14 +0000
+Message-ID: <136233.rc706453932@nixpkgs.nixlore.dev>
+In-Reply-To: <136233.patch.1f934dad304e@nixpkgs.nixlore.dev>
+References: <136233@nixpkgs.nixlore.dev> <136233.patch.1f934dad304e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136369
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136233#discussion_r706453932
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1065a41d8da0fd8b5816e1ec135e566b3933c7b0.
+> diff --git a/nixos/modules/services/misc/owncast.nix b/nixos/modules/services/misc/owncast.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    systemd.services.owncast = {
+> +      wantedBy = [ "default.target" ];
+> +
+> +      serviceConfig = {
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +        WorkingDirectory = cfg.dataDir;
+> +        StateDirectory = baseNameOf cfg.dataDir;
+
+What if `dataDir` isn't under `/var/lib`? This wouldn't work.
