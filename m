@@ -1,19 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaom: disable NEON on armv7l
-Date: Fri, 10 Sep 2021 08:45:21 +0000
-Message-ID: <136079.r751185901@nixpkgs.nixlore.dev>
-In-Reply-To: <136079@nixpkgs.nixlore.dev>
-References: <136079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rabbitmq: add manager plugin option
+Date: Fri, 10 Sep 2021 11:58:51 +0000
+Message-ID: <136143.c916848468@nixpkgs.nixlore.dev>
+In-Reply-To: <136143@nixpkgs.nixlore.dev>
+References: <136143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136079#pullrequestreview-751185901
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136143#issuecomment-916848468
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> error: The option `services.rabbitmq.managementPlugin' is used but not defined.
 
-Did native build on my armv7l sbc - it works.
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Also, why does the enable not use mkEnableOption?
