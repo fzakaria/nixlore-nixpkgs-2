@@ -1,36 +1,50 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] traefik: 2.5.1 -> 2.5.2
-Date: Fri, 10 Sep 2021 04:15:18 +0000
-Message-ID: <137249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] traefik: 2.5.1 -> 2.5.2
+Date: Fri, 10 Sep 2021 04:15:19 +0000
+Message-ID: <137249.patch.b4ab817ed08a@nixpkgs.nixlore.dev>
+In-Reply-To: <137249@nixpkgs.nixlore.dev>
+References: <137249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137249/commits/b4ab817ed08a7931cf36e247b3365fcc41b519fb
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/traefik/traefik/releases/tag/v2.5.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137249
-base-commit: 55add811b7b0d087d02fc3caf70e8153336e93a4
+ pkgs/servers/traefik/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
+index 3a70b148b114..641554e1d6cb 100644
+--- a/pkgs/servers/traefik/default.nix
++++ b/pkgs/servers/traefik/default.nix
+@@ -2,15 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "traefik";
+-  version = "2.5.1";
++  version = "2.5.2";
+ 
+   src = fetchzip {
+     url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
+-    sha256 = "sha256-vO8sBksh5gRq+s7VXshs5wZw4ygqbJzG2J3iSEGl/Ws=";
++    sha256 = "1q93l7jb0vs1d324453gk307hlhav2g0xjqkcz3f43rxhb0jbwpk";
+     stripRoot = false;
+   };
+ 
+-  vendorSha256 = "sha256-tBUW6iBZZYc2OgSzFcDZ1C8YnyrXnuy3SdQiy8FPksM=";
++  vendorSha256 = "054l0b6xlbl9sh2bisnydm9dha30jrafybb06ggzbjffsqcgj7qw";
+ 
+   doCheck = false;
+ 
+@@ -33,6 +33,7 @@ buildGoModule rec {
+   meta = with lib; {
+     homepage = "https://traefik.io";
+     description = "A modern reverse proxy";
++    changelog = "https://github.com/traefik/traefik/raw/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ vdemeester ];
+   };
