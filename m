@@ -1,30 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] importCargoLock: add docs how to run these tests
-Date: Fri, 10 Sep 2021 17:39:09 +0000
-Message-ID: <137303.patch.f21712edaa61@nixpkgs.nixlore.dev>
-In-Reply-To: <137303@nixpkgs.nixlore.dev>
-References: <137303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wike: init at 1.5.6
+Date: Fri, 10 Sep 2021 17:40:33 +0000
+Message-ID: <137254.rc706360097@nixpkgs.nixlore.dev>
+In-Reply-To: <137254.patch.7fad7281d86f@nixpkgs.nixlore.dev>
+References: <137254@nixpkgs.nixlore.dev> <137254.patch.7fad7281d86f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137303/commits/f21712edaa61d8c0b0f577751de08f3a4f10ee46
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137254#discussion_r706360097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/test/import-cargo-lock/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/misc/wike/default.nix b/pkgs/applications/misc/wike/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +in stdenv.mkDerivation rec {
+> +  pname = "wike";
+> +  version = "1.5.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "hugolabe";
+> +    repo = "Wike";
+> +    rev = "dba6e1c01ae3f2b599d51db77a6cbe56e87dac3a";
 
-diff --git a/pkgs/build-support/rust/test/import-cargo-lock/default.nix b/pkgs/build-support/rust/test/import-cargo-lock/default.nix
-index ad2d46dd2d4c..95f1711d2da7 100644
---- a/pkgs/build-support/rust/test/import-cargo-lock/default.nix
-+++ b/pkgs/build-support/rust/test/import-cargo-lock/default.nix
-@@ -1,5 +1,7 @@
- { callPackage }:
- 
-+# Build like this from nixpkgs root:
-+# $ nix-build -A tests.importCargoLock
- {
-   basic = callPackage ./basic { };
-   gitDependency = callPackage ./git-dependency { };
+Please use a release tag.
