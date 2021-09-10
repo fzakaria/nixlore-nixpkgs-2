@@ -1,31 +1,23 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Update pkgs/development/python-modules/telfhash/default.nix
-Date: Fri, 10 Sep 2021 18:37:05 +0000
-Message-ID: <137305.patch.dc56de2d1aab@nixpkgs.nixlore.dev>
-In-Reply-To: <137305@nixpkgs.nixlore.dev>
-References: <137305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma: #135934 follow-up corrections
+Date: Fri, 10 Sep 2021 18:39:28 +0000
+Message-ID: <137277.rc706393692@nixpkgs.nixlore.dev>
+In-Reply-To: <137277.rc706256300@nixpkgs.nixlore.dev>
+References: <137277@nixpkgs.nixlore.dev> <137277.rc706256300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137305/commits/dc56de2d1aab864fd37770ccd838551671ebd3cc
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137277#discussion_r706393692
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/telfhash/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -273,7 +273,7 @@ let
+>          wrapProgram "$out/bin/prisma" \
+>            --prefix PRISMA_MIGRATION_ENGINE_BINARY : "${prisma-engines}/bin/migration-engine" \
+>            --prefix PRISMA_QUERY_ENGINE_BINARY : "${prisma-engines}/bin/query-engine" \
+> -          --prefix PRISMA_QUERY_ENGINE_LIBRARY : "${lib.getLib prisma-engines}/libquery_engine.so.node"
+> +          --prefix PRISMA_QUERY_ENGINE_LIBRARY : "${lib.getLib prisma-engines}/libquery_engine.so.node" \
 
-diff --git a/pkgs/development/python-modules/telfhash/default.nix b/pkgs/development/python-modules/telfhash/default.nix
-index a6c27029eb0e..86386ad48a90 100644
---- a/pkgs/development/python-modules/telfhash/default.nix
-+++ b/pkgs/development/python-modules/telfhash/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "trendmicro";
-     repo = "telfhash";
--    rev = "$v{version}";
-+    rev = "v${version}";
-     sha256 = "124zajv43wx9l8rvdvmzcnbh0xpzmbn253pznpbjwvygfx16gq02";
-   };
- 
+getLib gracefully handles the case where there is no lib output so current situation is ok imo
