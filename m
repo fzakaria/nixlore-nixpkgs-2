@@ -1,33 +1,43 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.bbswitch: use kernel's make flags
-Date: Fri, 10 Sep 2021 21:43:26 +0000
-Message-ID: <137322.patch.98018cce2c85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.bbswitch: use kernel's make flags
+Date: Fri, 10 Sep 2021 21:57:34 +0000
+Message-ID: <137322.c917237552@nixpkgs.nixlore.dev>
 In-Reply-To: <137322@nixpkgs.nixlore.dev>
 References: <137322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137322/commits/98018cce2c85bf73b651e608ab797c9d96b9d737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137322#issuecomment-917237552
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should be using whatever makeflags were used to build the kernel
-itself, otherwise clang-built kernels cannot use the module.
----
- pkgs/os-specific/linux/bbswitch/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 137322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/bbswitch/default.nix b/pkgs/os-specific/linux/bbswitch/default.nix
-index a64e1297ea01..fbd34afdaf8f 100644
---- a/pkgs/os-specific/linux/bbswitch/default.nix
-+++ b/pkgs/os-specific/linux/bbswitch/default.nix
-@@ -36,6 +36,8 @@ stdenv.mkDerivation {
-       --replace "/lib/modules" "${kernel.dev}/lib/modules"
-   '';
- 
-+  makeFlags = kernel.makeFlags;
-+
-   installPhase = ''
-     mkdir -p $out/lib/modules/${kernel.modDirVersion}/misc
-     cp bbswitch.ko $out/lib/modules/${kernel.modDirVersion}/misc
+  2 packages marked as broken and skipped:
+
+- linuxPackages-libre.bbswitch
+- linuxPackages_latest-libre.bbswitch
+
+  2 packages failed to build:
+
+- linuxPackages_hardened.bbswitch (linuxPackages_5_10_hardened.bbswitch)
+- linuxPackages_5_13_hardened.bbswitch
+
+  15 packages built:
+
+- linuxPackages.bbswitch
+- linuxPackages_4_14.bbswitch
+- linuxPackages_4_14_hardened.bbswitch
+- linuxPackages_4_19.bbswitch
+- linuxPackages_4_19_hardened.bbswitch
+- linuxPackages_4_4.bbswitch
+- linuxPackages_4_9.bbswitch
+- linuxPackages_5_13.bbswitch
+- linuxPackages_5_14.bbswitch
+- linuxPackages_5_4.bbswitch
+- linuxPackages_5_4_hardened.bbswitch
+- linuxPackages_lqx.bbswitch
+- linuxPackages_testing_bcachefs.bbswitch
+- linuxPackages_xanmod.bbswitch
+- linuxPackages_zen.bbswitch
