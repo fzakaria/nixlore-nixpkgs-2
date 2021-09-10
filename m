@@ -1,21 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sygnal
-Date: Fri, 10 Sep 2021 20:22:09 +0000
-Message-ID: <137092.c917188226@nixpkgs.nixlore.dev>
-In-Reply-To: <137092@nixpkgs.nixlore.dev>
-References: <137092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unp: 2.0-pre7 -> 2.0-pre9
+Date: Fri, 10 Sep 2021 20:25:56 +0000
+Message-ID: <137317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137092#issuecomment-917188226
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137317
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From a cursory look we are missing the following dependencies:
-- "aioapns>=1.10",
-- "jaeger-client>=4.0.0",
+###### Motivation for this change
+Upstream package update
 
-Testing happens using twisted trial: https://github.com/matrix-org/sygnal/blob/d8ba80e8be6d161c505feb9b378ec16ca63e4dbf/.github/workflows/pipeline.yml#L38
+###### Things done
 
-Does not look too difficult, but I wouldn't want to maintain anything I don't use myself.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137317
+base-commit: 6e4c36b3f7ec1400bd92ef42567b687f20f3c3c4
