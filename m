@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dcp9020cdw{lpr,-cupswrapper}: init at 1.1.2
-Date: Fri, 10 Sep 2021 17:12:49 +0000
-Message-ID: <136897.rc706343495@nixpkgs.nixlore.dev>
+Date: Fri, 10 Sep 2021 17:13:24 +0000
+Message-ID: <136897.rc706343890@nixpkgs.nixlore.dev>
 In-Reply-To: <136897.patch.bc4d8649d9de@nixpkgs.nixlore.dev>
 References: <136897@nixpkgs.nixlore.dev> <136897.patch.bc4d8649d9de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136897#discussion_r706343495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136897#discussion_r706343890
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/misc/cups/drivers/brother/dcp9020cdw/default.nix b/pkgs/misc/cups/drivers/brother/dcp9020cdw/default.nix
 > @@ -0,0 +1,115 @@
 > [...]
-> +    meta = with lib; {
-> +      homepage = "http://www.brother.com/";
-> +      description = "Brother ${model} printer driver";
-> +      license = licenses.unfree;
-> +      platforms = platforms.linux;
-> +      downloadPage =
-> +        "https://support.brother.com/g/b/downloadlist.aspx?c=gb&lang=en&prod=${model}_eu&os=128";
-> +      maintainers = [ ];
+> +    sha256 = "1z6nma489s0a0b0a8wyg38yxanz4k99dg29fyjs4jlprsvmwk56y";
+> +  };
+> +
+> +  cupsdeb = fetchurl {
+> +    url =
+> +      "https://download.brother.com/welcome/dlf100443/dcp9020cdwcupswrapper-${version}.i386.deb";
+> +    sha256 = "04yqm1qv9p4hgp1p6mqq4siygl4056s6flv6kqln8mvmcr8zaq1s";
+> +  };
 
-This must be set.
+```suggestion
+```
