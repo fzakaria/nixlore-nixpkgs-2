@@ -1,34 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-open: install man page, add SuperSandro2000 as maintainer
-Date: Fri, 10 Sep 2021 14:35:58 +0000
-Message-ID: <137284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-open: install man page
+Date: Fri, 10 Sep 2021 14:35:59 +0000
+Message-ID: <137284.patch.69e1161ff6f4@nixpkgs.nixlore.dev>
+In-Reply-To: <137284@nixpkgs.nixlore.dev>
+References: <137284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137284/commits/69e1161ff6f45ffe5ec25c61421e212bf05763ed
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137284
-base-commit: e88ad7f8195c0133b1a7ad62a1138844d9f67785
+ .../git-and-tools/git-open/default.nix              | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-open/default.nix b/pkgs/applications/version-management/git-and-tools/git-open/default.nix
+index c67a575172cb..e14b3aefc2e6 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-open/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-open/default.nix
+@@ -1,4 +1,4 @@
+-{lib, stdenv, git, xdg-utils, gnugrep, fetchFromGitHub, makeWrapper}:
++{ lib, stdenv, git, xdg-utils, gnugrep, fetchFromGitHub, installShellFiles, makeWrapper, pandoc }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "git-open";
+@@ -11,13 +11,20 @@ stdenv.mkDerivation rec {
+     sha256 = "11n46bngvca5wbdbfcxzjhjbfdbad7sgf7h9gf956cb1q8swsdm0";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ installShellFiles makeWrapper pandoc ];
+ 
+-  buildPhase = null;
++  buildPhase = ''
++    # marked-man is broken and severly outdated.
++    # pandoc with some extra metadata is good enough and produces a by man readable file.
++    cat <(echo echo '% git-open (1) Version ${version} | Git manual') git-open.1.md > tmp
++    mv tmp git-open.1.md
++    pandoc --standalone --to man git-open.1.md -o git-open.1
++  '';
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+     cp git-open $out/bin
++    installManPage git-open.1
+     wrapProgram $out/bin/git-open \
+       --prefix PATH : "${lib.makeBinPath [ git xdg-utils gnugrep ]}"
+   '';
