@@ -1,15 +1,15 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [21.05] Firefox: 78.13.0esr -> 78.14.0er; 91.0.1esr -> 91.1.0esr; 91.0.2 -> 92.0
-Date: Fri, 10 Sep 2021 12:00:46 +0000
-Message-ID: <137236.merged.1631275246@nixpkgs.nixlore.dev>
-In-Reply-To: <137236@nixpkgs.nixlore.dev>
-References: <137236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kernels 2021-09-09
+Date: Fri, 10 Sep 2021 12:01:02 +0000
+Message-ID: <137187.merged.1631275262@nixpkgs.nixlore.dev>
+In-Reply-To: <137187@nixpkgs.nixlore.dev>
+References: <137187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137187
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 8b0b81dab17753ab344a44c04be90a61dc55badf.
+Merged into master as 6a50498b6da67f55611ab6bd3cc8c6f7048f0d08.
