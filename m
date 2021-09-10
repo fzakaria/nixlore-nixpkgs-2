@@ -1,27 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-facebook: init at 0.3.1
-Date: Fri, 10 Sep 2021 17:44:19 +0000
-Message-ID: <136716.rc706362336@nixpkgs.nixlore.dev>
-In-Reply-To: <136716.rc706262108@nixpkgs.nixlore.dev>
-References: <136716@nixpkgs.nixlore.dev> <136716.rc706262108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Add dry activation for users/groups
+Date: Fri, 10 Sep 2021 17:45:43 +0000
+Message-ID: <136605.c917092414@nixpkgs.nixlore.dev>
+In-Reply-To: <136605@nixpkgs.nixlore.dev>
+References: <136605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136716#discussion_r706362336
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136605#issuecomment-917092414
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mautrix-facebook/default.nix b/pkgs/servers/mautrix-facebook/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    unpaddedbase64
-> +    yarl
-> +  ] ++ lib.optional enableSystemd systemd;
-> +
-> +  doCheck = false;
-> +
-> +  prePatch = ''
-> +    sed -ie 's/^asyncpg.*/asyncpg>=0.20/' requirements.txt
+@dasJ We're working on adding it. We also need to add it for `specialfs` in nixpkgs too:
 
-substituteInPlace wont' do regexes so I wasn't able to use it.
+https://github.com/ryantm/agenix/pull/56/files#diff-4d1123b4dc58254162148eaa8c5f7b32deaca05d636527a9f2f50b6566d85af3R128
