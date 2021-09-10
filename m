@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa doesn't cross-compile anymore
-Date: Fri, 10 Sep 2021 19:28:27 +0000
-Message-ID: <136926.c917156789@nixpkgs.nixlore.dev>
-In-Reply-To: <136926@nixpkgs.nixlore.dev>
-References: <136926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hylafaxplus: 7.0.3 -> 7.0.4
+Date: Fri, 10 Sep 2021 19:31:22 +0000
+Message-ID: <136708.merged.1631302282@nixpkgs.nixlore.dev>
+In-Reply-To: <136708@nixpkgs.nixlore.dev>
+References: <136708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136926#issuecomment-917156789
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136708
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A more generic solution is preferable, not sure how that'd work though. We can't just add llvm to the cross file in general since that would add llvm in the closure for everything. Maybe some hook could be added when llvm is added as a package, that might work? I don't know how that works though.
+Merged into master as c1c79ff771ce36f722076c78453967e829d139e4.
