@@ -1,36 +1,48 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-query-tree-viewer: 0.2.0 -> 0.2.1
-Date: Fri, 10 Sep 2021 13:24:43 +0000
-Message-ID: <137275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-query-tree-viewer: 0.2.0 -> 0.2.1
+Date: Fri, 10 Sep 2021 13:24:44 +0000
+Message-ID: <137275.patch.62acbfd1b731@nixpkgs.nixlore.dev>
+In-Reply-To: <137275@nixpkgs.nixlore.dev>
+References: <137275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137275/commits/62acbfd1b7314dc555fab032482da55416f7a4bf
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump `nix-query-tree-viewer` to latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137275
-base-commit: ded7b6cb1bf3d6d03328b3f592069f2c4956a97f
+ pkgs/tools/nix/nix-query-tree-viewer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/nix/nix-query-tree-viewer/default.nix b/pkgs/tools/nix/nix-query-tree-viewer/default.nix
+index b0fba9d047ab..a27aa8d3c3bd 100644
+--- a/pkgs/tools/nix/nix-query-tree-viewer/default.nix
++++ b/pkgs/tools/nix/nix-query-tree-viewer/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-query-tree-viewer";
+-  version = "0.2.0";
++  version = "0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cdepillabout";
+-    repo  = "nix-query-tree-viewer";
++    repo  = pname;
+     rev = "v${version}";
+-    sha256 = "0vjcllhgq64n7mwxvyhmbqd6fpa9lwrpsnggc1kdlgd14ggq6jj6";
++    sha256 = "sha256-Lc9hfjybnRrkd7PZMa2ojxOM04bP4GJyagkZUX2nVwY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
+     gtk3
+   ];
+ 
+-  cargoSha256 = "1i9sjs77v1c3lch93pzjgr1zl0k1mlwkdpf3zfp13hyjn6zpldnj";
++  cargoSha256 = "sha256-NSLBIvgo5EdCvZq52d+UbAa7K4uOST++2zbhO9DW38E=";
+ 
+   meta = with lib; {
+     description = "GTK viewer for the output of `nix store --query --tree`";
