@@ -1,23 +1,21 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma: #135934 follow-up corrections
-Date: Fri, 10 Sep 2021 20:21:38 +0000
-Message-ID: <137277.rc706448791@nixpkgs.nixlore.dev>
-In-Reply-To: <137277.rc706256300@nixpkgs.nixlore.dev>
-References: <137277@nixpkgs.nixlore.dev> <137277.rc706256300@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sygnal
+Date: Fri, 10 Sep 2021 20:22:09 +0000
+Message-ID: <137092.c917188226@nixpkgs.nixlore.dev>
+In-Reply-To: <137092@nixpkgs.nixlore.dev>
+References: <137092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137277#discussion_r706448791
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137092#issuecomment-917188226
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-> @@ -273,7 +273,7 @@ let
->          wrapProgram "$out/bin/prisma" \
->            --prefix PRISMA_MIGRATION_ENGINE_BINARY : "${prisma-engines}/bin/migration-engine" \
->            --prefix PRISMA_QUERY_ENGINE_BINARY : "${prisma-engines}/bin/query-engine" \
-> -          --prefix PRISMA_QUERY_ENGINE_LIBRARY : "${lib.getLib prisma-engines}/libquery_engine.so.node"
-> +          --prefix PRISMA_QUERY_ENGINE_LIBRARY : "${lib.getLib prisma-engines}/libquery_engine.so.node" \
+From a cursory look we are missing the following dependencies:
+- "aioapns>=1.10",
+- "jaeger-client>=4.0.0",
 
-ah my bad I had not seen that
+Testing happens using twisted trial: https://github.com/matrix-org/sygnal/blob/d8ba80e8be6d161c505feb9b378ec16ca63e4dbf/.github/workflows/pipeline.yml#L38
+
+Does not look too difficult, but I wouldn't want to maintain anything I don't use myself.
