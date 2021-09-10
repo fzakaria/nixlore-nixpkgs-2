@@ -1,39 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.GitPython: 3.1.20 -> 3.1.23
-Date: Fri, 10 Sep 2021 06:17:22 +0000
-Message-ID: <137253.patch.c1aadda3d3ea@nixpkgs.nixlore.dev>
-In-Reply-To: <137253@nixpkgs.nixlore.dev>
-References: <137253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [WIP] Peertube package (opening for collaboration+help)
+Date: Fri, 10 Sep 2021 06:21:47 +0000
+Message-ID: <137220.rc705924272@nixpkgs.nixlore.dev>
+In-Reply-To: <137220.patch.a5e8a4e9e0c2@nixpkgs.nixlore.dev>
+References: <137220@nixpkgs.nixlore.dev> <137220.patch.a5e8a4e9e0c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137253/commits/c1aadda3d3ea1b69312f00559151ed680987d3a7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137220#discussion_r705924272
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/GitPython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +    src = source;
+> +    phases = [ "unpackPhase" "patchPhase" "installPhase" ];
+> +    patches = [ ./fix_yarn_lock.patch ];
+> +    installPhase = ''
+> +      mkdir $out
+> +      cp -a . $out/
+> +    '';
+> +  };
 
-diff --git a/pkgs/development/python-modules/GitPython/default.nix b/pkgs/development/python-modules/GitPython/default.nix
-index 40191722ab2b..6a1e6af55b20 100644
---- a/pkgs/development/python-modules/GitPython/default.nix
-+++ b/pkgs/development/python-modules/GitPython/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "gitpython";
--  version = "3.1.20";
-+  version = "3.1.23";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "gitpython-developers";
-     repo = "GitPython";
-     rev = version;
--    sha256 = "1ygrxn8br2ff87j02ibijxzxa0ax9lgjdviwddslqxiarfggik9h";
-+    sha256 = "sha256-1+jMg5pOrYJBgv/q9FFnR5Ujc8pwEPZHfLssNnt8nmA=";
-   };
- 
-   patches = [
+```suggestion
+```
+
+I've just confirmed, if you use a yarn.nix file, the patching of the yarn.lock is not necessary.
+tested on darwin.
