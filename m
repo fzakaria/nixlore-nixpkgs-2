@@ -1,41 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k4dirstat: 3.2.2 -> 3.3.0
-Date: Fri, 10 Sep 2021 20:18:22 +0000
-Message-ID: <137255.c917185977@nixpkgs.nixlore.dev>
-In-Reply-To: <137255@nixpkgs.nixlore.dev>
-References: <137255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma: #135934 follow-up corrections
+Date: Fri, 10 Sep 2021 20:21:38 +0000
+Message-ID: <137277.rc706448791@nixpkgs.nixlore.dev>
+In-Reply-To: <137277.rc706256300@nixpkgs.nixlore.dev>
+References: <137277@nixpkgs.nixlore.dev> <137277.rc706256300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137255#issuecomment-917185977
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137277#discussion_r706448791
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137255` at 2b9626ef run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -273,7 +273,7 @@ let
+>          wrapProgram "$out/bin/prisma" \
+>            --prefix PRISMA_MIGRATION_ENGINE_BINARY : "${prisma-engines}/bin/migration-engine" \
+>            --prefix PRISMA_QUERY_ENGINE_BINARY : "${prisma-engines}/bin/query-engine" \
+> -          --prefix PRISMA_QUERY_ENGINE_LIBRARY : "${lib.getLib prisma-engines}/libquery_engine.so.node"
+> +          --prefix PRISMA_QUERY_ENGINE_LIBRARY : "${lib.getLib prisma-engines}/libquery_engine.so.node" \
 
-  1 package built successfully:
-
-- k4dirstat
-
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `kdoctools`.
-Near pkgs/applications/misc/k4dirstat/default.nix:4:3:
-```
-  |
-4 | , kdoctools
-  |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/misc/k4dirstat/default.nix:37:5:
-```
-   |
-37 |     license = licenses.gpl2;
-   |     ^
-```
+ah my bad I had not seen that
