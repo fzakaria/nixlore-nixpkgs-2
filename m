@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohttp-swagger: 1.0.5 -> 1.0.15
-Date: Fri, 10 Sep 2021 12:57:36 +0000
-Message-ID: <137271.c916884042@nixpkgs.nixlore.dev>
-In-Reply-To: <137271@nixpkgs.nixlore.dev>
-References: <137271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_15: set knownVulnerabilities
+Date: Fri, 10 Sep 2021 13:04:11 +0000
+Message-ID: <137237.c916888257@nixpkgs.nixlore.dev>
+In-Reply-To: <137237@nixpkgs.nixlore.dev>
+References: <137237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137271#issuecomment-916884042
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137237#issuecomment-916888257
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python38Packages.aiohttp-swagger
-- python38Packages.connexion
-- python39Packages.aiohttp-swagger
-- python39Packages.connexion
+We would need some backports of go applications for this approach to work.
