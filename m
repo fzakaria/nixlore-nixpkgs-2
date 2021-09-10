@@ -1,52 +1,32 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] octoprint: update override for unidecode
-Date: Fri, 10 Sep 2021 16:07:04 +0000
-Message-ID: <137293.patch.6d298ca46b2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] calibre-web: allow later unidecode release
+Date: Fri, 10 Sep 2021 16:07:05 +0000
+Message-ID: <137293.patch.19ee8600029c@nixpkgs.nixlore.dev>
 In-Reply-To: <137293@nixpkgs.nixlore.dev>
 References: <137293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137293/commits/6d298ca46b2dbcfc04a7f56448a1151ca55b82f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137293/commits/19ee8600029c4810e5cc3b921b244109053833f1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/octoprint/default.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/servers/calibre-web/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-index bc994bf68233..85ddbdccef7b 100644
---- a/pkgs/applications/misc/octoprint/default.nix
-+++ b/pkgs/applications/misc/octoprint/default.nix
-@@ -35,7 +35,6 @@ let
-         (mkOverride "markupsafe" "1.1.1" "29872e92839765e546828bb7754a68c418d927cd064fd4708fab9fe9c8bb116b")
-         (mkOverride "sarge" "0.1.5.post0" "1c1ll7pys9vra5cfi8jxlgrgaql6c27l6inpy15aprgqhc4ck36s")
-         (mkOverride "tornado" "5.1.1" "4e5158d97583502a7e2739951553cbd88a72076f152b4b11b64b9a10c4c49409")
--        (mkOverride "unidecode" "0.04.21" "280a6ab88e1f2eb5af79edff450021a0d3f0448952847cd79677e55e58bad051")
+diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
+index b6dd0b987201..32564e326aa9 100644
+--- a/pkgs/servers/calibre-web/default.nix
++++ b/pkgs/servers/calibre-web/default.nix
+@@ -20,7 +20,8 @@ python3.pkgs.buildPythonApplication rec {
+     substituteInPlace setup.cfg \
+       --replace "requests>=2.11.1,<2.25.0" "requests" \
+       --replace "cps = calibreweb:main" "calibre-web = calibreweb:main" \
+-      --replace "PyPDF3>=1.0.0,<1.0.4" "PyPDF3>=1.0.0"
++      --replace "PyPDF3>=1.0.0,<1.0.4" "PyPDF3>=1.0.0" \
++      --replace "unidecode>=0.04.19,<1.3.0" "unidecode>=0.04.19"
+   '';
  
-         # Requires flask<2, cannot mkOverride because tests need to be disabled
-         (
-@@ -65,7 +64,20 @@ let
-           }
-         )
- 
--
-+        # Requires unidecode>=0.04.14,<0.05. Upstream changed the source naming between releases
-+        (
-+          self: super: {
-+            unidecode = super.unidecode.overridePythonAttrs (oldAttrs: rec {
-+              version = "0.04.21";
-+              src = fetchFromGitHub {
-+                owner = "avian2";
-+                repo = "unidecode";
-+                rev = "release-${version}";
-+                sha256 = "0p5bkibv0xm1265dlfrz3zq3k9bbx07gl8zyq8mvvb8hi7p5lifg";
-+              };
-+            });
-+          }
-+        )
- 
-         # Requires websocket-client <1.0, >=0.57. Cannot do mkOverride b/c differing underscore/hyphen in pypi source name
-         (
+   patches = [
