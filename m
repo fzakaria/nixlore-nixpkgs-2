@@ -1,13 +1,13 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rust: 1.54.0 -> 1.55.0
-Date: Fri, 10 Sep 2021 09:50:35 +0000
-Message-ID: <137198.rc706051376@nixpkgs.nixlore.dev>
-In-Reply-To: <137198.patch.a43efb9884f7@nixpkgs.nixlore.dev>
-References: <137198@nixpkgs.nixlore.dev> <137198.patch.a43efb9884f7@nixpkgs.nixlore.dev>
+Date: Fri, 10 Sep 2021 09:52:22 +0000
+Message-ID: <137198.rc706052468@nixpkgs.nixlore.dev>
+In-Reply-To: <137198.rc706051376@nixpkgs.nixlore.dev>
+References: <137198@nixpkgs.nixlore.dev> <137198.rc706051376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137198#discussion_r706051376
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137198#discussion_r706052468
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    pkg-config cmake installShellFiles makeWrapper
 > +    (lib.getDev pkgsHostHost.curl)
 
-curious, did you run into troubles with the normal curl as a nativeBuildInputs ?
+No, but normal curl would have been incorrect — because of callPackage splicing, it would have been the build system's version of curl, not the one we're actually linking to.  This would cause problems if e.g. http2 was enabled for the build system curl but not the host curl.
