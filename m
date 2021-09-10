@@ -1,35 +1,71 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python39Packages.eventlet: activate tests, add SuperSandro2000 as maintainer
-Date: Fri, 10 Sep 2021 13:40:28 +0000
-Message-ID: <137280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python39Packages.eventlet: activate tests, add SuperSandro2000 as maintainer
+Date: Fri, 10 Sep 2021 13:40:29 +0000
+Message-ID: <137280.patch.7def23dbbbab@nixpkgs.nixlore.dev>
+In-Reply-To: <137280@nixpkgs.nixlore.dev>
+References: <137280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137280/commits/7def23dbbbab6c5a60d7736a64d1df3ff4ebe449
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137280
-base-commit: ded7b6cb1bf3d6d03328b3f592069f2c4956a97f
+ .../python-modules/eventlet/default.nix       | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
+index 11c18b61ae52..cc8154bcb95e 100644
+--- a/pkgs/development/python-modules/eventlet/default.nix
++++ b/pkgs/development/python-modules/eventlet/default.nix
+@@ -8,6 +8,9 @@
+ , monotonic
+ , six
+ , nose
++, pyopenssl
++, iana-etc
++, libredirect
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,22 +25,31 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ dnspython greenlet monotonic six ]
+     ++ lib.optional (pythonOlder "3.4") enum34;
+ 
+-  prePatch = ''
+-    substituteInPlace setup.py \
+-      --replace "dnspython >= 1.15.0, < 2.0.0" "dnspython"
++  checkInputs = [ nose pyopenssl ];
++
++  preCheck = ''
++    echo "nameserver 127.0.0.1" > resolv.conf
++    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf)
++    export LD_PRELOAD=${libredirect}/lib/libredirect.so
++
++    export EVENTLET_IMPORT_VERSION_ONLY=0
+   '';
+ 
+-  checkInputs = [ nose ];
++  checkPhase = ''
++    runHook preCheck
+ 
+-  doCheck = false;  # too much transient errors to bother
++    nosetests --exclude test_getaddrinfo --exclude test_hosts_no_network
++
++    runHook postCheck
++  '';
+ 
+   # unfortunately, it needs /etc/protocol to be present to not fail
+-  #pythonImportsCheck = [ "eventlet" ];
++  # pythonImportsCheck = [ "eventlet" ];
+ 
+   meta = with lib; {
+     homepage = "https://pypi.python.org/pypi/eventlet/";
+     description = "A concurrent networking library for Python";
++    maintainers = with maintainers; [ SuperSandro2000 ];
+     license = licenses.mit;
+   };
+-
+ }
