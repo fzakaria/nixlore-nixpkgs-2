@@ -1,38 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.dpath: 2.0.2 -> 2.0.3
-Date: Fri, 10 Sep 2021 16:34:27 +0000
-Message-ID: <137297.patch.db6133acf173@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] zimg: 3.0.2 -> 3.0.3
+Date: Fri, 10 Sep 2021 16:34:28 +0000
+Message-ID: <137297.patch.8609a1bca367@nixpkgs.nixlore.dev>
 In-Reply-To: <137297@nixpkgs.nixlore.dev>
 References: <137297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/db6133acf173987e87ea1d0d98d7dea3563542b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/8609a1bca3675a36f19552897961111eb1f19f73
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dpath/default.nix | 4 ++--
+ pkgs/development/libraries/zimg/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dpath/default.nix b/pkgs/development/python-modules/dpath/default.nix
-index 8756557e64ca..387dbfa1f64d 100644
---- a/pkgs/development/python-modules/dpath/default.nix
-+++ b/pkgs/development/python-modules/dpath/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/libraries/zimg/default.nix b/pkgs/development/libraries/zimg/default.nix
+index 76334bb3532f..38b106d474b7 100644
+--- a/pkgs/development/libraries/zimg/default.nix
++++ b/pkgs/development/libraries/zimg/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "dpath";
--  version = "2.0.2";
-+  version = "2.0.3";
+ stdenv.mkDerivation rec {
+   pname = "zimg";
+-  version = "3.0.2";
++  version = "3.0.3";
  
-   disabled = isPy27; # uses python3 imports
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-BA2+ShAeG2sbZenaJYU08PCwrgCjsf0tWS/oV5/4N64=";
-+    sha256 = "sha256-p6icMudH3zqfKkRrt5dHLjWb66UzlRW3pvZbIzsqMac=";
+   src = fetchFromGitHub {
+     owner  = "sekrit-twc";
+     repo   = "zimg";
+     rev    = "release-${version}";
+-    sha256 = "19qim6vyfas0m09piiw0pw7i0xjzi8vs6bx716gz472nflsg1604";
++    sha256 = "0pwgf1mybpa3fs13p6jryzm32vfldyql9biwaypqdcimlnlmyk20";
    };
  
-   # use pytest as nosetests hangs
+   nativeBuildInputs = [ autoreconfHook ];
