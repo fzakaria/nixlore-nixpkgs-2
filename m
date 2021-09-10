@@ -1,43 +1,61 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.deprecated: 1.2.12 -> 1.2.13
-Date: Fri, 10 Sep 2021 12:19:06 +0000
-Message-ID: <137268.patch.c73570b668c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.deprecated: switch to pytestCheckHook
+Date: Fri, 10 Sep 2021 12:19:07 +0000
+Message-ID: <137268.patch.bcfd18344fe2@nixpkgs.nixlore.dev>
 In-Reply-To: <137268@nixpkgs.nixlore.dev>
 References: <137268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137268/commits/c73570b668c44f602be8e25cde07b0f1d01475d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137268/commits/bcfd18344fe26f5e50f3503b2682ec091da6036b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/deprecated/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/deprecated/default.nix     | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/deprecated/default.nix b/pkgs/development/python-modules/deprecated/default.nix
-index 4cb4805b4ca4..f54d6f8cd13f 100644
+index f54d6f8cd13f..40c20a40c20c 100644
 --- a/pkgs/development/python-modules/deprecated/default.nix
 +++ b/pkgs/development/python-modules/deprecated/default.nix
-@@ -1,12 +1,17 @@
--{ lib, fetchPypi, buildPythonPackage, wrapt, pytest }:
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, wrapt
-+, pytest
-+}:
+@@ -2,24 +2,32 @@
+ , fetchPypi
+ , buildPythonPackage
+ , wrapt
+-, pytest
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "Deprecated";
--  version = "1.2.12";
-+  version = "1.2.13";
+-  pname = "Deprecated";
++  pname = "deprecated";
+   version = "1.2.13";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "6d2de2de7931a968874481ef30208fd4e08da39177d61d3d4ebdf4366e7dbca1";
-+    sha256 = "sha256-Q6xTNdqQwxwkugKK9TapHUHVP55pAd2wIbzFcs5E440=";
+-    inherit pname version;
++    pname = "Deprecated";
++    inherit version;
+     sha256 = "sha256-Q6xTNdqQwxwkugKK9TapHUHVP55pAd2wIbzFcs5E440=";
    };
  
-   propagatedBuildInputs = [ wrapt ];
+-  propagatedBuildInputs = [ wrapt ];
+-  checkInputs = [ pytest ];
++  propagatedBuildInputs = [
++    wrapt
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "deprecated" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/tantale/deprecated";
+     description = "Python @deprecated decorator to deprecate old python classes, functions or methods";
+-    platforms = platforms.all;
+     license = licenses.mit;
+     maintainers = with maintainers; [ tilpner ];
+   };
