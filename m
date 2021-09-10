@@ -1,57 +1,41 @@
-From: "elmarsto" <elmarsto@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: enp5s0 became eth0 with no warning after kernel version bump; network config disrupted
-Date: Fri, 10 Sep 2021 20:18:01 +0000
-Message-ID: <137316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k4dirstat: 3.2.2 -> 3.3.0
+Date: Fri, 10 Sep 2021 20:18:22 +0000
+Message-ID: <137255.c917185977@nixpkgs.nixlore.dev>
+In-Reply-To: <137255@nixpkgs.nixlore.dev>
+References: <137255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137316
-X-GitHub-Login: elmarsto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137255#issuecomment-917185977
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Problem
+Result of `nixpkgs-review pr 137255` at 2b9626ef run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-After a kernel version bump, it appears that enp5s0 became eth0 with no warning. This caused my network configuration to cease to function. 
+  1 package built successfully:
 
-I fixed the problem by booting into the generation immediately before the kernel version bump, and then `nixos-rebuild switch` to give me the niceties of my current config. Of course, the bug will return when I reboot.
+- k4dirstat
 
-# Steps to reproduce
+  2 suggestions:
 
-- uncertain; it may only affect some NICs; I have not yet grepped the kernel changelog to find out what, exactly, changed, or why.
+- warning: unused-argument
 
-
-# Additional context
- - We've been here before; see https://github.com/NixOS/nixpkgs/issues/71086
- - My sense is that linux kernel naming scheme has become volatile, and that interface names are no longer a reliable way of picking out specific NICs
-
-
-# Suggested Fix
-    Allow referring to network interfaces (in configuration.nix) by MAC address. Something along the lines of:
-
-networking.interfacesByMac."AA:BB:CC:DD:EE:FF:00" = {
- ipv4.addresses = [....]
-}
-
-would also need to be able to refer by MAC address in e.g. networking.firewall.interfaces, and everywhere else (networkmanager.unmanaged, etc.)
-
-This would be substantially more stable for config, given how mutable linux kernel ethernet interface naming scheme has become
-
-
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.61, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(lattice): `"nixos-21.05.2987.fd6dba47199, unstable-21.11pre313466.bc06c93905f"`
- - channels(root): `"nixos-21.11pre313614.09cd65b33c5, nixos-unstable, unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Unused argument: `kdoctools`.
+Near pkgs/applications/misc/k4dirstat/default.nix:4:3:
 ```
+  |
+4 | , kdoctools
+  |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137316
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/misc/k4dirstat/default.nix:37:5:
+```
+   |
+37 |     license = licenses.gpl2;
+   |     ^
+```
