@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use a serial bluetooth device
-Date: Fri, 10 Sep 2021 23:18:44 +0000
-Message-ID: <116328.c917268526@nixpkgs.nixlore.dev>
-In-Reply-To: <116328@nixpkgs.nixlore.dev>
-References: <116328@nixpkgs.nixlore.dev>
+Subject: Re: libstdcxx5 fails to build (master)
+Date: Fri, 10 Sep 2021 23:18:51 +0000
+Message-ID: <116261.c917268645@nixpkgs.nixlore.dev>
+In-Reply-To: <116261@nixpkgs.nixlore.dev>
+References: <116261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116328#issuecomment-917268526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116261#issuecomment-917268645
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
