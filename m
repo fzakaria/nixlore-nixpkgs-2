@@ -1,19 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libttng-ust: create compatibility symlink for powershell
-Date: Fri, 10 Sep 2021 08:03:52 +0000
-Message-ID: <136544.c916713640@nixpkgs.nixlore.dev>
-In-Reply-To: <136544@nixpkgs.nixlore.dev>
-References: <136544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: disable NEON on armv7l
+Date: Fri, 10 Sep 2021 08:45:21 +0000
+Message-ID: <136079.r751185901@nixpkgs.nixlore.dev>
+In-Reply-To: <136079@nixpkgs.nixlore.dev>
+References: <136079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136544#issuecomment-916713640
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136079#pullrequestreview-751185901
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-> Presumably the library number was bumped for a reason i.e. backwards
-> incompatibility?
+Did native build on my armv7l sbc - it works.
 
-One would think so, but powershell at least works fine with this hack in place.
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
