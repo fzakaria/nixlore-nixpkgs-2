@@ -1,34 +1,56 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scikit-learn: 0.24.1 -> 0.24.2
-Date: Fri, 10 Sep 2021 12:07:03 +0000
-Message-ID: <137267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scikit-learn: remove old patch
+Date: Fri, 10 Sep 2021 12:07:04 +0000
+Message-ID: <137267.patch.7cab2fe5eb8f@nixpkgs.nixlore.dev>
+In-Reply-To: <137267@nixpkgs.nixlore.dev>
+References: <137267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137267/commits/7cab2fe5eb8fca950d48a874515eff259010eb42
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to scikit-learn to the latest release.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137267
-base-commit: 14d784c45d732d214a7ed6f4bed54d8542f9d07b
+ .../python-modules/scikit-learn/default.nix        | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
+index 6f4ad1d2bd15..e7b7bce57278 100644
+--- a/pkgs/development/python-modules/scikit-learn/default.nix
++++ b/pkgs/development/python-modules/scikit-learn/default.nix
+@@ -2,7 +2,6 @@
+ , lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+ , gfortran
+ , glibcLocales
+ , numpy
+@@ -19,23 +18,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "scikit-learn";
+-  version = "0.24.1";
++  version = "0.24.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "oDNKGALmTWVgIsO/q1anP71r9LEpg0PzaIryFRgQu98=";
++    sha256 = "0UcBoSQXkwOSzTiY6WRs9WcMGQuTNiXr51EbH317hzY=";
+   };
+ 
+-  patches = [
+-    # This patch fixes compatibility with numpy 1.20. It was merged before 0.24.1 was released,
+-    # but for some reason was not included in the 0.24.1 release tarball.
+-    (fetchpatch {
+-      url = "https://github.com/scikit-learn/scikit-learn/commit/e7ef22c3ba2334cb3b476e95d7c083cf6b48ce56.patch";
+-      sha256 = "174554k1pbf92bj7wgq0xjj16bkib32ailyhwavdxaknh4bd9nmv";
+-    })
+-  ];
+-
+   buildInputs = [
+     pillow
+     gfortran
