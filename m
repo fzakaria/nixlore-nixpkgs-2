@@ -1,15 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] Merge pull request #135667 from thomasSDK/3-perlPackages
-Date: Fri, 10 Sep 2021 16:33:35 +0000
-Message-ID: <137297.patch.4ee9590d2ff6@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] libxc: 5.1.5 -> 5.1.6
+Date: Fri, 10 Sep 2021 16:33:36 +0000
+Message-ID: <137297.patch.dc3060a01277@nixpkgs.nixlore.dev>
 In-Reply-To: <137297@nixpkgs.nixlore.dev>
 References: <137297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/4ee9590d2ff6061c910056076f6d77fb400cce91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/dc3060a012775510579b8a36a8112bbb750c0ac8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4ee9590d2ff6061c910056076f6d77fb400cce91 is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/libxc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxc/default.nix b/pkgs/development/libraries/libxc/default.nix
+index 0680e4b832ce..b46bc9626302 100644
+--- a/pkgs/development/libraries/libxc/default.nix
++++ b/pkgs/development/libraries/libxc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libxc";
+-  version = "5.1.5";
++  version = "5.1.6";
+ 
+   src = fetchFromGitLab {
+     owner = "libxc";
+     repo = "libxc";
+     rev = version;
+-    sha256 = "0cy3x2zn1bldc5i0rzislfbc8h4nqgds445jkfqjv0d1shvdy0zn";
++    sha256 = "07iljmv737kx24kd33x9ndf5l854mwslg9x2psqm12k07jmq9wjw";
+   };
+ 
+   buildInputs = [ gfortran ];
