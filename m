@@ -1,23 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/teams: add openstack
-Date: Fri, 10 Sep 2021 16:58:54 +0000
-Message-ID: <137295.rc706335086@nixpkgs.nixlore.dev>
-In-Reply-To: <137295.rc706330535@nixpkgs.nixlore.dev>
-References: <137295@nixpkgs.nixlore.dev> <137295.rc706330535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-miio: 0.5.7 -> 0.5.8
+Date: Fri, 10 Sep 2021 17:00:06 +0000
+Message-ID: <137289.c917060160@nixpkgs.nixlore.dev>
+In-Reply-To: <137289@nixpkgs.nixlore.dev>
+References: <137289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137295#discussion_r706335086
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137289#issuecomment-917060160
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -178,6 +178,15 @@ with lib.maintainers; {
->      scope = "Maintain the ecosystem around Matrix, a decentralized messenger.";
->    };
->  
-> +  openstack = {
-> +    memebers = [
+Result of `nixpkgs-review pr 137289` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-PR fixing it at #137299
+  3 packages built:
+
+- home-assistant
+- python38Packages.python-miio
+- python39Packages.python-miio
