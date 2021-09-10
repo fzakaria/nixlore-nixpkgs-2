@@ -1,26 +1,35 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.ipfs: Fix startup after unclean shutdown.
-Date: Fri, 10 Sep 2021 11:57:57 +0000
-Message-ID: <137113.c916847979@nixpkgs.nixlore.dev>
-In-Reply-To: <137113@nixpkgs.nixlore.dev>
-References: <137113@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_oh-my-zsh:_2021-09-07_=E2=86=92_2021-09-09?=
+Date: Fri, 10 Sep 2021 11:59:52 +0000
+Message-ID: <137265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137113#issuecomment-916847979
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137265
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/ipfs/go-ipfs/issues/8407#issuecomment-915266567
+###### Motivation for this change
+Update
 
-Upstream doesn't seem very interested in solving the problem. We can switch this in for the proposed flag if it ever gets added but basically their stance is that since we have the API socket open (systemd socket activation will hold the unix or IP socket open and queue requests while we start up) it is reasonable that `ipfs config profile apply` hangs. There are some legitimate complex scenarios here that makes this difficult if not impossible to handle automatically.
+###### Things done
 
-So basically unless upstream does something to help out we have 2 main options:
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-1. Disable socket-activation and socket passing.
-2. Implement this.
-
-I much prefer the second option because socket activation provides a large number of features such as parallel startup, hitless restarts and gives us more control over the socket.
-
-I agree that NixOS probably isn't the only distro to hit this issue, anyone who tries to do this type of configuration on startup will likely have the same problem. But until upstream fixes the problem this is the best we can do IIUC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137265
+base-commit: ded7b6cb1bf3d6d03328b3f592069f2c4956a97f
