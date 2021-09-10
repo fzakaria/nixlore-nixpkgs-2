@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sqlite-lua: fix postPatch substituting nonexistent file
-Date: Fri, 10 Sep 2021 17:07:02 +0000
-Message-ID: <136942.c917066234@nixpkgs.nixlore.dev>
-In-Reply-To: <136942@nixpkgs.nixlore.dev>
-References: <136942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcp9020cdw{lpr,-cupswrapper}: init at 1.1.2
+Date: Fri, 10 Sep 2021 17:08:06 +0000
+Message-ID: <136897.rc706340567@nixpkgs.nixlore.dev>
+In-Reply-To: <136897.patch.bc4d8649d9de@nixpkgs.nixlore.dev>
+References: <136897@nixpkgs.nixlore.dev> <136897.patch.bc4d8649d9de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136942#issuecomment-917066234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136897#discussion_r706340567
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase on master and integrate the review suggestions.
+> diff --git a/pkgs/misc/cups/drivers/brother/dcp9020cdw/default.nix b/pkgs/misc/cups/drivers/brother/dcp9020cdw/default.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +, coreutils
+> +, gnugrep
+> +, which
+> +, gawk
+> +}:
+> +
+> +let
+> +  version = "1.1.2-1";
+
+```suggestion
+  version = "1.1.2";
+```
