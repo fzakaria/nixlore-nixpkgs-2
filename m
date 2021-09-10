@@ -1,15 +1,36 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multimc: add Microsoft account support
-Date: Fri, 10 Sep 2021 18:23:39 +0000
-Message-ID: <137147.c917116839@nixpkgs.nixlore.dev>
-In-Reply-To: <137147@nixpkgs.nixlore.dev>
-References: <137147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] telfhash: unstable-2021-01-29 -> 0.9.8
+Date: Fri, 10 Sep 2021 18:36:58 +0000
+Message-ID: <137305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137147#issuecomment-917116839
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137305
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... I won't be able to test the final binary for a few hours, but I tested the build in `nix-shell` and the code after `patchPhase` was pretty much the same as the original PR, which I did test.
+###### Motivation for this change
+
+New upstream version that fixes bugs and removes the need for extra patch.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137305
+base-commit: a6fbb0b67ddf15f495c3fff0a05beb7885759863
