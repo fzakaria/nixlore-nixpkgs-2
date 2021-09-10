@@ -1,15 +1,17 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multimc: add Microsoft account support
-Date: Fri, 10 Sep 2021 21:19:43 +0000
-Message-ID: <137147.c917218773@nixpkgs.nixlore.dev>
-In-Reply-To: <137147@nixpkgs.nixlore.dev>
-References: <137147@nixpkgs.nixlore.dev>
+Subject: Re: enp5s0 became eth0 with no warning after kernel version bump; network config disrupted
+Date: Fri, 10 Sep 2021 21:23:58 +0000
+Message-ID: <137316.c917221039@nixpkgs.nixlore.dev>
+In-Reply-To: <137316@nixpkgs.nixlore.dev>
+References: <137316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137147#issuecomment-917218773
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137316#issuecomment-917221039
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue ended up being pretty simple... it's an argument to `multimc`, not Nixpkgs itself. Running `nix-build -E '(import (builtins.fetchTarball https://github.com/leo60228/nixpkgs/archive/refs/heads/mmc-microsoft.tar.gz) {}).multimc.override { msaClientID = "<some client id>"; }'` works.
+The linux kernel has always followed the traditional naming scheme: eth0, eth1, wlan0, etc. What's responsible for the so called "predictable" naming scheme (like enp5s0) is systemd, so I'd say this is a bug in either systemd or the way we configure it in NixOS.  If would help tracking this down if you could tell us what `nixos-version` in the last good and first bad generation.
+
+By the way, if you have been setting static routes or addresses, the best way to make the configuration robust is assigning a custom name to the interfaces you need by matching the MAC address, as you suggested. This [chapter](https://nixos.org/manual/nixos/stable/#sec-custom-ifnames) of the NixOS manual shows how.
