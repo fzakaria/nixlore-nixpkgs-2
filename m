@@ -1,23 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/teams: add openstack
-Date: Fri, 10 Sep 2021 16:51:44 +0000
-Message-ID: <137295.rc706330535@nixpkgs.nixlore.dev>
-In-Reply-To: <137295.patch.81b4ca7fc397@nixpkgs.nixlore.dev>
-References: <137295@nixpkgs.nixlore.dev> <137295.patch.81b4ca7fc397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.rq: 1.9.0 -> 1.10
+Date: Fri, 10 Sep 2021 16:51:54 +0000
+Message-ID: <137270.c917053525@nixpkgs.nixlore.dev>
+In-Reply-To: <137270@nixpkgs.nixlore.dev>
+References: <137270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137295#discussion_r706330535
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137270#issuecomment-917053525
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -178,6 +178,15 @@ with lib.maintainers; {
->      scope = "Maintain the ecosystem around Matrix, a decentralized messenger.";
->    };
->  
-> +  openstack = {
-> +    memebers = [
+Result of `nixpkgs-review pr 137270` at d6be990a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-typo => members
+  2 packages built successfully:
+
+- python38Packages.rq
+- python39Packages.rq
+
+--------
+
+Result of `nixpkgs-review pr 137270` at d6be990a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.rq
+- python39Packages.rq
