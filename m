@@ -1,17 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Add dry activation for users/groups
-Date: Fri, 10 Sep 2021 17:40:12 +0000
-Message-ID: <136605.c917088988@nixpkgs.nixlore.dev>
-In-Reply-To: <136605@nixpkgs.nixlore.dev>
-References: <136605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-facebook: init at 0.3.1
+Date: Fri, 10 Sep 2021 17:42:28 +0000
+Message-ID: <136716.rc706361262@nixpkgs.nixlore.dev>
+In-Reply-To: <136716.rc706262108@nixpkgs.nixlore.dev>
+References: <136716@nixpkgs.nixlore.dev> <136716.rc706262108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136605#issuecomment-917088988
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136716#discussion_r706361262
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: https://github.com/ryantm/agenix/issues/55
+> diff --git a/pkgs/servers/mautrix-facebook/default.nix b/pkgs/servers/mautrix-facebook/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    unpaddedbase64
+> +    yarl
+> +  ] ++ lib.optional enableSystemd systemd;
+> +
+> +  doCheck = false;
+> +
+> +  prePatch = ''
+> +    sed -ie 's/^asyncpg.*/asyncpg>=0.20/' requirements.txt
 
-@dasJ it seems to me like this is maybe a bug with this that it considers an activation script to support dry-activation when one of its deps does not support it.
+Please use substituteInPlace and postPatch.
