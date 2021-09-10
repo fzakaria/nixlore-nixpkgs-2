@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yangson: 1.4.9 -> 1.4.10
-Date: Fri, 10 Sep 2021 15:35:47 +0000
-Message-ID: <137213.merged.1631288147@nixpkgs.nixlore.dev>
-In-Reply-To: <137213@nixpkgs.nixlore.dev>
-References: <137213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 91.0.3 -> 91.1.0 [High security fixes]
+Date: Fri, 10 Sep 2021 15:37:22 +0000
+Message-ID: <137175.merged.1631288242@nixpkgs.nixlore.dev>
+In-Reply-To: <137175@nixpkgs.nixlore.dev>
+References: <137175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137213
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137175
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ae9dc802b9d2d1458e23e62ac51930ea080adb6.
+Merged into master as 0e24c87754430cb6ad2f8c8c8021b29834a8845e.
