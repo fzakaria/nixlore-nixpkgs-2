@@ -1,38 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dcp9020cdw{lpr,-cupswrapper}: init at 1.1.2
-Date: Fri, 10 Sep 2021 14:48:54 +0000
-Message-ID: <136897.c916962361@nixpkgs.nixlore.dev>
-In-Reply-To: <136897@nixpkgs.nixlore.dev>
-References: <136897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-facebook: init at 0.3.1
+Date: Fri, 10 Sep 2021 15:10:19 +0000
+Message-ID: <136716.rc706261500@nixpkgs.nixlore.dev>
+In-Reply-To: <136716.patch.33bbe582996d@nixpkgs.nixlore.dev>
+References: <136716@nixpkgs.nixlore.dev> <136716.patch.33bbe582996d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136897#issuecomment-916962361
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136716#discussion_r706261500
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review pr 136897`
-fails with
-```
-error: builder for '/nix/store/ykv74d8kvzmxbbljk7rg8h7mp5pdxx6k-dcp9020cdw-cupswrapper-1.1.2-1.drv' failed with exit code 1;
-       last 2 log lines:
-       > unpacking sources
-       > variable $src or $srcs should point to the source
-       For full logs, run 'nix log /nix/store/ykv74d8kvzmxbbljk7rg8h7mp5pdxx6k-dcp9020cdw-cupswrapper-1.1.2-1.drv'.
-error: builder for '/nix/store/id2y727sjgcw5q73i3bpwk28qvsyxyhv-dcp9020cdw-lpr-1.1.2-1.drv' failed with exit code1;
-       last 2 log lines:
-       > unpacking sources
-       > variable $src or $srcs should point to the source
-       For full logs, run 'nix log /nix/store/id2y727sjgcw5q73i3bpwk28qvsyxyhv-dcp9020cdw-lpr-1.1.2-1.drv'.
-error: 2 dependencies of derivation '/nix/store/rmnifvyfhhndgxpyv1b3z3afrixhklps-review-shell.drv' failed to build
-```
-https://github.com/NixOS/nixpkgs/pull/136897#discussion_r702991214
-https://github.com/NixOS/nixpkgs/pull/136897#discussion_r702991057
-these will fix it
+> diff --git a/pkgs/servers/mautrix-facebook/default.nix b/pkgs/servers/mautrix-facebook/default.nix
+> @@ -0,0 +1,59 @@
+> +{
+> +  enableSystemd ? stdenv.isLinux,
+> +  fetchFromGitHub,
+> +  lib,
+> +  python3,
+> +  stdenv,
+> +}:
 
-fyi you can build the package by doing 
-```
-nix-build '.' -A dcp9020cdw-cupswrapper
-nix-build '.' -A dcp9020cdwlpr
-```
+Formatting here is inconsistent with most other nix files here.
