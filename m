@@ -1,17 +1,30 @@
-From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mailpile: 1.0.0rc2 -> 1.0.0rc6
-Date: Fri, 10 Sep 2021 07:30:32 +0000
-Message-ID: <135543.r751123410@nixpkgs.nixlore.dev>
-In-Reply-To: <135543@nixpkgs.nixlore.dev>
-References: <135543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] senv: 0.5.0 -> 0.7.0
+Date: Fri, 10 Sep 2021 13:53:44 +0000
+Message-ID: <135282.rc706201226@nixpkgs.nixlore.dev>
+In-Reply-To: <135282.patch.ce6ef94b4c61@nixpkgs.nixlore.dev>
+References: <135282@nixpkgs.nixlore.dev> <135282.patch.ce6ef94b4c61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135543#pullrequestreview-751123410
-X-GitHub-Login: gytis-ivaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135282#discussion_r706201226
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/senv/default.nix b/pkgs/applications/misc/senv/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+> +  version = "0.7.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "SpectralOps";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "014422sdks2xlpsgvynwibz25jg1fj5s8dcf8b1j6djgq5glhfaf";
+> +    sha256 = "sha256-TjlIX8FPNiPDQo41pIt04cki/orc+v30pV3o2bQQhAQ=";
 
-Reviewed-by: gytis-ivaskevicius <gytis-ivaskevicius@users.noreply.github.com>
+```
+$ nix to-sri --type sha256 014422sdks2xlpsgvynwibz25jg1fj5s8dcf8b1j6djgq5glhfaf
+sha256-TjlIX8FPNiPDQo41pIt04cki/orc+v30pV3o2bQQhAQ=
+```
