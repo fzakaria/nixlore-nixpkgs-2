@@ -1,22 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [WIP] Peertube package (opening for collaboration+help)
-Date: Fri, 10 Sep 2021 06:00:28 +0000
-Message-ID: <137220.c916652311@nixpkgs.nixlore.dev>
-In-Reply-To: <137220@nixpkgs.nixlore.dev>
-References: <137220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitmask-vpn: init at 0.21.6
+Date: Fri, 10 Sep 2021 06:01:16 +0000
+Message-ID: <137247.c916652640@nixpkgs.nixlore.dev>
+In-Reply-To: <137247@nixpkgs.nixlore.dev>
+References: <137247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137220#issuecomment-916652311
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137247#issuecomment-916652640
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What a coincidence, I was just working on this today.
-I opened an issue upstream to document the fact that angular/cli is not into their package.json
-https://github.com/Chocobozzz/PeerTube/issues/4393
+Result of `nixpkgs-review pr 137247` at c234a58e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I also had problems building on the server, I added an issue here
-https://github.com/Chocobozzz/PeerTube/issues/4394
+  2 packages built successfully:
 
-I had a couple of fixes for this that I am testing right now on this PR
+- calyx-vpn
+- riseup-vpn
+
+--------
+
+Result of `nixpkgs-review pr 137247` at 605b5af8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- calyx-vpn
+- riseup-vpn
