@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc 8.x: fix cross compilation to windows
-Date: Thu, 09 Sep 2021 15:10:34 +0000
-Message-ID: <132199.merged.1631200234@nixpkgs.nixlore.dev>
-In-Reply-To: <132199@nixpkgs.nixlore.dev>
-References: <132199@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 104: fossil-2.15.1: 1 advisory [7.5]
+Date: Fri, 10 Sep 2021 19:57:49 +0000
+Message-ID: <132117.closed.1631303869@nixpkgs.nixlore.dev>
+In-Reply-To: <132117@nixpkgs.nixlore.dev>
+References: <132117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132199
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132117
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 29a06adb0741393eb27b454f42db1e2ab1721845.
+Closed.
