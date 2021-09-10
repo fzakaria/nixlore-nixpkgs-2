@@ -1,47 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] grafana: 8.1.2 -> 8.1.3
-Date: Fri, 10 Sep 2021 16:33:57 +0000
-Message-ID: <137297.patch.427403fc3bf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] virtualbox: remove components/VBoxREM.so when hardened or headless is enabled arch does it as well https://github.com/archlinux/svntogit-community/blob/1b2aaf41138f4f00aca84700fe08bb213d909f79/trunk/PKGBUILD#L184
+Date: Fri, 10 Sep 2021 16:33:58 +0000
+Message-ID: <137297.patch.e740711cf6a1@nixpkgs.nixlore.dev>
 In-Reply-To: <137297@nixpkgs.nixlore.dev>
 References: <137297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/427403fc3bf0e4b6b5bec7a882d2e2fe6890f5dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/e740711cf6a18d9e2d2965e07b6f6913e6b62d8b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v8.1.3
 ---
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/virtualization/virtualbox/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 379a50770447..a297dd0eea95 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index c693fa8fdcf1..f54f9d84546b 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -200,6 +200,11 @@ in stdenv.mkDerivation {
+       done
+     ''}
  
- buildGoModule rec {
-   pname = "grafana";
--  version = "8.1.2";
-+  version = "8.1.3";
++    # https://github.com/NixOS/nixpkgs/issues/137104
++    ${optionalString (enableHardening || headless) ''
++      rm $libexec/components/VBoxREM.so
++    ''}
++
+     cp -rv out/linux.*/${buildType}/bin/src "$modsrc"
+   '';
  
-   excludedPackages = "\\(alert_webhook_listener\\|clean-swagger\\|release_publisher\\|slow_proxy\\|slow_proxy_mac\\|macaron\\)";
- 
-@@ -10,12 +10,12 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "sha256-xlERuPkhPEHbfX7bVoc9CjqYe/P0Miiyu5c067LLS1M=";
-+    sha256 = "sha256-gJO21qTTiP6/8Oln0w89UYEYWb6pIlXvKfiALAUAjnM=";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "sha256-0fzCwkVHrBFiSKxvyTK0Xu8wHpyo58u+a9c7daaUCc0=";
-+    sha256 = "sha256-1ZZMZEErt/OD55mEu/mF2XrsZcDVk700jRkTcYK14rE=";
-   };
- 
-   vendorSha256 = "sha256-DFD6orsM5oDOLgHbCbrD+zNKVGbQT3Izm1VtNCZO40I=";
