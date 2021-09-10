@@ -1,35 +1,47 @@
-From: "Geoff Reedy" <geoff@programmer-monk.net>
+From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] mkShell: exclude inputsFrom from merged inputs (#137005)
-Date: Fri, 10 Sep 2021 16:33:39 +0000
-Message-ID: <137297.patch.087513bc11ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] plexamp: 3.5.0 -> 3.7.0
+Date: Fri, 10 Sep 2021 16:33:40 +0000
+Message-ID: <137297.patch.b32e2cfc1dd2@nixpkgs.nixlore.dev>
 In-Reply-To: <137297@nixpkgs.nixlore.dev>
 References: <137297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/087513bc11ed548a98587a7ac6b69472e3323231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137297/commits/b32e2cfc1dd21bbcf05fb1c313a112f18306693d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The motivation for inputsFrom is to create a shell environment that is suitable for development of the packages listed in inputsFrom. This commit filters out any dependencies from one package in inputsFrom to another when computing the shell environment's inputs. This supports the use case where several closely related packages (perhaps even built from the same source tree) are being mutually developed. It is assumed that the user will configure their environment to resolve dependencies between these mutually developed packages.
 ---
- pkgs/build-support/mkshell/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/plexamp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/mkshell/default.nix b/pkgs/build-support/mkshell/default.nix
-index 7ca4cc23c1d5..f85a11394cb5 100644
---- a/pkgs/build-support/mkshell/default.nix
-+++ b/pkgs/build-support/mkshell/default.nix
-@@ -14,8 +14,9 @@
- , ...
- }@attrs:
- let
--  mergeInputs = name: lib.concatLists (lib.catAttrs name
--    ([ attrs ] ++ inputsFrom));
-+  mergeInputs = name:
-+    (attrs.${name} or []) ++
-+    (lib.subtractLists inputsFrom (lib.catAttrs name inputsFrom));
+diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
+index 9921c1b7e88b..7e1865462e63 100644
+--- a/pkgs/applications/audio/plexamp/default.nix
++++ b/pkgs/applications/audio/plexamp/default.nix
+@@ -2,13 +2,13 @@
  
-   rest = builtins.removeAttrs attrs [
-     "packages"
+ let
+   pname = "plexamp";
+-  version = "3.5.0";
++  version = "3.7.0";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://plexamp.plex.tv/plexamp.plex.tv/desktop/Plexamp-${version}.AppImage";
+     name="${pname}-${version}.AppImage";
+-    sha512 = "NjhrtGQsIbNDmGPEDmEbaHSfvUTFb1e7yPorF/BzWTfwVoFZEJiNzP/1k+zTJ4Yfd4mG0W0GYx0jh8m/micWIg==";
++    sha512 = "YixaO54+V9RTYS+Of7AVvBtxUEuCdbzlJmyIBj5k8jlD0bvRP1XwIIeADnofKBLAa2ZsmiQunznPLsjQWgr4JA==";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
+@@ -34,7 +34,7 @@ in appimageTools.wrapType2 {
+   meta = with lib; {
+     description = "A beautiful Plex music player for audiophiles, curators, and hipsters";
+     homepage = "https://plexamp.com/";
+-    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/30";
++    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/31";
+     license = licenses.unfree;
+     maintainers = with maintainers; [ killercup synthetica ];
+     platforms = [ "x86_64-linux" ];
