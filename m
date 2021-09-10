@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] glib: 2.68.2 -> 2.68.4
-Date: Fri, 10 Sep 2021 15:49:47 +0000
-Message-ID: <136579.merged.1631288987@nixpkgs.nixlore.dev>
-In-Reply-To: <136579@nixpkgs.nixlore.dev>
-References: <136579@nixpkgs.nixlore.dev>
+Subject: Re: mesa doesn't cross-compile anymore
+Date: Fri, 10 Sep 2021 16:20:26 +0000
+Message-ID: <136926.c917033664@nixpkgs.nixlore.dev>
+In-Reply-To: <136926@nixpkgs.nixlore.dev>
+References: <136926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136579
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136926#issuecomment-917033664
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as 9b13260e5f7fb13cc00bbe2c171a0fc885204557.
+A cross file might be the way to go, but Mesa is just using the standard Meson LLVM detection stuff, right?  If so, we'd want this to be fixed using our normal cross file, so it worked for all packages, not just mesa, right?
