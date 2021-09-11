@@ -1,22 +1,15 @@
-From: "dlesl" <dlesl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: make systemd optional, add `pkgs.beam_minimal`
-Date: Sat, 11 Sep 2021 13:35:15 +0000
-Message-ID: <137376.rc706613947@nixpkgs.nixlore.dev>
-In-Reply-To: <137376.rc706613202@nixpkgs.nixlore.dev>
-References: <137376@nixpkgs.nixlore.dev> <137376.rc706613202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k4dirstat: 3.2.2 -> 3.3.0
+Date: Sat, 11 Sep 2021 13:36:41 +0000
+Message-ID: <137255.merged.1631367401@nixpkgs.nixlore.dev>
+In-Reply-To: <137255@nixpkgs.nixlore.dev>
+References: <137255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137376#discussion_r706613947
-X-GitHub-Login: dlesl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137255
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-> @@ -1,4 +1,7 @@
-> -{ beam, callPackage, wxGTK30, buildPackages, wxSupport ? true }:
-> +{ beam, callPackage, wxGTK30, buildPackages
-> +, wxSupport ? true
-> +, systemdSupport ? true
-
-oops :D
+Merged into master as b30f86337e4e5d2cf97384a9b050800e3a0f539b.
