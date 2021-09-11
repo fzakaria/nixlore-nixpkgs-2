@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks: compress-man-pages.sh: Do not attempt to compress .xz files
-Date: Sat, 11 Sep 2021 01:03:12 +0000
-Message-ID: <134881.merged.1631322192@nixpkgs.nixlore.dev>
-In-Reply-To: <134881@nixpkgs.nixlore.dev>
-References: <134881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: drop aarch64 gcc8 workaround
+Date: Sat, 11 Sep 2021 01:05:04 +0000
+Message-ID: <135042.closed.1631322304@nixpkgs.nixlore.dev>
+In-Reply-To: <135042@nixpkgs.nixlore.dev>
+References: <135042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134881
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135042
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fb2781ff0a63e00d12b75171f5d980aaeeb7a8c3.
+Closed without merging.
