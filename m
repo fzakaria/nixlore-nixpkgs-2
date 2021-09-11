@@ -1,37 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlfluff: 0.6.4 -> 0.6.5
-Date: Sat, 11 Sep 2021 16:49:02 +0000
-Message-ID: <137403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlfluff: 0.6.4 -> 0.6.5
+Date: Sat, 11 Sep 2021 16:49:03 +0000
+Message-ID: <137403.patch.36649cb7da0a@nixpkgs.nixlore.dev>
+In-Reply-To: <137403@nixpkgs.nixlore.dev>
+References: <137403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137403/commits/36649cb7da0a9117cd6c2d4c0dfd1651801e822f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.6.5
-
-Change log: https://github.com/sqlfluff/sqlfluff/releases/tag/0.6.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137403
-base-commit: 1a6243f448be07646202a98d82f4d2bcda378504
+ pkgs/development/tools/database/sqlfluff/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/database/sqlfluff/default.nix b/pkgs/development/tools/database/sqlfluff/default.nix
+index 6661dfce8fba..348111c5e4f9 100644
+--- a/pkgs/development/tools/database/sqlfluff/default.nix
++++ b/pkgs/development/tools/database/sqlfluff/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "sqlfluff";
+-  version = "0.6.4";
++  version = "0.6.5";
+   disabled = python3.pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-etnHr0epu7L/qIYNnJ2NOEL1ZmE/U62KpXSsiWsJJn0=";
++    sha256 = "sha256-JUvwp4Ptu1URWO7wyeOCjwjGW4S0XqYZwNjCyR3H/rc=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
