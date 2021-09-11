@@ -1,39 +1,34 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] cmake: 3.21.1 -> 3.21.2
-Date: Sat, 11 Sep 2021 03:25:50 +0000
-Message-ID: <137344.patch.daa117525539@nixpkgs.nixlore.dev>
-In-Reply-To: <137344@nixpkgs.nixlore.dev>
-References: <137344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pg_topn: 2.3.1 -> 2.4.0
+Date: Sat, 11 Sep 2021 03:32:19 +0000
+Message-ID: <137345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344/commits/daa1175255391663ee97d1dd0940d7a7eb5c0078
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137345
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.21.1 has a bug which causes darktable to fail to compile (passes weird
-  arguments to ar in the ninja-generated files), which is fixed in
-  3.21.2.
----
- pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index a4532781943f..6cb257256fc0 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -17,11 +17,11 @@ stdenv.mkDerivation rec {
-     + lib.optionalString isBootstrap "-boot"
-     + lib.optionalString useNcurses "-cursesUI"
-     + lib.optionalString withQt5 "-qt5UI";
--  version = "3.21.1";
-+  version = "3.21.2";
- 
-   src = fetchurl {
-     url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
--    sha256 = "sha256-+sORUXHU3/JZE5ddcS925prvRL9zi6e5dnk6RYtM/tQ=";
-+    sha256 = "sha256-lCdeC2HIS7QnEPUyCiPG3LLG7gMq59KmFvU/aLPSFlk=";
-   };
- 
-   patches = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137345
+base-commit: 3a84bf77ea9887c792492bd082761a1662da3c7b
