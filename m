@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdns: 2020-11-22 -> 2021-07-18
-Date: Sat, 11 Sep 2021 19:29:57 +0000
-Message-ID: <137137.rc706660307@nixpkgs.nixlore.dev>
-In-Reply-To: <137137.patch.7a9f5d69c88e@nixpkgs.nixlore.dev>
-References: <137137@nixpkgs.nixlore.dev> <137137.patch.7a9f5d69c88e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: disable checkPhase, expand installCheckPhase
+Date: Sat, 11 Sep 2021 19:35:13 +0000
+Message-ID: <137421.r751959360@nixpkgs.nixlore.dev>
+In-Reply-To: <137421@nixpkgs.nixlore.dev>
+References: <137421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137137#discussion_r706660307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137421#pullrequestreview-751959360
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/ncdns/default.nix b/pkgs/servers/dns/ncdns/default.nix
-> @@ -1,27 +1,104 @@
-> [...]
-> +
-> +  # Override the go-modules fetcher derivation to apply
-> +  # upstream's patch of the crypto/x509 library.
-> +  modBuildPhase = ''
-> +    go mod init github.com/namecoin/x509-compressed
-> +    go mod tidy
-> +    go generate ./...
-> +    go mod tidy
+Approved.
 
-Do we need to run tidy twice?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
