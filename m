@@ -1,90 +1,91 @@
 From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/24] python3Packages.hacking: init at 4.1.0
-Date: Sat, 11 Sep 2021 10:28:38 +0000
-Message-ID: <137368.patch.9af54f4731b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/24] python3Packages.osc-lib: init at 2.4.1
+Date: Sat, 11 Sep 2021 10:28:39 +0000
+Message-ID: <137368.patch.cddb6e320fa1@nixpkgs.nixlore.dev>
 In-Reply-To: <137368@nixpkgs.nixlore.dev>
 References: <137368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368/commits/9af54f4731b936dc254e27096ea21eb80f78f230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368/commits/cddb6e320fa110dcfb6bf6cb348d0fbb506145d8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hacking/default.nix        | 51 +++++++++++++++++++
+ .../python-modules/osc-lib/default.nix        | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/hacking/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/osc-lib/default.nix
 
-diff --git a/pkgs/development/python-modules/hacking/default.nix b/pkgs/development/python-modules/hacking/default.nix
+diff --git a/pkgs/development/python-modules/osc-lib/default.nix b/pkgs/development/python-modules/osc-lib/default.nix
 new file mode 100644
-index 000000000000..2c345691216d
+index 000000000000..8d0f9d51fb00
 --- /dev/null
-+++ b/pkgs/development/python-modules/hacking/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/osc-lib/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, cliff
++, oslo-i18n
++, oslo-utils
++, openstacksdk
 +, pbr
-+, flake8
++, requests-mock
++, simplejson
 +, stestr
-+, eventlet
-+, ddt
-+, testtools
-+, testscenarios
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hacking";
-+  version = "4.1.0";
++  pname = "osc-lib";
++  version = "2.4.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0fg19rlcky3n1y1ri61xyjp7534yzf8r102z9dw3zqg93f4kj20m";
++    sha256 = "1ianpk32vwdllpbk4zhfifqb5b064cbmia2hm02lcrh2m76z0zi5";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "flake8<3.9.0,>=3.8.0" "flake8"
-+  '';
-+
-+  nativeBuildInputs = [ pbr ];
++  nativeBuildInputs = [
++    pbr
++  ];
 +
 +  propagatedBuildInputs = [
-+    flake8
++    cliff
++    openstacksdk
++    oslo-i18n
++    oslo-utils
++    simplejson
 +  ];
 +
 +  checkInputs = [
-+    ddt
++    requests-mock
 +    stestr
-+    testscenarios
 +  ];
 +
 +  checkPhase = ''
 +    stestr run
 +  '';
 +
-+  pythonImportsCheck = [ "hacking" ];
++  pythonImportsCheck = [ "osc_lib" ];
 +
 +  meta = with lib; {
-+    description = "OpenStack Hacking Guideline Enforcement";
-+    homepage = "https://github.com/openstack/hacking";
++    description = "OpenStackClient Library";
++    homepage = "https://github.com/openstack/osc-lib";
 +    license = licenses.asl20;
 +    maintainers = teams.openstack.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 22d654a489fe..cdb0ab040846 100644
+index cdb0ab040846..be64536c2988 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3273,6 +3273,8 @@ in {
+@@ -5136,6 +5136,8 @@ in {
  
-   hachoir = callPackage ../development/python-modules/hachoir { };
+   osc = callPackage ../development/python-modules/osc { };
  
-+  hacking = callPackage ../development/python-modules/hacking { };
++  osc-lib = callPackage ../development/python-modules/osc-lib { };
 +
-   hdate = callPackage ../development/python-modules/hdate { };
+   oscrypto = callPackage ../development/python-modules/oscrypto { };
  
-   ha-ffmpeg = callPackage ../development/python-modules/ha-ffmpeg { };
+   oset = callPackage ../development/python-modules/oset { };
