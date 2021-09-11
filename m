@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] update blink and add related tool sipclients3
-Date: Sat, 11 Sep 2021 19:45:48 +0000
-Message-ID: <136924.rc706661951@nixpkgs.nixlore.dev>
+Date: Sat, 11 Sep 2021 19:46:00 +0000
+Message-ID: <136924.rc706661961@nixpkgs.nixlore.dev>
 In-Reply-To: <136924.patch.133c3767b460@nixpkgs.nixlore.dev>
 References: <136924@nixpkgs.nixlore.dev> <136924.patch.133c3767b460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924#discussion_r706661951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924#discussion_r706661961
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python3-sipsimple/default.nix b/pkgs/development/python-modules/python3-sipsimple/default.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +  version = "5.2.6";
-> +
-> +  src =
-> +    fetchFromGitHub {
-> +      name = pname;
-> +      owner = "AGProjects";
-> +      repo = "python3-sipsimple";
-> +      rev = "8271220956f7d76ed467398329530efa4546666a";
+> diff --git a/pkgs/development/python-modules/python3-xcaplib/default.nix b/pkgs/development/python-modules/python3-xcaplib/default.nix
+> @@ -0,0 +1,37 @@
+> +{ lib, fetchFromGitHub, buildPythonPackage, isPy3k, python3-application, lxml
+> +, gevent, python3-eventlib, ... }:
 
-Missing git tags I think. A petty.
+```suggestion
+, gevent, python3-eventlib }:
+```
