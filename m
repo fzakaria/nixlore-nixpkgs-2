@@ -1,17 +1,27 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitRepo: 2.16 -> 2.16.7
-Date: Sat, 11 Sep 2021 18:22:44 +0000
-Message-ID: <137413.r751941146@nixpkgs.nixlore.dev>
-In-Reply-To: <137413@nixpkgs.nixlore.dev>
-References: <137413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joshuto: init at 0.9.0
+Date: Sat, 11 Sep 2021 18:23:01 +0000
+Message-ID: <137201.rc706646418@nixpkgs.nixlore.dev>
+In-Reply-To: <137201.rc706644919@nixpkgs.nixlore.dev>
+References: <137201@nixpkgs.nixlore.dev> <137201.rc706644919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137413#pullrequestreview-751941146
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137201#discussion_r706646418
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/joshuto/default.nix b/pkgs/applications/misc/joshuto/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "08d6h7xwcgycw5bdzwwc6aaikcrw3yc7inkiydgml9q261kql7zl";
+> +    # upstream includes an outdated Cargo.lock that stops cargo from compiling
+> +    postFetch = ''
+> +      mkdir -p $out
+> +      tar xf $downloadedFile --strip=1 -C $out
+> +      substituteInPlace $out/Cargo.lock \
+> +        --replace 0.8.6 0.9.0
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+doesn't really matter since it is a one time change but ok
