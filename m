@@ -1,35 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.poolsense: 0.0.8 -> 0.1.0
-Date: Sat, 11 Sep 2021 07:11:39 +0000
-Message-ID: <137353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.poolsense: 0.0.8 -> 0.1.0
+Date: Sat, 11 Sep 2021 07:11:40 +0000
+Message-ID: <137353.patch.49d149307296@nixpkgs.nixlore.dev>
+In-Reply-To: <137353@nixpkgs.nixlore.dev>
+References: <137353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137353/commits/49d149307296fa49a2cf8d265d51e11100efc9a0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137353
-base-commit: 517d2b963f35abbca8ccc364141bc5f2b4e92974
+ pkgs/development/python-modules/poolsense/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/poolsense/default.nix b/pkgs/development/python-modules/poolsense/default.nix
+index 0ffdf8952277..10e50804ef58 100644
+--- a/pkgs/development/python-modules/poolsense/default.nix
++++ b/pkgs/development/python-modules/poolsense/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "poolsense";
+-  version = "0.0.8";
++  version = "0.1.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "09y4fq0gdvgkfsykpxnvmfv92dpbknnq5v82spz43ak6hjnhgcyp";
++    sha256 = "sha256-WCyuhk77QNJAiuzccrb2u0mfc81LYrYSSq9atgO0LdE=";
+   };
+ 
+   propagatedBuildInputs = [ aiohttp ];
