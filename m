@@ -1,25 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/mime: add config for associations between mimetypes and applications
-Date: Sat, 11 Sep 2021 01:11:21 +0000
-Message-ID: <120087.rc706536196@nixpkgs.nixlore.dev>
-In-Reply-To: <120087.rc706530870@nixpkgs.nixlore.dev>
-References: <120087@nixpkgs.nixlore.dev> <120087.rc706530870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dupeguru: 4.0.4 -> 4.1.1
+Date: Sat, 11 Sep 2021 05:27:57 +0000
+Message-ID: <120322.c917344582@nixpkgs.nixlore.dev>
+In-Reply-To: <120322@nixpkgs.nixlore.dev>
+References: <120322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120087#discussion_r706536196
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120322#issuecomment-917344582
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/mime.nix b/nixos/modules/config/xdg/mime.nix
-> @@ -1,9 +1,17 @@
->  { config, lib, pkgs, ... }:
->  
->  with lib;
-> +
-> +let
-> +  cfg = config.xdg.mime;
-> +  opts = with types; attrsOf (
-
-How about `associationOption[s]`?
+Thanks for the reminder !
