@@ -1,19 +1,38 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.59.1 -> 1.60.0
-Date: Sat, 11 Sep 2021 02:15:09 +0000
-Message-ID: <137328.c917320721@nixpkgs.nixlore.dev>
-In-Reply-To: <137328@nixpkgs.nixlore.dev>
-References: <137328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: Add python3Packages.jeepney as dependency
+Date: Sat, 11 Sep 2021 02:15:45 +0000
+Message-ID: <137331.c917320805@nixpkgs.nixlore.dev>
+In-Reply-To: <137331@nixpkgs.nixlore.dev>
+References: <137331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137328#issuecomment-917320721
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137331#issuecomment-917320805
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137328` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 137331` at 0f54dbf5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  1 package built successfully:
 
-- vscodium
+- calibre
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchFromGitHub`.
+Near pkgs/applications/misc/calibre/default.nix:4:3:
+```
+  |
+4 | , fetchFromGitHub
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 137331` at 0f54dbf5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- calibre
