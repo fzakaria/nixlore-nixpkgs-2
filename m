@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.quadrapassel: 40.1 -> 40.2
-Date: Sat, 11 Sep 2021 20:14:53 +0000
-Message-ID: <137433.patch.a5a4149b2f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <137433@nixpkgs.nixlore.dev>
-References: <137433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dm-tree: init at 0.1.6
+Date: Sat, 11 Sep 2021 20:15:19 +0000
+Message-ID: <137339.rc706664946@nixpkgs.nixlore.dev>
+In-Reply-To: <137339.rc706607290@nixpkgs.nixlore.dev>
+References: <137339@nixpkgs.nixlore.dev> <137339.rc706607290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137433/commits/a5a4149b2f6bf56b0513c57c99948ee058c4a025
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137339#discussion_r706664946
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/games/quadrapassel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  pname = "dm-tree";
+> +  version = "0.1.6";
+> +  format = "wheel";
+> +
+> +  # At the time of writing (8/19/21), there are releases for 3.6-3.9. Supporting
+> +  # all of them is a pain, so we focus on 3.9, the current nixpkgs python3
+> +  # version.
+> +  disabled = !isPy39;
 
-diff --git a/pkgs/desktops/gnome/games/quadrapassel/default.nix b/pkgs/desktops/gnome/games/quadrapassel/default.nix
-index c3724ef51058..956f9f842d3d 100644
---- a/pkgs/desktops/gnome/games/quadrapassel/default.nix
-+++ b/pkgs/desktops/gnome/games/quadrapassel/default.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "quadrapassel";
--  version = "40.1";
-+  version = "40.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "1d59sxmmmhi611hvr5jmsm276j9w20hc5yq4rk0s4d3svadyap79";
-+    sha256 = "C9giQUIHxzEj7WpJ9yPaWsjdTfXTXtwJn/6i4TmcwAo=";
-   };
- 
-   nativeBuildInputs = [
+EDIT: actually the real problem is that it requires bazel. Building python packages that require bazel is a huge PITA, cf. the tensorflow derivation 😬
