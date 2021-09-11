@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution: 3.40.3 -> 3.40.4
-Date: Sat, 11 Sep 2021 18:21:50 +0000
-Message-ID: <137399.merged.1631384510@nixpkgs.nixlore.dev>
-In-Reply-To: <137399@nixpkgs.nixlore.dev>
-References: <137399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joshuto: init at 0.9.0
+Date: Sat, 11 Sep 2021 18:22:38 +0000
+Message-ID: <137201.rc706646407@nixpkgs.nixlore.dev>
+In-Reply-To: <137201.rc706645042@nixpkgs.nixlore.dev>
+References: <137201@nixpkgs.nixlore.dev> <137201.rc706645042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137399
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137201#discussion_r706646407
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0240416f0dca383dd640f47bfd8ec54f4ef5f171.
+> diff --git a/pkgs/applications/misc/joshuto/default.nix b/pkgs/applications/misc/joshuto/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kamiyaa";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "08d6h7xwcgycw5bdzwwc6aaikcrw3yc7inkiydgml9q261kql7zl";
+> +    # upstream includes an outdated Cargo.lock that stops cargo from compiling
+> +    postFetch = ''
+
+this has to stay in `fetchFromGitHub` otherwise it will cause of mismatch of `Cargo.lock`s
