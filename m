@@ -1,27 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/doc: Convert more articles to CommonMark
-Date: Sat, 11 Sep 2021 22:00:01 +0000
-Message-ID: <137082.rc706695287@nixpkgs.nixlore.dev>
-In-Reply-To: <137082.patch.5aaeddee5f2d@nixpkgs.nixlore.dev>
-References: <137082@nixpkgs.nixlore.dev> <137082.patch.5aaeddee5f2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vtk_9: 9.0.1 -> 9.0.3
+Date: Sat, 11 Sep 2021 22:08:15 +0000
+Message-ID: <137448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137082#discussion_r706695287
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137448
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/administration/containers.chapter.md b/nixos/doc/manual/administration/containers.chapter.md
-> @@ -0,0 +1,28 @@
-> [...]
-> +command `nixos-container`, and declaratively, by specifying them in your
-> +`configuration.nix`. The declarative approach implies that containers
-> +get upgraded along with your host system when you run `nixos-rebuild`,
-> +which is often not what you want. By contrast, in the imperative
-> +approach, containers are configured and updated independently from the
-> +host system.
-> +
-> +```{=docbook}
+###### Motivation for this change
 
-This is a pandoc extension as well.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137448
+base-commit: 5d735134226cd13d79b30d87d19f0708537a1796
