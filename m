@@ -1,36 +1,31 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] staging-next fixups
-Date: Sat, 11 Sep 2021 03:25:43 +0000
-Message-ID: <137344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] aws-sam-cli: further loosen 'requests' dependency
+Date: Sat, 11 Sep 2021 03:25:44 +0000
+Message-ID: <137344.patch.6da8f606837b@nixpkgs.nixlore.dev>
+In-Reply-To: <137344@nixpkgs.nixlore.dev>
+References: <137344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344/commits/6da8f606837b9c51e185f5753babc44b98630a8c
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Try to get staging-next closer to being ready to merge into master.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137344
-base-commit: 455ef76700ca1b703879cef66333d7e9d4bebba7
+ pkgs/development/tools/aws-sam-cli/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
+index 40c9958c3447..c370cddbe436 100644
+--- a/pkgs/development/tools/aws-sam-cli/default.nix
++++ b/pkgs/development/tools/aws-sam-cli/default.nix
+@@ -44,7 +44,7 @@ python3.pkgs.buildPythonApplication rec {
+       --replace "Flask~=1.1.2" "Flask~=2.0" \
+       --replace "dateparser~=0.7" "dateparser>=0.7" \
+       --replace "docker~=4.2.0" "docker>=4.2.0" \
+-      --replace "requests==" "requests~=" \
++      --replace "requests==" "requests #" \
+       --replace "watchdog==" "watchdog #"
+   '';
+ 
