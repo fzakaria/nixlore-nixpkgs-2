@@ -1,36 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enum4linux-ng: 1.0.1 -> 1.1.0
-Date: Sat, 11 Sep 2021 16:22:49 +0000
-Message-ID: <137394.r751930282@nixpkgs.nixlore.dev>
-In-Reply-To: <137394@nixpkgs.nixlore.dev>
-References: <137394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Assemblers for 8-bit chips
+Date: Sat, 11 Sep 2021 16:23:54 +0000
+Message-ID: <137142.rc706632006@nixpkgs.nixlore.dev>
+In-Reply-To: <137142.rc706629521@nixpkgs.nixlore.dev>
+References: <137142@nixpkgs.nixlore.dev> <137142.rc706629521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137394#pullrequestreview-751930282
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137142#discussion_r706632006
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/atasm/default.nix b/pkgs/development/compilers/atasm/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [
+> +    zlib
+> +  ];
+> +
+> +  preBuild = ''
+> +    makeFlagsArray+=(
 
-- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/137394#issuecomment-917432788)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-```bash
-...ew/pr-137394]$ ./results/enum4linux-ng/bin/enum4linux-ng 192.168.1.1
-ENUM4LINUX - next generation
-
- ==========================
-|    Target Information    |
- ==========================
-[*] Target ........... 192.168.1.1
-[*] Username ......... ''
-[*] Random Username .. 'nteemqlc'
-[...]
-```
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+What about the whitespaces?
