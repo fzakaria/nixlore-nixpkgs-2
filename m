@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages: add documentation
-Date: Sat, 11 Sep 2021 15:55:33 +0000
-Message-ID: <137243.rc706629010@nixpkgs.nixlore.dev>
-In-Reply-To: <137243.patch.a75b1fa5a9df@nixpkgs.nixlore.dev>
-References: <137243@nixpkgs.nixlore.dev> <137243.patch.a75b1fa5a9df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt514.qt3d: fix upstream URL
+Date: Sat, 11 Sep 2021 15:56:35 +0000
+Message-ID: <137378.rc706629071@nixpkgs.nixlore.dev>
+In-Reply-To: <137378.rc706619376@nixpkgs.nixlore.dev>
+References: <137378@nixpkgs.nixlore.dev> <137378.rc706619376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137243#discussion_r706629010
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137378#discussion_r706629071
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/octave.section.md b/doc/languages-frameworks/octave.section.md
-> @@ -0,0 +1,100 @@
-> [...]
-> +Octave is a modular scientific programming language and environment.
-> +A majority of the packages supported by Octave from their [website](https://Octave.sourceforge.io/packages.php) are packaged in nixpkgs.
-> +
-> +## Structure {#ssec-octave-structure}
-> +
-> +All Octave add-on packages are available in two ways:
-> +1. Under the top-level `Octave` attribute, `octave.pkgs`.
-> +2. As a top-level attribute, `OctavePackages`.
+> diff --git a/pkgs/development/libraries/qt-5/5.14/srcs.nix b/pkgs/development/libraries/qt-5/5.14/srcs.nix
+> @@ -6,8 +6,8 @@
+>    qt3d = {
+>      version = "5.14.2";
+>      src = fetchurl {
+> -      url = "${mirror}/official_releases/qt/5.14/5.14.2/submodules/qt3d-everywhere-src-5.14.2.tar.xz";
+> -      sha256 = "9da82f1cc4b7d416d31ec96224c59d221473a48f6e579eef978f7d2e3932c674";
+> +      url = "${mirror}/archive/qt/5.14/5.14.2/submodules/qt3d-everywhere-src-5.14.2.tar.xz";
+> +      sha256 = "0x6668wjwzcgjzprwmvfiyj76512kp2j8qn93v9idm5pqhf2za4x";
 
-octavePackages
+I initially thought sha256 depends on URL. But it does not. Looking at hash length it's just a matter of the default:
+
+```
+$ nix hash to-base16 sha256:0x6668wjwzcgjzprwmvfiyj76512kp2j8qn93v9idm5pqhf2za4x
+9da82f1cc4b7d416d31ec96224c59d221473a48f6e579eef978f7d2e3932c674
+```
+
+Given that hash won't change I'll regenerate all URLs in that file (and keep initial hashes).
