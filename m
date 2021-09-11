@@ -1,35 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mutf8: 1.0.3 -> 1.0.4
-Date: Sat, 11 Sep 2021 07:08:42 +0000
-Message-ID: <137352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mutf8: 1.0.3 -> 1.0.4
+Date: Sat, 11 Sep 2021 07:08:43 +0000
+Message-ID: <137352.patch.28e7cd989082@nixpkgs.nixlore.dev>
+In-Reply-To: <137352@nixpkgs.nixlore.dev>
+References: <137352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137352/commits/28e7cd989082bbfae88ac3c6fd473a8bfcc87bb4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.0.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137352
-base-commit: 517d2b963f35abbca8ccc364141bc5f2b4e92974
+ pkgs/development/python-modules/mutf8/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mutf8/default.nix b/pkgs/development/python-modules/mutf8/default.nix
+index e25d5a893863..4e456715266d 100644
+--- a/pkgs/development/python-modules/mutf8/default.nix
++++ b/pkgs/development/python-modules/mutf8/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mutf8";
+-  version = "1.0.3";
++  version = "1.0.4";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     owner = "TkTech";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0p9xczkhrf9d3n44k6kxbnk9sm831k5gkiagk6vm75vcmzm7zdqc";
++    sha256 = "sha256-99NL4mCvzQmDvaOI2M9PA8UUwIrrEtVHRmJqkd6hNd0=";
+   };
+ 
+   checkInputs = [
