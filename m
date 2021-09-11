@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ztlevi" <ztlevi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_17: init at 1.17.1
-Date: Sat, 11 Sep 2021 00:44:24 +0000
-Message-ID: <127519.merged.1631321064@nixpkgs.nixlore.dev>
-In-Reply-To: <127519@nixpkgs.nixlore.dev>
-References: <127519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/desktop-manager/none: add option to run XDG autostart files
+Date: Sat, 11 Sep 2021 15:21:11 +0000
+Message-ID: <127367.c917424361@nixpkgs.nixlore.dev>
+In-Reply-To: <127367@nixpkgs.nixlore.dev>
+References: <127367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127519
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127367#issuecomment-917424361
+X-GitHub-Login: ztlevi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9675a865c9c3eeec36c06361f7215e109925654c.
+I'm currently under Gnome, I can verify this works perfectly for me! Thanks
