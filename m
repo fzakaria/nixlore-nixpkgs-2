@@ -1,15 +1,19 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.mautrix-facebook: init module
-Date: Sat, 11 Sep 2021 21:05:35 +0000
-Message-ID: <137438.c917480232@nixpkgs.nixlore.dev>
-In-Reply-To: <137438@nixpkgs.nixlore.dev>
-References: <137438@nixpkgs.nixlore.dev>
+Subject: Re: Spotify fails during start
+Date: Sat, 11 Sep 2021 21:07:06 +0000
+Message-ID: <137349.c917480506@nixpkgs.nixlore.dev>
+In-Reply-To: <137349@nixpkgs.nixlore.dev>
+References: <137349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137438#issuecomment-917480232
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137349#issuecomment-917480506
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This module was based upon mautrix-telegram so asking those maintainers for review.
+> Same issue here, I don't get into the UI at all though.
+
+I only have this if the network is down.
+
+But would you mind checking if the issue persists with https://github.com/NixOS/nixpkgs/pull/136374? :)
