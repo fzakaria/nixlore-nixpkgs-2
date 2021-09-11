@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termdbms: init at 2021-09-04
-Date: Sat, 11 Sep 2021 19:08:14 +0000
-Message-ID: <136961.merged.1631387294@nixpkgs.nixlore.dev>
-In-Reply-To: <136961@nixpkgs.nixlore.dev>
-References: <136961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikitimage: 0.18.1 -> 0.18.3
+Date: Sat, 11 Sep 2021 19:15:31 +0000
+Message-ID: <137038.rc706657329@nixpkgs.nixlore.dev>
+In-Reply-To: <137038.rc705070815@nixpkgs.nixlore.dev>
+References: <137038@nixpkgs.nixlore.dev> <137038.rc705070815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136961
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137038#discussion_r706657329
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 475bc9b75c8dea2858013810586d07c4f9a58276.
+> diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
+> @@ -43,12 +52,41 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  # No tests in archive
+> -  doCheck = false;
+> +  # See the explanation above
+> +  checkPhase = ''
+> +    rm -r skimage
+> +    export INSTALL_PATH=$out/${python.sitePackages}
+> +    pytest $INSTALL_PATH \
+
+> `${placeholder $out}`?
+
+Thanks a lot, will update the expression.
