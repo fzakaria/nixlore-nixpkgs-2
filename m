@@ -1,27 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dm-tree: init at 0.1.6
-Date: Sat, 11 Sep 2021 19:59:47 +0000
-Message-ID: <137339.rc706663363@nixpkgs.nixlore.dev>
-In-Reply-To: <137339.rc706607290@nixpkgs.nixlore.dev>
-References: <137339@nixpkgs.nixlore.dev> <137339.rc706607290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sc-controller: switch to python3 fork
+Date: Sat, 11 Sep 2021 20:01:31 +0000
+Message-ID: <137089.rc706663521@nixpkgs.nixlore.dev>
+In-Reply-To: <137089.rc706654839@nixpkgs.nixlore.dev>
+References: <137089@nixpkgs.nixlore.dev> <137089.rc706654839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137339#discussion_r706663363
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137089#discussion_r706663521
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/misc/drivers/sc-controller/default.nix b/pkgs/misc/drivers/sc-controller/default.nix
+> @@ -49,11 +49,13 @@ buildPythonApplication rec {
 > [...]
-> +  pname = "dm-tree";
-> +  version = "0.1.6";
-> +  format = "wheel";
-> +
-> +  # At the time of writing (8/19/21), there are releases for 3.6-3.9. Supporting
-> +  # all of them is a pain, so we focus on 3.9, the current nixpkgs python3
-> +  # version.
-> +  disabled = !isPy39;
+> +    PYTHONPATH=$PYTHONPATH:. py.test
+> +    runHook postCheck
+>    '';
+>  
+>    meta = with lib; {
+> -    homepage    = "https://github.com/kozec/sc-controller";
+> +    homepage    = "https://github.com/Ryochan7/sc-controller";
+>      # donations: https://www.patreon.com/kozec
 
-That is unfortunate. Can we build from source?
+The original author is still working on sc-controller (the C rewrite of it), so it's fair to keep this.
+IIRC Ryochan7 suggested donations should still be directed to him.
