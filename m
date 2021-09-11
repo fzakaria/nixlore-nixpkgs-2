@@ -1,23 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/mime: add config for associations between mimetypes and applications
-Date: Sat, 11 Sep 2021 09:13:54 +0000
-Message-ID: <120087.rc706587584@nixpkgs.nixlore.dev>
-In-Reply-To: <120087.patch.ec2690c67f4f@nixpkgs.nixlore.dev>
-References: <120087@nixpkgs.nixlore.dev> <120087.patch.ec2690c67f4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dupeguru: 4.0.4 -> 4.1.1
+Date: Sat, 11 Sep 2021 11:24:37 +0000
+Message-ID: <120322.rc706601064@nixpkgs.nixlore.dev>
+In-Reply-To: <120322.patch.377aca0b1b53@nixpkgs.nixlore.dev>
+References: <120322@nixpkgs.nixlore.dev> <120322.patch.377aca0b1b53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120087#discussion_r706587584
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120322#discussion_r706601064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-> @@ -326,3 +326,5 @@ To be able to access the web UI this port needs to be opened in the firewall.
->  - `rofi` has been updated from '1.6.1' to '1.7.0', one important thing is the removal of the old xresources based configuration setup. Read more [in rofi's changelog](https://github.com/davatorium/rofi/blob/cb12e6fc058f4a0f4f/Changelog#L1).
->  
->  - ipfs now defaults to not listening on you local network. This setting was change as server providers won't accept port scanning on their private network. If you have several ipfs instances running on a network you own, feel free to change the setting `ipfs.localDiscovery = true;`. localDiscovery enables different instances to discover each other and share data.
+> diff --git a/pkgs/applications/misc/dupeguru/default.nix b/pkgs/applications/misc/dupeguru/default.nix
+> @@ -58,14 +61,29 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +    flake8
+> +    pytest
+> +    send2trash
+> +    tox
+> +  ];
 > +
-> +- Three new options, [xdg.mime.addedAssociations](options.html#opt-xdg.mime.addedAssociations), [xdg.mime.defaultApplications](options.html#opt-xdg.mime.defaultApplications), and [xdg.mime.removedAssociations](options.html#opt-xdg.mime.removedAssociations) have been added to the [xdg.mime](options.html#opt-xdg.mime.enable) module to allow the configuration of `/etc/xdg/mimeapps.list`.
+> +  checkPhase = ''
+> +    tox
 
-Please remove `options.html` from the link to make the build system check consistency.
+Can we execute pytest through pytestCheckHook?
