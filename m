@@ -1,26 +1,20 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package request: gobang - cross-platform TUI db mgmt tool
-Date: Sat, 11 Sep 2021 23:36:53 +0000
-Message-ID: <137450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.generators: fix toGitINI when passed a drv
+Date: Sat, 11 Sep 2021 23:37:03 +0000
+Message-ID: <137451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137450
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137451
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-https://github.com/TaKO8Ki/gobang
-
- A cross-platform TUI database management tool written in Rust 
-
-**Metadata**
-
-* homepage URL: https://github.com/TaKO8Ki/gobang
-* source URL: https://github.com/TaKO8Ki/gobang
-* license: **mit**
-* platforms: **unix**
+###### Motivation for this change
+Fix #137390
+###### Things done
+Tested in repl
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/137450
+GitHub: https://github.com/NixOS/nixpkgs/pull/137451
+base-commit: 6bbea21500a434747aa87d50f5a9323736f84392
