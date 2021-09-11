@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: add patch for CVE-2021-3781
-Date: Sat, 11 Sep 2021 16:19:50 +0000
-Message-ID: <137343.merged.1631377190@nixpkgs.nixlore.dev>
-In-Reply-To: <137343@nixpkgs.nixlore.dev>
-References: <137343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-router: init at 0.6.2
+Date: Sat, 11 Sep 2021 16:20:09 +0000
+Message-ID: <137133.rc706631629@nixpkgs.nixlore.dev>
+In-Reply-To: <137133.rc706613345@nixpkgs.nixlore.dev>
+References: <137133@nixpkgs.nixlore.dev> <137133.rc706613345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137133#discussion_r706631629
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 27162bfbe7772084defa099825c689f5787d945f.
+> diff --git a/pkgs/tools/networking/linux-router/default.nix b/pkgs/tools/networking/linux-router/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +# You only need this if you wish to show WiFi QR codes in terminal
+> +, useQrencode ? true
+> +, qrencode
+> +}:
+> +
+> +with lib;
+> +
+> +stdenv.mkDerivation rec {
+
+Yes and yes.
