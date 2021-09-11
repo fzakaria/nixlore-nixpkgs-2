@@ -1,21 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gl-gsync-demo: init at 2020-12-27
-Date: Fri, 10 Sep 2021 17:39:06 +0000
-Message-ID: <107730.c917088272@nixpkgs.nixlore.dev>
-In-Reply-To: <107730@nixpkgs.nixlore.dev>
-References: <107730@nixpkgs.nixlore.dev>
+Date: Sat, 11 Sep 2021 14:00:30 +0000
+Message-ID: <107730.rc706616750@nixpkgs.nixlore.dev>
+In-Reply-To: <107730.patch.2f49e7148b21@nixpkgs.nixlore.dev>
+References: <107730@nixpkgs.nixlore.dev> <107730.patch.2f49e7148b21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730#issuecomment-917088272
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730#discussion_r706616750
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/games/gl-gsync-demo/default.nix b/pkgs/games/gl-gsync-demo/default.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, fetchFromGitHub, libX11, freeglut, glew, libXNVCtrl, libXext, lib }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "gl-gsync-demo";
+> +
+> +  version = "2020-12-27";
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+```suggestion
+  pname = "gl-gsync-demo";
+  version = "unstable-2020-12-27";
+```
