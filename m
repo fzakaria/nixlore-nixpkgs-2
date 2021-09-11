@@ -1,31 +1,36 @@
-From: =?utf-8?q?Dav=C3=AD=C3=B0_Steinn_Geirsson?= <david@dsg.is>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxklavier: Update git repository URL
-Date: Sat, 11 Sep 2021 01:06:37 +0000
-Message-ID: <137333.patch.5699a14a3bc6@nixpkgs.nixlore.dev>
-In-Reply-To: <137333@nixpkgs.nixlore.dev>
-References: <137333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.packages.ghc{901,921}: use hlint_3_3_4 instead of hlint_3_3_1
+Date: Sat, 11 Sep 2021 01:06:46 +0000
+Message-ID: <137334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137333/commits/5699a14a3bc64d1122393f31ff7b14f4f385bdbe
-X-GitHub-Login: dsg22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137334
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libxklavier/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libxklavier/default.nix b/pkgs/development/libraries/libxklavier/default.nix
-index acf82886d466..b3b87e46b72a 100644
---- a/pkgs/development/libraries/libxklavier/default.nix
-+++ b/pkgs/development/libraries/libxklavier/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
-   version = "5.4";
- 
-   src = fetchgit {
--    url = "git://anongit.freedesktop.org/git/libxklavier";
-+    url = "https://gitlab.freedesktop.org/archived-projects/libxklavier.git";
-     rev = "${pname}-${version}";
-     sha256 = "1w1x5mrgly2ldiw3q2r6y620zgd89gk7n90ja46775lhaswxzv7a";
-   };
+`hlint_3_3_1` no longer exists. Similar to #129825.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137334
+base-commit: c7bae28f8195beb646e29f712d5d88cb8988a931
