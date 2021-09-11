@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.flask-restx: 0.4.0 -> 0.5.1
-Date: Sat, 11 Sep 2021 13:22:29 +0000
-Message-ID: <137372.rc706612695@nixpkgs.nixlore.dev>
-In-Reply-To: <137372.rc706611263@nixpkgs.nixlore.dev>
-References: <137372@nixpkgs.nixlore.dev> <137372.rc706611263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trustedGrub, trustedGrub-for-HP: apply upstream fix for fresh glibc
+Date: Sat, 11 Sep 2021 13:22:54 +0000
+Message-ID: <137371.merged.1631366574@nixpkgs.nixlore.dev>
+In-Reply-To: <137371@nixpkgs.nixlore.dev>
+References: <137371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137372#discussion_r706612695
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137371
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-restx/default.nix b/pkgs/development/python-modules/flask-restx/default.nix
-> @@ -20,27 +20,34 @@
-> [...]
-> -    # https://github.com/python-restx/flask-restx/pull/341
-> -    substituteInPlace requirements/install.pip \
-> -      --replace "Flask>=0.8, <2.0.0" "Flask>=0.8, !=2.0.0" \
-> -      --replace "werkzeug <2.0.0" "werkzeug !=2.0.0"
-> -  '';
-> -
-> -  propagatedBuildInputs = [ aniso8601 jsonschema flask werkzeug pytz six ]
-> -    ++ lib.optionals isPy27 [ enum34 ];
-
-er.. I did. This is the removed section.
+Merged into master as 9c31db4f2d9985261b872cc9c8da53491b896a7f.
