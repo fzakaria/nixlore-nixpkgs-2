@@ -1,33 +1,42 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: increase silent timeout to 14400s (4h)
-Date: Sat, 11 Sep 2021 17:50:06 +0000
-Message-ID: <137414.patch.ff224c89bd02@nixpkgs.nixlore.dev>
-In-Reply-To: <137414@nixpkgs.nixlore.dev>
-References: <137414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitmask-vpn: init at 0.21.6
+Date: Sat, 11 Sep 2021 17:51:41 +0000
+Message-ID: <137247.rc706641149@nixpkgs.nixlore.dev>
+In-Reply-To: <137247.rc706624415@nixpkgs.nixlore.dev>
+References: <137247@nixpkgs.nixlore.dev> <137247.rc706624415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137414/commits/ff224c89bd023336b09a19e72150558925544744
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137247#discussion_r706641149
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #129115
-Replaces: #129212
-(cherry picked from commit 919e2a98ac1090be9be5ed673bc5c402f347bae7)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/networking/bitmask-vpn/default.nix b/pkgs/tools/networking/bitmask-vpn/default.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +    substituteInPlace providers/vendor.conf \
+> +      --replace "provider = riseup" "provider = ${provider}"
+> +
+> +    patchShebangs gui/build.sh
+> +    wrapPythonProgramsIn branding/scripts
+> +  '';
+> +
+> +  nativeBuildInputs = [
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index dc89b57fd94e..ed1351cf8d6f 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -21,6 +21,7 @@ rec {
-       badPlatforms = lib.platforms.darwin;
-       broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-                                              # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-+      maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
-       license = lib.licenses.mpl20;
-     };
-     tests = [ nixosTests.firefox ];
+@happysalada, I don't think it's reliable to compare Debian's dependencies and Brew's dependencies: a single Brew package may provide the same content provided by multiple Debian packages.
+I've read the `Makefile` to see whether the building toolchain would be significantly different on `darwin` and those `darwin`-specific rules appear to be mostly about building an installer (dmg image), but I guess that with Nixpkgs we would not need such installer. But I don't know `darwin` so I may be wrong.
+Best is to make it work on `darwin` if you can, and then see if some dependencies are superfluous or broken but optional there.
+You may use a developing cycle based upon:
+
+```
+rm -rf source
+nix -L develop -f . riseup-vpn
+unpackPhase
+cd source
+patchPhase
+eval "$buildPhase" || echo ERROR
+[hack ... hack ... hack]
+```
+And that would be `nix -L build -f . riseup-vpn` to get the final `./result/`.
+Do not hesitate to post the errors you cannot overcome here, so I can see if I can help.
