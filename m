@@ -1,35 +1,86 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dm-tree: init at 0.1.6
-Date: Sat, 11 Sep 2021 02:03:08 +0000
-Message-ID: <137339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dm-tree: init at 0.1.6
+Date: Sat, 11 Sep 2021 02:03:09 +0000
+Message-ID: <137339.patch.cb9dbf7e7d65@nixpkgs.nixlore.dev>
+In-Reply-To: <137339@nixpkgs.nixlore.dev>
+References: <137339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137339/commits/cb9dbf7e7d65504fec1c3e15316e497a13f15da2
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the dm-tree package. This is a dependency of many other packages released by deepmind/google.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137339
-base-commit: 9675a865c9c3eeec36c06361f7215e109925654c
+ .../python-modules/dm-tree/default.nix        | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dm-tree/default.nix
+
+diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
+new file mode 100644
+index 000000000000..81eb101399ae
+--- /dev/null
++++ b/pkgs/development/python-modules/dm-tree/default.nix
+@@ -0,0 +1,47 @@
++{ autoPatchelfHook
++, buildPythonPackage
++, fetchPypi
++, isPy39
++, lib
++, six
++, stdenv
++}:
++
++buildPythonPackage rec {
++  pname = "dm-tree";
++  version = "0.1.6";
++  format = "wheel";
++
++  # At the time of writing (8/19/21), there are releases for 3.6-3.9. Supporting
++  # all of them is a pain, so we focus on 3.9, the current nixpkgs python3
++  # version.
++  disabled = !isPy39;
++
++  src = fetchPypi {
++    inherit version format;
++    sha256 = "1f71dy5xa5ywa5chbdhpdf8k0w1v9cvpn3qyk8nnjm79j90la9c4";
++    pname = "dm_tree";
++    dist = "cp39";
++    python = "cp39";
++    abi = "cp39";
++    platform = "manylinux_2_24_x86_64";
++  };
++
++  # Prebuilt wheels are dynamically linked against things that nix can't find.
++  # Run `autoPatchelfHook` to automagically fix them.
++  nativeBuildInputs = [ autoPatchelfHook ];
++  # Dynamic link dependencies
++  buildInputs = [ stdenv.cc.cc ];
++
++  propagatedBuildInputs = [ six ];
++
++  pythonImportsCheck = [ "tree" ];
++
++  meta = with lib; {
++    description = "Tree is a library for working with nested data structures.";
++    homepage    = "https://github.com/deepmind/tree";
++    license     = licenses.asl20;
++    maintainers = with maintainers; [ samuela ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 22d654a489fe..46ceace8b544 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2147,6 +2147,8 @@ in {
+ 
+   dm-sonnet = callPackage ../development/python-modules/dm-sonnet { };
+ 
++  dm-tree = callPackage ../development/python-modules/dm-tree { };
++
+   dnachisel = callPackage ../development/python-modules/dnachisel { };
+ 
+   dnslib = callPackage ../development/python-modules/dnslib { };
