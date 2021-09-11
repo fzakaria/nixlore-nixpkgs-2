@@ -1,13 +1,13 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xdg/mime: add config for associations between mimetypes and applications
-Date: Sat, 11 Sep 2021 00:38:39 +0000
-Message-ID: <120087.rc706531482@nixpkgs.nixlore.dev>
+Date: Sat, 11 Sep 2021 01:11:21 +0000
+Message-ID: <120087.rc706536196@nixpkgs.nixlore.dev>
 In-Reply-To: <120087.rc706530870@nixpkgs.nixlore.dev>
 References: <120087@nixpkgs.nixlore.dev> <120087.rc706530870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120087#discussion_r706531482
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120087#discussion_r706536196
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  cfg = config.xdg.mime;
 > +  opts = with types; attrsOf (
 
-what do you think about `mimeappsSection`?
+How about `associationOption[s]`?
