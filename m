@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] importCargoLock: git deps with rev, branch or tag
-Date: Sat, 11 Sep 2021 07:11:50 +0000
-Message-ID: <137303.c917356974@nixpkgs.nixlore.dev>
-In-Reply-To: <137303@nixpkgs.nixlore.dev>
-References: <137303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-query-tree-viewer: 0.2.0 -> 0.2.1
+Date: Sat, 11 Sep 2021 07:12:46 +0000
+Message-ID: <137275.c917357088@nixpkgs.nixlore.dev>
+In-Reply-To: <137275@nixpkgs.nixlore.dev>
+References: <137275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137303#issuecomment-917356974
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137275#issuecomment-917357088
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added tests
+ofborg succeeded, so I will go ahead and merge this in.
