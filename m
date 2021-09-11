@@ -1,97 +1,58 @@
-From: "Angus Trau" <me@angus.ws>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/24] python3Packages.python-novaclient: init at 17.5.0
-Date: Sat, 11 Sep 2021 10:28:42 +0000
-Message-ID: <137368.patch.ef2939ac375b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/24] python39Packages.eventlet: propagate pyopenssl as it is not only used in tests, cleanup pythonOlder inputs, update meta data
+Date: Sat, 11 Sep 2021 10:28:43 +0000
+Message-ID: <137368.patch.7bee25daa244@nixpkgs.nixlore.dev>
 In-Reply-To: <137368@nixpkgs.nixlore.dev>
 References: <137368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368/commits/ef2939ac375b6d4037d73f7822ebfeb758d61783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368/commits/7bee25daa244e1ddb9c1918f6afe7f2536bb5b0e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-novaclient/default.nix             | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-novaclient/default.nix
+ pkgs/development/python-modules/eventlet/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-novaclient/default.nix b/pkgs/development/python-modules/python-novaclient/default.nix
-new file mode 100644
-index 000000000000..afc8a51988ed
---- /dev/null
-+++ b/pkgs/development/python-modules/python-novaclient/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, ddt
-+, iso8601
-+, keystoneauth1
-+, openssl
-+, oslo-i18n
-+, oslo-serialization
-+, pbr
-+, prettytable
-+, requests-mock
-+, stestr
-+, testscenarios
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "python-novaclient";
-+  version = "17.6.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-yRDCCFMQ2mNfs0NYXxBwcS/w+cs8j3nUTKPWMsTyMPU=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    iso8601
-+    keystoneauth1
-+    oslo-i18n
-+    oslo-serialization
-+    pbr
-+    prettytable
-+  ];
-+
-+  checkInputs = [
-+    ddt
-+    openssl
-+    requests-mock
-+    stestr
-+    testscenarios
-+  ];
-+
-+  checkPhase = ''
-+    stestr run -e <(echo "
-+    novaclient.tests.unit.test_shell.ShellTest.test_osprofiler
-+    novaclient.tests.unit.test_shell.ShellTestKeystoneV3.test_osprofiler
-+    ")
-+  '';
-+
-+  pythonImportsCheck = [ "novaclient" ];
-+
-+  meta = with lib; {
-+    description = "Client library for OpenStack Compute API";
-+    homepage = "https://github.com/openstack/python-novaclient";
-+    license = licenses.asl20;
-+    maintainers = teams.openstack.members;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e22f956268cf..07e7622c4d29 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7240,6 +7240,8 @@ in {
+diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
+index cc8154bcb95e..92ff2cdacaf6 100644
+--- a/pkgs/development/python-modules/eventlet/default.nix
++++ b/pkgs/development/python-modules/eventlet/default.nix
+@@ -1,9 +1,9 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+ , dnspython
+-, enum34
+ , greenlet
+ , monotonic
+ , six
+@@ -22,10 +22,12 @@ buildPythonPackage rec {
+     sha256 = "2f0bb8ed0dc0ab21d683975d5d8ab3c054d588ce61def9faf7a465ee363e839b";
+   };
  
-   python-nomad = callPackage ../development/python-modules/python-nomad { };
+-  propagatedBuildInputs = [ dnspython greenlet monotonic six ]
+-    ++ lib.optional (pythonOlder "3.4") enum34;
++  propagatedBuildInputs = [ dnspython greenlet pyopenssl six ]
++    ++ lib.optional (pythonOlder "3.5") monotonic;
  
-+  python-novaclient = callPackage ../development/python-modules/python-novaclient { };
+-  checkInputs = [ nose pyopenssl ];
++  checkInputs = [ nose ];
 +
-   python-oauth2 = callPackage ../development/python-modules/python-oauth2 { };
++  doCheck = !stdenv.isDarwin;
  
-   pythonocc-core = toPythonModule (callPackage ../development/python-modules/pythonocc-core {
+   preCheck = ''
+     echo "nameserver 127.0.0.1" > resolv.conf
+@@ -47,7 +49,7 @@ buildPythonPackage rec {
+   # pythonImportsCheck = [ "eventlet" ];
+ 
+   meta = with lib; {
+-    homepage = "https://pypi.python.org/pypi/eventlet/";
++    homepage = "https://github.com/eventlet/eventlet/";
+     description = "A concurrent networking library for Python";
+     maintainers = with maintainers; [ SuperSandro2000 ];
+     license = licenses.mit;
