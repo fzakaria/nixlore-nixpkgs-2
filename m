@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotify-unwrapped: 1.1.55.498.gf9a83c60 -> 1.1.67.586.gbb5ef64e
-Date: Sat, 11 Sep 2021 20:58:27 +0000
-Message-ID: <136374.merged.1631393907@nixpkgs.nixlore.dev>
-In-Reply-To: <136374@nixpkgs.nixlore.dev>
-References: <136374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chore: Ignore JetBrains IDEA configuration
+Date: Sat, 11 Sep 2021 22:36:42 +0000
+Message-ID: <136135.merged.1631399802@nixpkgs.nixlore.dev>
+In-Reply-To: <136135@nixpkgs.nixlore.dev>
+References: <136135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136374
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136135
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8410f8adb4c9fb0054893dc2487ac7148295719f.
+Merged into master as 263c6410eca1f64c62d7cd7600d15353ab8a8c89.
