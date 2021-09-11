@@ -1,49 +1,66 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] python39Packages.oslo-context: init at 3.3.1
-Date: Sat, 11 Sep 2021 10:28:49 +0000
-Message-ID: <137368.patch.7f338392e1a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] python39Packages.oslo-db: init at 11.0.0
+Date: Sat, 11 Sep 2021 10:28:50 +0000
+Message-ID: <137368.patch.1adeb1f2527f@nixpkgs.nixlore.dev>
 In-Reply-To: <137368@nixpkgs.nixlore.dev>
 References: <137368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368/commits/7f338392e1a535851ec842ad89571fdec4c3913c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368/commits/1adeb1f2527f6fa6b01d1985bab8c0a4734c4217
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oslo-context/default.nix   | 40 +++++++++++++++++++
+ .../python-modules/oslo-db/default.nix        | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/oslo-context/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/oslo-db/default.nix
 
-diff --git a/pkgs/development/python-modules/oslo-context/default.nix b/pkgs/development/python-modules/oslo-context/default.nix
+diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
 new file mode 100644
-index 000000000000..b4e52abd4237
+index 000000000000..c0c9dff04334
 --- /dev/null
-+++ b/pkgs/development/python-modules/oslo-context/default.nix
-@@ -0,0 +1,40 @@
-+{ lib, buildPythonPackage, fetchPypi, debtcollector, oslotest, stestr, pbr }:
++++ b/pkgs/development/python-modules/oslo-db/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, alembic
++, oslo-config
++, oslo-context
++, oslo-utils
++, oslotest
++, pbr
++, sqlalchemy
++, sqlalchemy_migrate
++, stestr
++, testresources
++, testscenarios
++}:
 +
 +buildPythonPackage rec {
-+  pname = "oslo.context";
-+  version = "3.3.1";
++  pname = "oslo-db";
++  version = "11.0.0";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "f578ea38569cf0a677e2167178196b21a54175471358c4320ddfd5c97c52f4d1";
++    pname = "oslo.db";
++    inherit version;
++    sha256 = "0cd5679868c0a0d194c916cc855348890820c3183b34a039af1e8698dac7afbf";
 +  };
 +
-+  postPatch = ''
-+    # only a small portion of the listed packages are actually needed for running the tests
-+    # so instead of removing them one by one remove everything
-+    rm test-requirements.txt
-+  '';
++  nativeBuildInputs = [ pbr ];
 +
 +  propagatedBuildInputs = [
-+    debtcollector
-+    pbr
++    alembic
++    oslo-config
++    oslo-context
++    oslo-utils
++    sqlalchemy
++    sqlalchemy_migrate
++    testresources
++    testscenarios
 +  ];
 +
 +  checkInputs = [
@@ -55,24 +72,24 @@ index 000000000000..b4e52abd4237
 +    stestr run
 +  '';
 +
-+  pythonImportsCheck = [ "oslo_context" ];
++  pythonImportsCheck = [ "oslo_db" ];
 +
 +  meta = with lib; {
-+    description = "Oslo Context library";
-+    homepage = "https://github.com/openstack/oslo.context";
++    description = "Oslo Database library";
++    homepage = "https://github.com/openstack/oslo.db";
 +    license = licenses.asl20;
 +    maintainers = teams.openstack.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e433d4549838..4c1506f691c7 100644
+index 4c1506f691c7..065d86d048ee 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5158,6 +5158,8 @@ in {
+@@ -5160,6 +5160,8 @@ in {
  
-   oslo-config = callPackage ../development/python-modules/oslo-config { };
+   oslo-context = callPackage ../development/python-modules/oslo-context { };
  
-+  oslo-context = callPackage ../development/python-modules/oslo-context { };
++  oslo-db = callPackage ../development/python-modules/oslo-db { };
 +
    osqp = callPackage ../development/python-modules/osqp { };
  
