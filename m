@@ -1,27 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oha: init at 0.4.6
-Date: Sat, 11 Sep 2021 20:33:10 +0000
-Message-ID: <137183.rc706668606@nixpkgs.nixlore.dev>
-In-Reply-To: <137183.rc705390159@nixpkgs.nixlore.dev>
-References: <137183@nixpkgs.nixlore.dev> <137183.rc705390159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Assemblers for 8-bit chips
+Date: Sat, 11 Sep 2021 20:33:39 +0000
+Message-ID: <137142.rc706668663@nixpkgs.nixlore.dev>
+In-Reply-To: <137142.rc706629521@nixpkgs.nixlore.dev>
+References: <137142@nixpkgs.nixlore.dev> <137142.rc706629521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137183#discussion_r706668606
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137142#discussion_r706668663
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/oha/default.nix b/pkgs/tools/networking/oha/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/development/compilers/atasm/default.nix b/pkgs/development/compilers/atasm/default.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +  cargoSha256 = "1nx2lvbjflsjma5q9ck6vq499hf75w91i4h8wlzr83wqk37i7rhc";
+> +  ];
 > +
-> +  nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
+> +  buildInputs = [
+> +    zlib
+> +  ];
 > +
-> +  buildInputs = lib.optional stdenv.isLinux openssl
-> +    ++ lib.optional stdenv.isDarwin Security;
-> +
-> +  # tests don't work inside the sandbox
+> +  preBuild = ''
+> +    makeFlagsArray+=(
 
-I'm on nixos
+How to write this in `makeFlags`?
+
+`USEZ="-DZLIB_CAPABLE -I${zlib}/include"`
