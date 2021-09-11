@@ -1,29 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] update blink and add related tool sipclients3
-Date: Sat, 11 Sep 2021 19:39:31 +0000
-Message-ID: <136924.rc706661326@nixpkgs.nixlore.dev>
-In-Reply-To: <136924.patch.7e48cc9be6a3@nixpkgs.nixlore.dev>
-References: <136924@nixpkgs.nixlore.dev> <136924.patch.7e48cc9be6a3@nixpkgs.nixlore.dev>
+Date: Sat, 11 Sep 2021 19:39:54 +0000
+Message-ID: <136924.rc706661376@nixpkgs.nixlore.dev>
+In-Reply-To: <136924.patch.133c3767b460@nixpkgs.nixlore.dev>
+References: <136924@nixpkgs.nixlore.dev> <136924.patch.133c3767b460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924#discussion_r706661326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924#discussion_r706661376
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/blink/default.nix b/pkgs/applications/networking/instant-messengers/blink/default.nix
-> @@ -1,68 +1,76 @@
-> [...]
-> +    icon = "blink";
-> +    startupNotify = false;
-> +    terminal = false;
-> +    categories = "Qt;Network;Telephony";
-> +  };
->  
->    meta = with lib; {
->      homepage = "http://icanblink.com/";
+> diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
+> @@ -0,0 +1,38 @@
+> +{ lib, isPy3k, buildPythonPackage, fetchFromGitHub, zope_interface, twisted, ... }:
 
 ```suggestion
-    homepage = "https://icanblink.com/";
+{ lib, isPy3k, buildPythonPackage, fetchFromGitHub, zope_interface, twisted }:
 ```
