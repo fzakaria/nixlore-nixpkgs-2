@@ -1,36 +1,16 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gnome-color-manager: 3.32.0 -> 3.36.0
-Date: Sat, 11 Sep 2021 18:32:28 +0000
-Message-ID: <137424.patch.f1de0297673d@nixpkgs.nixlore.dev>
-In-Reply-To: <137424@nixpkgs.nixlore.dev>
-References: <137424@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_android-studio-canary:_2021.1.1.5_=E2=86=92_202?= =?utf-8?q?1.1.1.11?=
+Date: Sat, 11 Sep 2021 18:33:36 +0000
+Message-ID: <137423.c917453395@nixpkgs.nixlore.dev>
+In-Reply-To: <137423@nixpkgs.nixlore.dev>
+References: <137423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137424/commits/f1de0297673dd7e6b18bdbf8bde3deb56a042af6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137423#issuecomment-917453395
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/core/gnome-color-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/core/gnome-color-manager/default.nix b/pkgs/desktops/gnome/core/gnome-color-manager/default.nix
-index dae367f1d5ba..65a9daa57454 100644
---- a/pkgs/desktops/gnome/core/gnome-color-manager/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-color-manager/default.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-color-manager";
--  version = "3.32.0";
-+  version = "3.36.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1vpxa2zjz3lkq9ldjg0fl65db9s6b4kcs8nyaqfz3jygma7ifg3w";
-+    sha256 = "nduea2Ry4RmAE4H5CQUzLsHUJYmBchu6gxyiRs6zrTs=";
-   };
- 
-   nativeBuildInputs = [
+/marvin opt-in
+/status needs_reviewer
