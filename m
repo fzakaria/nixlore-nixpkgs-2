@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 60.0.0 -> 61.0.0
-Date: Sat, 11 Sep 2021 10:59:06 +0000
-Message-ID: <137364.merged.1631357946@nixpkgs.nixlore.dev>
-In-Reply-To: <137364@nixpkgs.nixlore.dev>
-References: <137364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-audit: 0.15.0 -> 0.15.1
+Date: Sat, 11 Sep 2021 11:00:16 +0000
+Message-ID: <137361.c917386990@nixpkgs.nixlore.dev>
+In-Reply-To: <137361@nixpkgs.nixlore.dev>
+References: <137361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137364
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137361#issuecomment-917386990
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c445eadce11d0365561154c0b06010b14c5adc6.
+Result of `nixpkgs-review pr 137361` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-audit
