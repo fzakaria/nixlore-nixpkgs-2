@@ -1,19 +1,43 @@
-From: "nioncode" <nioncode@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upgrade perforce packages: p4, p4v
-Date: Fri, 10 Sep 2021 08:21:10 +0000
-Message-ID: <110168.r751165032@nixpkgs.nixlore.dev>
-In-Reply-To: <110168@nixpkgs.nixlore.dev>
-References: <110168@nixpkgs.nixlore.dev>
+Date: Sat, 11 Sep 2021 16:25:49 +0000
+Message-ID: <110168.rc706632185@nixpkgs.nixlore.dev>
+In-Reply-To: <110168.patch.161313006337@nixpkgs.nixlore.dev>
+References: <110168@nixpkgs.nixlore.dev> <110168.patch.161313006337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110168#pullrequestreview-751165032
-X-GitHub-Login: nioncode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110168#discussion_r706632185
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/version-management/p4v/default.nix b/pkgs/applications/version-management/p4v/default.nix
+> @@ -1,12 +1,39 @@
+> [...]
+> +  syntax-highlighting,
+> +  openssl,
+> +  xkeyboard_config,
+> +  patchelfUnstable,
+> +  wrapQtAppsHook,
+> +  writeText
+> +}:
+> +let
 
-Looks good to me!
-
-Reviewed-by: nioncode <nioncode@users.noreply.github.com>
+```suggestion
+{ stdenv
+, fetchurl
+, lib,
+, qtbase,
+, qtwebengine
+, qtdeclarative
+, qtwebchannel
+, syntax-highlighting
+, openssl
+, xkeyboard_config
+, patchelfUnstable
+, wrapQtAppsHook
+, writeText
+}:
+let
+```
