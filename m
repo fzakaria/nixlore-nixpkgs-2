@@ -1,27 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-facebook: init at 0.3.1
-Date: Fri, 10 Sep 2021 23:19:43 +0000
-Message-ID: <136716.rc706515805@nixpkgs.nixlore.dev>
-In-Reply-To: <136716.rc706262889@nixpkgs.nixlore.dev>
-References: <136716@nixpkgs.nixlore.dev> <136716.rc706262889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcp9020cdw{lpr,-cupswrapper}: init at 1.1.2
+Date: Sat, 11 Sep 2021 00:56:05 +0000
+Message-ID: <136897.c917308240@nixpkgs.nixlore.dev>
+In-Reply-To: <136897@nixpkgs.nixlore.dev>
+References: <136897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136716#discussion_r706515805
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136897#issuecomment-917308240
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mautrix-facebook/default.nix b/pkgs/servers/mautrix-facebook/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  '';
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/bin
-> +
-> +    cat <<-END >$out/bin/mautrix-facebook
-> +    #!/bin/sh
-> +    PATH=${python3}/bin PYTHONPATH="$PYTHONPATH" exec python -m mautrix_facebook "\$@"
+Okay as long as it works
 
-I don't think I can use makeWrapper in this case because the executable is python and imported as a module rather than an executable script.
+Please fixup the commits
