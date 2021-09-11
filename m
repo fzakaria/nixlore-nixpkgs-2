@@ -1,78 +1,191 @@
-From: "impl" <impl@users.noreply.github.com>
+From: "Noah Fontes" <noah@noahfontes.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autoPatchelfHook: fix detection under crossSystem
-Date: Sat, 11 Sep 2021 06:47:55 +0000
-Message-ID: <137351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autoPatchelfHook: fix detection under crossSystem
+Date: Sat, 11 Sep 2021 06:47:56 +0000
+Message-ID: <137351.patch.b79483d2b72c@nixpkgs.nixlore.dev>
+In-Reply-To: <137351@nixpkgs.nixlore.dev>
+References: <137351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137351/commits/b79483d2b72c8e349a8fa8a6e67e8061d82d6027
 X-GitHub-Login: impl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+In #84415, autoPatchelfHook was taught to use the correct path to the
+readelf binary when a crossSystem is specified. Unfortunately, the
+remainder of the functionality in the script depended on ldd, which only
+reads ELF files of its own architecture. It has the further unfortunate
+quality of not reporting any useful error, but rather that the file is
+not a dynamic executable.
 
-In #84415, autoPatchelfHook was taught to use the correct path to the `readelf` binary when a `crossSystem` is specified. Unfortunately, the remainder of the functionality in the script depended on `ldd`, which only reads ELF files of its own architecture. It has the further unfortunate quality of not reporting any useful error, but rather that the file is not a dynamic executable.
-
-This change uses `patchelf` to directly analyze the `DT_NEEDED` tags in the target files instead, which correctly works across architectures. It also updates the use of `objdump` to be prefix-aware `$OBJDUMP` (which would have been required in the PR mentioned above, but we never made it that far into the script execution).
-
-Here is an example of a package that can now be properly cross-patched (?, not sure what the terminology for this is):
-```nix
-let
-  pkgs = import <nixpkgs> {
-    crossSystem = {
-      config = "armv6l-unknown-linux-gnueabihf";
-      gcc = {
-        arch = "armv6kz";
-        fpu = "vfp";
-      };
-    };
-  };
-in pkgs.callPackage ({ lib, stdenv, fetchFromGitHub, autoPatchelfHook, glibc, gccForLibs }: stdenv.mkDerivation rec {
-  pname = "vcdbg";
-  version = "1.20210831";
-
-  src = fetchFromGitHub {
-    owner = "raspberrypi";
-    repo = "firmware";
-    rev = version;
-    sha256 = "sha256-NhQwg6DRGSwsULxXWJAOUPIW+JvOnZVDTTvIBZnjzgA=";
-  };
-
-  nativeBuildInputs = [ autoPatchelfHook ];
-  buildInputs = [ gccForLibs.lib ];
-
-  installPhase = ''
-    install -m 644 -D -t $out/lib opt/vc/lib/*.so
-    install -m 755 -D opt/vc/bin/vcdbg $out/bin/vcdbg
-  '';
-
-  meta = with lib; {
-    description = "vcdbg";
-    homepage = "https://github.com/raspberrypi/firmware";
-    license = licenses.unfreeRedistributableFirmware; # See https://github.com/raspberrypi/firmware/blob/master/boot/LICENCE.broadcom
-  };
-}) {}
-```
-This binary runs correctly even under aarch64 on the Raspberry Pi when built.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change uses patchelf to directly analyze the DT_NEEDED tags in the
+target files instead, which correctly works across architectures. It
+also updates the use of objdump to be prefix-aware $OBJDUMP (which would
+have been required in the PR mentioned above, but we never made it that
+far into the script execution).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137351
-base-commit: a42032ad8caa941e4d67fb3f6538ba849f3c6204
+ .../setup-hooks/auto-patchelf.sh              | 95 ++++++++++++++-----
+ 1 file changed, 71 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+index 70b1fc802b56..d310f8255224 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+@@ -38,7 +38,6 @@ isExecutable() {
+ declare -Ag autoPatchelfCachedDepsAssoc
+ declare -ag autoPatchelfCachedDeps
+ 
+-
+ addToDepCache() {
+     if [[ ${autoPatchelfCachedDepsAssoc[$1]+f} ]]; then return; fi
+ 
+@@ -54,25 +53,70 @@ declare -gi depCacheInitialised=0
+ declare -gi doneRecursiveSearch=0
+ declare -g foundDependency
+ 
+-getDepsFromSo() {
+-    ldd "$1" 2> /dev/null | sed -n -e 's/[^=]*=> *\(.\+\) \+([^)]*)$/\1/p'
++getDepsFromElfBinary() {
++    # NOTE: This does not use runPatchelf because it may encounter non-ELF
++    # files. Caller is expected to check the return code if needed.
++    patchelf --print-needed "$1" 2> /dev/null
+ }
+ 
+-populateCacheWithRecursiveDeps() {
+-    local so found foundso
+-    for so in "${autoPatchelfCachedDeps[@]}"; do
+-        for found in $(getDepsFromSo "$so"); do
+-            local base="${found##*/}"
+-            local soname="${base%.so*}"
+-            for foundso in "${found%/*}/$soname".so*; do
++getRpathFromElfBinary() {
++    # NOTE: This does not use runPatchelf because it may encounter non-ELF
++    # files. Caller is expected to check the return code if needed.
++    local rpath
++    rpath="$(patchelf --print-rpath "$1" 2> /dev/null)" || return $?
++
++    local IFS=':'
++    printf "%s\n" $rpath
++}
++
++populateCacheForDep() {
++    local so="$1"
++    local rpath found
++    rpath="$(getRpathFromElfBinary "$so")" || return 1
++
++    for found in $(getDepsFromElfBinary "$so"); do
++        local rpathElem
++        for rpathElem in $rpath; do
++            # Ignore empty element or $ORIGIN magic variable which should be
++            # deterministically resolved by adding this package's library
++            # files early anyway.
++            #
++            # shellcheck disable=SC2016
++            # (Expressions don't expand in single quotes, use double quotes for
++            # that.)
++            if [[ -z "$rpathElem" || "$rpathElem" == *'$ORIGIN'* ]]; then
++                continue
++            fi
++
++            local soname="${found%.so*}"
++            local foundso=
++            for foundso in "$rpathElem/$soname".so*; do
+                 addToDepCache "$foundso"
+             done
++
++            # Found in this element of the rpath, no need to check others.
++            if [ -n "$foundso" ]; then
++                break
++            fi
+         done
+     done
++
++    # Not found in any rpath element.
++    return 1
++}
++
++populateCacheWithRecursiveDeps() {
++    # Dependencies may add more to the end of this array, so we use a counter
++    # with while instead of a regular for loop here.
++    local -i i=0
++    while [ $i -lt ${#autoPatchelfCachedDeps[@]} ]; do
++        populateCacheForDep "${autoPatchelfCachedDeps[$i]}"
++        i=$i+1
++    done
+ }
+ 
+ getSoArch() {
+-    objdump -f "$1" | sed -ne 's/^architecture: *\([^,]\+\).*/\1/p'
++    $OBJDUMP -f "$1" | sed -ne 's/^architecture: *\([^,]\+\).*/\1/p'
+ }
+ 
+ # NOTE: If you want to use this function outside of the autoPatchelf function,
+@@ -130,25 +174,25 @@ autoPatchelfFile() {
+         fi
+     fi
+ 
+-    echo "searching for dependencies of $toPatch" >&2
++    local libcLib
++    libcLib="$(< "$NIX_CC/nix-support/orig-libc")/lib"
+ 
+-    # We're going to find all dependencies based on ldd output, so we need to
+-    # clear the RPATH first.
+-    runPatchelf --remove-rpath "$toPatch"
++    echo "searching for dependencies of $toPatch" >&2
+ 
+-    # If the file is not a dynamic executable, ldd/sed will fail,
+-    # in which case we return, since there is nothing left to do.
+     local missing
+-    missing="$(
+-        ldd "$toPatch" 2> /dev/null | \
+-            sed -n -e 's/^[\t ]*\([^ ]\+\) => not found.*/\1/p'
+-    )" || return 0
++    missing="$(getDepsFromElfBinary "$toPatch")" || return 0
+ 
+     # This ensures that we get the output of all missing dependencies instead
+     # of failing at the first one, because it's more useful when working on a
+     # new package where you don't yet know its dependencies.
+ 
+     for dep in $missing; do
++        # Check whether this library exists in libc. If so, we don't need to do
++        # any futher searching -- it will be resolved correctly by the linker.
++        if [ -f "$libcLib/$dep" ]; then
++            continue
++        fi
++
+         echo -n "  $dep -> " >&2
+         if findDependency "$dep" "$(getSoArch "$toPatch")"; then
+             rpath="$rpath${rpath:+:}${foundDependency%/*}"
+@@ -185,7 +229,7 @@ addAutoPatchelfSearchPath() {
+     done
+ 
+     while IFS= read -r -d '' file; do
+-    addToDepCache "$file"
++        addToDepCache "$file"
+     done <  <(find "$@" "${findOpts[@]}" \! -type d \
+             \( -name '*.so' -o -name '*.so.*' \) -print0)
+ }
+@@ -221,10 +265,10 @@ autoPatchelf() {
+       segmentHeaders="$(LANG=C $READELF -l "$file")"
+       # Skip if the ELF file doesn't have segment headers (eg. object files).
+       # not using grep -q, because it can cause Broken pipe
+-      [ -n "$(echo "$segmentHeaders" | grep '^Program Headers:')" ] || continue
++      grep -q '^Program Headers:' <<<"$segmentHeaders" || continue
+       if isExecutable "$file"; then
+           # Skip if the executable is statically linked.
+-          [ -n "$(echo "$segmentHeaders" | grep "^ *INTERP\\>")" ] || continue
++          grep -q "^ *INTERP\\>" <<<"$segmentHeaders" || continue
+       fi
+       # Jump file if patchelf is unable to parse it
+       # Some programs contain binary blobs for testing,
+@@ -256,6 +300,9 @@ autoPatchelf() {
+ # So what we do here is basically run in postFixup and emulate the same
+ # behaviour as fixupOutputHooks because the setup hook for patchelf is run in
+ # fixupOutput and the postFixup hook runs later.
++#
++# shellcheck disable=SC2016
++# (Expressions don't expand in single quotes, use double quotes for that.)
+ postFixupHooks+=('
+     if [ -z "${dontAutoPatchelf-}" ]; then
+         autoPatchelf -- $(for output in $outputs; do
