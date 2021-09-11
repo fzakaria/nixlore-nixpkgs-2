@@ -1,15 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] parsedmarc: Add package and NixOS module
-Date: Thu, 09 Sep 2021 10:58:23 +0000
-Message-ID: <125404.c915982192@nixpkgs.nixlore.dev>
-In-Reply-To: <125404@nixpkgs.nixlore.dev>
-References: <125404@nixpkgs.nixlore.dev>
+Date: Sat, 11 Sep 2021 20:04:09 +0000
+Message-ID: <125404.rc706663797@nixpkgs.nixlore.dev>
+In-Reply-To: <125404.patch.d46e78fd76f9@nixpkgs.nixlore.dev>
+References: <125404@nixpkgs.nixlore.dev> <125404.patch.d46e78fd76f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125404#issuecomment-915982192
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125404#discussion_r706663797
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated `parsedmarc` to the latest version, `7.0.1` and resolved the conflict. Unfortunately, an update to the `python3Packages.elasticsearch` package broke compatibility with the OSS version of `elasticsearch`, which is used by the tests, and would need to be reverted for them to pass again. I've opened  #137174 to do so.
+> diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    sha256 = "0wbihyqbb4ndjg79qs8088zgrcg88km8khjhv2474y7nzjzkf43i";
+> +  };
+> +in
+> +buildPythonPackage rec {
+> +  pname = "parsedmarc";
+> +  version = "7.0.1";
+> +
+> +  disabled = !isPy3k;
+
+It is preferd to use pythonOlder.
