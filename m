@@ -1,52 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dictdDBs.wiktionary: 20210201 -> 20210901
-Date: Sat, 11 Sep 2021 18:01:31 +0000
-Message-ID: <137392.c917447871@nixpkgs.nixlore.dev>
-In-Reply-To: <137392@nixpkgs.nixlore.dev>
-References: <137392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdns: 2020-11-22 -> 2021-07-18
+Date: Sat, 11 Sep 2021 18:01:53 +0000
+Message-ID: <137137.r751936483@nixpkgs.nixlore.dev>
+In-Reply-To: <137137@nixpkgs.nixlore.dev>
+References: <137137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137392#issuecomment-917447871
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137137#pullrequestreview-751936483
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137392` at 325d5e78 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built successfully:
+FYI - I don't have commit privileges so my approval is probably worthless :(
 
-- dictdDBs.wiktionary
+But this is crazy impressive and I'm both impressed and curious as to what ncdns is doing that makes it take this much work to get it to build.
 
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/dict/wiktionary/default.nix:17:3:
-```
-   |
-17 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 137392` at 325d5e78 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- dictdDBs.wiktionary
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/dict/wiktionary/default.nix:17:3:
-```
-   |
-17 |   installPhase = ''
-   |   ^
-```
+Reviewed-by: c00w <c00w@users.noreply.github.com>
