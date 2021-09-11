@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] typora: remove
-Date: Sat, 11 Sep 2021 20:50:57 +0000
-Message-ID: <137425.c917478043@nixpkgs.nixlore.dev>
+Date: Sat, 11 Sep 2021 20:54:08 +0000
+Message-ID: <137425.r751971286@nixpkgs.nixlore.dev>
 In-Reply-To: <137425@nixpkgs.nixlore.dev>
 References: <137425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137425#issuecomment-917478043
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137425#pullrequestreview-751971286
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
