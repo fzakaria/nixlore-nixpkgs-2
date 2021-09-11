@@ -1,27 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joshuto: init at 0.9.0
-Date: Sat, 11 Sep 2021 18:23:01 +0000
-Message-ID: <137201.rc706646418@nixpkgs.nixlore.dev>
-In-Reply-To: <137201.rc706644919@nixpkgs.nixlore.dev>
-References: <137201@nixpkgs.nixlore.dev> <137201.rc706644919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/doc: Convert more articles to CommonMark
+Date: Sat, 11 Sep 2021 18:25:17 +0000
+Message-ID: <137082.rc706646546@nixpkgs.nixlore.dev>
+In-Reply-To: <137082.patch.5aaeddee5f2d@nixpkgs.nixlore.dev>
+References: <137082@nixpkgs.nixlore.dev> <137082.patch.5aaeddee5f2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137201#discussion_r706646418
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137082#discussion_r706646546
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/joshuto/default.nix b/pkgs/applications/misc/joshuto/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/nixos/doc/manual/administration/containers.chapter.md b/nixos/doc/manual/administration/containers.chapter.md
+> @@ -0,0 +1,28 @@
 > [...]
-> +    rev = version;
-> +    sha256 = "08d6h7xwcgycw5bdzwwc6aaikcrw3yc7inkiydgml9q261kql7zl";
-> +    # upstream includes an outdated Cargo.lock that stops cargo from compiling
-> +    postFetch = ''
-> +      mkdir -p $out
-> +      tar xf $downloadedFile --strip=1 -C $out
-> +      substituteInPlace $out/Cargo.lock \
-> +        --replace 0.8.6 0.9.0
+> +
+> +NixOS allows you to easily run other NixOS instances as *containers*.
+> +Containers are a light-weight approach to virtualisation that runs
+> +software in the container at the same speed as in the host system. NixOS
+> +containers share the Nix store of the host, making container creation
+> +very efficient.
+> +
+> +::: {.warning}
 
-doesn't really matter since it is a one time change but ok
+Is this valid markdown syntax?
