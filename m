@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-router: init at 0.6.2
-Date: Sat, 11 Sep 2021 16:20:09 +0000
-Message-ID: <137133.rc706631629@nixpkgs.nixlore.dev>
-In-Reply-To: <137133.rc706613345@nixpkgs.nixlore.dev>
-References: <137133@nixpkgs.nixlore.dev> <137133.rc706613345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-msrv: 0.8.0 -> 0.9.0
+Date: Sat, 11 Sep 2021 16:20:56 +0000
+Message-ID: <137386.merged.1631377256@nixpkgs.nixlore.dev>
+In-Reply-To: <137386@nixpkgs.nixlore.dev>
+References: <137386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137133#discussion_r706631629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137386
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/linux-router/default.nix b/pkgs/tools/networking/linux-router/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +# You only need this if you wish to show WiFi QR codes in terminal
-> +, useQrencode ? true
-> +, qrencode
-> +}:
-> +
-> +with lib;
-> +
-> +stdenv.mkDerivation rec {
-
-Yes and yes.
+Merged into master as 99666a754ab24c0d5d6b389812e8cb5c11d69661.
