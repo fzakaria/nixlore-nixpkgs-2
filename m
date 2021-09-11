@@ -1,36 +1,52 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gjs: 1.68.2 -> 1.68.3
-Date: Sat, 11 Sep 2021 17:58:21 +0000
-Message-ID: <137415.r751936259@nixpkgs.nixlore.dev>
-In-Reply-To: <137415@nixpkgs.nixlore.dev>
-References: <137415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dictdDBs.wiktionary: 20210201 -> 20210901
+Date: Sat, 11 Sep 2021 18:01:31 +0000
+Message-ID: <137392.c917447871@nixpkgs.nixlore.dev>
+In-Reply-To: <137392@nixpkgs.nixlore.dev>
+References: <137392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137415#pullrequestreview-751936259
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137392#issuecomment-917447871
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 137392` at 325d5e78 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://gitlab.gnome.org/GNOME/gjs/-/blob/1.68.3/NEWS
+  1 package built successfully:
 
+- dictdDBs.wiktionary
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/dict/wiktionary/default.nix:17:3:
 ```
-Version 1.68.3
---------------
-
-- Crash and bug fixes backported from the development branch.
-
-- Build fixes [Philip Chimento]
-
-- Closed bugs and merge requests:
-
-  * win32: Fix resource-based imports [!652, Evan Welsh]
-  * overrides/GLib: Guard Error.new_literal against invalid domains [!654,
-    Florian Müllner]
+   |
+17 |   installPhase = ''
+   |   ^
 ```
+--------
 
-Looks good.
+Result of `nixpkgs-review pr 137392` at 325d5e78 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+  1 package built successfully:
+
+- dictdDBs.wiktionary
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/dict/wiktionary/default.nix:17:3:
+```
+   |
+17 |   installPhase = ''
+   |   ^
+```
