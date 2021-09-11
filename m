@@ -1,23 +1,27 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Various lua changes/cleanup
-Date: Sat, 11 Sep 2021 23:20:16 +0000
-Message-ID: <136615.rc706703305@nixpkgs.nixlore.dev>
-In-Reply-To: <136615.rc706700349@nixpkgs.nixlore.dev>
-References: <136615@nixpkgs.nixlore.dev> <136615.rc706700349@nixpkgs.nixlore.dev>
+Date: Sat, 11 Sep 2021 23:23:20 +0000
+Message-ID: <136615.rc706703591@nixpkgs.nixlore.dev>
+In-Reply-To: <136615.rc706700564@nixpkgs.nixlore.dev>
+References: <136615@nixpkgs.nixlore.dev> <136615.rc706700564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136615#discussion_r706703305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136615#discussion_r706703591
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-> @@ -132,7 +107,7 @@ with self; {
->      };
->    };
->  
-> -  vicious = toLuaModule(stdenv.mkDerivation rec {
-> +  vicious = luaLib.toLuaModule( stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+> @@ -62,6 +62,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +    {
+> +      echo -e '
+> +        #undef  LUA_PATH_DEFAULT
+> +        #define LUA_PATH_DEFAULT "./share/lua/${luaversion}/?.lua;./?.lua;./?/init.lua"
+> +        #undef  LUA_CPATH_DEFAULT
+> +        #define LUA_CPATH_DEFAULT "./lib/lua/${luaversion}/?.so;./?.so;./lib/lua/${luaversion}/loadall.so"
+> +      '
+> +    } >> src/luaconf.h
 
-ok
+as I had already tested your suggestion doesn't work, gonna revert.
