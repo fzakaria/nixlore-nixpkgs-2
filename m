@@ -1,29 +1,36 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: add patch for CVE-2021-3781
-Date: Sat, 11 Sep 2021 03:24:00 +0000
-Message-ID: <137343.c917329342@nixpkgs.nixlore.dev>
-In-Reply-To: <137343@nixpkgs.nixlore.dev>
-References: <137343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] staging-next fixups
+Date: Sat, 11 Sep 2021 03:25:43 +0000
+Message-ID: <137344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137343#issuecomment-917329342
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ghostscript.com/CVE-2021-3781.html
+###### Motivation for this change
 
-SECURITY ADVISORY SEPTEMBER 9, 2021 - CVE-2021-3781
-Synopsis: The file access protection built into Ghostscript proved insufficient for the "%pipe%" PostScript device, when combined with Ghostscript's requirement to be able to create and control temporary files in the conventional temporary file directories (for example, "/tmp" or "/temp). This exploit is restricted to Unix-like systems (i.e., it doesn't affect Windows). The most severe claimed results are only feasible if the exploit is run as a "high privilege" user (root/superuser level) \u2013 a practice we would discourage under any circumstances.
+Try to get staging-next closer to being ready to merge into master.
 
-Resolution: The solution involves including the device specifier string ("%pipe%") in the permissions checking, meaning the entire file name string is validated, rather than (as before) only the sub-string following the device specifier.
+###### Things done
 
-We are not issuing a patch release at this time, as this fix will be included with the official Ghostscript/GhostPDL 9.55.0 release, which is expected by the end of September.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Impacted Product Releases:
-
-Ghostscript/GhostPDL 9.50
-Ghostscript/GhostPDL 9.52
-Ghostscript/GhostPDL 9.53.3
-Ghostscript/GhostPDL 9.54.0
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137344
+base-commit: 455ef76700ca1b703879cef66333d7e9d4bebba7
