@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-controller: switch to python3 fork
-Date: Sat, 11 Sep 2021 20:33:06 +0000
-Message-ID: <137089.rc706668601@nixpkgs.nixlore.dev>
-In-Reply-To: <137089.rc706654839@nixpkgs.nixlore.dev>
-References: <137089@nixpkgs.nixlore.dev> <137089.rc706654839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oha: init at 0.4.6
+Date: Sat, 11 Sep 2021 20:33:10 +0000
+Message-ID: <137183.rc706668606@nixpkgs.nixlore.dev>
+In-Reply-To: <137183.rc705390159@nixpkgs.nixlore.dev>
+References: <137183@nixpkgs.nixlore.dev> <137183.rc705390159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137089#discussion_r706668601
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137183#discussion_r706668606
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/sc-controller/default.nix b/pkgs/misc/drivers/sc-controller/default.nix
-> @@ -49,11 +49,13 @@ buildPythonApplication rec {
+> diff --git a/pkgs/tools/networking/oha/default.nix b/pkgs/tools/networking/oha/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +    PYTHONPATH=$PYTHONPATH:. py.test
-> +    runHook postCheck
->    '';
->  
->    meta = with lib; {
-> -    homepage    = "https://github.com/kozec/sc-controller";
-> +    homepage    = "https://github.com/Ryochan7/sc-controller";
->      # donations: https://www.patreon.com/kozec
+> +  cargoSha256 = "1nx2lvbjflsjma5q9ck6vq499hf75w91i4h8wlzr83wqk37i7rhc";
+> +
+> +  nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
+> +
+> +  buildInputs = lib.optional stdenv.isLinux openssl
+> +    ++ lib.optional stdenv.isDarwin Security;
+> +
+> +  # tests don't work inside the sandbox
 
-It is a comment anyway and we don't have such comments anywhere else.
+I'm on nixos
