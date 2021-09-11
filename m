@@ -1,8 +1,8 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-crev: 0.19.4 -> 0.20.1
-Date: Sat, 11 Sep 2021 04:02:55 +0000
-Message-ID: <137348.closed.1631332975@nixpkgs.nixlore.dev>
+Date: Sat, 11 Sep 2021 04:02:58 +0000
+Message-ID: <137348.reopened.1631332978@nixpkgs.nixlore.dev>
 In-Reply-To: <137348@nixpkgs.nixlore.dev>
 References: <137348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
