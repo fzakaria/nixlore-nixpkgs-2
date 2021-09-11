@@ -1,15 +1,31 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: fix steamwebhelper
-Date: Sat, 11 Sep 2021 03:40:24 +0000
-Message-ID: <137307.c917331935@nixpkgs.nixlore.dev>
-In-Reply-To: <137307@nixpkgs.nixlore.dev>
-References: <137307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] loksh: init at 6.9
+Date: Sat, 11 Sep 2021 03:48:09 +0000
+Message-ID: <137319.rc706555363@nixpkgs.nixlore.dev>
+In-Reply-To: <137319.patch.3303ff68f2e6@nixpkgs.nixlore.dev>
+References: <137319@nixpkgs.nixlore.dev> <137319.patch.3303ff68f2e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137307#issuecomment-917331935
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137319#discussion_r706555363
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do these games need libraries from the system rather than the Steam runtime?
+> diff --git a/pkgs/shells/loksh/default.nix b/pkgs/shells/loksh/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "loksh";
+> +  version = "6.9";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "dimkr";
+> +    repo = pname;
+> +    rev = "${version}";
+
+https://nixos.org/manual/nixpkgs/unstable/#sec-syntax
+
+```suggestion
+    rev = version;
+```
