@@ -1,59 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-lsp-server: 1.2.1 -> 1.2.2
-Date: Sat, 11 Sep 2021 07:44:48 +0000
-Message-ID: <137354.c917361247@nixpkgs.nixlore.dev>
-In-Reply-To: <137354@nixpkgs.nixlore.dev>
-References: <137354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2021-09-08 -> 2021-09-10
+Date: Sat, 11 Sep 2021 07:47:39 +0000
+Message-ID: <137359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137354#issuecomment-917361247
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137354` at 0ef3a1a1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 2021-09-10
 
-  1 package skipped due to time constraints:
+###### Things done
 
-- cq-editor
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  13 packages built successfully:
-
-- python38Packages.pyls-flake8
-- python38Packages.pyls-isort
-- python38Packages.pyls-spyder
-- python38Packages.pylsp-mypy
-- python38Packages.python-lsp-black
-- python38Packages.python-lsp-server
-- python38Packages.spyder
-- python39Packages.pyls-flake8
-- python39Packages.pyls-isort
-- python39Packages.pyls-spyder
-- python39Packages.pylsp-mypy
-- python39Packages.python-lsp-black
-- python39Packages.python-lsp-server
-
---------
-
-Result of `nixpkgs-review pr 137354` at 0ef3a1a1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- cq-editor
-
-  13 packages built successfully:
-
-- python38Packages.pyls-flake8
-- python38Packages.pyls-isort
-- python38Packages.pyls-spyder
-- python38Packages.pylsp-mypy
-- python38Packages.python-lsp-black
-- python38Packages.python-lsp-server
-- python38Packages.spyder
-- python39Packages.pyls-flake8
-- python39Packages.pyls-isort
-- python39Packages.pyls-spyder
-- python39Packages.pylsp-mypy
-- python39Packages.python-lsp-black
-- python39Packages.python-lsp-server
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137359
+base-commit: 3927df8f84ca7463781f65b15521048f57c978bb
