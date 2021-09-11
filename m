@@ -1,52 +1,35 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] awscli2: add older awscrt to make build work
-Date: Sat, 11 Sep 2021 03:25:46 +0000
-Message-ID: <137344.patch.83d16774f2fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.lexid: disable lib3to6 usage to fix build
+Date: Sat, 11 Sep 2021 03:25:47 +0000
+Message-ID: <137344.patch.87a72a58b707@nixpkgs.nixlore.dev>
 In-Reply-To: <137344@nixpkgs.nixlore.dev>
 References: <137344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344/commits/83d16774f2fc8db795926f1d3cf58b2bf6700fab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344/commits/87a72a58b707822ae2a0ae15c776c87a3e9f487e
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awscli2/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/lexid/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index 0c5d08fd25c5..0b7be59231ca 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -2,6 +2,14 @@
- let
-   py = python3.override {
-     packageOverrides = self: super: {
-+      awscrt = super.awscrt.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.11.24";
-+        src = self.fetchPypi {
-+          inherit (oldAttrs) pname;
-+          inherit version;
-+          sha256 = "sha256-uKpovKQEvwCFvgVw7/W1QtAffo48D5sIWav+XgcBYv8=";
-+        };
-+      });
-       botocore = super.botocore.overridePythonAttrs (oldAttrs: rec {
-         version = "2.0.0dev138";
-         src = fetchFromGitHub {
-@@ -43,12 +51,12 @@ with py.pkgs; buildPythonApplication rec {
+diff --git a/pkgs/development/python-modules/lexid/default.nix b/pkgs/development/python-modules/lexid/default.nix
+index 400643383773..5ef175d57878 100644
+--- a/pkgs/development/python-modules/lexid/default.nix
++++ b/pkgs/development/python-modules/lexid/default.nix
+@@ -9,6 +9,12 @@ buildPythonPackage rec {
+     sha256 = "509a3a4cc926d3dbf22b203b18a4c66c25e6473fb7c0e0d30374533ac28bafe5";
+   };
  
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "awscrt==0.11.24" "awscrt" \
-       --replace "colorama>=0.2.5,<0.4.4" "colorama" \
-       --replace "cryptography>=3.3.2,<3.4.0" "cryptography" \
-       --replace "docutils>=0.10,<0.16" "docutils" \
-       --replace "ruamel.yaml>=0.15.0,<0.16.0" "ruamel.yaml" \
--      --replace "wcwidth<0.2.0" "wcwidth"
-+      --replace "wcwidth<0.2.0" "wcwidth" \
-+      --replace "distro>=1.5.0,<1.6.0" "distro"
-   '';
++  prePatch = ''
++    # Disable lib3to6, since we're only building this on 3.6+ anyway.
++    substituteInPlace setup.py \
++      --replace 'if any(arg.startswith("bdist") for arg in sys.argv):' 'if False:'
++  '';
++
+   propagatedBuildInputs = [ click ];
  
-   checkInputs = [ jsonschema mock nose ];
+   checkInputs = [ pytestCheckHook ];
