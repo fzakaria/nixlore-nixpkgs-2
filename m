@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlfluff: 0.6.4 -> 0.6.5
-Date: Sat, 11 Sep 2021 17:11:00 +0000
-Message-ID: <137403.c917440515@nixpkgs.nixlore.dev>
-In-Reply-To: <137403@nixpkgs.nixlore.dev>
-References: <137403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_16: 1.16.7 -> 1.16.8
+Date: Sat, 11 Sep 2021 17:13:07 +0000
+Message-ID: <137238.c917440800@nixpkgs.nixlore.dev>
+In-Reply-To: <137238@nixpkgs.nixlore.dev>
+References: <137238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137403#issuecomment-917440515
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137238#issuecomment-917440800
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- sqlfluff
+@GrahamcOfBorg build pet jx bazel-watcher
