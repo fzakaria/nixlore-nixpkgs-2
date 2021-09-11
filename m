@@ -1,31 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/doc: Convert more articles to CommonMark
-Date: Sat, 11 Sep 2021 18:27:33 +0000
-Message-ID: <137082.rc706646731@nixpkgs.nixlore.dev>
-In-Reply-To: <137082.patch.7fb52b1325a3@nixpkgs.nixlore.dev>
-References: <137082@nixpkgs.nixlore.dev> <137082.patch.7fb52b1325a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocl-icd: update platforms, remove outdated postPatch
+Date: Sat, 11 Sep 2021 18:27:39 +0000
+Message-ID: <137342.rc706646736@nixpkgs.nixlore.dev>
+In-Reply-To: <137342.patch.9a8a35786a13@nixpkgs.nixlore.dev>
+References: <137342@nixpkgs.nixlore.dev> <137342.patch.9a8a35786a13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137082#discussion_r706646731
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137342#discussion_r706646736
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-> @@ -0,0 +1,479 @@
+> diff --git a/pkgs/development/libraries/ocl-icd/default.nix b/pkgs/development/libraries/ocl-icd/default.nix
+> @@ -1,26 +1,24 @@
 > [...]
-> +## Booting the system {#sec-installation-booting}
-> +
-> +NixOS can be installed on BIOS or UEFI systems. The procedure for a UEFI
-> +installation is by and large the same as a BIOS installation. The
-> +differences are mentioned in the steps that follow.
-> +
-> +The installation media can be burned to a CD, or now more commonly,
-> +\"burned\" to a USB drive (see [](#sec-booting-from-usb)).
-
-I don't think markdown needs escapes here:
+>  
+> -  src = fetchurl {
+> -    url = "https://forge.imag.fr/frs/download.php/810/${pname}-${version}.tar.gz";
+> -    sha256 = "0f14gpa13sdm0kzqv5yycp4pschbmi6n5fj7wl4ilspzsrqcgqr2";
+> +  src = fetchFromGitHub {
+> +    owner = "OCL-dev";
+> +    repo = "ocl-icd";
+> +    rev = "1165deedb2ae741cd76e60986f7c2cb5023059d9";
 
 ```suggestion
-"burned" to a USB drive (see [](#sec-booting-from-usb)).
+    rev = "v${version}";
 ```
