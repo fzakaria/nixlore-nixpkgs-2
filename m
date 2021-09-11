@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-21.05] Kernels 2021-09-10
-Date: Sat, 11 Sep 2021 20:33:47 +0000
-Message-ID: <137434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kernels 2021-09-10
+Date: Sat, 11 Sep 2021 20:33:48 +0000
+Message-ID: <137281.c917476091@nixpkgs.nixlore.dev>
+In-Reply-To: <137281@nixpkgs.nixlore.dev>
+References: <137281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137281#issuecomment-917476091
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #137281.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/137434
-base-commit: 05d063d9e607da68c9a1f9d92fc8da885db18899
+Successfully created backport PR #137434 for `release-21.05`.
