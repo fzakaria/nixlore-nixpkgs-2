@@ -1,21 +1,19 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdns: 2020-11-22 -> 2021-07-18
-Date: Sat, 11 Sep 2021 18:01:53 +0000
-Message-ID: <137137.r751936483@nixpkgs.nixlore.dev>
-In-Reply-To: <137137@nixpkgs.nixlore.dev>
-References: <137137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint: 0.31.0 -> 0.32.0
+Date: Sat, 11 Sep 2021 18:02:14 +0000
+Message-ID: <137404.c917447970@nixpkgs.nixlore.dev>
+In-Reply-To: <137404@nixpkgs.nixlore.dev>
+References: <137404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137137#pullrequestreview-751936483
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137404#issuecomment-917447970
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 137404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-FYI - I don't have commit privileges so my approval is probably worthless :(
+  1 package built:
 
-But this is crazy impressive and I'm both impressed and curious as to what ncdns is doing that makes it take this much work to get it to build.
-
-Reviewed-by: c00w <c00w@users.noreply.github.com>
+- tflint
