@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cni-plugin-flannel: init at 20210910
-Date: Sat, 11 Sep 2021 19:56:37 +0000
-Message-ID: <137412.rc706663037@nixpkgs.nixlore.dev>
-In-Reply-To: <137412.patch.8d589ee914ce@nixpkgs.nixlore.dev>
-References: <137412@nixpkgs.nixlore.dev> <137412.patch.8d589ee914ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dm-tree: init at 0.1.6
+Date: Sat, 11 Sep 2021 19:59:47 +0000
+Message-ID: <137339.rc706663363@nixpkgs.nixlore.dev>
+In-Reply-To: <137339.rc706607290@nixpkgs.nixlore.dev>
+References: <137339@nixpkgs.nixlore.dev> <137339.rc706607290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137412#discussion_r706663037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137339#discussion_r706663363
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/cni/plugin-flannel.nix b/pkgs/applications/networking/cluster/cni/plugin-flannel.nix
-> @@ -0,0 +1,29 @@
-> +{ lib, pkgs, buildGoModule, fetchFromGitHub }:
+> diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  pname = "dm-tree";
+> +  version = "0.1.6";
+> +  format = "wheel";
 > +
-> +buildGoModule {
-> +  pname = "cni-plugin-flannel";
-> +  version = "20210910";
+> +  # At the time of writing (8/19/21), there are releases for 3.6-3.9. Supporting
+> +  # all of them is a pain, so we focus on 3.9, the current nixpkgs python3
+> +  # version.
+> +  disabled = !isPy39;
 
-```suggestion
-  version = "unstable-2021-09-10";
-```
+That is unfortunate. Can we build from source?
