@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.nautilus: 40.1 -> 40.2
-Date: Sat, 11 Sep 2021 20:07:36 +0000
-Message-ID: <137432.patch.7d761f4228e0@nixpkgs.nixlore.dev>
-In-Reply-To: <137432@nixpkgs.nixlore.dev>
-References: <137432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gops: 0.3.19 -> 0.3.20
+Date: Sat, 11 Sep 2021 20:07:45 +0000
+Message-ID: <137165.merged.1631390865@nixpkgs.nixlore.dev>
+In-Reply-To: <137165@nixpkgs.nixlore.dev>
+References: <137165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137432/commits/7d761f4228e0550bc8e106ba5b9ac155d08ec489
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/core/nautilus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
-index f3ccdbce98cb..1f92e49c4f66 100644
---- a/pkgs/desktops/gnome/core/nautilus/default.nix
-+++ b/pkgs/desktops/gnome/core/nautilus/default.nix
-@@ -34,11 +34,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nautilus";
--  version = "40.1";
-+  version = "40.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "0cwxr7bfa19dvzra81s9wfshzv0zv7ycpfffn4amigd0fh0vkkwf";
-+    sha256 = "tx7y/gfl7qiaK7HlvTCUe9GIc7+zD3nL8X7fvU0g9g0=";
-   };
- 
-   patches = [
+Merged into master as 956e3411019a84fe1908311325ccdca48c694f8d.
