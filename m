@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: drop aarch64 gcc8 workaround
-Date: Sat, 11 Sep 2021 01:05:04 +0000
-Message-ID: <135042.closed.1631322304@nixpkgs.nixlore.dev>
-In-Reply-To: <135042@nixpkgs.nixlore.dev>
-References: <135042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitlbee-plugins: use runCommandLocal instead of mkDerivation
+Date: Sat, 11 Sep 2021 21:02:34 +0000
+Message-ID: <134899.c917479833@nixpkgs.nixlore.dev>
+In-Reply-To: <134899@nixpkgs.nixlore.dev>
+References: <134899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135042
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134899#issuecomment-917479833
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+does `bitlbee-facebook` work without my change? first we have to make sure, that facebook is not the problem.
