@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix_workspace: add 21.04.0.11
-Date: Thu, 09 Sep 2021 13:51:30 +0000
-Message-ID: <127254.closed.1631195490@nixpkgs.nixlore.dev>
-In-Reply-To: <127254@nixpkgs.nixlore.dev>
-References: <127254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_17: init at 1.17.1
+Date: Sat, 11 Sep 2021 00:44:24 +0000
+Message-ID: <127519.merged.1631321064@nixpkgs.nixlore.dev>
+In-Reply-To: <127519@nixpkgs.nixlore.dev>
+References: <127519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127254
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127519
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9675a865c9c3eeec36c06361f7215e109925654c.
