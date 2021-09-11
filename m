@@ -1,26 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/awesome: add wrapped awesome to systemPackages
-Date: Sat, 11 Sep 2021 11:36:20 +0000
-Message-ID: <95750.rc706602192@nixpkgs.nixlore.dev>
-In-Reply-To: <95750.rc701673391@nixpkgs.nixlore.dev>
-References: <95750@nixpkgs.nixlore.dev> <95750.rc701673391@nixpkgs.nixlore.dev>
+Date: Sat, 11 Sep 2021 12:31:10 +0000
+Message-ID: <95750.c917399653@nixpkgs.nixlore.dev>
+In-Reply-To: <95750@nixpkgs.nixlore.dev>
+References: <95750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95750#discussion_r706602192
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95750#issuecomment-917399653
+X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/awesome.nix b/nixos/modules/services/x11/window-managers/awesome.nix
-> @@ -11,6 +11,15 @@ let
->      " --search " + (getLuaPath path "share") +
->      " --search " + (getLuaPath path "lib")
->    );
-> +  awesomeWrapped = pkgs.buildEnv { 
-> +    name = "awesome-wrapper"; 
-> +    paths = [ (writeScriptBin "awesome" ''
-> +      exec ${awesome}/bin/awesome ${lib.optionalString cfg.noArgb "--no-argb"} ${makeSearchPath cfg.luaModules} "$@"
-> +    '')
-
-Thank you for the hint! @lucc
+@wucke13 Do you know how I can build this from the command line for testing? I am wondering whether the `awesome-client` will be available in systemPackages and the manpage can be found.
