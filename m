@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocl-icd: update platforms, remove outdated postPatch
-Date: Sat, 11 Sep 2021 18:27:39 +0000
-Message-ID: <137342.rc706646736@nixpkgs.nixlore.dev>
-In-Reply-To: <137342.patch.9a8a35786a13@nixpkgs.nixlore.dev>
-References: <137342@nixpkgs.nixlore.dev> <137342.patch.9a8a35786a13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-ls: 0.18.0 -> 0.19.0
+Date: Sat, 11 Sep 2021 18:28:07 +0000
+Message-ID: <137397.merged.1631384887@nixpkgs.nixlore.dev>
+In-Reply-To: <137397@nixpkgs.nixlore.dev>
+References: <137397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137342#discussion_r706646736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137397
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ocl-icd/default.nix b/pkgs/development/libraries/ocl-icd/default.nix
-> @@ -1,26 +1,24 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "https://forge.imag.fr/frs/download.php/810/${pname}-${version}.tar.gz";
-> -    sha256 = "0f14gpa13sdm0kzqv5yycp4pschbmi6n5fj7wl4ilspzsrqcgqr2";
-> +  src = fetchFromGitHub {
-> +    owner = "OCL-dev";
-> +    repo = "ocl-icd";
-> +    rev = "1165deedb2ae741cd76e60986f7c2cb5023059d9";
-
-```suggestion
-    rev = "v${version}";
-```
+Merged into master as 026aa1a033f21765d2aea9df9d4750cc4b3aa639.
