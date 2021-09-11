@@ -1,64 +1,56 @@
 From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libutp: init at unstable-2017-01-02
-Date: Sat, 11 Sep 2021 10:59:01 +0000
-Message-ID: <137369.patch.cbb56e483743@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] transmission: fix missing optional dependencies
+Date: Sat, 11 Sep 2021 10:59:02 +0000
+Message-ID: <137369.patch.1f61c32532dc@nixpkgs.nixlore.dev>
 In-Reply-To: <137369@nixpkgs.nixlore.dev>
 References: <137369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137369/commits/cbb56e483743d108576202a83cf251609bcbe098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137369/commits/1f61c32532dc9dd871b1dc82bb87f80efbafae06
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit adc89ca60d3dada24549f00d65fe2fea1ce33c84)
+(cherry picked from commit 37134b6072dd01e55f12a8c3a501f7969398a808)
 ---
- .../networking/p2p/libutp/default.nix         | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/networking/p2p/libutp/default.nix
+ .../networking/p2p/transmission/default.nix          | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/p2p/libutp/default.nix b/pkgs/applications/networking/p2p/libutp/default.nix
-new file mode 100644
-index 000000000000..6fba4faf50c0
---- /dev/null
-+++ b/pkgs/applications/networking/p2p/libutp/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, lib, fetchFromGitHub, cmake }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libutp";
-+  version = "unstable-2017-01-02";
-+
-+  src = fetchFromGitHub {
-+    # Use transmission fork from post-3.3-transmission branch
-+    owner = "transmission";
-+    repo = pname;
-+    rev = "fda9f4b3db97ccb243fcbed2ce280eb4135d705b";
-+    sha256 = "CvuZLOBksIl/lS6LaqOIuzNvX3ihlIPjI3Eqwo7YJH0=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with lib; {
-+    description = "uTorrent Transport Protocol library";
-+    homepage = "https://github.com/transmission/libutp";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ angustrau ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31a6f4488c71..377f03b08862 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24833,6 +24833,8 @@ in
- 
-   libvmi = callPackage ../development/libraries/libvmi { };
- 
-+  libutp = callPackage ../applications/networking/p2p/libutp { };
-+
-   lifelines = callPackage ../applications/misc/lifelines { };
- 
-   liferea = callPackage ../applications/networking/newsreaders/liferea { };
+diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
+index 1efa9ec76da7..6e1367a6b4e5 100644
+--- a/pkgs/applications/networking/p2p/transmission/default.nix
++++ b/pkgs/applications/networking/p2p/transmission/default.nix
+@@ -10,6 +10,11 @@
+ , systemd
+ , zlib
+ , pcre
++, libb64
++, libutp
++, miniupnpc
++, dht
++, libnatpmp
+   # Build options
+ , enableGTK3 ? false
+ , gtk3
+@@ -69,6 +74,11 @@ in stdenv.mkDerivation {
+     libevent
+     zlib
+     pcre
++    libb64
++    libutp
++    miniupnpc
++    dht
++    libnatpmp
+   ]
+   ++ lib.optionals enableQt [ qt5.qttools qt5.qtbase ]
+   ++ lib.optionals enableGTK3 [ gtk3 xorg.libpthreadstubs ]
+@@ -123,7 +133,7 @@ in stdenv.mkDerivation {
+         * Full encryption, DHT, and PEX support
+     '';
+     homepage = "http://www.transmissionbt.com/";
+-    license = lib.licenses.gpl2; # parts are under MIT
++    license = lib.licenses.gpl2Plus; # parts are under MIT
+     maintainers = with lib.maintainers; [ astsmtl vcunat wizeman ];
+     platforms = lib.platforms.unix;
+   };
