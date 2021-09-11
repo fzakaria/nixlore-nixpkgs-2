@@ -1,28 +1,38 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-controller: switch to python3 fork
-Date: Sat, 11 Sep 2021 20:01:31 +0000
-Message-ID: <137089.rc706663521@nixpkgs.nixlore.dev>
-In-Reply-To: <137089.rc706654839@nixpkgs.nixlore.dev>
-References: <137089@nixpkgs.nixlore.dev> <137089.rc706654839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwidth: 1.9.4 -> 1.10.1, enable on arm
+Date: Sat, 11 Sep 2021 20:02:21 +0000
+Message-ID: <137154.rc706663649@nixpkgs.nixlore.dev>
+In-Reply-To: <137154.patch.a45c76d73ddb@nixpkgs.nixlore.dev>
+References: <137154@nixpkgs.nixlore.dev> <137154.patch.a45c76d73ddb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137089#discussion_r706663521
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137154#discussion_r706663649
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/sc-controller/default.nix b/pkgs/misc/drivers/sc-controller/default.nix
-> @@ -49,11 +49,13 @@ buildPythonApplication rec {
+> diff --git a/pkgs/tools/misc/bandwidth/default.nix b/pkgs/tools/misc/bandwidth/default.nix
+> @@ -6,21 +6,41 @@ let
 > [...]
-> +    PYTHONPATH=$PYTHONPATH:. py.test
-> +    runHook postCheck
->    '';
->  
->    meta = with lib; {
-> -    homepage    = "https://github.com/kozec/sc-controller";
-> +    homepage    = "https://github.com/Ryochan7/sc-controller";
->      # donations: https://www.patreon.com/kozec
+> +  ''
+> +  # Fix wrong comment character
+> +  + ''
+> +    sed -i 's,# 32,; 32,g' routines-x86-32bit.asm
+> +  ''
+> +  # Fix missing symbol exports for macOS clang
+> +  + ''
+> +    echo global _VectorToVector128 >> routines-x86-64bit.asm
 
-The original author is still working on sc-controller (the C rewrite of it), so it's fair to keep this.
-IIRC Ryochan7 suggested donations should still be directed to him.
+```suggestion
+    sed -i 's,ar ,$(AR) ,g' OOC/Makefile
+
+    # Remove unnecessary -m32 for 32-bit targets
+    sed -i 's,-m32,,g' OOC/Makefile
+
+    # Fix wrong comment character
+    sed -i 's,# 32,; 32,g' routines-x86-32bit.asm
+
+    # Fix missing symbol exports for macOS clang
+    echo global _VectorToVector128 >> routines-x86-64bit.asm
+```
