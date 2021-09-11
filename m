@@ -1,27 +1,23 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dm-tree: init at 0.1.6
-Date: Sat, 11 Sep 2021 20:19:24 +0000
-Message-ID: <137339.rc706666460@nixpkgs.nixlore.dev>
-In-Reply-To: <137339.rc706607290@nixpkgs.nixlore.dev>
-References: <137339@nixpkgs.nixlore.dev> <137339.rc706607290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.quadrapassel: 40.1 -> 40.2
+Date: Sat, 11 Sep 2021 20:20:27 +0000
+Message-ID: <137433.r751969547@nixpkgs.nixlore.dev>
+In-Reply-To: <137433@nixpkgs.nixlore.dev>
+References: <137433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137339#discussion_r706666460
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137433#pullrequestreview-751969547
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  pname = "dm-tree";
-> +  version = "0.1.6";
-> +  format = "wheel";
-> +
-> +  # At the time of writing (8/19/21), there are releases for 3.6-3.9. Supporting
-> +  # all of them is a pain, so we focus on 3.9, the current nixpkgs python3
-> +  # version.
-> +  disabled = !isPy39;
+Approved.
 
-The good news is that the current master branch seems to have dropped bazel in favor of cmake which should be much easier to build from source. So we should take a stab at that on the next release.
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/quadrapassel/40/quadrapassel-40.2.news) look okay:
+
+> quadrapassel 40.2
+> =================
+> * Reduced the size of the border so shapes start at the top of the playing area
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
