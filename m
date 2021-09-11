@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: fix merged items in 20.09 rel notes
-Date: Sat, 11 Sep 2021 11:03:22 +0000
-Message-ID: <137363.c917387379@nixpkgs.nixlore.dev>
-In-Reply-To: <137363@nixpkgs.nixlore.dev>
-References: <137363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Source highlighting updates
+Date: Sat, 11 Sep 2021 11:04:06 +0000
+Message-ID: <137365.rc706598915@nixpkgs.nixlore.dev>
+In-Reply-To: <137365.rc706595665@nixpkgs.nixlore.dev>
+References: <137365@nixpkgs.nixlore.dev> <137365.rc706595665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137363#issuecomment-917387379
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137365#discussion_r706598915
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/tools/text/source-highlight/default.nix b/pkgs/tools/text/source-highlight/default.nix
+> @@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +      sha256 = "1wnj0jmkmrwjww7qk9dvfxh8h06jdn7mi8v2fvwh95b6x87z5l47";
+> +      excludes = [ "ChangeLog" ];
+> +    })
+> +  ];
+> +
+>    # source-highlight uses it's own binary to generate documentation.
+>    # During cross-compilation, that binary was built for the target
+>    # platform architecture, so it can't run on the build host.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-137363-to-release-21.05 origin/release-21.05
-cd .worktree/backport-137363-to-release-21.05
-git checkout -b backport-137363-to-release-21.05
-ancref=$(git merge-base 3927df8f84ca7463781f65b15521048f57c978bb 2f9ec5838eb8f1fcfbb5808a482b08b403bfbbdd)
-git cherry-pick -x $ancref..2f9ec5838eb8f1fcfbb5808a482b08b403bfbbdd
-```
+also since there is a patchPhase conditionally defined, the `run postPatch` needs to be added in there I think.
