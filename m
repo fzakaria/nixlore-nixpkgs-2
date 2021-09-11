@@ -1,32 +1,38 @@
-From: "Timothy DeHerrera" <tim.deh@pm.me>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.generators: fix toGitINI when passed a drv
-Date: Sat, 11 Sep 2021 23:37:04 +0000
-Message-ID: <137451.patch.47b488287102@nixpkgs.nixlore.dev>
-In-Reply-To: <137451@nixpkgs.nixlore.dev>
-References: <137451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chatty: 0.3.4 -> 0.4.0
+Date: Sat, 11 Sep 2021 23:39:30 +0000
+Message-ID: <137452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137451/commits/47b488287102eba926d4ffbb489529e851cd5f21
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137452
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/generators.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Release: https://source.puri.sm/Librem5/chatty/-/tags/v0.4.0
+Changelog: https://source.puri.sm/Librem5/chatty/-/blob/master/debian/changelog
 
-diff --git a/lib/generators.nix b/lib/generators.nix
-index bcb0f371a9b5..1e9fa9b8a6d7 100644
---- a/lib/generators.nix
-+++ b/lib/generators.nix
-@@ -169,7 +169,8 @@ rec {
-       # converts { a.b.c = 5; } to { "a.b".c = 5; } for toINI
-       gitFlattenAttrs = let
-         recurse = path: value:
--          if isAttrs value then
-+        assert lib.assertMsg (! lib.isDerivation value) "`${lib.getName value}` is a derivation. If you meant to pass its store path, convert it to a string.";
-+        if isAttrs value then
-             lib.mapAttrsToList (name: value: recurse ([ name ] ++ path) value) value
-           else if length path > 1 then {
-             ${concatStringsSep "." (lib.reverseList (tail path))}.${head path} = value;
+I have tested this on my Pinephone. I tested that I can send and receive SMS messages (`purple-mm-sms` is no longer needed, which would have previously been used via a plugin).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137452
+base-commit: 6bbea21500a434747aa87d50f5a9323736f84392
