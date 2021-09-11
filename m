@@ -1,35 +1,66 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.lexid: disable lib3to6 usage to fix build
-Date: Sat, 11 Sep 2021 03:25:47 +0000
-Message-ID: <137344.patch.87a72a58b707@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] conan: 1.35.0 -> 1.40.0
+Date: Sat, 11 Sep 2021 03:25:48 +0000
+Message-ID: <137344.patch.fc77b402c066@nixpkgs.nixlore.dev>
 In-Reply-To: <137344@nixpkgs.nixlore.dev>
 References: <137344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344/commits/87a72a58b707822ae2a0ae15c776c87a3e9f487e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344/commits/fc77b402c066a3ae201631db74bb5d8196df13fd
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lexid/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../tools/build-managers/conan/default.nix      | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lexid/default.nix b/pkgs/development/python-modules/lexid/default.nix
-index 400643383773..5ef175d57878 100644
---- a/pkgs/development/python-modules/lexid/default.nix
-+++ b/pkgs/development/python-modules/lexid/default.nix
-@@ -9,6 +9,12 @@ buildPythonPackage rec {
-     sha256 = "509a3a4cc926d3dbf22b203b18a4c66c25e6473fb7c0e0d30374533ac28bafe5";
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index f59e74b02f4e..95994e0924db 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -21,13 +21,6 @@ let newPython = python3.override {
+         sha256 = "1dv6mjsm67l1razcgmq66riqmsb36wns17mnipqr610v0z0zf5j0";
+       };
+     });
+-    urllib3 = super.urllib3.overridePythonAttrs (oldAttrs: rec {
+-      version = "1.25.11";
+-      src = oldAttrs.src.override {
+-        inherit version;
+-        sha256 = "18hpzh1am1dqx81fypn57r2wk565fi4g14292qrc5jm1h9dalzld";
+-      };
+-    });
+     # https://github.com/conan-io/conan/issues/8876
+     pyjwt = super.pyjwt.overridePythonAttrs (oldAttrs: rec {
+       version = "1.7.1";
+@@ -59,14 +52,14 @@ let newPython = python3.override {
+ };
+ 
+ in newPython.pkgs.buildPythonApplication rec {
+-  version = "1.35.0";
++  version = "1.40.0";
+   pname = "conan";
+ 
+   src = fetchFromGitHub {
+     owner = "conan-io";
+     repo = "conan";
+     rev = version;
+-    sha256 = "19rgylkjxvv47vz5vgh46rw108xskpv7lmax8y2fnm2wd1j3bq9c";
++    sha256 = "1sb4w4wahasrwxkag1g79f135601sca6iafv4r4836f2vi48ka2d";
    };
  
-+  prePatch = ''
-+    # Disable lib3to6, since we're only building this on 3.6+ anyway.
-+    substituteInPlace setup.py \
-+      --replace 'if any(arg.startswith("bdist") for arg in sys.argv):' 'if False:'
-+  '';
-+
-   propagatedBuildInputs = [ click ];
+   propagatedBuildInputs = with newPython.pkgs; [
+@@ -106,12 +99,6 @@ in newPython.pkgs.buildPythonApplication rec {
+   # Not enabled right now due to time constraints/failing tests that I didn't have time to track down
+   doCheck = false;
  
-   checkInputs = [ pytestCheckHook ];
+-  postPatch = ''
+-    substituteInPlace conans/requirements.txt \
+-      --replace "deprecation>=2.0, <2.1" "deprecation" \
+-      --replace "six>=1.10.0,<=1.15.0" "six>=1.10.0,<=1.16.0"
+-  '';
+-
+   meta = with lib; {
+     homepage = "https://conan.io";
+     description = "Decentralized and portable C/C++ package manager";
