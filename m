@@ -1,37 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofu: init at unstable-2021-09-11
-Date: Sat, 11 Sep 2021 17:26:29 +0000
-Message-ID: <137407.r751934327@nixpkgs.nixlore.dev>
-In-Reply-To: <137407@nixpkgs.nixlore.dev>
-References: <137407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird-78: Update to fix CVE-2021-38495
+Date: Sat, 11 Sep 2021 17:29:01 +0000
+Message-ID: <137226.c917443329@nixpkgs.nixlore.dev>
+In-Reply-To: <137226@nixpkgs.nixlore.dev>
+References: <137226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137407#pullrequestreview-751934327
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137226#issuecomment-917443329
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Could you drop the commit for `thunderbird-91`? It conflicts with `master`.
 
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.maintainers` is set
-- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/137407#issuecomment-917441573)
-- [ ] all depending packages build
-- [x] tested on x86_64
+Done.
 
-```bash
-...ew/pr-137407]$ ./results/gofu/bin/gofu prettyprompt
-fabaff@nixos .cache/nixpkgs-review/pr-137407 -------------------------------------------------------------
-$ 
-[nix-shell:~/.cache/nixpkgs-review/pr-137407]$ 
-[...]
-```
+> to update `thunderbird-bin`, run `nix-shell maintainers/scripts/update.nix --argstr package pkgs.firefox-bin-unwrapped`.
 
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Thanks, I've added a comment to `thunderbird-bin`'s instructions to explain that.
