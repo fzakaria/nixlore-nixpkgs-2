@@ -1,22 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma: #135934 follow-up corrections
-Date: Sat, 11 Sep 2021 12:06:44 +0000
-Message-ID: <137277.rc706605169@nixpkgs.nixlore.dev>
-In-Reply-To: <137277.patch.464043876d67@nixpkgs.nixlore.dev>
-References: <137277@nixpkgs.nixlore.dev> <137277.patch.464043876d67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] staging-next fixups
+Date: Sat, 11 Sep 2021 12:10:17 +0000
+Message-ID: <137344.rc706605535@nixpkgs.nixlore.dev>
+In-Reply-To: <137344.patch.6da8f606837b@nixpkgs.nixlore.dev>
+References: <137344@nixpkgs.nixlore.dev> <137344.patch.6da8f606837b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137277#discussion_r706605169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344#discussion_r706605535
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
-> @@ -28,8 +28,6 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoSha256 = "sha256-BldEj8+tzY0dIA/fdrPLsFn3ZdfoGq6GsomCUhQBoLM=";
->  
-> -  outputs = [ "out" "lib" "bin" ];
+> diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
+> @@ -44,7 +44,7 @@ python3.pkgs.buildPythonApplication rec {
+>        --replace "Flask~=1.1.2" "Flask~=2.0" \
+>        --replace "dateparser~=0.7" "dateparser>=0.7" \
+>        --replace "docker~=4.2.0" "docker>=4.2.0" \
+> -      --replace "requests==" "requests~=" \
+> +      --replace "requests==" "requests #" \
 
-Why remove that?
+Why not use >=
