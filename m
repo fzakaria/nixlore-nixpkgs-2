@@ -1,23 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bandwidth: 1.9.4 -> 1.10.1, enable on arm
-Date: Sat, 11 Sep 2021 20:02:36 +0000
-Message-ID: <137154.rc706663681@nixpkgs.nixlore.dev>
-In-Reply-To: <137154.patch.a45c76d73ddb@nixpkgs.nixlore.dev>
-References: <137154@nixpkgs.nixlore.dev> <137154.patch.a45c76d73ddb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdns: 2020-11-22 -> 2021-07-18
+Date: Sat, 11 Sep 2021 20:04:40 +0000
+Message-ID: <137137.rc706663846@nixpkgs.nixlore.dev>
+In-Reply-To: <137137.rc706660307@nixpkgs.nixlore.dev>
+References: <137137@nixpkgs.nixlore.dev> <137137.rc706660307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137154#discussion_r706663681
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137137#discussion_r706663846
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bandwidth/default.nix b/pkgs/tools/misc/bandwidth/default.nix
-> @@ -31,7 +51,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://zsmith.co/bandwidth.html";
->      description = "Artificial benchmark for identifying weaknesses in the memory subsystem";
->      license = licenses.gpl2Plus;
-> -    platforms = platforms.x86;
-> +    platforms = platforms.x86 ++ platforms.arm ++ platforms.aarch64;
+> diff --git a/pkgs/servers/dns/ncdns/default.nix b/pkgs/servers/dns/ncdns/default.nix
+> @@ -1,27 +1,104 @@
+> [...]
+> +
+> +  # Override the go-modules fetcher derivation to apply
+> +  # upstream's patch of the crypto/x509 library.
+> +  modBuildPhase = ''
+> +    go mod init github.com/namecoin/x509-compressed
+> +    go mod tidy
+> +    go generate ./...
+> +    go mod tidy
 
-This looks more like unix or all.
+I'm following the build instructions very closely, here.
+I haven't checked this particular line, but they seemed on point: in fact I tried doing things differently a couple of times and it didn't go well.
