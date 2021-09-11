@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikitimage: 0.18.1 -> 0.18.3
-Date: Sat, 11 Sep 2021 16:36:55 +0000
-Message-ID: <137038.rc706633332@nixpkgs.nixlore.dev>
-In-Reply-To: <137038.rc705070815@nixpkgs.nixlore.dev>
-References: <137038@nixpkgs.nixlore.dev> <137038.rc705070815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmk: 0.0.52 -> 1.0.0
+Date: Sat, 11 Sep 2021 16:38:34 +0000
+Message-ID: <136976.rc706633580@nixpkgs.nixlore.dev>
+In-Reply-To: <136976.rc706613579@nixpkgs.nixlore.dev>
+References: <136976@nixpkgs.nixlore.dev> <136976.rc706613579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137038#discussion_r706633332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136976#discussion_r706633580
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
-> @@ -43,12 +52,41 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/qmk-dotty-dict/default.nix b/pkgs/development/python-modules/qmk-dotty-dict/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
->  
-> -  # No tests in archive
-> -  doCheck = false;
-> +  # See the explanation above
-> +  checkPhase = ''
-> +    rm -r skimage
-> +    export INSTALL_PATH=$out/${python.sitePackages}
-> +    pytest $INSTALL_PATH \
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-O2EeOTZgv6poNcaOlHhLroD+B7hJCXi17KsDoNL8fqI=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools-scm ];
+> +
+> +  doCheck = false;
 
-``${placeholder $out}``?
+But dotty-dict has a pythonImportsCheck?
