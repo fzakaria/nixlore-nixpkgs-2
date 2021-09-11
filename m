@@ -1,64 +1,48 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Spotify fails during start
-Date: Sat, 11 Sep 2021 06:17:45 +0000
-Message-ID: <137349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.eventlet: activate tests, add SuperSandro2000 as maintainer
+Date: Sat, 11 Sep 2021 06:38:15 +0000
+Message-ID: <137280.c917352800@nixpkgs.nixlore.dev>
+In-Reply-To: <137280@nixpkgs.nixlore.dev>
+References: <137280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137349
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137280#issuecomment-917352800
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-This is what happens:
-```console
-$ spotify
-/nix/store/lvshvgl4qbgcpy3xjn8cz5adrsg8xbkl-spotify-1.1.55.498.gf9a83c60/bin/.spotify-wrapped: /nix/store/4n0mq1a1y12fi4bknwgbp9ffj5a9bbk3-curl-7.76.1/lib/libcurl-gnutls.so.4: no version information available (required by /nix/store/lvshvgl4qbgcpy3xjn8cz5adrsg8xbkl-spotify-1.1.55.498.gf9a83c60/bin/.spotify-wrapped)
-/nix/store/6yfzd5f48b4phqhjx44gdpcc78gxvp3d-spotify-unwrapped-1.1.55.498.gf9a83c60/share/spotify/.spotify-wrapped: /nix/store/4n0mq1a1y12fi4bknwgbp9ffj5a9bbk3-curl-7.76.1/lib/libcurl-gnutls.so.4: no version information available (required by /nix/store/6yfzd5f48b4phqhjx44gdpcc78gxvp3d-spotify-unwrapped-1.1.55.498.gf9a83c60/share/spotify/.spotify-wrapped)
-/nix/store/6yfzd5f48b4phqhjx44gdpcc78gxvp3d-spotify-unwrapped-1.1.55.498.gf9a83c60/share/spotify/.spotify-wrapped: /nix/store/4n0mq1a1y12fi4bknwgbp9ffj5a9bbk3-curl-7.76.1/lib/libcurl-gnutls.so.4: no version information available (required by /nix/store/6yfzd5f48b4phqhjx44gdpcc78gxvp3d-spotify-unwrapped-1.1.55.498.gf9a83c60/share/spotify/.spotify-wrapped)
-[0911/075928.956035:FATAL:gpu_data_manager_impl_private.cc(445)] GPU process isn't usable. Goodbye.
-/proc/self/exe: /nix/store/4n0mq1a1y12fi4bknwgbp9ffj5a9bbk3-curl-7.76.1/lib/libcurl-gnutls.so.4: no version information available (required by /proc/self/exe)
-zsh: trace trap (core dumped)  spotify
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Checkout a recent nixpkgs commit
-2. Run `spotify`
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-For example: `nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/8b0b81dab17753ab344a44c04be90a61dc55badf.tar.gz -p spotify --run spotify`
+Result of `nixpkgs-review pr 137280` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Expected behavior
-I expect spotify to start up normally.
+2 packages marked as broken and skipped:
 
-### Screenshots
-UI-wise, the following happens:
-![image](https://user-images.githubusercontent.com/10352507/132938075-0899edc4-584f-4567-948a-b39b7307bcce.png)
+- python38Packages.zake
+- python39Packages.zake
 
-### Notify maintainers
+  1 package failed to build and are new build failure:
 
-@edolstra @ftrvxmtrx @sheenobu @timokau @Ma27 @laMudri
+- zk-shell: log was empty
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-~ % nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.52, NixOS, 21.05.git.74d017edb67 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `""`
- - nixpkgs: `/var/src/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- spotify
-# a list of nixos modules affected by the problem
-module:
-```
+19 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137349
+- appdaemon
+- gdbgui
+- home-assistant
+- onionshare
+- onionshare-gui
+- python38Packages.aioambient
+- python38Packages.cassandra-driver
+- python38Packages.eventlet
+- python38Packages.flask-socketio
+- python38Packages.kazoo
+- python38Packages.python-engineio
+- python38Packages.python-socketio
+- python39Packages.aioambient
+- python39Packages.cassandra-driver
+- python39Packages.eventlet
+- python39Packages.flask-socketio
+- python39Packages.kazoo
+- python39Packages.python-engineio
+- python39Packages.python-socketio
