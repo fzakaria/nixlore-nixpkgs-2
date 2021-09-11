@@ -1,64 +1,36 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib.generators.toGitINI hangs on derivations
-Date: Sat, 11 Sep 2021 15:26:53 +0000
-Message-ID: <137390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-clap: Fix maple override hash
+Date: Sat, 11 Sep 2021 15:36:28 +0000
+Message-ID: <137391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137390
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137391
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+The `cargoSha256` was out of date.
 
-`lib.generators.toGitINI` hangs when given a derivation because of infinite recursion
+###### Motivation for this change
 
-### Steps To Reproduce
-```nix
-lib.generators.toGitINI { a.b = hello; }
-```
-### Expected behavior
+###### Things done
 
-either error or treat it as a string, which all other generators seem to do
-```
-nix-repl> lib.generators.toDhall { } hello
-error: stack overflow (possible infinite recursion)
-```
-```
-nix-repl> lib.generators.toPlist { } hello
-error: stack overflow (possible infinite recursion)
-```
-```
-nix-repl> lib.generators.toPretty { } hello
-"<derivation /nix/store/6zfl66ni351nk0i2wa7ssbaacgysrcm5-hello-2.10.drv>"
-```
-```
-nix-repl> lib.generators.toJSON { } hello
-"\"/nix/store/bhv855cc7a44yz6r5pm4vga9qx66zw91-hello-2.10\""
-```
-```
-nix-repl> lib.generators.toYAML { } hello
-"\"/nix/store/bhv855cc7a44yz6r5pm4vga9qx66zw91-hello-2.10\""
-```
-### Notify maintainers
-
-@zimbatm
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.14.1, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
- - channels(root): `"nixos-21.05.1153.0ccd0d91361, nixpkgs-21.11pre297098.7e567a3d092"`
- - nixpkgs: `/nix/store/6dcqil119qr3sad2lp9ykkkc852ppmqm-source`
-```
-Maintainer information:
-```yaml
-attribute: lib.generators.toGitINI
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/137390
+GitHub: https://github.com/NixOS/nixpkgs/pull/137391
+base-commit: de9da9fbcf87bab472d85aa9d789d46a4db3c741
