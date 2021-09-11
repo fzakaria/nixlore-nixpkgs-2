@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "plabadens" <plabadens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.05] openmpt123: 0.5.8 -> 0.5.11
-Date: Sat, 11 Sep 2021 13:45:23 +0000
-Message-ID: <129454.r751920118@nixpkgs.nixlore.dev>
-In-Reply-To: <129454@nixpkgs.nixlore.dev>
-References: <129454@nixpkgs.nixlore.dev>
+Subject: Re: firefox-unwrapped times out on Hydra for aarch64-linux
+Date: Sat, 11 Sep 2021 16:42:33 +0000
+Message-ID: <129115.c917436303@nixpkgs.nixlore.dev>
+In-Reply-To: <129115@nixpkgs.nixlore.dev>
+References: <129115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129454#pullrequestreview-751920118
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129115#issuecomment-917436303
+X-GitHub-Login: plabadens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Unfortunately, this is still an issue, `firefox-unwrapped` has been timing out for the last few weeks on aarch64. See https://hydra.nixos.org/build/152568605.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+It seems #129273 failed to backport properly to 21.05.
