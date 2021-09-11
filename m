@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqls: init at 0.2.19
-Date: Sat, 11 Sep 2021 04:02:35 +0000
-Message-ID: <137251.merged.1631332955@nixpkgs.nixlore.dev>
-In-Reply-To: <137251@nixpkgs.nixlore.dev>
-References: <137251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-crev: 0.19.4 -> 0.20.1
+Date: Sat, 11 Sep 2021 04:02:55 +0000
+Message-ID: <137348.closed.1631332975@nixpkgs.nixlore.dev>
+In-Reply-To: <137348@nixpkgs.nixlore.dev>
+References: <137348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137251
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137348
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 144b3d064e8709d8c2c7b88853f7193379c4ec49.
+Closed without merging.
