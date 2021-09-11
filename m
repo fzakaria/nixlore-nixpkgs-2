@@ -1,36 +1,53 @@
-From: "elliot-u410" <elliot-u410@users.noreply.github.com>
+From: "Elliot Cameron" <elliot@unit410.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocl-icd: update platforms, remove outdated postPatch
-Date: Sat, 11 Sep 2021 03:01:05 +0000
-Message-ID: <137342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocl-icd: update platforms; remove recursive record
+Date: Sat, 11 Sep 2021 03:01:06 +0000
+Message-ID: <137342.patch.8dd5cab2c9f7@nixpkgs.nixlore.dev>
+In-Reply-To: <137342@nixpkgs.nixlore.dev>
+References: <137342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137342/commits/8dd5cab2c9f7f18860b1cc233f0471a9aca44edc
 X-GitHub-Login: elliot-u410
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a major version bump to ocl-icd, but it adds darwin support.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137342
-base-commit: 2ba20b2080e9a0f79e1ba55780cfb5dd61c147ce
+ pkgs/development/libraries/ocl-icd/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/ocl-icd/default.nix b/pkgs/development/libraries/ocl-icd/default.nix
+index 75dd5ecd541f..7542596c9391 100644
+--- a/pkgs/development/libraries/ocl-icd/default.nix
++++ b/pkgs/development/libraries/ocl-icd/default.nix
+@@ -6,10 +6,11 @@
+ , addOpenGLRunpath
+ , autoreconfHook
+ }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "ocl-icd";
++let
+   version = "2.3.1";
++in stdenv.mkDerivation {
++  pname = "ocl-icd";
++  inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "OCL-dev";
+@@ -25,14 +26,10 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ opencl-headers ];
+ 
+-  postPatch = ''
+-    sed -i 's,"/etc/OpenCL/vendors","${addOpenGLRunpath.driverLink}/etc/OpenCL/vendors",g' ocl_icd_loader.c
+-  '';
+-
+   meta = with lib; {
+     description = "OpenCL ICD Loader for ${opencl-headers.name}";
+     homepage    = "https://github.com/OCL-dev/ocl-icd";
+     license     = licenses.bsd2;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
