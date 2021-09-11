@@ -1,42 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscontrol: 3.11.0 -> 3.12.0
-Date: Sat, 11 Sep 2021 16:08:46 +0000
-Message-ID: <137396.patch.a85cefb6f55e@nixpkgs.nixlore.dev>
-In-Reply-To: <137396@nixpkgs.nixlore.dev>
-References: <137396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] loksh: init at 6.9
+Date: Sat, 11 Sep 2021 16:10:48 +0000
+Message-ID: <137319.rc706630623@nixpkgs.nixlore.dev>
+In-Reply-To: <137319.rc706601867@nixpkgs.nixlore.dev>
+References: <137319@nixpkgs.nixlore.dev> <137319.rc706601867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137396/commits/a85cefb6f55e3aa7a30d5525606d336933104f7d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137319#discussion_r706630623
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/dnscontrol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/shells/loksh/default.nix b/pkgs/shells/loksh/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    ncurses
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/ksh $out/bin/loksh
+> +    mv $out/share/man/man1/ksh.1 $out/share/man/man1/loksh.1
+> +    mv $out/share/man/man1/sh.1 $out/share/man/man1/loksh-sh.1
+> +  '';
 
-diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
-index d767a381ea49..ef956c4f8b89 100644
---- a/pkgs/applications/networking/dnscontrol/default.nix
-+++ b/pkgs/applications/networking/dnscontrol/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dnscontrol";
--  version = "3.11.0";
-+  version = "3.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "StackExchange";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ExpwJ4lMrYy1WztYo+RYa9jb8slIa3IJk/SUKA1fBKI=";
-+    sha256 = "sha256-g3Yb0LAa9Ukp32p0OoXxjmw9RQwyVpi0KXQBIpKunbU=";
-   };
- 
--  vendorSha256 = "sha256-IXA4YNdWR6DWIH4ceif2XcAdwnMr2kCuG3ozagtzsgo=";
-+  vendorSha256 = "sha256-RBe9XzvdgE5XWBTUhvAokElNwARgwVhkMwPmdKUroC0=";
- 
-   subPackages = [ "." ];
- 
+https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/attribute-ordering.md
