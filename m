@@ -1,102 +1,133 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/24] python39Packages.python-openstackclient: init at 5.6.0
-Date: Sat, 11 Sep 2021 10:28:58 +0000
-Message-ID: <137368.patch.7b4c9f880fc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/24] python39Packages.stestr: init at 3.2.0
+Date: Sat, 11 Sep 2021 10:28:59 +0000
+Message-ID: <137368.patch.02a5e643207a@nixpkgs.nixlore.dev>
 In-Reply-To: <137368@nixpkgs.nixlore.dev>
 References: <137368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368/commits/7b4c9f880fc5deddee0f37eeb60a235c01261efc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368/commits/02a5e643207ab8d78d5cf7ab21e961368030794a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-openstackclient/default.nix        | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
+ .../python-modules/stestr/default.nix         | 54 +++++++++++++++++++
+ .../python-modules/stestr/tests.nix           | 32 +++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-openstackclient/default.nix
+ 3 files changed, 88 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stestr/default.nix
+ create mode 100644 pkgs/development/python-modules/stestr/tests.nix
 
-diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
+diff --git a/pkgs/development/python-modules/stestr/default.nix b/pkgs/development/python-modules/stestr/default.nix
 new file mode 100644
-index 000000000000..d538c01acc66
+index 000000000000..88259dc718e1
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-openstackclient/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/stestr/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, ddt
-+, osc-lib
++, cliff
++, fixtures
++, future
 +, pbr
-+, python-cinderclient
-+, python-keystoneclient
-+, python-novaclient
-+, requests-mock
-+, stestr
++, subunit
++, testtools
++, voluptuous
++, callPackage
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-openstackclient";
-+  version = "5.6.0";
++  pname = "stestr";
++  version = "3.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0abc6666378c5a7db83ec83515a8524fb6246a919236110169cc5c216ac997ea";
++    sha256 = "fb492cbdf3d3fdd6812645804efc84a99a68bb60dd7705f15c1a2949c8172bc4";
 +  };
 +
-+  propagatedBuildInputs = [
-+    osc-lib
-+    pbr
-+    python-cinderclient
-+    python-keystoneclient
-+    python-novaclient
-+  ];
-+
-+  checkInputs = [
-+    ddt
-+    stestr
-+    requests-mock
-+  ];
-+
-+  checkPhase = ''
-+    stestr run
++  postPatch = ''
++    # only a small portion of the listed packages are actually needed for running the tests
++    # so instead of removing them one by one remove everything
++    rm test-requirements.txt
 +  '';
 +
-+  pythonImportsCheck = [ "openstackclient" ];
++  propagatedBuildInputs = [
++    cliff
++    fixtures
++    future
++    pbr
++    subunit
++    testtools
++    voluptuous
++  ];
++
++  # check in passthru.tests.pytest to escape infinite recursion with other oslo components
++  doCheck = false;
++
++  passthru.tests = {
++    pytest = callPackage ./tests.nix { };
++  };
++
++  pythonImportsCheck = [ "stestr" ];
 +
 +  meta = with lib; {
-+    description = "OpenStack Command-line Client";
-+    homepage = "https://github.com/openstack/python-openstackclient";
++    description = "A parallel Python test runner built around subunit";
++    homepage = "https://github.com/mtreinish/stestr";
 +    license = licenses.asl20;
 +    maintainers = teams.openstack.members;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd69bf97e15e..7d5aa149708e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18206,6 +18206,8 @@ with pkgs;
- 
-   openslp = callPackage ../development/libraries/openslp {};
- 
-+  openstackclient = with python3Packages; toPythonApplication python-openstackclient;
+diff --git a/pkgs/development/python-modules/stestr/tests.nix b/pkgs/development/python-modules/stestr/tests.nix
+new file mode 100644
+index 000000000000..7a5d47b5dcfe
+--- /dev/null
++++ b/pkgs/development/python-modules/stestr/tests.nix
+@@ -0,0 +1,32 @@
++{ stdenv
++, buildPythonPackage
++, ddt
++, sqlalchemy
++, stestr
++, subunit2sql
++}:
 +
-   openvdb = callPackage ../development/libraries/openvdb {};
- 
-   inherit (callPackages ../development/libraries/libressl { })
++buildPythonPackage rec {
++  pname = "stestr-tests";
++  inherit (stestr) version;
++
++  src = stestr.src;
++
++  postPatch = ''
++    # only a small portion of the listed packages are actually needed for running the tests
++    # so instead of removing them one by one remove everything
++    rm test-requirements.txt
++  '';
++
++  dontBuild = true;
++  dontInstall = true;
++
++  checkInputs = [
++    stestr
++  ];
++
++  checkPhase = ''
++    export PATH=$out/bin:$PATH
++    export HOME=$TMPDIR
++  '';
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e739ca473d6c..672eb46acf83 100644
+index 672eb46acf83..92e422543f9f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7279,6 +7279,8 @@ in {
+@@ -8553,6 +8553,8 @@ in {
  
-   python-opendata-transport = callPackage ../development/python-modules/python-opendata-transport { };
+   stem = callPackage ../development/python-modules/stem { };
  
-+  python-openstackclient = callPackage ../development/python-modules/python-openstackclient { };
++  stestr = callPackage ../development/python-modules/stestr { };
 +
-   python_openzwave = callPackage ../development/python-modules/python_openzwave { };
+   stevedore = callPackage ../development/python-modules/stevedore { };
  
-   python-packer = callPackage ../development/python-modules/python-packer { };
+   stm32loader = callPackage ../development/python-modules/stm32loader { };
