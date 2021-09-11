@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] staging-next fixups
-Date: Sat, 11 Sep 2021 12:10:17 +0000
-Message-ID: <137344.rc706605535@nixpkgs.nixlore.dev>
-In-Reply-To: <137344.patch.6da8f606837b@nixpkgs.nixlore.dev>
-References: <137344@nixpkgs.nixlore.dev> <137344.patch.6da8f606837b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdeltachat: unstable-2021-08-22 -> unstable-2021-09-10
+Date: Sat, 11 Sep 2021 12:15:26 +0000
+Message-ID: <137326.merged.1631362526@nixpkgs.nixlore.dev>
+In-Reply-To: <137326@nixpkgs.nixlore.dev>
+References: <137326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344#discussion_r706605535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137326
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
-> @@ -44,7 +44,7 @@ python3.pkgs.buildPythonApplication rec {
->        --replace "Flask~=1.1.2" "Flask~=2.0" \
->        --replace "dateparser~=0.7" "dateparser>=0.7" \
->        --replace "docker~=4.2.0" "docker>=4.2.0" \
-> -      --replace "requests==" "requests~=" \
-> +      --replace "requests==" "requests #" \
-
-Why not use >=
+Merged into master as 4ef9b33971ab495f1220ecdaec366ecd578c7055.
