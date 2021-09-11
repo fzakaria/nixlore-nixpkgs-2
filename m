@@ -1,25 +1,35 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt514.qt3d: fix upstream URL
-Date: Sat, 11 Sep 2021 16:21:44 +0000
-Message-ID: <137378.rc706631851@nixpkgs.nixlore.dev>
-In-Reply-To: <137378.rc706619376@nixpkgs.nixlore.dev>
-References: <137378@nixpkgs.nixlore.dev> <137378.rc706619376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.identify: 2.2.13 -> 2.2.14
+Date: Sat, 11 Sep 2021 16:22:08 +0000
+Message-ID: <137357.c917433403@nixpkgs.nixlore.dev>
+In-Reply-To: <137357@nixpkgs.nixlore.dev>
+References: <137357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137378#discussion_r706631851
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137357#issuecomment-917433403
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.14/srcs.nix b/pkgs/development/libraries/qt-5/5.14/srcs.nix
-> @@ -6,8 +6,8 @@
->    qt3d = {
->      version = "5.14.2";
->      src = fetchurl {
-> -      url = "${mirror}/official_releases/qt/5.14/5.14.2/submodules/qt3d-everywhere-src-5.14.2.tar.xz";
-> -      sha256 = "9da82f1cc4b7d416d31ec96224c59d221473a48f6e579eef978f7d2e3932c674";
-> +      url = "${mirror}/archive/qt/5.14/5.14.2/submodules/qt3d-everywhere-src-5.14.2.tar.xz";
-> +      sha256 = "0x6668wjwzcgjzprwmvfiyj76512kp2j8qn93v9idm5pqhf2za4x";
+Result of `nixpkgs-review pr 137357` at 399afe5d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Regenerated all URLs with base16 hashes. None changed \o/.
+  5 packages built successfully:
+
+- pre-commit (python39Packages.pre-commit)
+- python38Packages.identify
+- python38Packages.pre-commit
+- python39Packages.identify
+- wlc
+
+--------
+
+Result of `nixpkgs-review pr 137357` at 399afe5d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- pre-commit (python39Packages.pre-commit)
+- python38Packages.identify
+- python38Packages.pre-commit
+- python39Packages.identify
+- wlc
