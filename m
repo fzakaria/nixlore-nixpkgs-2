@@ -1,35 +1,21 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Make NetworkManager plugins optional
-Date: Sat, 11 Sep 2021 01:52:27 +0000
-Message-ID: <137338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc{901,921}: use hlint_3_3_4 instead of hlint_3_3_1
+Date: Sat, 11 Sep 2021 01:56:13 +0000
+Message-ID: <137334.c917317946@nixpkgs.nixlore.dev>
+In-Reply-To: <137334@nixpkgs.nixlore.dev>
+References: <137334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137338
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137334#issuecomment-917317946
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Thanks for updating this.
 
-At the moment, the NixOS NetworkManager module includes all plugins that are packaged for NixOS. This is problematic on headless systems, because these modules pull in a ton of `gnome` dependencies (including `gtk`), which is not acceptable for a small headless device. I tried overriding those packages with `withGnome = false`, but they pull in too many graphical dependencies nevertheless.
+I tried this locally and found basically what you're saying.  
 
-An option to turn these off (in whatever way) would be appreciated.
+`haskell.packages.ghc901.hlint` now works with this PR, although dependencies for `haskell.packages.ghc921.hlint` still don't compile.  Although this is still an improvement, since the old `hlint_3_3_1` doesn't even exist anymore.
 
-### Steps to reproduce
-
-1. `networkmanager.enable = true;`
-2. `nix-tree path-to-derivation`
-3. `/` (search) `gtk`
-4. `w` (why-depends)
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-## Ping maintainers
-
-@NixOS/freedesktop
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137338
+Feel free to send a follow-up PR if you're interested in getting `hlint` working with ghc921.  We really don't have many people fixing things up in the newer GHCs here in nixpkgs.
