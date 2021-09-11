@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: Fix URL to audacity_xdg_paths.patch
-Date: Sat, 11 Sep 2021 12:38:15 +0000
-Message-ID: <137332.rc706608339@nixpkgs.nixlore.dev>
-In-Reply-To: <137332.patch.370dc36c330b@nixpkgs.nixlore.dev>
-References: <137332@nixpkgs.nixlore.dev> <137332.patch.370dc36c330b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxklavier: Update git repository URL
+Date: Sat, 11 Sep 2021 12:38:37 +0000
+Message-ID: <137333.merged.1631363917@nixpkgs.nixlore.dev>
+In-Reply-To: <137333@nixpkgs.nixlore.dev>
+References: <137333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137332#discussion_r706608339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137333
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-> @@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
->  
->    patches = [
->      (fetchpatch {
-> -      url = "https://github.com/audacity/audacity/pull/831/commits/007852e51fcbb5f1f359d112f28b8984a604dac6.patch";
-> +      url = "https://github.com/audacity/audacity/commit/7f8135e112a0e1e8e906abab9339680d1e491441.patch";
->        sha256 = "0zp2iydd46analda9cfnbmzdkjphz5m7dynrdj5qdnmq6j3px9fw";
-
-Did you verify that the hash is still the same?
+Merged into master as 709edea50ce439a30f470ad7ecc64fb94b5243fe.
