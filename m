@@ -1,24 +1,19 @@
-From: "john-consumable" <john-consumable@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] datadog-agent: 6.11.2 -> 7.30.2
-Date: Sat, 11 Sep 2021 23:13:48 +0000
-Message-ID: <136109.rc706702772@nixpkgs.nixlore.dev>
-In-Reply-To: <136109.rc706630102@nixpkgs.nixlore.dev>
-References: <136109@nixpkgs.nixlore.dev> <136109.rc706630102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lite-xl: init at 2.0.1
+Date: Sat, 11 Sep 2021 23:22:15 +0000
+Message-ID: <136095.r752002960@nixpkgs.nixlore.dev>
+In-Reply-To: <136095@nixpkgs.nixlore.dev>
+References: <136095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136109#discussion_r706702772
-X-GitHub-Login: john-consumable
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136095#pullrequestreview-752002960
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dd-agent/integrations-core.nix b/pkgs/tools/networking/dd-agent/integrations-core.nix
-> @@ -41,10 +41,10 @@ let
->    src = pkgs.fetchFromGitHub {
->      owner = "DataDog";
->      repo = "integrations-core";
-> -    rev = "7e9bebbb5b79ac30c16814ecefdc8f5c63cb4ea4";
-> -    sha256 = "0yi7dlbd0rkzzl8cag713r86f40vl87aqrj97ral58csnnj7vfzb";
-> +    rev = "7.30.1";
+Approved.
 
-Thanks! Done.
+Looks good to me!
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
