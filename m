@@ -1,87 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] python39Packages.python-openstackclient: init at 5.6.0
-Date: Sat, 11 Sep 2021 16:52:38 +0000
-Message-ID: <137368.c917437781@nixpkgs.nixlore.dev>
-In-Reply-To: <137368@nixpkgs.nixlore.dev>
-References: <137368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.unite: 54 -> 55
+Date: Sat, 11 Sep 2021 16:53:10 +0000
+Message-ID: <137405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368#issuecomment-917437781
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137405
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 137368` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-2 packages marked as broken and skipped:
+###### Things done
 
-- python38Packages.zake
-- python39Packages.zake
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-62 packages built:
-
-- appdaemon
-- gdbgui
-- home-assistant
-- onionshare
-- onionshare-gui
-- openstackclient (python39Packages.python-openstackclient)
-- python38Packages.aioambient
-- python38Packages.cassandra-driver
-- python38Packages.debtcollector
-- python38Packages.eventlet
-- python38Packages.flask-socketio
-- python38Packages.hacking
-- python38Packages.kazoo
-- python38Packages.keystoneauth1
-- python38Packages.openstacksdk
-- python38Packages.os-service-types
-- python38Packages.osc-lib
-- python38Packages.oslo-concurrency
-- python38Packages.oslo-config
-- python38Packages.oslo-context
-- python38Packages.oslo-db
-- python38Packages.oslo-i18n
-- python38Packages.oslo-log
-- python38Packages.oslo-serialization
-- python38Packages.oslo-utils
-- python38Packages.oslotest
-- python38Packages.python-cinderclient
-- python38Packages.python-engineio
-- python38Packages.python-keystoneclient
-- python38Packages.python-novaclient
-- python38Packages.python-openstackclient
-- python38Packages.python-socketio
-- python38Packages.stestr
-- python38Packages.subunit2sql
-- python39Packages.aioambient
-- python39Packages.cassandra-driver
-- python39Packages.debtcollector
-- python39Packages.eventlet
-- python39Packages.flask-socketio
-- python39Packages.hacking
-- python39Packages.kazoo
-- python39Packages.keystoneauth1
-- python39Packages.openstacksdk
-- python39Packages.os-service-types
-- python39Packages.osc-lib
-- python39Packages.oslo-concurrency
-- python39Packages.oslo-config
-- python39Packages.oslo-context
-- python39Packages.oslo-db
-- python39Packages.oslo-i18n
-- python39Packages.oslo-log
-- python39Packages.oslo-serialization
-- python39Packages.oslo-utils
-- python39Packages.oslotest
-- python39Packages.python-cinderclient
-- python39Packages.python-engineio
-- python39Packages.python-keystoneclient
-- python39Packages.python-novaclient
-- python39Packages.python-socketio
-- python39Packages.stestr
-- python39Packages.subunit2sql
-- zk-shell
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137405
+base-commit: b5afec62d5e81c6b4d79e7a79e483efb246b3147
