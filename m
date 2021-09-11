@@ -1,17 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdns: 2020-11-22 -> 2021-07-18
-Date: Sat, 11 Sep 2021 21:38:22 +0000
-Message-ID: <137137.c917484347@nixpkgs.nixlore.dev>
-In-Reply-To: <137137@nixpkgs.nixlore.dev>
-References: <137137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/git: init
+Date: Sat, 11 Sep 2021 21:39:47 +0000
+Message-ID: <137325.r751998703@nixpkgs.nixlore.dev>
+In-Reply-To: <137325@nixpkgs.nixlore.dev>
+References: <137325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137137#issuecomment-917484347
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137325#pullrequestreview-751998703
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI - I don't have commit privileges so my approval is probably worthless :(
+Approved.
 
-Not at all, from your commit history I'd say you're much more knowledgeable in Go packaging than I am. Thanks for looking at this!
+Actually, from my perspective, it's actually better to use the INI generator since it allows specifying any valid Git config values directly in Nix without having to tediously define each one by hand. I guess the only downside is that invalid values would be allowed, but this seems like an acceptable trade-off since `git` will just silently ignore these. 
+
+Good work, I've been wanting this for a while now :+1:
+
+Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
