@@ -1,57 +1,52 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.pythran: use LLVM openmp when using clang
-Date: Sat, 11 Sep 2021 03:25:45 +0000
-Message-ID: <137344.patch.222c5477e205@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] awscli2: add older awscrt to make build work
+Date: Sat, 11 Sep 2021 03:25:46 +0000
+Message-ID: <137344.patch.83d16774f2fc@nixpkgs.nixlore.dev>
 In-Reply-To: <137344@nixpkgs.nixlore.dev>
 References: <137344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344/commits/222c5477e205a7c2f68ba96a656851d52281a720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137344/commits/83d16774f2fc8db795926f1d3cf58b2bf6700fab
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes pythran (and, therefore, also scipy, etc.) under Darwin
-builds, which use LLVM by default.
 ---
- pkgs/development/python-modules/pythran/default.nix | 3 ++-
- pkgs/top-level/python-packages.nix                  | 4 +++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/awscli2/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pythran/default.nix b/pkgs/development/python-modules/pythran/default.nix
-index cb25b09dad72..382a01e7b870 100644
---- a/pkgs/development/python-modules/pythran/default.nix
-+++ b/pkgs/development/python-modules/pythran/default.nix
-@@ -2,6 +2,7 @@
- , python
- , buildPythonPackage
- , fetchFromGitHub
-+, openmp
- , pytest-runner
- , ply
- , networkx
-@@ -34,7 +35,7 @@ in buildPythonPackage rec {
-     # Hardcode path to mp library
-     (substituteAll {
-       src = ./0001-hardcode-path-to-libgomp.patch;
--      gomp = "${stdenv.cc.cc.lib}/lib/libgomp${stdenv.hostPlatform.extensions.sharedLibrary}";
-+      gomp = "${if stdenv.cc.isClang then openmp else stdenv.cc.cc.lib}/lib/libgomp${stdenv.hostPlatform.extensions.sharedLibrary}";
-     })
-   ];
+diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+index 0c5d08fd25c5..0b7be59231ca 100644
+--- a/pkgs/tools/admin/awscli2/default.nix
++++ b/pkgs/tools/admin/awscli2/default.nix
+@@ -2,6 +2,14 @@
+ let
+   py = python3.override {
+     packageOverrides = self: super: {
++      awscrt = super.awscrt.overridePythonAttrs (oldAttrs: rec {
++        version = "0.11.24";
++        src = self.fetchPypi {
++          inherit (oldAttrs) pname;
++          inherit version;
++          sha256 = "sha256-uKpovKQEvwCFvgVw7/W1QtAffo48D5sIWav+XgcBYv8=";
++        };
++      });
+       botocore = super.botocore.overridePythonAttrs (oldAttrs: rec {
+         version = "2.0.0dev138";
+         src = fetchFromGitHub {
+@@ -43,12 +51,12 @@ with py.pkgs; buildPythonApplication rec {
  
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9d2558d2d71d..e90190c3febd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7341,7 +7341,9 @@ in {
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "awscrt==0.11.24" "awscrt" \
+       --replace "colorama>=0.2.5,<0.4.4" "colorama" \
+       --replace "cryptography>=3.3.2,<3.4.0" "cryptography" \
+       --replace "docutils>=0.10,<0.16" "docutils" \
+       --replace "ruamel.yaml>=0.15.0,<0.16.0" "ruamel.yaml" \
+-      --replace "wcwidth<0.2.0" "wcwidth"
++      --replace "wcwidth<0.2.0" "wcwidth" \
++      --replace "distro>=1.5.0,<1.6.0" "distro"
+   '';
  
-   python-xmp-toolkit = callPackage ../development/python-modules/python-xmp-toolkit { };
- 
--  pythran = callPackage ../development/python-modules/pythran { };
-+  pythran = callPackage ../development/python-modules/pythran {
-+    inherit (pkgs.llvmPackages) openmp;
-+  };
- 
-   pyeverlights = callPackage ../development/python-modules/pyeverlights { };
- 
+   checkInputs = [ jsonschema mock nose ];
