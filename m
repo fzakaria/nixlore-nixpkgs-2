@@ -1,57 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] skytemple: 1.2.5 -> 1.3.0
-Date: Sat, 11 Sep 2021 01:23:57 +0000
-Message-ID: <137310.c917313034@nixpkgs.nixlore.dev>
-In-Reply-To: <137310@nixpkgs.nixlore.dev>
-References: <137310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.osmpythontools: 0.3.0 -> 0.3.2
+Date: Sat, 11 Sep 2021 01:24:27 +0000
+Message-ID: <137337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137310#issuecomment-917313034
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137337
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137310` at 966eadef run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package skipped due to time constraints:
+Upstream release 0.3.2 ([PyPI](https://pypi.org/project/OSMPythonTools/0.3.2/), [Git tag](https://github.com/mocnik-science/osm-python-tools/releases/tag/v0.3.2))
 
-- skytemple
+###### Things done
 
-  8 packages built successfully:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - (there are no executable files, as this is a library)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python38Packages.dungeon-eos
-- python38Packages.skytemple-dtef
-- python38Packages.skytemple-files
-- python38Packages.skytemple-ssb-debugger
-- python39Packages.dungeon-eos
-- python39Packages.skytemple-dtef
-- python39Packages.skytemple-files
-- python39Packages.skytemple-ssb-debugger
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/development/python-modules/skytemple-files/default.nix:2:65:
-```
-  |
-2 | , ndspy, pillow, setuptools, skytemple-rust, tilequant, armips, fetchpatch
-  |                                                                 ^
-```
---------
-
-Result of `nixpkgs-review pr 137310` at b435e06d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built successfully:
-
-- python38Packages.dungeon-eos
-- python38Packages.skytemple-dtef
-- python38Packages.skytemple-files
-- python38Packages.skytemple-ssb-debugger
-- python39Packages.dungeon-eos
-- python39Packages.skytemple-dtef
-- python39Packages.skytemple-files
-- python39Packages.skytemple-ssb-debugger
-- skytemple
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137337
+base-commit: 9675a865c9c3eeec36c06361f7215e109925654c
