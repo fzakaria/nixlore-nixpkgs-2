@@ -1,27 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Xitian9" <Xitian9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scikit-learn: 0.24.1 -> 0.24.2
-Date: Sat, 11 Sep 2021 13:53:19 +0000
-Message-ID: <137267.rc706616028@nixpkgs.nixlore.dev>
-In-Reply-To: <137267.patch.7cab2fe5eb8f@nixpkgs.nixlore.dev>
-References: <137267@nixpkgs.nixlore.dev> <137267.patch.7cab2fe5eb8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geogebra: 5-0-644-0 -> 5-0-662-0
+Date: Sat, 11 Sep 2021 13:54:37 +0000
+Message-ID: <137382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137267#discussion_r706616028
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137382
+X-GitHub-Login: Xitian9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
-> @@ -19,23 +19,14 @@
-> [...]
-> -    sha256 = "oDNKGALmTWVgIsO/q1anP71r9LEpg0PzaIryFRgQu98=";
-> +    sha256 = "0UcBoSQXkwOSzTiY6WRs9WcMGQuTNiXr51EbH317hzY=";
->    };
->  
-> -  patches = [
-> -    # This patch fixes compatibility with numpy 1.20. It was merged before 0.24.1 was released,
-> -    # but for some reason was not included in the 0.24.1 release tarball.
-> -    (fetchpatch {
+###### Motivation for this change
 
-Please remove the unused fetchpatch from inputs.
+Updating packages
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137382
+base-commit: 095cdd6e0b18b1ed8fdeb5ea2353050443bcc018
