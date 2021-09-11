@@ -1,19 +1,27 @@
-From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nimpackages / buildNimPackage
-Date: Sat, 11 Sep 2021 08:51:58 +0000
-Message-ID: <136489.r751902876@nixpkgs.nixlore.dev>
-In-Reply-To: <136489@nixpkgs.nixlore.dev>
-References: <136489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/owncast: init at 0.0.8
+Date: Sat, 11 Sep 2021 09:05:38 +0000
+Message-ID: <136233.rc706586716@nixpkgs.nixlore.dev>
+In-Reply-To: <136233.rc706460447@nixpkgs.nixlore.dev>
+References: <136233@nixpkgs.nixlore.dev> <136233.rc706460447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136489#pullrequestreview-751902876
-X-GitHub-Login: joachimschmidt557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136233#discussion_r706586716
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/owncast.nix b/nixos/modules/services/misc/owncast.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +        Group = cfg.group;
+> +        WorkingDirectory = cfg.dataDir;
+> +        StateDirectory = baseNameOf cfg.dataDir;
+> +        ExecStart = "${pkgs.owncast}/bin/owncast -webserverport ${toString cfg.port} -rtmpport ${toString cfg.rtmp-port} -webserverip ${cfg.listen}";
+> +        Restart = "on-failure";
+> +      };
+> +
+> +      environment = {
 
-LGTM! If desired, I can also keep maintaining `nimbox`, `lscolors` and `noise` in future.
-
-Reviewed-by: joachimschmidt557 <joachimschmidt557@users.noreply.github.com>
+You are right, they are not needed! I'm going to remove the environment block.
