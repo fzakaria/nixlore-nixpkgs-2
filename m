@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] souffle: 2.0.2 -> 2.1
-Date: Sat, 11 Sep 2021 19:34:06 +0000
-Message-ID: <135688.rc706660739@nixpkgs.nixlore.dev>
-In-Reply-To: <135688.rc706617145@nixpkgs.nixlore.dev>
-References: <135688@nixpkgs.nixlore.dev> <135688.rc706617145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] D compiler update
+Date: Sat, 11 Sep 2021 22:57:09 +0000
+Message-ID: <135905.c917497975@nixpkgs.nixlore.dev>
+In-Reply-To: <135905@nixpkgs.nixlore.dev>
+References: <135905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135688#discussion_r706660739
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135905#issuecomment-917497975
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
-> @@ -1,40 +1,43 @@
-> [...]
->  
->  
->  let
->    toolsPath = lib.makeBinPath [ mcpp ];
-> +  # The build system of Soufflé 2.1 requires git on the $PATH, but will without
-> +  # it as long as it exists with a non-zero code. This should be unnecessary in
-> +  # the next release, see SOUFFLE_GIT in CMakeLists.txt.
-> +  git = writeShellScript "git" "exit 1";
-
-Creating fake binaries is more a hack. Patching the right version number in the build files is nicer and makes sure it is set correct.
+~~Sorry for the late update. The failing test `runnable/test15779.d` works fine with locally built dmd, druntime, and Phobos, but the build from this branch keeps failing. I'll have to dig in.~~
+Nevermind, locally built one still fails:
+```
+fish: “test_results/runnable/test15779…” terminated by signal SIGBUS (Misaligned address error)
+```
