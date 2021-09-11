@@ -1,27 +1,17 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vmware-guest: Use vmware-vmblock-fuse for drag-and-drop synchronization
-Date: Tue, 07 Sep 2021 21:01:32 +0000
-Message-ID: <131278.rc703827184@nixpkgs.nixlore.dev>
-In-Reply-To: <131278.rc703726326@nixpkgs.nixlore.dev>
-References: <131278@nixpkgs.nixlore.dev> <131278.rc703726326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] hugo: 0.85.0 -> 0.86.0
+Date: Sat, 11 Sep 2021 22:20:14 +0000
+Message-ID: <131322.c917493840@nixpkgs.nixlore.dev>
+In-Reply-To: <131322@nixpkgs.nixlore.dev>
+References: <131322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131278#discussion_r703827184
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131322#issuecomment-917493840
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-> @@ -37,6 +37,23 @@ in
-> [...]
->        };
->  
-> +    # Mount the vmblock for drag-and-drop and copy-and-paste.
-> +    systemd.mounts = [
-> +      {
-> +        description = "VMware vmblock fuse mount";
-> +        documentation = [ "https://github.com/vmware/open-vm-tools/blob/master/open-vm-tools/vmblock-fuse/design.txt" ];
-> +        before = [ "umounts.service" "vmware.service" ];
+Considering that the author uses unstable now and noone else asked for this, I'm going to close this (one PR less in the queue).
 
-Good catch. This is based on https://kb.vmware.com/s/article/74671 and I have been running it locally for some time.
+That said, I think that arguing in backport PRs for small leaf-packages about backport policies doesn't help anybody and only cause more confusion. Yes, we have a rather "liberal" backporting-policy, but if we want to change that (I'm not totally opposed to that), we should do it in a different fashion, such as an RFC or at least a Discourse thread.
