@@ -1,30 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: remove unused input
-Date: Sat, 11 Sep 2021 12:46:08 +0000
-Message-ID: <137375.patch.8a3900198f55@nixpkgs.nixlore.dev>
-In-Reply-To: <137375@nixpkgs.nixlore.dev>
-References: <137375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rapidfuzz: 1.5.0 -> 1.6.0
+Date: Sat, 11 Sep 2021 12:46:34 +0000
+Message-ID: <137296.merged.1631364394@nixpkgs.nixlore.dev>
+In-Reply-To: <137296@nixpkgs.nixlore.dev>
+References: <137296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137375/commits/8a3900198f555881834c04921b4e64736b5f9755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137296
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calibre/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 27e8defbb9d5..0153d30a52fc 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , mkDerivation
- , fetchurl
--, fetchFromGitHub
- , poppler_utils
- , pkg-config
- , libpng
+Merged into master as ccdb05c42f182d7ef09a9eba3e73b2b0fe4d6fd2.
