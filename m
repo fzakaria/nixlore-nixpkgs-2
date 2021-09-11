@@ -1,25 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt514.qt3d: fix upstream URL
-Date: Sat, 11 Sep 2021 14:25:08 +0000
-Message-ID: <137378.rc706619376@nixpkgs.nixlore.dev>
-In-Reply-To: <137378.patch.042119cadebe@nixpkgs.nixlore.dev>
-References: <137378@nixpkgs.nixlore.dev> <137378.patch.042119cadebe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wike: init at 1.5.6
+Date: Sat, 11 Sep 2021 14:26:21 +0000
+Message-ID: <137254.rc706619492@nixpkgs.nixlore.dev>
+In-Reply-To: <137254.patch.7fad7281d86f@nixpkgs.nixlore.dev>
+References: <137254@nixpkgs.nixlore.dev> <137254.patch.7fad7281d86f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137378#discussion_r706619376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137254#discussion_r706619492
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.14/srcs.nix b/pkgs/development/libraries/qt-5/5.14/srcs.nix
-> @@ -6,8 +6,8 @@
->    qt3d = {
->      version = "5.14.2";
->      src = fetchurl {
-> -      url = "${mirror}/official_releases/qt/5.14/5.14.2/submodules/qt3d-everywhere-src-5.14.2.tar.xz";
-> -      sha256 = "9da82f1cc4b7d416d31ec96224c59d221473a48f6e579eef978f7d2e3932c674";
-> +      url = "${mirror}/archive/qt/5.14/5.14.2/submodules/qt3d-everywhere-src-5.14.2.tar.xz";
-> +      sha256 = "0x6668wjwzcgjzprwmvfiyj76512kp2j8qn93v9idm5pqhf2za4x";
+> diff --git a/pkgs/applications/misc/wike/default.nix b/pkgs/applications/misc/wike/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +in stdenv.mkDerivation rec {
+> +  pname = "wike";
+> +  version = "1.5.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "hugolabe";
+> +    repo = "Wike";
+> +    rev = "${version}";
 
-Why does the hash change?
+```suggestion
+    rev = version;
+```
