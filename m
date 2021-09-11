@@ -1,36 +1,37 @@
-From: "dsg22" <dsg22@users.noreply.github.com>
+From: =?utf-8?q?Dav=C3=AD=C3=B0_Steinn_Geirsson?= <david@dsg.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noto-fonts: Fix path to zopflipng, remove broken check
-Date: Sat, 11 Sep 2021 00:57:52 +0000
-Message-ID: <137330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noto-fonts: Fix path to zopflipng, remove broken check
+Date: Sat, 11 Sep 2021 00:57:53 +0000
+Message-ID: <137330.patch.12d41756b076@nixpkgs.nixlore.dev>
+In-Reply-To: <137330@nixpkgs.nixlore.dev>
+References: <137330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137330/commits/12d41756b076cc5dffc83ef36e4966b63606e47e
 X-GitHub-Login: dsg22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Building the package (NixOS x86-64) failed as it could not find zopflipng.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137330
-base-commit: 9675a865c9c3eeec36c06361f7215e109925654c
+ pkgs/data/fonts/noto-fonts/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+index 07fba382286a..27e414b12e2a 100644
+--- a/pkgs/data/fonts/noto-fonts/default.nix
++++ b/pkgs/data/fonts/noto-fonts/default.nix
+@@ -141,6 +141,14 @@ in
+       # python requirements using python.withPackages
+       sed -i '/ifndef VIRTUAL_ENV/,+2d' Makefile
+ 
++      # Remove check for missing zopfli, it doesn't
++      # work and we guarantee its presence already.
++      sed -i '/ifdef MISSING_ZOPFLI/,+2d' Makefile
++      sed -i '/ifeq (,$(shell which $(ZOPFLIPNG)))/,+4d' Makefile
++
++      sed -i '/ZOPFLIPNG = zopflipng/d' Makefile
++      echo "ZOPFLIPNG = ${zopfli}/bin/zopflipng" >> Makefile
++
+       # Make the build verbose so it won't get culled by Hydra thinking that
+       # it somehow got stuck doing nothing.
+       sed -i 's;\t@;\t;' Makefile
