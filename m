@@ -1,19 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spot: 0.1.14 -> 0.2.0
-Date: Sat, 11 Sep 2021 22:57:37 +0000
-Message-ID: <137435.c917498022@nixpkgs.nixlore.dev>
-In-Reply-To: <137435@nixpkgs.nixlore.dev>
-References: <137435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: 1.3.0 -> 1.3.1
+Date: Sat, 11 Sep 2021 23:02:07 +0000
+Message-ID: <137320.merged.1631401327@nixpkgs.nixlore.dev>
+In-Reply-To: <137320@nixpkgs.nixlore.dev>
+References: <137320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137435#issuecomment-917498022
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137320
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks, changes look okay. Do you want to add yourself as a maintainer?
-
-Done.
-
-I also reworded my commit description to begin with "spot: " rather than "audio/spot: ".
+Merged into staging as 364eb61a9386050932ce235db5dd309768d1399a.
