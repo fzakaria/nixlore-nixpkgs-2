@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dcp9020cdw{lpr,-cupswrapper}: init at 1.1.2
-Date: Sat, 11 Sep 2021 15:12:02 +0000
-Message-ID: <136897.c917423113@nixpkgs.nixlore.dev>
-In-Reply-To: <136897@nixpkgs.nixlore.dev>
-References: <136897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmk: 0.0.52 -> 1.0.0
+Date: Sat, 11 Sep 2021 15:15:34 +0000
+Message-ID: <136976.rc706624855@nixpkgs.nixlore.dev>
+In-Reply-To: <136976.rc706613579@nixpkgs.nixlore.dev>
+References: <136976@nixpkgs.nixlore.dev> <136976.rc706613579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136897#issuecomment-917423113
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136976#discussion_r706624855
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i forgot a command from the instructions, i've added it
+> diff --git a/pkgs/development/python-modules/qmk-dotty-dict/default.nix b/pkgs/development/python-modules/qmk-dotty-dict/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-O2EeOTZgv6poNcaOlHhLroD+B7hJCXi17KsDoNL8fqI=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools-scm ];
+> +
+> +  doCheck = false;
+
+There is a single test that pass on macOS but not on Linux, I haven't found a way to fix it
