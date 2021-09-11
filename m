@@ -1,23 +1,25 @@
-From: "pinkisemils" <pinkisemils@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: embeddedd browser not working with latest update
+Subject: Re: [PATCH 0/1] qt514.qt3d: fix upstream URL
 Date: Sat, 11 Sep 2021 14:25:08 +0000
-Message-ID: <137279.c917416234@nixpkgs.nixlore.dev>
-In-Reply-To: <137279@nixpkgs.nixlore.dev>
-References: <137279@nixpkgs.nixlore.dev>
+Message-ID: <137378.rc706619376@nixpkgs.nixlore.dev>
+In-Reply-To: <137378.patch.042119cadebe@nixpkgs.nixlore.dev>
+References: <137378@nixpkgs.nixlore.dev> <137378.patch.042119cadebe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137279#issuecomment-917416234
-X-GitHub-Login: pinkisemils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137378#discussion_r706619376
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```nix
-> (steam.override {
->       extraPkgs = pkgs: with pkgs; [ pango harfbuzz libthai ];
->     })
-> ```
-> 
-> Put this in your environment to work around the issue.
+> diff --git a/pkgs/development/libraries/qt-5/5.14/srcs.nix b/pkgs/development/libraries/qt-5/5.14/srcs.nix
+> @@ -6,8 +6,8 @@
+>    qt3d = {
+>      version = "5.14.2";
+>      src = fetchurl {
+> -      url = "${mirror}/official_releases/qt/5.14/5.14.2/submodules/qt3d-everywhere-src-5.14.2.tar.xz";
+> -      sha256 = "9da82f1cc4b7d416d31ec96224c59d221473a48f6e579eef978f7d2e3932c674";
+> +      url = "${mirror}/archive/qt/5.14/5.14.2/submodules/qt3d-everywhere-src-5.14.2.tar.xz";
+> +      sha256 = "0x6668wjwzcgjzprwmvfiyj76512kp2j8qn93v9idm5pqhf2za4x";
 
-This doesn't fix it for me with or without the Steam client beta. I'm on unstable/gnome/wayland.
+Why does the hash change?
