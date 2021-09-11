@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wike: init at 1.5.6
-Date: Sat, 11 Sep 2021 19:55:21 +0000
-Message-ID: <137254.merged.1631390121@nixpkgs.nixlore.dev>
-In-Reply-To: <137254@nixpkgs.nixlore.dev>
-References: <137254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dm-tree: init at 0.1.6
+Date: Sat, 11 Sep 2021 19:56:26 +0000
+Message-ID: <137339.rc706663013@nixpkgs.nixlore.dev>
+In-Reply-To: <137339.rc706607290@nixpkgs.nixlore.dev>
+References: <137339@nixpkgs.nixlore.dev> <137339.rc706607290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137254
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137339#discussion_r706663013
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a05ed53b2c6aeee2cd6525e2b0cd6cb69b6e22d9.
+> diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  pname = "dm-tree";
+> +  version = "0.1.6";
+> +  format = "wheel";
+> +
+> +  # At the time of writing (8/19/21), there are releases for 3.6-3.9. Supporting
+> +  # all of them is a pain, so we focus on 3.9, the current nixpkgs python3
+> +  # version.
+> +  disabled = !isPy39;
+
+The wheel is Python 3.9 only unfortunately. It produces an error for other versions.
