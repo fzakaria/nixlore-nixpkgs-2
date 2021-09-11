@@ -1,37 +1,49 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xcbuild: fix build by adding missing include
-Date: Sat, 11 Sep 2021 14:34:20 +0000
-Message-ID: <137385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xcbuild: fix build by adding missing include
+Date: Sat, 11 Sep 2021 14:34:21 +0000
+Message-ID: <137385.patch.84f53b824481@nixpkgs.nixlore.dev>
+In-Reply-To: <137385@nixpkgs.nixlore.dev>
+References: <137385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137385/commits/84f53b82448141d427b5c8fc3ab7f7746ffb43a6
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`xcbuild` fials to build on linux due to missing `abort()` declaration.
-Fix build with local patch as upstream repository is archived.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Closes: #123106
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137385
-base-commit: aff0e5c5305391458ec6ec1deed4b9a6b553d499
+ pkgs/development/tools/xcbuild/default.nix    |  2 ++
+ pkgs/development/tools/xcbuild/includes.patch | 10 ++++++++++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/development/tools/xcbuild/includes.patch
+
+diff --git a/pkgs/development/tools/xcbuild/default.nix b/pkgs/development/tools/xcbuild/default.nix
+index af0f546eb82a..3c90603477e4 100644
+--- a/pkgs/development/tools/xcbuild/default.nix
++++ b/pkgs/development/tools/xcbuild/default.nix
+@@ -30,6 +30,8 @@ in stdenv.mkDerivation {
+     sha256 = "1xxwg2849jizxv0g1hy0b1m3i7iivp9bmc4f5pi76swsn423d41m";
+   };
+ 
++  patches = [ ./includes.patch ];
++
+   prePatch = ''
+     rmdir ThirdParty/*
+     cp -r --no-preserve=all ${googletest} ThirdParty/googletest
+diff --git a/pkgs/development/tools/xcbuild/includes.patch b/pkgs/development/tools/xcbuild/includes.patch
+new file mode 100644
+index 000000000000..7a05a33eb678
+--- /dev/null
++++ b/pkgs/development/tools/xcbuild/includes.patch
+@@ -0,0 +1,10 @@
++--- a/Libraries/plist/Sources/Format/Encoding.cpp
+++++ b/Libraries/plist/Sources/Format/Encoding.cpp
++@@ -11,6 +11,7 @@
++ #include <plist/Format/unicode.h>
++ 
++ #include <cassert>
+++#include <cstdlib> /* abort() */
++ 
++ #if defined(__linux__)
++ #include <endian.h>
