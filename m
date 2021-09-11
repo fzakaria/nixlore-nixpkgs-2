@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.null-ls-nvim: clean up, add dependencies
-Date: Sat, 11 Sep 2021 19:48:34 +0000
-Message-ID: <136180.merged.1631389714@nixpkgs.nixlore.dev>
-In-Reply-To: <136180@nixpkgs.nixlore.dev>
-References: <136180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rabbitmq: add manager plugin option
+Date: Sat, 11 Sep 2021 19:59:01 +0000
+Message-ID: <136143.rc706663272@nixpkgs.nixlore.dev>
+In-Reply-To: <136143.patch.d1f62099c1ac@nixpkgs.nixlore.dev>
+References: <136143@nixpkgs.nixlore.dev> <136143.patch.d1f62099c1ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136180
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136143#discussion_r706663272
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89d6af5c1d6ba1887c01bc161a77fdff33dd7b7a.
+> diff --git a/nixos/tests/rabbitmq.nix b/nixos/tests/rabbitmq.nix
+> @@ -19,5 +22,6 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+>      machine.wait_until_succeeds(
+>          'su -s ${pkgs.runtimeShell} rabbitmq -c "rabbitmqctl status"'
+>      )
+> +    machine.wait_for_open_port("15672")
+
+Does this part of the test use the management plugin?
