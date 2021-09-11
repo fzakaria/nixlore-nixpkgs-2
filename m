@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-16_x: 16.9.0 -> 16.9.1
-Date: Sat, 11 Sep 2021 16:51:36 +0000
-Message-ID: <137393.merged.1631379096@nixpkgs.nixlore.dev>
-In-Reply-To: <137393@nixpkgs.nixlore.dev>
-References: <137393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.identify: 2.2.13 -> 2.2.14
+Date: Sat, 11 Sep 2021 16:51:50 +0000
+Message-ID: <137357.c917437666@nixpkgs.nixlore.dev>
+In-Reply-To: <137357@nixpkgs.nixlore.dev>
+References: <137357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137393
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137357#issuecomment-917437666
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 211c38b8e0288c5a491e36d65b9425e496318eb9.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 137357` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages built:
+
+- pre-commit (python39Packages.pre-commit)
+- python38Packages.identify
+- python38Packages.pre-commit
+- python39Packages.identify
+- wlc
