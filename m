@@ -1,27 +1,24 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dm-tree: init at 0.1.6
-Date: Sat, 11 Sep 2021 20:08:06 +0000
-Message-ID: <137339.rc706664148@nixpkgs.nixlore.dev>
-In-Reply-To: <137339.rc706607290@nixpkgs.nixlore.dev>
-References: <137339@nixpkgs.nixlore.dev> <137339.rc706607290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sc-controller: switch to python3 fork
+Date: Sat, 11 Sep 2021 20:09:44 +0000
+Message-ID: <137089.rc706664381@nixpkgs.nixlore.dev>
+In-Reply-To: <137089.rc706655216@nixpkgs.nixlore.dev>
+References: <137089@nixpkgs.nixlore.dev> <137089.rc706655216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137339#discussion_r706664148
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137089#discussion_r706664381
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  pname = "dm-tree";
-> +  version = "0.1.6";
-> +  format = "wheel";
-> +
-> +  # At the time of writing (8/19/21), there are releases for 3.6-3.9. Supporting
-> +  # all of them is a pain, so we focus on 3.9, the current nixpkgs python3
-> +  # version.
-> +  disabled = !isPy39;
+> diff --git a/pkgs/misc/drivers/sc-controller/default.nix b/pkgs/misc/drivers/sc-controller/default.nix
+> @@ -49,11 +49,13 @@ buildPythonApplication rec {
+>    '';
+>  
+>    checkPhase = ''
+> -    PYTHONPATH=. py.test
+> +    runHook preCheck
+> +    PYTHONPATH=$PYTHONPATH:. py.test
 
-Possibly, I can give it a shot. But it has some messy cmake stuff going on, so it may not be straightforward.
+I'm not familiar with this, what's the difference?
