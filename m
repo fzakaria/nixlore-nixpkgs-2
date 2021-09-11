@@ -1,91 +1,124 @@
 From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] python3Packages.osc-lib: init at 2.4.1
-Date: Sat, 11 Sep 2021 10:28:39 +0000
-Message-ID: <137368.patch.cddb6e320fa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] python3Packages.openstacksdk: init at 0.59.0
+Date: Sat, 11 Sep 2021 10:28:40 +0000
+Message-ID: <137368.patch.b125cedcc180@nixpkgs.nixlore.dev>
 In-Reply-To: <137368@nixpkgs.nixlore.dev>
 References: <137368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368/commits/cddb6e320fa110dcfb6bf6cb348d0fbb506145d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368/commits/b125cedcc180820a19ea10d897993382b4e2f01a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/osc-lib/default.nix        | 52 +++++++++++++++++++
+ .../python-modules/openstacksdk/default.nix   | 85 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/osc-lib/default.nix
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openstacksdk/default.nix
 
-diff --git a/pkgs/development/python-modules/osc-lib/default.nix b/pkgs/development/python-modules/osc-lib/default.nix
+diff --git a/pkgs/development/python-modules/openstacksdk/default.nix b/pkgs/development/python-modules/openstacksdk/default.nix
 new file mode 100644
-index 000000000000..8d0f9d51fb00
+index 000000000000..5e7442ebc5f0
 --- /dev/null
-+++ b/pkgs/development/python-modules/osc-lib/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/openstacksdk/default.nix
+@@ -0,0 +1,85 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, cliff
-+, oslo-i18n
-+, oslo-utils
-+, openstacksdk
++, appdirs
++, cryptography
++, ddt
++, dogpile_cache
++, hacking
++, jmespath
++, jsonpatch
++, jsonschema
++, keystoneauth1
++, munch
++, netifaces
++, os-service-types
++, oslo-config
++, oslotest
 +, pbr
++, prometheus-client
 +, requests-mock
-+, simplejson
++, requestsexceptions
 +, stestr
++, testscenarios
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "osc-lib";
-+  version = "2.4.1";
++  pname = "openstacksdk";
++  version = "0.59.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1ianpk32vwdllpbk4zhfifqb5b064cbmia2hm02lcrh2m76z0zi5";
++    sha256 = "sha256-PfdgzScjmKv6yM6+Yu64LLxJe7JdTdcHV290qM6avw0=";
 +  };
 +
-+  nativeBuildInputs = [
-+    pbr
-+  ];
-+
 +  propagatedBuildInputs = [
-+    cliff
-+    openstacksdk
-+    oslo-i18n
-+    oslo-utils
-+    simplejson
++    appdirs
++    cryptography
++    dogpile_cache
++    jmespath
++    jsonpatch
++    keystoneauth1
++    munch
++    netifaces
++    os-service-types
++    pbr
++    requestsexceptions
 +  ];
 +
 +  checkInputs = [
++    ddt
++    hacking
++    jsonschema
++    oslo-config
++    oslotest
++    prometheus-client
 +    requests-mock
 +    stestr
++    testscenarios
 +  ];
 +
 +  checkPhase = ''
-+    stestr run
++    stestr run -e <(echo "
++    openstack.tests.unit.cloud.test_image.TestImage.test_create_image_task
++    openstack.tests.unit.image.v2.test_proxy.TestImageProxy.test_wait_for_task_error_396
++    openstack.tests.unit.image.v2.test_proxy.TestImageProxy.test_wait_for_task_wait
++    openstack.tests.unit.test_resource.TestWaitForStatus.test_status_fails
++    openstack.tests.unit.test_resource.TestWaitForStatus.test_status_fails_different_attribute
++    openstack.tests.unit.test_resource.TestWaitForStatus.test_status_match
++    openstack.tests.unit.test_resource.TestWaitForStatus.test_status_match_with_none
++    openstack.tests.unit.test_stats.TestStats.test_list_projects
++    openstack.tests.unit.test_stats.TestStats.test_projects
++    openstack.tests.unit.test_stats.TestStats.test_servers
++    openstack.tests.unit.test_stats.TestStats.test_servers_no_detail
++    ")
 +  '';
 +
-+  pythonImportsCheck = [ "osc_lib" ];
++  pythonImportsCheck = [ "openstack" ];
 +
 +  meta = with lib; {
-+    description = "OpenStackClient Library";
-+    homepage = "https://github.com/openstack/osc-lib";
++    description = "An SDK for building applications to work with OpenStack";
++    homepage = "https://github.com/openstack/openstacksdk";
 +    license = licenses.asl20;
 +    maintainers = teams.openstack.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cdb0ab040846..be64536c2988 100644
+index be64536c2988..c0310e70c373 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5136,6 +5136,8 @@ in {
+@@ -5097,6 +5097,8 @@ in {
  
-   osc = callPackage ../development/python-modules/osc { };
+   opensimplex = callPackage ../development/python-modules/opensimplex { };
  
-+  osc-lib = callPackage ../development/python-modules/osc-lib { };
++  openstacksdk = callPackage ../development/python-modules/openstacksdk { };
 +
-   oscrypto = callPackage ../development/python-modules/oscrypto { };
+   opentimestamps = callPackage ../development/python-modules/opentimestamps { };
  
-   oset = callPackage ../development/python-modules/oset { };
+   opentracing = callPackage ../development/python-modules/opentracing { };
