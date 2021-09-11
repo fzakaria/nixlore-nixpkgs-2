@@ -1,34 +1,63 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gofu: init at unstable-2021-09-11
-Date: Sat, 11 Sep 2021 17:04:17 +0000
-Message-ID: <137407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gofu: init at unstable-2021-09-11
+Date: Sat, 11 Sep 2021 17:04:18 +0000
+Message-ID: <137407.patch.50d04198ca5e@nixpkgs.nixlore.dev>
+In-Reply-To: <137407@nixpkgs.nixlore.dev>
+References: <137407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137407/commits/50d04198ca5e14783c2b4253f6dfdd38e5e4abff
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137407
-base-commit: b5afec62d5e81c6b4d79e7a79e483efb246b3147
+ pkgs/applications/misc/gofu/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/misc/gofu/default.nix
+
+diff --git a/pkgs/applications/misc/gofu/default.nix b/pkgs/applications/misc/gofu/default.nix
+new file mode 100644
+index 000000000000..b951a3e48251
+--- /dev/null
++++ b/pkgs/applications/misc/gofu/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "gofu";
++  version = "unstable-2021-09-11";
++
++  src = fetchFromGitHub {
++    owner = "majewsky";
++    repo = pname;
++    rev = "cb398f58a5cb4f3e858fe60e84debde6ab58f7c8";
++    sha256 = "sha256-R8Pr8SyLeoTaYKKV+PzHDPi1/RY4j7pkUbW8kE4ydBU=";
++  };
++
++  vendorSha256 = null;
++
++  subPackages = [ "." ];
++
++  meta = with lib; {
++    description = "Multibinary containing several utilities";
++    homepage = "https://github.com/majewsky/gofu";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d05d615a76f..2f2a1ac50bea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -895,6 +895,8 @@ with pkgs;
+ 
+   gobgp = callPackage ../tools/networking/gobgp { };
+ 
++  gofu = callPackage ../applications/misc/gofu { };
++
+   metapixel = callPackage ../tools/graphics/metapixel { };
+ 
+   pferd = callPackage ../tools/misc/pferd {};
