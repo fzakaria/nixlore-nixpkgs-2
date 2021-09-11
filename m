@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.wavedrom: init at 2.0.3.post2
-Date: Sat, 11 Sep 2021 13:01:05 +0000
-Message-ID: <137313.merged.1631365265@nixpkgs.nixlore.dev>
-In-Reply-To: <137313@nixpkgs.nixlore.dev>
-References: <137313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-21.05] fragments: init at 1.5
+Date: Sat, 11 Sep 2021 13:02:45 +0000
+Message-ID: <137369.r751917346@nixpkgs.nixlore.dev>
+In-Reply-To: <137369@nixpkgs.nixlore.dev>
+References: <137369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137313
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137369#pullrequestreview-751917346
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeacb453f3d8e7568004b7e0ad675c8d54a29cb2.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
