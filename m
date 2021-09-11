@@ -1,34 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ite-backlight: init at v1.1
-Date: Sat, 11 Sep 2021 12:31:52 +0000
-Message-ID: <137129.rc706607711@nixpkgs.nixlore.dev>
-In-Reply-To: <137129.patch.1f9733a07780@nixpkgs.nixlore.dev>
-References: <137129@nixpkgs.nixlore.dev> <137129.patch.1f9733a07780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] python39Packages.python-openstackclient: init at 5.6.0
+Date: Sat, 11 Sep 2021 12:31:53 +0000
+Message-ID: <137368.rc706607714@nixpkgs.nixlore.dev>
+In-Reply-To: <137368@nixpkgs.nixlore.dev>
+References: <137368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137129#discussion_r706607711
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137368#discussion_r706607714
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/ite-backlight/default.nix b/pkgs/misc/ite-backlight/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "ite-backlight";
-> +  version = "v1.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "hexagonal-sun";
-> +    repo = pname;
-> +    rev = version;
+> diff --git a/pkgs/applications/misc/zk-shell/default.nix b/pkgs/applications/misc/zk-shell/default.nix
+> @@ -1,8 +1,8 @@
+> -{ lib, fetchFromGitHub, pythonPackages }:
+> +{ lib, fetchFromGitHub, python3Packages }:
+>  
+> -pythonPackages.buildPythonApplication rec {
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "zk-shell";
 
-```suggestion
-  version = "1.1";
-
-  src = fetchFromGitHub {
-    owner = "hexagonal-sun";
-    repo = pname;
-    rev = "v${version}";
-```
+This `zk-shell` package seems to be added here by mistake.
+Comes from PR #137350 from SuperSandro2000/zk-shell
