@@ -1,36 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.mizani: init at 0.7.3
-Date: Sun, 12 Sep 2021 07:42:02 +0000
-Message-ID: <137458.rc706778329@nixpkgs.nixlore.dev>
-In-Reply-To: <137458.patch.0bf323812d46@nixpkgs.nixlore.dev>
-References: <137458@nixpkgs.nixlore.dev> <137458.patch.0bf323812d46@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beautifulsoup4: 4.9.3 -> 4.10.0
+Date: Sun, 12 Sep 2021 07:44:50 +0000
+Message-ID: <137273.rc706778912@nixpkgs.nixlore.dev>
+In-Reply-To: <137273.rc706616658@nixpkgs.nixlore.dev>
+References: <137273@nixpkgs.nixlore.dev> <137273.rc706616658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137458#discussion_r706778329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137273#discussion_r706778912
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/beautifulsoup4/default.nix b/pkgs/development/python-modules/beautifulsoup4/default.nix
+> @@ -1,20 +1,31 @@
 > [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "04r53dp5jbklv8l9ncgc5wiq0gx25y73h65gmmbbfkxwgsl3w78l";
-> +  };
+> +}:
+>  
+>  buildPythonPackage rec {
+>    pname = "beautifulsoup4";
+> -  version = "4.9.3";
+> +  version = "4.10.0";
 > +
-> +  propagatedBuildInputs = [ matplotlib palettable pandas ];
-> +
-> +  checkInputs = [ pytest-cov pytestCheckHook ];
+> +  disabled = !isPy3k;
 
-Please patch out `pytest-cov` and remove the input. This doesn't add value for us.
-
-Something like this should do the trick:
-
-```bash
-  postPatch = ''
-    substituteInPlace pytest.ini \
-      --replace " --cov=mizani --cov-report=xml" ""
-  '';
-```
+Changed, thanks.
