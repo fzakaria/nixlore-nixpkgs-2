@@ -1,52 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.8.5 -> 0.9.0
-Date: Sun, 12 Sep 2021 21:06:56 +0000
-Message-ID: <137569.c917710470@nixpkgs.nixlore.dev>
-In-Reply-To: <137569@nixpkgs.nixlore.dev>
-References: <137569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] X11 fractional scaling patch for gnome-control-center and mutter #137549
+Date: Sun, 12 Sep 2021 21:06:57 +0000
+Message-ID: <137556.rc706912895@nixpkgs.nixlore.dev>
+In-Reply-To: <137556.patch.280a77f12237@nixpkgs.nixlore.dev>
+References: <137556@nixpkgs.nixlore.dev> <137556.patch.280a77f12237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137569#issuecomment-917710470
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137556#discussion_r706912895
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137569` at c1fe8aea run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
+> @@ -92,6 +92,16 @@ stdenv.mkDerivation rec {
+>        url = "https://gitlab.gnome.org/GNOME/gnome-control-center/commit/9acaa10567c94048657c69538e5d7813f82c4224.patch";
+>        sha256 = "59GeTPcG2UiVTL4VTS/TP0p0QkAQpm3VgvuAiw64wUU=";
+>      })
+> +
+> +    (fetchpatch {
+> +      url = "https://salsa.debian.org/gnome-team/gnome-control-center/-/raw/ubuntu/master/debian/patches/ubuntu/display-Support-UI-scaled-logical-monitor-mode.patch";
 
-  2 packages built successfully:
-
-- scli
-- signal-cli
-
---------
-
-Result of `nixpkgs-review pr 137569` at c1fe8aea run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- scli
-- signal-cli
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/instant-messengers/signal-cli/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/networking/instant-messengers/signal-cli/default.nix:50:5:
-```
-   |
-50 |     license = licenses.gpl3;
-   |     ^
+```suggestion
+      url = "https://salsa.debian.org/gnome-team/gnome-control-center/-/raw/f185f33fb200cc963c062c7a82920a085f696978/debian/patches/ubuntu/display-Support-UI-scaled-logical-monitor-mode.patch";
 ```
