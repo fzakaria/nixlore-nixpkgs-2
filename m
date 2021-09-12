@@ -1,19 +1,17 @@
-From: "lionello" <lionello@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] D compiler update
-Date: Sat, 11 Sep 2021 23:20:06 +0000
-Message-ID: <135905.r752002853@nixpkgs.nixlore.dev>
-In-Reply-To: <135905@nixpkgs.nixlore.dev>
-References: <135905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xoscope: 2.0 -> 2.3
+Date: Sun, 12 Sep 2021 09:52:27 +0000
+Message-ID: <135906.c917602862@nixpkgs.nixlore.dev>
+In-Reply-To: <135906@nixpkgs.nixlore.dev>
+References: <135906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135905#pullrequestreview-752002853
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135906#issuecomment-917602862
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: lionello <lionello@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/589
