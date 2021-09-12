@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: split helptag generation into a hook
-Date: Sun, 12 Sep 2021 13:24:12 +0000
-Message-ID: <136601.c917635766@nixpkgs.nixlore.dev>
-In-Reply-To: <136601@nixpkgs.nixlore.dev>
-References: <136601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: 10.7.6 -> 10.7.7
+Date: Sun, 12 Sep 2021 14:38:12 +0000
+Message-ID: <136857.merged.1631457492@nixpkgs.nixlore.dev>
+In-Reply-To: <136857@nixpkgs.nixlore.dev>
+References: <136857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136601#issuecomment-917635766
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136857
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On  master 5da2746c8da3717cd5792d9804da16103af1a169, `nix-build -A vimPlugins.telescope-fzf-native-nvim`  as well as the purer `nix build .#vimPlugins.telescope-fzf-native-nvim`  work for me ?
+Merged into master as ed5565525c65df938556dce0b377c164d41dca74.
