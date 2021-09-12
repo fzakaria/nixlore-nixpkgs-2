@@ -1,25 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.16 -> 6.17
-Date: Sun, 12 Sep 2021 16:55:27 +0000
-Message-ID: <137511.c917671814@nixpkgs.nixlore.dev>
-In-Reply-To: <137511@nixpkgs.nixlore.dev>
-References: <137511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos/promtail: Allow write access to positions file if not in CacheDirectory
+Date: Sun, 12 Sep 2021 16:56:09 +0000
+Message-ID: <137545.merged.1631465769@nixpkgs.nixlore.dev>
+In-Reply-To: <137545@nixpkgs.nixlore.dev>
+References: <137545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137511#issuecomment-917671814
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137545
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, it worked for me on the first try:
-
-```
-$ NIXPKGS_ALLOW_UNFREE=1 nixpkgs-review rev wine-6.17
-[...]
-14 packages updated:
-grapejuice lutris lutris lutris-original pipelight winePackages.unstable (6.16 → 6.17) wineUnstable (6.16 → 6.17) wineStaging (6.16-staging → 6.17-staging) winePackages.staging (6.16-staging → 6.17-staging) wine-staging (6.16-staging → 6.17-staging) wineWowPackages.unstable (6.16 → 6.17) wineWowPackages.staging (6.16-staging → 6.17-staging) yabridge yabridgectl
-[...]
-12 packages built:
-grapejuice lutris lutris-free lutris-unwrapped pipelight wineStaging winePackages.staging wineUnstable wineWowPackages.staging wineWowPackages.unstable yabridge yabridgectl
-```
+Merged into release-21.05 as cedaaad5f54f9147fdd08fd90e219b6f9ddba2fb.
