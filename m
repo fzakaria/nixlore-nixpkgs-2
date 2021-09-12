@@ -1,27 +1,28 @@
-From: "impl" <impl@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoPatchelfHook: fix detection under crossSystem
-Date: Sun, 12 Sep 2021 00:25:46 +0000
-Message-ID: <137351.rc706711511@nixpkgs.nixlore.dev>
-In-Reply-To: <137351.rc706577707@nixpkgs.nixlore.dev>
-References: <137351@nixpkgs.nixlore.dev> <137351.rc706577707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] csvs-to-sqlite: linking `click` version `7` explicitly to pass build
+Date: Sun, 12 Sep 2021 00:30:57 +0000
+Message-ID: <137442.c917511738@nixpkgs.nixlore.dev>
+In-Reply-To: <137442@nixpkgs.nixlore.dev>
+References: <137442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137351#discussion_r706711511
-X-GitHub-Login: impl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137442#issuecomment-917511738
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-> @@ -54,14 +54,15 @@ declare -gi depCacheInitialised=0
-> [...]
-> +        sed -n -e 's/^[\t ]*0x[0-9a-f]\{1,\}[\t ]\{1,\}(NEEDED)[\t ]\{1,\}Shared library: \[\([^]]\{1,\}\)\]/\1/p'
->  }
->  
->  populateCacheWithRecursiveDeps() {
->      local so found foundso
->      for so in "${autoPatchelfCachedDeps[@]}"; do
-> -        for found in $(getDepsFromSo "$so"); do
-> +        for found in $(getDepsFromElfBinary "$so"); do
+Result of `nixpkgs-review pr 137442` at 009e1287 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-OK, I think I've addressed both of these now. Let me know what you think!
+  2 packages built successfully:
+
+- csvs-to-sqlite (python39Packages.csvs-to-sqlite)
+- python38Packages.csvs-to-sqlite
+
+--------
+
+Result of `nixpkgs-review pr 137442` at d522e137 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- csvs-to-sqlite
