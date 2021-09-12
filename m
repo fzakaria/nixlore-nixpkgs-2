@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] konstraint: 0.14.2 -> 0.15.0
-Date: Sun, 12 Sep 2021 22:58:57 +0000
-Message-ID: <136888.merged.1631487537@nixpkgs.nixlore.dev>
-In-Reply-To: <136888@nixpkgs.nixlore.dev>
-References: <136888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-irc 0.26.1 -> 0.30.0
+Date: Sun, 12 Sep 2021 23:21:53 +0000
+Message-ID: <137035.c917730620@nixpkgs.nixlore.dev>
+In-Reply-To: <137035@nixpkgs.nixlore.dev>
+References: <137035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136888
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137035#issuecomment-917730620
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 582b967abc0d58176bb13023952314d42aa166df.
+I've opened an [upstream issue](https://github.com/matrix-org/matrix-python-sdk/issues/323) for the test. In the meantime, downgrading to a lower version of the library should work.
