@@ -1,38 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js: 2.5.201 -> 2.5.214
-Date: Sun, 12 Sep 2021 12:51:22 +0000
-Message-ID: <137524.patch.caef9da13578@nixpkgs.nixlore.dev>
-In-Reply-To: <137524@nixpkgs.nixlore.dev>
-References: <137524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.einops: init at 0.3.2
+Date: Sun, 12 Sep 2021 12:51:47 +0000
+Message-ID: <137517.rc706833468@nixpkgs.nixlore.dev>
+In-Reply-To: <137517.rc706831570@nixpkgs.nixlore.dev>
+References: <137517@nixpkgs.nixlore.dev> <137517.rc706831570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137524/commits/caef9da135788053a6d0f997be932f275d141aa8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137517#discussion_r706833468
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/Requarks/wiki/releases/tag/2.5.214
-(cherry picked from commit 75eaccdcbc79f908902638bbea4aef33ebdad712)
----
- pkgs/servers/web-apps/wiki-js/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/einops/default.nix b/pkgs/development/python-modules/einops/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  ];
+> +
+> +  # No CUDA in sandbox
+> +  EINOPS_SKIP_CUPY = 1;
+> +
+> +  checkPhase = ''
+> +    export HOME=$TMPDIR
+> +    python -m nose tests -vds
 
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index fcab309118b9..c16f3a88b378 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wiki-js";
--  version = "2.5.201";
-+  version = "2.5.214";
- 
-   src = fetchurl {
-     url = "https://github.com/Requarks/wiki/releases/download/${version}/${pname}.tar.gz";
--    sha256 = "sha256-k2G+jUne/lq0dRJsIQpWlRFg1Nq92bM28YkawKOKlsI=";
-+    sha256 = "sha256-EXysHhEJ41LMLRueEoFr+SE9SdJEXMZLhJQSvZgToTg=";
-   };
- 
-   sourceRoot = ".";
+Totally forgot about nosetests. Yes, it absolutely can be used, fixed the expression.
