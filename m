@@ -1,50 +1,35 @@
 From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] cudatoolkit: add 11.5.0
-Date: Sun, 12 Sep 2021 18:03:01 +0000
-Message-ID: <137553.patch.8316ec9e4ed3@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] cudatoolkit: 11.4.1 -> 11.4.2
+Date: Sun, 12 Sep 2021 18:03:02 +0000
+Message-ID: <137553.patch.2923a0fbab77@nixpkgs.nixlore.dev>
 In-Reply-To: <137553@nixpkgs.nixlore.dev>
 References: <137553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137553/commits/8316ec9e4ed3743517f6ddb6323b1a5588f9cdb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137553/commits/2923a0fbab77b7bbb25de96bfe5b332595305d08
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/cudatoolkit/default.nix | 7 +++++++
- pkgs/top-level/all-packages.nix                    | 3 ++-
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/cudatoolkit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
-index ff2678b2f095..2feafad8cd06 100644
+index 2feafad8cd06..33a386cfb926 100644
 --- a/pkgs/development/compilers/cudatoolkit/default.nix
 +++ b/pkgs/development/compilers/cudatoolkit/default.nix
-@@ -72,5 +72,12 @@ rec {
-     gcc = gcc10; # can bump to 11 along with stdenv.cc
+@@ -66,9 +66,9 @@ rec {
    };
  
-+  cudatoolkit_11_5 = common {
-+    version = "11.5.0";
-+    url = "https://developer.download.nvidia.com/compute/cuda/11.5.0/local_installers/cuda_11.5.0_495.29.05_linux.run";
-+    sha256 = "sha256-rgoWk9lJfPPYHmlIlD43lGNpANtxyY1Y7v2sr38aHkw=";
-+    gcc = gcc10; # can bump to 11 along with stdenv.cc
-+  };
-+
-   cudatoolkit_11 = cudatoolkit_11_4;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0d05a3ff6613..f3c7ffb75372 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4141,7 +4141,8 @@ with pkgs;
-     cudatoolkit_11_1
-     cudatoolkit_11_2
-     cudatoolkit_11_3
--    cudatoolkit_11_4;
-+    cudatoolkit_11_4
-+    cudatoolkit_11_5;
- 
-   cudatoolkit = cudatoolkit_10;
+   cudatoolkit_11_4 = common {
+-    version = "11.4.1";
+-    url = "https://developer.download.nvidia.com/compute/cuda/11.4.1/local_installers/cuda_11.4.1_470.57.02_linux.run";
+-    sha256 = "0180pb1zfajb9l6blr467xkx01yp3snfwm2xix8x52crf6d36v6x";
++    version = "11.4.2";
++    url = "https://developer.download.nvidia.com/compute/cuda/11.4.2/local_installers/cuda_11.4.2_470.57.02_linux.run";
++    sha256 = "sha256-u9h8oOkT+DdFSnljZ0c1E83e9VUILk2G7Zo4ZZzIHwo=";
+     gcc = gcc10; # can bump to 11 along with stdenv.cc
+   };
  
