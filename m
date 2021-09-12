@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2021.8.6 -> 2021.8.7
-Date: Sun, 12 Sep 2021 15:03:01 +0000
-Message-ID: <136842.merged.1631458981@nixpkgs.nixlore.dev>
-In-Reply-To: <136842@nixpkgs.nixlore.dev>
-References: <136842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.flexmock: 0.10.8 -> 0.10.9
+Date: Sun, 12 Sep 2021 15:04:03 +0000
+Message-ID: <136843.c917653443@nixpkgs.nixlore.dev>
+In-Reply-To: <136843@nixpkgs.nixlore.dev>
+References: <136843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136843#issuecomment-917653443
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6806fd1479664d42b43c7f9d9eb73ac67a16ed1.
+@ofborg eval
