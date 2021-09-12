@@ -1,35 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ahldr" <ahldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jitsi-videobridge: 2.1-508-gb24f756c -> 2.1-551-g2ad6eb0b
-Date: Sun, 12 Sep 2021 20:25:26 +0000
-Message-ID: <137568.patch.065abed6de2b@nixpkgs.nixlore.dev>
-In-Reply-To: <137568@nixpkgs.nixlore.dev>
-References: <137568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-cli: 0.8.5 -> 0.9.0
+Date: Sun, 12 Sep 2021 20:26:06 +0000
+Message-ID: <137569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137568/commits/065abed6de2bef418437a99be9f9232993b8339f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137569
+X-GitHub-Login: ahldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jitsi-videobridge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/jitsi-videobridge/default.nix b/pkgs/servers/jitsi-videobridge/default.nix
-index 79659b96c57a..0bf023668abc 100644
---- a/pkgs/servers/jitsi-videobridge/default.nix
-+++ b/pkgs/servers/jitsi-videobridge/default.nix
-@@ -2,10 +2,10 @@
- 
- let
-   pname = "jitsi-videobridge2";
--  version = "2.1-508-gb24f756c";
-+  version = "2.1-551-g2ad6eb0b";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
--    sha256 = "0kjsm3k7chgrfvvqxkp8xdw6wfrs122j4h8gcvyvpf9lg51p199g";
-+    sha256 = "XwVcjvBtJkZP46kGMnE4R1ax7Re725GMoV+pCnCNpak=";
-   };
- in
- stdenv.mkDerivation {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137569
+base-commit: 39b851468af4156e260901c4fd88f88f29acc58e
