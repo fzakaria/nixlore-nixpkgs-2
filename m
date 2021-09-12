@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc: add patch to revert alias to abseil mutex
-Date: Sun, 12 Sep 2021 02:56:58 +0000
-Message-ID: <137456.merged.1631415418@nixpkgs.nixlore.dev>
-In-Reply-To: <137456@nixpkgs.nixlore.dev>
-References: <137456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/doc: Convert more articles to CommonMark
+Date: Sun, 12 Sep 2021 03:07:11 +0000
+Message-ID: <137082.rc706736827@nixpkgs.nixlore.dev>
+In-Reply-To: <137082.rc706646546@nixpkgs.nixlore.dev>
+References: <137082@nixpkgs.nixlore.dev> <137082.rc706646546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137456
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137082#discussion_r706736827
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22eb66041762351ddf29af582f1e7e177d1c8487.
+> diff --git a/nixos/doc/manual/administration/containers.chapter.md b/nixos/doc/manual/administration/containers.chapter.md
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +NixOS allows you to easily run other NixOS instances as *containers*.
+> +Containers are a light-weight approach to virtualisation that runs
+> +software in the container at the same speed as in the host system. NixOS
+> +containers share the Nix store of the host, making container creation
+> +very efficient.
+> +
+> +::: {.warning}
+
+We are currently fine with this extension.
