@@ -1,32 +1,35 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/kubernetes: add cni-plugin-flannel to kubelet.cni.packages
-Date: Sun, 12 Sep 2021 01:08:48 +0000
-Message-ID: <137457.patch.47beb98305ec@nixpkgs.nixlore.dev>
-In-Reply-To: <137457@nixpkgs.nixlore.dev>
-References: <137457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.mizani: init at 0.7.3
+Date: Sun, 12 Sep 2021 01:08:54 +0000
+Message-ID: <137458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137457/commits/47beb98305ec7583b836ca4c150c58421415b92e
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137458
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the flannel plugin was removed from `cni-plugins` in ee8ed2cd8d4e1735682116532ffca669acc9e5af
----
- nixos/modules/services/cluster/kubernetes/kubelet.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Add the mizani python package.
 
-diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-index 08f5cdfdf334..51b2b5f6eb0d 100644
---- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
-+++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-@@ -343,7 +343,7 @@ in
-       };
- 
-       # Allways include cni plugins
--      services.kubernetes.kubelet.cni.packages = [pkgs.cni-plugins];
-+      services.kubernetes.kubelet.cni.packages = [pkgs.cni-plugins pkgs.cni-plugin-flannel];
- 
-       boot.kernelModules = ["br_netfilter" "overlay"];
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137458
+base-commit: 2ce4d21663113020195f1d953e360213954645b3
