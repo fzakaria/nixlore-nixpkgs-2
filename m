@@ -1,36 +1,19 @@
-From: "Akshat Agarwal" <humancalico@disroot.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnbd: 1.9.3 -> 1.9.5
-Date: Sun, 12 Sep 2021 20:11:00 +0000
-Message-ID: <137567.patch.06971f9777d3@nixpkgs.nixlore.dev>
-In-Reply-To: <137567@nixpkgs.nixlore.dev>
-References: <137567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvm-libs: 21.4.1 -> 21.4.2
+Date: Sun, 12 Sep 2021 20:13:47 +0000
+Message-ID: <137564.c917702842@nixpkgs.nixlore.dev>
+In-Reply-To: <137564@nixpkgs.nixlore.dev>
+References: <137564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137567/commits/06971f9777d3355b8942459babe59a7be6a64a3b
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137564#issuecomment-917702842
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libnbd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137564` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libnbd/default.nix b/pkgs/development/libraries/libnbd/default.nix
-index 7781c936b929..3988a79c3251 100644
---- a/pkgs/development/libraries/libnbd/default.nix
-+++ b/pkgs/development/libraries/libnbd/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libnbd";
--  version = "1.9.3";
-+  version = "1.9.5";
- 
-   src = fetchurl {
-     url = "https://download.libguestfs.org/libnbd/${lib.versions.majorMinor version}-development/${pname}-${version}.tar.gz";
--    hash = "sha256-qF9IFZGj+9Zuw00+9pbgAhBUk+eUIAxhYNJAMWxmWo0=";
-+    hash = "sha256-BnMoxIiuwhqcwVr3AwAIFgZPcFsIg55N66ZwWMTUnCw=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- gvm-libs
