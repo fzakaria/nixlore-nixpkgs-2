@@ -1,15 +1,15 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] r-modules: R bioc updater revised
-Date: Sun, 12 Sep 2021 04:37:44 +0000
-Message-ID: <127790.c917550606@nixpkgs.nixlore.dev>
-In-Reply-To: <127790@nixpkgs.nixlore.dev>
-References: <127790@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages.vue-cli: 2.9.6 -> 4.5.13
+Date: Sun, 12 Sep 2021 13:08:22 +0000
+Message-ID: <127689.reopened.1631452102@nixpkgs.nixlore.dev>
+In-Reply-To: <127689@nixpkgs.nixlore.dev>
+References: <127689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#issuecomment-917550606
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127689
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bumped package set had a few conflicts with master, no PR at this stage.
+Reopened.
