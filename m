@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mavproxy: 1.8.41 -> 1.8.42
-Date: Sun, 12 Sep 2021 22:26:51 +0000
-Message-ID: <137454.merged.1631485611@nixpkgs.nixlore.dev>
-In-Reply-To: <137454@nixpkgs.nixlore.dev>
-References: <137454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxychains-ng: init at 4.15
+Date: Sun, 12 Sep 2021 22:29:21 +0000
+Message-ID: <137541.rc706921825@nixpkgs.nixlore.dev>
+In-Reply-To: <137541.patch.e10f7e4cc1f4@nixpkgs.nixlore.dev>
+References: <137541@nixpkgs.nixlore.dev> <137541.patch.e10f7e4cc1f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137541#discussion_r706921825
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11e504567d676c192f389b9b35e1b1a8e6e6b48b.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -12492,4 +12492,14 @@
+>      github = "rski";
+>      githubId = 2960312;
+>    };
+> +  zenithal = {
+
+Please put this into a separate commit with the message ``maintainers: add NAME`` and sort it alphabetically.
