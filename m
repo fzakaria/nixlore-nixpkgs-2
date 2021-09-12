@@ -1,15 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Various lua changes/cleanup
-Date: Sun, 12 Sep 2021 00:39:49 +0000
-Message-ID: <136615.c917513106@nixpkgs.nixlore.dev>
-In-Reply-To: <136615@nixpkgs.nixlore.dev>
-References: <136615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Testing Purposes only] bash upgrade
+Date: Sun, 12 Sep 2021 00:49:47 +0000
+Message-ID: <136677.c917514685@nixpkgs.nixlore.dev>
+In-Reply-To: <136677@nixpkgs.nixlore.dev>
+References: <136677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136615#issuecomment-917513106
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136677#issuecomment-917514685
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lovek323 @rasendubi would you mind checking that doesn't break awesome ? should be good.
+this can safely be closed now.
+vcunat, thank you again!
