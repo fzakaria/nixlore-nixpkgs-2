@@ -1,34 +1,50 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsepol: pull upstream fix for -fno-common compiler
-Date: Sun, 12 Sep 2021 07:40:09 +0000
-Message-ID: <137495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsepol: pull upstream fix for -fno-common compiler
+Date: Sun, 12 Sep 2021 07:40:10 +0000
+Message-ID: <137495.patch.33472c371d89@nixpkgs.nixlore.dev>
+In-Reply-To: <137495@nixpkgs.nixlore.dev>
+References: <137495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137495/commits/33472c371d89c707bcb9754cd1dceb971b0f4084
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes build failure against upstream gcc (defaults -fno-common)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137495
-base-commit: e3649f84b74747ae24cf80f58d63230f58889962
+ pkgs/os-specific/linux/libsepol/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/libsepol/default.nix b/pkgs/os-specific/linux/libsepol/default.nix
+index 732ad88c70db..e90c08942096 100644
+--- a/pkgs/os-specific/linux/libsepol/default.nix
++++ b/pkgs/os-specific/linux/libsepol/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, flex }:
++{ lib, stdenv, fetchurl, fetchpatch, flex }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libsepol";
+@@ -13,6 +13,20 @@ stdenv.mkDerivation rec {
+     sha256 = "0ygb6dh5lng91xs6xiqf5v0nxa68qmjc787p0s5h9w89364f2yjv";
+   };
+ 
++  patches = [
++    # upstream build fix against -fno-common compilers like >=gcc-10
++    (fetchpatch {
++      url = "https://github.com/SELinuxProject/selinux/commit/a96e8c59ecac84096d870b42701a504791a8cc8c.patch";
++      sha256 = "0aybv4kzbhx8xq6s82dsh4ib76k59qzh2bgxmk44iq5cjnqn5rd6";
++      stripLen = 1;
++    })
++    (fetchpatch {
++      url = "https://github.com/SELinuxProject/selinux/commit/3d32fc24d6aff360a538c63dad08ca5c957551b0.patch";
++      sha256 = "1mphwdlj4d6mwmsp5xkpf6ci4rxhgbi3fm79d08h4jbzxaf4wny4";
++      stripLen = 1;
++    })
++  ];
++
+   postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
+     substituteInPlace src/Makefile --replace 'all: $(LIBA) $(LIBSO)' 'all: $(LIBA)'
+     sed -i $'/^\t.*LIBSO/d' src/Makefile
