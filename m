@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.34 -> 0.3.35
-Date: Sun, 12 Sep 2021 14:38:56 +0000
-Message-ID: <137533.c917649094@nixpkgs.nixlore.dev>
-In-Reply-To: <137533@nixpkgs.nixlore.dev>
-References: <137533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-news-updater: 10.0.1 -> 11.0.0
+Date: Sun, 12 Sep 2021 14:39:10 +0000
+Message-ID: <137489.merged.1631457550@nixpkgs.nixlore.dev>
+In-Reply-To: <137489@nixpkgs.nixlore.dev>
+References: <137489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137533#issuecomment-917649094
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137489
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bluetooth codecs are now compiled into sperate plugins which are dynamically loaded. This makes it possible to change the plugin implementation or ship plugins separately without having to recompile the bluetooth module.
-
-Can someone verify that it uses a correct directory (since the package has multiple outputs).
+Merged into master as 626a7cd384b629bd4940b452c5e87c2dd998b532.
