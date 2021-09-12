@@ -1,29 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-backup-extractor: init at 20210909062443-4c55371
-Date: Sun, 12 Sep 2021 12:33:20 +0000
-Message-ID: <137516.rc706831038@nixpkgs.nixlore.dev>
-In-Reply-To: <137516.patch.d901e680b6a5@nixpkgs.nixlore.dev>
-References: <137516@nixpkgs.nixlore.dev> <137516.patch.d901e680b6a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: Fix compilation on aarch64-darwin
+Date: Sun, 12 Sep 2021 12:34:03 +0000
+Message-ID: <137512.rc706831125@nixpkgs.nixlore.dev>
+In-Reply-To: <137512.patch.981685745887@nixpkgs.nixlore.dev>
+References: <137512@nixpkgs.nixlore.dev> <137512.patch.981685745887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137516#discussion_r706831038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137512#discussion_r706831125
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/android-backup-extractor/default.nix b/pkgs/tools/backup/android-backup-extractor/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "android-backup-extractor";
-> +  version = "20210909062443-4c55371";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/nelenkov/${pname}/releases/download/${version}/abe.jar";
+> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+> @@ -138,6 +138,9 @@ buildPythonApplication rec {
+>      echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
+>    '';
+>  
+> +  NIX_CFLAGS_COMPILE = lib.optionals (stdenv.isDarwin && stdenv.isAarch64)
+> +    "-Wno-deprecated-declarations";
 
 ```suggestion
-    url = "https://github.com/nelenkov/android-backup-extractor/releases/download/${version}/abe.jar";
+  NIX_CFLAGS_COMPILE = lib.optional (stdenv.isDarwin && stdenv.isAarch64) "-Wno-deprecated-declarations";
 ```
