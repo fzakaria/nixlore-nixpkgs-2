@@ -1,35 +1,42 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocaml-ng.ocamlPackages=5F4=5F13.ocaml:_4.13.0-?= =?utf-8?q?=CE=B21_=E2=86=92_4.13.0-rc1?=
-Date: Sun, 12 Sep 2021 08:14:25 +0000
-Message-ID: <137499.patch.f4f6697f1511@nixpkgs.nixlore.dev>
-In-Reply-To: <137499@nixpkgs.nixlore.dev>
-References: <137499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stuntman: init at 1.2.16
+Date: Sun, 12 Sep 2021 08:14:58 +0000
+Message-ID: <137449.c917586434@nixpkgs.nixlore.dev>
+In-Reply-To: <137449@nixpkgs.nixlore.dev>
+References: <137449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137499/commits/f4f6697f15117ebed2f92046e52dda0542f9256c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137449#issuecomment-917586434
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/4.13.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 137449` at b0c7b378 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/ocaml/4.13.nix b/pkgs/development/compilers/ocaml/4.13.nix
-index 723b597b88dc..86e386a2f413 100644
---- a/pkgs/development/compilers/ocaml/4.13.nix
-+++ b/pkgs/development/compilers/ocaml/4.13.nix
-@@ -1,9 +1,9 @@
- import ./generic.nix {
-   major_version = "4";
-   minor_version = "13";
--  patch_version = "0-beta1";
-+  patch_version = "0-rc1";
-   src = fetchTarball {
--    url = "https://caml.inria.fr/pub/distrib/ocaml-4.13/ocaml-4.13.0~beta1.tar.xz";
--    sha256 = "0dbz69p1kqabjvzaasy2malfdfn4b93s504x2xs0dl5l3fa3p6c3";
-+    url = "https://caml.inria.fr/pub/distrib/ocaml-4.13/ocaml-4.13.0~rc1.tar.xz";
-+    sha256 = "0vp19qwdny5z428yjvdn0yxvf3i5l23axjb83y5ccj0rpza1k0im";
-   };
- }
+  1 package built successfully:
+
+- stuntman
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/networking/stuntman/default.nix:15:3:
+```
+   |
+15 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/tools/networking/stuntman/default.nix:21:3:
+```
+   |
+21 |   checkPhase = ''
+   |   ^
+```
