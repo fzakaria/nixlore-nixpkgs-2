@@ -1,15 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/promtail: Allow write access to positions file if not in CacheDirectory
-Date: Sun, 12 Sep 2021 16:17:26 +0000
-Message-ID: <135751.merged.1631463446@nixpkgs.nixlore.dev>
+Date: Sun, 12 Sep 2021 16:18:05 +0000
+Message-ID: <135751.c917665789@nixpkgs.nixlore.dev>
 In-Reply-To: <135751@nixpkgs.nixlore.dev>
 References: <135751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135751#issuecomment-917665789
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b13843f4e08c2d707acb8b558c012f0fb1cb314.
+Thanks! In fact, I was affected by this as well, but never found the time to look into this :heart:
