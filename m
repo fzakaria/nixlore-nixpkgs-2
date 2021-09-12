@@ -1,50 +1,40 @@
 From: "Pavel Shirshov" <pshirshov@eml.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnome.mutter: apply x11 fractional scaling patch from ubuntu
-Date: Sun, 12 Sep 2021 18:26:13 +0000
-Message-ID: <137556.patch.20e43eb7bac9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnome.gnome-control-center: apply x11 fractional scaling patches from ubuntu
+Date: Sun, 12 Sep 2021 18:26:14 +0000
+Message-ID: <137556.patch.280a77f12237@nixpkgs.nixlore.dev>
 In-Reply-To: <137556@nixpkgs.nixlore.dev>
 References: <137556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137556/commits/20e43eb7bac9eefadaa4291ec285de4e3a805163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137556/commits/280a77f12237464568335ad332c12aa8d393ca78
 X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome/core/mutter/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../gnome/core/gnome-control-center/default.nix       | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-index 3336cfab730e..9a2588e789dc 100644
---- a/pkgs/desktops/gnome/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/default.nix
-@@ -1,4 +1,5 @@
- { fetchurl
-+, fetchpatch
- , substituteAll
- , runCommand
- , lib
-@@ -63,6 +64,12 @@ let self = stdenv.mkDerivation rec {
-       src = ./fix-paths.patch;
-       inherit zenity;
+diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
+index 6170f53c716b..b108990256de 100644
+--- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
+@@ -92,6 +92,17 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.gnome.org/GNOME/gnome-control-center/commit/9acaa10567c94048657c69538e5d7813f82c4224.patch";
+       sha256 = "59GeTPcG2UiVTL4VTS/TP0p0QkAQpm3VgvuAiw64wUU=";
      })
 +
-+    # https://salsa.debian.org/gnome-team/mutter/-/blob/ubuntu/master/debian/patches/x11-Add-support-for-fractional-scaling-using-Randr.patch
++    # https://salsa.debian.org/gnome-team/gnome-control-center/-/blob/ubuntu/master/debian/patches/ubuntu/display-Support-UI-scaled-logical-monitor-mode.patch
 +    (fetchpatch {
-+      url = "https://salsa.debian.org/gnome-team/mutter/-/raw/91d9bdafd5d624fe1f40f4be48663014830eee78/debian/patches/x11-Add-support-for-fractional-scaling-using-Randr.patch";
-+      sha256 = "m6PKjVxhGVuzsMBVA82UyJ6Cb1s6SMI0eRooa+F2MY8=";
++      url = "https://salsa.debian.org/gnome-team/gnome-control-center/-/raw/f185f33fb200cc963c062c7a82920a085f696978/debian/patches/ubuntu/display-Support-UI-scaled-logical-monitor-mode.patch";
++      sha256 = "XBMD0chaV6GGg3R9/rQnsBejXspomVZz/a4Bvv/AHCA=";
++    })
++    # https://salsa.debian.org/gnome-team/gnome-control-center/-/blob/ubuntu/master/debian/patches/ubuntu/display-Allow-fractional-scaling-to-be-enabled.patch
++    (fetchpatch {
++      url = "https://salsa.debian.org/gnome-team/gnome-control-center/-/raw/f185f33fb200cc963c062c7a82920a085f696978/debian/patches/ubuntu/display-Allow-fractional-scaling-to-be-enabled.patch";
++      sha256 = "Pm6PTmsL2bW9JAHD1u0oUEqD1PCIErOlcuqlwvP593I=";
 +    })
    ];
  
-   mesonFlags = [
-@@ -137,7 +144,7 @@ let self = stdenv.mkDerivation rec {
-     libdir = "${self}/lib/mutter-8";
- 
-     tests = {
--      libdirExists = runCommand "mutter-libdir-exists" {} ''
-+      libdirExists = runCommand "mutter-libdir-exists" { } ''
-         if [[ ! -d ${self.libdir} ]]; then
-           echo "passthru.libdir should contain a directory, “${self.libdir}” is not one."
-           exit 1
+   nativeBuildInputs = [
