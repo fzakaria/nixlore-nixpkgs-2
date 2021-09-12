@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Testing Purposes only] bash upgrade
-Date: Sun, 12 Sep 2021 00:49:47 +0000
-Message-ID: <136677.closed.1631407787@nixpkgs.nixlore.dev>
-In-Reply-To: <136677@nixpkgs.nixlore.dev>
-References: <136677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc: 1.39.1 -> 1.40.0
+Date: Sun, 12 Sep 2021 01:06:32 +0000
+Message-ID: <137055.c917517665@nixpkgs.nixlore.dev>
+In-Reply-To: <137055@nixpkgs.nixlore.dev>
+References: <137055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136677
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137055#issuecomment-917517665
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@orivej sorry about that, it should be fixed by https://github.com/NixOS/nixpkgs/pull/137456
