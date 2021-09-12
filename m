@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] systemd v249
-Date: Sat, 11 Sep 2021 21:08:57 +0000
-Message-ID: <131618.c917480753@nixpkgs.nixlore.dev>
+Date: Sun, 12 Sep 2021 04:58:38 +0000
+Message-ID: <131618.c917552698@nixpkgs.nixlore.dev>
 In-Reply-To: <131618@nixpkgs.nixlore.dev>
 References: <131618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#issuecomment-917480753
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#issuecomment-917552698
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just deployed v249 to my nspawn containers (basically the test env for #69414) and it fixes a weird config-activation issue I used to have with v247.
-
-Also thanks a lot @andir for your hard work here! :tada:
+For the 21.11 release, I would like to get this is sooner rather than later. It will allow for more staging-next cycles to fix any regressions which arise for corner cases
