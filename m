@@ -1,32 +1,15 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.scikit-misc: patchPhase -> postPatch
-Date: Sun, 12 Sep 2021 02:28:12 +0000
-Message-ID: <137464.patch.60553d262c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <137464@nixpkgs.nixlore.dev>
-References: <137464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gthumb: 3.11.4 -> 3.10.4
+Date: Sun, 12 Sep 2021 02:34:49 +0000
+Message-ID: <137441.c917537356@nixpkgs.nixlore.dev>
+In-Reply-To: <137441@nixpkgs.nixlore.dev>
+References: <137441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137464/commits/60553d262c5af607523564971e68ce2faf85487d
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137441#issuecomment-917537356
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/python-modules/scikit-misc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/scikit-misc/default.nix b/pkgs/development/python-modules/scikit-misc/default.nix
-index 50dc2e561a0b..2dd592145499 100644
---- a/pkgs/development/python-modules/scikit-misc/default.nix
-+++ b/pkgs/development/python-modules/scikit-misc/default.nix
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     sha256 = "1h8lxyazvq3b2c8blj131zn8wkbzjb8ynpr2a7yaanblfsbzdv92";
-   };
- 
--  patchPhase = ''
-+  postPatch = ''
-     substituteInPlace pytest.ini --replace "--cov --cov-report=xml" ""
-   '';
- 
+This is a downgrade. [Seems that `versionPolicy = "odd-unstable";` applies to this app however.](https://repology.org/project/gthumb/versions)
