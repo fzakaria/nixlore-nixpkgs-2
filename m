@@ -1,67 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] python3Packages.flask-appbuilder: 3.3.0 -> 3.3.2
-Date: Sun, 12 Sep 2021 03:35:26 +0000
-Message-ID: <137428.c917543822@nixpkgs.nixlore.dev>
-In-Reply-To: <137428@nixpkgs.nixlore.dev>
-References: <137428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flannel: 0.13.0 -> 0.14.0
+Date: Sun, 12 Sep 2021 03:43:46 +0000
+Message-ID: <137466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137428#issuecomment-917543822
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137466
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137428` at 8125cc6f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/flannel-io/flannel/releases/tag/v0.14.0
 
-  1 package failed to build:
+###### Motivation for this change
 
-- apache-airflow <https://gist.github.com/96cc7ace2aa80b02e8d68ce6a5cafa71>
+###### Things done
 
-  2 packages built successfully:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python38Packages.flask-appbuilder
-- python39Packages.flask-appbuilder
-
-  1 suggestion:
-
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern 'click>=6.7, <8' doesn't match anything in file 'setup.py'
-Near pkgs/development/python-modules/flask-appbuilder/default.nix:84:0:
-```
-   |
-84 |     description = "Simple and rapid application development framework, built on top of Flask";
-   | ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 137428` at 8125cc6f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- apache-airflow <https://gist.github.com/e638448f420fbbf6556c5eeb6f40aa1d>
-
-  2 packages built successfully:
-
-- python38Packages.flask-appbuilder
-- python39Packages.flask-appbuilder
-
-  1 suggestion:
-
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern 'click>=6.7, <8' doesn't match anything in file 'setup.py'
-Near pkgs/development/python-modules/flask-appbuilder/default.nix:84:0:
-```
-   |
-84 |     description = "Simple and rapid application development framework, built on top of Flask";
-   | ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137466
+base-commit: fc4247e8278a46c981a0bf2bd99d082c57e7a1fb
