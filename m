@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-icon-theme: 20210520 -> 20210826
-Date: Sun, 12 Sep 2021 18:45:40 +0000
-Message-ID: <137550.rc706877427@nixpkgs.nixlore.dev>
-In-Reply-To: <137550.patch.7f08f7de7bb3@nixpkgs.nixlore.dev>
-References: <137550@nixpkgs.nixlore.dev> <137550.patch.7f08f7de7bb3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuk: switch to python3
+Date: Sun, 12 Sep 2021 18:46:09 +0000
+Message-ID: <137535.merged.1631472369@nixpkgs.nixlore.dev>
+In-Reply-To: <137535@nixpkgs.nixlore.dev>
+References: <137535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137550#discussion_r706877427
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137535
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/whitesur-icon-theme/default.nix b/pkgs/data/icons/whitesur-icon-theme/default.nix
-> @@ -1,30 +1,19 @@
-> [...]
->    nativeBuildInputs = [ gtk3 ];
->  
-> -  buildInputs = [
-> -    gnome-icon-theme
-> -    gnome.adwaita-icon-theme
-> -    hicolor-icon-theme
-> -  ];
-> +  propagatedBuildInputs = [ hicolor-icon-theme ];
-
-curious, why does this need to be propagated?
+Merged into master as b170143b4c1d807263695bf405328efebc03b674.
