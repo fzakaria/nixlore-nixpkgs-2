@@ -1,36 +1,37 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib: fix ini generators
-Date: Sun, 12 Sep 2021 04:27:29 +0000
-Message-ID: <137471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.generators.toGitINI: don't traverse derivations
+Date: Sun, 12 Sep 2021 04:27:30 +0000
+Message-ID: <137471.patch.9e90a400a576@nixpkgs.nixlore.dev>
+In-Reply-To: <137471@nixpkgs.nixlore.dev>
+References: <137471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137471/commits/9e90a400a576da61e7a75d5cf1159e478a68ef04
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Consider a derivation a value to be serialized.
 
-Fix #137390
+    nix-repl> lib.generators.toGitINI { hello = { drv = pkgs.hello; }; }
+    error: evaluation aborted with the following error message: 'generators.mkValueStringDefault: attrsets not supported: <derivation /nix/store/533q15q67sl6dl0272dyi7m7w5pwkkjh-hello-2.10.drv>'
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #137390
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137471
-base-commit: fc4247e8278a46c981a0bf2bd99d082c57e7a1fb
+ lib/generators.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/generators.nix b/lib/generators.nix
+index bcb0f371a9b5..e1c7e8737d73 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -169,7 +169,7 @@ rec {
+       # converts { a.b.c = 5; } to { "a.b".c = 5; } for toINI
+       gitFlattenAttrs = let
+         recurse = path: value:
+-          if isAttrs value then
++          if isAttrs value && !lib.isDerivation value then
+             lib.mapAttrsToList (name: value: recurse ([ name ] ++ path) value) value
+           else if length path > 1 then {
+             ${concatStringsSep "." (lib.reverseList (tail path))}.${head path} = value;
