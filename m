@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.8.5 -> 0.9.0
-Date: Sun, 12 Sep 2021 21:14:49 +0000
-Message-ID: <137569.merged.1631481289@nixpkgs.nixlore.dev>
-In-Reply-To: <137569@nixpkgs.nixlore.dev>
-References: <137569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] X11 fractional scaling patch for gnome-control-center and mutter #137549
+Date: Sun, 12 Sep 2021 21:18:10 +0000
+Message-ID: <137556.c917712155@nixpkgs.nixlore.dev>
+In-Reply-To: <137556@nixpkgs.nixlore.dev>
+References: <137556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137569
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137556#issuecomment-917712155
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db88608d8c811a93b74c99cfa1224952afc78200.
+Please read our contributing.md https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
