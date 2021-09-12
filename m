@@ -1,38 +1,39 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "Zenithal (at bravo)" <hongren.zheng@tuna.tsinghua.edu.cn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] proxychains-ng: init at 4.15
-Date: Sun, 12 Sep 2021 15:37:10 +0000
-Message-ID: <137541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add zenithal
+Date: Sun, 12 Sep 2021 15:37:11 +0000
+Message-ID: <137541.patch.e10f7e4cc1f4@nixpkgs.nixlore.dev>
+In-Reply-To: <137541@nixpkgs.nixlore.dev>
+References: <137541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137541/commits/e10f7e4cc1f4678b28687cf1390a2dad55adb143
 X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add proxychains-ng which is more maintained than proxychains.
-
-Ref to #67688, which is stale.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137541
-base-commit: 715d551a109893d76c5b0042fbd050ce6829bed7
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c2ff4cec169f..9ed6f0e6f9a1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12464,6 +12464,16 @@
+       fingerprint = "61AE D40F 368B 6F26 9DAE  3892 6861 6B2D 8AC4 DCC5";
+     }];
+   };
++  zenithal = {
++    name = "zenithal";
++    email = "i@zenithal.me";
++    github = "ZenithalHourlyRate";
++    githubId = 19512674;
++    keys = [{
++      longkeyid = "rsa4096/0x87E17EEF9B18B6C9";
++      fingerprint = "1127 F188 280A E312 3619  3329 87E1 7EEF 9B18 B6C9";
++    }];
++  };
+   zeri = {
+     name = "zeri";
+     email = "68825133+zeri42@users.noreply.github.com";
