@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonraker: unstable-2021-07-18 -> unstable-2021-09-04
-Date: Sun, 12 Sep 2021 14:38:54 +0000
-Message-ID: <137488.merged.1631457534@nixpkgs.nixlore.dev>
-In-Reply-To: <137488@nixpkgs.nixlore.dev>
-References: <137488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.34 -> 0.3.35
+Date: Sun, 12 Sep 2021 14:38:56 +0000
+Message-ID: <137533.c917649094@nixpkgs.nixlore.dev>
+In-Reply-To: <137533@nixpkgs.nixlore.dev>
+References: <137533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137488
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137533#issuecomment-917649094
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67b452eb6f74809e2f11bb475daf17d54c90dd53.
+> Bluetooth codecs are now compiled into sperate plugins which are dynamically loaded. This makes it possible to change the plugin implementation or ship plugins separately without having to recompile the bluetooth module.
+
+Can someone verify that it uses a correct directory (since the package has multiple outputs).
