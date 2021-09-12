@@ -1,45 +1,43 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.azure-mgmt-batchai: add missing dep when being overriden
-Date: Sun, 12 Sep 2021 01:47:39 +0000
-Message-ID: <137461.patch.1026d35c80cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.azure-mgmt-sqlvirtualmachine: add missing dep when being overriden
+Date: Sun, 12 Sep 2021 01:47:40 +0000
+Message-ID: <137461.patch.b875f255eef3@nixpkgs.nixlore.dev>
 In-Reply-To: <137461@nixpkgs.nixlore.dev>
 References: <137461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137461/commits/1026d35c80ccfef366ee0fa38d223a7569a58560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137461/commits/b875f255eef35959bda378a3e43317e79dd2b33f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-batchai/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../azure-mgmt-sqlvirtualmachine/default.nix              | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-batchai/default.nix b/pkgs/development/python-modules/azure-mgmt-batchai/default.nix
-index 6f7aedacfae2..0c005c3ea3c2 100644
---- a/pkgs/development/python-modules/azure-mgmt-batchai/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-batchai/default.nix
-@@ -2,10 +2,9 @@
- , buildPythonPackage
- , fetchPypi
+diff --git a/pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix b/pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix
+index a34ebae2b812..76f0d7a2b39c 100644
+--- a/pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix
+@@ -1,5 +1,6 @@
+ { lib, buildPythonPackage, fetchPypi, isPy27
  , azure-common
 +, azure-mgmt-core
- , azure-mgmt-nspkg
+ , msrest
  , msrestazure
--, python
--, isPy3k
  }:
+@@ -15,7 +16,12 @@ buildPythonPackage rec {
+     extension = "zip";
+   };
  
- buildPythonPackage rec {
-@@ -21,8 +20,9 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     msrestazure
-     azure-common
+-  propagatedBuildInputs = [ azure-common msrest msrestazure ];
++  propagatedBuildInputs = [
++    azure-common
 +    azure-mgmt-core
-     azure-mgmt-nspkg
--  ];
-+ ];
++    msrest
++    msrestazure
++  ];
  
-   pythonNamespaces = [ "azure.mgmt" ];
- 
+   # no tests included
+   doCheck = false;
