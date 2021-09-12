@@ -1,23 +1,33 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fractional scaling patches should be applied to gnome-control-center
-Date: Sun, 12 Sep 2021 16:45:28 +0000
-Message-ID: <137549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.16 -> 6.17
+Date: Sun, 12 Sep 2021 16:49:12 +0000
+Message-ID: <137511.c917670449@nixpkgs.nixlore.dev>
+In-Reply-To: <137511@nixpkgs.nixlore.dev>
+References: <137511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137549
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137511#issuecomment-917670449
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently Gnome on Nix doesn't support fractional scaling under X11, which makes life utterly inconvenient.
+Result of `nixpkgs-review pr 137511` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Just two simple patches can fix that:
+  7 packages failed to build:
 
-- https://salsa.debian.org/gnome-team/gnome-control-center/-/raw/ubuntu/master/debian/patches/ubuntu/display-Support-UI-scaled-logical-monitor-mode.patch
-- https://salsa.debian.org/gnome-team/gnome-control-center/-/raw/ubuntu/master/debian/patches/ubuntu/display-Allow-fractional-scaling-to-be-enabled.patch
+- lutris
+- lutris-free
+- lutris-unwrapped
+- pipelight
+- wineWowPackages.staging
+- yabridge
+- yabridgectl
 
-It would be good to have them at least as an option.
+  5 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137549
+- grapejuice
+- wine-staging
+- winePackages.staging
+- winePackages.unstable
+- wineWowPackages.unstable
