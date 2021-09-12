@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitlbee-plugins: use runCommandLocal instead of mkDerivation
-Date: Sun, 12 Sep 2021 09:09:39 +0000
-Message-ID: <134899.c917596905@nixpkgs.nixlore.dev>
-In-Reply-To: <134899@nixpkgs.nixlore.dev>
-References: <134899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul-template: 0.26.0 -> 0.27.0
+Date: Sun, 12 Sep 2021 15:07:35 +0000
+Message-ID: <135005.merged.1631459255@nixpkgs.nixlore.dev>
+In-Reply-To: <135005@nixpkgs.nixlore.dev>
+References: <135005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134899#issuecomment-917596905
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135005
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version I was using before does and still does after a rollback. This is on a pentium with 450MB of RAM so doing more builds to test is not really an option for me unfortunately : s
+Merged into master as a3bf844c4781244c989c3367192c8b62eff50431.
