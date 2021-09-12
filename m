@@ -1,37 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kexec-tools: pull upstream fix for -fno-common compiler
-Date: Sun, 12 Sep 2021 08:10:17 +0000
-Message-ID: <137498.patch.66a68c3a63aa@nixpkgs.nixlore.dev>
-In-Reply-To: <137498@nixpkgs.nixlore.dev>
-References: <137498@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F13.ocaml:_4.13.0-?= =?utf-8?q?=CE=B21_=E2=86=92_4.13.0-rc1?=
+Date: Sun, 12 Sep 2021 08:14:24 +0000
+Message-ID: <137499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137498/commits/66a68c3a63aa74be59340350e0d135702660f78c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137499
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build failure against upstream gcc (defaults -fno-common)
----
- pkgs/os-specific/linux/kexec-tools/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kexec-tools/default.nix b/pkgs/os-specific/linux/kexec-tools/default.nix
-index 21d803e2b721..6e6eecd49319 100644
---- a/pkgs/os-specific/linux/kexec-tools/default.nix
-+++ b/pkgs/os-specific/linux/kexec-tools/default.nix
-@@ -29,6 +29,13 @@ stdenv.mkDerivation rec {
-       url = "https://src.fedoraproject.org/rpms/kexec-tools/raw/cb1e5463b5298b064e9b6c86ad6fe3505fec9298/f/kexec-tools-2.0.20-fix-broken-multiboot2-buliding-for-i386.patch";
-       sha256 = "1kzmcsbhwfdgxlc5s88ir0n494phww1j16yk0z42x09qlkxxkg0l";
-     })
-+
-+    (fetchpatch {
-+      # upstream build fix against -fno-common compilers like >=gcc-10
-+      name = "fno-common.patch";
-+      url = "https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/patch/?id=cc087b11462af9f971a2c090d07e8d780a867b50";
-+      sha256 = "043hcsy6m14h64p6b9w25c7a3y0f487322dj81l6mbm6sws6s9lv";
-+    })
-   ];
- 
-   meta = with lib; {
+https://inbox.ocaml.org/caml-list/623764070.13369101.1631279120562.JavaMail.zimbra@inria.fr/T/#u
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137499
+base-commit: 92e25e5adad07a1163540bba038c1f31d7cc9532
