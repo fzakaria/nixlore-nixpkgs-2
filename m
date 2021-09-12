@@ -1,89 +1,48 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostscript: add passthru.tests.test-corpus-render
-Date: Sun, 12 Sep 2021 16:40:54 +0000
-Message-ID: <137548.patch.bf76456a6572@nixpkgs.nixlore.dev>
-In-Reply-To: <137548@nixpkgs.nixlore.dev>
-References: <137548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.16 -> 6.17
+Date: Sun, 12 Sep 2021 16:43:31 +0000
+Message-ID: <137511.c917669640@nixpkgs.nixlore.dev>
+In-Reply-To: <137511@nixpkgs.nixlore.dev>
+References: <137511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137548/commits/bf76456a65728feb7fec48a734f35c3c09d20522
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137511#issuecomment-917669640
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this simply attempts rendering every ps/eps/pdf file in the ghostscript
-test corpus
+Hmm, I'm in the middle of running `nixpkgs-review` and two of the staging builds failed for me:
+```
+> nix log /nix/store/8gs0m94q3j332f9kmcxfllsxy8dlb7l9-wine-wow-6.17-staging.drv
+rm -f dlls/adsiid/libadsiid.a && ar rc dlls/adsiid/libadsiid.a dlls/adsiid/adsiid.o && ranlib dlls/adsiid/libadsiid.a
+tools/winegcc/winegcc -o dlls/ntdll/ntdll.so --wine-objdir . -m64 -fPIC -fasynchronous-unwind-tables -munix -shared \
+  -nodefaultlibs dlls/ntdll/unix/cdrom.o dlls/ntdll/unix/debug.o dlls/ntdll/unix/env.o \
+  dlls/ntdll/unix/esync.o dlls/ntdll/unix/file.o dlls/ntdll/unix/loader.o \
+  dlls/ntdll/unix/loadorder.o dlls/ntdll/unix/process.o dlls/ntdll/unix/registry.o \
+  dlls/ntdll/unix/security.o dlls/ntdll/unix/serial.o dlls/ntdll/unix/server.o \
+  dlls/ntdll/unix/signal_arm.o dlls/ntdll/unix/signal_arm64.o dlls/ntdll/unix/signal_i386.o \
+  dlls/ntdll/unix/signal_x86_64.o dlls/ntdll/unix/socket.o dlls/ntdll/unix/sync.o \
+  dlls/ntdll/unix/system.o dlls/ntdll/unix/tape.o dlls/ntdll/unix/thread.o dlls/ntdll/unix/virtual.o \
+  dlls/ntdll/unix/version.o libs/port/libwine_port.a dlls/winecrt0/libwinecrt0.a \
+  -Wl,--subsystem,unixlib -lrt -lpthread -ldl
+winegcc: ./tools/winebuild/winebuild failed
+make: *** [Makefile:156494: dlls/ntdll/ntdll.so] Error 2
+```
 
-(cherry picked from commit 57692f6d3e48766a7c50fa00f6157ece953595ca)
----
- pkgs/misc/ghostscript/default.nix            |  4 ++-
- pkgs/misc/ghostscript/test-corpus-render.nix | 38 ++++++++++++++++++++
- 2 files changed, 41 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/misc/ghostscript/test-corpus-render.nix
-
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 760ec2bc0534..512b0cf9edef 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -1,6 +1,6 @@
- { config, stdenv, lib, fetchurl, pkg-config, zlib, expat, openssl, autoconf
- , libjpeg, libpng, libtiff, freetype, fontconfig, libpaper, jbig2dec
--, libiconv, ijs, lcms2, fetchpatch
-+, libiconv, ijs, lcms2, fetchpatch, callPackage
- , cupsSupport ? config.ghostscript.cups or (!stdenv.isDarwin), cups ? null
- , x11Support ? cupsSupport, xlibsWrapper ? null # with CUPS, X11 only adds very little
- }:
-@@ -119,6 +119,8 @@ stdenv.mkDerivation rec {
-     runHook postInstallCheck
-   '';
- 
-+  passthru.tests.test-corpus-render = callPackage ./test-corpus-render.nix {};
-+
-   meta = {
-     homepage = "https://www.ghostscript.com/";
-     description = "PostScript interpreter (mainline version)";
-diff --git a/pkgs/misc/ghostscript/test-corpus-render.nix b/pkgs/misc/ghostscript/test-corpus-render.nix
-new file mode 100644
-index 000000000000..544392090ff7
---- /dev/null
-+++ b/pkgs/misc/ghostscript/test-corpus-render.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, stdenv
-+, fetchgit
-+, ghostscript
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "ghostscript-test-corpus-render";
-+  version = "unstable-2020-02-19";
-+
-+  src = fetchgit {
-+    url = "git://git.ghostscript.com/tests.git";
-+    rev = "efdd224340d9a407ed3ec22afa1cb127c8fee73c";
-+    sha256 = "1v1iqz897zzrwa8ng22zcf3y61ab5798jdwidgv10w1r9mjrl7ax";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    find . -iregex '.*\.\(ps\|eps\|pdf\)' | while read f; do
-+      echo "Rendering $f"
-+      ${ghostscript}/bin/gs \
-+        -dNOPAUSE \
-+        -dBATCH \
-+        -sDEVICE=bitcmyk \
-+        -sOutputFile=/dev/null \
-+        -r600 \
-+        -dBufferSpace=100000 \
-+        $f
-+    done
-+  '';
-+
-+  installPhase = ''
-+    touch $out
-+  '';
-+}
+```
+> nix log /nix/store/vyxnm364ds5mgbgjz6ds4xzzqzd0z300-wine-6.17-staging.drv
+rm -f dlls/adsiid/libadsiid.a && ar rc dlls/adsiid/libadsiid.a dlls/adsiid/adsiid.o && ranlib dlls/adsiid/libadsiid.a
+tools/winegcc/winegcc -o dlls/ntdll/ntdll.so --wine-objdir . -fno-PIC -Wl,-z,notext -fasynchronous-unwind-tables \
+  -munix -shared -nodefaultlibs dlls/ntdll/unix/cdrom.o dlls/ntdll/unix/debug.o \
+  dlls/ntdll/unix/env.o dlls/ntdll/unix/esync.o dlls/ntdll/unix/file.o dlls/ntdll/unix/loader.o \
+  dlls/ntdll/unix/loadorder.o dlls/ntdll/unix/process.o dlls/ntdll/unix/registry.o \
+  dlls/ntdll/unix/security.o dlls/ntdll/unix/serial.o dlls/ntdll/unix/server.o \
+  dlls/ntdll/unix/signal_arm.o dlls/ntdll/unix/signal_arm64.o dlls/ntdll/unix/signal_i386.o \
+  dlls/ntdll/unix/signal_x86_64.o dlls/ntdll/unix/socket.o dlls/ntdll/unix/sync.o \
+  dlls/ntdll/unix/system.o dlls/ntdll/unix/tape.o dlls/ntdll/unix/thread.o dlls/ntdll/unix/virtual.o \
+  dlls/ntdll/unix/version.o libs/port/libwine_port.a dlls/winecrt0/libwinecrt0.a \
+  -Wl,--subsystem,unixlib -lrt -lpthread -ldl
+winegcc: ./tools/winebuild/winebuild failed
+make: *** [Makefile:97699: dlls/ntdll/ntdll.so] Error 2
+```
