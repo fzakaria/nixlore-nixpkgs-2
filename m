@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] steam: fix steamwebhelper
-Date: Sun, 12 Sep 2021 19:11:08 +0000
-Message-ID: <137475.r752188609@nixpkgs.nixlore.dev>
-In-Reply-To: <137475@nixpkgs.nixlore.dev>
-References: <137475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.34 -> 0.3.35
+Date: Sun, 12 Sep 2021 19:11:31 +0000
+Message-ID: <137533.r752188629@nixpkgs.nixlore.dev>
+In-Reply-To: <137533@nixpkgs.nixlore.dev>
+References: <137533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137475#pullrequestreview-752188609
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137533#pullrequestreview-752188629
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>
