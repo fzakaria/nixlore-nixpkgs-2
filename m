@@ -1,27 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Various lua changes/cleanup
-Date: Sat, 11 Sep 2021 23:23:20 +0000
-Message-ID: <136615.rc706703591@nixpkgs.nixlore.dev>
-In-Reply-To: <136615.rc706700564@nixpkgs.nixlore.dev>
-References: <136615@nixpkgs.nixlore.dev> <136615.rc706700564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astromenace: add meta.mainProgram
+Date: Sun, 12 Sep 2021 00:35:49 +0000
+Message-ID: <136975.merged.1631406949@nixpkgs.nixlore.dev>
+In-Reply-To: <136975@nixpkgs.nixlore.dev>
+References: <136975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136615#discussion_r706703591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136975
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-> @@ -62,6 +62,15 @@ stdenv.mkDerivation rec {
-> [...]
-> +    {
-> +      echo -e '
-> +        #undef  LUA_PATH_DEFAULT
-> +        #define LUA_PATH_DEFAULT "./share/lua/${luaversion}/?.lua;./?.lua;./?/init.lua"
-> +        #undef  LUA_CPATH_DEFAULT
-> +        #define LUA_CPATH_DEFAULT "./lib/lua/${luaversion}/?.so;./?.so;./lib/lua/${luaversion}/loadall.so"
-> +      '
-> +    } >> src/luaconf.h
-
-as I had already tested your suggestion doesn't work, gonna revert.
+Merged into master as f6cc04fd6576b2c9d1f4cc4d31a2fd0e66a7f99f.
