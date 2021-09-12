@@ -1,34 +1,42 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcp: pull upstream fix for -fno-common compiler
-Date: Sun, 12 Sep 2021 07:50:43 +0000
-Message-ID: <137496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcp: pull upstream fix for -fno-common compiler
+Date: Sun, 12 Sep 2021 07:50:44 +0000
+Message-ID: <137496.patch.284309c11c06@nixpkgs.nixlore.dev>
+In-Reply-To: <137496@nixpkgs.nixlore.dev>
+References: <137496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137496/commits/284309c11c06615754a0b97d560ee1a995ec4940
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes build failure against upstream gcc (defaults -fno-common)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137496
-base-commit: e3649f84b74747ae24cf80f58d63230f58889962
+ pkgs/tools/networking/dhcp/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
+index 2a722d17c01f..7df04ac0c895 100644
+--- a/pkgs/tools/networking/dhcp/default.nix
++++ b/pkgs/tools/networking/dhcp/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, perl, file, nettools, iputils, iproute2, makeWrapper
++{ stdenv, fetchurl, fetchpatch, perl, file, nettools, iputils, iproute2, makeWrapper
+ , coreutils, gnused, openldap ? null
+ , buildPackages, lib
+ }:
+@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
+       # patch, the hostname doesn't get set properly if the old
+       # hostname (i.e. before reboot) is equal to the new hostname.
+       ./set-hostname.patch
++
++      (fetchpatch {
++        # upstream build fix against -fno-common compilers like >=gcc-10
++        url = "https://gitlab.isc.org/isc-projects/dhcp/-/commit/6c7e61578b1b449272dbb40dd8b98d03dad8a57a.patch";
++        sha256 = "1g37ix0yf9zza8ri8bg438ygcjviniblfyb20y4gzc8lysy28m8b";
++      })
+     ];
+ 
+   nativeBuildInputs = [ perl makeWrapper ];
