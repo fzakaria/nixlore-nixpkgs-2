@@ -1,25 +1,15 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify fails during start
-Date: Sun, 12 Sep 2021 19:42:27 +0000
-Message-ID: <137349.c917698030@nixpkgs.nixlore.dev>
-In-Reply-To: <137349@nixpkgs.nixlore.dev>
-References: <137349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] telfhash: unstable-2021-01-29 -> 0.9.8
+Date: Sun, 12 Sep 2021 19:53:16 +0000
+Message-ID: <137305.merged.1631476396@nixpkgs.nixlore.dev>
+In-Reply-To: <137305@nixpkgs.nixlore.dev>
+References: <137305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137349#issuecomment-917698030
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137305
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But would you mind checking if the issue persists with #136374? :)
-
-I get the following (the same error as before):
-
-```
-/nix/store/n11r3qvrwrj570rwgf4x5b4d6pdd651w-spotify-1.1.67.586.gbb5ef64e/bin/.spotify-wrapped: /nix/store/mwkin7s6cnc52c6ik9b16xkngpkzq5fn-curl-7.76.1/lib/libcurl-gnutls.so.4: no version information available (required by /nix/store/n11r3qvrwrj570rwgf4x5b4d6pdd651w-spotify-1.1.67.586.gbb5ef64e/bin/.spotify-wrapped)
-/nix/store/xyj57c3mpvl0hhdsf1im490axwmcig3i-spotify-unwrapped-1.1.67.586.gbb5ef64e/share/spotify/.spotify-wrapped: /nix/store/mwkin7s6cnc52c6ik9b16xkngpkzq5fn-curl-7.76.1/lib/libcurl-gnutls.so.4: no version information available (required by /nix/store/xyj57c3mpvl0hhdsf1im490axwmcig3i-spotify-unwrapped-1.1.67.586.gbb5ef64e/share/spotify/.spotify-wrapped)
-/nix/store/xyj57c3mpvl0hhdsf1im490axwmcig3i-spotify-unwrapped-1.1.67.586.gbb5ef64e/share/spotify/.spotify-wrapped: /nix/store/mwkin7s6cnc52c6ik9b16xkngpkzq5fn-curl-7.76.1/lib/libcurl-gnutls.so.4: no version information available (required by /nix/store/xyj57c3mpvl0hhdsf1im490axwmcig3i-spotify-unwrapped-1.1.67.586.gbb5ef64e/share/spotify/.spotify-wrapped)
-[0912/214138.257444:FATAL:gpu_data_manager_impl_private.cc(415)] GPU process isn't usable. Goodbye.
-zsh: trace trap (core dumped)  result/bin/spotify
-```
+Merged into master as d5540fa18f9bc7e914e9b48d462c5cddfc7fb013.
