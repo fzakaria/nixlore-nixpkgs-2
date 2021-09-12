@@ -1,15 +1,24 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.inputstreamhelper: 0.5.5+matrix.1 -> 0.5.8+matrix.1
-Date: Sun, 12 Sep 2021 06:14:56 +0000
-Message-ID: <137472.merged.1631427296@nixpkgs.nixlore.dev>
-In-Reply-To: <137472@nixpkgs.nixlore.dev>
-References: <137472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spot: 0.1.14 -> 0.2.0
+Date: Sun, 12 Sep 2021 06:16:19 +0000
+Message-ID: <137435.c917565463@nixpkgs.nixlore.dev>
+In-Reply-To: <137435@nixpkgs.nixlore.dev>
+References: <137435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137472
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137435#issuecomment-917565463
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 211c1157ad0307ccc17905c9f1990a6162faf35f.
+```
+error[E0658]: use of unstable library feature 'map_into_keys_values'
+   --> src/app/state/selection_state.rs:102:45
+    |
+102 |         std::mem::take(self).selected_songs.into_values().collect()
+    |                                             ^^^^^^^^^^^
+    |
+    = note: see issue #75294 <https://github.com/rust-lang/rust/issues/75294> for more information
+```
+I'll see if that unstable library feature can be allowlisted.
