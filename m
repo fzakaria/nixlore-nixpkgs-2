@@ -1,35 +1,54 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] azure-cli: 2.26.1 -> 2.28.0
-Date: Sun, 12 Sep 2021 01:47:36 +0000
-Message-ID: <137461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.azure-mgmt-iothubprovisioningservices: 0.2.0 -> 1.0.0
+Date: Sun, 12 Sep 2021 01:47:37 +0000
+Message-ID: <137461.patch.f42e2cb82b1d@nixpkgs.nixlore.dev>
+In-Reply-To: <137461@nixpkgs.nixlore.dev>
+References: <137461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137461/commits/f42e2cb82b1d40d5eea7d5a7c83922da7c8de840
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another bump
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137461
-base-commit: f17dca16239f8a80610d710d78b1a11a2b08386b
+ .../azure-mgmt-iothubprovisioningservices/default.nix      | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-mgmt-iothubprovisioningservices/default.nix b/pkgs/development/python-modules/azure-mgmt-iothubprovisioningservices/default.nix
+index 3401ed898c8f..aab6f96edc24 100644
+--- a/pkgs/development/python-modules/azure-mgmt-iothubprovisioningservices/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-iothubprovisioningservices/default.nix
+@@ -2,27 +2,28 @@
+ , buildPythonPackage
+ , fetchPypi
+ , python
+-, isPy3k
+ , msrest
+ , msrestazure
+ , azure-common
++, azure-mgmt-core
+ , azure-mgmt-nspkg
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-iothubprovisioningservices";
+-  version = "0.2.0";
++  version = "1.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "8c37acfd1c33aba845f2e0302ef7266cad31cba503cc990a48684659acb7b91d";
++    sha256 = "sha256-5YcbA0iLWubfxEHNvaQMs5wABjXuV8UTBTeSs8FYJqk=";
+   };
+ 
+   propagatedBuildInputs = [
+     msrest
+     msrestazure
+     azure-common
++    azure-mgmt-core
+     azure-mgmt-nspkg
+   ];
+ 
