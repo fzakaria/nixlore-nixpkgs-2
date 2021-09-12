@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
-Date: Sun, 12 Sep 2021 14:02:20 +0000
-Message-ID: <136039.c917642354@nixpkgs.nixlore.dev>
-In-Reply-To: <136039@nixpkgs.nixlore.dev>
-References: <136039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xoscope: 2.0 -> 2.3
+Date: Sun, 12 Sep 2021 14:15:41 +0000
+Message-ID: <135906.merged.1631456141@nixpkgs.nixlore.dev>
+In-Reply-To: <135906@nixpkgs.nixlore.dev>
+References: <135906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#issuecomment-917642354
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135906
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Merged into master as 83eef43893ab202fa20170110627b2a2d335a509.
