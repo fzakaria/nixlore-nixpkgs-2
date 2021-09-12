@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] azure-cli: 2.26.1 -> 2.28.0
-Date: Sun, 12 Sep 2021 22:36:21 +0000
-Message-ID: <137461.c917723078@nixpkgs.nixlore.dev>
-In-Reply-To: <137461@nixpkgs.nixlore.dev>
-References: <137461@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ccache:_4.4_=E2=86=92_4.4.1?=
+Date: Sun, 12 Sep 2021 22:52:21 +0000
+Message-ID: <137387.c917725240@nixpkgs.nixlore.dev>
+In-Reply-To: <137387@nixpkgs.nixlore.dev>
+References: <137387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137461#issuecomment-917723078
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137387#issuecomment-917725240
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+It looks like the trim_dir test has failed on hydra for x86_64-linux since before this PR, seems like it's flaky. It fails consistently on my machine even with enableParallelChecking = false, maybe we should just disable it.
