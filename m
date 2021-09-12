@@ -1,20 +1,22 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.einops: init at 0.3.2
-Date: Sun, 12 Sep 2021 12:15:15 +0000
-Message-ID: <137517.c917624901@nixpkgs.nixlore.dev>
-In-Reply-To: <137517@nixpkgs.nixlore.dev>
-References: <137517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-fzf-tab: Support darwin platform
+Date: Sun, 12 Sep 2021 12:15:38 +0000
+Message-ID: <137514.rc706828726@nixpkgs.nixlore.dev>
+In-Reply-To: <137514.patch.65dfaa0e6d4b@nixpkgs.nixlore.dev>
+References: <137514@nixpkgs.nixlore.dev> <137514.patch.65dfaa0e6d4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137517#issuecomment-917624901
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137514#discussion_r706828726
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137517` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
+> @@ -15,6 +15,8 @@ in stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ ncurses ];
+>  
+> +  patches = lib.optionals stdenv.isDarwin [ ./darwin.patch ];
 
-  2 packages built:
-
-- python38Packages.einops
-- python39Packages.einops
+Is this only required on darwin?
