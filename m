@@ -1,16 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Vim remove share/runtime/NAME prefix from the installed folder
-Date: Sun, 12 Sep 2021 21:01:54 +0000
-Message-ID: <136429.c917709633@nixpkgs.nixlore.dev>
-In-Reply-To: <136429@nixpkgs.nixlore.dev>
-References: <136429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod: 5.13.13 -> 5.14.3
+Date: Sun, 12 Sep 2021 21:05:40 +0000
+Message-ID: <136503.merged.1631480740@nixpkgs.nixlore.dev>
+In-Reply-To: <136503@nixpkgs.nixlore.dev>
+References: <136503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136429#issuecomment-917709633
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136503
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i think it broke it for me, setting `programs.neovim.configure.packages.all.start` ended up with no plugins inside `vim-plugin-dir` 
-![image](https://user-images.githubusercontent.com/40620903/133002654-e64ad610-31ae-4e9c-aab8-209bc019bd4a.png)
+Merged into master as 1cc2130093634afc13731b98d3276c0522b6d758.
