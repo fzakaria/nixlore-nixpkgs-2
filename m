@@ -1,15 +1,15 @@
-From: "jdreaver" <jdreaver@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
-Date: Sun, 12 Sep 2021 14:59:31 +0000
-Message-ID: <136039.c917652653@nixpkgs.nixlore.dev>
-In-Reply-To: <136039@nixpkgs.nixlore.dev>
-References: <136039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-loves-dafny: init at 2018-09-25
+Date: Sun, 12 Sep 2021 15:25:17 +0000
+Message-ID: <135641.merged.1631460317@nixpkgs.nixlore.dev>
+In-Reply-To: <135641@nixpkgs.nixlore.dev>
+References: <135641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#issuecomment-917652653
-X-GitHub-Login: jdreaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135641
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @SuperSandro2000! This is ready for another look when you have time.
+Merged into master as df28fb7f00cf5d1e562bfa5e19b522ee73c28a5d.
