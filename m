@@ -1,101 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages: rename passthru test for openstack team
-Date: Sun, 12 Sep 2021 20:10:41 +0000
-Message-ID: <137566.patch.01bd54a0aa3f@nixpkgs.nixlore.dev>
-In-Reply-To: <137566@nixpkgs.nixlore.dev>
-References: <137566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libnbd: 1.9.3 -> 1.9.5
+Date: Sun, 12 Sep 2021 20:10:59 +0000
+Message-ID: <137567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137566/commits/01bd54a0aa3f4f6ca23efbe0a9592fe578eefe16
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137567
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/debtcollector/default.nix    | 2 +-
- pkgs/development/python-modules/os-service-types/default.nix | 2 +-
- pkgs/development/python-modules/oslo-config/default.nix      | 2 +-
- pkgs/development/python-modules/oslotest/default.nix         | 2 +-
- pkgs/development/python-modules/pbr/default.nix              | 2 +-
- pkgs/development/python-modules/stestr/default.nix           | 2 +-
- 6 files changed, 6 insertions(+), 6 deletions(-)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/python-modules/debtcollector/default.nix b/pkgs/development/python-modules/debtcollector/default.nix
-index 75555569e235..df3d78394605 100644
---- a/pkgs/development/python-modules/debtcollector/default.nix
-+++ b/pkgs/development/python-modules/debtcollector/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   passthru.tests = {
--    pytest = callPackage ./tests.nix { };
-+    tests = callPackage ./tests.nix { };
-   };
- 
-   pythonImportsCheck = [ "debtcollector" ];
-diff --git a/pkgs/development/python-modules/os-service-types/default.nix b/pkgs/development/python-modules/os-service-types/default.nix
-index 990af2ce6b9d..147685fb2b91 100644
---- a/pkgs/development/python-modules/os-service-types/default.nix
-+++ b/pkgs/development/python-modules/os-service-types/default.nix
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   passthru.tests = {
--    pytest = callPackage ./tests.nix { };
-+    tests = callPackage ./tests.nix { };
-   };
- 
-   pythonImportsCheck = [ "os_service_types" ];
-diff --git a/pkgs/development/python-modules/oslo-config/default.nix b/pkgs/development/python-modules/oslo-config/default.nix
-index fface886eb94..125481d1e026 100644
---- a/pkgs/development/python-modules/oslo-config/default.nix
-+++ b/pkgs/development/python-modules/oslo-config/default.nix
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   passthru.tests = {
--    pytest = callPackage ./tests.nix {};
-+    tests = callPackage ./tests.nix {};
-   };
- 
-   pythonImportsCheck = [ "oslo_config" ];
-diff --git a/pkgs/development/python-modules/oslotest/default.nix b/pkgs/development/python-modules/oslotest/default.nix
-index 66e06c8b3e72..aa646a08ee90 100644
---- a/pkgs/development/python-modules/oslotest/default.nix
-+++ b/pkgs/development/python-modules/oslotest/default.nix
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   passthru.tests = {
--    pytest = callPackage ./tests.nix {};
-+    tests = callPackage ./tests.nix {};
-   };
- 
-   pythonImportsCheck = [ "oslotest" ];
-diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
-index 9c46e638fc44..77e8d5c210a2 100644
---- a/pkgs/development/python-modules/pbr/default.nix
-+++ b/pkgs/development/python-modules/pbr/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   passthru.tests = {
--    pytest = callPackage ./tests.nix { };
-+    tests = callPackage ./tests.nix { };
-   };
- 
-   pythonImportsCheck = [ "pbr" ];
-diff --git a/pkgs/development/python-modules/stestr/default.nix b/pkgs/development/python-modules/stestr/default.nix
-index 88259dc718e1..1e5f965a8026 100644
---- a/pkgs/development/python-modules/stestr/default.nix
-+++ b/pkgs/development/python-modules/stestr/default.nix
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   passthru.tests = {
--    pytest = callPackage ./tests.nix { };
-+    tests = callPackage ./tests.nix { };
-   };
- 
-   pythonImportsCheck = [ "stestr" ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137567
+base-commit: d5540fa18f9bc7e914e9b48d462c5cddfc7fb013
