@@ -1,42 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhcp: pull upstream fix for -fno-common compiler
-Date: Sun, 12 Sep 2021 07:50:44 +0000
-Message-ID: <137496.patch.284309c11c06@nixpkgs.nixlore.dev>
-In-Reply-To: <137496@nixpkgs.nixlore.dev>
-References: <137496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mizani: init at 0.7.3
+Date: Sun, 12 Sep 2021 07:54:04 +0000
+Message-ID: <137458.rc706784685@nixpkgs.nixlore.dev>
+In-Reply-To: <137458.patch.0bf323812d46@nixpkgs.nixlore.dev>
+References: <137458@nixpkgs.nixlore.dev> <137458.patch.0bf323812d46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137496/commits/284309c11c06615754a0b97d560ee1a995ec4940
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137458#discussion_r706784685
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build failure against upstream gcc (defaults -fno-common)
----
- pkgs/tools/networking/dhcp/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  checkInputs = [ pytest-cov pytestCheckHook ];
+> +
+> +  meta = with lib; {
+> +    description = "Scales for Python";
+> +    homepage    = "https://github.com/has2k1/mizani";
+> +    license     = licenses.bsd3;
+> +    maintainers = with maintainers; [ samuela ];
 
-diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
-index 2a722d17c01f..7df04ac0c895 100644
---- a/pkgs/tools/networking/dhcp/default.nix
-+++ b/pkgs/tools/networking/dhcp/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, perl, file, nettools, iputils, iproute2, makeWrapper
-+{ stdenv, fetchurl, fetchpatch, perl, file, nettools, iputils, iproute2, makeWrapper
- , coreutils, gnused, openldap ? null
- , buildPackages, lib
- }:
-@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
-       # patch, the hostname doesn't get set properly if the old
-       # hostname (i.e. before reboot) is equal to the new hostname.
-       ./set-hostname.patch
-+
-+      (fetchpatch {
-+        # upstream build fix against -fno-common compilers like >=gcc-10
-+        url = "https://gitlab.isc.org/isc-projects/dhcp/-/commit/6c7e61578b1b449272dbb40dd8b98d03dad8a57a.patch";
-+        sha256 = "1g37ix0yf9zza8ri8bg438ygcjviniblfyb20y4gzc8lysy28m8b";
-+      })
-     ];
- 
-   nativeBuildInputs = [ perl makeWrapper ];
+I suggest to follow the settings of `nixpkgs-fmt` for the formatting. The chance is high that with the first update/change by an other contributor this layout will be updated.
