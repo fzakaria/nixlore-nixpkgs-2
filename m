@@ -1,26 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update the documentation for how staging-next works
-Date: Sun, 12 Sep 2021 08:33:49 +0000
-Message-ID: <137501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libomxil-bellagio: fix build failures against -fno-common compiler
+Date: Sun, 12 Sep 2021 08:40:37 +0000
+Message-ID: <137502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137501
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137502
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The documentation for the staging-next branch [currently says](https://github.com/NixOS/nixpkgs/blob/92e25e5adad07a1163540bba038c1f31d7cc9532/doc/contributing/submitting-changes.chapter.md#staging-next-branch-submitting-changes-staging-next-branch)
+On vanilla gcc-10 (and gcc-9 -fno-common) build fails as:
 
-> #### 19.7.3. Staging-next branch
->
-> The staging-next branch is for stabilizing mass-rebuilds submitted to the staging branch prior to merging them into master. Mass-rebuilds must go via the staging branch. It must only see non-breaking commits that are fixing issues blocking it from being merged into the master branch.
->
-> If the branch is already in a broken state, please refrain from adding extra new breakages. Stabilize it for a few days and then merge into master. 
+```
+../libtool --tag=CC   --mode=link gcc ... -o libomxil-bellagio.la ...
+ld: .libs/libomxil_bellagio_la-omx_reference_resource_manager.o:(.bss+0x18):
+  multiple definition of `globalIndex';
+    .libs/libomxil_bellagio_la-st_static_component_loader.o:(.bss+0x358):
+      first defined here
+```
 
-The "must only see non-breaking commits that are fixing issues blocking it from being merged into the master branch" is not at all how staging-next actually works today.  Mesa updates always go to staging-next, and so do small updates that depend on other things in staging-next that haven't reached master yet, e.g. #137430.
+Upstream gcc-10 changed the default from -fcommon to fno-common:
+    https://gcc.gnu.org/PR85678.
 
-I don't mind if this is the way staging-next works now, but I do mind that the documentation doesn't reflect this use, because it means that people who have read and are trying to follow the rules in the manual are using a different, more restrictive set of rules from everybody else.
+The error also happens if CFLAGS=-fno-common passed explicitly.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/137501
+GitHub: https://github.com/NixOS/nixpkgs/pull/137502
+base-commit: 088018e25e5b1f107c3dca8da06fbcbee1df6c71
