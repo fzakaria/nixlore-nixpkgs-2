@@ -1,30 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.16 -> 6.17
-Date: Sun, 12 Sep 2021 19:10:42 +0000
-Message-ID: <137511.c917693209@nixpkgs.nixlore.dev>
-In-Reply-To: <137511@nixpkgs.nixlore.dev>
-References: <137511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] steam: fix steamwebhelper
+Date: Sun, 12 Sep 2021 19:11:08 +0000
+Message-ID: <137475.r752188609@nixpkgs.nixlore.dev>
+In-Reply-To: <137475@nixpkgs.nixlore.dev>
+References: <137475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137511#issuecomment-917693209
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137475#pullrequestreview-752188609
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137511` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  12 packages built:
-
-- grapejuice
-- lutris
-- lutris-free
-- lutris-unwrapped
-- pipelight
-- wine-staging
-- winePackages.staging
-- winePackages.unstable
-- wineWowPackages.staging
-- wineWowPackages.unstable
-- yabridge
-- yabridgectl
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
