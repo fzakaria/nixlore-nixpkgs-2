@@ -1,15 +1,15 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc should be patched to look for /etc/protocols in /nix/store
-Date: Fri, 10 Sep 2021 22:47:47 +0000
-Message-ID: <124401.c917256328@nixpkgs.nixlore.dev>
-In-Reply-To: <124401@nixpkgs.nixlore.dev>
-References: <124401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libredirect: Fix redirects not working for subprocesses
+Date: Sun, 12 Sep 2021 15:16:08 +0000
+Message-ID: <124157.c917655509@nixpkgs.nixlore.dev>
+In-Reply-To: <124157@nixpkgs.nixlore.dev>
+References: <124157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124401#issuecomment-917256328
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124157#issuecomment-917655509
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's runtime configuration data, oughtn't we include it in the sandbox?
+This broke libredirect on darwin.
