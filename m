@@ -1,61 +1,44 @@
-From: "Akshat Agarwal" <humancalico@disroot.org>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hubble: init at 0.8.2
-Date: Sun, 12 Sep 2021 13:31:37 +0000
-Message-ID: <137528.patch.688b9b65cb95@nixpkgs.nixlore.dev>
-In-Reply-To: <137528@nixpkgs.nixlore.dev>
-References: <137528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notejot: 3.1.2 -> 3.1.5
+Date: Sun, 12 Sep 2021 13:41:11 +0000
+Message-ID: <137529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137528/commits/688b9b65cb95a7d0bd65d09acfbe249f95a8a024
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137529
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/hubble/default.nix     | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/hubble/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/hubble/default.nix b/pkgs/applications/networking/cluster/hubble/default.nix
-new file mode 100644
-index 000000000000..ebb0abfcbd28
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/hubble/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "hubble";
-+  version = "0.8.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "cilium";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1n1930hlaflx7kzqbz7vvnxw9hrps84kqibaf2ixnjp998kqkl6d";
-+  };
-+
-+  vendorSha256 = null;
-+
-+  meta = with lib; {
-+    description = "Network, Service & Security Observability for Kubernetes using eBPF";
-+    license = licenses.asl20;
-+    homepage = "https://github.com/cilium/hubble/";
-+    maintainers = with maintainers; [ humancalico ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c637e5d75caf..ecc1ad2a8149 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16236,6 +16236,8 @@ with pkgs;
- 
-   http-parser = callPackage ../development/libraries/http-parser { };
- 
-+  hubble = callPackage ../applications/networking/cluster/hubble { };
-+
-   hunspell = callPackage ../development/libraries/hunspell { };
- 
-   hunspellDicts = recurseIntoAttrs (callPackages ../development/libraries/hunspell/dictionaries.nix {});
+*Version in 'About Notejot' didn't update by design, see https://github.com/lainsce/notejot/issues/236 and https://github.com/lainsce/notejot/issues/282.*
+
+https://github.com/lainsce/notejot/releases
+
+3.1.3: Many UI fixes.
+3.1.4: Fix a critical bug that would break Notejot (https://github.com/lainsce/notejot/pull/285).
+3.1.5: Small UI fixes following the libadwaita changes.
+
+https://github.com/lainsce/notejot/compare/3.1.2...3.1.5
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137529
+base-commit: 5da2746c8da3717cd5792d9804da16103af1a169
