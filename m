@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yad: 9.0 -> 10.1
-Date: Sat, 11 Sep 2021 12:09:49 +0000
-Message-ID: <133911.merged.1631362189@nixpkgs.nixlore.dev>
-In-Reply-To: <133911@nixpkgs.nixlore.dev>
-References: <133911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/v2ray: add an option for specifying v2ray package used in the systemd service
+Date: Sun, 12 Sep 2021 14:01:42 +0000
+Message-ID: <133700.rc706842869@nixpkgs.nixlore.dev>
+In-Reply-To: <133700.patch.e4dd32f67e57@nixpkgs.nixlore.dev>
+References: <133700@nixpkgs.nixlore.dev> <133700.patch.e4dd32f67e57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133700#discussion_r706842869
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 797d66f4e65ce3da493c40be0fb0e560eff30b48.
+> diff --git a/nixos/modules/services/networking/v2ray.nix b/nixos/modules/services/networking/v2ray.nix
+> @@ -16,6 +16,14 @@ with lib;
+>          '';
+>        };
+>  
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.v2ray;
+
+Please also set `defaultText`.
