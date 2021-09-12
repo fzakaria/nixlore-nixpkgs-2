@@ -1,22 +1,21 @@
 From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] r-modules: R bioc updater revised
-Date: Sun, 12 Sep 2021 03:49:31 +0000
-Message-ID: <127790.rc706740667@nixpkgs.nixlore.dev>
-In-Reply-To: <127790.rc699067271@nixpkgs.nixlore.dev>
-References: <127790@nixpkgs.nixlore.dev> <127790.rc699067271@nixpkgs.nixlore.dev>
+Date: Sun, 12 Sep 2021 03:54:14 +0000
+Message-ID: <127790.c917545581@nixpkgs.nixlore.dev>
+In-Reply-To: <127790@nixpkgs.nixlore.dev>
+References: <127790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#discussion_r706740667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#issuecomment-917545581
 X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/generate-r-packages.R b/pkgs/development/r-modules/generate-r-packages.R
-> @@ -72,8 +79,8 @@ pkgs <- as.data.table(available.packages(mirrorUrl, filters=c("R_version", "OS_t
->  pkgs <- pkgs[order(Package)]
-> 
->  write(paste("updating", mirrorType, "packages"), stderr())
-> -pkgs$sha256 <- parApply(cl, pkgs, 1, function(p) nixPrefetch(p[1], p[2]))
+I tested some of the changes that @jbedo flagged, and found that they were not helping. I think I added them at a time when I was trying to update the package set over a flakey internet connection. When a package couldn't be downloaded, R didn't crash, it just returned an SHA of NULL. 
 
-Reverted, only seemed to matter when internet connectivity failed during package generation, but then other issues occured, where SHA fields came out empty.
+I have removed the changes, because they were not an attempt to make the package update script robust to poor internet, they were just hacks to get it to "pass" while still failing.
+
+For the same reasons, I have reverted all the language documentation changes.
+
+I believe this is ready to merge. As a bonus from testing, I have a bumped package set ready to put into a PR.
