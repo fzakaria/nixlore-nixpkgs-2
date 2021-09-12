@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imagemagick: 7.1.0-5 -> 7.1.0-6
-Date: Sun, 12 Sep 2021 20:27:21 +0000
-Message-ID: <136990.c917704689@nixpkgs.nixlore.dev>
-In-Reply-To: <136990@nixpkgs.nixlore.dev>
-References: <136990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.10.0 -> 3.11.0
+Date: Sun, 12 Sep 2021 21:11:43 +0000
+Message-ID: <137008.c917711220@nixpkgs.nixlore.dev>
+In-Reply-To: <137008@nixpkgs.nixlore.dev>
+References: <137008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136990#issuecomment-917704689
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137008#issuecomment-917711220
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #137571 for `staging-21.05`.
+Superseded by https://github.com/NixOS/nixpkgs/pull/137171
