@@ -1,61 +1,32 @@
-From: "Serval" <servalcat@pm.me>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray: 4.41.1 -> 4.42.1
-Date: Sun, 12 Sep 2021 14:08:04 +0000
-Message-ID: <137531.patch.1cee7f6cf436@nixpkgs.nixlore.dev>
-In-Reply-To: <137531@nixpkgs.nixlore.dev>
-References: <137531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svtplay-dl: 4.2 -> 4.3
+Date: Sun, 12 Sep 2021 14:09:10 +0000
+Message-ID: <137532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137531/commits/1cee7f6cf43612e1ee72d41201366c48275b5b8c
-X-GitHub-Login: servalcatty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137532
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/v2ray/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/v2ray/default.nix b/pkgs/tools/networking/v2ray/default.nix
-index 33fbd5bc92f5..719e1d9b44f3 100644
---- a/pkgs/tools/networking/v2ray/default.nix
-+++ b/pkgs/tools/networking/v2ray/default.nix
-@@ -3,22 +3,22 @@
- }:
- 
- let
--  version = "4.41.1";
-+  version = "4.42.1";
- 
-   src = fetchFromGitHub {
-     owner = "v2fly";
-     repo = "v2ray-core";
-     rev = "v${version}";
--    sha256 = "14zqvmf7xa4knmc57ck1ns0i0va0223qdp64qmm3q2w82dh9mnb8";
-+    sha256 = "19xkbkzv9bgj68kmvrxsdqzx40vlyvzl8nn2n19hwwmkrazqgf04";
-   };
- 
--  vendorSha256 = "sha256-K8gFF9TbhVgNOySz7nhPFIdSNWNYKUyFD0LIk6acnkc=";
-+  vendorSha256 = "sha256-N1DYV0zSzCepkRMbcQUHqjITvmGahYKNn1uhL+csMSc=";
- 
-   assets = {
-     # MIT licensed
-     "geoip.dat" = let
--      geoipRev = "202107290023";
--      geoipSha256 = "14xgy0bsamj2k4knfs1r453yp27wq8qmjqifq63zbp4lb9v8xnjy";
-+      geoipRev = "202109102251";
-+      geoipSha256 = "0qh8yf0m6sna3z5i2plbgw61q08qcfcx0l1z5bmwxijagf1yb7fa";
-     in fetchurl {
-       url = "https://github.com/v2fly/geoip/releases/download/${geoipRev}/geoip.dat";
-       sha256 = geoipSha256;
-@@ -26,8 +26,8 @@ let
- 
-     # MIT licensed
-     "geosite.dat" = let
--      geositeRev = "20210727125446";
--      geositeSha256 = "14z1419dkbippm12z6gvwh3q1wd6x1p4sk6zp2i4qa408i1gc81c";
-+      geositeRev = "20210910080130";
-+      geositeSha256 = "0d6bzrs5mhca59j1w73kqw10jqkwic9ywm3jvszpd077qwh64dwn";
-     in fetchurl {
-       url = "https://github.com/v2fly/domain-list-community/releases/download/${geositeRev}/dlc.dat";
-       sha256 = geositeSha256;
+Bump svtplay-dl
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137532
+base-commit: ed5565525c65df938556dce0b377c164d41dca74
