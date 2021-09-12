@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] qt514.qt3d: fix upstream URL
-Date: Sun, 12 Sep 2021 12:48:58 +0000
-Message-ID: <137522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt514.qt3d: fix upstream URL
+Date: Sun, 12 Sep 2021 12:48:59 +0000
+Message-ID: <137378.c917630012@nixpkgs.nixlore.dev>
+In-Reply-To: <137378@nixpkgs.nixlore.dev>
+References: <137378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137378#issuecomment-917630012
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #137378.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/137522
-base-commit: f9aaed371372896a656f8bbd583cc2c74cb5bae1
+Successfully created backport PR #137522 for `release-21.05`.
