@@ -1,15 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gthumb: 3.11.4 -> 3.10.4
-Date: Sun, 12 Sep 2021 02:34:49 +0000
-Message-ID: <137441.c917537356@nixpkgs.nixlore.dev>
-In-Reply-To: <137441@nixpkgs.nixlore.dev>
-References: <137441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feedbackd: add device themes
+Date: Sun, 12 Sep 2021 02:46:45 +0000
+Message-ID: <137465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137441#issuecomment-917537356
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137465
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a downgrade. [Seems that `versionPolicy = "odd-unstable";` applies to this app however.](https://repology.org/project/gthumb/versions)
+###### Motivation for this change
+Fix https://github.com/NixOS/mobile-nixos/issues/414 by including feedbackd-device-themes.
+
+This PR depends on https://github.com/NixOS/nixpkgs/pull/158566.
+
+This is running on my Pinephone, and I have haptic feedback on squeekboard!
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137465
+base-commit: 72dd18cc55f5097d3a0ae808125dc74155891e72
