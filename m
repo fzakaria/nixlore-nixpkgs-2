@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikitimage: 0.18.1 -> 0.18.3
-Date: Sun, 12 Sep 2021 02:08:19 +0000
-Message-ID: <137038.rc706729265@nixpkgs.nixlore.dev>
-In-Reply-To: <137038.patch.7f7525794ae9@nixpkgs.nixlore.dev>
-References: <137038@nixpkgs.nixlore.dev> <137038.patch.7f7525794ae9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] Electron updates
+Date: Sun, 12 Sep 2021 08:13:04 +0000
+Message-ID: <136676.merged.1631434384@nixpkgs.nixlore.dev>
+In-Reply-To: <136676@nixpkgs.nixlore.dev>
+References: <136676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137038#discussion_r706729265
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136676
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
-> @@ -41,14 +48,51 @@ buildPythonPackage rec {
-> [...]
-> +  # (3) Therefore, tests should be run on the installed package in nix store.
->  
-> -  # No tests in archive
-> -  doCheck = false;
-> +  # See e.g. https://discourse.nixos.org/t/cant-import-cythonized-modules-at-checkphase/14207 on why the following is needed.
-> +  preCheck = ''
-> +    rm -r skimage
-> +  '';
-
-I just packaged another cython package, and didn't need this in the end. [Commit here](https://github.com/samuela/nixpkgs/commit/8fda9a49a7b0bf6159d2bb46c64022cffe59dce0). Have you tried removing this now that pytest is being pointed towards `installedPackageRoot`?
+Merged into release-21.05 as a414ce004447bb7b85fe3b843083a441f00cabe1.
