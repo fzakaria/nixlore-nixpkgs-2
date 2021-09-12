@@ -1,19 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csvs-to-sqlite: linking `click` version `7` explicitly to pass build
-Date: Sun, 12 Sep 2021 00:00:32 +0000
-Message-ID: <137442.c917506003@nixpkgs.nixlore.dev>
-In-Reply-To: <137442@nixpkgs.nixlore.dev>
-References: <137442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.generators: fix toGitINI when passed a drv
+Date: Sun, 12 Sep 2021 00:08:56 +0000
+Message-ID: <137451.r752038193@nixpkgs.nixlore.dev>
+In-Reply-To: <137451@nixpkgs.nixlore.dev>
+References: <137451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137442#issuecomment-917506003
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137451#pullrequestreview-752038193
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could only use this approach if csvs-to-sqlite would be no python package.
+Approved.
 
-Yes, there's no reason for this to be in `pythonPackages`.
+lgtm
 
-However, `watson` isn't doing this well at all. I'm making a PR to improve it.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
