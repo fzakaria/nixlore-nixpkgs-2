@@ -1,34 +1,52 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fractional scaling patches should be applied to gnome-control-center
-Date: Sun, 12 Sep 2021 18:28:04 +0000
-Message-ID: <137549.c917686309@nixpkgs.nixlore.dev>
-In-Reply-To: <137549@nixpkgs.nixlore.dev>
-References: <137549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkgmap-splitter: 598 -> 642
+Date: Sun, 12 Sep 2021 18:28:40 +0000
+Message-ID: <137486.c917686393@nixpkgs.nixlore.dev>
+In-Reply-To: <137486@nixpkgs.nixlore.dev>
+References: <137486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137549#issuecomment-917686309
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137486#issuecomment-917686393
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, seems like just these two patches are not enough. This code falls to the end while it should stop on `xrandr` branch.
+Result of `nixpkgs-review pr 137486` at 13911f0c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```diff
-+get_fractional_scaling_key (CcDisplayConfig *self)
-+{
-+  const char *renderer = cc_display_config_get_renderer (self);
-+
-+  if (!renderer)
-+    g_return_val_if_reached (MUTTER_FEATURE_FRACTIONAL_SCALING_WAYLAND);
-+
-+  if (g_str_equal (renderer, "xrandr"))
-+    return MUTTER_FEATURE_FRACTIONAL_SCALING_X11;
-+
-+  if (g_str_equal (renderer, "native") || g_str_equal (renderer, "kms"))
-+    return MUTTER_FEATURE_FRACTIONAL_SCALING_WAYLAND;
-+
-+  g_return_val_if_reached (NULL);
-+}
-+
+  1 package built successfully:
+
+- mkgmap-splitter
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/applications/misc/mkgmap/splitter/default.nix:57:3:
+```
+   |
+57 |   checkPhase = "ant run.tests && ant run.func-tests";
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/misc/mkgmap/splitter/default.nix:53:3:
+```
+   |
+53 |   buildPhase = "ant";
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/mkgmap/splitter/default.nix:59:3:
+```
+   |
+59 |   installPhase = ''
+   |   ^
 ```
