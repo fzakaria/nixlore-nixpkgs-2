@@ -1,17 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "jdreaver" <jdreaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ccache:_4.4_=E2=86=92_4.4.1?=
-Date: Sun, 12 Sep 2021 23:06:42 +0000
-Message-ID: <137387.c917727513@nixpkgs.nixlore.dev>
-In-Reply-To: <137387@nixpkgs.nixlore.dev>
-References: <137387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] radian: init at 0.5.11 and provide radianWrapper
+Date: Sun, 12 Sep 2021 23:08:23 +0000
+Message-ID: <137555.c917727845@nixpkgs.nixlore.dev>
+In-Reply-To: <137555@nixpkgs.nixlore.dev>
+References: <137555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137387#issuecomment-917727513
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137555#issuecomment-917727845
+X-GitHub-Login: jdreaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm that's really weird, that test has never failed on my machine. I just tried rebuilding it with `--check` and it's still producing `/nix/store/s2c18blkq3znvcxqlqyqj5njz9ahmaj5-ccache-4.4.1` without any problems.
-
-Maybe there's some kind of race condition? I'm good with disabling it though.
+Hey @SuperSandro2000, I addressed your comments, but I couldn't get the tests passing in these packages unfortunately. I changed the `doCheck` comments explaining what went wrong in each package, and I at least got the tests to the point where they could run by providing the correct `checkInputs`. The tests for these packages are quite impure, and require a terminal and a working R setup in the test environment. I suspect it would be quite a bit of work to get them running.
