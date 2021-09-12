@@ -1,34 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openems: fix eval
-Date: Sun, 12 Sep 2021 12:46:29 +0000
-Message-ID: <137521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openems: fix eval
+Date: Sun, 12 Sep 2021 12:46:30 +0000
+Message-ID: <137521.patch.e4a49641ae4e@nixpkgs.nixlore.dev>
+In-Reply-To: <137521@nixpkgs.nixlore.dev>
+References: <137521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137521/commits/e4a49641ae4e0a06062c973891ed54fddf3b9e04
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137521
-base-commit: 1998259887fa54f881d5ccdd69355f3828b67c4a
+ pkgs/applications/science/electronics/openems/default.nix | 7 ++-----
+ pkgs/top-level/all-packages.nix                           | 4 +++-
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/openems/default.nix b/pkgs/applications/science/electronics/openems/default.nix
+index 64afe3222c2d..e7b947450acc 100644
+--- a/pkgs/applications/science/electronics/openems/default.nix
++++ b/pkgs/applications/science/electronics/openems/default.nix
+@@ -15,13 +15,10 @@
+ , withQcsxcad ? true
+ , withMPI ? false
+ , withHyp2mat ? true
+-, qcsxcad ? null
+-, hyp2mat ? null
++, qcsxcad
++, hyp2mat
+ }:
+ 
+-assert withQcsxcad -> qcsxcad != null;
+-assert withHyp2mat -> hyp2mat != null;
+-
+ stdenv.mkDerivation {
+   pname = "openems";
+   version = "unstable-2020-02-15";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d05d615a76f..cf569ede7b0b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31177,7 +31177,9 @@ with pkgs;
+ 
+   ngspice = callPackage ../applications/science/electronics/ngspice { };
+ 
+-  openems = callPackage ../applications/science/electronics/openems { };
++  openems = callPackage ../applications/science/electronics/openems {
++    qcsxcad = libsForQt5.qcsxcad;
++  };
+ 
+   openroad = libsForQt5.callPackage ../applications/science/electronics/openroad { };
+ 
