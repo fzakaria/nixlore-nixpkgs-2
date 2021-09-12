@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Jumziey" <Jumziey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shared lib error at runtime with planor R package
-Date: Tue, 07 Sep 2021 02:08:25 +0000
-Message-ID: <99281.closed.1630980505@nixpkgs.nixlore.dev>
-In-Reply-To: <99281@nixpkgs.nixlore.dev>
-References: <99281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-language-server: init at 1.8.0
+Date: Sun, 12 Sep 2021 18:12:39 +0000
+Message-ID: <99330.c917683930@nixpkgs.nixlore.dev>
+In-Reply-To: <99330@nixpkgs.nixlore.dev>
+References: <99330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99281
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#issuecomment-917683930
+X-GitHub-Login: Jumziey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I just tried out the implementation and it seems to work fine in nixos, just updated the version for 1.3.0. version. Only just fired it up yet and tried a little bit of mashing, can follow up.
