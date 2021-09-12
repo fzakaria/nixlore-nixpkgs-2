@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/promtail: Allow write access to positions file if not in CacheDirectory
-Date: Sun, 12 Sep 2021 16:22:40 +0000
-Message-ID: <135751.c917666524@nixpkgs.nixlore.dev>
-In-Reply-To: <135751@nixpkgs.nixlore.dev>
-References: <135751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualbox: fix audio driver loading
+Date: Sun, 12 Sep 2021 17:44:53 +0000
+Message-ID: <136048.c917679587@nixpkgs.nixlore.dev>
+In-Reply-To: <136048@nixpkgs.nixlore.dev>
+References: <136048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135751#issuecomment-917666524
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136048#issuecomment-917679587
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Could this to be considered for merging? this error is very annoying and we need to disable audio completely.
