@@ -1,41 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yambar: 1.6.2 -> 1.7.0
-Date: Sun, 12 Sep 2021 15:35:49 +0000
-Message-ID: <137537.c917658703@nixpkgs.nixlore.dev>
-In-Reply-To: <137537@nixpkgs.nixlore.dev>
-References: <137537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] proxychains-ng: init at 4.15
+Date: Sun, 12 Sep 2021 15:37:10 +0000
+Message-ID: <137541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137537#issuecomment-917658703
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137541
+X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137537` at 12259ba1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+Add proxychains-ng which is more maintained than proxychains.
 
-- yambar
-- yambar-wayland
+Ref to #67688, which is stale.
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 137537` at 12259ba1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 packages built successfully:
-
-- yambar
-- yambar-wayland
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `libxcb`.
-Near pkgs/applications/misc/yambar/default.nix:21:3:
-```
-   |
-21 | , libxcb
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137541
+base-commit: 715d551a109893d76c5b0042fbd050ce6829bed7
