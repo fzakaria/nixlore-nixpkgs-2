@@ -1,29 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitmproxy: 6.0.2 -> 7.0.2
-Date: Sun, 12 Sep 2021 01:14:41 +0000
-Message-ID: <137436.c917519886@nixpkgs.nixlore.dev>
-In-Reply-To: <137436@nixpkgs.nixlore.dev>
-References: <137436@nixpkgs.nixlore.dev>
+Subject: Packaging request: LinuxGSM
+Date: Sun, 12 Sep 2021 01:19:16 +0000
+Message-ID: <137459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137436#issuecomment-917519886
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137459
+X-GitHub-Login: Birdthatcantfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137436` at 8ac8c33d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+The command-line tool for quick, simple deployment and management of Linux dedicated game servers.
 
-  2 packages built successfully:
+**Metadata**
 
-- mitmproxy (python39Packages.mitmproxy)
-- python38Packages.mitmproxy
+* homepage URL:  https://linuxgsm.com/
+* source URL:  https://github.com/GameServerManagers/LinuxGSM
+* license: mit
+* platforms: linux
 
---------
-
-Result of `nixpkgs-review pr 137436` at 8ac8c33d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- mitmproxy (python39Packages.mitmproxy)
-- python38Packages.mitmproxy
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137459
