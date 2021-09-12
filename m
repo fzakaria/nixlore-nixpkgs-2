@@ -1,8 +1,8 @@
 From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nodePackages.vue-cli: 2.9.6 -> 4.5.13
-Date: Sun, 12 Sep 2021 13:08:22 +0000
-Message-ID: <127689.reopened.1631452102@nixpkgs.nixlore.dev>
+Date: Sun, 12 Sep 2021 13:09:00 +0000
+Message-ID: <127689.closed.1631452140@nixpkgs.nixlore.dev>
 In-Reply-To: <127689@nixpkgs.nixlore.dev>
 References: <127689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
