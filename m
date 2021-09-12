@@ -1,35 +1,29 @@
 From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] cutensor: 1.2.2.5 -> 1.3.1.3
-Date: Sun, 12 Sep 2021 18:02:57 +0000
-Message-ID: <137553.patch.9650d42a4c3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] cudatoolkit: make 11_4 as default 11
+Date: Sun, 12 Sep 2021 18:02:58 +0000
+Message-ID: <137553.patch.7f98fe1ebdd7@nixpkgs.nixlore.dev>
 In-Reply-To: <137553@nixpkgs.nixlore.dev>
 References: <137553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137553/commits/9650d42a4c3e12e0df3a0b8e9c0209b8ceb438f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137553/commits/7f98fe1ebdd7f551fe698ec704c648d7aec8a2a7
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/cutensor/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/compilers/cudatoolkit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/science/math/cutensor/default.nix b/pkgs/development/libraries/science/math/cutensor/default.nix
-index b8f4475ce122..17fce6fb6550 100644
---- a/pkgs/development/libraries/science/math/cutensor/default.nix
-+++ b/pkgs/development/libraries/science/math/cutensor/default.nix
-@@ -14,8 +14,12 @@ rec {
+diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
+index 1747f16f12d1..ff2678b2f095 100644
+--- a/pkgs/development/compilers/cudatoolkit/default.nix
++++ b/pkgs/development/compilers/cudatoolkit/default.nix
+@@ -72,5 +72,5 @@ rec {
+     gcc = gcc10; # can bump to 11 along with stdenv.cc
    };
  
-   cutensor_cudatoolkit_10_2 = cutensor_cudatoolkit_10_1.override {
-+    version = "1.3.1.3";
-     libPath = "lib/10.2";
-     cudatoolkit = cudatoolkit_10_2;
-+    # 1.3.1 is compatible with CUDA 11.0, 11.1, and 11.2:
-+    # ephemeral doc at https://developer.nvidia.com/cutensor/downloads
-+    sha256 = "sha256-mNlVnabB2IC3HnYY0mb06RLqQzDxN9ePGVeBy3hkBC8=";
-   };
- 
-   cutensor_cudatoolkit_10 = cutensor_cudatoolkit_10_2;
+-  cudatoolkit_11 = cudatoolkit_11_2;
++  cudatoolkit_11 = cudatoolkit_11_4;
+ }
