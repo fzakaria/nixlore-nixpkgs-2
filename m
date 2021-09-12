@@ -1,19 +1,27 @@
-From: "InternetUnexplorer" <InternetUnexplorer@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia driver build failure on 5.14.1
-Date: Sun, 12 Sep 2021 18:48:34 +0000
-Message-ID: <137507.c917689452@nixpkgs.nixlore.dev>
-In-Reply-To: <137507@nixpkgs.nixlore.dev>
-References: <137507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mizani: init at 0.7.3
+Date: Sun, 12 Sep 2021 18:51:55 +0000
+Message-ID: <137458.rc706878162@nixpkgs.nixlore.dev>
+In-Reply-To: <137458.rc706784685@nixpkgs.nixlore.dev>
+References: <137458@nixpkgs.nixlore.dev> <137458.rc706784685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137507#issuecomment-917689452
-X-GitHub-Login: InternetUnexplorer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137458#discussion_r706878162
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is usually the case when a new kernel release happens (for example, see https://github.com/NixOS/nixpkgs/issues/130130). You can either use an older kernel for a bit until it's fixed, e.g.
-```
-boot.kernelPackages = pkgs.linuxPackages_5_13;
-```
-…or you could try patching it. There seems to be a patch for 5.14 [here](https://github.com/Frogging-Family/nvidia-all/blob/master/patches/kernel-5.14.patch) if you're interested.
+> diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  checkInputs = [ pytest-cov pytestCheckHook ];
+> +
+> +  meta = with lib; {
+> +    description = "Scales for Python";
+> +    homepage    = "https://github.com/has2k1/mizani";
+> +    license     = licenses.bsd3;
+> +    maintainers = with maintainers; [ samuela ];
+
+Done in https://github.com/NixOS/nixpkgs/pull/137458/commits/7dae4c8f28e2616823a6edd826e47128afa526f3.
