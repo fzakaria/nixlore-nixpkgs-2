@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tor: allow AF_NETLINK address family
-Date: Sun, 12 Sep 2021 16:05:15 +0000
-Message-ID: <135626.c917663676@nixpkgs.nixlore.dev>
-In-Reply-To: <135626@nixpkgs.nixlore.dev>
-References: <135626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/promtail: Allow write access to positions file if not in CacheDirectory
+Date: Sun, 12 Sep 2021 16:17:10 +0000
+Message-ID: <135751.r752175112@nixpkgs.nixlore.dev>
+In-Reply-To: <135751@nixpkgs.nixlore.dev>
+References: <135751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135626#issuecomment-917663676
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135751#pullrequestreview-752175112
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/402
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
