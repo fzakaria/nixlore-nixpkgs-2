@@ -1,407 +1,307 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/make-zfs-image: init
-Date: Mon, 13 Sep 2021 16:20:53 +0000
-Message-ID: <137665.patch.5d0154f812b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] NixOS/amazonImageZfs: init
+Date: Mon, 13 Sep 2021 16:20:54 +0000
+Message-ID: <137665.patch.a989fd188514@nixpkgs.nixlore.dev>
 In-Reply-To: <137665@nixpkgs.nixlore.dev>
 References: <137665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137665/commits/5d0154f812b3288a59ec6ce2d93a9d8f0e46b6e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137665/commits/a989fd18851485bc019cfefecb766adeb9968cdc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a private interface for internal NixOS  use. It is similar
-to `make-disk-image` except it is much more opinionated about what
-kind of disk image it'll make.
+Introduce an AWS EC2 AMI which supports aarch64 and x86_64 with a ZFS
+root.
 
-Specifically, it will always create *two* disks:
+This uses `make-zfs-image` which implies two EBS volumes are needed
+inside EC2, one for boot, one for root. It should not matter which
+is identified `xvda` and which is `xvdb`, though I have always
+uploaded `boot` as `xvda`.
 
-1. a `boot` disk formatted with FAT in a hybrid GPT mode.
-2. a `root` disk which is completely owned by a single zpool.
-
-The partitioning and FAT decisions should make the resulting images
-bootable under EFI or BIOS, with systemd-boot or grub.
-
-The root disk's zpools options are highly customizable, including
-fully customizable datasets and their options.
-
-Because the boot disk and partition are highly opinionated, it is
-expected that the `boot` disk will be mounted at `/boot`. It is
-always labeled ESP even on BIOS boot systems.
-
-In order for the datasets to be mounted properly, the `datasets`
-passed in to `make-zfs-image` are turned in to NixOS configuration
-stored at /etc/nixos/configuration.nix inside the VM.
-NOTE: The function accepts a system configuration in the `config`
-argument. The *caller* must manually configure the system
-in `config` to have each specified `dataset` be represented
-by a corresponding `fileSystems` entry.
-
-One way to test the resulting images is with qemu:
-
-```sh
-boot=$(find ./result/ -name '*.boot.*');
-root=$(find ./result/ -name '*.root.*');
-
-echo '`Ctrl-a h` to get help on the monitor';
-echo '`Ctrl-a x` to exit';
-
-qemu-kvm \
-    -nographic \
-    -cpu max \
-    -m 16G \
-    -drive file=$boot,snapshot=on,index=0,media=disk \
-    -drive file=$root,snapshot=on,index=1,media=disk \
-    -boot c \
-    -net user \
-    -net nic \
-    -msg timestamp=on
-```
-
-(cherry picked from commit 076f6e2d948259e18ddac8e562c62b5b53de9fe6)
+(cherry picked from commit bd38b059eae05871579b2dfd51cd41d058b6a1ec)
 ---
- nixos/lib/make-zfs-image.nix | 333 +++++++++++++++++++++++++++++++++++
- 1 file changed, 333 insertions(+)
- create mode 100644 nixos/lib/make-zfs-image.nix
+ .../scripts/ec2/amazon-image-zfs.nix          |  12 ++
+ .../maintainers/scripts/ec2/amazon-image.nix  | 107 +++++++++++++-----
+ nixos/modules/virtualisation/amazon-image.nix |  10 +-
+ .../modules/virtualisation/amazon-options.nix |  54 ++++++++-
+ nixos/release.nix                             |  14 +++
+ 5 files changed, 167 insertions(+), 30 deletions(-)
+ create mode 100644 nixos/maintainers/scripts/ec2/amazon-image-zfs.nix
 
-diff --git a/nixos/lib/make-zfs-image.nix b/nixos/lib/make-zfs-image.nix
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image-zfs.nix b/nixos/maintainers/scripts/ec2/amazon-image-zfs.nix
 new file mode 100644
-index 000000000000..40648ca24d4d
+index 000000000000..32dd96a7cb7e
 --- /dev/null
-+++ b/nixos/lib/make-zfs-image.nix
-@@ -0,0 +1,333 @@
-+# Note: This is a private API, internal to NixOS. Its interface is subject
-+# to change without notice.
-+#
-+# The result of this builder is two disk images:
-+#
-+#  * `boot` - a small disk formatted with FAT to be used for /boot. FAT is
-+#    chosen to support EFI.
-+#  * `root` - a larger disk with a zpool taking the entire disk.
-+#
-+# This two-disk approach is taken to satisfy ZFS's requirements for
-+# autoexpand.
-+#
-+# # Why doesn't autoexpand work with ZFS in a partition?
-+#
-+# When ZFS owns the whole disk doesn’t really use a partition: it has
-+# a marker partition at the start and a marker partition at the end of
-+# the disk.
-+#
-+# If ZFS is constrained to a partition, ZFS leaves expanding the partition
-+# up to the user. Obviously, the user may not choose to do so.
-+#
-+# Once the user expands the partition, calling zpool online -e expands the
-+# vdev to use the whole partition. It doesn’t happen automatically
-+# presumably because zed doesn’t get an event saying it’s partition grew,
-+# whereas it can and does get an event saying the whole disk it is on is
-+# now larger.
-+{ lib
-+, pkgs
-+, # The NixOS configuration to be installed onto the disk image.
-+  config
-+
-+, # size of the FAT boot disk, in megabytes.
-+  bootSize ? 1024
-+
-+, # The size of the root disk, in megabytes.
-+  rootSize ? 2048
-+
-+, # The name of the ZFS pool
-+  rootPoolName ? "tank"
-+
-+, # zpool properties
-+  rootPoolProperties ? {
-+    autoexpand = "on";
-+  }
-+, # pool-wide filesystem properties
-+  rootPoolFilesystemProperties ? {
-+    acltype = "posixacl";
-+    atime = "off";
-+    compression = "on";
-+    mountpoint = "legacy";
-+    xattr = "sa";
-+  }
-+
-+, # datasets, with per-attribute options:
-+  # mount: (optional) mount point in the VM
-+  # properties: (optional) ZFS properties on the dataset, like filesystemProperties
-+  # Notes:
-+  # 1. datasets will be created from shorter to longer names as a simple topo-sort
-+  # 2. you should define a root's dataset's mount for `/`
-+  datasets ? { }
-+
-+, # The files and directories to be placed in the target file system.
-+  # This is a list of attribute sets {source, target} where `source'
-+  # is the file system object (regular file or directory) to be
-+  # grafted in the file system at path `target'.
-+  contents ? []
-+
-+, # The initial NixOS configuration file to be copied to
-+  # /etc/nixos/configuration.nix. This configuration will be embedded
-+  # inside a configuration which includes the described ZFS fileSystems.
-+  configFile ? null
-+
-+, # Shell code executed after the VM has finished.
-+  postVM ? ""
-+
-+, name ? "nixos-disk-image"
-+
-+, # Disk image format, one of qcow2, qcow2-compressed, vdi, vpc, raw.
-+  format ? "raw"
-+
-+, # Include a copy of Nixpkgs in the disk image
-+  includeChannel ? true
-+}:
-+let
-+  formatOpt = if format == "qcow2-compressed" then "qcow2" else format;
-+
-+  compress = lib.optionalString (format == "qcow2-compressed") "-c";
-+
-+  filenameSuffix = "." + {
-+    qcow2 = "qcow2";
-+    vdi = "vdi";
-+    vpc = "vhd";
-+    raw = "img";
-+  }.${formatOpt} or formatOpt;
-+  bootFilename = "nixos.boot${filenameSuffix}";
-+  rootFilename = "nixos.root${filenameSuffix}";
-+
-+  # FIXME: merge with channel.nix / make-channel.nix.
-+  channelSources =
-+    let
-+      nixpkgs = lib.cleanSource pkgs.path;
-+    in
-+      pkgs.runCommand "nixos-${config.system.nixos.version}" {} ''
-+        mkdir -p $out
-+        cp -prd ${nixpkgs.outPath} $out/nixos
-+        chmod -R u+w $out/nixos
-+        if [ ! -e $out/nixos/nixpkgs ]; then
-+          ln -s . $out/nixos/nixpkgs
-+        fi
-+        rm -rf $out/nixos/.git
-+        echo -n ${config.system.nixos.versionSuffix} > $out/nixos/.version-suffix
-+      '';
-+
-+  closureInfo = pkgs.closureInfo {
-+    rootPaths = [ config.system.build.toplevel ]
-+    ++ (lib.optional includeChannel channelSources);
++++ b/nixos/maintainers/scripts/ec2/amazon-image-zfs.nix
+@@ -0,0 +1,12 @@
++{
++  imports = [ ./amazon-image.nix ];
++  ec2.zfs = {
++    enable = true;
++    datasets = {
++      "tank/system/root".mount = "/";
++      "tank/system/var".mount = "/var";
++      "tank/local/nix".mount = "/nix";
++      "tank/user/home".mount = "/home";
++    };
 +  };
++}
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+index 677aff4421e0..cb9fbfd86039 100644
+--- a/nixos/maintainers/scripts/ec2/amazon-image.nix
++++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
+@@ -4,6 +4,7 @@ with lib;
+ 
+ let
+   cfg = config.amazonImage;
 +
-+  modulesTree = pkgs.aggregateModules
-+    (with config.boot.kernelPackages; [ kernel zfs ]);
+ in {
+ 
+   imports = [ ../../../modules/virtualisation/amazon-image.nix ];
+@@ -53,15 +54,7 @@ in {
+     };
+   };
+ 
+-  config.system.build.amazonImage = import ../../../lib/make-disk-image.nix {
+-    inherit lib config;
+-    inherit (cfg) contents format name;
+-    pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
+-    partitionTableType = if config.ec2.efi then "efi"
+-                         else if config.ec2.hvm then "legacy+gpt"
+-                         else "none";
+-    diskSize = cfg.sizeMB;
+-    fsType = "ext4";
++  config.system.build.amazonImage = let
+     configFile = pkgs.writeText "configuration.nix"
+       ''
+         { modulesPath, ... }: {
+@@ -72,24 +65,84 @@ in {
+           ${optionalString config.ec2.efi ''
+             ec2.efi = true;
+           ''}
++          ${optionalString config.ec2.zfs.enable ''
++            ec2.zfs.enable = true;
++            networking.hostId = "${config.networking.hostId}";
++          ''}
+         }
+       '';
+-    postVM = ''
+-      extension=''${diskImage##*.}
+-      friendlyName=$out/${cfg.name}.$extension
+-      mv "$diskImage" "$friendlyName"
+-      diskImage=$friendlyName
+-
+-      mkdir -p $out/nix-support
+-      echo "file ${cfg.format} $diskImage" >> $out/nix-support/hydra-build-products
+-
+-      ${pkgs.jq}/bin/jq -n \
+-        --arg label ${lib.escapeShellArg config.system.nixos.label} \
+-        --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
+-        --arg logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$diskImage" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
+-        --arg file "$diskImage" \
+-        '$ARGS.named' \
+-        > $out/nix-support/image-info.json
+-    '';
+-  };
 +
-+  tools = lib.makeBinPath (
-+    with pkgs; [
-+      config.system.build.nixos-enter
-+      config.system.build.nixos-install
-+      dosfstools
-+      e2fsprogs
-+      gptfdisk
-+      nix
-+      parted
-+      utillinux
-+      zfs
-+    ]
-+  );
++    zfsBuilder = import ../../../lib/make-zfs-image.nix {
++      inherit lib config configFile;
++      inherit (cfg) contents format name;
++      pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
 +
-+  hasDefinedMount  = disk: ((disk.mount or null) != null);
++      includeChannel = true;
 +
-+  stringifyProperties = prefix: properties: lib.concatStringsSep " \\\n" (
-+    lib.mapAttrsToList
-+      (
-+        property: value: "${prefix} ${lib.escapeShellArg property}=${lib.escapeShellArg value}"
-+      )
-+      properties
-+  );
++      bootSize = 1000; # 1G is the minimum EBS volume
 +
-+  featuresToProperties = features:
-+    lib.listToAttrs
-+      (builtins.map (feature: {
-+        name = "feature@${feature}";
-+        value = "enabled";
-+      }) features);
++      rootSize = cfg.sizeMB;
++      rootPoolProperties = {
++        ashift = 12;
++        autoexpand = "on";
++      };
 +
-+  createDatasets =
-+    let
-+      datasetlist = lib.mapAttrsToList lib.nameValuePair datasets;
-+      sorted = lib.sort (left: right: (lib.stringLength left.name) < (lib.stringLength right.name)) datasetlist;
-+      cmd = { name, value }:
-+        let
-+          properties = stringifyProperties "-o" (value.properties or {});
-+        in
-+          "zfs create -p ${properties} ${name}";
-+    in
-+      lib.concatMapStringsSep "\n" cmd sorted;
++      datasets = config.ec2.zfs.datasets;
 +
-+  mountDatasets =
-+    let
-+      datasetlist = lib.mapAttrsToList lib.nameValuePair datasets;
-+      mounts = lib.filter ({ value, ... }: hasDefinedMount value) datasetlist;
-+      sorted = lib.sort (left: right: (lib.stringLength left.value.mount) < (lib.stringLength right.value.mount)) mounts;
-+      cmd = { name, value }:
-+        ''
-+          mkdir -p /mnt${lib.escapeShellArg value.mount}
-+          mount -t zfs ${name} /mnt${lib.escapeShellArg value.mount}
-+        '';
-+    in
-+      lib.concatMapStringsSep "\n" cmd sorted;
++      postVM = ''
++        extension=''${rootDiskImage##*.}
++        friendlyName=$out/${cfg.name}
++        rootDisk="$friendlyName.root.$extension"
++        bootDisk="$friendlyName.boot.$extension"
++        mv "$rootDiskImage" "$rootDisk"
++        mv "$bootDiskImage" "$bootDisk"
 +
-+  unmountDatasets =
-+    let
-+      datasetlist = lib.mapAttrsToList lib.nameValuePair datasets;
-+      mounts = lib.filter ({ value, ... }: hasDefinedMount value) datasetlist;
-+      sorted = lib.sort (left: right: (lib.stringLength left.value.mount) > (lib.stringLength right.value.mount)) mounts;
-+      cmd = { name, value }:
-+        ''
-+          umount /mnt${lib.escapeShellArg value.mount}
-+        '';
-+    in
-+      lib.concatMapStringsSep "\n" cmd sorted;
++        mkdir -p $out/nix-support
++        echo "file ${cfg.format} $bootDisk" >> $out/nix-support/hydra-build-products
++        echo "file ${cfg.format} $rootDisk" >> $out/nix-support/hydra-build-products
 +
++       ${pkgs.jq}/bin/jq -n \
++         --arg label ${lib.escapeShellArg config.system.nixos.label} \
++         --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
++         --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$bootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
++         --arg boot_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
++         --arg root "$rootDisk" \
++         --arg boot "$bootDisk" \
++         '$ARGS.named' \
++         > $out/nix-support/image-info.json
++      '';
++    };
 +
-+  fileSystemsCfgFile =
-+    let
-+      mountable = lib.filterAttrs (_: value: hasDefinedMount value) datasets;
-+    in
-+      pkgs.runCommand "filesystem-config.nix" {
-+        buildInputs = with pkgs; [ jq nixpkgs-fmt ];
-+        filesystems = builtins.toJSON {
-+          fileSystems = lib.mapAttrs'
-+            (
-+              dataset: attrs:
-+                {
-+                  name = attrs.mount;
-+                  value = {
-+                    fsType = "zfs";
-+                    device = "${dataset}";
-+                  };
-+                }
-+            )
-+            mountable;
++    extBuilder = import ../../../lib/make-disk-image.nix {
++      inherit lib config configFile;
++
++      inherit (cfg) contents format name;
++      pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
++
++      fsType = "ext4";
++      partitionTableType = if config.ec2.efi then "efi"
++                           else if config.ec2.hvm then "legacy+gpt"
++                           else "none";
++
++      diskSize = cfg.sizeMB;
++
++      postVM = ''
++        extension=''${diskImage##*.}
++        friendlyName=$out/${cfg.name}.$extension
++        mv "$diskImage" "$friendlyName"
++        diskImage=$friendlyName
++
++        mkdir -p $out/nix-support
++        echo "file ${cfg.format} $diskImage" >> $out/nix-support/hydra-build-products
++
++       ${pkgs.jq}/bin/jq -n \
++         --arg label ${lib.escapeShellArg config.system.nixos.label} \
++         --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
++         --arg logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$diskImage" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
++         --arg file "$diskImage" \
++         '$ARGS.named' \
++         > $out/nix-support/image-info.json
++      '';
++    };
++  in if config.ec2.zfs.enable then zfsBuilder else extBuilder;
+ }
+diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+index 26297a7d0f1f..65a3fc9c90eb 100644
+--- a/nixos/modules/virtualisation/amazon-image.nix
++++ b/nixos/modules/virtualisation/amazon-image.nix
+@@ -33,17 +33,23 @@ in
+ 
+     boot.growPartition = cfg.hvm;
+ 
+-    fileSystems."/" = {
++    fileSystems."/" = mkIf (!cfg.zfs.enable) {
+       device = "/dev/disk/by-label/nixos";
+       fsType = "ext4";
+       autoResize = true;
+     };
+ 
+-    fileSystems."/boot" = mkIf cfg.efi {
++    fileSystems."/boot" = mkIf (cfg.efi || cfg.zfs.enable) {
++      # The ZFS image uses a partition labeled ESP whether or not we're
++      # booting with EFI.
+       device = "/dev/disk/by-label/ESP";
+       fsType = "vfat";
+     };
+ 
++    services.zfs.expandOnBoot = mkIf cfg.zfs.enable "all";
++
++    boot.zfs.devNodes = mkIf cfg.zfs.enable "/dev/";
++
+     boot.extraModulePackages = [
+       config.boot.kernelPackages.ena
+     ];
+diff --git a/nixos/modules/virtualisation/amazon-options.nix b/nixos/modules/virtualisation/amazon-options.nix
+index 2e807131e938..698edcd835a6 100644
+--- a/nixos/modules/virtualisation/amazon-options.nix
++++ b/nixos/modules/virtualisation/amazon-options.nix
+@@ -1,7 +1,46 @@
+ { config, lib, pkgs, ... }:
+-{
++let
++  inherit (lib) types;
++in {
+   options = {
+     ec2 = {
++      zfs = {
++        enable = lib.mkOption {
++          default = false;
++          internal = true;
++          description = ''
++            Whether the EC2 instance uses a ZFS root.
++          '';
 +        };
-+        passAsFile = [ "filesystems" ];
-+      } ''
-+      (
-+        echo "builtins.fromJSON '''"
-+        jq . < "$filesystemsPath"
-+        echo "'''"
-+      ) > $out
 +
-+      nixpkgs-fmt $out
-+    '';
++        datasets = lib.mkOption {
++          description = ''
++            Datasets to create under the `tank` and `boot` zpools.
 +
-+  mergedConfig =
-+    if configFile == null
-+    then fileSystemsCfgFile
-+    else
-+      pkgs.runCommand "configuration.nix" {
-+        buildInputs = with pkgs; [ nixpkgs-fmt ];
-+      }
-+        ''
-+          (
-+            echo '{ imports = ['
-+            printf "(%s)\n" "$(cat ${fileSystemsCfgFile})";
-+            printf "(%s)\n" "$(cat ${configFile})";
-+            echo ']; }'
-+          ) > $out
++            **NOTE:** This option is used only at image creation time, and
++            does not attempt to declaratively create or manage datasets
++            on an existing system.
++          '';
 +
-+          nixpkgs-fmt $out
-+        '';
++          default = {};
 +
-+  image = (
-+    pkgs.vmTools.override {
-+      rootModules =
-+        [ "zfs" "9p" "9pnet_virtio" "virtio_pci" "virtio_blk" ] ++
-+          (pkgs.lib.optional (pkgs.stdenv.isi686 || pkgs.stdenv.isx86_64) "rtc_cmos");
-+      kernel = modulesTree;
-+    }
-+  ).runInLinuxVM (
-+    pkgs.runCommand name
-+      {
-+        QEMU_OPTS = "-drive file=$bootDiskImage,if=virtio,cache=unsafe,werror=report"
-+         + " -drive file=$rootDiskImage,if=virtio,cache=unsafe,werror=report";
-+        preVM = ''
-+          PATH=$PATH:${pkgs.qemu_kvm}/bin
-+          mkdir $out
-+          bootDiskImage=boot.raw
-+          qemu-img create -f raw $bootDiskImage ${toString bootSize}M
++          type = types.attrsOf (types.submodule {
++            options = {
++              mount = lib.mkOption {
++                description = "Where to mount this dataset.";
++                type = types.nullOr types.string;
++                default = null;
++              };
 +
-+          rootDiskImage=root.raw
-+          qemu-img create -f raw $rootDiskImage ${toString rootSize}M
-+        '';
++              properties = lib.mkOption {
++                description = "Properties to set on this dataset.";
++                type = types.attrsOf types.string;
++                default = {};
++              };
++            };
++          });
++        };
++      };
+       hvm = lib.mkOption {
+         default = lib.versionAtLeast config.system.stateVersion "17.03";
+         internal = true;
+@@ -18,4 +57,17 @@
+       };
+     };
+   };
 +
-+        postVM = ''
-+          ${if formatOpt == "raw" then ''
-+          mv $bootDiskImage $out/${bootFilename}
-+          mv $rootDiskImage $out/${rootFilename}
-+        '' else ''
-+          ${pkgs.qemu}/bin/qemu-img convert -f raw -O ${formatOpt} ${compress} $bootDiskImage $out/${bootFilename}
-+          ${pkgs.qemu}/bin/qemu-img convert -f raw -O ${formatOpt} ${compress} $rootDiskImage $out/${rootFilename}
-+        ''}
-+          bootDiskImage=$out/${bootFilename}
-+          rootDiskImage=$out/${rootFilename}
-+          set -x
-+          ${postVM}
-+        '';
-+      } ''
-+      export PATH=${tools}:$PATH
-+      set -x
++  config = lib.mkIf config.ec2.zfs.enable {
++    networking.hostId = lib.mkDefault "00000000";
 +
-+      cp -sv /dev/vda /dev/sda
-+      cp -sv /dev/vda /dev/xvda
++    fileSystems = let
++      mountable = lib.filterAttrs (_: value: ((value.mount or null) != null)) config.ec2.zfs.datasets;
++    in lib.mapAttrs'
++      (dataset: opts: lib.nameValuePair opts.mount {
++        device = dataset;
++        fsType = "zfs";
++      })
++      mountable;
++  };
+ }
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 37dd3ff6055f..6836fcdcfcc2 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -217,6 +217,20 @@ in rec {
+     }).config.system.build.amazonImage)
+ 
+   );
++  amazonImageZfs = forMatchingSystems [ "x86_64-linux" "aarch64-linux" ] (system:
 +
-+      parted --script /dev/vda -- \
-+        mklabel gpt \
-+        mkpart no-fs 1MiB 2MiB \
-+        set 1 bios_grub on \
-+        align-check optimal 1 \
-+        mkpart ESP fat32 2MiB -1MiB \
-+        align-check optimal 2 \
-+        print
++    with import ./.. { inherit system; };
 +
-+      sfdisk --dump /dev/vda
++    hydraJob ((import lib/eval-config.nix {
++      inherit system;
++      modules =
++        [ configuration
++          versionModule
++          ./maintainers/scripts/ec2/amazon-image-zfs.nix
++        ];
++    }).config.system.build.amazonImage)
 +
-+
-+      zpool create \
-+        ${stringifyProperties "  -o" rootPoolProperties} \
-+        ${stringifyProperties "  -O" rootPoolFilesystemProperties} \
-+        ${rootPoolName} /dev/vdb
-+      parted --script /dev/vdb -- print
-+
-+      ${createDatasets}
-+      ${mountDatasets}
-+
-+      mkdir -p /mnt/boot
-+      mkfs.vfat -n ESP /dev/vda2
-+      mount /dev/vda2 /mnt/boot
-+
-+      mount
-+
-+      # Install a configuration.nix
-+      mkdir -p /mnt/etc/nixos
-+      # `cat` so it is mutable on the fs
-+      cat ${mergedConfig} > /mnt/etc/nixos/configuration.nix
-+
-+      export NIX_STATE_DIR=$TMPDIR/state
-+      nix-store --load-db < ${closureInfo}/registration
-+
-+      nixos-install \
-+        --root /mnt \
-+        --no-root-passwd \
-+        --system ${config.system.build.toplevel} \
-+        --substituters "" \
-+        ${lib.optionalString includeChannel ''--channel ${channelSources}''}
-+
-+      df -h
-+
-+      umount /mnt/boot
-+      ${unmountDatasets}
-+
-+      zpool export ${rootPoolName}
-+    ''
 +  );
-+in
-+image
+ 
+ 
+   # Test job for https://github.com/NixOS/nixpkgs/issues/121354 to test
