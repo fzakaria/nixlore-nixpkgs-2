@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rprospero" <rprospero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gl-gsync-demo: init at 2020-12-27
-Date: Sat, 11 Sep 2021 14:00:30 +0000
-Message-ID: <107730.rc706616750@nixpkgs.nixlore.dev>
-In-Reply-To: <107730.patch.2f49e7148b21@nixpkgs.nixlore.dev>
-References: <107730@nixpkgs.nixlore.dev> <107730.patch.2f49e7148b21@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Qt 6
+Date: Mon, 13 Sep 2021 11:43:28 +0000
+Message-ID: <108008.c918109642@nixpkgs.nixlore.dev>
+In-Reply-To: <108008@nixpkgs.nixlore.dev>
+References: <108008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730#discussion_r706616750
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108008#issuecomment-918109642
+X-GitHub-Login: rprospero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gl-gsync-demo/default.nix b/pkgs/games/gl-gsync-demo/default.nix
-> @@ -0,0 +1,39 @@
-> +{ stdenv, fetchFromGitHub, libX11, freeglut, glew, libXNVCtrl, libXext, lib }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "gl-gsync-demo";
-> +
-> +  version = "2020-12-27";
-
-```suggestion
-  pname = "gl-gsync-demo";
-  version = "unstable-2020-12-27";
-```
+So I was in a situation where I needed to urgently work on a Qt6 project, so I threw together [something](https://gist.github.com/rprospero/dd8e16bad9f842409c85e63ade31c355) that allowed me to at least compile and run Qt6 code.  It's **terrible** (it downloads the pre-built Qt6 binaries and patches them, instead of actually building Qt6), but, if you're in the same situation, it might help you out until some competent comes along and does this properly.
