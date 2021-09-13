@@ -1,63 +1,128 @@
 From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] kde-frameworks: add zstd to karchive and isocodes do kcontacts
-Date: Mon, 13 Sep 2021 16:42:54 +0000
-Message-ID: <137669.patch.47480082716d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] kde-frameworks: add some more optional dependencies
+Date: Mon, 13 Sep 2021 16:42:55 +0000
+Message-ID: <137669.patch.fd7ca4255144@nixpkgs.nixlore.dev>
 In-Reply-To: <137669@nixpkgs.nixlore.dev>
 References: <137669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137669/commits/47480082716d0adc497b3413b388242b890ffd13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137669/commits/fd7ca4255144c56a2953f6efa6399703f9248836
 X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggested by @eliasp, to improve compatibility and address missing
-runtime dependency.
 ---
- pkgs/development/libraries/kde-frameworks/karchive.nix  | 4 ++--
- pkgs/development/libraries/kde-frameworks/kcontacts.nix | 5 ++++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ .../libraries/kde-frameworks/kded.nix            |  4 ++--
+ .../libraries/kde-frameworks/kio/default.nix     | 16 ++++++++++------
+ .../kde-frameworks/knewstuff/default.nix         |  4 ++--
+ .../libraries/kde-frameworks/purpose.nix         | 12 ++++++------
+ 4 files changed, 20 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/karchive.nix b/pkgs/development/libraries/kde-frameworks/karchive.nix
-index 3602cb7b0617..bd010f3f11cf 100644
---- a/pkgs/development/libraries/kde-frameworks/karchive.nix
-+++ b/pkgs/development/libraries/kde-frameworks/karchive.nix
-@@ -1,13 +1,13 @@
+diff --git a/pkgs/development/libraries/kde-frameworks/kded.nix b/pkgs/development/libraries/kde-frameworks/kded.nix
+index 936119ab7f5c..250a999f4d6c 100644
+--- a/pkgs/development/libraries/kde-frameworks/kded.nix
++++ b/pkgs/development/libraries/kde-frameworks/kded.nix
+@@ -1,7 +1,7 @@
  {
-   mkDerivation,
-   extra-cmake-modules,
--  bzip2, xz, qtbase, zlib,
-+  bzip2, xz, qtbase, zlib, zstd
+   mkDerivation, propagate, wrapGAppsHook,
+   extra-cmake-modules, kdoctools,
+-  gsettings-desktop-schemas, kconfig, kcoreaddons, kcrash, kdbusaddons, kinit,
++  gsettings-desktop-schemas, kconfig, kcoreaddons, kcrash, kdbusaddons,
+   kservice, qtbase,
+ }:
+ 
+@@ -9,7 +9,7 @@ mkDerivation {
+   name = "kded";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
+   buildInputs = [
+-    gsettings-desktop-schemas kconfig kcoreaddons kcrash kdbusaddons kinit
++    gsettings-desktop-schemas kconfig kcoreaddons kcrash kdbusaddons
+     kservice qtbase
+   ];
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kio/default.nix b/pkgs/development/libraries/kde-frameworks/kio/default.nix
+index 84957c183ff5..29263c19daaf 100644
+--- a/pkgs/development/libraries/kde-frameworks/kio/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kio/default.nix
+@@ -1,23 +1,27 @@
+ {
+-  mkDerivation, fetchpatch,
+-  util-linux, extra-cmake-modules, kdoctools, qttools,
++  stdenv, lib, mkDerivation, fetchpatch,
++  extra-cmake-modules, kdoctools, qttools,
++  acl, attr, libkrb5, util-linux ? null,
+   karchive, kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons,
+   kdbusaddons, ki18n, kiconthemes, kitemviews, kjobwidgets, knotifications,
+   kservice, ktextwidgets, kwallet, kwidgetsaddons, kwindowsystem, kxmlgui,
+-  qtbase, qtscript, qtx11extras, solid, kcrash
++  qtbase, qtscript, qtx11extras, solid, kcrash, kded
  }:
  
  mkDerivation {
-   name = "karchive";
-   nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ bzip2 xz zlib ];
-+  buildInputs = [ bzip2 xz zlib zstd ];
-   propagatedBuildInputs = [ qtbase ];
+   name = "kio";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+-    util-linux karchive kconfigwidgets kdbusaddons ki18n kiconthemes knotifications
++    karchive kconfigwidgets kdbusaddons ki18n kiconthemes knotifications
+     ktextwidgets kwallet kwidgetsaddons kwindowsystem qtscript qtx11extras
+-    kcrash
++    kcrash libkrb5
++  ] ++ lib.lists.optionals stdenv.isLinux [
++    acl attr # both are needed for ACL support
++    util-linux # provides libmount
+   ];
+   propagatedBuildInputs = [
+     kbookmarks kcompletion kconfig kcoreaddons kitemviews kjobwidgets kservice
+-    kxmlgui qtbase qttools solid
++    kxmlgui qtbase qttools solid kded
+   ];
    outputs = [ "out" "dev" ];
- }
-diff --git a/pkgs/development/libraries/kde-frameworks/kcontacts.nix b/pkgs/development/libraries/kde-frameworks/kcontacts.nix
-index 74b6652aee2a..56887b775f4a 100644
---- a/pkgs/development/libraries/kde-frameworks/kcontacts.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kcontacts.nix
-@@ -1,6 +1,6 @@
- {
-   mkDerivation, lib,
--  extra-cmake-modules,
-+  extra-cmake-modules, isocodes,
-   kcoreaddons, kconfig, kcodecs, ki18n, qtbase,
+   patches = [
+diff --git a/pkgs/development/libraries/kde-frameworks/knewstuff/default.nix b/pkgs/development/libraries/kde-frameworks/knewstuff/default.nix
+index b775fcbef8f6..6d170c0bb129 100644
+--- a/pkgs/development/libraries/kde-frameworks/knewstuff/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/knewstuff/default.nix
+@@ -3,7 +3,7 @@
+   extra-cmake-modules,
+   attica, karchive, kcompletion, kconfig, kcoreaddons, ki18n, kiconthemes,
+   kio, kitemviews, kpackage, kservice, ktextwidgets, kwidgetsaddons, kxmlgui, qtbase,
+-  qtdeclarative, kirigami2,
++  qtdeclarative, kirigami2, syndication,
  }:
  
-@@ -9,6 +9,9 @@ mkDerivation {
-   meta = {
-     license = [ lib.licenses.lgpl21 ];
-   };
-+  propagatedBuildInputs = [
-+    isocodes
-+  ];
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ kcoreaddons kconfig kcodecs ki18n qtbase ];
-   outputs = [ "out" "dev" ];
+ mkDerivation {
+@@ -12,7 +12,7 @@ mkDerivation {
+   buildInputs = [
+     karchive kcompletion kconfig kcoreaddons ki18n kiconthemes kio kitemviews
+     kpackage
+-    ktextwidgets kwidgetsaddons qtbase qtdeclarative kirigami2
++    ktextwidgets kwidgetsaddons qtbase qtdeclarative kirigami2 syndication
+   ];
+   propagatedBuildInputs = [ attica kservice kxmlgui ];
+   patches = [
+diff --git a/pkgs/development/libraries/kde-frameworks/purpose.nix b/pkgs/development/libraries/kde-frameworks/purpose.nix
+index 7e4d002e2a1e..0f376ce9ec3a 100644
+--- a/pkgs/development/libraries/kde-frameworks/purpose.nix
++++ b/pkgs/development/libraries/kde-frameworks/purpose.nix
+@@ -1,14 +1,14 @@
+ {
+-  mkDerivation, extra-cmake-modules, qtbase
+-, qtdeclarative, kconfig, kcoreaddons, ki18n, kio, kirigami2
+-, fetchpatch
++  mkDerivation, extra-cmake-modules, intltool, qtbase
++, accounts-qt, qtdeclarative, kaccounts-integration, kconfig, kcoreaddons, ki18n, kio, kirigami2
++, fetchpatch, signond
+ }:
+ 
+ mkDerivation {
+   name = "purpose";
+-  nativeBuildInputs = [ extra-cmake-modules ];
++  nativeBuildInputs = [ extra-cmake-modules intltool ];
+   buildInputs = [
+-    qtbase qtdeclarative kconfig kcoreaddons
+-    ki18n kio kirigami2
++    qtbase accounts-qt qtdeclarative kaccounts-integration kconfig kcoreaddons
++    ki18n kio kirigami2 signond
+   ];
+ }
