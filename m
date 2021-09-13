@@ -1,21 +1,59 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.3.5 -> 0.3.8
-Date: Mon, 13 Sep 2021 04:35:17 +0000
-Message-ID: <137576.r752303946@nixpkgs.nixlore.dev>
-In-Reply-To: <137576@nixpkgs.nixlore.dev>
-References: <137576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.cheatsheet-nvim: init at 2021-08-20
+Date: Mon, 13 Sep 2021 04:38:53 +0000
+Message-ID: <137607.c917835073@nixpkgs.nixlore.dev>
+In-Reply-To: <137607@nixpkgs.nixlore.dev>
+References: <137607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137576#pullrequestreview-752303946
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137607#issuecomment-917835073
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 137607` at 2965b49d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-#### The app no longer runs with this upgrade, please don't merge this.
+  11 packages built successfully:
 
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.chadtree
+- vimPlugins.cheatsheet-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.mattn-calendar-vim
+- vimPlugins.neoformat
+- vimPlugins.nord-vim
+- vimPlugins.nvim-cmp
+- vimPlugins.vim-dadbod
+- vimPlugins.vimtex
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:30:14:
 ```
-/nix/store/wplafnwam87nmyxgkgqbdz80cchwgbdw-electron-14.0.0/lib/electron/.electron-wrapped /nix/store/xhn2abg7kgch8w6rlp76dwwldnnacp4n-logseq-0.3.8/share/logseq/resources/app: symbol lookup error: /nix/store/xhn2abg7kgch8w6rlp76dwwldnnacp4n-logseq-0.3.8/share/logseq/resources/app/node_modules/better-sqlite3/build/Release/better_sqlite3.node: undefined symbol: _ZN2v816FunctionTemplate3NewEPNS_7IsolateEPFvRKNS_20FunctionCallbackInfoINS_5ValueEEEENS_5LocalIS4_EENSA_INS_9SignatureEEEiNS_19ConstructorBehaviorENS_14SideEffectTypeEPKNS_9CFunctionE
+   |
+30 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
 ```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:30:14:
+```
+   |
+30 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+--------
+
+Result of `nixpkgs-review pr 137607` at 2965b49d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- spacevim
