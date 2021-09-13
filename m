@@ -1,17 +1,27 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] element-{web,desktop}: 1.8.2 -> 1.8.4
-Date: Mon, 13 Sep 2021 16:48:18 +0000
-Message-ID: <137663.r752990328@nixpkgs.nixlore.dev>
-In-Reply-To: <137663@nixpkgs.nixlore.dev>
-References: <137663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.pbr: enable tests, adopt into openstack team
+Date: Mon, 13 Sep 2021 16:51:18 +0000
+Message-ID: <137566.rc707514282@nixpkgs.nixlore.dev>
+In-Reply-To: <137566.patch.01bd54a0aa3f@nixpkgs.nixlore.dev>
+References: <137566@nixpkgs.nixlore.dev> <137566.patch.01bd54a0aa3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137663#pullrequestreview-752990328
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137566#discussion_r707514282
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
+> @@ -11,13 +16,19 @@ buildPythonPackage rec {
+> [...]
+>    propagatedBuildInputs = [ setuptools ];
+>  
+> -  # circular dependencies with fixtures
+> +  # check in passthru.tests.pytest to escape infinite recursion with fixtures
+>    doCheck = false;
+> +
+> +  passthru.tests = {
+> +    pytest = callPackage ./tests.nix { };
 
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+This package uses `stestr` not `pytest`.
