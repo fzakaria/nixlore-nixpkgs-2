@@ -1,25 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
-Date: Mon, 13 Sep 2021 11:45:22 +0000
-Message-ID: <137601.rc707256116@nixpkgs.nixlore.dev>
-In-Reply-To: <137601.rc706970659@nixpkgs.nixlore.dev>
-References: <137601@nixpkgs.nixlore.dev> <137601.rc706970659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.RMySQL: fix package
+Date: Mon, 13 Sep 2021 11:51:37 +0000
+Message-ID: <137642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r707256116
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137642
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-> @@ -133,6 +134,10 @@ stdenv.mkDerivation ({
->        # nscd needs libgcc, and we don't want it dynamically linked
->        # because we don't want it to depend on bootstrap-tools libs.
->        echo "LDFLAGS-nscd += -static-libgcc" >> nscd/Makefile
-> +
-> +      # https://github.com/NixOS/nixpkgs/issues/124401
-> +      substituteInPlace resolv/netdb.h \
-> +            --replace /etc/protocols ${netbase}/etc/protocols
+###### Motivation for this change
 
-Is it possible to fallback to this file if `/etc/protocols` is missing? Than it's best of both worlds.
+Fix package
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137642
+base-commit: 0f279e2e0c1ba0ad5bfbd79f055b9a2a9773f080
