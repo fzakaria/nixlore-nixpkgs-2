@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iosevka-bin does not allow to install the term variant
-Date: Sat, 11 Sep 2021 19:43:09 +0000
-Message-ID: <132562.closed.1631389389@nixpkgs.nixlore.dev>
-In-Reply-To: <132562@nixpkgs.nixlore.dev>
-References: <132562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: make codegen-units configurable
+Date: Mon, 13 Sep 2021 05:56:56 +0000
+Message-ID: <132721.c917864487@nixpkgs.nixlore.dev>
+In-Reply-To: <132721@nixpkgs.nixlore.dev>
+References: <132721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132562
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132721#issuecomment-917864487
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ping?
