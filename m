@@ -1,38 +1,36 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ungoogled-chromium 92.0.4515.159 crashes with wayland flags
-Date: Mon, 13 Sep 2021 20:51:19 +0000
-Message-ID: <137688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: 0.21.1 -> 22.0
+Date: Mon, 13 Sep 2021 20:56:51 +0000
+Message-ID: <137689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137688
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137689
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-```
-~
-❯ chromium --enable-features=UseOzonePlatform --ozone-platform=wayland
-[281477:281477:0913/134642.439438:ERROR:cursor_loader.cc(115)] Failed to load a platform cursor of type kNull
+- new major update - https://lists.linuxfoundation.org/pipermail/bitcoin-core-dev/2021-September/000104.html
 
-(chromium:281477): Gtk-WARNING **: 13:46:42.481: Theme file for capitaine-cursors-white has no directories
-[281513:281513:0913/134642.514926:ERROR:gpu_init.cc(441)] Passthrough is not supported, GL is egl
-[281513:281513:0913/134642.519897:ERROR:sandbox_linux.cc(374)] InitializeSandbox() called with multiple threads in process gpu-process.
-[281477:281477:0913/134642.591404:ERROR:platform_shared_memory_region_posix.cc(47)] Descriptor access mode (0) differs from expected (2)
-zsh: trace trap (core dumped)  chromium --enable-features=UseOzonePlatform --ozone-platform=wayland
+###### Things done
 
-~
-❯ which chromium
-/etc/profiles/per-user/cole/bin/chromium
-
-~
-❯ readlink -f $(which chromium)
-/nix/store/ilhrxff0xz1dfh3jlr8hr7yvngyj4l0w-ungoogled-chromium-92.0.4515.159/bin/chromium
-```
-
-cc: @primeos
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/137688
+GitHub: https://github.com/NixOS/nixpkgs/pull/137689
+base-commit: dbd300e9ac8d4210714a0e69fac4c56526f447ab
