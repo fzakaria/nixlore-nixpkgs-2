@@ -1,87 +1,221 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.postorius: 1.3.4 -> 1.3.5
-Date: Mon, 13 Sep 2021 15:28:52 +0000
-Message-ID: <137656.c918310031@nixpkgs.nixlore.dev>
-In-Reply-To: <137656@nixpkgs.nixlore.dev>
-References: <137656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add pam_tty_audit and corresponding option in pam module
+Date: Mon, 13 Sep 2021 15:33:01 +0000
+Message-ID: <137646.c918313928@nixpkgs.nixlore.dev>
+In-Reply-To: <137646@nixpkgs.nixlore.dev>
+References: <137646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137656#issuecomment-918310031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137646#issuecomment-918313928
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137656` at 373ad63b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 137646` at c1d6bd2e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  140 packages marked as broken and skipped:
 
-- mailman-web <https://gist.github.com/b282b3113352ca06a94680a16cbce59c> (python39Packages.mailman-web)
-- python38Packages.mailman-web <https://gist.github.com/4447ad05a74cef5c348ea748e0347c48>
+- adobe-reader
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- adoptopenjdk-jre-openj9-bin-13
+- adoptopenjdk-jre-openj9-bin-14
+- adoptopenjdk-openj9-bin-13
+- adoptopenjdk-openj9-bin-14
+- airtame
+- autotrace
+- blastem
+- cassandra_2_1
+- cassandra_2_2
+- clang-sierraHack
+- clang-sierraHack-stdenv
+- clickshare-csc1
+- curaByDagoma
+- cura_stable
+- darwin.CF
+- dcraw
+- displaycal
+- dvd-slideshow
+- eagle7
+- electron_3
+- electron_4
+- electron_5
+- epsxe
+- erlang_basho_R16B02
+- eterm
+- evilvte
+- ffmpeg_2
+- ffmpeg_2_8
+- ffmpeg_3
+- ffmpeg_3_4
+- git-dit
+- gitin
+- globalplatform
+- gnash
+- gogoclient
+- googleearth-pro
+- gppcscconnectionplugin
+- gpshell
+- grass
+- green-pdfviewer
+- gtmess
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- hplipWithPlugin_3_16_11
+- hplip_3_16_11
+- impressive
+- intecture-cli
+- invoice2data
+- ipsecTools
+- jboss
+- jfbpdf
+- jfbview
+- julia
+- julia-lts
+- julia_10
+- k2pdfopt
+- keyfinder
+- libav
+- libav_0_8
+- libav_11
+- libav_12
+- libgit2_0_27
+- libgroove
+- libnats-c
+- libvirt_5_9_0
+- linuxKernel.packages.hardkernel_4_14.amdgpu-pro
+- linuxKernel.packages.hardkernel_4_14.bcc
+- linuxKernel.packages.hardkernel_4_14.bpftrace
+- linuxKernel.packages.hardkernel_4_14.openrazer
+- linuxKernel.packages.hardkernel_4_14.prl-tools
+- linuxKernel.packages.hardkernel_4_14.sysdig
+- linuxKernel.packages.hardkernel_4_14.virtualbox
+- linuxKernel.packages.hardkernel_4_14.virtualboxGuestAdditions
+- linuxKernel.packages.hardkernel_4_14.xpadneo
+- linuxKernel.packages.hardkernel_4_14.zfs
+- linuxKernel.packages.hardkernel_4_14.zfsStable
+- linuxKernel.packages.hardkernel_4_14.zfsUnstable
+- linuxPackages_hardkernel_latest.amdgpu-pro
+- linuxPackages_hardkernel_latest.bcc
+- linuxPackages_hardkernel_latest.bpftrace
+- linuxPackages_hardkernel_latest.openrazer
+- linuxPackages_hardkernel_latest.prl-tools
+- linuxPackages_hardkernel_latest.sysdig
+- linuxPackages_hardkernel_latest.virtualbox
+- linuxPackages_hardkernel_latest.virtualboxGuestAdditions
+- linuxPackages_hardkernel_latest.xpadneo
+- linuxPackages_hardkernel_latest.zfs
+- linuxPackages_hardkernel_latest.zfsStable
+- linuxPackages_hardkernel_latest.zfsUnstable
+- loxodo
+- metamorphose2
+- mfcl8690cdwcupswrapper
+- mrxvt
+- mupdf_1_17
+- obinskit
+- odpdown
+- openrw
+- openssh_gssapi
+- openssh_hpn
+- opentsdb
+- oven-media-engine
+- ovftool
+- pbis-open
+- pcsxr
+- pdfdiff
+- pgadmin
+- pig
+- plover.stable
+- riak
+- ring-daemon
+- rxvt
+- scallion
+- scribus
+- scyther
+- shellinabox
+- sipwitch
+- spark
+- stepmania
+- swftools
+- termplay
+- torchat
+- twinkle
+- unicap
+- unifi-video
+- vdrPlugins.markad
+- vdrPlugins.vaapidevice
+- vdrPlugins.xineliboutput
+- volatility
+- vp
+- winpdb
+- xpdf
+- xsw
+- zgv
 
-  2 packages built successfully:
+  24690 packages skipped due to time constraints:
 
-- python38Packages.postorius
-- python39Packages.postorius
+- AusweisApp2
+- CHOWTapeModel
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- Fabric (python39Packages.Fabric)
+- LAStools
+- LASzip
+- LASzip2
+- Literate
+- ...
 
-  2 suggestions:
+  46 packages built successfully:
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/servers/mail/mailman/postorius.nix:24:0:
-```
-   |
-24 |     description = "Web-based user interface for managing GNU Mailman";
-   | ^
-```
-- warning: unused-argument
-
-Unused argument: `mailmanclient`.
-Near pkgs/servers/mail/mailman/postorius.nix:2:20:
-```
-  |
-2 | , django-mailman3, mailmanclient, readme_renderer
-  |                    ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 137656` at 373ad63b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- mailman-web <https://gist.github.com/1eaf62ee81d4bcdaeadde9ce115ec6ab> (python39Packages.mailman-web)
-- python38Packages.mailman-web <https://gist.github.com/77e9fd77ecd7a9dc436ef49614e17b78>
-
-  2 packages built successfully:
-
-- python38Packages.postorius
-- python39Packages.postorius
-
-  2 suggestions:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/servers/mail/mailman/postorius.nix:24:0:
-```
-   |
-24 |     description = "Web-based user interface for managing GNU Mailman";
-   | ^
-```
-- warning: unused-argument
-
-Unused argument: `mailmanclient`.
-Near pkgs/servers/mail/mailman/postorius.nix:2:20:
-```
-  |
-2 | , django-mailman3, mailmanclient, readme_renderer
-  |                    ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- brotli
+- cmake
+- cmocka
+- cryptsetup
+- curl
+- e2fsprogs
+- eigen
+- graphite2
+- ilmbase
+- json_c
+- kbd
+- lcms2
+- libarchive
+- libcap
+- libcbor
+- libdevil-nox
+- libfido2
+- libipt
+- libjpeg (libjpeg_turbo)
+- libmng
+- libstemmer
+- libtiff
+- libusb1
+- libutp
+- libuuid (util-linuxMinimal)
+- libvori
+- libwebp
+- libzip
+- pam (linux-pam)
+- lua53Packages.luarocks
+- lvm2
+- openexr (openexr_2)
+- openssh
+- poppler_data
+- python39Packages.brotlicffi
+- soxr
+- sshlatex
+- su
+- systemdMinimal
+- vulkan-headers
+- woff2
+- xorg.libSM
+- xorg.libXmu
+- xorg.libXpm
+- xorg.libXt
+- zeromq (zeromq4)
