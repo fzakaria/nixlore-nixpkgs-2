@@ -1,75 +1,44 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] amazon images: extend the image-info.json to have a disks object
+Subject: [PATCH 0/1] element-desktop: apply patch to run on Wayland
 Date: Mon, 13 Sep 2021 16:20:55 +0000
-Message-ID: <137665.patch.337eb213cf87@nixpkgs.nixlore.dev>
-In-Reply-To: <137665@nixpkgs.nixlore.dev>
-References: <137665@nixpkgs.nixlore.dev>
+Message-ID: <137666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137665/commits/337eb213cf87b1d7784bf2ae96595f94366ea278
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137666
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having a disks object with a dictionary of all the disks and their
-properties makes it easier to process multi-disk images.
 
-Note the rename of `label` to `system_label` is because `$label`i
-is something of a special token to jq.
+###### Motivation for this change
 
-(cherry picked from commit 71b3d18181974523ef7264106a4bf213a3103439)
+See upstream PR#261[1] for further reference. Previously, the
+`enable-features`-setting was entirely discarded due to an earlier
+regression resulting in an attempt to start `element-desktop` in
+Wayland-mode without all necessary components.
+
+Closes #137377
+
+[1] https://github.com/vector-im/element-desktop/pull/261
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../maintainers/scripts/ec2/amazon-image.nix  | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index cb9fbfd86039..6942b58f236e 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -102,14 +102,20 @@ in {
-         echo "file ${cfg.format} $rootDisk" >> $out/nix-support/hydra-build-products
- 
-        ${pkgs.jq}/bin/jq -n \
--         --arg label ${lib.escapeShellArg config.system.nixos.label} \
-+         --arg system_label ${lib.escapeShellArg config.system.nixos.label} \
-          --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
-          --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$bootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
-          --arg boot_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
-          --arg root "$rootDisk" \
-          --arg boot "$bootDisk" \
--         '$ARGS.named' \
--         > $out/nix-support/image-info.json
-+        '{}
-+          | .label = $system_label
-+          | .system = $system
-+          | .disks.boot.logical_bytes = $boot_logical_bytes
-+          | .disks.boot.file = $boot
-+          | .disks.root.logical_bytes = $root_logical_bytes
-+          | .disks.root.file = $root
-+          ' > $out/nix-support/image-info.json
-       '';
-     };
- 
-@@ -136,12 +142,18 @@ in {
-         echo "file ${cfg.format} $diskImage" >> $out/nix-support/hydra-build-products
- 
-        ${pkgs.jq}/bin/jq -n \
--         --arg label ${lib.escapeShellArg config.system.nixos.label} \
-+         --arg system_label ${lib.escapeShellArg config.system.nixos.label} \
-          --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
-          --arg logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$diskImage" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
-          --arg file "$diskImage" \
--         '$ARGS.named' \
--         > $out/nix-support/image-info.json
-+          '{}
-+          | .label = $system_label
-+          | .system = $system
-+          | .logical_bytes = $logical_bytes
-+          | .file = $file
-+          | .disks.root.logical_bytes = $logical_bytes
-+          | .disks.root.file = $file
-+          ' > $out/nix-support/image-info.json
-       '';
-     };
-   in if config.ec2.zfs.enable then zfsBuilder else extBuilder;
+GitHub: https://github.com/NixOS/nixpkgs/pull/137666
+base-commit: f01755b7a890fd1e86d5d9db6f235a22f4ccd26c
