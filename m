@@ -1,25 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: apply patch to run on Wayland
-Date: Mon, 13 Sep 2021 17:02:31 +0000
-Message-ID: <137666.c918391027@nixpkgs.nixlore.dev>
-In-Reply-To: <137666@nixpkgs.nixlore.dev>
-References: <137666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.pbr: enable tests, adopt into openstack team
+Date: Mon, 13 Sep 2021 17:06:19 +0000
+Message-ID: <137566.rc707525246@nixpkgs.nixlore.dev>
+In-Reply-To: <137566.patch.01bd54a0aa3f@nixpkgs.nixlore.dev>
+References: <137566@nixpkgs.nixlore.dev> <137566.patch.01bd54a0aa3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137666#issuecomment-918391027
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137566#discussion_r707525246
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
+> @@ -11,13 +16,19 @@ buildPythonPackage rec {
+>  
+>    propagatedBuildInputs = [ setuptools ];
+>  
+> -  # circular dependencies with fixtures
+> +  # check in passthru.tests.pytest to escape infinite recursion with fixtures
+>    doCheck = false;
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-137666-to-release-21.05 origin/release-21.05
-cd .worktree/backport-137666-to-release-21.05
-git checkout -b backport-137666-to-release-21.05
-ancref=$(git merge-base f01755b7a890fd1e86d5d9db6f235a22f4ccd26c c8f98ae697126ec5357e02e11381277ff0e4a0cf)
-git cherry-pick -x $ancref..c8f98ae697126ec5357e02e11381277ff0e4a0cf
+Replace `doCheck = false;` with:
 ```
+  installCheckPhase = ''
+    $out/bin/pbr --version | grep ${version} > /dev/null
+  '';
+```
+It overwrites checkPhase + tests for version.
