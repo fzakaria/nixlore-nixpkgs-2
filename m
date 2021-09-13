@@ -1,15 +1,20 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-unwrapped: workaround issues on non-Gnome wayland WM's on FF 92
-Date: Mon, 13 Sep 2021 17:39:23 +0000
-Message-ID: <137671.c918421910@nixpkgs.nixlore.dev>
-In-Reply-To: <137671@nixpkgs.nixlore.dev>
-References: <137671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] ZFS: expand on boot
+Date: Mon, 13 Sep 2021 17:42:11 +0000
+Message-ID: <137676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137671#issuecomment-918421910
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137676
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-92 made it to the 21.05 release, so I've marked this for backporting
+Bot-based backport to `release-21.05`, triggered by a label in #135568.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137676
+base-commit: 37eb0155b84a10e300d886dc8d0c0dce7903e286
