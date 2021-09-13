@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php74: 7.4.21 -> 7.4.23
-Date: Mon, 13 Sep 2021 08:32:53 +0000
-Message-ID: <137616.c917964470@nixpkgs.nixlore.dev>
+Date: Mon, 13 Sep 2021 08:34:16 +0000
+Message-ID: <137616.c917965410@nixpkgs.nixlore.dev>
 In-Reply-To: <137616@nixpkgs.nixlore.dev>
 References: <137616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137616#issuecomment-917964470
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137616#issuecomment-917965410
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excellent, thanks ! Should I update the PR ?
+No, not necessary IMHO.
