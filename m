@@ -1,21 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install shellcheck on mac (apple silicon)
-Date: Mon, 13 Sep 2021 09:12:40 +0000
-Message-ID: <137159.c917995292@nixpkgs.nixlore.dev>
-In-Reply-To: <137159@nixpkgs.nixlore.dev>
-References: <137159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: 1.21.1 -> 1.21.3
+Date: Mon, 13 Sep 2021 09:30:26 +0000
+Message-ID: <137286.r752519934@nixpkgs.nixlore.dev>
+In-Reply-To: <137286@nixpkgs.nixlore.dev>
+References: <137286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137159#issuecomment-917995292
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137286#pullrequestreview-752519934
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your channel is too old:
-```
-$ git show -p 6cc260cfd60
-commit 6cc260cfd60f094500b79e279069b499806bf6d8 (HEAD, origin/nixpkgs-unstable)
-Author: Jan Tojnar <jtojnar@gmail.com>
-Date:   Wed Sep 1 14:51:06 2021 +0200
-```
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
