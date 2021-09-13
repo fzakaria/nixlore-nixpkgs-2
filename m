@@ -1,8 +1,8 @@
 From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: package request: ristate
-Date: Mon, 13 Sep 2021 08:00:48 +0000
-Message-ID: <137600.closed.1631520048@nixpkgs.nixlore.dev>
+Date: Mon, 13 Sep 2021 08:00:54 +0000
+Message-ID: <137600.reopened.1631520054@nixpkgs.nixlore.dev>
 In-Reply-To: <137600@nixpkgs.nixlore.dev>
 References: <137600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
