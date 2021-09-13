@@ -1,41 +1,58 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nixos-enter: bind mount /etc/resolv.conf to chroot
-Date: Mon, 13 Sep 2021 18:00:56 +0000
-Message-ID: <137677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nixos-enter: bind mount /etc/resolv.conf to chroot
+Date: Mon, 13 Sep 2021 18:00:57 +0000
+Message-ID: <137677.patch.9145f833cc40@nixpkgs.nixlore.dev>
+In-Reply-To: <137677@nixpkgs.nixlore.dev>
+References: <137677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137677/commits/9145f833cc4050876fd8d0b93a37ca5114ea381c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #39665
-
-###### Things done
-
-To test
-```
-gh pr checkout 137677
-cd nixos
-nix build -f default.nix -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix config.system.build.isoImage
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137677
-base-commit: f136b084e6b124f549f979a75e764c8ba84f86c4
+ nixos/modules/installer/tools/nixos-enter.sh | 29 ++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/nixos/modules/installer/tools/nixos-enter.sh b/nixos/modules/installer/tools/nixos-enter.sh
+index e57296b38e47..00883205e8b5 100644
+--- a/nixos/modules/installer/tools/nixos-enter.sh
++++ b/nixos/modules/installer/tools/nixos-enter.sh
+@@ -60,6 +60,35 @@ chmod 0755 "$mountPoint/dev" "$mountPoint/sys"
+ mount --rbind /dev "$mountPoint/dev"
+ mount --rbind /sys "$mountPoint/sys"
+ 
++# modified from https://github.com/archlinux/arch-install-scripts/blob/bb04ab435a5a89cd5e5ee821783477bc80db797f/arch-chroot.in#L26-L52
++chroot_add_resolv_conf() {
++    local chrootdir=$1 resolv_conf=$1/etc/resolv.conf
++
++    [[ -e /etc/resolv.conf ]] || return 0
++
++    # Handle resolv.conf as a symlink to somewhere else.
++    if [[ -L $chrootdir/etc/resolv.conf ]]; then
++      # readlink(1) should always give us *something* since we know at this point
++      # it's a symlink. For simplicity, ignore the case of nested symlinks.
++      # We also ignore the possibility if `../`s escaping the root.
++      resolv_conf=$(readlink "$chrootdir/etc/resolv.conf")
++      if [[ $resolv_conf = /* ]]; then
++        resolv_conf=$chrootdir$resolv_conf
++      else
++        resolv_conf=$chrootdir/etc/$resolv_conf
++      fi
++    fi
++
++    # ensure file exists to bind mount over
++    if [[ ! -f $resolv_conf ]]; then
++      install -Dm644 /dev/null "$resolv_conf" || return 1
++    fi
++
++    mount --bind /etc/resolv.conf "$resolv_conf"
++}
++
++chroot_add_resolv_conf "$mountPoint" || print "ERROR: failed to set up resolv.conf"
++
+ (
+     # If silent, write both stdout and stderr of activation script to /dev/null
+     # otherwise, write both streams to stderr of this process
