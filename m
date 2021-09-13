@@ -1,19 +1,23 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "ebbertd" <ebbertd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/noXlibs breaks gtk2 / gtk3 / gtk4
-Date: Mon, 13 Sep 2021 05:35:55 +0000
-Message-ID: <135810.c917856652@nixpkgs.nixlore.dev>
-In-Reply-To: <135810@nixpkgs.nixlore.dev>
-References: <135810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] owncloud-client: 2.8.4 -> 2.9.0
+Date: Mon, 13 Sep 2021 07:20:26 +0000
+Message-ID: <135876.rc707066909@nixpkgs.nixlore.dev>
+In-Reply-To: <135876.rc706848517@nixpkgs.nixlore.dev>
+References: <135876@nixpkgs.nixlore.dev> <135876.rc706848517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135810#issuecomment-917856652
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135876#discussion_r707066909
+X-GitHub-Login: ebbertd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is currently preventing me from updating my NixOS boxes as well. 4 different machines actually which share similar configs. 
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7885,7 +7885,7 @@ with pkgs;
+>  
+>    ovito = libsForQt5.callPackage ../applications/graphics/ovito { };
+>  
+> -  owncloud-client = libsForQt514.callPackage ../applications/networking/owncloud-client { };
+> +  owncloud-client = libsForQt515.callPackage ../applications/networking/owncloud-client { };
 
-`gtk4` basically hangs. `nix` dumps logs griping about `meson` and `ninja` ( perhaps a battle tested build system might be more suitable for a project like `gtk` 😡 ).
-
-I doubt this is a Nix issue. My guess based on the logs is that `ninja` attempts `rm -r $PWD` or a similar directory deletion which has open file descriptors.
+Thank you for your suggested change. I made the change.
