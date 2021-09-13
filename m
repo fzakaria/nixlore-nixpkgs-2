@@ -1,22 +1,19 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mimic (Mycroft's TTS engine)
-Date: Mon, 13 Sep 2021 20:21:35 +0000
-Message-ID: <137373.c918545803@nixpkgs.nixlore.dev>
-In-Reply-To: <137373@nixpkgs.nixlore.dev>
-References: <137373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnomeExtensions: add patch framework and fix extensions
+Date: Mon, 13 Sep 2021 21:11:09 +0000
+Message-ID: <137131.c918580144@nixpkgs.nixlore.dev>
+In-Reply-To: <137131@nixpkgs.nixlore.dev>
+References: <137131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137373#issuecomment-918545803
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137131#issuecomment-918580144
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix run nixpkgs.mimic -c mimic -t "It just works"
-```
-works perfectly on NixOS 21.05. Can you elaborate more about your sound setup? 
+I think this is a good change.
 
-While geared toward NixOS, this thread might give useful information to debug further:
-https://discourse.nixos.org/t/cant-get-alsa-nixos-working/644/4
-Also try running ALSA tools or CLI audio applications natively from Debian and via `nix run` to observe any differences in behaviour.
+Setting the install phase and using dontBuild gives us the most flexibility and minimizes surprises for people stumbling over this.
+
+I am not totally convinced by the filename `extensionPatches.nix` because we will probably do arbitrary overrides in there. Not only patches. (Also in general the patches won‘t literally be in that file.) So I would call it `overrides.nix` or something similar. I am not against merging in this state, but you can take it into consideration.
