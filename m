@@ -1,58 +1,42 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.django_3: 3.2.5 -> 3.2.7
-Date: Mon, 13 Sep 2021 06:41:32 +0000
-Message-ID: <137615.c917887377@nixpkgs.nixlore.dev>
-In-Reply-To: <137615@nixpkgs.nixlore.dev>
-References: <137615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php74: 7.4.21 -> 7.4.23
+Date: Mon, 13 Sep 2021 06:54:23 +0000
+Message-ID: <137616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137615#issuecomment-917887377
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137616
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137615` at e951c821 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built successfully:
+New PHP version.
 
-- etebase-server (python38Packages.etebase-server ,python39Packages.etebase-server)
-- paperless-ng
-- python38Packages.django_3
-- python39Packages.django_3
+I'm unsure about the `sha256`, I took this value from [this page](https://www.php.net/releases/), but the old value (`0al2697d5hwq0f39rgncl1pwfxzzpc0afmr0fjvw5qjpww163v1n`) is not findable on that page, weird. Someone maybe can help on this?
 
-  1 suggestion:
+However, it has been successfully built on my local machine using `nix-build -A php74`.
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+Thanks.
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+###### Things done
 
-Near pkgs/development/python-modules/django/3.nix:43:0:
-```
-   |
-43 |     description = "A high-level Python Web framework";
-   | ^
-```
---------
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 137615` at e951c821 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- etebase-server (python38Packages.etebase-server ,python39Packages.etebase-server)
-- paperless-ng
-- python38Packages.django_3
-- python39Packages.django_3
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/django/3.nix:43:0:
-```
-   |
-43 |     description = "A high-level Python Web framework";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137616
+base-commit: 3a7e5f6c25155e09f7fe4b9ccb13dde339007377
