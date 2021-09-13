@@ -1,30 +1,22 @@
-From: "Harsh Shandilya" <me@msfjarvis.dev>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fclones: add msfjarvis as maintainer
-Date: Mon, 13 Sep 2021 08:43:48 +0000
-Message-ID: <137626.patch.eeae23051f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <137626@nixpkgs.nixlore.dev>
-References: <137626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.24.1.4931-1a38e63c6 -> 1.24.2.4973-2b1b51db9
+Date: Mon, 13 Sep 2021 08:47:31 +0000
+Message-ID: <137591.r752475092@nixpkgs.nixlore.dev>
+In-Reply-To: <137591@nixpkgs.nixlore.dev>
+References: <137591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137626/commits/eeae23051f4f5600b1da9b19949fc0dc5b9f821e
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137591#pullrequestreview-752475092
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fclones/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/fclones/default.nix b/pkgs/tools/misc/fclones/default.nix
-index 01bab2894133..14ade9ce32be 100644
---- a/pkgs/tools/misc/fclones/default.nix
-+++ b/pkgs/tools/misc/fclones/default.nix
-@@ -30,6 +30,6 @@ rustPlatform.buildRustPackage rec {
-     description = "Efficient Duplicate File Finder and Remover";
-     homepage = "https://github.com/pkolaczk/fclones";
-     license = licenses.mit;
--    maintainers = with maintainers; [ cyounkins ];
-+    maintainers = with maintainers; [ cyounkins msfjarvis ];
-   };
- }
+Tested on my personal plex server:
+- updated successfully
+- had no problems with the new version
+-> looks good to me!
+
+Reviewed-by: MayNiklas <MayNiklas@users.noreply.github.com>
