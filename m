@@ -1,39 +1,57 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] imagemagick: 7.1.0-5 -> 7.1.0-6
-Date: Mon, 13 Sep 2021 09:19:53 +0000
-Message-ID: <137631.patch.91fd4cf610f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] libexif: 0.6.22 -> 0.6.23
+Date: Mon, 13 Sep 2021 09:19:54 +0000
+Message-ID: <137631.patch.f569e4857683@nixpkgs.nixlore.dev>
 In-Reply-To: <137631@nixpkgs.nixlore.dev>
 References: <137631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137631/commits/91fd4cf610f5c4998f8703a7ec70843c6d657fab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137631/commits/f569e48576830cd9a0107805bfe96fdc436982b6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3e0e70d1d3f2d642534a21dfaa6a0b3bd3a78f2f)
+(cherry picked from commit 139cfd80d052b85d9dd364c1858bbcd5b9c6fe17)
 ---
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/libraries/libexif/default.nix | 20 +++----------------
+ 1 file changed, 3 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index ce1dbc8e3e84..f9cc4ce0cb67 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
+diff --git a/pkgs/development/libraries/libexif/default.nix b/pkgs/development/libraries/libexif/default.nix
+index 20e69c4ad664..1c650ad60de0 100644
+--- a/pkgs/development/libraries/libexif/default.nix
++++ b/pkgs/development/libraries/libexif/default.nix
+@@ -1,30 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, gettext }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, gettext }:
  
  stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.1.0-5";
-+  version = "7.1.0-6";
+   pname = "libexif";
+-  version = "0.6.22";
++  version = "0.6.23";
  
    src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    sha256 = "sha256-iXE3kVpJHMuZ+H6aaZ1GuOUHnP0lO/Q1F5yK8sPPS3M=";
-+    sha256 = "sha256-rwaMAkbSBTdrJ+OVZfAOBIp1tmC7/TC34w5gBIe+J94=";
+     owner = pname;
+     repo = pname;
+     rev = "${pname}-${builtins.replaceStrings ["."] ["_"] version}-release";
+-    sha256 = "0mzndakdi816zcs13z7yzp7hj031p2dcyfq2p391r63d9z21jmy1";
++    sha256 = "sha256-Os0yI/IPoe9MuhXgNdDaIg6uohclA2bjeu9t3tbUoNA=";
    };
  
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2020-0198.patch";
+-      url = "https://github.com/libexif/libexif/commit/ce03ad7ef4e8aeefce79192bf5b6f69fae396f0c.patch";
+-      sha256 = "1040278g5dbq3vvlyk8cmzb7flpi9bfsp99268hw69i6ilwbdf2k";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2020-0452.patch";
+-      url = "https://github.com/libexif/libexif/commit/9266d14b5ca4e29b970fa03272318e5f99386e06.patch";
+-      excludes = [ "NEWS" ];
+-      sha256 = "0k4z1gbbkli6wwyy9qm2qvn0h00qda6wqym61nmmbys7yc2zryj6";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ autoreconfHook gettext ];
+ 
+   meta = with lib; {
