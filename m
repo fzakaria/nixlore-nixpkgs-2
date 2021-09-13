@@ -1,21 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 4: Can't mount SD card during boot [new model]
-Date: Mon, 13 Sep 2021 20:52:40 +0000
-Message-ID: <135828.c918566803@nixpkgs.nixlore.dev>
+Date: Mon, 13 Sep 2021 20:56:17 +0000
+Message-ID: <135828.c918569149@nixpkgs.nixlore.dev>
 In-Reply-To: <135828@nixpkgs.nixlore.dev>
 References: <135828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-918566803
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-918569149
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Jesus fuck, Broadcom.
-
-For once the problem actually comes from the tradition of assuming the kernel knows best about the hardware's own description. The firmware is doing the right thing: describing its own hardware.
-
-The kernel's view about device trees should, in my opinion, always have been built as discrete overlays on top of the firmware-innate FDT, rather than wholesale overriding it.
-
-It would also have made loading overlays *by the firmware* automagically work. E.g. those raspberry pi overlay boards with an on-board DTB overlay that the firmware loads.
+Also, here's another thing I haven't actually looked into: it's entirely possible the firmware patches more than just this one node, and it's technically entirely possible for them to start patching even more nodes in a firmware update, as Raspbian (and seemingly most others) just trust the firmware provided DT.
