@@ -1,17 +1,27 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: init at 1.6.1
-Date: Mon, 13 Sep 2021 18:50:40 +0000
-Message-ID: <136033.c918479696@nixpkgs.nixlore.dev>
-In-Reply-To: <136033@nixpkgs.nixlore.dev>
-References: <136033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conftest: fix tests
+Date: Mon, 13 Sep 2021 19:58:57 +0000
+Message-ID: <135912.rc707639638@nixpkgs.nixlore.dev>
+In-Reply-To: <135912.rc697771267@nixpkgs.nixlore.dev>
+References: <135912@nixpkgs.nixlore.dev> <135912.rc697771267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136033#issuecomment-918479696
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135912#discussion_r707639638
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mentioned version is [vulnerable now](https://matrix.org/blog/2021/09/13/vulnerability-disclosure-key-sharing), so switching the PR to draft mode. I'll submit an update, and un-draft it.
+> diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
+> @@ -13,16 +13,24 @@ buildGoModule rec {
+> [...]
+>      "-X github.com/open-policy-agent/conftest/internal/commands.version=${version}"
+>    ];
+>  
+> +  HOME = "$TMPDIR";
+> +
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    $out/bin/conftest --version | grep ${version} > /dev/null
 
-Thanks!
+Right, it is already so. I just need someone to approve+merge this. Can you? @SuperSandro2000
