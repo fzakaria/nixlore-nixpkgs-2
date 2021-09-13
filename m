@@ -1,13 +1,13 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Mon, 13 Sep 2021 10:10:21 +0000
-Message-ID: <128749.rc707193414@nixpkgs.nixlore.dev>
-In-Reply-To: <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
-References: <128749@nixpkgs.nixlore.dev> <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
+Date: Mon, 13 Sep 2021 10:28:39 +0000
+Message-ID: <128749.rc707205640@nixpkgs.nixlore.dev>
+In-Reply-To: <128749.rc707193414@nixpkgs.nixlore.dev>
+References: <128749@nixpkgs.nixlore.dev> <128749.rc707193414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r707193414
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r707205640
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    export SOURCE_DATE_EPOCH=1
 > +    export npm_config_cache=/tmp
 
-isn't it a problem to refer to temp directly ? (just wondering)
-lots of other places have use `mktemp`
+In the darwin sandbox you can't use `/tmp` iirc. `mktemp` uses the right tmp from the environment variables and creates a unique directory, which may prevent a surprise one day.
