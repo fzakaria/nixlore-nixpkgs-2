@@ -1,38 +1,82 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pam: add audit dependency
-Date: Mon, 13 Sep 2021 12:44:45 +0000
-Message-ID: <137646.patch.eeaf2004b01c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/pam: add pam_tty_audit option
+Date: Mon, 13 Sep 2021 12:44:46 +0000
+Message-ID: <137646.patch.f3d00b3a94bb@nixpkgs.nixlore.dev>
 In-Reply-To: <137646@nixpkgs.nixlore.dev>
 References: <137646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137646/commits/eeaf2004b01cdb4191a3e15cbb6f7f9a868a7412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137646/commits/f3d00b3a94bbbe89890bb75bb099c52988300fcb
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows building the pam_tty_audit module, among others
 ---
- pkgs/os-specific/linux/pam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/security/pam.nix | 46 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index fb993699494f..12ff9f493a37 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext
-+{ lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext, audit
- , nixosTests
- , withLibxcrypt ? false, libxcrypt
- }:
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ flex ]
-     ++ lib.optional stdenv.buildPlatform.isDarwin gettext;
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 8b1f653d4e2c..0fe4d1bcae78 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -197,6 +197,46 @@ let
+         '';
+       };
  
--  buildInputs = [ cracklib db4 ]
-+  buildInputs = [ cracklib db4 audit ]
-     ++ lib.optional withLibxcrypt libxcrypt;
- 
-   enableParallelBuilding = true;
++      ttyAudit = {
++        enable = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            Enable or disable TTY auditing for specified users
++          '';
++        };
++
++        enablePattern = mkOption {
++          type = types.nullOr types.str;
++          default = null;
++          description = ''
++            For each user matching one of comma-separated
++            glob patterns, enable TTY auditing
++          '';
++        };
++
++        disablePattern = mkOption {
++          type = types.nullOr types.str;
++          default = null;
++          description = ''
++            For each user matching one of comma-separated
++            glob patterns, disable TTY auditing
++          '';
++        };
++
++        openOnly = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            Set the TTY audit flag when opening the session,
++            but do not restore it when closing the session.
++            Using this option is necessary for some services
++            that don't fork() to run the authenticated session,
++            such as sudo.
++          '';
++        };
++      };
++
+       forwardXAuth = mkOption {
+         default = false;
+         type = types.bool;
+@@ -482,6 +522,12 @@ let
+               "session ${
+                 if config.boot.isContainer then "optional" else "required"
+               } pam_loginuid.so"}
++          ${optionalString cfg.ttyAudit.enable
++              "session required ${pkgs.pam}/lib/security/pam_tty_audit.so
++                open_only=${toString cfg.ttyAudit.openOnly}
++                ${optionalString (cfg.ttyAudit.enablePattern != null) "enable=${cfg.ttyAudit.enablePattern}"}
++                ${optionalString (cfg.ttyAudit.disablePattern != null) "disable=${cfg.ttyAudit.disablePattern}"}
++              "}
+           ${optionalString cfg.makeHomeDir
+               "session required ${pkgs.pam}/lib/security/pam_mkhomedir.so silent skel=${config.security.pam.makeHomeDir.skelDirectory} umask=0022"}
+           ${optionalString cfg.updateWtmp
