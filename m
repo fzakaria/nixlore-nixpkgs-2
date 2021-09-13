@@ -1,49 +1,27 @@
-From: "maydayv7" <maydayv7@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME Extension X11 Gestures hardcodes Touchegg path
-Date: Mon, 13 Sep 2021 07:48:31 +0000
-Message-ID: <137621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php74: 7.4.21 -> 7.4.23
+Date: Mon, 13 Sep 2021 07:49:58 +0000
+Message-ID: <137616.rc707086597@nixpkgs.nixlore.dev>
+In-Reply-To: <137616.rc707083964@nixpkgs.nixlore.dev>
+References: <137616@nixpkgs.nixlore.dev> <137616.rc707083964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137621
-X-GitHub-Login: maydayv7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137616#discussion_r707086597
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`gnomeExtensions.x11-gestures` (from [nixpkgs](https://search.nixos.org/packages?channel=21.05&show=gnomeExtensions.x11-gestures&from=0&size=50&sort=relevance&type=packages&query=x11+gestures)) is a GNOME extension which searches for the package `touchegg` in `/usr`
+> diff --git a/pkgs/development/interpreters/php/7.4.nix b/pkgs/development/interpreters/php/7.4.nix
+> @@ -2,8 +2,8 @@
+>  
+>  let
+>    base = callPackage ./generic.nix (_args // {
+> -    version = "7.4.21";
+> -    sha256 = "0al2697d5hwq0f39rgncl1pwfxzzpc0afmr0fjvw5qjpww163v1n";
+> +    version = "7.4.23";
+> +    sha256 = "d1e094fe6e4f832e0a64be9c69464ba5d593fb216f914efa8bbb084e0a7a5727";
 
-Because it can't detect the installed package it sends a notification that the `touchegg` package must be installed, and subsequently does not inhibit the default gestures provided by the package. Also, there is no built-in way to tell it to use another path.
+Ah nice! Thanks!!
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install the `gnomeExtensions.x11-gestures` and `touchegg` (Please see additional context) packages
-2. Enable the X11 Gestures extension
-
-### Expected behavior
-The extension must recognize the actual path for `touchegg` in `/nix/store` and work properly
-
-### Additional context
-Since the `touchegg` package in the repos is extremely outdated (v1.1.1), I am using an [overlay](https://github.com/maydayv7/nixos-config/blob/master/overlays/touchegg.nix) to install the latest version v2.0.11 (see [#116393](https://github.com/NixOS/nixpkgs/pull/116393) for updating the package in the repos).
-
-Also, [#137131](https://github.com/NixOS/nixpkgs/pull/137131) may be relevant
-
-### Maintainers
-@piegamesde Extensions maintainer
-@JoseExposito Creator of the extension and `touchegg`
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.62, NixOS, 21.05.3021.8b0b81dab17 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(v7): `"home-manager-21.05"`
- - channels(root): `"nixos-21.05.3021.8b0b81dab17"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137621
+Those commands are returning: `09spg854w25vigx4x4bg47xr7md59d36k75ych52x0sgdvz99q6i` which is different from what I have in this PR. How is this possible? How did I successfully built php 7.4.23 with a different sha256?
