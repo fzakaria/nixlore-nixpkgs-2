@@ -1,17 +1,15 @@
-From: "djmaze" <djmaze@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web,desktop}: 1.8.2 -> 1.8.4
-Date: Mon, 13 Sep 2021 15:15:57 +0000
-Message-ID: <137645.r752888695@nixpkgs.nixlore.dev>
-In-Reply-To: <137645@nixpkgs.nixlore.dev>
-References: <137645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] X11 fractional scaling patch for gnome-control-center and mutter #137549
+Date: Mon, 13 Sep 2021 15:19:03 +0000
+Message-ID: <137556.c918300951@nixpkgs.nixlore.dev>
+In-Reply-To: <137556@nixpkgs.nixlore.dev>
+References: <137556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137645#pullrequestreview-752888695
-X-GitHub-Login: djmaze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137556#issuecomment-918300951
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: djmaze <djmaze@users.noreply.github.com>
+According to the above Launchpad page, Ubuntu also includes https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/101 to fix a crash that may affect users who opt into the experimental feature.
