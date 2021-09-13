@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.postorius: 1.3.4 -> 1.3.5
-Date: Mon, 13 Sep 2021 14:35:05 +0000
-Message-ID: <137656.patch.373ad63bd84a@nixpkgs.nixlore.dev>
-In-Reply-To: <137656@nixpkgs.nixlore.dev>
-References: <137656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.cliff: fix missing dependency, tests and adopt to openstack team
+Date: Mon, 13 Sep 2021 14:39:41 +0000
+Message-ID: <137557.rc707401208@nixpkgs.nixlore.dev>
+In-Reply-To: <137557.patch.1efdeb8767c6@nixpkgs.nixlore.dev>
+References: <137557@nixpkgs.nixlore.dev> <137557.patch.1efdeb8767c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137656/commits/373ad63bd84ae2fbf57943e53e63704f66183fbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137557#discussion_r707401208
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/mailman/postorius.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/autopage/default.nix b/pkgs/development/python-modules/autopage/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  format = "pyproject";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "18f511d8ef2e4d3cc22a986d345eab0e03f95b9fa80b74ca63b7fb001551dc42";
+> +  };
+> +
 
-diff --git a/pkgs/servers/mail/mailman/postorius.nix b/pkgs/servers/mail/mailman/postorius.nix
-index 222a21bcb7f1..c0135953340c 100644
---- a/pkgs/servers/mail/mailman/postorius.nix
-+++ b/pkgs/servers/mail/mailman/postorius.nix
-@@ -6,11 +6,11 @@ buildPythonPackage rec {
-   pname = "postorius";
-   # Note: Mailman core must be on the latest version before upgrading Postorious.
-   # See: https://gitlab.com/mailman/postorius/-/issues/516#note_544571309
--  version = "1.3.4";
-+  version = "1.3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-L2ApUGQNvR0UVvodVM+wMzjYLZkegI4fT4yUiU/cibU=";
-+    sha256 = "0f23c6542bf0f6e6364d678c094ee5804acfe59ecbcc0e944bc4c13834e24e80";
-   };
- 
-   propagatedBuildInputs = [ django-mailman3 readme_renderer ];
+`autopage` tests only run after adding:
+```
+  checkInputs = [
+    fixtures
+    pytestCheckHook
+  ];
+```
