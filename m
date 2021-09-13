@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.django-mailman3: 1.3.6 -> 1.3.7
-Date: Mon, 13 Sep 2021 06:06:54 +0000
-Message-ID: <137614.patch.a7e82b85f48e@nixpkgs.nixlore.dev>
-In-Reply-To: <137614@nixpkgs.nixlore.dev>
-References: <137614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.binwalk: 2.3.2 -> 27
+Date: Mon, 13 Sep 2021 06:18:08 +0000
+Message-ID: <137599.rc707033857@nixpkgs.nixlore.dev>
+In-Reply-To: <137599.patch.2ec1c66ffba0@nixpkgs.nixlore.dev>
+References: <137599@nixpkgs.nixlore.dev> <137599.patch.2ec1c66ffba0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137614/commits/a7e82b85f48e500be665cd31a562bf73a8edfd2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137599#discussion_r707033857
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-mailman3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
+> @@ -22,13 +22,13 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "binwalk";
+> -  version = "2.3.2";
+> +  version = "27";
 
-diff --git a/pkgs/development/python-modules/django-mailman3/default.nix b/pkgs/development/python-modules/django-mailman3/default.nix
-index 4f4304fd1d6c..c32136199eaa 100644
---- a/pkgs/development/python-modules/django-mailman3/default.nix
-+++ b/pkgs/development/python-modules/django-mailman3/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "django-mailman3";
--  version = "1.3.6";
-+  version = "1.3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "cd3cb1ac26a3658bd694b82f00eaab98903bd2edff34956e90c187c9ab5c0dae";
-+    sha256 = "6ea8c24c13e7afe744f18e18e4d19d0e74223e0d9bd5d782deea85dcb865feb7";
-   };
- 
-   propagatedBuildInputs = [
+Version seems incorrect: should probably be [`2.3.3`](https://github.com/ReFirmLabs/binwalk/releases/tag/v2.3.3) instead.
