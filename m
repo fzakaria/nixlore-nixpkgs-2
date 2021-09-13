@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pynanoleaf: 0.1.0 -> 0.1.1
-Date: Mon, 13 Sep 2021 09:24:08 +0000
-Message-ID: <137633.patch.a6294ed29322@nixpkgs.nixlore.dev>
-In-Reply-To: <137633@nixpkgs.nixlore.dev>
-References: <137633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangomm_2_48: 2.48.0 -> 2.48.1
+Date: Mon, 13 Sep 2021 09:28:12 +0000
+Message-ID: <137586.merged.1631525292@nixpkgs.nixlore.dev>
+In-Reply-To: <137586@nixpkgs.nixlore.dev>
+References: <137586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137633/commits/a6294ed2932216d1fd4dcde4f7bd818705d388e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137586
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynanoleaf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pynanoleaf/default.nix b/pkgs/development/python-modules/pynanoleaf/default.nix
-index 9bdf4885dd4f..9fab8f7b31c0 100644
---- a/pkgs/development/python-modules/pynanoleaf/default.nix
-+++ b/pkgs/development/python-modules/pynanoleaf/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "pynanoleaf";
--  version = "0.1.0";
-+  version = "0.1.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-BiLJgsey7kIIeN5+CKKnrTB2bSKMNEbeMLwGi2LRLcg=";
-+    sha256 = "32a083759c4f99e019e0013670487841f8edf807c7a07742a971fa18707072a7";
-   };
- 
-   disabled = !isPy3k;
+Merged into master as 65b70fbe4c3a942a266794e28a08147b06ebb6bc.
