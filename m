@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] Merge staging-next-21.05 into staging-21.05
-Date: Mon, 13 Sep 2021 09:19:14 +0000
-Message-ID: <137631.patch.60cf7c25271a@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] libarchive: 3.5.1 -> 3.5.2
+Date: Mon, 13 Sep 2021 09:19:15 +0000
+Message-ID: <137631.patch.8e236ada200d@nixpkgs.nixlore.dev>
 In-Reply-To: <137631@nixpkgs.nixlore.dev>
 References: <137631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137631/commits/60cf7c25271a5090c1d22dd7f84ecdadf9f43dc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137631/commits/8e236ada200dc3638cb1eeef95f164e74ada5c16
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 60cf7c25271a5090c1d22dd7f84ecdadf9f43dc4 is a merge and has no patch of its own.]
+(cherry picked from commit b8bfe4d74c1a76897cde37d591698653d722a462)
+---
+ pkgs/development/libraries/libarchive/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+index f53d1b1a12f7..2a1d53e6ee01 100644
+--- a/pkgs/development/libraries/libarchive/default.nix
++++ b/pkgs/development/libraries/libarchive/default.nix
+@@ -12,13 +12,13 @@ assert xarSupport -> libxml2 != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libarchive";
+-  version = "3.5.1";
++  version = "3.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "libarchive";
+     repo = "libarchive";
+     rev = "v${version}";
+-    sha256 = "sha256-RFPhe4PCq8OLwa6c7ir+5u9jBsUxS5M/fcZYAG9W6R0=";
++    sha256 = "sha256-H00UJ+ON1kBc19BgWBBKmO8f23oAg2mk7o9hhDhn50Q=";
+   };
+ 
+   outputs = [ "out" "lib" "dev" ];
