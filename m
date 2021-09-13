@@ -1,38 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vnstat: 2.7 -> 2.8
-Date: Mon, 13 Sep 2021 20:36:53 +0000
-Message-ID: <137687.patch.ab13dc4381e6@nixpkgs.nixlore.dev>
-In-Reply-To: <137687@nixpkgs.nixlore.dev>
-References: <137687@nixpkgs.nixlore.dev>
+Subject: ungoogled-chromium 92.0.4515.159 crashes with wayland flags
+Date: Mon, 13 Sep 2021 20:51:19 +0000
+Message-ID: <137688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137687/commits/ab13dc4381e6fd6430a5d33cf71fae66f458dc5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137688
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/vnstat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/networking/vnstat/default.nix b/pkgs/applications/networking/vnstat/default.nix
-index f85f00bf0ae0..77812f88ad17 100644
---- a/pkgs/applications/networking/vnstat/default.nix
-+++ b/pkgs/applications/networking/vnstat/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vnstat";
--  version = "2.7";
-+  version = "2.8";
- 
-   src = fetchFromGitHub {
-     owner = "vergoh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "105krrc7hl5mbj89i1k3w8yzqrg4f0q96lmyv4rc7fhhds5zam2h";
-+    sha256 = "sha256-r+dmsL3bPgCDdBje7uzg+ArhMkqj+R/hepNLMDqe350=";
-   };
- 
-   postPatch = ''
+```
+~
+❯ chromium --enable-features=UseOzonePlatform --ozone-platform=wayland
+[281477:281477:0913/134642.439438:ERROR:cursor_loader.cc(115)] Failed to load a platform cursor of type kNull
+
+(chromium:281477): Gtk-WARNING **: 13:46:42.481: Theme file for capitaine-cursors-white has no directories
+[281513:281513:0913/134642.514926:ERROR:gpu_init.cc(441)] Passthrough is not supported, GL is egl
+[281513:281513:0913/134642.519897:ERROR:sandbox_linux.cc(374)] InitializeSandbox() called with multiple threads in process gpu-process.
+[281477:281477:0913/134642.591404:ERROR:platform_shared_memory_region_posix.cc(47)] Descriptor access mode (0) differs from expected (2)
+zsh: trace trap (core dumped)  chromium --enable-features=UseOzonePlatform --ozone-platform=wayland
+
+~
+❯ which chromium
+/etc/profiles/per-user/cole/bin/chromium
+
+~
+❯ readlink -f $(which chromium)
+/nix/store/ilhrxff0xz1dfh3jlr8hr7yvngyj4l0w-ungoogled-chromium-92.0.4515.159/bin/chromium
+```
+
+cc: @primeos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137688
