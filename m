@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yacreader: 9.7.1 -> 9.8.2
-Date: Mon, 13 Sep 2021 03:19:16 +0000
-Message-ID: <134009.merged.1631503156@nixpkgs.nixlore.dev>
-In-Reply-To: <134009@nixpkgs.nixlore.dev>
-References: <134009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2021.08.02 -> 2021.08.10
+Date: Mon, 13 Sep 2021 22:01:18 +0000
+Message-ID: <133762.c918610668@nixpkgs.nixlore.dev>
+In-Reply-To: <133762@nixpkgs.nixlore.dev>
+References: <133762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134009
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133762#issuecomment-918610668
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85568eb45cefe1838fe3f6d2eef8dcccdf04ceab.
+Both the upgrade and the 0 fix have been added to master in different PRs
+
+Thanks for the PR anyways, it had some useful fixes that were copied.
