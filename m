@@ -1,40 +1,21 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgroundcontrol: 4.1.3 -> 4.1.4
-Date: Mon, 13 Sep 2021 04:13:08 +0000
-Message-ID: <137608.patch.03111112cc69@nixpkgs.nixlore.dev>
-In-Reply-To: <137608@nixpkgs.nixlore.dev>
-References: <137608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.3.5 -> 0.3.8
+Date: Mon, 13 Sep 2021 04:35:17 +0000
+Message-ID: <137576.r752303946@nixpkgs.nixlore.dev>
+In-Reply-To: <137576@nixpkgs.nixlore.dev>
+References: <137576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137608/commits/03111112cc69ed3a90d5b538c5c73d3f565da247
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137576#pullrequestreview-752303946
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/robotics/qgroundcontrol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/science/robotics/qgroundcontrol/default.nix b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-index 2759723841cc..76d2318cead4 100644
---- a/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-+++ b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-@@ -6,7 +6,7 @@
- 
- mkDerivation rec {
-   pname = "qgroundcontrol";
--  version = "4.1.3";
-+  version = "4.1.4";
- 
-   qtInputs = [
-     qtbase qtcharts qtlocation qtserialport qtsvg qtquickcontrols2
-@@ -62,7 +62,7 @@ mkDerivation rec {
-     owner = "mavlink";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0fbf564vzckvy1dc8f6yd8vpnzwzsgynva13bl2ks06768rrq9fb";
-+    sha256 = "0lhc36jpy7a5bnysqi574nk5izglj557mf8n9lcsgvzwxlkb2rbf";
-     fetchSubmodules = true;
-   };
- 
+#### The app no longer runs with this upgrade, please don't merge this.
+
+```
+/nix/store/wplafnwam87nmyxgkgqbdz80cchwgbdw-electron-14.0.0/lib/electron/.electron-wrapped /nix/store/xhn2abg7kgch8w6rlp76dwwldnnacp4n-logseq-0.3.8/share/logseq/resources/app: symbol lookup error: /nix/store/xhn2abg7kgch8w6rlp76dwwldnnacp4n-logseq-0.3.8/share/logseq/resources/app/node_modules/better-sqlite3/build/Release/better_sqlite3.node: undefined symbol: _ZN2v816FunctionTemplate3NewEPNS_7IsolateEPFvRKNS_20FunctionCallbackInfoINS_5ValueEEEENS_5LocalIS4_EENSA_INS_9SignatureEEEiNS_19ConstructorBehaviorENS_14SideEffectTypeEPKNS_9CFunctionE
+```
