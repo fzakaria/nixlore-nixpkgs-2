@@ -1,15 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.05] nixos/amazonImageZfs: init
-Date: Mon, 13 Sep 2021 19:39:22 +0000
-Message-ID: <137665.c918515926@nixpkgs.nixlore.dev>
-In-Reply-To: <137665@nixpkgs.nixlore.dev>
-References: <137665@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 92 on Sway - Menus are invisible and freeze the whole UI
+Date: Mon, 13 Sep 2021 19:40:05 +0000
+Message-ID: <137649.c918516355@nixpkgs.nixlore.dev>
+In-Reply-To: <137649@nixpkgs.nixlore.dev>
+References: <137649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137665#issuecomment-918515926
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137649#issuecomment-918516355
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a base image with both PRs merged built from `nixos/release.nix` builds and executes as expected :+1:
+The two patches applied, menus and form overlays are visible again and the freezing is gone. Thank you @lovesegfault
