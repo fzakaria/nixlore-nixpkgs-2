@@ -1,23 +1,15 @@
-From: "remgodow" <remgodow@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-mail: 4.12.2 -> 4.12.7
-Date: Mon, 13 Sep 2021 17:53:17 +0000
-Message-ID: <136403.rc707557780@nixpkgs.nixlore.dev>
-In-Reply-To: <136403.rc706914223@nixpkgs.nixlore.dev>
-References: <136403@nixpkgs.nixlore.dev> <136403.rc706914223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cpython: 3.9.6 -> 3.9.7; 3.8.11 -> 3.8.12; 3.7.11-> 3.7.12; 3.6.14 -> 3.6.15; 3.10.0-rc1 -> 3.10.0
+Date: Mon, 13 Sep 2021 19:42:21 +0000
+Message-ID: <136254.c918517855@nixpkgs.nixlore.dev>
+In-Reply-To: <136254@nixpkgs.nixlore.dev>
+References: <136254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136403#discussion_r707557780
-X-GitHub-Login: remgodow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136254#issuecomment-918517855
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/electron-mail/default.nix b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
-> @@ -1,13 +1,13 @@
-> -{ appimageTools, lib, fetchurl }:
-> +{ appimageTools, lib, fetchurl, libsecret }:
->  
-> -let
-> +stdenv.mkDerivation rec {
-
-sure thing, i missed that during rebase
+unfortunately, python36Packages.requests seems to fail because of a failure in pytest-xdist
