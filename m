@@ -1,40 +1,39 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "kafkacat: 1.6.0 -> 1.7.0"
-Date: Mon, 13 Sep 2021 02:07:30 +0000
-Message-ID: <137602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "kafkacat: 1.6.0 -> 1.7.0"
+Date: Mon, 13 Sep 2021 02:07:31 +0000
+Message-ID: <137602.patch.f012faeae986@nixpkgs.nixlore.dev>
+In-Reply-To: <137602@nixpkgs.nixlore.dev>
+References: <137602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137602/commits/f012faeae9867724ca3723738b99fceb02999ef6
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This reverts commit 1acdcbbec7ae479b3daadcaa3cea4e1fba7ca746.
-
-###### Motivation for this change
-
-I accidentally merged this in https://github.com/NixOS/nixpkgs/pull/135512
-
-cc @nyarly
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137602
-base-commit: 10bd2ab8fd18e779d8067f0644cf87c2a7f445c2
+ pkgs/development/tools/kafkacat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/kafkacat/default.nix b/pkgs/development/tools/kafkacat/default.nix
+index b60c36df7254..5493bf24428d 100644
+--- a/pkgs/development/tools/kafkacat/default.nix
++++ b/pkgs/development/tools/kafkacat/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   pname = "kafkacat";
+ 
+-  version = "1.7.0";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "edenhill";
+     repo = "kafkacat";
+     rev = version;
+-    sha256 = "sha256-koDhj/RQc9fhfqjrJylhURw6tppPELhLlBGbNVJsii8=";
++    sha256 = "0z3bw00s269myfd1xqksjyznmgp74xfs09xqlq347adsgby3cmfs";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
