@@ -1,24 +1,17 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kinto.sh
-Date: Mon, 13 Sep 2021 22:54:16 +0000
-Message-ID: <137698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: 10.2 -> 11.1
+Date: Mon, 13 Sep 2021 22:56:59 +0000
+Message-ID: <137628.c918643095@nixpkgs.nixlore.dev>
+In-Reply-To: <137628@nixpkgs.nixlore.dev>
+References: <137628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137698
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137628#issuecomment-918643095
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Kinto.sh**
-_Mac-style shortcut keys for Linux & Windows_
+@ofborg build python3.tests.cpython-gdb
 
-**Metadata**
-
-* homepage URL: https://github.com/rbreaves/kinto
-* source URL: https://github.com/rbreaves/kinto
-* license: gpl2+
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137698
+(hope that's not too much)
