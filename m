@@ -1,34 +1,36 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.helbling@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] earlybird: install module configuration
-Date: Mon, 13 Sep 2021 15:48:19 +0000
-Message-ID: <137658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] earlybird: install module configuration
+Date: Mon, 13 Sep 2021 15:48:20 +0000
+Message-ID: <137658.patch.0fa6ccf66a9b@nixpkgs.nixlore.dev>
+In-Reply-To: <137658@nixpkgs.nixlore.dev>
+References: <137658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137658/commits/0fa6ccf66a9ba6c2029c57878b4771800509e376
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137658
-base-commit: 8010965b2f0d37ecb3b81ab7086bf4bf911c8105
+ pkgs/tools/security/earlybird/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/security/earlybird/default.nix b/pkgs/tools/security/earlybird/default.nix
+index 30916acda720..d24601895d0d 100644
+--- a/pkgs/tools/security/earlybird/default.nix
++++ b/pkgs/tools/security/earlybird/default.nix
+@@ -17,6 +17,13 @@ buildGoModule {
+ 
+   vendorSha256 = "oSHBR1EvK/1+cXqGNCE9tWn6Kd/BwNY3m5XrKCAijhA=";
+ 
++  # install module configuration
++  postFixup = ''
++    mkdir -p $out/share/earlybird
++    cp -a config $out/share/earlybird
++    cp .ge_ignore $out/share/earlybird
++  '';
++
+   meta = with lib; {
+     description = "A sensitive data detection tool capable of scanning source code repositories for passwords, key files, and more";
+     homepage = "https://github.com/americanexpress/earlybird";
