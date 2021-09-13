@@ -1,41 +1,39 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] linux-rt_5_4: 5.4.143-rt63 -> 5.4.143-rt64
-Date: Mon, 13 Sep 2021 09:19:52 +0000
-Message-ID: <137631.patch.34570a89c068@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] imagemagick: 7.1.0-5 -> 7.1.0-6
+Date: Mon, 13 Sep 2021 09:19:53 +0000
+Message-ID: <137631.patch.91fd4cf610f5@nixpkgs.nixlore.dev>
 In-Reply-To: <137631@nixpkgs.nixlore.dev>
 References: <137631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137631/commits/34570a89c068a02bb2971b049b674f7b4a2eea1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137631/commits/91fd4cf610f5c4998f8703a7ec70843c6d657fab
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5698fc0dfc669166371b07a12ed6908696b2776c)
+(cherry picked from commit 3e0e70d1d3f2d642534a21dfaa6a0b3bd3a78f2f)
 ---
- pkgs/os-specific/linux/kernel/linux-rt-5.4.nix | 4 ++--
+ pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-index 7a1a4203cd83..ec065e6833e2 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index ce1dbc8e3e84..f9cc4ce0cb67 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -18,13 +18,13 @@ in
  
- let
--  version = "5.4.143-rt63"; # updated by ./update-rt.sh
-+  version = "5.4.143-rt64"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -21,7 +21,7 @@ in buildLinux (args // {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "13d9sx6vw3hlh0cpccfsfqkjj6yfjmbh4wp4x6ry84i39lrfbwg3";
-+      sha256 = "0prfrvk2ds20sclikizzgg5qf4mfcyaymp9r272d5nj35293622n";
-     };
-   }; in [ rt-patch ] ++ lib.remove rt-patch kernelPatches;
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "7.1.0-5";
++  version = "7.1.0-6";
  
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     rev = version;
+-    sha256 = "sha256-iXE3kVpJHMuZ+H6aaZ1GuOUHnP0lO/Q1F5yK8sPPS3M=";
++    sha256 = "sha256-rwaMAkbSBTdrJ+OVZfAOBIp1tmC7/TC34w5gBIe+J94=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
