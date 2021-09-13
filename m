@@ -1,13 +1,13 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] r-modules: R bioc updater revised
-Date: Mon, 13 Sep 2021 13:42:23 +0000
-Message-ID: <127790.rc707346675@nixpkgs.nixlore.dev>
-In-Reply-To: <127790.patch.8b565e95a470@nixpkgs.nixlore.dev>
-References: <127790@nixpkgs.nixlore.dev> <127790.patch.8b565e95a470@nixpkgs.nixlore.dev>
+Date: Mon, 13 Sep 2021 23:53:19 +0000
+Message-ID: <127790.rc707796862@nixpkgs.nixlore.dev>
+In-Reply-To: <127790.rc707346675@nixpkgs.nixlore.dev>
+References: <127790@nixpkgs.nixlore.dev> <127790.rc707346675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#discussion_r707346675
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#discussion_r707796862
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,16 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +                cacert
 > +                nix];
 
-The spacing here looks a bit funny. Two options which are consistent with the rest of nixpkgs are:
-
-```
-  buildInputs = [
-    wget
-    cacert
-    nix
-  ];
-  ```
-or
-```
-  buildInputs = [ wget cacert nix ];
-```
+Thank you for the feedback, fixed and pushed.
