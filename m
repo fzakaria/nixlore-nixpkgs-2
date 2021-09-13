@@ -1,42 +1,63 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lunatic: init at 0.6.2
-Date: Mon, 13 Sep 2021 22:50:11 +0000
-Message-ID: <137697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lunatic: init at 0.6.2
+Date: Mon, 13 Sep 2021 22:50:12 +0000
+Message-ID: <137697.patch.9bd8dc43f5ff@nixpkgs.nixlore.dev>
+In-Reply-To: <137697@nixpkgs.nixlore.dev>
+References: <137697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137697/commits/9bd8dc43f5fffca3d83153ed21ae5230415b6cfe
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Lunatic is an Erlang inspired runtime for WebAssembly
-
-Tested with a simple hello world program
-
-requires rust 1.54
-
-https://github.com/lunatic-solutions/lunatic
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137697
-base-commit: dc73ffe1bdf50d1fc2402a688411c1e43a0bfb25
+ .../interpreters/lunatic/default.nix          | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/interpreters/lunatic/default.nix
+
+diff --git a/pkgs/development/interpreters/lunatic/default.nix b/pkgs/development/interpreters/lunatic/default.nix
+new file mode 100644
+index 000000000000..39e8323e194c
+--- /dev/null
++++ b/pkgs/development/interpreters/lunatic/default.nix
+@@ -0,0 +1,24 @@
++{ cmake, fetchFromGitHub, lib, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "lunatic";
++  version = "0.6.2";
++
++  src = fetchFromGitHub {
++    owner = "lunatic-solutions";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1dz8v19jw9v55p3mz4932v6z24ihp6wk238n4d4lx9xj91mf3g6r";
++  };
++
++  cargoSha256 = "1rkxl27l6ydmcq3flc6qbnd7zmpkfmyc86b8q4pi7dwhqnd5g70g";
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    description = "An Erlang inspired runtime for WebAssembly";
++    homepage = "https://lunatic.solutions";
++    license = with licenses; [ mit /* or */ asl20 ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b32996992937..73c0d572d75d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7049,6 +7049,8 @@ with pkgs;
+ 
+   ltris = callPackage ../games/ltris { };
+ 
++  lunatic = callPackage ../development/interpreters/lunatic { };
++
+   lv = callPackage ../tools/text/lv { };
+ 
+   lxc = callPackage ../os-specific/linux/lxc {
