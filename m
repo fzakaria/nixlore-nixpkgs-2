@@ -1,30 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4: Can't mount SD card during boot [new model]
-Date: Mon, 13 Sep 2021 16:21:44 +0000
-Message-ID: <135828.c918359063@nixpkgs.nixlore.dev>
-In-Reply-To: <135828@nixpkgs.nixlore.dev>
-References: <135828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] D compiler update
+Date: Mon, 13 Sep 2021 16:36:56 +0000
+Message-ID: <135905.merged.1631551016@nixpkgs.nixlore.dev>
+In-Reply-To: <135905@nixpkgs.nixlore.dev>
+References: <135905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-918359063
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135905
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying the `emmc2bus` change from the running DT makes things work fine. Here it is as an overlay:
-```dts
-// SPDX-License-Identifier: GPL-2.0
-/dts-v1/;
-/plugin/;
-/ {
-    compatible = "brcm,bcm2711";
-    fragment@1 {
-        target = <&emmc2bus>;
-        __overlay__ {
-            dma-ranges = <0x00 0x00 0x00 0x00 0xfc000000>;
-        };
-    };
-};
-```
-There's also an interesting note in the device tree: https://github.com/raspberrypi/linux/blob/rpi-5.10.y/arch/arm/boot/dts/bcm2711.dtsi#L423
+Merged into master as fcf539779386c1956b5193f3e63c87427e0158ab.
