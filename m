@@ -1,35 +1,15 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] blas: fix library id on darwin
-Date: Mon, 13 Sep 2021 09:18:38 +0000
-Message-ID: <137631.patch.d294ef4aa917@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] Merge staging-next-21.05 into staging-21.05
+Date: Mon, 13 Sep 2021 09:18:39 +0000
+Message-ID: <137631.patch.91f7d8fc8082@nixpkgs.nixlore.dev>
 In-Reply-To: <137631@nixpkgs.nixlore.dev>
 References: <137631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137631/commits/d294ef4aa917bd3ee704fc5f9e5a5fb890acafd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137631/commits/91f7d8fc80822c8aeaa93595f6756825a35ed1ec
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dyld: lazy symbol binding failed: Symbol not found: _dsyevd_
-  Referenced from: /nix/store/lr8grz1knmh6vc7j830gni0ka68qf1lk-xfitter-2.0.1/bin/xfitter
-  Expected in: /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
-(cherry picked from commit de4c61a51501de52937b5299dbd598cbe0b97aac)
----
- pkgs/build-support/alternatives/blas/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/alternatives/blas/default.nix b/pkgs/build-support/alternatives/blas/default.nix
-index cf880677fddc..b771e182fe5a 100644
---- a/pkgs/build-support/alternatives/blas/default.nix
-+++ b/pkgs/build-support/alternatives/blas/default.nix
-@@ -83,7 +83,7 @@ stdenv.mkDerivation {
-   patchelf --set-rpath "$(patchelf --print-rpath $out/lib/libblas${canonicalExtension}):${lib.getLib blasProvider}/lib" $out/lib/libblas${canonicalExtension}
- '' else if stdenv.hostPlatform.isDarwin then ''
-   install_name_tool \
--    -id libblas${canonicalExtension} \
-+    -id $out/lib/libblas${canonicalExtension} \
-     -add_rpath ${lib.getLib blasProvider}/lib \
-     $out/lib/libblas${canonicalExtension}
- '' else "") + ''
+[nixlore: commit 91f7d8fc80822c8aeaa93595f6756825a35ed1ec is a merge and has no patch of its own.]
