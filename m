@@ -1,38 +1,36 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {pv,mosh}: fix on aarch64-darwin
-Date: Mon, 13 Sep 2021 03:31:48 +0000
-Message-ID: <137605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pv: 1.6.6 -> 1.6.20
+Date: Mon, 13 Sep 2021 03:31:49 +0000
+Message-ID: <137605.patch.765dd20a6c29@nixpkgs.nixlore.dev>
+In-Reply-To: <137605@nixpkgs.nixlore.dev>
+References: <137605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137605/commits/765dd20a6c29a9ce7d0691d25c0770986dcfc2df
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These fix some trivial incompatibilities with the Apple Silicon toolchain using patches that are already in Homebrew.
-
-I also bumped the (tragically orphaned for >2 years) `pv` package while I was at it.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137605
-base-commit: 85568eb45cefe1838fe3f6d2eef8dcccdf04ceab
+ pkgs/tools/misc/pv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/pv/default.nix b/pkgs/tools/misc/pv/default.nix
+index 013ddb8e3dab..7b5403eefe11 100644
+--- a/pkgs/tools/misc/pv/default.nix
++++ b/pkgs/tools/misc/pv/default.nix
+@@ -1,11 +1,11 @@
+ { lib, stdenv, fetchurl } :
+ 
+ stdenv.mkDerivation rec {
+-  name = "pv-1.6.6";
++  name = "pv-1.6.20";
+ 
+   src = fetchurl {
+     url = "https://www.ivarch.com/programs/sources/${name}.tar.bz2";
+-    sha256 = "1wbk14xh9rfypiwyy68ssl8dliyji30ly70qki1y2xx3ywszk3k0";
++    sha256 = "00y6zla8h653sn4axgqz7rr0x79vfwl62a7gn6lzn607zwg9acg8";
+   };
+ 
+   meta = {
