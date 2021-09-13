@@ -1,21 +1,34 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrs: 0.8.10 -> 0.8.11
-Date: Mon, 13 Sep 2021 13:18:41 +0000
-Message-ID: <137647.c918182054@nixpkgs.nixlore.dev>
-In-Reply-To: <137647@nixpkgs.nixlore.dev>
-References: <137647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix typo in maintainers-list key ID
+Date: Mon, 13 Sep 2021 13:28:04 +0000
+Message-ID: <137651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137647#issuecomment-918182054
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137651
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the CI build issue:
+###### Motivation for this change
 
-```
-hash mismatch in fixed-output derivation '/nix/store/4bbhd2j44y7361wbv8wwn871ggxw6rvm-electrs-0.8.11-vendor.tar.gz':
-  wanted: sha256:1cg64aj5gmkl7ddqhycdflmgk8k0kyasxgyayfdglg1wrm4k96z5
-  got:    sha256:0yl50ryxidbs9wkabz919mgbmsgsqjp1bjw792l1lkgncq8z9r5b
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137651
+base-commit: 1d67a676d4150227a057100c710984dd44470f40
