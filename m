@@ -1,221 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pam_tty_audit and corresponding option in pam module
-Date: Mon, 13 Sep 2021 15:33:01 +0000
-Message-ID: <137646.c918313928@nixpkgs.nixlore.dev>
-In-Reply-To: <137646@nixpkgs.nixlore.dev>
-References: <137646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbeans: 12.4 -> 12.5
+Date: Mon, 13 Sep 2021 15:41:27 +0000
+Message-ID: <137657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137646#issuecomment-918313928
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137657
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137646` at c1d6bd2e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Updated to next release version.
 
-  140 packages marked as broken and skipped:
+###### Things done
 
-- adobe-reader
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- adoptopenjdk-jre-openj9-bin-13
-- adoptopenjdk-jre-openj9-bin-14
-- adoptopenjdk-openj9-bin-13
-- adoptopenjdk-openj9-bin-14
-- airtame
-- autotrace
-- blastem
-- cassandra_2_1
-- cassandra_2_2
-- clang-sierraHack
-- clang-sierraHack-stdenv
-- clickshare-csc1
-- curaByDagoma
-- cura_stable
-- darwin.CF
-- dcraw
-- displaycal
-- dvd-slideshow
-- eagle7
-- electron_3
-- electron_4
-- electron_5
-- epsxe
-- erlang_basho_R16B02
-- eterm
-- evilvte
-- ffmpeg_2
-- ffmpeg_2_8
-- ffmpeg_3
-- ffmpeg_3_4
-- git-dit
-- gitin
-- globalplatform
-- gnash
-- gogoclient
-- googleearth-pro
-- gppcscconnectionplugin
-- gpshell
-- grass
-- green-pdfviewer
-- gtmess
-- hadoop
-- hadoop_2_7
-- hadoop_2_8
-- hadoop_2_9
-- hplipWithPlugin_3_16_11
-- hplip_3_16_11
-- impressive
-- intecture-cli
-- invoice2data
-- ipsecTools
-- jboss
-- jfbpdf
-- jfbview
-- julia
-- julia-lts
-- julia_10
-- k2pdfopt
-- keyfinder
-- libav
-- libav_0_8
-- libav_11
-- libav_12
-- libgit2_0_27
-- libgroove
-- libnats-c
-- libvirt_5_9_0
-- linuxKernel.packages.hardkernel_4_14.amdgpu-pro
-- linuxKernel.packages.hardkernel_4_14.bcc
-- linuxKernel.packages.hardkernel_4_14.bpftrace
-- linuxKernel.packages.hardkernel_4_14.openrazer
-- linuxKernel.packages.hardkernel_4_14.prl-tools
-- linuxKernel.packages.hardkernel_4_14.sysdig
-- linuxKernel.packages.hardkernel_4_14.virtualbox
-- linuxKernel.packages.hardkernel_4_14.virtualboxGuestAdditions
-- linuxKernel.packages.hardkernel_4_14.xpadneo
-- linuxKernel.packages.hardkernel_4_14.zfs
-- linuxKernel.packages.hardkernel_4_14.zfsStable
-- linuxKernel.packages.hardkernel_4_14.zfsUnstable
-- linuxPackages_hardkernel_latest.amdgpu-pro
-- linuxPackages_hardkernel_latest.bcc
-- linuxPackages_hardkernel_latest.bpftrace
-- linuxPackages_hardkernel_latest.openrazer
-- linuxPackages_hardkernel_latest.prl-tools
-- linuxPackages_hardkernel_latest.sysdig
-- linuxPackages_hardkernel_latest.virtualbox
-- linuxPackages_hardkernel_latest.virtualboxGuestAdditions
-- linuxPackages_hardkernel_latest.xpadneo
-- linuxPackages_hardkernel_latest.zfs
-- linuxPackages_hardkernel_latest.zfsStable
-- linuxPackages_hardkernel_latest.zfsUnstable
-- loxodo
-- metamorphose2
-- mfcl8690cdwcupswrapper
-- mrxvt
-- mupdf_1_17
-- obinskit
-- odpdown
-- openrw
-- openssh_gssapi
-- openssh_hpn
-- opentsdb
-- oven-media-engine
-- ovftool
-- pbis-open
-- pcsxr
-- pdfdiff
-- pgadmin
-- pig
-- plover.stable
-- riak
-- ring-daemon
-- rxvt
-- scallion
-- scribus
-- scyther
-- shellinabox
-- sipwitch
-- spark
-- stepmania
-- swftools
-- termplay
-- torchat
-- twinkle
-- unicap
-- unifi-video
-- vdrPlugins.markad
-- vdrPlugins.vaapidevice
-- vdrPlugins.xineliboutput
-- volatility
-- vp
-- winpdb
-- xpdf
-- xsw
-- zgv
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  24690 packages skipped due to time constraints:
-
-- AusweisApp2
-- CHOWTapeModel
-- DisnixWebService
-- EBTKS
-- EmptyEpsilon
-- Fabric (python39Packages.Fabric)
-- LAStools
-- LASzip
-- LASzip2
-- Literate
-- ...
-
-  46 packages built successfully:
-
-- brotli
-- cmake
-- cmocka
-- cryptsetup
-- curl
-- e2fsprogs
-- eigen
-- graphite2
-- ilmbase
-- json_c
-- kbd
-- lcms2
-- libarchive
-- libcap
-- libcbor
-- libdevil-nox
-- libfido2
-- libipt
-- libjpeg (libjpeg_turbo)
-- libmng
-- libstemmer
-- libtiff
-- libusb1
-- libutp
-- libuuid (util-linuxMinimal)
-- libvori
-- libwebp
-- libzip
-- pam (linux-pam)
-- lua53Packages.luarocks
-- lvm2
-- openexr (openexr_2)
-- openssh
-- poppler_data
-- python39Packages.brotlicffi
-- soxr
-- sshlatex
-- su
-- systemdMinimal
-- vulkan-headers
-- woff2
-- xorg.libSM
-- xorg.libXmu
-- xorg.libXpm
-- xorg.libXt
-- zeromq (zeromq4)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137657
+base-commit: 8010965b2f0d37ecb3b81ab7086bf4bf911c8105
