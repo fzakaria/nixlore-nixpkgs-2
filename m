@@ -1,27 +1,23 @@
-From: "elliot-u410" <elliot-u410@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocl-icd: update platforms, remove outdated postPatch
-Date: Mon, 13 Sep 2021 01:11:58 +0000
-Message-ID: <137342.rc706945842@nixpkgs.nixlore.dev>
-In-Reply-To: <137342.rc706646736@nixpkgs.nixlore.dev>
-References: <137342@nixpkgs.nixlore.dev> <137342.rc706646736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-initial-setup: 40.3 -> 40.4
+Date: Mon, 13 Sep 2021 01:15:28 +0000
+Message-ID: <137551.r752244355@nixpkgs.nixlore.dev>
+In-Reply-To: <137551@nixpkgs.nixlore.dev>
+References: <137551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137342#discussion_r706945842
-X-GitHub-Login: elliot-u410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137551#pullrequestreview-752244355
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ocl-icd/default.nix b/pkgs/development/libraries/ocl-icd/default.nix
-> @@ -1,26 +1,24 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "https://forge.imag.fr/frs/download.php/810/${pname}-${version}.tar.gz";
-> -    sha256 = "0f14gpa13sdm0kzqv5yycp4pschbmi6n5fj7wl4ilspzsrqcgqr2";
-> +  src = fetchFromGitHub {
-> +    owner = "OCL-dev";
-> +    repo = "ocl-icd";
-> +    rev = "1165deedb2ae741cd76e60986f7c2cb5023059d9";
+Approved.
 
-Applied both changes.
+https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/blob/gnome-40/NEWS
+https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/compare/40.3...40.4
+
+* Bugs fixed:
+   - [!119 timezone: fix critical on startup when geoclue is disabled](https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/merge_requests/119)
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
