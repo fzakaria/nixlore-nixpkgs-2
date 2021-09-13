@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-unwrapped: workaround issues on non-Gnome wayland WM's on FF 92
-Date: Mon, 13 Sep 2021 17:45:37 +0000
-Message-ID: <137671.r753044763@nixpkgs.nixlore.dev>
-In-Reply-To: <137671@nixpkgs.nixlore.dev>
-References: <137671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.phonenumbers: 8.12.31 -> 8.12.32
+Date: Mon, 13 Sep 2021 17:52:06 +0000
+Message-ID: <137653.merged.1631555526@nixpkgs.nixlore.dev>
+In-Reply-To: <137653@nixpkgs.nixlore.dev>
+References: <137653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137671#pullrequestreview-753044763
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137653
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Sounds good.  I'm not running any affected configuration.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Merged into master as ea59da44e84ac92d5eebc7d6e5dd5a2873fe5379.
