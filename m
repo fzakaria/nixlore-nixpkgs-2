@@ -1,19 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "remgodow" <remgodow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cpython: 3.9.6 -> 3.9.7; 3.8.11 -> 3.8.12; 3.7.11-> 3.7.12; 3.6.14 -> 3.6.15; 3.10.0-rc1 -> 3.10.0
-Date: Mon, 13 Sep 2021 17:52:27 +0000
-Message-ID: <136254.c918432448@nixpkgs.nixlore.dev>
-In-Reply-To: <136254@nixpkgs.nixlore.dev>
-References: <136254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-mail: 4.12.2 -> 4.12.7
+Date: Mon, 13 Sep 2021 17:53:17 +0000
+Message-ID: <136403.rc707557780@nixpkgs.nixlore.dev>
+In-Reply-To: <136403.rc706914223@nixpkgs.nixlore.dev>
+References: <136403@nixpkgs.nixlore.dev> <136403.rc706914223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136254#issuecomment-918432448
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136403#discussion_r707557780
+X-GitHub-Login: remgodow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note 3.6 will be [EOL 2021-12](https://www.python.org/dev/peps/pep-0494/#and-beyond-schedule), and will thus need to be removed for NixOS 21.11.
-> 
-> I suggest changing the package to something else than `numpy` such as `py` or `setuptools`.
+> diff --git a/pkgs/applications/networking/mailreaders/electron-mail/default.nix b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
+> @@ -1,13 +1,13 @@
+> -{ appimageTools, lib, fetchurl }:
+> +{ appimageTools, lib, fetchurl, libsecret }:
+>  
+> -let
+> +stdenv.mkDerivation rec {
 
-Since python36 is essentially deprecated at this point (no longer being recursed into for derivations), I think it's okay to verify that `requests` still builds, and call it good. Very few people should be using python36 at this point
+sure thing, i missed that during rebase
