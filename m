@@ -1,36 +1,55 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcl: 0.6.1 -> 0.7.0
-Date: Mon, 13 Sep 2021 03:38:22 +0000
-Message-ID: <137606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcl: 0.6.1 -> 0.7.0
+Date: Mon, 13 Sep 2021 03:38:23 +0000
+Message-ID: <137606.patch.6b48a031d9cc@nixpkgs.nixlore.dev>
+In-Reply-To: <137606@nixpkgs.nixlore.dev>
+References: <137606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137606/commits/6b48a031d9cc47356b4e7e3e2cb8967446890261
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates fcl to the latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137606
-base-commit: 85568eb45cefe1838fe3f6d2eef8dcccdf04ceab
+ pkgs/development/libraries/fcl/default.nix | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/libraries/fcl/default.nix b/pkgs/development/libraries/fcl/default.nix
+index 33a600805846..4e13a3f7113f 100644
+--- a/pkgs/development/libraries/fcl/default.nix
++++ b/pkgs/development/libraries/fcl/default.nix
+@@ -2,30 +2,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fcl";
+-  version = "0.6.1";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "flexible-collision-library";
+     repo = pname;
+     rev = version;
+-    sha256 = "1i1sd0fsvk5d529aw8aw29bsmymqgcmj3ci35sz58nzp2wjn0l5d";
++    sha256 = "0f5lhg6f9np7w16s6wz4mb349bycil1irk8z8ylfjwllxi4n6x7a";
+   };
+ 
+-  patches = [
+-    # Disable SSE on Emscripten (required for the next patch to apply cleanly)
+-    # https://github.com/flexible-collision-library/fcl/pull/470
+-    (fetchpatch {
+-      url = "https://github.com/flexible-collision-library/fcl/commit/83a1af61ba4efa81ec0b552b3121100044a8cf46.patch";
+-      sha256 = "0bbkv4xpkl3c0i8qdlkghj6qkybrrd491c8rd2cqnxfgspcd40p0";
+-    })
+-    # Detect SSE support to fix building on ARM
+-    # https://github.com/flexible-collision-library/fcl/pull/506
+-    (fetchpatch {
+-      url = "https://github.com/flexible-collision-library/fcl/commit/cbfe1e9405aa68138ed1a8f33736429b85500dea.patch";
+-      sha256 = "18qip8gwhm3fvbz1cvzf625rh5msq8m4669ld1m60fv6z50clr9h";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake ];
+   propagatedBuildInputs = [ eigen libccd octomap ];
+ 
