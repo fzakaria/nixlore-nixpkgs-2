@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4: Can't mount SD card during boot [new model]
-Date: Mon, 13 Sep 2021 21:02:48 +0000
-Message-ID: <135828.c918573375@nixpkgs.nixlore.dev>
-In-Reply-To: <135828@nixpkgs.nixlore.dev>
-References: <135828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
+Date: Mon, 13 Sep 2021 22:03:00 +0000
+Message-ID: <135789.c918611797@nixpkgs.nixlore.dev>
+In-Reply-To: <135789@nixpkgs.nixlore.dev>
+References: <135789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-918573375
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-918611797
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anyone have a B0 stepping board on hand they can dump the DT from? I can upload my own dump from a C0 tomorrow morning, and then diff them.
+If it was my PR, I probably wouldn't include the comment.
