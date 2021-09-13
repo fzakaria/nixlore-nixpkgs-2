@@ -1,19 +1,52 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] vscodium: 1.59.1 -> 1.60.0
-Date: Mon, 13 Sep 2021 11:49:46 +0000
-Message-ID: <137439.c918113557@nixpkgs.nixlore.dev>
-In-Reply-To: <137439@nixpkgs.nixlore.dev>
-References: <137439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkgmap: 4608 -> 4806
+Date: Mon, 13 Sep 2021 12:19:43 +0000
+Message-ID: <137485.c918135372@nixpkgs.nixlore.dev>
+In-Reply-To: <137485@nixpkgs.nixlore.dev>
+References: <137485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137439#issuecomment-918113557
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137485#issuecomment-918135372
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @drupol What is the reason we need to backport this?
+Result of `nixpkgs-review pr 137485` at 95b15274 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-VSCode has its own package manager for extensions, they tend to break on older versions so we want to keep it updated in stable. It also explicitly requests in a comment in the derivation file:
+  1 package built successfully:
 
-https://github.com/NixOS/nixpkgs/blob/0602caca994542764e3ff44c107d56c91d18abc1/pkgs/applications/editors/vscode/vscodium.nix#L34-L35
+- mkgmap
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/misc/mkgmap/default.nix:54:3:
+```
+   |
+54 |   buildPhase = "ant";
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/applications/misc/mkgmap/default.nix:58:3:
+```
+   |
+58 |   checkPhase = "ant test";
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/mkgmap/default.nix:60:3:
+```
+   |
+60 |   installPhase = ''
+   |   ^
+```
