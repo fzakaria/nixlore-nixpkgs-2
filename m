@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.bitarray: 2.3.3 -> 2.3.4
-Date: Mon, 13 Sep 2021 02:46:49 +0000
-Message-ID: <137604.patch.3ca474305136@nixpkgs.nixlore.dev>
-In-Reply-To: <137604@nixpkgs.nixlore.dev>
-References: <137604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
+Date: Mon, 13 Sep 2021 02:50:13 +0000
+Message-ID: <137601.rc706970659@nixpkgs.nixlore.dev>
+In-Reply-To: <137601.patch.4687d7523bd0@nixpkgs.nixlore.dev>
+References: <137601@nixpkgs.nixlore.dev> <137601.patch.4687d7523bd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137604/commits/3ca47430513672fc42f1bb9f85bfecdb1618df05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r706970659
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bitarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+> @@ -133,6 +134,10 @@ stdenv.mkDerivation ({
+>        # nscd needs libgcc, and we don't want it dynamically linked
+>        # because we don't want it to depend on bootstrap-tools libs.
+>        echo "LDFLAGS-nscd += -static-libgcc" >> nscd/Makefile
+> +
+> +      # https://github.com/NixOS/nixpkgs/issues/124401
+> +      substituteInPlace resolv/netdb.h \
+> +            --replace /etc/protocols ${netbase}/etc/protocols
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index ad20467f162d..43cc2dbd5bce 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "bitarray";
--  version = "2.3.3";
-+  version = "2.3.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Dt9jCkRxpIYnrsC4QM87jhCQEZHTKPZRFWBCBFneKC4=";
-+    sha256 = "f19c62425576d3d1821ed711b94d1a4e5ede8f05ca121e99b6d978ed49c7a765";
-   };
- 
-   checkPhase = ''
+Debugged the build and here was the output:
+
+```
+#define _PATH_NETWORKS          "/etc/networks"
+#define _PATH_NSSWITCH_CONF     "/etc/nsswitch.conf"
+#define _PATH_PROTOCOLS         "/nix/store/5bx3ljs16wvm94v04mrl1ydpgy4y8500-netbase-v6.3/etc/protocols"
+#define _PATH_SERVICES          "/etc/services"
+```
