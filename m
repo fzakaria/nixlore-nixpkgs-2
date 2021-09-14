@@ -1,17 +1,26 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] r-modules: R bioc updater revised
-Date: Tue, 14 Sep 2021 02:13:15 +0000
-Message-ID: <127790.c918736196@nixpkgs.nixlore.dev>
-In-Reply-To: <127790@nixpkgs.nixlore.dev>
-References: <127790@nixpkgs.nixlore.dev>
+Date: Tue, 14 Sep 2021 05:34:25 +0000
+Message-ID: <127790.rc707924174@nixpkgs.nixlore.dev>
+In-Reply-To: <127790.rc707841828@nixpkgs.nixlore.dev>
+References: <127790@nixpkgs.nixlore.dev> <127790.rc707841828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#issuecomment-918736196
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#discussion_r707924174
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The bumped package set had a few conflicts with master, no PR at this stage.
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -43,21 +43,29 @@ let
+>    #
+>    deriveBioc = mkDerive {
+>      mkHomepage = {name, biocVersion, ...}: "https://bioconductor.org/packages/${biocVersion}/bioc/html/${name}.html";
+> -    mkUrls = {name, version, biocVersion}: [ "mirror://bioc/${biocVersion}/bioc/src/contrib/${name}_${version}.tar.gz"
+> -                                             "mirror://bioc/${biocVersion}/bioc/src/contrib/Archive/${name}/${name}_${version}.tar.gz"
+> -                                             "mirror://bioc/${biocVersion}/bioc/src/contrib/Archive/${name}_${version}.tar.gz" ];
 
-I've been working on an experimental update bot that runs daily, so you can pull the *-packages.nix files out of my tree https://github.com/jbedo/nixpkgs/tree/R if you want to avoid all the downloading and hashing. I merged your BIOC improvements into that branch to make the auto-update more reliable and I look forward to having your changes in nixpkgs.
+Sure, I added them in when I saw the whitespace changes requested in another PR review. I can't recall exactly which.
+
+I will spin the whitespace changes from default.nix off into a new PR, we can accept or close the PR from there.
