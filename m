@@ -1,35 +1,52 @@
-From: "jmc-figueira" <jmc.figueira@campus.fct.unl.pt>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-canary: 0.0.129 -> 0.0.130
-Date: Tue, 14 Sep 2021 19:13:08 +0000
-Message-ID: <137879.patch.dea8e689d196@nixpkgs.nixlore.dev>
-In-Reply-To: <137879@nixpkgs.nixlore.dev>
-References: <137879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.ufonormalizer: 0.6.0 -> 0.6.1
+Date: Tue, 14 Sep 2021 19:14:13 +0000
+Message-ID: <137873.c919441946@nixpkgs.nixlore.dev>
+In-Reply-To: <137873@nixpkgs.nixlore.dev>
+References: <137873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137879/commits/dea8e689d19687185c56892f625ef6cdcb564d32
-X-GitHub-Login: jmc-figueira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137873#issuecomment-919441946
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137873` at aee18b94 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 058e20da0ce5..ab1704681299 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -27,10 +27,10 @@ in {
-     pname = "discord-canary";
-     binaryName = "DiscordCanary";
-     desktopName = "Discord Canary";
--    version = "0.0.129";
-+    version = "0.0.130";
-     src = fetchurl {
-       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--      sha256 = "sha256:1x49vvd363w9xyrzjgmynj2b320hzpz388fh5vpp0q0qk8q3gwkk";
-+      sha256 = "sha256-UamSiwjR68Pfm3uyHaI871VaGwIKJ5DShl8uE3rvX+U=";
-     };
-   };
- }.${branch}
+  5 packages failed to build:
+
+- python38Packages.afdko <https://gist.github.com/a34f9b935396dd4e54cae615ae0c7f39>
+- python38Packages.nototools <https://gist.github.com/8f4d3cb0f4c76fae4e21de988c2ff2bd>
+- python39Packages.afdko <https://gist.github.com/ae0b00096f21f106fc258d76eb11b261>
+- python39Packages.nototools <https://gist.github.com/ec6457948742c0dc79018705bf57fec5>
+- twitter-color-emoji <https://gist.github.com/420a9089f09e8b779da09da4d3131ef6>
+
+  1 package skipped due to time constraints:
+
+- noto-fonts-emoji
+
+  2 packages built successfully:
+
+- python38Packages.ufonormalizer
+- python39Packages.ufonormalizer
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 137873` at aee18b94 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- noto-fonts-emoji
+
+  6 packages built successfully:
+
+- python38Packages.afdko
+- python38Packages.nototools
+- python38Packages.ufonormalizer
+- python39Packages.afdko
+- python39Packages.nototools
+- python39Packages.ufonormalizer
