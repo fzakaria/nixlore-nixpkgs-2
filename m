@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sniffglue: 0.13.0 -> 0.13.1
-Date: Tue, 14 Sep 2021 23:34:19 +0000
-Message-ID: <137923.patch.e2cce9e0ca53@nixpkgs.nixlore.dev>
-In-Reply-To: <137923@nixpkgs.nixlore.dev>
-References: <137923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] OpenStack: init several clients
+Date: Tue, 14 Sep 2021 23:34:56 +0000
+Message-ID: <137838.rc708731190@nixpkgs.nixlore.dev>
+In-Reply-To: <137838.patch.0379ff190e3a@nixpkgs.nixlore.dev>
+References: <137838@nixpkgs.nixlore.dev> <137838.patch.0379ff190e3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137923/commits/e2cce9e0ca53578229099d08baf0b52794bbad4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137838#discussion_r708731190
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/sniffglue/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-glanceclient/default.nix b/pkgs/development/python-modules/python-glanceclient/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    testscenarios
+> +    ddt
+> +    requests-mock
+> +  ];
+> +
+> +  checkPhase = ''
+> +    substituteInPlace glanceclient/tests/unit/v1/test_shell.py \
+> +      --replace "/bin/echo" "${coreutils}/bin/echo"
 
-diff --git a/pkgs/tools/networking/sniffglue/default.nix b/pkgs/tools/networking/sniffglue/default.nix
-index 5800df6950ba..502ab323e8e2 100644
---- a/pkgs/tools/networking/sniffglue/default.nix
-+++ b/pkgs/tools/networking/sniffglue/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sniffglue";
--  version = "0.13.0";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "kpcyrd";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-UZLVkTkuJPzju9fl4N6Lgdn3gNBpKruNFxDcoTwdtYc=";
-+    sha256 = "sha256-P8ubw523sw1O6Gpruy1Wa/Y0I3qJgvMdT53wBBoEGhE=";
-   };
- 
--  cargoSha256 = "sha256-bHwp0U83uvhFOi9oaeVwNrqHkxK2IQs/bvxqUl/rpjI=";
-+  cargoSha256 = "sha256-+Wh+/C9LvYppCghv11e8NKNhiMy0SV4S3nEWA6b1hQk=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Please move this to postPatch.
