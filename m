@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.cliff: fix missing dependency, tests and adopt to openstack team
-Date: Tue, 14 Sep 2021 11:59:00 +0000
-Message-ID: <137557.rc708194624@nixpkgs.nixlore.dev>
-In-Reply-To: <137557.rc707409925@nixpkgs.nixlore.dev>
-References: <137557@nixpkgs.nixlore.dev> <137557.rc707409925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tty-solitaire: 1.3.0 -> 1.3.1
+Date: Tue, 14 Sep 2021 12:00:15 +0000
+Message-ID: <137696.merged.1631620815@nixpkgs.nixlore.dev>
+In-Reply-To: <137696@nixpkgs.nixlore.dev>
+References: <137696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137557#discussion_r708194624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137696
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
-> @@ -23,34 +20,33 @@ buildPythonPackage rec {
-> [...]
-> -    "cliff/tests/test_app.py"
-> -    "cliff/tests/test_command.py"
-> -    "cliff/tests/test_help.py"
-> -    "cliff/tests/test_lister.py"
-> -  ];
-> +  passthru.tests = {
-> +    pytest = callPackage ./tests.nix {};
-> +  };
-
-Good catch! Thank you!
+Merged into master as 5e330a21785bfda47970e32af726f414abd6d91c.
