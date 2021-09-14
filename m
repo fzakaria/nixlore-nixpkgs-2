@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.cliff: fix missing dependency, tests and adopt to openstack team
-Date: Tue, 14 Sep 2021 11:56:32 +0000
-Message-ID: <137557.rc708192760@nixpkgs.nixlore.dev>
-In-Reply-To: <137557.rc707401208@nixpkgs.nixlore.dev>
-References: <137557@nixpkgs.nixlore.dev> <137557.rc707401208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.11.0 -> 1.11.1
+Date: Tue, 14 Sep 2021 11:57:22 +0000
+Message-ID: <137801.c919080632@nixpkgs.nixlore.dev>
+In-Reply-To: <137801@nixpkgs.nixlore.dev>
+References: <137801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137557#discussion_r708192760
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137801#issuecomment-919080632
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/autopage/default.nix b/pkgs/development/python-modules/autopage/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  format = "pyproject";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "18f511d8ef2e4d3cc22a986d345eab0e03f95b9fa80b74ca63b7fb001551dc42";
-> +  };
-> +
-
-They are run via stestr in passthru.
+@GrahamcOfBorg test slurm
+@GrahamcOfBorg build mpich
