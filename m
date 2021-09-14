@@ -1,30 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hurl: 1.3.0 -> 1.3.1
-Date: Tue, 14 Sep 2021 12:19:15 +0000
-Message-ID: <137800.c919095972@nixpkgs.nixlore.dev>
-In-Reply-To: <137800@nixpkgs.nixlore.dev>
-References: <137800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 2.3.0 -> 2.4.0
+Date: Tue, 14 Sep 2021 12:20:14 +0000
+Message-ID: <137766.r753865003@nixpkgs.nixlore.dev>
+In-Reply-To: <137766@nixpkgs.nixlore.dev>
+References: <137766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137800#issuecomment-919095972
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137766#pullrequestreview-753865003
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137800` at 0c8e2ce8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+Builds and works.
 
-- hurl <https://gist.github.com/d6e2b38ee1794413622cb013242788e6>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 137800` at 0c8e2ce8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- hurl
+Reviewed-by: DeeUnderscore <DeeUnderscore@users.noreply.github.com>
