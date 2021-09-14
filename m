@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot set trailing white space with bash-prompt in nixos nix.extraOptions
-Date: Fri, 10 Sep 2021 23:18:53 +0000
-Message-ID: <116238.c917268666@nixpkgs.nixlore.dev>
-In-Reply-To: <116238@nixpkgs.nixlore.dev>
-References: <116238@nixpkgs.nixlore.dev>
+Subject: Re: mattermost service: how to specify secrets?
+Date: Tue, 14 Sep 2021 06:59:53 +0000
+Message-ID: <116421.c918866452@nixpkgs.nixlore.dev>
+In-Reply-To: <116421@nixpkgs.nixlore.dev>
+References: <116421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116238#issuecomment-917268666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116421#issuecomment-918866452
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
