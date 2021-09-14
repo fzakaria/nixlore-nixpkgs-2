@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alembic: 1.8.2 -> 1.8.3
-Date: Tue, 14 Sep 2021 09:08:36 +0000
-Message-ID: <137717.merged.1631610516@nixpkgs.nixlore.dev>
-In-Reply-To: <137717@nixpkgs.nixlore.dev>
-References: <137717@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop crashes on startup
+Date: Tue, 14 Sep 2021 09:09:01 +0000
+Message-ID: <137659.c918963002@nixpkgs.nixlore.dev>
+In-Reply-To: <137659@nixpkgs.nixlore.dev>
+References: <137659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137659#issuecomment-918963002
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f4be47adfc5ea58956df43363660f7bdbb324de.
+6d0da63aecb701cead9322806550e44a4f82c760 could potentially help with `qt.svg: Error while inflating gzip file: SVG format check failed` (just as a quick FYI, I'm not maintaining the package anymore and only still listed for a smother transition).
