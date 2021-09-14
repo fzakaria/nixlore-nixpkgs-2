@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: 3.3.1 -> 3.3.2
-Date: Tue, 14 Sep 2021 11:43:00 +0000
-Message-ID: <137774.merged.1631619780@nixpkgs.nixlore.dev>
-In-Reply-To: <137774@nixpkgs.nixlore.dev>
-References: <137774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.black: 21.8b0 -> 21.9b0
+Date: Tue, 14 Sep 2021 11:44:15 +0000
+Message-ID: <137799.c919072083@nixpkgs.nixlore.dev>
+In-Reply-To: <137799@nixpkgs.nixlore.dev>
+References: <137799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137774
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137799#issuecomment-919072083
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63c716bc0a8336a772937ca69168a56de2c825fb.
+Should go to staging, because everything else would break the package on that branch.
