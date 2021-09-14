@@ -1,128 +1,136 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] pythonPackages.tempest: init 28.1.0
-Date: Tue, 14 Sep 2021 15:16:48 +0000
-Message-ID: <137838.patch.7e13a25c8e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] pythonPackages.python-manilaclient: init 3.0.0
+Date: Tue, 14 Sep 2021 15:16:49 +0000
+Message-ID: <137838.patch.823d821679e4@nixpkgs.nixlore.dev>
 In-Reply-To: <137838@nixpkgs.nixlore.dev>
 References: <137838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137838/commits/7e13a25c8e23c5bd6229863d6239594b5210d1db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137838/commits/823d821679e45b6911f9ae61712df6fbac195a62
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tempest/default.nix        | 89 +++++++++++++++++++
+ .../python-manilaclient/default.nix           | 58 +++++++++++++++++++
+ .../python-manilaclient/tests.nix             | 31 ++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/development/python-modules/tempest/default.nix
+ 3 files changed, 91 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-manilaclient/default.nix
+ create mode 100644 pkgs/development/python-modules/python-manilaclient/tests.nix
 
-diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
+diff --git a/pkgs/development/python-modules/python-manilaclient/default.nix b/pkgs/development/python-modules/python-manilaclient/default.nix
 new file mode 100644
-index 000000000000..760c9fd5e3d2
+index 000000000000..5ffe1a1ea730
 --- /dev/null
-+++ b/pkgs/development/python-modules/tempest/default.nix
-@@ -0,0 +1,89 @@
++++ b/pkgs/development/python-modules/python-manilaclient/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
 +, buildPythonApplication
 +, fetchPypi
 +, pbr
-+, cliff
-+, jsonschema
-+, testtools
-+, paramiko
-+, netaddr
-+, oslo-concurrency
 +, oslo-config
 +, oslo-log
-+, stestr
 +, oslo-serialization
 +, oslo-utils
-+, fixtures
-+, pyyaml
-+, subunit
-+, stevedore
 +, prettytable
-+, urllib3
++, requests
++, simplejson
++, Babel
++, osc-lib
++, python-keystoneclient
 +, debtcollector
-+, unittest2
-+, hacking
-+, oslotest
-+, bash
-+, python3
++, callPackage
 +}:
 +
 +buildPythonApplication rec {
-+  pname = "tempest";
-+  version = "28.0.0";
++  pname = "python-manilaclient";
++  version = "3.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "24fcc0baa2044454b17b6b4aa2b1b19682cf95eb92ca38a2f289d3cbc488b170";
++    sha256 = "2d90af35c5beccc53fa6b0f5a3c4b330a065e86924c33c42b017f18943ab2b05";
 +  };
 +
 +  propagatedBuildInputs = [
 +    pbr
-+    cliff
-+    jsonschema
-+    testtools
-+    paramiko
-+    netaddr
-+    oslo-concurrency
 +    oslo-config
 +    oslo-log
-+    stestr
 +    oslo-serialization
 +    oslo-utils
-+    fixtures
-+    pyyaml
-+    subunit
-+    stevedore
 +    prettytable
-+    urllib3
++    requests
++    simplejson
++    Babel
++    osc-lib
++    python-keystoneclient
 +    debtcollector
-+    unittest2
 +  ];
 +
-+  checkInputs = [
-+    stestr
-+    hacking
-+    oslotest
-+  ];
++  # Checks moved to 'passthru.tests' to workaround infinite recursion
++  doCheck = false;
 +
-+  checkPhase = ''
-+    # Tests expect these applications available as such.
-+    mkdir -p bin
-+    export PATH="$PWD/bin:$PATH"
-+    printf '#!${bash}/bin/bash\nexec ${python3.interpreter} -m tempest.cmd.main "$@"\n' > bin/tempest
-+    printf '#!${bash}/bin/bash\nexec ${python3.interpreter} -m tempest.cmd.subunit_describe_calls "$@"\n' > bin/subunit-describe-calls
-+    chmod +x bin/*
++  passthru.tests = {
++    tests = callPackage ./tests.nix { };
++  };
 +
-+    stestr --test-path tempest/tests run -e <(echo "
-+      tempest.tests.lib.cli.test_execute.TestExecute.test_execute_with_prefix
-+    ")
-+  '';
-+
-+  pythonImportsCheck = [ "tempest" ];
++  pythonImportsCheck = [ "manilaclient" ];
 +
 +  meta = with lib; {
-+    description = "An OpenStack integration test suite that runs against live OpenStack cluster and validates an OpenStack deployment";
-+    homepage = "https://github.com/openstack/tempest";
++    description = "Client library for OpenStack Manila API";
++    homepage = "https://github.com/openstack/python-manilaclient";
 +    license = licenses.asl20;
 +    maintainers = teams.openstack.members;
 +  };
 +}
+diff --git a/pkgs/development/python-modules/python-manilaclient/tests.nix b/pkgs/development/python-modules/python-manilaclient/tests.nix
+new file mode 100644
+index 000000000000..61615456225a
+--- /dev/null
++++ b/pkgs/development/python-modules/python-manilaclient/tests.nix
+@@ -0,0 +1,31 @@
++{ buildPythonPackage
++, python-manilaclient
++, stestr
++, ddt
++, tempest
++, mock
++, python-openstackclient
++}:
++
++buildPythonPackage rec {
++  pname = "python-manilaclient-tests";
++  inherit (python-manilaclient) version;
++
++  src = python-manilaclient.src;
++
++  dontBuild = true;
++  dontInstall = true;
++
++  checkInputs = [
++    python-manilaclient
++    stestr
++    ddt
++    tempest
++    mock
++    python-openstackclient
++  ];
++
++  checkPhase = ''
++    stestr run
++  '';
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 05a811e60f6a..4faa9ccbddd1 100644
+index 4faa9ccbddd1..9464249e4525 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8733,6 +8733,8 @@ in {
+@@ -7247,6 +7247,8 @@ in {
  
-   telfhash = callPackage ../development/python-modules/telfhash { };
+   python_magic = callPackage ../development/python-modules/python-magic { };
  
-+  tempest = callPackage ../development/python-modules/tempest { };
++  python-manilaclient = callPackage ../development/python-modules/python-manilaclient { };
 +
-   tempita = callPackage ../development/python-modules/tempita { };
- 
-   tempora = callPackage ../development/python-modules/tempora { };
+   python-mapnik = let
+     boost = pkgs.boost.override {
+       enablePython = true;
