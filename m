@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbec: 0.14.6 -> 0.14.8
-Date: Tue, 14 Sep 2021 21:31:24 +0000
-Message-ID: <137906.patch.975c480843d5@nixpkgs.nixlore.dev>
-In-Reply-To: <137906@nixpkgs.nixlore.dev>
-References: <137906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyradio: 0.8.7.2 -> 0.8.9.9
+Date: Tue, 14 Sep 2021 21:36:51 +0000
+Message-ID: <137907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137906/commits/975c480843d5b7469ef2bd6d9592064e470e9de7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137907
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/qbec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/qbec/default.nix b/pkgs/applications/networking/cluster/qbec/default.nix
-index f5fb6ee234c5..a83bf805d876 100644
---- a/pkgs/applications/networking/cluster/qbec/default.nix
-+++ b/pkgs/applications/networking/cluster/qbec/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "qbec";
--  version = "0.14.6";
-+  version = "0.14.8";
- 
-   src = fetchFromGitHub {
-     owner = "splunk";
-     repo = "qbec";
-     rev = "v${version}";
--    sha256 = "sha256-zsabEYmbWW6lwqyqpPIgCmA4PE6F5Byb8KT/PlLSlvY=";
-+    sha256 = "sha256-awuYmazBx7zv/WuDsePzdWNRcpAzLK7lf4L2W2Jbt3A=";
-   };
- 
-   vendorSha256 = "sha256-VOBRQJzATaY9DNRhZvYTRpoISikbzUAwS/1hUfce/44=";
+- version update
+- fixes https://github.com/NixOS/nixpkgs/issues/137898
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137907
+base-commit: 736d1d9e210c6edeff135da7e370aee968cd639b
