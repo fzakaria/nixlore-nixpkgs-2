@@ -1,15 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "N0lim" <N0lim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.ufonormalizer: 0.6.0 -> 0.6.1
-Date: Tue, 14 Sep 2021 18:36:53 +0000
-Message-ID: <137873.c919415556@nixpkgs.nixlore.dev>
-In-Reply-To: <137873@nixpkgs.nixlore.dev>
-References: <137873@nixpkgs.nixlore.dev>
+Subject: Vplanet
+Date: Tue, 14 Sep 2021 18:40:02 +0000
+Message-ID: <137875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137873#issuecomment-919415556
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137875
+X-GitHub-Login: N0lim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build noto-fonts-emoji
+Software to simulate planetary system evolution, with a focus on habitability.
+
+* source URL: https://github.com/VirtualPlanetaryLaboratory/vplanet
+* license: MIT
+* platforms: macOS 10+, Linux ( https://virtualplanetarylaboratory.github.io/vplanet/install.html )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137875
