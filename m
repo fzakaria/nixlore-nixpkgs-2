@@ -1,58 +1,30 @@
-From: "Noah Fontes" <noah@noahfontes.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] autoPatchelfHook: fix packages that use stdenvNoCC
-Date: Tue, 14 Sep 2021 20:25:24 +0000
-Message-ID: <137886.patch.a7f5e8321e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <137886@nixpkgs.nixlore.dev>
-References: <137886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluidsynth: 2.0.6 -> 2.2.3
+Date: Tue, 14 Sep 2021 20:26:56 +0000
+Message-ID: <137887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137886/commits/a7f5e8321e9db6f2cf2f3c6be7ce5cac28bff271
-X-GitHub-Login: impl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137887
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-autoPatchelfHook actually doesn't depend on stdenv and only needs
-bintools (with its wrapper). This change uses $NIX_BINTOOLS instead of
-$NIX_CC and makes the dependency on bintools explicit.
----
- pkgs/build-support/setup-hooks/auto-patchelf.sh | 4 ++--
- pkgs/top-level/all-packages.nix                 | 3 ++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index 7f95dc8043a2..4b3a1c5c3909 100644
---- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
-+++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -206,7 +206,7 @@ autoPatchelfFile() {
-     local dep rpath="" toPatch="$1"
- 
-     local interpreter
--    interpreter="$(< "$NIX_CC/nix-support/dynamic-linker")"
-+    interpreter="$(< "$NIX_BINTOOLS/nix-support/dynamic-linker")"
- 
-     local interpreterArch interpreterOsabi toPatchArch toPatchOsabi
-     interpreterArch="$(getBinArch "$interpreter")"
-@@ -236,7 +236,7 @@ autoPatchelfFile() {
-     fi
- 
-     local libcLib
--    libcLib="$(< "$NIX_CC/nix-support/orig-libc")/lib"
-+    libcLib="$(< "$NIX_BINTOOLS/nix-support/orig-libc")/lib"
- 
-     echo "searching for dependencies of $toPatch" >&2
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eb555741b36f..d24556eb7404 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -143,7 +143,8 @@ with pkgs;
- 
-   autorestic = callPackage ../tools/backup/autorestic { };
- 
--  autoPatchelfHook = makeSetupHook { name = "auto-patchelf-hook"; }
-+  autoPatchelfHook = makeSetupHook
-+    { name = "auto-patchelf-hook"; deps = [ bintools ]; }
-     ../build-support/setup-hooks/auto-patchelf.sh;
- 
-   appimageTools = callPackage ../build-support/appimage {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137887
+base-commit: 95f24a8a57f8eec49a99aba4ff1c08a4022db172
