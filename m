@@ -1,17 +1,22 @@
-From: "yesbox" <yesbox@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ccache:_4.4_=E2=86=92_4.4.1?=
-Date: Tue, 14 Sep 2021 21:12:28 +0000
-Message-ID: <137387.c919516515@nixpkgs.nixlore.dev>
-In-Reply-To: <137387@nixpkgs.nixlore.dev>
-References: <137387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsigcxx: 2.10.6 -> 3.0.7
+Date: Tue, 14 Sep 2021 21:17:40 +0000
+Message-ID: <137479.c919519873@nixpkgs.nixlore.dev>
+In-Reply-To: <137479@nixpkgs.nixlore.dev>
+References: <137479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137387#issuecomment-919516515
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137479#issuecomment-919519873
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm I'm sandboxing as well. The issue reproduces on every commit I've tried since the 4.4 bump. Maybe a filesystem issue? My nix store is on zfs, that's the only atypical part of my setup I can think of.
+Came here observing `cairomm` build failures in `staging`:
 
-Same problem here, also ZFS.
+```
+checking for CAIROMM... no
+configure: error: Package requirements (cairo >= 1.10.0 sigc++-2.0 >= 2.5.1 cairo-ft cairo-pdf cairo-png cairo-ps cairo-svg cairo-xlib cairo-xlib-xrender) were not met:
+
+No package 'sigc++-2.0' found
+```
