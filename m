@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Staging next
-Date: Tue, 14 Sep 2021 09:41:29 +0000
-Message-ID: <135477.c918988684@nixpkgs.nixlore.dev>
+Date: Tue, 14 Sep 2021 10:14:10 +0000
+Message-ID: <135477.c919013349@nixpkgs.nixlore.dev>
 In-Reply-To: <135477@nixpkgs.nixlore.dev>
 References: <135477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477#issuecomment-918988684
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135477#issuecomment-919013349
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is anyone aware of another blocker?  https://hydra.nixos.org/eval/1704286?compare=1704246
+I will fix all the python3Packages.google-* failures after this is merged to master. Will be probably multiple commits and updates. Same for everything maintained by the openstack team. But nothing that should block this PR any longer.
 
-There's still quite a lot regressions from `python3.pkgs` updates, and quite a fraction of *-darwin builds haven't finished yet (quarter of x86, most of aarch64)... but I think it might be all OK-ish to merge, as this iteration has been quite long already.  _I can fixup that mass issue from my previous comment._
+Please keep in mind that we did a mass python update with hundreds of updates. There will be some regressions and they will probably be fixed in the next days on master or at latest when the next nixos-unstable bump is and peoples config fails to build. The python ecosystem only has a limited amount of people and we simply cannot maintain all packages.
