@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Update Gambit, Gerbil, Glow
-Date: Fri, 10 Sep 2021 18:05:17 +0000
-Message-ID: <114449.c917104901@nixpkgs.nixlore.dev>
-In-Reply-To: <114449@nixpkgs.nixlore.dev>
-References: <114449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: etc
+Date: Tue, 14 Sep 2021 06:59:20 +0000
+Message-ID: <114151.c918866132@nixpkgs.nixlore.dev>
+In-Reply-To: <114151@nixpkgs.nixlore.dev>
+References: <114151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114449#issuecomment-917104901
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114151#issuecomment-918866132
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix is lazy, so `passthru` stuff can be used without building the derivation to which it is attached. `gerbil-support` makes sense, too, of course. I don't have strong opinions here, I just want to avoid global `lib` changes that are large enough to be controversial.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
