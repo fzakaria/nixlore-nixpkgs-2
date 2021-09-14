@@ -1,17 +1,37 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim 0.5.0 fails to build
-Date: Tue, 14 Sep 2021 14:46:08 +0000
-Message-ID: <137829.c919222118@nixpkgs.nixlore.dev>
-In-Reply-To: <137829@nixpkgs.nixlore.dev>
-References: <137829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtutilities: 6.3.3 -> 6.5.0
+Date: Tue, 14 Sep 2021 14:46:34 +0000
+Message-ID: <137806.c919222496@nixpkgs.nixlore.dev>
+In-Reply-To: <137806@nixpkgs.nixlore.dev>
+References: <137806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137829#issuecomment-919222118
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137806#issuecomment-919222496
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could it be that you specified a custom neovim `package` in `home-manager`? If so, the package is probably invalid.
+Result of `nixpkgs-review pr 137806` at 0242a364 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It looks like something other than unwrapped `neovim` is passed to the wrapper
+  6 packages built successfully:
+
+- libsForQt5.qtutilities (libsForQt515.qtutilities ,plasma5Packages.qtutilities)
+- libsForQt512.qtutilities
+- libsForQt514.qtutilities
+- syncthingtray
+- syncthingtray-minimal
+- tageditor
+
+--------
+
+Result of `nixpkgs-review pr 137806` at 0242a364 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- libsForQt5.qtutilities (libsForQt515.qtutilities ,plasma5Packages.qtutilities)
+- libsForQt512.qtutilities
+- libsForQt514.qtutilities
+- syncthingtray
+- syncthingtray-minimal
+- tageditor
