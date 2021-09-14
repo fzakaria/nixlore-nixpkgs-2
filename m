@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bosh-cli: 6.4.5 -> 6.4.6
-Date: Tue, 14 Sep 2021 02:42:41 +0000
-Message-ID: <137730.patch.b014bcf4163a@nixpkgs.nixlore.dev>
-In-Reply-To: <137730@nixpkgs.nixlore.dev>
-References: <137730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.black: allow setuptools_scm-6.3.0
+Date: Tue, 14 Sep 2021 02:47:18 +0000
+Message-ID: <137617.c918749422@nixpkgs.nixlore.dev>
+In-Reply-To: <137617@nixpkgs.nixlore.dev>
+References: <137617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137730/commits/b014bcf4163af5bcbee3e18de645c0d3ea9aedc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137617#issuecomment-918749422
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/bosh-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/bosh-cli/default.nix b/pkgs/applications/networking/cluster/bosh-cli/default.nix
-index 90105b1c4ebb..2dc1c1e86f2c 100644
---- a/pkgs/applications/networking/cluster/bosh-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/bosh-cli/default.nix
-@@ -8,13 +8,13 @@
- buildGoModule rec {
-   pname = "bosh-cli";
- 
--  version = "6.4.5";
-+  version = "6.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-/1JRje7SNrIsb3V1tq5ZW5zsURaQUzM/Jp3TMR0MfKw=";
-+    sha256 = "sha256-MNM8gyi7L00OSf2EIEQFAlH7oMrcZSubf6tWcgJJMeQ=";
-   };
-   vendorSha256 = null;
- 
+New black release with the packaging fixes: https://pypi.org/project/black/21.9b0/
