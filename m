@@ -1,21 +1,22 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "workflow" <workflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffsitter: init at 0.7.1
-Date: Mon, 13 Sep 2021 20:03:03 +0000
-Message-ID: <130835.c918531172@nixpkgs.nixlore.dev>
-In-Reply-To: <130835@nixpkgs.nixlore.dev>
-References: <130835@nixpkgs.nixlore.dev>
+Subject: Re: Audio Support for Dell XPS 17 9700
+Date: Tue, 14 Sep 2021 19:46:20 +0000
+Message-ID: <130882.c919462164@nixpkgs.nixlore.dev>
+In-Reply-To: <130882@nixpkgs.nixlore.dev>
+References: <130882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#issuecomment-918531172
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130882#issuecomment-919462164
+X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Hmm looked into it briefly but found no solution yet. Working around this by connecting a headset with a simple USB-C to Audiojack in, which has its own "sound card"
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+```
+$> record --list-devices
+card 2: A [USB-C to 3.5mm Headphone Jack A], device 0: USB Audio [USB Audio]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+  ```
