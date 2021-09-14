@@ -1,15 +1,68 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-cpp_4: init at 4.0.1
-Date: Tue, 14 Sep 2021 23:06:45 +0000
-Message-ID: <137707.c919572505@nixpkgs.nixlore.dev>
-In-Reply-To: <137707@nixpkgs.nixlore.dev>
-References: <137707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py-spy: 0.3.8 -> 0.3.9
+Date: Tue, 14 Sep 2021 23:07:45 +0000
+Message-ID: <137903.c919572930@nixpkgs.nixlore.dev>
+In-Reply-To: <137903@nixpkgs.nixlore.dev>
+References: <137903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137707#issuecomment-919572505
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137903#issuecomment-919572930
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re pyarrow: I have a follow up change on my fork ([commit](https://github.com/samuela/nixpkgs/commit/081923aaa4e8ab486b9033b40fd486cfb7bcf821)) that adds pyarrow_4 and pyarrow_5 versions. Everything seems to build and work fine for me. My plan was to contribute that change upstream after this PR lands.
+Result of `nixpkgs-review pr 137903` at d303157b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- py-spy
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `pkgsBuildBuild`.
+Near pkgs/development/tools/py-spy/default.nix:1:16:
+```
+  |
+1 | { lib, stdenv, pkgsBuildBuild, rustPlatform, fetchFromGitHub, pkg-config, libunwind, python3 }:
+  |                ^
+```
+- warning: unused-argument
+
+Unused argument: `pkg-config`.
+Near pkgs/development/tools/py-spy/default.nix:1:63:
+```
+  |
+1 | { lib, stdenv, pkgsBuildBuild, rustPlatform, fetchFromGitHub, pkg-config, libunwind, python3 }:
+  |                                                               ^
+```
+--------
+
+Result of `nixpkgs-review pr 137903` at d303157b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- py-spy
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `pkgsBuildBuild`.
+Near pkgs/development/tools/py-spy/default.nix:1:16:
+```
+  |
+1 | { lib, stdenv, pkgsBuildBuild, rustPlatform, fetchFromGitHub, pkg-config, libunwind, python3 }:
+  |                ^
+```
+- warning: unused-argument
+
+Unused argument: `pkg-config`.
+Near pkgs/development/tools/py-spy/default.nix:1:63:
+```
+  |
+1 | { lib, stdenv, pkgsBuildBuild, rustPlatform, fetchFromGitHub, pkg-config, libunwind, python3 }:
+  |                                                               ^
+```
