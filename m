@@ -1,38 +1,54 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdal: 3.3.1 -> 3.3.2
-Date: Tue, 14 Sep 2021 08:37:39 +0000
-Message-ID: <137774.patch.5c133e0acce9@nixpkgs.nixlore.dev>
-In-Reply-To: <137774@nixpkgs.nixlore.dev>
-References: <137774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ml-collections: init at 0.1.0
+Date: Tue, 14 Sep 2021 08:40:44 +0000
+Message-ID: <137768.c918940562@nixpkgs.nixlore.dev>
+In-Reply-To: <137768@nixpkgs.nixlore.dev>
+References: <137768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137774/commits/5c133e0acce9a0f401073411665ee661d0ef734d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137768#issuecomment-918940562
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gdal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137768` at ec77aeb0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index ca5eabd65302..d00b184cae43 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -7,13 +7,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "gdal";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "gdal";
-     rev = "v${version}";
--    sha256 = "0832w40a92cl8ydkv0pk7nl1ivhfhbhqbhmpqmdjpi0126jlm2y0";
-+    sha256 = "sha256-fla3EMDmuW0+vmmU0sgtLsGfO7dDApLQ2EoKJeR/1IM=";
-   };
- 
-   sourceRoot = "source/gdal";
+  2 packages built successfully:
+
+- python38Packages.ml-collections
+- python39Packages.ml-collections
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/ml-collections/default.nix:46:0:
+```
+   |
+46 |     description = "ML Collections is a library of Python collections designed for ML usecases.";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 137768` at ec77aeb0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.ml-collections
+- python39Packages.ml-collections
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/ml-collections/default.nix:46:0:
+```
+   |
+46 |     description = "ML Collections is a library of Python collections designed for ML usecases.";
+   | ^
+```
