@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Tue, 14 Sep 2021 02:59:31 +0000
-Message-ID: <128749.rc707870193@nixpkgs.nixlore.dev>
+Date: Tue, 14 Sep 2021 03:53:08 +0000
+Message-ID: <128749.rc707888204@nixpkgs.nixlore.dev>
 In-Reply-To: <128749.rc707870023@nixpkgs.nixlore.dev>
 References: <128749@nixpkgs.nixlore.dev> <128749.rc707870023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r707870193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r707888204
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +in stdenvNoCC.mkDerivation ({
 > +  inherit src production runScripts makeTarball preferLocalBuild;
 
-same with the npmFlags ?
+Last comment on this, I don't know what is the best practice here. But rather than inheriting variables that are unrelated to mkDerivation (I had to search the codebase to see if those variables where used elsewhere), could it make sense to use those variables directly where they are required? Something like
+- remove the inherit runScripts
+- inside the build phase have something like
+```
+''
+if  ! ${runScripts} ; then
+        NPM_FLAGS+=" --ignore-scripts"
+fi
+''
+```
