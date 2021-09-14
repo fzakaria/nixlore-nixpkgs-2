@@ -1,64 +1,38 @@
-From: "maisem" <maisem@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wineWowPackages do not build on darwin x86_64
-Date: Tue, 14 Sep 2021 03:14:26 +0000
-Message-ID: <137734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tts: 0.2.2 -> 0.3.0
+Date: Tue, 14 Sep 2021 03:15:14 +0000
+Message-ID: <137735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137734
-X-GitHub-Login: maisem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137735
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`wineWowPackages.stable` doesn't build on x86_64-darwin
-```
-❯ nix-env -iA nixpkgs.wineWowPackages.stable
-installing 'wine-wow-6.0'
-error: Multilib clang-7.1.0 not supported for 'x86_64-darwin'
-(use '--show-trace' to show detailed location information)
-```
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. on darwin with nixpkgs run
-   ```nix-env -iA nixpkgs.wineWowPackages.stable```
+https://github.com/coqui-ai/TTS/releases/tag/v0.3.0
 
-### Expected behavior
-Expected wine to install properly
+Closes #137609
 
-### Additional context
-Problem looks to be stemming from 
-```
-map (x: "${lib.getLib x}/lib") ([ stdenv.cc.cc ] ++ buildInputs)
-```
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/emulators/wine/base.nix#L92
+###### Things done
 
-### Notify maintainers
-@avnik @raskin @bendlas
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.3.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
- - channels(maisem): `"darwin, home-manager-20.09, nixpkgs-21.11pre294471.51bb9f3e9ab"`
- - channels(root): `"darwin, nixpkgs-21.05pre278688.c0e88185200"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/137734
+GitHub: https://github.com/NixOS/nixpkgs/pull/137735
+base-commit: 1224feb92e272cfed629825054c9dcda17e86662
