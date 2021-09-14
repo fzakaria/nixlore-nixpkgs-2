@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lobre" <lobre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatext:_1.142.0_=E2=86=92_1.143.0?=
-Date: Tue, 14 Sep 2021 12:19:18 +0000
-Message-ID: <136912.merged.1631621958@nixpkgs.nixlore.dev>
-In-Reply-To: <136912@nixpkgs.nixlore.dev>
-References: <136912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: split helptag generation into a hook
+Date: Tue, 14 Sep 2021 12:32:45 +0000
+Message-ID: <136601.c919105571@nixpkgs.nixlore.dev>
+In-Reply-To: <136601@nixpkgs.nixlore.dev>
+References: <136601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136912
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136601#issuecomment-919105571
+X-GitHub-Login: lobre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b96f64f8da55adb0c179fd57a7113ae38e68920.
+Sorry I am not sure I get it. What is the link between `parinfer-rust` and `telescope-fzy-native-nvim`?
