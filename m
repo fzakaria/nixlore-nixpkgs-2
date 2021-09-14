@@ -1,15 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] symengine: 0.7.0 -> 0.8.1
+Subject: Re: Obsidian fails to open URLs
 Date: Tue, 14 Sep 2021 19:23:38 +0000
-Message-ID: <137709.c919448259@nixpkgs.nixlore.dev>
-In-Reply-To: <137709@nixpkgs.nixlore.dev>
-References: <137709@nixpkgs.nixlore.dev>
+Message-ID: <137871.c919448260@nixpkgs.nixlore.dev>
+In-Reply-To: <137871@nixpkgs.nixlore.dev>
+References: <137871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137709#issuecomment-919448259
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137871#issuecomment-919448260
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might need a simultaneous bump of the python package.
+you could use a local clone where you have reverted the pr 
+```
+inputs.nixpkgs.url = "path:../nixgits/my-nixpkgs";
+```
