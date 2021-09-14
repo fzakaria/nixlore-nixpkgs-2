@@ -1,42 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kustomize-sops: 2.6.0 -> 3.0.1
-Date: Tue, 14 Sep 2021 13:55:52 +0000
-Message-ID: <137828.patch.7bb9ff49c3d1@nixpkgs.nixlore.dev>
-In-Reply-To: <137828@nixpkgs.nixlore.dev>
-References: <137828@nixpkgs.nixlore.dev>
+Subject: neovim 0.5.0 fails to build
+Date: Tue, 14 Sep 2021 14:04:03 +0000
+Message-ID: <137829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137828/commits/7bb9ff49c3d1c2b1f6831651d77ac100f9d62a17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137829
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kustomize/kustomize-sops.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Neovim 0.5.0 fails to build due to incorrect permissions.
 
-diff --git a/pkgs/development/tools/kustomize/kustomize-sops.nix b/pkgs/development/tools/kustomize/kustomize-sops.nix
-index 51c7d3340847..04024dc3acfb 100644
---- a/pkgs/development/tools/kustomize/kustomize-sops.nix
-+++ b/pkgs/development/tools/kustomize/kustomize-sops.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kustomize-sops";
--  version = "2.6.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "viaduct-ai";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3dSWIDPIT4crsJuaB1TDfrUzobn8RfRlFAhqMXzZbKI=";
-+    sha256 = "sha256-ZCEgv+2WC1XLDFdRtigkiWu81zLMHvmB8vvIBWN2UYY=";
-   };
- 
--  vendorSha256 = "sha256-+MVViFwaApGZZxCyTwLzIEWTZDbr7WSx7e/yGbJ309Y=";
-+  vendorSha256 = "sha256-LFa0s2FBkw97P0CV+9JBmUAjaKVO+RzCX+iWGPUD9iA=";
- 
-   installPhase = ''
-     mkdir -p $out/lib/viaduct.ai/v1/ksops-exec/
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `neovim` from `unstable`
+
+### Additional context
+
+```
+substituteStream(): WARNING: pattern 'Name=Neovim' doesn't match anything in file '/nix/store/0a1ybbq252b46dzi5g644rfmmkbbblz8-neovim-0.5.0/share/applications/nvim.desktop'
+/nix/store/7xdjqpzv0w4pkz8z2hbv8sj98zhy6g7n-hook/nix-support/setup-hook: line 40: /nix/store/s50aclcycg186nigchin5mnlsdfr3lzl-neovim-0.5.0/bin/nvim-python3: Permission denied
+```
+
+### Notify maintainers
+@Ma27 @manveru @rvolosatovs 
+
+### Metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.62, NixOS, 21.05.20210906.fd6dba4 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
+ - channels(root): `"nixos-21.11pre309670.253aecf69ed, home-manager"`
+ - channels(giulio): `""`
+ - nixpkgs: `/nix/store/gk0xwmhhxb48i2kxlyrsm0vrczjjf6ja-source`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/137829
