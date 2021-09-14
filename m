@@ -1,37 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Tue, 14 Sep 2021 04:02:32 +0000
-Message-ID: <128749.rc707891200@nixpkgs.nixlore.dev>
-In-Reply-To: <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
-References: <128749@nixpkgs.nixlore.dev> <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mip: init at 1.13.0
+Date: Tue, 14 Sep 2021 04:07:16 +0000
+Message-ID: <128896.rc707892627@nixpkgs.nixlore.dev>
+In-Reply-To: <128896.patch.550444d9b4cc@nixpkgs.nixlore.dev>
+References: <128896@nixpkgs.nixlore.dev> <128896.patch.550444d9b4cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r707891200
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128896#discussion_r707892627
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchnodemodules/default.nix b/pkgs/build-support/fetchnodemodules/default.nix
-> @@ -0,0 +1,102 @@
+> diff --git a/pkgs/development/python-modules/mip/default.nix b/pkgs/development/python-modules/mip/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +    echo "Running npm ci $NPM_FLAGS"
-> +    npm ci $NPM_FLAGS
-> +  '';
+> +buildPythonPackage rec {
+> +  pname = "mip";
+> +  version = "1.13.0";
 > +
-> +  installPhase = ''
-> +    if [[ -n $makeTarball ]]; then
-> +        # Produce a deterministic tarball
-> +        tar -czf $out --owner=0 --group=0 --numeric-owner --format=gnu \
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0ynczcabpxqwg797wscw1gck4wg574wc2zyp77qsas8jv7xb6b5j";
+> +  };
 
-one thing that is curious to me is that cargo by default makes a tarball, there is no way to not make a tarball.
-([ref](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/rust/fetchCargoTarball.nix))
-I wonder if anybody what motivated that decision.
-
-Checking the go code, it does not make a tarball at all. ([ref](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/go-modules/generic/default.nix#L64))
-
-I wonder why
-- go took an opposite approach from rust
-- why it would be good to have both ?
-
-I'm guessing the tarball can help if you need to remote-build ?
+Why not fetchFromGitHub and then run the test suite?
