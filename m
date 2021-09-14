@@ -1,36 +1,71 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxml2: use libiconv on Darwin
-Date: Tue, 14 Sep 2021 18:10:18 +0000
-Message-ID: <137870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxml2: use libiconv on Darwin
+Date: Tue, 14 Sep 2021 18:10:19 +0000
+Message-ID: <137870.patch.577cd7432625@nixpkgs.nixlore.dev>
+In-Reply-To: <137870@nixpkgs.nixlore.dev>
+References: <137870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137870/commits/577cd7432625092dbe3cc2bb78e1b7a3f5c34d59
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This fixes e.g. python3Packages.beautifulsoup4, which has tests relying
+on the wider encoding support enabled by libiconv.
 
-This fixes e.g. `python3Packages.beautifulsoup4`, which has tests relying on the wider encoding support enabled by `libiconv`. Not built locally because I don't have the resources to bootstrap stdenv, but I made `python3Packages.lxml` use this version of `libxml2` and everything seemed to work fine. If it's not acceptable to include `libiconv` in the Darwin stdenv bootstrap, let me know and I can see about conditionalizing it.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #137678.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137870
-base-commit: 197eed66f427af74350f191278c31118e4d7e5f0
+ pkgs/development/libraries/libxml2/default.nix | 5 ++++-
+ pkgs/stdenv/darwin/default.nix                 | 2 +-
+ pkgs/top-level/all-packages.nix                | 1 +
+ 3 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index c98a1cbce0e9..bc11c9cfea1f 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, lib, fetchurl, fetchpatch
+ , zlib, xz, libintl, python, gettext, ncurses, findXMLCatalogs
++, libiconv
+ , pythonSupport ? enableShared && stdenv.buildPlatform == stdenv.hostPlatform
+ , icuSupport ? false, icu ? null
+ , enableShared ? stdenv.hostPlatform.libc != "msvcrt" && !stdenv.hostPlatform.isStatic
+@@ -52,7 +53,9 @@ stdenv.mkDerivation rec {
+     # RUNPATH for that, leading to undefined references for its users.
+     ++ lib.optional stdenv.isFreeBSD xz;
+ 
+-  propagatedBuildInputs = [ zlib findXMLCatalogs ] ++ lib.optional icuSupport icu;
++  propagatedBuildInputs = [ zlib findXMLCatalogs ]
++    ++ lib.optional stdenv.isDarwin libiconv
++    ++ lib.optional icuSupport icu;
+ 
+   configureFlags = [
+     "--exec_prefix=$dev"
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index b5a9f0cc5cb9..acde2459f467 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -452,7 +452,7 @@ rec {
+           libxml2 gettext sharutils gmp libarchive ncurses pkg-config libedit groff
+           openssh sqlite sed serf openldap db cyrus-sasl expat apr-util subversion xz
+           findfreetype libssh curl cmake autoconf automake libtool ed cpio coreutils
+-          libssh2 nghttp2 libkrb5 ninja brotli;
++          libssh2 nghttp2 libkrb5 ninja brotli libiconv;
+ 
+         "${finalLlvmPackages}" = super."${finalLlvmPackages}" // (
+           let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f75bf64b61e2..aca7715bc5a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17759,6 +17759,7 @@ with pkgs;
+ 
+   libxml2 = callPackage ../development/libraries/libxml2 {
+     python = python3;
++    inherit (darwin) libiconv;
+   };
+ 
+   libxml2Python = let
