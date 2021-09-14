@@ -1,17 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 21.8.12 -> 21.9.2
-Date: Tue, 14 Sep 2021 13:08:52 +0000
-Message-ID: <137796.c919134132@nixpkgs.nixlore.dev>
-In-Reply-To: <137796@nixpkgs.nixlore.dev>
-References: <137796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.python-swiftclient: adopt into openstack team, fix missing keystone client, remove duplicated propagations, enable tests
+Date: Tue, 14 Sep 2021 13:09:00 +0000
+Message-ID: <137814.merged.1631624940@nixpkgs.nixlore.dev>
+In-Reply-To: <137814@nixpkgs.nixlore.dev>
+References: <137814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137796#issuecomment-919134132
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137814
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change looks good, builds, runs. Let's merge this!
-
-https://user-images.githubusercontent.com/20080233/133263248-8d98ca61-3259-49dd-927f-ddc9f159338b.png
+Merged into master as 2b9d9b36cfa0e06d3a6f6073092d38f386b92abb.
