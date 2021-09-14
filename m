@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mnemonic: 0.19 -> 0.20
-Date: Tue, 14 Sep 2021 10:08:39 +0000
-Message-ID: <132516.c919009232@nixpkgs.nixlore.dev>
-In-Reply-To: <132516@nixpkgs.nixlore.dev>
-References: <132516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opensnitch: Add module for opensnitch
+Date: Tue, 14 Sep 2021 10:11:48 +0000
+Message-ID: <132319.c919011573@nixpkgs.nixlore.dev>
+In-Reply-To: <132319@nixpkgs.nixlore.dev>
+References: <132319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132516#issuecomment-919009232
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132319#issuecomment-919011573
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff is this still WIP or should we just remove draft status and merge?
+I reworked this PR and module which now simply enables the opensnitch systemd service. Depends [on including systemd unit files in opensnitch package](https://github.com/NixOS/nixpkgs/pull/137679).
