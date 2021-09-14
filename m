@@ -1,15 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csvs-to-sqlite: linking `click` version `7` explicitly to pass build
-Date: Tue, 14 Sep 2021 15:13:36 +0000
-Message-ID: <137442.c919247624@nixpkgs.nixlore.dev>
-In-Reply-To: <137442@nixpkgs.nixlore.dev>
-References: <137442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsigcxx: 2.10.6 -> 3.0.7
+Date: Tue, 14 Sep 2021 16:20:44 +0000
+Message-ID: <137479.c919307784@nixpkgs.nixlore.dev>
+In-Reply-To: <137479@nixpkgs.nixlore.dev>
+References: <137479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137442#issuecomment-919247624
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137479#issuecomment-919307784
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Actually I moved the package to another location. But I'm unable to apply the patches to that package as you did in `watson`. If I apply these I just get an error: `error: anonymous function at /home/asbachb/dev/src/nix/nixpkgs/pkgs/tools/misc/csvs-to-sqlite/default.nix:1:1 called without required argument 'buildPythonPackage'`.
+Was a bit hasty with merge, looks like a revert would be good.
