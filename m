@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastavro: init at 1.4.4
-Date: Tue, 14 Sep 2021 19:47:17 +0000
-Message-ID: <137685.c919462736@nixpkgs.nixlore.dev>
-In-Reply-To: <137685@nixpkgs.nixlore.dev>
-References: <137685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vsftpd: allocate group; fix fallout of #133166
+Date: Tue, 14 Sep 2021 19:49:13 +0000
+Message-ID: <137854.c919463964@nixpkgs.nixlore.dev>
+In-Reply-To: <137854@nixpkgs.nixlore.dev>
+References: <137854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137685#issuecomment-919462736
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137854#issuecomment-919463964
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah `test_main_cli.py` is doing some really weird stuff - calling the cli from the source directory, not the installed version.
+> Hum there is not `.vsftpd` at the line indicated in the error message... can you check that you were on the right commit?
+
+Yes, I checked wrong.
