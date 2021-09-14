@@ -1,27 +1,19 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fclones: add Darwin support, bump 0.14.0 -> 0.15.0
-Date: Tue, 14 Sep 2021 08:12:07 +0000
-Message-ID: <137626.rc708023339@nixpkgs.nixlore.dev>
-In-Reply-To: <137626.rc707918856@nixpkgs.nixlore.dev>
-References: <137626@nixpkgs.nixlore.dev> <137626.rc707918856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] argocd: 2.1.1 -> 2.1.2
+Date: Tue, 14 Sep 2021 08:19:11 +0000
+Message-ID: <137769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137626#discussion_r708023339
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137769
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fclones/default.nix b/pkgs/tools/misc/fclones/default.nix
-> @@ -1,20 +1,27 @@
-> [...]
-> -  nativeBuildInputs = [ pkg-config ];
-> -  buildInputs = [ udev ];
-> +  buildInputs = [ ] ++ lib.optionals (stdenv.isDarwin) [
-> +    AppKit
-> +    libiconv
-> +  ];
->  
->    # tests in dedupe.rs fail due to
+argocd: 2.1.1 -> 2.1.2
 
-Tests pass for me on Linux, but [this](https://github.com/pkolaczk/fclones/blob/959b467ef95e8b7e3d27088c7e36eaa0ae9d0381/src/device.rs#L321) specific one fails on an M1 Mac running Nix with `system = x86_64-darwin` set.
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137769
+base-commit: 03e61e35dd911a43690342d4721f3c964d1bd621
