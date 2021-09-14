@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cpython: 3.9.6 -> 3.9.7; 3.8.11 -> 3.8.12; 3.7.11-> 3.7.12; 3.6.14 -> 3.6.15; 3.10.0-rc1 -> 3.10.0
-Date: Tue, 14 Sep 2021 02:35:57 +0000
-Message-ID: <136254.c918745305@nixpkgs.nixlore.dev>
-In-Reply-To: <136254@nixpkgs.nixlore.dev>
-References: <136254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.furo: 2021.8.11b42 -> 2021.9.22
+Date: Tue, 14 Sep 2021 03:57:35 +0000
+Message-ID: <136241.r753448020@nixpkgs.nixlore.dev>
+In-Reply-To: <136241@nixpkgs.nixlore.dev>
+References: <136241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136254#issuecomment-918745305
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136241#pullrequestreview-753448020
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked as security-relevant because of
+Approved.
 
-> bpo-43124: Made the internal putcmd function in smtplib sanitize input for presence of \r and \n characters to avoid (unlikely) command injection.
+Reviewed-by: samuela <samuela@users.noreply.github.com>
