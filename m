@@ -1,19 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "garret" <garret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
-Date: Fri, 03 Sep 2021 19:57:00 +0000
-Message-ID: <100871.c912776862@nixpkgs.nixlore.dev>
-In-Reply-To: <100871@nixpkgs.nixlore.dev>
-References: <100871@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox install from NixOS 20.03 ISO does not start X, in Virtualbox version 5.2.42
+Date: Tue, 14 Sep 2021 11:56:55 +0000
+Message-ID: <100879.c919080355@nixpkgs.nixlore.dev>
+In-Reply-To: <100879@nixpkgs.nixlore.dev>
+References: <100879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#issuecomment-912776862
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100879#issuecomment-919080355
+X-GitHub-Login: garret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anything preventing us from getting this merged?
-> 
-> (I'm looking forward to using it, or even testing it!)
-
-You should test this *before* this get's merged so we know it works :D (at least that would be great)
+I still have the same issue with nixos 21.05 (both gnome and kde versions).
