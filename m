@@ -1,15 +1,16 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/activation-script: Fix dependencies for dry activation
-Date: Tue, 14 Sep 2021 13:55:38 +0000
-Message-ID: <137508.merged.1631627738@nixpkgs.nixlore.dev>
-In-Reply-To: <137508@nixpkgs.nixlore.dev>
-References: <137508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsigcxx: 2.10.6 -> 3.0.7
+Date: Tue, 14 Sep 2021 15:11:33 +0000
+Message-ID: <137479.c919245665@nixpkgs.nixlore.dev>
+In-Reply-To: <137479@nixpkgs.nixlore.dev>
+References: <137479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137508
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137479#issuecomment-919245665
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c566248dff1430c3d6e91e300b7d0b8320e012a.
+Now we have libsigcxx (3.0.7) and libsigcxx30 (also 3.0.7) backed by two seperate files. This was probably not the intention?
+Also some packages take libsigcxx as input but fail with 3.x.
