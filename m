@@ -1,46 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alembic: 1.8.2 -> 1.8.3
-Date: Tue, 14 Sep 2021 09:04:14 +0000
-Message-ID: <137717.c918959035@nixpkgs.nixlore.dev>
-In-Reply-To: <137717@nixpkgs.nixlore.dev>
-References: <137717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snd: 21.1 -> 21.7
+Date: Tue, 14 Sep 2021 09:06:53 +0000
+Message-ID: <137760.c918961246@nixpkgs.nixlore.dev>
+In-Reply-To: <137760@nixpkgs.nixlore.dev>
+References: <137760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137717#issuecomment-918959035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137760#issuecomment-918961246
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137717` at cf5db339 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- blender
+Result of `nixpkgs-review pr 137760` at e0c20557 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- alembic
+- snd
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/development/libraries/alembic/default.nix:29:3:
+Near pkgs/applications/audio/snd/default.nix:28:5:
 ```
    |
-29 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/development/libraries/alembic/default.nix:20:3:
-```
-   |
-20 |   buildPhase = ''
-   |   ^
+28 |     maintainers = with maintainers; [ ];
+   |     ^
 ```
