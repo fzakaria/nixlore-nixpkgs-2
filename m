@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drill: 0.7.0 -> 0.7.2
-Date: Tue, 14 Sep 2021 14:13:36 +0000
-Message-ID: <136851.c919192536@nixpkgs.nixlore.dev>
-In-Reply-To: <136851@nixpkgs.nixlore.dev>
-References: <136851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taoup: init at 1.1.14
+Date: Tue, 14 Sep 2021 14:48:09 +0000
+Message-ID: <136751.c919223962@nixpkgs.nixlore.dev>
+In-Reply-To: <136751@nixpkgs.nixlore.dev>
+References: <136751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136851#issuecomment-919192536
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136751#issuecomment-919223962
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/592
