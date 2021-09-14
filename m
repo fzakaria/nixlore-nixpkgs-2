@@ -1,15 +1,34 @@
-From: "mstone" <mstone@users.noreply.github.com>
+From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkgsCross.aarch64-multiplatform.gcc` is broken on `aarch64-darwin`
-Date: Tue, 14 Sep 2021 19:05:53 +0000
-Message-ID: <137877.c919436366@nixpkgs.nixlore.dev>
-In-Reply-To: <137877@nixpkgs.nixlore.dev>
-References: <137877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord-canary: 0.0.129 -> 0.0.130
+Date: Tue, 14 Sep 2021 19:13:07 +0000
+Message-ID: <137879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137877#issuecomment-919436366
-X-GitHub-Login: mstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137879
+X-GitHub-Login: jmc-figueira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: after doing just a touch of digging in https://github.com/iains/gcc-darwin-arm64, it looks like this may plausibly already be fixed "upstream", perhaps in https://github.com/iains/gcc-darwin-arm64/pull/46 or https://github.com/iains/gcc-darwin-arm64/commit/7bdd75771b961368d28d64b2a0c5b216ae1a3856 so as a result I think a good next step is indeed to try regenerating the patch that @bobrik's `nixpkgs` change is applying to `gcc11` to add the `aarch64-darwin` port to see if that enables us to get any further...
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137879
+base-commit: 177c0befbce07b4a7d7471628f4c6d2f3a2f4262
