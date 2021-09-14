@@ -1,38 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdirstat: 1.7.1 -> 1.8
-Date: Tue, 14 Sep 2021 12:51:32 +0000
-Message-ID: <137818.patch.6140bfd79cd5@nixpkgs.nixlore.dev>
-In-Reply-To: <137818@nixpkgs.nixlore.dev>
-References: <137818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 0.21.1 -> 22.0
+Date: Tue, 14 Sep 2021 12:53:35 +0000
+Message-ID: <137689.rc708237705@nixpkgs.nixlore.dev>
+In-Reply-To: <137689.rc708205525@nixpkgs.nixlore.dev>
+References: <137689@nixpkgs.nixlore.dev> <137689.rc708205525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137818/commits/6140bfd79cd55bb446fa5bbdf29a20db8dc73358
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137689#discussion_r708237705
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qdirstat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
+> @@ -24,23 +24,21 @@
+>  
+>  with lib;
+>  let
+> -  version = "0.21.1";
+> -  majorMinorVersion = versions.majorMinor version;
+>    desktop = fetchurl {
+> -    url = "https://raw.githubusercontent.com/bitcoin-core/packaging/${majorMinorVersion}/debian/bitcoin-qt.desktop";
+> +    url = "https://raw.githubusercontent.com/bitcoin-core/packaging/aacdf188e340c8292c8eae3f634eec6aa0dc3244/debian/bitcoin-qt.desktop";
 
-diff --git a/pkgs/applications/misc/qdirstat/default.nix b/pkgs/applications/misc/qdirstat/default.nix
-index d5450f0e5c4e..60db29b83ba5 100644
---- a/pkgs/applications/misc/qdirstat/default.nix
-+++ b/pkgs/applications/misc/qdirstat/default.nix
-@@ -4,13 +4,13 @@
- 
- let
-   pname = "qdirstat";
--  version = "1.7.1";
-+  version = "1.8";
- 
-   src = fetchFromGitHub {
-     owner = "shundhammer";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-i1xHMwSnBULJbOA/ykQK9WBd+6TBNBRI9hnU1FDGQlY=";
-+    sha256 = "sha256-R/eUqv5AxO5TcLkqOvlAXEkjAzeKGihf8YIQIIevOR0=";
-   };
- in
- 
+I think that's still fine. I see you just created `22.x` branch and we'll use this. Thanks!
