@@ -1,35 +1,102 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s3backer: 1.6.1 -> 1.6.2
-Date: Tue, 14 Sep 2021 08:58:06 +0000
-Message-ID: <137776.patch.8bae8e70f59e@nixpkgs.nixlore.dev>
-In-Reply-To: <137776@nixpkgs.nixlore.dev>
-References: <137776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsnapshot: 1.4.3 -> 1.4.4
+Date: Tue, 14 Sep 2021 08:58:54 +0000
+Message-ID: <137772.c918954591@nixpkgs.nixlore.dev>
+In-Reply-To: <137772@nixpkgs.nixlore.dev>
+References: <137772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137776/commits/8bae8e70f59e881cd7fa7facc8f42191379e6898
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137772#issuecomment-918954591
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/s3backer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137772` at bcfd20bf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/filesystems/s3backer/default.nix b/pkgs/tools/filesystems/s3backer/default.nix
-index b196b2948395..35d0b7af0736 100644
---- a/pkgs/tools/filesystems/s3backer/default.nix
-+++ b/pkgs/tools/filesystems/s3backer/default.nix
-@@ -4,10 +4,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "s3backer";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
--    sha256 = "sha256-67sVT72i8tOMdGH/+Oh1N7Vh/2/qD56ImGWI+tprMOM=";
-+    sha256 = "sha256-b64EEES7gO9s24hk3sZMd9guEhJNfc3DV4/NnBIcJYw=";
-     rev = version;
-     repo = "s3backer";
-     owner = "archiecobbs";
+  1 package built successfully:
+
+- rsnapshot
+
+  4 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/backup/rsnapshot/default.nix:22:3:
+```
+   |
+22 |   meta = with lib; {
+   |   ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/usr/bin/pod2man' doesn't match anything in file 'Makefile.in'
+Near pkgs/tools/backup/rsnapshot/default.nix:23:0:
+```
+   |
+23 |     description = "A filesystem snapshot utility for making backups of local and remote systems";
+   | ^
+```
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/tools/backup/rsnapshot/default.nix:17:3:
+```
+   |
+17 |   patchPhase = ''
+   |   ^
+```
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`configureFlags` cannot contain spaces, please use `configureFlagsArray` in Bash.
+
+Near pkgs/tools/backup/rsnapshot/default.nix:14:3:
+```
+   |
+14 |   configureFlags = [ "--sysconfdir=/etc --prefix=/" ];
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 137772` at bcfd20bf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- rsnapshot
+
+  3 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/backup/rsnapshot/default.nix:22:3:
+```
+   |
+22 |   meta = with lib; {
+   |   ^
+```
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/tools/backup/rsnapshot/default.nix:17:3:
+```
+   |
+17 |   patchPhase = ''
+   |   ^
+```
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`configureFlags` cannot contain spaces, please use `configureFlagsArray` in Bash.
+
+Near pkgs/tools/backup/rsnapshot/default.nix:14:3:
+```
+   |
+14 |   configureFlags = [ "--sysconfdir=/etc --prefix=/" ];
+   |   ^
+```
