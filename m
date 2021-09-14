@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packaging request: xedit
-Date: Tue, 14 Sep 2021 06:59:40 +0000
-Message-ID: <116684.c918866324@nixpkgs.nixlore.dev>
-In-Reply-To: <116684@nixpkgs.nixlore.dev>
-References: <116684@nixpkgs.nixlore.dev>
+Subject: Re: k3s: package wg-add.sh script
+Date: Tue, 14 Sep 2021 06:59:41 +0000
+Message-ID: <116679.c918866330@nixpkgs.nixlore.dev>
+In-Reply-To: <116679@nixpkgs.nixlore.dev>
+References: <116679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116684#issuecomment-918866324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116679#issuecomment-918866330
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
