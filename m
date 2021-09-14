@@ -1,27 +1,27 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: Init at 4.14
-Date: Mon, 13 Sep 2021 23:14:08 +0000
-Message-ID: <128592.rc707781617@nixpkgs.nixlore.dev>
-In-Reply-To: <128592.rc660456253@nixpkgs.nixlore.dev>
-References: <128592@nixpkgs.nixlore.dev> <128592.rc660456253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchNodeModules: init
+Date: Tue, 14 Sep 2021 02:58:57 +0000
+Message-ID: <128749.rc707870023@nixpkgs.nixlore.dev>
+In-Reply-To: <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
+References: <128749@nixpkgs.nixlore.dev> <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128592#discussion_r707781617
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r707870023
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -0,0 +1,100 @@
+> diff --git a/pkgs/build-support/fetchnodemodules/default.nix b/pkgs/build-support/fetchnodemodules/default.nix
+> @@ -0,0 +1,102 @@
 > [...]
-> +  flex, gnat11, curl, perl, binutils,
-> +  coreutils
-> +}:
+> +  hash_ =
+> +    if hash != "" then { outputHashAlgo = null; outputHash = hash; }
+> +    else if sha256 != "" then { outputHashAlgo = "sha256"; outputHash = sha256; }
+> +    else throw "fetchNodeModules requires a hash for ${name_}";
 > +
-> +let
-> +  version_coreboot	= "4.14";
-> +
-> +  # from util/crossgcc/buildgcc
+> +  customArgs = [ "name" "hash" "sha256" ];
+> +in stdenvNoCC.mkDerivation ({
+> +  inherit src production runScripts makeTarball preferLocalBuild;
 
-I would like to leave it at the for now and rework it in another step. I created a separate PR #137702.
+you forgot to inherit exposeBin, or am I missing something ?
