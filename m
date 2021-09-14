@@ -1,35 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ajour: 1.3.0 -> 1.3.1
-Date: Tue, 14 Sep 2021 17:33:24 +0000
-Message-ID: <137857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ajour: 1.3.0 -> 1.3.1
+Date: Tue, 14 Sep 2021 17:33:25 +0000
+Message-ID: <137857.patch.b62c799d04d8@nixpkgs.nixlore.dev>
+In-Reply-To: <137857@nixpkgs.nixlore.dev>
+References: <137857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137857/commits/b62c799d04d89f9ac9002cfd3886ce919a056a5c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/ajour/ajour/releases/tag/1.3.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137857
-base-commit: 32f704c4fcbd1ceacbe0c784bf0f3f1bd5ff5b94
+ pkgs/tools/games/ajour/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/games/ajour/default.nix b/pkgs/tools/games/ajour/default.nix
+index fad140d7456a..ed75e347db0b 100644
+--- a/pkgs/tools/games/ajour/default.nix
++++ b/pkgs/tools/games/ajour/default.nix
+@@ -34,16 +34,16 @@ let
+ 
+ in rustPlatform.buildRustPackage rec {
+   pname = "Ajour";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "casperstorm";
+     repo = "ajour";
+     rev = version;
+-    sha256 = "sha256-nz54KPvPmrFGXB52Jn6LKl1aSYgLngARcfC7YIAaC70=";
++    sha256 = "sha256-tUm5d2JTvYyNFnKgId8mivWTB+v4TURZX293fMd11pk=";
+   };
+ 
+-  cargoSha256 = "sha256-nsuo8PdQpdVJcDY8VDCLISnOz5+Z+MqG/OJC3FYCfEo=";
++  cargoSha256 = "sha256-SPmfXJLIA4OGEm/S2mi5xmIE9ng7hY3aHm/PCT7pg0E=";
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
