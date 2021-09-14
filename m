@@ -1,25 +1,32 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.12.25 -> 0.12.27
-Date: Tue, 14 Sep 2021 08:20:54 +0000
-Message-ID: <137757.c918925707@nixpkgs.nixlore.dev>
-In-Reply-To: <137757@nixpkgs.nixlore.dev>
-References: <137757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bschaffl: 1.4.6 -> 1.4.8
+Date: Tue, 14 Sep 2021 08:24:30 +0000
+Message-ID: <137732.c918928511@nixpkgs.nixlore.dev>
+In-Reply-To: <137732@nixpkgs.nixlore.dev>
+References: <137732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137757#issuecomment-918925707
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137732#issuecomment-918928511
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137757` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 137732` at c13796af run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built successfully:
 
-- netlify-cli
+- bschaffl
 
-  3 packages built:
+  1 suggestion:
 
-- deltachat-desktop
-- esbuild
-- vscode-extensions.matklad.rust-analyzer
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/audio/bschaffl/default.nix:26:5:
+```
+   |
+26 |     license = licenses.gpl3;
+   |     ^
+```
