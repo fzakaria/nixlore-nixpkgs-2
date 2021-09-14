@@ -1,39 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libatomic_ops: 7.6.10 -> 7.6.12
-Date: Tue, 14 Sep 2021 16:53:48 +0000
-Message-ID: <137835.c919334771@nixpkgs.nixlore.dev>
-In-Reply-To: <137835@nixpkgs.nixlore.dev>
-References: <137835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: Allow opening .dwg files
+Date: Tue, 14 Sep 2021 16:55:20 +0000
+Message-ID: <137638.rc708462684@nixpkgs.nixlore.dev>
+In-Reply-To: <137638.patch.5f191ca827af@nixpkgs.nixlore.dev>
+References: <137638@nixpkgs.nixlore.dev> <137638.patch.5f191ca827af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137835#issuecomment-919334771
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137638#discussion_r708462684
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137835` at eb37bdb2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+> @@ -56,6 +57,11 @@ mkDerivation rec {
+>      hash = "sha256-XZ+fRl3CPCIFu3nHeMTLibwwFBlG/cWpKJlI58hTAuU=";
+>    };
+>  
+> +  postPatch = ''
 
-  1 package marked as broken and skipped:
-
-- odpdown
-
-  12 packages skipped due to time constraints:
-
-- bareos
-- ceph (ceph-dev)
-- ceph-client
-- ceph-csi
-- libceph
-- libreoffice (libreoffice-still)
-- libreoffice-fresh
-- libreoffice-fresh-unwrapped
-- libreoffice-qt
-- libreoffice-unwrapped (libreoffice-still-unwrapped)
-- ...
-
-  3 packages built successfully:
-
-- boehmgc_766
-- chase
-- libatomic_ops
+Is this needed? The program is not able to search the PATH for dwg2dxf?
