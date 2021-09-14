@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Tue, 14 Sep 2021 02:58:57 +0000
-Message-ID: <128749.rc707870023@nixpkgs.nixlore.dev>
-In-Reply-To: <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
-References: <128749@nixpkgs.nixlore.dev> <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
+Date: Tue, 14 Sep 2021 02:59:31 +0000
+Message-ID: <128749.rc707870193@nixpkgs.nixlore.dev>
+In-Reply-To: <128749.rc707870023@nixpkgs.nixlore.dev>
+References: <128749@nixpkgs.nixlore.dev> <128749.rc707870023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r707870023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r707870193
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in stdenvNoCC.mkDerivation ({
 > +  inherit src production runScripts makeTarball preferLocalBuild;
 
-you forgot to inherit exposeBin, or am I missing something ?
+same with the npmFlags ?
