@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telegram-desktop crashes on startup
-Date: Tue, 14 Sep 2021 09:09:01 +0000
-Message-ID: <137659.c918963002@nixpkgs.nixlore.dev>
-In-Reply-To: <137659@nixpkgs.nixlore.dev>
-References: <137659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bschaffl: 1.4.6 -> 1.4.8
+Date: Tue, 14 Sep 2021 09:10:29 +0000
+Message-ID: <137732.merged.1631610629@nixpkgs.nixlore.dev>
+In-Reply-To: <137732@nixpkgs.nixlore.dev>
+References: <137732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137659#issuecomment-918963002
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137732
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6d0da63aecb701cead9322806550e44a4f82c760 could potentially help with `qt.svg: Error while inflating gzip file: SVG format check failed` (just as a quick FYI, I'm not maintaining the package anymore and only still listed for a smother transition).
+Merged into master as c36769b10da71393676e239fe253a7bdb89ca6aa.
