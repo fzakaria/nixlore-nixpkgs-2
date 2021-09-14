@@ -1,22 +1,22 @@
-From: "dukc" <dukc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] D compiler update
-Date: Tue, 14 Sep 2021 07:55:00 +0000
-Message-ID: <135905.c918905032@nixpkgs.nixlore.dev>
-In-Reply-To: <135905@nixpkgs.nixlore.dev>
-References: <135905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.torchvision-bin: 0.9.1 -> 0.10.0
+Date: Tue, 14 Sep 2021 12:08:50 +0000
+Message-ID: <135874.rc708201468@nixpkgs.nixlore.dev>
+In-Reply-To: <135874.patch.cb5023dbf14e@nixpkgs.nixlore.dev>
+References: <135874@nixpkgs.nixlore.dev> <135874.patch.cb5023dbf14e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135905#issuecomment-918905032
-X-GitHub-Login: dukc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135874#discussion_r708201468
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried to reply by Email but it hasn't appeared, so reposting normally.
+> diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
+> @@ -9,13 +9,13 @@
+>  , pillow
+>  , python
+>  , pytorch-bin
+> +, version ? "0.10.0"
 
-On 13.9.2021 18.51, Petar Kirov wrote:
-> Perhaps we should mark darwin as a bad platform then?
->
-> Or perhaps we should mark the package as conditionally as broken?
-
-Better just disable the test I think. The bug is classified only major in D bugzilla, not a blocker. There are probably dozens of issues of this caliber that have surfaced from a system update, this one just happened to hit a test.
+Please revert this change.
