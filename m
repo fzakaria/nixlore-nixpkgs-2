@@ -1,38 +1,52 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: create a group for systemd-coredump
-Date: Tue, 14 Sep 2021 17:27:54 +0000
-Message-ID: <137856.patch.9739ba6baf77@nixpkgs.nixlore.dev>
-In-Reply-To: <137856@nixpkgs.nixlore.dev>
-References: <137856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize-sops: 2.6.0 -> 3.0.1
+Date: Tue, 14 Sep 2021 17:28:57 +0000
+Message-ID: <137828.c919363429@nixpkgs.nixlore.dev>
+In-Reply-To: <137828@nixpkgs.nixlore.dev>
+References: <137828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137856/commits/9739ba6baf77bcbb39ead2d443019fb930d9a42d
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137828#issuecomment-919363429
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
-```
-activating the configuration...
-warning: user ‘systemd-coredump’ has unknown group ‘systemd-coredump’
-setting up /etc...
-```
+Result of `nixpkgs-review pr 137828` at 7bb9ff49 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oversight of #133166
----
- nixos/modules/system/boot/systemd.nix | 1 +
- 1 file changed, 1 insertion(+)
+  1 package built successfully:
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 6671592202ff..9693e2e377a7 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -1060,6 +1060,7 @@ in
-       uid = config.ids.uids.systemd-coredump;
-       group = "systemd-coredump";
-     };
-+    users.groups.systemd-coredump = {};
-     users.users.systemd-network = {
-       uid = config.ids.uids.systemd-network;
-       group = "systemd-network";
+- kustomize-sops
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/go-modules/generic/default.nix:247:5:
+```
+    |
+247 |     installPhase = args.installPhase or ''
+    |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 137828` at 7bb9ff49 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- kustomize-sops
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/go-modules/generic/default.nix:247:5:
+```
+    |
+247 |     installPhase = args.installPhase or ''
+    |     ^
+```
