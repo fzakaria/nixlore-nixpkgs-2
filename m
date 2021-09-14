@@ -1,29 +1,35 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pitivi: 2021.01 -> 2021.05
-Date: Tue, 14 Sep 2021 11:30:11 +0000
-Message-ID: <137589.r753816912@nixpkgs.nixlore.dev>
-In-Reply-To: <137589@nixpkgs.nixlore.dev>
-References: <137589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ucx: 1.11.0 -> 1.11.1
+Date: Tue, 14 Sep 2021 11:31:47 +0000
+Message-ID: <137801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137589#pullrequestreview-753816912
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137801
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+https://github.com/openucx/ucx/releases
 
-https://gitlab.gnome.org/GNOME/pitivi/-/blob/2021.05.0/NEWS
-https://gitlab.gnome.org/GNOME/pitivi/-/compare/2021.01.0...2021.05.0
+###### Things done
 
-> New Features:
->  - Clips in the Media Library can be tagged.
->  - Drag a keyframe vertically or horizontally by pressing Ctrl.
->  - Keyboard shortcuts to seek to the previous/next marker.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Change looks good, builds, runs.
-
-https://user-images.githubusercontent.com/20080233/133249599-19d50958-34d1-434c-8ae9-86e3cb755cb5.png
-
-Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137801
+base-commit: fd67a012391bd6bb322d4393afc03d829b4cdefd
