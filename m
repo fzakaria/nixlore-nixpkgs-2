@@ -1,42 +1,71 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-modules: cran and bioc package bump
-Date: Tue, 14 Sep 2021 07:37:49 +0000
-Message-ID: <137751.c918892793@nixpkgs.nixlore.dev>
-In-Reply-To: <137751@nixpkgs.nixlore.dev>
-References: <137751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dust: fix
+Date: Tue, 14 Sep 2021 07:38:23 +0000
+Message-ID: <137712.c918893203@nixpkgs.nixlore.dev>
+In-Reply-To: <137712@nixpkgs.nixlore.dev>
+References: <137712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137751#issuecomment-918892793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137712#issuecomment-918893203
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137751` at fc2701c1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 137712` at 230e2670 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  1 package built successfully:
 
-- python38Packages.cnvkit
-- python39Packages.cnvkit
+- dust
 
-  2 packages built successfully:
+  5 suggestions:
 
-- python38Packages.rpy2
-- python39Packages.rpy2
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
---------
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
 
-Result of `nixpkgs-review pr 137751` at fc2701c1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Near pkgs/development/interpreters/pixie/dust.nix:43:5:
+```
+   |
+43 |     license = licenses.lgpl3;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-  3 packages skipped due to time constraints:
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
 
-- rstudioWrapper
-- sage
-- sageWithDoc
+Near pkgs/development/interpreters/pixie/dust.nix:20:3:
+```
+   |
+20 |   configurePhase = ''
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-  4 packages built successfully:
+Package does not have a maintainer. Consider adding yourself?
 
-- python38Packages.cnvkit
-- python38Packages.rpy2
-- python39Packages.cnvkit
-- python39Packages.rpy2
+Near pkgs/development/interpreters/pixie/dust.nix:42:5:
+```
+   |
+42 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/interpreters/pixie/dust.nix:33:3:
+```
+   |
+33 |   installPhase = ''
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/interpreters/pixie/dust.nix:18:15:
+```
+   |
+18 |   patches = [ ./make-paths-configurable.patch ];
+   |               ^
+```
