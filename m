@@ -1,24 +1,20 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] r-modules: R bioc updater revised
-Date: Tue, 14 Sep 2021 01:42:15 +0000
-Message-ID: <127790.rc707841828@nixpkgs.nixlore.dev>
-In-Reply-To: <127790.patch.96eb04ef7ad1@nixpkgs.nixlore.dev>
-References: <127790@nixpkgs.nixlore.dev> <127790.patch.96eb04ef7ad1@nixpkgs.nixlore.dev>
+Date: Tue, 14 Sep 2021 02:04:59 +0000
+Message-ID: <127790.r753392874@nixpkgs.nixlore.dev>
+In-Reply-To: <127790@nixpkgs.nixlore.dev>
+References: <127790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#discussion_r707841828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#pullrequestreview-753392874
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -43,21 +43,29 @@ let
->    #
->    deriveBioc = mkDerive {
->      mkHomepage = {name, biocVersion, ...}: "https://bioconductor.org/packages/${biocVersion}/bioc/html/${name}.html";
-> -    mkUrls = {name, version, biocVersion}: [ "mirror://bioc/${biocVersion}/bioc/src/contrib/${name}_${version}.tar.gz"
-> -                                             "mirror://bioc/${biocVersion}/bioc/src/contrib/Archive/${name}/${name}_${version}.tar.gz"
-> -                                             "mirror://bioc/${biocVersion}/bioc/src/contrib/Archive/${name}_${version}.tar.gz" ];
+Changes requested.
 
-All the changes in this file seem to just be formatting changes. While they are an improvement, since it's unrelated formatting changes I'd be in favour of not reformatting them in this PR.
+Everything looks great and it all tests fine for me (in pure shell). I suggest one final change to cleanup the git history a bit and squash everything down to two commits:
+
+1. the improved BIOC release logic;
+2. the fixes to enable pure shell
