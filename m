@@ -1,35 +1,31 @@
-From: "zoedsoupe" <zoedsoupe@users.noreply.github.com>
+From: "matdsoupe" <matheus_pessanha2001@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fix emacs prolog-mode sha256
-Date: Tue, 14 Sep 2021 19:17:40 +0000
-Message-ID: <137880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix: prolog-mode sha256
+Date: Tue, 14 Sep 2021 19:17:41 +0000
+Message-ID: <137880.patch.6ad083890268@nixpkgs.nixlore.dev>
+In-Reply-To: <137880@nixpkgs.nixlore.dev>
+References: <137880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137880/commits/6ad083890268f9ca15046fa91dec2f1acecb84aa
 X-GitHub-Login: zoedsoupe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I tried to build the emacs package `prolog-mode` but it was failing because of the wrong `sha256`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137880
-base-commit: 177c0befbce07b4a7d7471628f4c6d2f3a2f4262
+ .../editors/emacs/elisp-packages/prolog/default.nix             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/prolog/default.nix b/pkgs/applications/editors/emacs/elisp-packages/prolog/default.nix
+index deac73a194ed..24df2b0d5dec 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/prolog/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/prolog/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "http://bruda.ca/_media/emacs/prolog.el";
+-    sha256 = "oCMzks4xuor8Il8Ll8PXh1zIvMl5qN0RCFJ9yKiHOHU=";
++    sha256 = "ZzIDFQWPq1vI9z3btgsHgn0axN6uRQn9Tt8TnqGybOk=";
+   };
+ 
+   buildCommand = ''
