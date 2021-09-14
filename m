@@ -1,42 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitui: 0.17 -> 0.17.1
-Date: Tue, 14 Sep 2021 09:17:12 +0000
-Message-ID: <137781.patch.30ece93588c5@nixpkgs.nixlore.dev>
-In-Reply-To: <137781@nixpkgs.nixlore.dev>
-References: <137781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sayonara: 1.6.0-beta7 -> 1.7.0-stable3
+Date: Tue, 14 Sep 2021 09:17:25 +0000
+Message-ID: <137752.r753688724@nixpkgs.nixlore.dev>
+In-Reply-To: <137752@nixpkgs.nixlore.dev>
+References: <137752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137781/commits/30ece93588c543e5e087370edc70e2a5bb1f8e4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137752#pullrequestreview-753688724
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/gitui/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gitui/default.nix b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-index 5d1e50d12135..28fc7be24a20 100644
---- a/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-@@ -1,16 +1,16 @@
- { lib, stdenv, rustPlatform, fetchFromGitHub, libiconv, perl, python3, Security, AppKit, openssl, xclip }:
- rustPlatform.buildRustPackage rec {
-   pname = "gitui";
--  version = "0.17";
-+  version = "0.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "extrawurst";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-UM1L95VKmUh2E56dlKo3TkNYRlib5Hg5VHGokBqTP+s=";
-+    sha256 = "sha256-dRHlbxNV4nS50WbJP5lD1zB7NkZmv7nlPUm3RlQIBtc=";
-   };
- 
--  cargoSha256 = "sha256-i/Z1pOrg7rKH5uDqkyh7V9jZRHXZ3Bhhw5UpzKWOjJ0=";
-+  cargoSha256 = "sha256-9uRvxax0SrvRkD89mbZPxsfRItde11joA/ZgnXK9XBE=";
- 
-   nativeBuildInputs = [ python3 perl ];
-   buildInputs = [ openssl ]
+https://sayonara-player.com/changelog/
+
+Builds, basic functionality works (i.e. able to scan and play music), LGTM.
+
+https://user-images.githubusercontent.com/20080233/133230891-b42f152f-8717-46d8-8c8d-1f3c0f1fe80f.png
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
