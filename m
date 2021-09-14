@@ -1,40 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.17.0 -> 5.17.1
-Date: Tue, 14 Sep 2021 06:49:31 +0000
-Message-ID: <137759.patch.e3c0374da4ff@nixpkgs.nixlore.dev>
-In-Reply-To: <137759@nixpkgs.nixlore.dev>
-References: <137759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tty-solitaire: 1.3.0 -> 1.3.1
+Date: Tue, 14 Sep 2021 06:52:23 +0000
+Message-ID: <137696.c918862115@nixpkgs.nixlore.dev>
+In-Reply-To: <137696@nixpkgs.nixlore.dev>
+References: <137696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137759/commits/e3c0374da4ff8c9a0ad65a429c6ab030e4ae8cc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137696#issuecomment-918862115
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137696` at 4b7e41b6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 43985e773cb0..d14422fa9ef0 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -25,7 +25,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.17.0"; # Please backport all updates to the stable channel.
-+  version = "5.17.1"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "1m3bkrshlipxlbf4xr7gpw3zn1k39cdysrqmw705hy2cwf7pw7yy";
-+    sha256 = "sha256-gJ5jDMdEx2YSmPtNfv2gKKAgPfRJcb3Aabti/DgHaIU=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built successfully:
+
+- tty-solitaire
+
+  1 suggestion:
+
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/applications/misc/tty-solitaire/default.nix:16:3:
+```
+   |
+16 |   patchPhase = "sed -i -e '/^CFLAGS *?= *-g *$/d' Makefile";
+   |   ^
+```
