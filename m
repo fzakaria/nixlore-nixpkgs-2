@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reiser4progs: 2.0.4 -> 2.0.5
-Date: Tue, 14 Sep 2021 09:21:22 +0000
-Message-ID: <137782.patch.3fbb2a8549b3@nixpkgs.nixlore.dev>
-In-Reply-To: <137782@nixpkgs.nixlore.dev>
-References: <137782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentsdb: fix CVE-2020-35476
+Date: Tue, 14 Sep 2021 09:21:46 +0000
+Message-ID: <137771.merged.1631611306@nixpkgs.nixlore.dev>
+In-Reply-To: <137771@nixpkgs.nixlore.dev>
+References: <137771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137782/commits/3fbb2a8549b340730ac86ccf90330ecddebb039d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137771
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/reiser4progs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/reiser4progs/default.nix b/pkgs/tools/filesystems/reiser4progs/default.nix
-index f833d562972a..cef1af964b02 100644
---- a/pkgs/tools/filesystems/reiser4progs/default.nix
-+++ b/pkgs/tools/filesystems/reiser4progs/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "reiser4progs";
--  version = "2.0.4";
-+  version = "2.0.5";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/reiser4/reiser4-utils/${pname}-${version}.tar.gz";
--    sha256 = "sha256-WmIkISnRp5BngSfPEKY95HVEt5TBtPKu+RMBwlLsnuA=";
-+    sha256 = "sha256-DBR2C5h6ue4aqHmDG50jCLXe13DSWAYwfibrzTM+7Sw=";
-   };
- 
-   buildInputs = [libaal];
+Merged into master as b5655eebb76d7459f7b3742bee8d13ac9e579cc6.
