@@ -1,71 +1,55 @@
 From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vimUtils: expose packDir
-Date: Tue, 14 Sep 2021 20:25:18 +0000
-Message-ID: <137885.patch.087e816e377d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vimUtils.vimGenDocHook: fix tag generation
+Date: Tue, 14 Sep 2021 20:25:19 +0000
+Message-ID: <137885.patch.57131f173e4a@nixpkgs.nixlore.dev>
 In-Reply-To: <137885@nixpkgs.nixlore.dev>
 References: <137885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137885/commits/087e816e377d3ea22f427944b8c7ff6d74d3dec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137885/commits/57131f173e4aeeb074715d64a34ced5eabcdc033
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/vim-utils.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/misc/vim-plugins/build-vim-plugin.nix | 3 +++
+ pkgs/misc/vim-plugins/vim-gen-doc-hook.sh  | 4 ++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
-index 28512e5ede64..3e609b575119 100644
---- a/pkgs/misc/vim-plugins/vim-utils.nix
-+++ b/pkgs/misc/vim-plugins/vim-utils.nix
-@@ -187,8 +187,9 @@ let
+diff --git a/pkgs/misc/vim-plugins/build-vim-plugin.nix b/pkgs/misc/vim-plugins/build-vim-plugin.nix
+index 90960da7844a..5b235188c06a 100644
+--- a/pkgs/misc/vim-plugins/build-vim-plugin.nix
++++ b/pkgs/misc/vim-plugins/build-vim-plugin.nix
+@@ -26,6 +26,9 @@ rec {
+     addRtp "${rtpPath}/${path}" attrs (stdenv.mkDerivation (attrs // {
+       name = namePrefix + name;
  
-   rtpPath = ".";
- 
--  nativeImpl = packages:
--  (let
-+  # Generates a packpath folder as expected by vim
-+  packDir = packages:
-+  let
-     # dir is "start" or "opt"
-     linkLuaPlugin = plugin: packageName: dir: ''
-       mkdir -p $out/pack/${packageName}/${dir}/${plugin.pname}/lua
-@@ -205,7 +206,7 @@ let
-       then linkLuaPlugin pluginPath
-       else linkVimlPlugin pluginPath;
- 
--    packageLinks = (packageName: {start ? [], opt ? []}:
-+    packageLinks = packageName: {start ? [], opt ? []}:
-     let
-       # `nativeImpl` expects packages to be derivations, not strings (as
-       # opposed to older implementations that have to maintain backwards
-@@ -230,21 +231,20 @@ let
-       ++ [
-         "mkdir -p $out/pack/${packageName}/start/__python3_dependencies"
-         "ln -s ${python3Env}/${python3Env.sitePackages} $out/pack/${packageName}/start/__python3_dependencies/python3"
--      ]
--    );
--    packDir = (packages:
-+      ];
-+  in
-       stdenv.mkDerivation {
-         name = "vim-pack-dir";
-         src = ./.;
-         installPhase = lib.concatStringsSep "\n" (lib.flatten (lib.mapAttrsToList packageLinks packages));
-         preferLocalBuild = true;
--      }
--    );
--  in
-+    };
++      # dont move the doc folder since vim expects it
++      forceShare= [ "man" "info" ];
 +
-+  nativeImpl = packages:
-   ''
-     set packpath^=${packDir packages}
-     set runtimepath^=${packDir packages}
--  '');
-+  '';
+       nativeBuildInputs = attrs.nativeBuildInputs or [] ++ [ vimGenDocHook ];
+       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
  
-   /* Generates a vimrc string
+diff --git a/pkgs/misc/vim-plugins/vim-gen-doc-hook.sh b/pkgs/misc/vim-plugins/vim-gen-doc-hook.sh
+index cbf666f8b74d..d5f0a00ebcc2 100644
+--- a/pkgs/misc/vim-plugins/vim-gen-doc-hook.sh
++++ b/pkgs/misc/vim-plugins/vim-gen-doc-hook.sh
+@@ -5,7 +5,7 @@ echo "Sourcing vim-gen-doc-hook"
+ vimPluginGenTags() {
+     echo "Executing vimPluginGenTags"
  
+-    target="$out/@rtpPath@/$pname"
++    target="$out/@rtpPath@"
+     mkdir -p $out/@rtpPath@
+ 
+     # build help tags
+@@ -16,7 +16,7 @@ vimPluginGenTags() {
+         exit 1
+         fi
+     else
+-        echo "No docs available"
++        echo "No docs available for $target"
+     fi
+ 
+     if [ -n "$addonInfo" ]; then
