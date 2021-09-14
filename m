@@ -1,32 +1,27 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.ml-collections: use `postPatch` instead of `patchPhase`
-Date: Tue, 14 Sep 2021 08:08:52 +0000
-Message-ID: <137768.patch.c944c6a3707c@nixpkgs.nixlore.dev>
-In-Reply-To: <137768@nixpkgs.nixlore.dev>
-References: <137768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fclones: add Darwin support, bump 0.14.0 -> 0.15.0
+Date: Tue, 14 Sep 2021 08:12:07 +0000
+Message-ID: <137626.rc708023339@nixpkgs.nixlore.dev>
+In-Reply-To: <137626.rc707918856@nixpkgs.nixlore.dev>
+References: <137626@nixpkgs.nixlore.dev> <137626.rc707918856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137768/commits/c944c6a3707ce49a132bbc5557aea04868618da3
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137626#discussion_r708023339
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/python-modules/ml-collections/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/fclones/default.nix b/pkgs/tools/misc/fclones/default.nix
+> @@ -1,20 +1,27 @@
+> [...]
+> -  nativeBuildInputs = [ pkg-config ];
+> -  buildInputs = [ udev ];
+> +  buildInputs = [ ] ++ lib.optionals (stdenv.isDarwin) [
+> +    AppKit
+> +    libiconv
+> +  ];
+>  
+>    # tests in dedupe.rs fail due to
 
-diff --git a/pkgs/development/python-modules/ml-collections/default.nix b/pkgs/development/python-modules/ml-collections/default.nix
-index 7fd937e6fce9..ffa3a6ade32e 100644
---- a/pkgs/development/python-modules/ml-collections/default.nix
-+++ b/pkgs/development/python-modules/ml-collections/default.nix
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
- 
-   # The pypi source archive does not include requirements.txt or
-   # requirements-test.txt. See https://github.com/google/ml_collections/issues/7.
--  patchPhase = ''
-+  postPatch = ''
-     cp ${requirements} requirements.txt
-     cp ${requirements-test} requirements-test.txt
-   '';
+Tests pass for me on Linux, but [this](https://github.com/pkolaczk/fclones/blob/959b467ef95e8b7e3d27088c7e36eaa0ae9d0381/src/device.rs#L321) specific one fails on an M1 Mac running Nix with `system = x86_64-darwin` set.
