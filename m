@@ -1,30 +1,36 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gzip: 1.10 -> 1.11
-Date: Tue, 14 Sep 2021 23:11:21 +0000
-Message-ID: <137919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gzip: 1.10 -> 1.11
+Date: Tue, 14 Sep 2021 23:11:22 +0000
+Message-ID: <137919.patch.4a107d9b6db3@nixpkgs.nixlore.dev>
+In-Reply-To: <137919@nixpkgs.nixlore.dev>
+References: <137919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137919/commits/4a107d9b6db3c35a68076960aadbc084f72e4f7d
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137919
-base-commit: 95f24a8a57f8eec49a99aba4ff1c08a4022db172
+ pkgs/tools/compression/gzip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
+index 6bcd5ae0c427..8bec5b481c90 100644
+--- a/pkgs/tools/compression/gzip/default.nix
++++ b/pkgs/tools/compression/gzip/default.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gzip";
+-  version = "1.10";
++  version = "1.11";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gzip/${pname}-${version}.tar.xz";
+-    sha256 = "1h6p374d3j8d4cdfydzls021xa2yby8myc0h8d6m8bc7k6ncq9c4";
++    sha256 = "01vrly90rvc98af6rcmrb3gwv1l6pylasvsdka23dffwizb9b6lv";
+   };
+ 
+   outputs = [ "out" "man" "info" ];
