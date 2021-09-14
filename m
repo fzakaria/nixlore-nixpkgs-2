@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ml-collections: init at 0.1.0
-Date: Tue, 14 Sep 2021 22:18:03 +0000
-Message-ID: <137768.c919552328@nixpkgs.nixlore.dev>
-In-Reply-To: <137768@nixpkgs.nixlore.dev>
-References: <137768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastavro: init at 1.4.4
+Date: Tue, 14 Sep 2021 22:20:15 +0000
+Message-ID: <137685.c919553328@nixpkgs.nixlore.dev>
+In-Reply-To: <137685@nixpkgs.nixlore.dev>
+References: <137685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137768#issuecomment-919552328
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137685#issuecomment-919553328
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we have a `pythonImportsCheck` at least?
+> Please add `pythonImportsCheck`.
+
+Done in https://github.com/NixOS/nixpkgs/pull/137685/commits/11921c0d64f8c241d0d107eab543cbc07ee6d397
