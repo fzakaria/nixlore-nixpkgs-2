@@ -1,71 +1,75 @@
-From: "Emily" <vcs@emily.moe>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxml2: use libiconv on Darwin
-Date: Tue, 14 Sep 2021 18:10:19 +0000
-Message-ID: <137870.patch.577cd7432625@nixpkgs.nixlore.dev>
-In-Reply-To: <137870@nixpkgs.nixlore.dev>
-References: <137870@nixpkgs.nixlore.dev>
+Subject: Obsidian fails to open URLs
+Date: Tue, 14 Sep 2021 18:13:57 +0000
+Message-ID: <137871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137870/commits/577cd7432625092dbe3cc2bb78e1b7a3f5c34d59
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137871
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes e.g. python3Packages.beautifulsoup4, which has tests relying
-on the wider encoding support enabled by libiconv.
+### Describe the bug
+On Nix unstable / Arch Linux:
+When attempting to open a URL in Obsidian markdown knowledge base app (either preview or source view), nothing happens and something like the following is output to console:
 
-Fixes #137678.
+```
+Opening URL: https://discourse.nixos.org/t/nix-run-does-not-install-unfree-packages-nixpkgs-allow-unfree-doesnt-seem-to-help/12039
+grep: symbol lookup error: /nix/store/9bh3986bpragfjmr32gay8p95k91q4gy-glibc-2.33-47/lib/libdl.so.2: undefined symbol: _dl_catch_error_ptr, version GLIBC_PRIVATE
+...(repeated 4x)
+xdg-open: file 'https://discourse.nixos.org/t/nix-run-does-not-install-unfree-packages-nixpkgs-allow-unfree-doesnt-seem-to-help/12039' does not exist
+```
+
+Same LD error as https://github.com/NixOS/nixpkgs/issues/135068
+
+
+### Notify maintainers
+@bbigras :)
+
+### Edit
+
+adding some information I should have initially included:
+
+```
+❯ nix-shell -p nix-info --run "nix-info -m"           
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.12-arch1-1, Arch Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
+ - channels(eric): `"nixpkgs-21.11pre312229.08ef0f28e3a"`
+ - nixpkgs: `/home/eric/.nix-defexpr/channels/nixpkgs`
+ ```
+
+Also the startup log contains further errors:
+
+```
+ ❯ obsidian
+2021-09-14 19:50:50 Loading main app package /nix/store/8bs347i8cxf0cwqlnzpfznykp3fhjwi7-obsidian-0.12.15/share/obsidian/obsidian.asar
+grep: symbol lookup error: /nix/store/9bh3986bpragfjmr32gay8p95k91q4gy-glibc-2.33-47/lib/libdl.so.2: undefined symbol: _dl_catch_error_ptr, version GLIBC_PRIVATE
+basename: symbol lookup error: /nix/store/9bh3986bpragfjmr32gay8p95k91q4gy-glibc-2.33-47/lib/libdl.so.2: undefined symbol: _dl_catch_error_ptr, version GLIBC_PRIVATE
+cut: symbol lookup error: /nix/store/9bh3986bpragfjmr32gay8p95k91q4gy-glibc-2.33-47/lib/libdl.so.2: undefined symbol: _dl_catch_error_ptr, version GLIBC_PRIVATE
+grep: symbol lookup error: /nix/store/9bh3986bpragfjmr32gay8p95k91q4gy-glibc-2.33-47/lib/libdl.so.2: undefined symbol: _dl_catch_error_ptr, version GLIBC_PRIVATE
+which: symbol lookup error: /nix/store/9bh3986bpragfjmr32gay8p95k91q4gy-glibc-2.33-47/lib/libdl.so.2: undefined symbol: _dl_catch_error_ptr, version GLIBC_PRIVATE
+readlink: symbol lookup error: /nix/store/9bh3986bpragfjmr32gay8p95k91q4gy-glibc-2.33-47/lib/libdl.so.2: undefined symbol: _dl_catch_error_ptr, version GLIBC_PRIVATE
+MESA-LOADER: failed to open iris: /run/opengl-driver/lib/dri/iris_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri)
+failed to load driver: iris
+MESA-LOADER: failed to open kms_swrast: /run/opengl-driver/lib/dri/kms_swrast_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri)
+failed to load driver: kms_swrast
+MESA-LOADER: failed to open swrast: /run/opengl-driver/lib/dri/swrast_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri)
+failed to load swrast driver
+MESA-LOADER: failed to open iris: /run/opengl-driver/lib/dri/iris_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri)
+failed to load driver: iris
+MESA-LOADER: failed to open kms_swrast: /run/opengl-driver/lib/dri/kms_swrast_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri)
+failed to load driver: kms_swrast
+MESA-LOADER: failed to open swrast: /run/opengl-driver/lib/dri/swrast_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri)
+failed to load swrast driver
+2021-09-14 19:50:51 Checking for update using Github
+2021-09-14 19:50:51 Success.
+2021-09-14 19:50:51 Latest version is 0.12.15
+2021-09-14 19:50:51 App is up to date.
+```
+
 ---
- pkgs/development/libraries/libxml2/default.nix | 5 ++++-
- pkgs/stdenv/darwin/default.nix                 | 2 +-
- pkgs/top-level/all-packages.nix                | 1 +
- 3 files changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index c98a1cbce0e9..bc11c9cfea1f 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, lib, fetchurl, fetchpatch
- , zlib, xz, libintl, python, gettext, ncurses, findXMLCatalogs
-+, libiconv
- , pythonSupport ? enableShared && stdenv.buildPlatform == stdenv.hostPlatform
- , icuSupport ? false, icu ? null
- , enableShared ? stdenv.hostPlatform.libc != "msvcrt" && !stdenv.hostPlatform.isStatic
-@@ -52,7 +53,9 @@ stdenv.mkDerivation rec {
-     # RUNPATH for that, leading to undefined references for its users.
-     ++ lib.optional stdenv.isFreeBSD xz;
- 
--  propagatedBuildInputs = [ zlib findXMLCatalogs ] ++ lib.optional icuSupport icu;
-+  propagatedBuildInputs = [ zlib findXMLCatalogs ]
-+    ++ lib.optional stdenv.isDarwin libiconv
-+    ++ lib.optional icuSupport icu;
- 
-   configureFlags = [
-     "--exec_prefix=$dev"
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index b5a9f0cc5cb9..acde2459f467 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -452,7 +452,7 @@ rec {
-           libxml2 gettext sharutils gmp libarchive ncurses pkg-config libedit groff
-           openssh sqlite sed serf openldap db cyrus-sasl expat apr-util subversion xz
-           findfreetype libssh curl cmake autoconf automake libtool ed cpio coreutils
--          libssh2 nghttp2 libkrb5 ninja brotli;
-+          libssh2 nghttp2 libkrb5 ninja brotli libiconv;
- 
-         "${finalLlvmPackages}" = super."${finalLlvmPackages}" // (
-           let
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f75bf64b61e2..aca7715bc5a3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17759,6 +17759,7 @@ with pkgs;
- 
-   libxml2 = callPackage ../development/libraries/libxml2 {
-     python = python3;
-+    inherit (darwin) libiconv;
-   };
- 
-   libxml2Python = let
+GitHub: https://github.com/NixOS/nixpkgs/issues/137871
