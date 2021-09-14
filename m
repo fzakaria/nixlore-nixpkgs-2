@@ -1,36 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stress-ng: 0.13.00 -> 0.13.01
-Date: Tue, 14 Sep 2021 05:06:38 +0000
-Message-ID: <137745.patch.b47ac5a77c93@nixpkgs.nixlore.dev>
-In-Reply-To: <137745@nixpkgs.nixlore.dev>
-References: <137745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vieb: 5.3.0 -> 6.0.0
+Date: Tue, 14 Sep 2021 05:10:55 +0000
+Message-ID: <137690.c918808152@nixpkgs.nixlore.dev>
+In-Reply-To: <137690@nixpkgs.nixlore.dev>
+References: <137690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137745/commits/b47ac5a77c93bebc86eebaa2e2faa4ca4cb0c375
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137690#issuecomment-918808152
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/stress-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137690` at ca122687 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/system/stress-ng/default.nix b/pkgs/tools/system/stress-ng/default.nix
-index 0b11f1d91890..6d748749a0c2 100644
---- a/pkgs/tools/system/stress-ng/default.nix
-+++ b/pkgs/tools/system/stress-ng/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stress-ng";
--  version = "0.13.00";
-+  version = "0.13.01";
- 
-   src = fetchurl {
-     url = "https://kernel.ubuntu.com/~cking/tarballs/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-HO/kowV8FSKxRuYvYbgM5uLpnaLYXr4lvAP8RSKOWM0=";
-+    sha256 = "sha256-839znk0VNDNgpHmAtn3Isqa/PU0+9yfVXi3Zmgtk+eo=";
-   };
- 
-   postPatch = ''
+  1 package built successfully:
+
+- vieb
+
+  2 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+rsync is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:295:7:
+```
+    |
+295 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+yarn is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:295:7:
+```
+    |
+295 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
