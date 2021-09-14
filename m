@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dukc" <dukc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] r-modules: R bioc updater revised
-Date: Tue, 14 Sep 2021 11:34:51 +0000
-Message-ID: <127790.rc708177686@nixpkgs.nixlore.dev>
-In-Reply-To: <127790.patch.8b565e95a470@nixpkgs.nixlore.dev>
-References: <127790@nixpkgs.nixlore.dev> <127790.patch.8b565e95a470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dmd D compiler update
+Date: Tue, 14 Sep 2021 13:38:50 +0000
+Message-ID: <127932.rc708279371@nixpkgs.nixlore.dev>
+In-Reply-To: <127932.rc681925798@nixpkgs.nixlore.dev>
+References: <127932@nixpkgs.nixlore.dev> <127932.rc681925798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#discussion_r708177686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127932#discussion_r708279371
+X-GitHub-Login: dukc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/generate-shell.nix b/pkgs/development/r-modules/generate-shell.nix
-> @@ -5,13 +5,18 @@ stdenv.mkDerivation {
->  
->    buildCommand = "exit 1";
->  
-> -  buildInputs = [ wget ];
-> +  buildInputs = [
-> +    wget
-> +    cacert
-> +    nix
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4066,7 +4066,19 @@ in
+> [...]
+> +  dmd_2_95 = callPackage ../development/compilers/dmd
+> +  { version = "2.095.1";
+> +    inherit (darwin.apple_sdk.frameworks) Foundation;
+> +  };
+> +  dmd_2_96 = callPackage ../development/compilers/dmd
+> +  { version = "2.096.1";
+> +    inherit (darwin.apple_sdk.frameworks) Foundation;
+> +  };
 
-Aren't cacert and nix part of the stdenv?
+If anyone is still following, the said repository has begun now: https://github.com/dukc/oldDDerivations
