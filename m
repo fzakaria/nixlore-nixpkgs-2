@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-utilities: 5.11.0 -> 5.11.1
-Date: Tue, 14 Sep 2021 05:04:38 +0000
-Message-ID: <137744.patch.82652bcc2c74@nixpkgs.nixlore.dev>
-In-Reply-To: <137744@nixpkgs.nixlore.dev>
-References: <137744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trealla: 1.9.37 -> 1.12.0
+Date: Tue, 14 Sep 2021 05:04:50 +0000
+Message-ID: <137706.c918805122@nixpkgs.nixlore.dev>
+In-Reply-To: <137706@nixpkgs.nixlore.dev>
+References: <137706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137744/commits/82652bcc2c7440ee4432975fbb9e0ac8b0ea3551
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137706#issuecomment-918805122
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cpp-utilities/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137706` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
-index 769f573f7afd..dcce68b927cf 100644
---- a/pkgs/development/libraries/cpp-utilities/default.nix
-+++ b/pkgs/development/libraries/cpp-utilities/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpp-utilities";
--  version = "5.11.0";
-+  version = "5.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ibZ/cj+pDLxUugz5jTc3FcVlytwS+R1RTtISbXe1mq4=";
-+    sha256 = "sha256-H8BDuoSF5XkWgahGj7LCSsdXBbgcSjPLTmgUgamCij8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  1 package built:
+
+- trealla
