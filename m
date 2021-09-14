@@ -1,30 +1,54 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viddy: init at 0.2.1
-Date: Tue, 14 Sep 2021 16:25:04 +0000
-Message-ID: <137833.rc708439030@nixpkgs.nixlore.dev>
-In-Reply-To: <137833.patch.50e10fe084d4@nixpkgs.nixlore.dev>
-References: <137833@nixpkgs.nixlore.dev> <137833.patch.50e10fe084d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
+Date: Tue, 14 Sep 2021 16:25:08 +0000
+Message-ID: <137601.c919311169@nixpkgs.nixlore.dev>
+In-Reply-To: <137601@nixpkgs.nixlore.dev>
+References: <137601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137833#discussion_r708439030
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#issuecomment-919311169
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "1jn5p6rhvizz77qj24j1z241ifn3nz86zh9f3v7cv48z6z9n32vj";
-> +  };
-> +
-> +  vendorSha256 = "b728d1f05adb0ef372fdc487bf59ed208dc70c329f7fd9ee1e7fddd5e3d4dc06";
-> +
-> +  meta = with lib; {
-> +    description = "A modern watch command. Time machine and pager etc.";
-
-
-```suggestion
-    description = "A modern watch command";
+Here is the patch I'm playing with.
+It does something very similar to **LOCALE_ARCHIVE** by supporting an environment variable.
+```patch
+diff --git a/nss/nss_files/files-XXX.c b/nss/nss_files/files-XXX.c
+index 1db9e46127..038c768e90 100644
+--- a/nss/nss_files/files-XXX.c
++++ b/nss/nss_files/files-XXX.c
+@@ -40,6 +40,7 @@
+ #define ENTNAME_r	CONCAT(ENTNAME,_r)
+ 
+ #define DATAFILE	"/etc/" DATABASE
++#define NIX_DATAFILE "NIX_etc_" DATABASE
+ 
+ #ifdef NEED_H_ERRNO
+ # include <netdb.h>
+@@ -75,10 +76,21 @@ internal_setent (FILE **stream)
+ 
+   if (*stream == NULL)
+     {
+-      *stream = __nss_files_fopen (DATAFILE);
+ 
++      char *file = DATAFILE;
++
++      // use the Nix environment vaiable such as `NIX_etc_protocols`
++      char *path = getenv (NIX_DATAFILE);
++
++      // if the environment variable is set, then read from the /nix/store entry instead
++      if (path) {
++        file = path;
++      }
++      
++      *stream = __nss_files_fopen (file);
++    
+       if (*stream == NULL)
+-	status = errno == EAGAIN ? NSS_STATUS_TRYAGAIN : NSS_STATUS_UNAVAIL;
++	      status = errno == EAGAIN ? NSS_STATUS_TRYAGAIN : NSS_STATUS_UNAVAIL;
+     }
+   else
+     rewind (*stream);
 ```
