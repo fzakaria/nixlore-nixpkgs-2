@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/apparmor: allow closure of selected mallocLib, fixes #125415
-Date: Fri, 10 Sep 2021 15:13:49 +0000
-Message-ID: <125966.c916981342@nixpkgs.nixlore.dev>
-In-Reply-To: <125966@nixpkgs.nixlore.dev>
-References: <125966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.*_5*: 5.0.0 -> 5.0.6
+Date: Tue, 14 Sep 2021 06:56:50 +0000
+Message-ID: <125736.c918864665@nixpkgs.nixlore.dev>
+In-Reply-To: <125736@nixpkgs.nixlore.dev>
+References: <125736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125966#issuecomment-916981342
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125736#issuecomment-918864665
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/400
+Also note https://github.com/NixOS/nixpkgs/pull/136329  - maybe this fixes the build for omnisharp-roslyn on top of this?
