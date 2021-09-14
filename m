@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.awkward: 1.4.0 -> 1.5.0
-Date: Tue, 14 Sep 2021 16:26:00 +0000
-Message-ID: <137598.closed.1631636760@nixpkgs.nixlore.dev>
-In-Reply-To: <137598@nixpkgs.nixlore.dev>
-References: <137598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swappy: 1.3.1 -> 1.4.0
+Date: Tue, 14 Sep 2021 16:26:50 +0000
+Message-ID: <137701.merged.1631636810@nixpkgs.nixlore.dev>
+In-Reply-To: <137701@nixpkgs.nixlore.dev>
+References: <137701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137598
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137701
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e087c2b092ea99474cdf069f0ae6705e4b6b4834.
