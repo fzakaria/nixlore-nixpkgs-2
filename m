@@ -1,136 +1,104 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] pythonPackages.python-manilaclient: init 3.0.0
-Date: Tue, 14 Sep 2021 15:16:49 +0000
-Message-ID: <137838.patch.823d821679e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] pythonPackages.python-glanceclient: init 3.5.0
+Date: Tue, 14 Sep 2021 15:16:50 +0000
+Message-ID: <137838.patch.0379ff190e3a@nixpkgs.nixlore.dev>
 In-Reply-To: <137838@nixpkgs.nixlore.dev>
 References: <137838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137838/commits/823d821679e45b6911f9ae61712df6fbac195a62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137838/commits/0379ff190e3ac1419f47153a2d1127ca620a2912
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-manilaclient/default.nix           | 58 +++++++++++++++++++
- .../python-manilaclient/tests.nix             | 31 ++++++++++
+ .../python-glanceclient/default.nix           | 65 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 91 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-manilaclient/default.nix
- create mode 100644 pkgs/development/python-modules/python-manilaclient/tests.nix
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-glanceclient/default.nix
 
-diff --git a/pkgs/development/python-modules/python-manilaclient/default.nix b/pkgs/development/python-modules/python-manilaclient/default.nix
+diff --git a/pkgs/development/python-modules/python-glanceclient/default.nix b/pkgs/development/python-modules/python-glanceclient/default.nix
 new file mode 100644
-index 000000000000..5ffe1a1ea730
+index 000000000000..754bac51ea68
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-manilaclient/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/python-glanceclient/default.nix
+@@ -0,0 +1,65 @@
 +{ lib
 +, buildPythonApplication
 +, fetchPypi
++, coreutils
 +, pbr
-+, oslo-config
-+, oslo-log
-+, oslo-serialization
-+, oslo-utils
 +, prettytable
++, keystoneauth1
 +, requests
-+, simplejson
-+, Babel
-+, osc-lib
-+, python-keystoneclient
-+, debtcollector
-+, callPackage
++, warlock
++, oslo-utils
++, oslo-i18n
++, wrapt
++, pyopenssl
++, stestr
++, testscenarios
++, ddt
++, requests-mock
 +}:
 +
 +buildPythonApplication rec {
-+  pname = "python-manilaclient";
-+  version = "3.0.0";
++  pname = "python-glanceclient";
++  version = "3.5.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "2d90af35c5beccc53fa6b0f5a3c4b330a065e86924c33c42b017f18943ab2b05";
++    sha256 = "417b9d814b43e62df4351f26a0d5569b801e9f99f7758bd8c82ef994c3629356";
 +  };
++
++  postPatch = ''
++    substituteInPlace glanceclient/tests/unit/v1/test_shell.py \
++      --replace "/bin/echo" "${coreutils}/bin/echo"
++  '';
 +
 +  propagatedBuildInputs = [
 +    pbr
-+    oslo-config
-+    oslo-log
-+    oslo-serialization
-+    oslo-utils
 +    prettytable
++    keystoneauth1
 +    requests
-+    simplejson
-+    Babel
-+    osc-lib
-+    python-keystoneclient
-+    debtcollector
++    warlock
++    oslo-utils
++    oslo-i18n
++    wrapt
++    pyopenssl
 +  ];
 +
-+  # Checks moved to 'passthru.tests' to workaround infinite recursion
-+  doCheck = false;
-+
-+  passthru.tests = {
-+    tests = callPackage ./tests.nix { };
-+  };
-+
-+  pythonImportsCheck = [ "manilaclient" ];
-+
-+  meta = with lib; {
-+    description = "Client library for OpenStack Manila API";
-+    homepage = "https://github.com/openstack/python-manilaclient";
-+    license = licenses.asl20;
-+    maintainers = teams.openstack.members;
-+  };
-+}
-diff --git a/pkgs/development/python-modules/python-manilaclient/tests.nix b/pkgs/development/python-modules/python-manilaclient/tests.nix
-new file mode 100644
-index 000000000000..61615456225a
---- /dev/null
-+++ b/pkgs/development/python-modules/python-manilaclient/tests.nix
-@@ -0,0 +1,31 @@
-+{ buildPythonPackage
-+, python-manilaclient
-+, stestr
-+, ddt
-+, tempest
-+, mock
-+, python-openstackclient
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "python-manilaclient-tests";
-+  inherit (python-manilaclient) version;
-+
-+  src = python-manilaclient.src;
-+
-+  dontBuild = true;
-+  dontInstall = true;
-+
 +  checkInputs = [
-+    python-manilaclient
 +    stestr
++    testscenarios
 +    ddt
-+    tempest
-+    mock
-+    python-openstackclient
++    requests-mock
 +  ];
 +
 +  checkPhase = ''
 +    stestr run
 +  '';
++
++  pythonImportsCheck = [ "glanceclient" ];
++
++  meta = with lib; {
++    description = "Python bindings for the OpenStack Images API";
++    homepage = "https://github.com/openstack/python-glanceclient/";
++    license = licenses.asl20;
++    maintainers = teams.openstack.members;
++  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4faa9ccbddd1..9464249e4525 100644
+index 9464249e4525..20e61851c15a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7247,6 +7247,8 @@ in {
+@@ -5544,6 +5544,8 @@ in {
  
-   python_magic = callPackage ../development/python-modules/python-magic { };
+   python-ecobee-api = callPackage ../development/python-modules/python-ecobee-api { };
  
-+  python-manilaclient = callPackage ../development/python-modules/python-manilaclient { };
++  python-glanceclient = callPackage ../development/python-modules/python-glanceclient { };
 +
-   python-mapnik = let
-     boost = pkgs.boost.override {
-       enablePython = true;
+   python-ipmi = callPackage ../development/python-modules/python-ipmi { };
+ 
+   python-izone = callPackage ../development/python-modules/python-izone { };
