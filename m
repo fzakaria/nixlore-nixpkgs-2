@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.torchvision-bin: 0.9.1 -> 0.10.0
-Date: Tue, 14 Sep 2021 12:09:27 +0000
-Message-ID: <135874.rc708201898@nixpkgs.nixlore.dev>
-In-Reply-To: <135874.patch.60f4fa1efbec@nixpkgs.nixlore.dev>
-References: <135874@nixpkgs.nixlore.dev> <135874.patch.60f4fa1efbec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt-offline: unstable-2021-04-11 -> unstable-2021-07-25
+Date: Tue, 14 Sep 2021 14:27:18 +0000
+Message-ID: <135947.c919205210@nixpkgs.nixlore.dev>
+In-Reply-To: <135947@nixpkgs.nixlore.dev>
+References: <135947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135874#discussion_r708201898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135947#issuecomment-919205210
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchvision/prefetch.sh b/pkgs/development/python-modules/torchvision/prefetch.sh
-> @@ -0,0 +1,35 @@
-> +#!/usr/bin/env bash
+Result of `nixpkgs-review pr 135947` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please use a nix-shell with all required tools.
+  1 package built:
+
+- apt-offline
