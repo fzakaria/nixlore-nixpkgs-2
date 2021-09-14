@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Lemmy UI: init at 0.12.2
-Date: Tue, 14 Sep 2021 05:52:08 +0000
-Message-ID: <137186.rc707931910@nixpkgs.nixlore.dev>
+Date: Tue, 14 Sep 2021 05:55:54 +0000
+Message-ID: <137186.rc707933620@nixpkgs.nixlore.dev>
 In-Reply-To: <137186.rc707790815@nixpkgs.nixlore.dev>
 References: <137186@nixpkgs.nixlore.dev> <137186.rc707790815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137186#discussion_r707931910
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137186#discussion_r707933620
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ${jq}/bin/jq '.version = "${version}"' ${src}/package.json > $out
 > +  '';
 
-problem with that is that the packageJSON just takes the path from the src without patches applied.
+got it, thanks for your help on this!
