@@ -1,15 +1,19 @@
-From: "sveitser" <sveitser@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.black: allow setuptools_scm-6.3.0
-Date: Tue, 14 Sep 2021 11:26:03 +0000
-Message-ID: <137617.c919060832@nixpkgs.nixlore.dev>
-In-Reply-To: <137617@nixpkgs.nixlore.dev>
-References: <137617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: disable flaky test & patch shebangs in test scripts
+Date: Tue, 14 Sep 2021 11:27:08 +0000
+Message-ID: <137784.r753814025@nixpkgs.nixlore.dev>
+In-Reply-To: <137784@nixpkgs.nixlore.dev>
+References: <137784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137617#issuecomment-919060832
-X-GitHub-Login: sveitser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137784#pullrequestreview-753814025
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR with the upstream fix #137799
+Approved.
+
+Looks good and builds for me.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
