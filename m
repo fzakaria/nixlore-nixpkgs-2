@@ -1,37 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mothsART" <mothsART@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtutilities: 6.3.3 -> 6.5.0
-Date: Tue, 14 Sep 2021 14:46:34 +0000
-Message-ID: <137806.c919222496@nixpkgs.nixlore.dev>
-In-Reply-To: <137806@nixpkgs.nixlore.dev>
-References: <137806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimic: 1.2.0.2 -> 1.3.0.1
+Date: Tue, 14 Sep 2021 14:53:16 +0000
+Message-ID: <137816.r754061418@nixpkgs.nixlore.dev>
+In-Reply-To: <137816@nixpkgs.nixlore.dev>
+References: <137816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137806#issuecomment-919222496
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137816#pullrequestreview-754061418
+X-GitHub-Login: mothsART
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137806` at 0242a364 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built successfully:
-
-- libsForQt5.qtutilities (libsForQt515.qtutilities ,plasma5Packages.qtutilities)
-- libsForQt512.qtutilities
-- libsForQt514.qtutilities
-- syncthingtray
-- syncthingtray-minimal
-- tageditor
-
---------
-
-Result of `nixpkgs-review pr 137806` at 0242a364 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- libsForQt5.qtutilities (libsForQt515.qtutilities ,plasma5Packages.qtutilities)
-- libsForQt512.qtutilities
-- libsForQt514.qtutilities
-- syncthingtray
-- syncthingtray-minimal
-- tageditor
+Reviewed-by: mothsART <mothsART@users.noreply.github.com>
