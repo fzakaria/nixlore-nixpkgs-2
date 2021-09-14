@@ -1,75 +1,74 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hdfs: init at 2.5.8
-Date: Tue, 14 Sep 2021 00:34:19 +0000
-Message-ID: <137713.patch.e3ae16550b1a@nixpkgs.nixlore.dev>
-In-Reply-To: <137713@nixpkgs.nixlore.dev>
-References: <137713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-debug-toolbar: init at 3.2.2
+Date: Tue, 14 Sep 2021 00:34:42 +0000
+Message-ID: <137662.c918695680@nixpkgs.nixlore.dev>
+In-Reply-To: <137662@nixpkgs.nixlore.dev>
+References: <137662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137713/commits/e3ae16550b1a49fba50fea1a225637217f8b5a35
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137662#issuecomment-918695680
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hdfs/default.nix           | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/hdfs/default.nix
+> Point still stands - upstream seem to invoke their tests like:
+> 
+> ```
+> DJANGO_SETTINGS_MODULE=tests.settings \
+> 		python -m django test $${TEST_ARGS:-tests}
+> ```
+> 
 
-diff --git a/pkgs/development/python-modules/hdfs/default.nix b/pkgs/development/python-modules/hdfs/default.nix
-new file mode 100644
-index 000000000000..05faf08bc5e4
---- /dev/null
-+++ b/pkgs/development/python-modules/hdfs/default.nix
-@@ -0,0 +1,36 @@
-+{ buildPythonPackage
-+, docopt
-+, fastavro
-+, fetchFromGitHub
-+, lib
-+, nose
-+, pytestCheckHook
-+, requests
-+, six
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "hdfs";
-+  # See https://github.com/mtth/hdfs/issues/176.
-+  version = "2.5.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "mtth";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-94Q3IUoX1Cb+uRqvsfpVZJ1koJSx5cQ3/XpYJ0gkQNU=";
-+  };
-+
-+  propagatedBuildInputs = [ docopt requests six ];
-+
-+  checkInputs = [ fastavro nose pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "hdfs" ];
-+
-+  meta = with lib; {
-+    description = "Python API and command line interface for HDFS";
-+    homepage = "https://github.com/mtth/hdfs";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ samuela ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 83f610de4bf7..233c80f44d89 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3336,6 +3336,8 @@ in {
- 
-   hdbscan = callPackage ../development/python-modules/hdbscan { };
- 
-+  hdfs = callPackage ../development/python-modules/hdfs { };
-+
-   hdlparse = callPackage ../development/python-modules/hdlparse { };
- 
-   hdmedians = callPackage ../development/python-modules/hdmedians { };
+@risicle thank you! i've changed that to
+
+```
+  DB_BACKEND = "sqlite3";
+  DB_NAME = ":memory:";
+  TEST_ARGS = "tests";
+
+  checkInputs = [
+    coverage
+    flake8
+    html5lib
+    isort
+    selenium
+    tox
+    black
+    python
+    sqlite
+  ];
+  checkPhase = ''
+    runHook preCheck
+    DJANGO_SETTINGS_MODULE=tests.settings \
+      python -m django test ${TEST_ARGS}
+    runHook postCheck
+  '';
+```
+
+and the tests now went ok. (i tried `\$\$\{TEST_ARGS:-tests}` and variants but was getting some errors, so i just set `${TEST_ARGS}` as `tests`)
+
+```
+Finished executing pipInstallPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/dqlpn10slqkqyq5jxd6zfryy3w4fikvk-python3.9-django-debug-toolbar-3.2.2
+strip is /nix/store/v8imx1nvyz0hgvx9cbcmh6gp4ngw3ffj-binutils-2.35.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dqlpn10slqkqyq5jxd6zfryy3w4fikvk-python3.9-django-debug-toolbar-3.2.2/lib
+patching script interpreter paths in /nix/store/dqlpn10slqkqyq5jxd6zfryy3w4fikvk-python3.9-django-debug-toolbar-3.2.2
+checking for references to /build/ in /nix/store/dqlpn10slqkqyq5jxd6zfryy3w4fikvk-python3.9-django-debug-toolbar-3.2.2...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+running install tests
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+...............................................ss....s.....s.s...............................s......................sssssss...
+----------------------------------------------------------------------
+Ran 126 tests in 2.562s
+
+OK (skipped=13)
+Destroying test database for alias 'default'...
+pythonCatchConflictsPhase
+pythonRemoveBinBytecodePhase
+pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+```
