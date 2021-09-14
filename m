@@ -1,21 +1,21 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Vim remove share/runtime/NAME prefix from the installed folder
-Date: Tue, 14 Sep 2021 12:17:08 +0000
-Message-ID: <136429.c919094374@nixpkgs.nixlore.dev>
-In-Reply-To: <136429@nixpkgs.nixlore.dev>
-References: <136429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cmp-conjure: init at 2021-08-29
+Date: Tue, 14 Sep 2021 13:40:38 +0000
+Message-ID: <136087.c919162048@nixpkgs.nixlore.dev>
+In-Reply-To: <136087@nixpkgs.nixlore.dev>
+References: <136087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136429#issuecomment-919094374
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136087#issuecomment-919162048
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also why are you using vim-plug, your config doesnt seem to take advantage of it ?
+Result of `nixpkgs-review pr 136087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The original reason was https://github.com/NixOS/nixpkgs/issues/56338#issuecomment-466995854
+  3 packages built:
 
-> Could you share what nixpkgs you are using
-
-With neovim built off 8b13843f4e0 (parent of this PR merge commit) everything worked fine and off ed77db85ff6 I could reproduce the error.
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.cmp-conjure
