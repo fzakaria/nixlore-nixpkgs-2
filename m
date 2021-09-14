@@ -1,15 +1,27 @@
-From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.fzf-vim is broken
-Date: Tue, 14 Sep 2021 00:39:42 +0000
-Message-ID: <137652.c918697845@nixpkgs.nixlore.dev>
-In-Reply-To: <137652@nixpkgs.nixlore.dev>
-References: <137652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-debug-toolbar: init at 3.2.2
+Date: Tue, 14 Sep 2021 00:45:37 +0000
+Message-ID: <137662.rc707822780@nixpkgs.nixlore.dev>
+In-Reply-To: <137662.rc707809851@nixpkgs.nixlore.dev>
+References: <137662@nixpkgs.nixlore.dev> <137662.rc707809851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137652#issuecomment-918697845
-X-GitHub-Login: viniciusmuller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137662#discussion_r707822780
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, by updating the plugins you mean running the vim plugins update script on an alternative nixpkgs repo or just syncing with upstream nixpkgs?
+> diff --git a/pkgs/development/python-modules/django-debug-toolbar/default.nix b/pkgs/development/python-modules/django-debug-toolbar/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    pytest
+> +  ];
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    DJANGO_SETTINGS_MODULE=tests.settings \
+> +      pytest tests
+> +    runHook postCheck
+> +  '';
+
+@samuela the checkPhase now is working.
