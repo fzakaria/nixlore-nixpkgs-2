@@ -1,86 +1,52 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.lazr-restfulclient: 0.14.3 -> 0.14.4
-Date: Tue, 14 Sep 2021 07:29:43 +0000
-Message-ID: <137758.c918887077@nixpkgs.nixlore.dev>
-In-Reply-To: <137758@nixpkgs.nixlore.dev>
-References: <137758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkquake: 1.05.3 -> 1.11.0
+Date: Tue, 14 Sep 2021 07:36:11 +0000
+Message-ID: <137692.c918891693@nixpkgs.nixlore.dev>
+In-Reply-To: <137692@nixpkgs.nixlore.dev>
+References: <137692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137758#issuecomment-918887077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137692#issuecomment-918891693
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137758` at 77c881aa run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 137692` at 0aafa261 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  18 packages built successfully:
+  1 package built successfully:
 
-- breezy (python39Packages.breezy)
-- cabal2nix
-- dep2nix
-- devpi-client
-- flatpak-builder
-- haskellPackages.cabal2nix-unstable
-- hydra-unstable
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python38Packages.breezy
-- python38Packages.check-manifest
-- python38Packages.launchpadlib
-- python38Packages.lazr-restfulclient
-- python39Packages.check-manifest
-- python39Packages.launchpadlib
-- python39Packages.lazr-restfulclient
-- vcstool
+- vkquake
 
-  1 suggestion:
+  3 suggestions:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/development/python-modules/lazr-restfulclient/default.nix:39:5:
+Near pkgs/games/quakespasm/vulkan.nix:57:5:
 ```
    |
-39 |     license = licenses.lgpl3;
+57 |     maintainers = with maintainers; [ ];
    |     ^
 ```
---------
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
 
-Result of `nixpkgs-review pr 137758` at 77c881aa run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Package is missing a license.
 
-  18 packages built successfully:
-
-- breezy (python39Packages.breezy)
-- cabal2nix
-- dep2nix
-- devpi-client
-- flatpak-builder
-- haskellPackages.cabal2nix-unstable
-- hydra-unstable
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python38Packages.breezy
-- python38Packages.check-manifest
-- python38Packages.launchpadlib
-- python38Packages.lazr-restfulclient
-- python39Packages.check-manifest
-- python39Packages.launchpadlib
-- python39Packages.lazr-restfulclient
-- vcstool
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/lazr-restfulclient/default.nix:39:5:
+Near pkgs/games/quakespasm/vulkan.nix:44:3:
 ```
    |
-39 |     license = licenses.lgpl3;
-   |     ^
+44 |   meta = with lib; {
+   |   ^
+```
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`makeFlags` cannot contain spaces, please use `makeFlagsArray` in Bash.
+
+Near pkgs/games/quakespasm/vulkan.nix:35:3:
+```
+   |
+35 |   makeFlags = [ "prefix=$(out) bindir=$(out)/bin" ];
+   |   ^
 ```
