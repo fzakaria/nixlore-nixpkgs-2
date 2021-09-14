@@ -1,39 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fx-chun" <fx-chun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sensu-go-backend: 6.4.1 -> 6.4.3
-Date: Tue, 14 Sep 2021 22:38:24 +0000
-Message-ID: <137915.patch.fd017a7faec0@nixpkgs.nixlore.dev>
-In-Reply-To: <137915@nixpkgs.nixlore.dev>
-References: <137915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimic: 1.2.0.2 -> 1.3.0.1
+Date: Tue, 14 Sep 2021 22:44:14 +0000
+Message-ID: <137816.c919563318@nixpkgs.nixlore.dev>
+In-Reply-To: <137816@nixpkgs.nixlore.dev>
+References: <137816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137915/commits/fd017a7faec07af2a826199f6b6ad9466c2afd57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137816#issuecomment-919563318
+X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/sensu-go/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/sensu-go/default.nix b/pkgs/servers/monitoring/sensu-go/default.nix
-index 6358fa753916..9d1ccb7d43d0 100644
---- a/pkgs/servers/monitoring/sensu-go/default.nix
-+++ b/pkgs/servers/monitoring/sensu-go/default.nix
-@@ -4,14 +4,14 @@ let
-   generic = { subPackages, pname, postInstall ? "" }:
-     buildGoModule rec {
-       inherit pname;
--      version = "6.4.1";
-+      version = "6.4.3";
-       shortRev = "3a1ac58"; # for internal version info
- 
-       src = fetchFromGitHub {
-         owner = "sensu";
-         repo = "sensu-go";
-         rev = "v${version}";
--        sha256 = "sha256-tVmjBfRvQQ1+VtARP1lN8Fu06tujZhZj9IpGVF0mKqA=";
-+        sha256 = "sha256-H04z5LNCx9Jrh+JxCF0Y4oFSMBQhmxTfJub/1rqGkQ8=";
-       };
- 
-       inherit subPackages postInstall;
+@wamserma It might not be necessary to write our own wrapper, I think  `alsa-plugins-wrapper` already does this (https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/alsa-project/alsa-plugins/wrapper.nix)
