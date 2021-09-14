@@ -1,27 +1,23 @@
-From: "dukc" <dukc@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dmd D compiler update
-Date: Tue, 14 Sep 2021 13:38:50 +0000
-Message-ID: <127932.rc708279371@nixpkgs.nixlore.dev>
-In-Reply-To: <127932.rc681925798@nixpkgs.nixlore.dev>
-References: <127932@nixpkgs.nixlore.dev> <127932.rc681925798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Qemu restoration
+Date: Tue, 14 Sep 2021 19:15:39 +0000
+Message-ID: <127933.rc708560130@nixpkgs.nixlore.dev>
+In-Reply-To: <127933.rc689816033@nixpkgs.nixlore.dev>
+References: <127933@nixpkgs.nixlore.dev> <127933.rc689816033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127932#discussion_r708279371
-X-GitHub-Login: dukc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127933#discussion_r708560130
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4066,7 +4066,19 @@ in
-> [...]
-> +  dmd_2_95 = callPackage ../development/compilers/dmd
-> +  { version = "2.095.1";
-> +    inherit (darwin.apple_sdk.frameworks) Foundation;
-> +  };
-> +  dmd_2_96 = callPackage ../development/compilers/dmd
-> +  { version = "2.096.1";
-> +    inherit (darwin.apple_sdk.frameworks) Foundation;
-> +  };
+> diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
+> @@ -4,15 +4,14 @@
+>  , # Ignored
+>    config ? null
+>  , # Nixpkgs, for qemu, lib and more
+> -  pkgs
+> +  pkgs, lib
 
-If anyone is still following, the said repository has begun now: https://github.com/dukc/oldDDerivations
+I can confirm `nixos-build-vms` works fine.
