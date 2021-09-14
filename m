@@ -1,16 +1,29 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
-Date: Tue, 14 Sep 2021 16:12:42 +0000
-Message-ID: <137601.c919300920@nixpkgs.nixlore.dev>
-In-Reply-To: <137601@nixpkgs.nixlore.dev>
-References: <137601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viddy: init at 0.2.1
+Date: Tue, 14 Sep 2021 16:24:11 +0000
+Message-ID: <137833.rc708438304@nixpkgs.nixlore.dev>
+In-Reply-To: <137833.patch.50e10fe084d4@nixpkgs.nixlore.dev>
+References: <137833@nixpkgs.nixlore.dev> <137833.patch.50e10fe084d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#issuecomment-919300920
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137833#discussion_r708438304
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why preprocessor ? I'll just do straight c-code in the if/else
-Thank you for the hint @Mic92  -- let me try a new patch.
+> diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +let
+> +  pname = "viddy";
+> +  owner = "sachaos";
+> +  version = "0.2.1";
+> +in
+> +buildGoModule {
+> +  name = pname;
+> +  inherit version;
+
+```suggestion
+  inherit version pname;
+```
