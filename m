@@ -1,39 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.coqpit: 0.0.13 -> 0.0.14
-Date: Tue, 14 Sep 2021 03:15:15 +0000
-Message-ID: <137735.patch.451f4f9f5c6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tts: 0.2.2 -> 0.3.0
+Date: Tue, 14 Sep 2021 03:15:16 +0000
+Message-ID: <137735.patch.919a4ab53750@nixpkgs.nixlore.dev>
 In-Reply-To: <137735@nixpkgs.nixlore.dev>
 References: <137735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137735/commits/451f4f9f5c6c05a4fd1b1d89032eb8e07dd02b9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137735/commits/919a4ab53750f4108a5476ecf03f8886ef52200a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/coqpit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/audio/tts/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/coqpit/default.nix b/pkgs/development/python-modules/coqpit/default.nix
-index a30c727eaa3c..c36e353e3bf2 100644
---- a/pkgs/development/python-modules/coqpit/default.nix
-+++ b/pkgs/development/python-modules/coqpit/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
+index 2f8a9ac82a67..d4a45dd8d194 100644
+--- a/pkgs/tools/audio/tts/default.nix
++++ b/pkgs/tools/audio/tts/default.nix
+@@ -16,13 +16,13 @@
  
- buildPythonPackage rec {
-   pname = "coqpit";
--  version = "0.0.13";
-+  version = "0.0.14";
-   format = "setuptools";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "tts";
+-  version = "0.2.2";
++  version = "0.3.0";
  
    src = fetchFromGitHub {
      owner = "coqui-ai";
-     repo = pname;
+     repo = "TTS";
      rev = "v${version}";
--    sha256 = "sha256-YzCO/i0SMyXRAgiZ8Y97bHHuGFeSF8GqUjvNoHLwXZQ=";
-+    sha256 = "041sx7ph8vfx8ivvm6hjj6s83p9lni2agwyrrncqwhcbjy9pbdf1";
+-    sha256 = "sha256-hhL6/hBs2umR8/VEumr2LzuCAOkroK8vBfDuNVY0ygw=";
++    sha256 = "sha256-LiH056h7eIaikBr6sm5A4T/lF7nVroxaZSYzrES7+zk=";
    };
  
-   checkInputs = [
+   postPatch = ''
+@@ -69,7 +69,7 @@ python3.pkgs.buildPythonApplication rec {
+     cp -r TTS/server/templates/ $out/${python3.sitePackages}/TTS/server
+     # cython modules are not installed for some reasons
+     (
+-      cd TTS/tts/layers/glow_tts/monotonic_align
++      cd TTS/tts/utils/monotonic_align
+       ${python3.interpreter} setup.py install --prefix=$out
+     )
+   '';
