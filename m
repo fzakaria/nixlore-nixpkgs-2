@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GnuPG: add scdaemon shared access patch
-Date: Tue, 14 Sep 2021 06:59:22 +0000
-Message-ID: <97951.c918866159@nixpkgs.nixlore.dev>
-In-Reply-To: <97951@nixpkgs.nixlore.dev>
-References: <97951@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option does not support flakes
+Date: Tue, 14 Sep 2021 07:00:02 +0000
+Message-ID: <97855.c918866548@nixpkgs.nixlore.dev>
+In-Reply-To: <97855@nixpkgs.nixlore.dev>
+References: <97855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97951#issuecomment-918866159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97855#issuecomment-918866548
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
