@@ -1,25 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: fix qt5 selection, cleanup
-Date: Tue, 14 Sep 2021 15:56:30 +0000
-Message-ID: <132860.c919286470@nixpkgs.nixlore.dev>
-In-Reply-To: <132860@nixpkgs.nixlore.dev>
-References: <132860@nixpkgs.nixlore.dev>
+Subject: Re: KDE's Mouse Settings Lost in unstable-small
+Date: Tue, 14 Sep 2021 19:38:08 +0000
+Message-ID: <132890.c919457370@nixpkgs.nixlore.dev>
+In-Reply-To: <132890@nixpkgs.nixlore.dev>
+References: <132890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132860#issuecomment-919286470
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132890#issuecomment-919457370
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-132860-to-release-21.05 origin/release-21.05
-cd .worktree/backport-132860-to-release-21.05
-git checkout -b backport-132860-to-release-21.05
-ancref=$(git merge-base 143fe598ba755c98959c3d586ee56595a8acf7c1 6d0da63aecb701cead9322806550e44a4f82c760)
-git cherry-pick -x $ancref..6d0da63aecb701cead9322806550e44a4f82c760
+arch package has kcm_mouse.so but we dont https://archlinux.org/packages/extra/x86_64/plasma-desktop/files/
+```
+ nix-locate --top-level "plugins/kcm_keyboard.so"
+plasma-desktop.out                              519,136 x /nix/store/93l1xk2wcvjcwp5rhryl0dxhsfnminm1-plasma-desktop-5.22.4/lib/qt-5.15.2/plugins/kcm_keyboard.so
+ nix-locate --top-level "plugins/kcm_mouse.so"
+ nix-locate --top-level "plugins/kcm_clock.so"
+plasma-desktop.out                              147,400 x /nix/store/93l1xk2wcvjcwp5rhryl0dxhsfnminm1-plasma-desktop-5.22.4/lib/qt-5.15.2/plugins/kcm_clock.so
 ```
