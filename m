@@ -1,15 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] firefox-unwrapped: workaround issues on non-Gnome wayland WM's on FF 92
-Date: Tue, 14 Sep 2021 16:24:33 +0000
-Message-ID: <137683.merged.1631636673@nixpkgs.nixlore.dev>
-In-Reply-To: <137683@nixpkgs.nixlore.dev>
-References: <137683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrow-cpp_4: init at 4.0.1
+Date: Tue, 14 Sep 2021 16:24:48 +0000
+Message-ID: <137707.c919310917@nixpkgs.nixlore.dev>
+In-Reply-To: <137707@nixpkgs.nixlore.dev>
+References: <137707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137683
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137707#issuecomment-919310917
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as f5db08830f52e5c37c948c1fb525412c5572eda7.
+> Random question: in all-packages.nix there is a hack to get it building on i686. Is anyone using arrow-cpp on i686 these days? Could we just drop support for that?
+
+I do, however not with recent nixpkgs, so I don't mind if we drop the support.
+
+@GrahamcOfBorg build pkgsi686Linux.arrow-cpp
