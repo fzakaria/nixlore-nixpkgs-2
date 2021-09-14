@@ -1,15 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PipeWire status tracking issue
-Date: Sun, 12 Sep 2021 15:45:41 +0000
-Message-ID: <102547.c917660453@nixpkgs.nixlore.dev>
-In-Reply-To: <102547@nixpkgs.nixlore.dev>
-References: <102547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.numdifftools: init at 0.9.39
+Date: Tue, 14 Sep 2021 04:16:19 +0000
+Message-ID: <102151.rc707895662@nixpkgs.nixlore.dev>
+In-Reply-To: <102151.rc695662109@nixpkgs.nixlore.dev>
+References: <102151@nixpkgs.nixlore.dev> <102151.rc695662109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-917660453
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102151#discussion_r707895662
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.3.35 is out, with some workarounds for alsa problems so if you were missing your audio devices try again with #137533
+> diff --git a/pkgs/development/python-modules/algopy/default.nix b/pkgs/development/python-modules/algopy/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    extension = "zip";
+> +    sha256 = "1pxphhajk6b6kd0ich6jfwrvjv3rw7vz7dswb2iqz1g3zivgcmb9";
+> +  };
+> +
+> +  checkInputs = [ python nose ];
+
+Why not `checkInputs = [ pytestCheckHook ]`?
