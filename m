@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "impl" <impl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] autoPatchelfHook: fix detection under crossSystem
-Date: Tue, 14 Sep 2021 20:06:31 +0000
-Message-ID: <137351.merged.1631649991@nixpkgs.nixlore.dev>
+Date: Tue, 14 Sep 2021 20:11:51 +0000
+Message-ID: <137351.c919478640@nixpkgs.nixlore.dev>
 In-Reply-To: <137351@nixpkgs.nixlore.dev>
 References: <137351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137351
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137351#issuecomment-919478640
+X-GitHub-Login: impl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3413d610355f2d0119e89ea370e9031e472ee03e.
+Just to let you know, I have a few more fixes I'll put into a follow-up PR (I rented a big ol' AWS instance and manually reviewed all of the output of `nixpkgs-review pr`... :) that should improve stability across existing packages as well. Coming shortly!
