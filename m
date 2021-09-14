@@ -1,15 +1,15 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.self -> pkgs.self-lang
-Date: Mon, 19 Jul 2021 16:56:48 +0000
-Message-ID: <116516.closed.1626713808@nixpkgs.nixlore.dev>
-In-Reply-To: <116516@nixpkgs.nixlore.dev>
-References: <116516@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: crate db
+Date: Tue, 14 Sep 2021 06:59:52 +0000
+Message-ID: <116533.c918866436@nixpkgs.nixlore.dev>
+In-Reply-To: <116533@nixpkgs.nixlore.dev>
+References: <116533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116516
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116533#issuecomment-918866436
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
