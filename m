@@ -1,21 +1,27 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/noXlibs breaks gtk2 / gtk3 / gtk4
-Date: Tue, 14 Sep 2021 00:35:57 +0000
-Message-ID: <135810.c918696294@nixpkgs.nixlore.dev>
-In-Reply-To: <135810@nixpkgs.nixlore.dev>
-References: <135810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.torchvision-bin: 0.9.1 -> 0.10.0
+Date: Tue, 14 Sep 2021 03:59:54 +0000
+Message-ID: <135874.rc707890353@nixpkgs.nixlore.dev>
+In-Reply-To: <135874.patch.cb5023dbf14e@nixpkgs.nixlore.dev>
+References: <135874@nixpkgs.nixlore.dev> <135874.patch.cb5023dbf14e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135810#issuecomment-918696294
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135874#discussion_r707890353
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This is currently preventing me from updating my NixOS boxes as well. 4 different machines actually which share similar configs.
-> > `gtk4` basically hangs. `nix` dumps logs griping about `meson` and `ninja` ( perhaps a battle tested build system might be more suitable for a project like `gtk` rage ).
-> > I doubt this is a Nix issue. My guess based on the logs is that `ninja` attempts `rm -r $PWD` or a similar directory deletion which has open file descriptors.
-> 
-> Of you really think this is the same issue couldn't you just disable noXLibs? And why does this only occur since a recent update? I think the issue mentioned here exists since forever.
+> diff --git a/pkgs/development/python-modules/torchvision/binary-hashes.nix b/pkgs/development/python-modules/torchvision/binary-hashes.nix
+> @@ -3,20 +3,41 @@
+> [...]
+> -    name = "torchvision-${version}-cp39-cp39-linux_x86_64.whl";
+> -    url = "https://download.pytorch.org/whl/cu111/torchvision-${version}%2Bcu111-cp39-cp39-linux_x86_64.whl";
+> -    hash = "sha256-pzR7TBE+WcAmozskoeOVBuMkGJf9tvsaXsUkTcu86N8=";
+> +  "0.10.0" = {
+> +    x86_64-linux-37 = {
+> +      name = "torchvision-0.10.0-cp37-cp37m-linux_x86_64.whl";
+> +      url = "https://download.pytorch.org/whl/cu111/torchvision-0.10.0%2Bcu111-cp37-cp37m-linux_x86_64.whl";
+> +      sha256 = "1kh6zrid4jv2qh1fpgnghsy2p0k5dc9pmk90484bdziskn313j68";
 
-You're right my issue is different. The debug output has a lot of similarities so this popped up in my search results; likely just because it's the most recent `NixOS` + `gtkX` issue.
+It would be nice to be consistent between `hash`/`sha256`. I believe that `hash` is preferred over `sha256`.
