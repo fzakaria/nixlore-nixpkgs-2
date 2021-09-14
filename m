@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_13: 13.0.0-rc2 -> 13.0.0-rc3
-Date: Tue, 14 Sep 2021 20:50:40 +0000
-Message-ID: <137891.c919502831@nixpkgs.nixlore.dev>
-In-Reply-To: <137891@nixpkgs.nixlore.dev>
-References: <137891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] symengine: 0.7.0 -> 0.8.1
+Date: Tue, 14 Sep 2021 20:51:45 +0000
+Message-ID: <137709.c919503464@nixpkgs.nixlore.dev>
+In-Reply-To: <137709@nixpkgs.nixlore.dev>
+References: <137709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137891#issuecomment-919502831
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137709#issuecomment-919503464
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build llvmPackages_13
+`nixpkgs-review` now happy for me, macos 10.15 & nixos x86_64
