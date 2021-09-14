@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kapp: 0.38.0 -> 0.39.0
-Date: Tue, 14 Sep 2021 13:15:54 +0000
-Message-ID: <137823.patch.8fbb242e4020@nixpkgs.nixlore.dev>
-In-Reply-To: <137823@nixpkgs.nixlore.dev>
-References: <137823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone-cli: 1.3.1 -> 1.4.0
+Date: Tue, 14 Sep 2021 13:28:11 +0000
+Message-ID: <137750.merged.1631626091@nixpkgs.nixlore.dev>
+In-Reply-To: <137750@nixpkgs.nixlore.dev>
+References: <137750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137823/commits/8fbb242e40206083d351744938c627a44caa4b2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137750
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/kapp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/kapp/default.nix b/pkgs/tools/networking/kapp/default.nix
-index 437089cc3967..06e34a5d5658 100644
---- a/pkgs/tools/networking/kapp/default.nix
-+++ b/pkgs/tools/networking/kapp/default.nix
-@@ -1,13 +1,13 @@
- { lib, buildGoModule, fetchFromGitHub, installShellFiles }:
- buildGoModule rec {
-   pname = "kapp";
--  version = "0.38.0";
-+  version = "0.39.0";
- 
-   src = fetchFromGitHub {
-     owner = "vmware-tanzu";
-     repo = "carvel-kapp";
-     rev = "v${version}";
--    sha256 = "sha256-sUP+C4ynqeODAKkjUWhL1yqlzXkXydd1ENgHQw4enA4=";
-+    sha256 = "sha256-IIm9sIbAXfKkpXZqK17bBimJqQvLkLsnxg1N4kO4W8k=";
-   };
- 
-   vendorSha256 = null;
+Merged into master as c705d43acd9d225ec4ff224b61c6695c06c332df.
