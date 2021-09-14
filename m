@@ -1,40 +1,37 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] dash: fix on aarch64-darwin
-Date: Tue, 14 Sep 2021 04:39:28 +0000
-Message-ID: <137741.patch.a04e858da4b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] jwhois: fix on aarch64-darwin
+Date: Tue, 14 Sep 2021 04:39:29 +0000
+Message-ID: <137741.patch.9d3086d862fe@nixpkgs.nixlore.dev>
 In-Reply-To: <137741@nixpkgs.nixlore.dev>
 References: <137741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137741/commits/a04e858da4b111636f758f01e1ddc726780b1e52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137741/commits/9d3086d862fe10508c1e5685125d3fe0ab308b51
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is somewhat of a hack, and other packages are certainly affected by
+this issue (e.g. assh runs into it in some cgo code), but at least this
+documents a workaround in-tree and gets one more package building now.
 ---
- pkgs/shells/dash/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/tools/networking/jwhois/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/shells/dash/default.nix b/pkgs/shells/dash/default.nix
-index 0a6eb556a97a..2a0d73145607 100644
---- a/pkgs/shells/dash/default.nix
-+++ b/pkgs/shells/dash/default.nix
-@@ -25,8 +25,17 @@ stdenv.mkDerivation rec {
-       url = "https://git.kernel.org/pub/scm/utils/dash/dash.git/patch/?id=29d6f2148f10213de4e904d515e792d2cf8c968e";
-       sha256 = "0aadb7aaaan6jxmi6icv4p5gqx7k510yszaqsa29b5giyxz5l9i1";
-     })
-+
-+    # aarch64-darwin fix from upstream; remove on next release
-+    (fetchpatch {
-+      url = "https://git.kernel.org/pub/scm/utils/dash/dash.git/patch/?id=6f6d1f2da03468c0e131fdcbdcfa9771ffca2614";
-+      sha256 = "16iz2ylkyhpxqq411ns8pjk8rizh6afhavvsf052wvzsnmmlvfbw";
-+    })
-   ];
+diff --git a/pkgs/tools/networking/jwhois/default.nix b/pkgs/tools/networking/jwhois/default.nix
+index 5a79a09281c3..025169a9fd35 100644
+--- a/pkgs/tools/networking/jwhois/default.nix
++++ b/pkgs/tools/networking/jwhois/default.nix
+@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
  
-+  # configure.ac patched; remove on next release
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   buildInputs = [ libedit ];
+   makeFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
  
++  # Work around error from <stdio.h> on aarch64-darwin:
++  #     error: 'TARGET_OS_IPHONE' is not defined, evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
++  # TODO: this should probably be fixed at a lower level than this?
++  NIX_CFLAGS_COMPILE = lib.optional stdenv.isDarwin "-Wno-undef-prefix";
++
+   meta = {
+     description = "A client for the WHOIS protocol allowing you to query the owner of a domain name";
+     homepage = "https://www.gnu.org/software/jwhois/";
