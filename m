@@ -1,26 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
-Date: Tue, 14 Sep 2021 04:37:32 +0000
-Message-ID: <137601.rc707902741@nixpkgs.nixlore.dev>
-In-Reply-To: <137601.rc706970659@nixpkgs.nixlore.dev>
-References: <137601@nixpkgs.nixlore.dev> <137601.rc706970659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-buildtools: 4.0.1 -> 4.2.0
+Date: Tue, 14 Sep 2021 04:37:42 +0000
+Message-ID: <137724.merged.1631594262@nixpkgs.nixlore.dev>
+In-Reply-To: <137724@nixpkgs.nixlore.dev>
+References: <137724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r707902741
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137724
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-> @@ -133,6 +134,10 @@ stdenv.mkDerivation ({
->        # nscd needs libgcc, and we don't want it dynamically linked
->        # because we don't want it to depend on bootstrap-tools libs.
->        echo "LDFLAGS-nscd += -static-libgcc" >> nscd/Makefile
-> +
-> +      # https://github.com/NixOS/nixpkgs/issues/124401
-> +      substituteInPlace resolv/netdb.h \
-> +            --replace /etc/protocols ${netbase}/etc/protocols
-
-this #define isn't even enough -- I need to revisit this change and find out where the _read_ happens and do the check there.
-Your fallback would be the best case scenario
+Merged into master as f6ffb3d8191dda4ca6406379ebef94c7af6aed4c.
