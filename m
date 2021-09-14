@@ -1,38 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcad: 3.26.1.0 -> 3.26.4.7
-Date: Tue, 14 Sep 2021 13:04:39 +0000
-Message-ID: <137822.patch.2a61300544fa@nixpkgs.nixlore.dev>
-In-Reply-To: <137822@nixpkgs.nixlore.dev>
-References: <137822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 0.21.1 -> 22.0
+Date: Tue, 14 Sep 2021 13:04:43 +0000
+Message-ID: <137689.rc708247324@nixpkgs.nixlore.dev>
+In-Reply-To: <137689.rc708205525@nixpkgs.nixlore.dev>
+References: <137689@nixpkgs.nixlore.dev> <137689.rc708205525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137822/commits/2a61300544faeabd1c2a836e7f319b953fce9930
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137689#discussion_r708247324
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qcad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
+> @@ -24,23 +24,21 @@
+>  
+>  with lib;
+>  let
+> -  version = "0.21.1";
+> -  majorMinorVersion = versions.majorMinor version;
+>    desktop = fetchurl {
+> -    url = "https://raw.githubusercontent.com/bitcoin-core/packaging/${majorMinorVersion}/debian/bitcoin-qt.desktop";
+> +    url = "https://raw.githubusercontent.com/bitcoin-core/packaging/aacdf188e340c8292c8eae3f634eec6aa0dc3244/debian/bitcoin-qt.desktop";
 
-diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
-index 19e5d18fe93c..bddcfa497d91 100644
---- a/pkgs/applications/misc/qcad/default.nix
-+++ b/pkgs/applications/misc/qcad/default.nix
-@@ -17,13 +17,13 @@
- 
- mkDerivationWith stdenv.mkDerivation rec {
-   pname = "qcad";
--  version = "3.26.1.0";
-+  version = "3.26.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "qcad";
-     repo = "qcad";
-     rev = "v${version}";
--    sha256 = "sha256-OWAc7g8DiJR3z6dUF5D0Yo3wnRKd1Xe7D1eq15NRW5c=";
-+    sha256 = "sha256-of0wsuHWM2mzGQmu9P4AHqXCHew45ywnnv/Al2o47ZM=";
-   };
- 
-   patches = [
+Addressed in 9cdc7e7ae87f1410c139e56a46886f61676f339e
