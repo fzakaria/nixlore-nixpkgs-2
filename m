@@ -1,39 +1,36 @@
-From: "Andrey Petrov" <andrey.petrov@shazow.net>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mycrypto: 1.7.16 -> 1.7.17
-Date: Tue, 14 Sep 2021 21:47:28 +0000
-Message-ID: <137910.patch.65b30d36be59@nixpkgs.nixlore.dev>
-In-Reply-To: <137910@nixpkgs.nixlore.dev>
-References: <137910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mplayer: enable build on aarch64-darwin
+Date: Tue, 14 Sep 2021 21:49:09 +0000
+Message-ID: <137911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137910/commits/65b30d36be591cf8d7cd4c9e11f63a9bcfa85440
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137911
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/mycrypto/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/mycrypto/default.nix b/pkgs/applications/blockchains/mycrypto/default.nix
-index d8867da5fd56..f5dbfeb5ff9b 100644
---- a/pkgs/applications/blockchains/mycrypto/default.nix
-+++ b/pkgs/applications/blockchains/mycrypto/default.nix
-@@ -4,13 +4,13 @@
- 
- let
-   pname = "MyCrypto";
--  version = "1.7.16";
--  hash = "sha256-fvV/dT9tj8/d/kjM0dVj3IC/O7Y/yG8fscDCzUBwHKI=";
-+  version = "1.7.17";
-+  sha256 = "20eb48989b5ae5e60e438eff6830ac79a0d89ac26dff058097260e747e866444"; # Taken from release's checksums.txt.gpg
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/mycryptohq/mycrypto/releases/download/${version}/linux-x86-64_${version}_MyCrypto.AppImage";
--    inherit hash;
-+    inherit sha256;
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+-  enable build on aarch64-darwin for mplayer
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137911
+base-commit: cf0caf529c33c140863ebfa43691f7b69fe2233c
