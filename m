@@ -1,19 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.4.0 -> 2.5.0
-Date: Tue, 14 Sep 2021 22:17:17 +0000
-Message-ID: <137855.r754503829@nixpkgs.nixlore.dev>
-In-Reply-To: <137855@nixpkgs.nixlore.dev>
-References: <137855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ml-collections: init at 0.1.0
+Date: Tue, 14 Sep 2021 22:18:03 +0000
+Message-ID: <137768.c919552328@nixpkgs.nixlore.dev>
+In-Reply-To: <137768@nixpkgs.nixlore.dev>
+References: <137768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137855#pullrequestreview-754503829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137768#issuecomment-919552328
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, nixos x86_64 & macos 10.15. `nixosTests.nats` passes.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Could we have a `pythonImportsCheck` at least?
