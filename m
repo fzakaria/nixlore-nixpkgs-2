@@ -1,19 +1,25 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: use default PATH in FHS environments
-Date: Mon, 13 Sep 2021 21:13:48 +0000
-Message-ID: <126448.r753234965@nixpkgs.nixlore.dev>
-In-Reply-To: <126448@nixpkgs.nixlore.dev>
-References: <126448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/security/wrappers: make well-typed
+Date: Tue, 14 Sep 2021 09:52:19 +0000
+Message-ID: <126289.rc708106699@nixpkgs.nixlore.dev>
+In-Reply-To: <126289.patch.8f76a6eefcfa@nixpkgs.nixlore.dev>
+References: <126289@nixpkgs.nixlore.dev> <126289.patch.8f76a6eefcfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126448#pullrequestreview-753234965
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126289#discussion_r708106699
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/x11/desktop-managers/cde.nix b/nixos/modules/services/x11/desktop-managers/cde.nix
+> @@ -49,9 +49,10 @@ in {
+>      users.groups.mail = {};
+>      security.wrappers = {
+>        dtmail = {
+> -        source = "${pkgs.cdesktopenv}/bin/dtmail";
+> -        group = "mail";
+>          setgid = true;
+> +        owner = "nobody";
 
-This change makes sense to me for FHS environments. It does not look like it could affect anything else and I think the small number of changed packages `nixpkgs-review` picks up also confirms that.
-
-Reviewed-by: mschwaig <mschwaig@users.noreply.github.com>
+This module appears unnmaintained.
