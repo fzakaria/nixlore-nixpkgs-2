@@ -1,25 +1,36 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.1.1 -> 2.1.2
-Date: Tue, 14 Sep 2021 08:00:46 +0000
-Message-ID: <137719.rc708014299@nixpkgs.nixlore.dev>
-In-Reply-To: <137719.patch.5fc03c119c0b@nixpkgs.nixlore.dev>
-References: <137719@nixpkgs.nixlore.dev> <137719.patch.5fc03c119c0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamlink: 2.3.0 -> 2.4.0
+Date: Tue, 14 Sep 2021 08:03:01 +0000
+Message-ID: <137766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137719#discussion_r708014299
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137766
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-> @@ -2,18 +2,18 @@
->  
->  buildGoModule rec {
->    pname = "argocd";
-> -  version = "2.1.1";
-> +  version = "2.1.2";
->    commit = "57abbf95ed160c88b2634ec4d37df9555cc74fb3";
 
-`commit` should be updated to: "7af9dfb3524c13e941ab604e36e49a617fe47d2e"
-As this is a PR by a bot. How should this be done?
+###### Motivation for this change
+https://github.com/streamlink/streamlink/releases/tag/2.4.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137766
+base-commit: 03e61e35dd911a43690342d4721f3c964d1bd621
