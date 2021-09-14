@@ -1,21 +1,27 @@
-From: "mothsART" <mothsART@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mimic (Mycroft's TTS engine)
-Date: Tue, 14 Sep 2021 10:55:19 +0000
-Message-ID: <137373.c919040431@nixpkgs.nixlore.dev>
-In-Reply-To: <137373@nixpkgs.nixlore.dev>
-References: <137373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Meillisearch: module cleanup
+Date: Tue, 14 Sep 2021 11:01:41 +0000
+Message-ID: <137078.rc708156036@nixpkgs.nixlore.dev>
+In-Reply-To: <137078.patch.1edab19b5232@nixpkgs.nixlore.dev>
+References: <137078@nixpkgs.nixlore.dev> <137078.patch.1edab19b5232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137373#issuecomment-919040431
-X-GitHub-Login: mothsART
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137078#discussion_r708156036
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I found a solution with https://discourse.nixos.org/t/qutebrowser-audio-on-nix-ubuntu-system/10827 inspiration.
+> diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +  ###### implementation
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.meilisearch = {
+> +      description = "MeiliSearch daemon";
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "network.target" ];
+> +      environment =
 
-**alsa-lib-1.2.4** doesn't containt **libasound_module_conf_pulse.so** but if i installed  **alsaPlugin**  (nix-build -A alsaPlugins '<nixpkgs>'), this works for me :
-```code
-ALSA_PLUGIN_DIR=/nix/store/xav6di982x004jmf0xp3zqnyiwjdlygq-alsa-plugins-1.2.2/lib/alsa-lib mimic -t "Hello world"
-```
-However, not really user friendly.
+Just for the master key "EnvironmentFile="?
