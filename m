@@ -1,20 +1,17 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] r-modules: R bioc updater revised
-Date: Tue, 14 Sep 2021 02:04:59 +0000
-Message-ID: <127790.r753392874@nixpkgs.nixlore.dev>
+Date: Tue, 14 Sep 2021 02:13:15 +0000
+Message-ID: <127790.c918736196@nixpkgs.nixlore.dev>
 In-Reply-To: <127790@nixpkgs.nixlore.dev>
 References: <127790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#pullrequestreview-753392874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127790#issuecomment-918736196
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> The bumped package set had a few conflicts with master, no PR at this stage.
 
-Everything looks great and it all tests fine for me (in pure shell). I suggest one final change to cleanup the git history a bit and squash everything down to two commits:
-
-1. the improved BIOC release logic;
-2. the fixes to enable pure shell
+I've been working on an experimental update bot that runs daily, so you can pull the *-packages.nix files out of my tree https://github.com/jbedo/nixpkgs/tree/R if you want to avoid all the downloading and hashing. I merged your BIOC improvements into that branch to make the auto-update more reliable and I look forward to having your changes in nixpkgs.
