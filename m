@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cvise: use /bin.bash from nix store
-Date: Wed, 15 Sep 2021 18:21:28 +0000
-Message-ID: <138039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cvise: use /bin.bash from nix store
+Date: Wed, 15 Sep 2021 18:21:29 +0000
+Message-ID: <138039.patch.5cc72dbec4b8@nixpkgs.nixlore.dev>
+In-Reply-To: <138039@nixpkgs.nixlore.dev>
+References: <138039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138039/commits/5cc72dbec4b80094f6ba41c7f14af2abf996919f
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,22 +21,35 @@ Noticed failures as an incorrect handling of `--command` param:
 This happens because temporary shell script has "#!/bin/bash" shebang.
 
 The change replaces it to path from nix store.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138039
-base-commit: 2bb5cbf7f8b99a8d1d6646abe5ab993f6823212f
+ pkgs/development/tools/misc/cvise/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/cvise/default.nix b/pkgs/development/tools/misc/cvise/default.nix
+index e24c133e8b90..80d2a73cc425 100644
+--- a/pkgs/development/tools/misc/cvise/default.nix
++++ b/pkgs/development/tools/misc/cvise/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonApplication, fetchFromGitHub, cmake, flex
++{ lib, buildPythonApplication, fetchFromGitHub, bash, cmake, flex
+ , libclang, llvm, unifdef
+ , pebble, psutil, pytestCheckHook, pytest-flake8
+ }:
+@@ -20,10 +20,16 @@ buildPythonApplication rec {
+   ];
+ 
+   nativeBuildInputs = [ cmake flex llvm.dev ];
+-  buildInputs = [ libclang llvm llvm.dev unifdef ];
++  buildInputs = [ bash libclang llvm llvm.dev unifdef ];
+   propagatedBuildInputs = [ pebble psutil ];
+   checkInputs = [ pytestCheckHook pytest-flake8 unifdef ];
+ 
++  # 'cvise --command=...' generates a script with hardcoded shebang.
++  postPatch = ''
++    substituteInPlace cvise.py \
++      --replace "#!/bin/bash" "#!${bash}/bin/bash"
++  '';
++
+   preCheck = ''
+     patchShebangs cvise.py
+   '';
