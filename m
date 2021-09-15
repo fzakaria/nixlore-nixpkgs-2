@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mikepurvis" <mikepurvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] macchina: 1.1.3 -> 1.1.4
-Date: Wed, 15 Sep 2021 17:37:02 +0000
-Message-ID: <138032.patch.93d5531b29a9@nixpkgs.nixlore.dev>
-In-Reply-To: <138032@nixpkgs.nixlore.dev>
-References: <138032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Allow overriding fetchFromGitLab protocol.
+Date: Wed, 15 Sep 2021 17:40:38 +0000
+Message-ID: <138033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138032/commits/93d5531b29a9464033b5742dc988dfa4a9413699
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138033
+X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/macchina/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/macchina/default.nix b/pkgs/tools/misc/macchina/default.nix
-index 91f23e1bc1d5..5d85a80c6164 100644
---- a/pkgs/tools/misc/macchina/default.nix
-+++ b/pkgs/tools/misc/macchina/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "macchina";
--  version = "1.1.3";
-+  version = "1.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "Macchina-CLI";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256:0afsv8n12z98z3dxdb4nflc6z8ss6n2prfqmjzy655ly9rrhkcrw";
-+    sha256 = "sha256-eZeS3lS/eKGvS7CoCnwhkX7jSwAqZOKLMWvLfZPzGtA=";
-   };
- 
--  cargoSha256 = "sha256:0jc2030217xz5v5h3ry2pb7rkakn9zmrcap55bv2r8p7hi5gvh60";
-+  cargoSha256 = "sha256-Ix+Zj5qj1So8Urobw+78yCdRAerFkPctIkousk266DU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Foundation ];
+This simple change will be a no-op for all existing usages of `fetchFromGitLab`, but allows the caller to override the protocol from the default `https` back to `http` if required.
+
+Needed for testing scenarios and usage against small non-public GitLab instances where HTTPS termination has not been set up.
+
+
+###### Things done
+
+I picked the first GitLab-using package that came up in the search, mutated the hash, and rebuilt the src, demonstrating no issues introduced by this change:
+
+```
+$ nix build ~/nixpkgs#pleroma.src
+error: hash mismatch in fixed-output derivation '/nix/store/0rbf0i40fibs8hjffl3bjj0a8p2jnw53-source.drv':
+         specified: sha256-1za/qVk2K3q8AtkfXab0MBAHaQnY5enVtfdu64FFPhg=
+            got:    sha256-1zp/qVk2K3q8AtkfXab0MBAHaQnY5enVtfdu64FFPhg=
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138033
+base-commit: 9dee705a1c2da86d872e2ffde232c8257301d944
