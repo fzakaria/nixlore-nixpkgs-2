@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] profetch: init at 0.1.6
-Date: Tue, 14 Sep 2021 21:38:46 +0000
-Message-ID: <133616.merged.1631655526@nixpkgs.nixlore.dev>
-In-Reply-To: <133616@nixpkgs.nixlore.dev>
-References: <133616@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 105: imagemagick-6.9.12-19: 16 advisories [9.8]
+Date: Wed, 15 Sep 2021 15:51:22 +0000
+Message-ID: <133961.c920143130@nixpkgs.nixlore.dev>
+In-Reply-To: <133961@nixpkgs.nixlore.dev>
+References: <133961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133616
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133961#issuecomment-920143130
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf0caf529c33c140863ebfa43691f7b69fe2233c.
+All CVE's were already handled in https://github.com/NixOS/nixpkgs/issues/124642.
