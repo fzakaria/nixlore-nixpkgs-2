@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PowerShell doesn't build
-Date: Wed, 15 Sep 2021 14:38:48 +0000
-Message-ID: <138008.c920080208@nixpkgs.nixlore.dev>
-In-Reply-To: <138008@nixpkgs.nixlore.dev>
-References: <138008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioesphomeapi: 9.0.0 -> 9.1.0
+Date: Wed, 15 Sep 2021 14:40:19 +0000
+Message-ID: <137860.merged.1631716819@nixpkgs.nixlore.dev>
+In-Reply-To: <137860@nixpkgs.nixlore.dev>
+References: <137860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138008#issuecomment-920080208
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137860
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's leave the issue open.  I don't think that issue is the right fix (because this is powershell's problem, not libttng-ust's), so it might end up that a different PR closes the issue.  Whatever PR ends up fixing this can close this issue. :)
+Merged into master as f16e0e1a182dcb6695c2e6b66609005527608fe7.
