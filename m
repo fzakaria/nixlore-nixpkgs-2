@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Wed, 15 Sep 2021 02:45:32 +0000
-Message-ID: <128749.rc708794639@nixpkgs.nixlore.dev>
+Date: Wed, 15 Sep 2021 06:49:38 +0000
+Message-ID: <128749.rc708888206@nixpkgs.nixlore.dev>
 In-Reply-To: <128749.rc708786754@nixpkgs.nixlore.dev>
 References: <128749@nixpkgs.nixlore.dev> <128749.rc708786754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r708794639
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r708888206
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +, name ? null
 > +, production ? true
 
-Yes, the documentation should encourage packagers to run `npm prune --production` after building.
+ok, then it's a matter of changing what the production flag does. At the moment it only installs dependencies and not devDependencies.
