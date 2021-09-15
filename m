@@ -1,105 +1,82 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] liba52: 0.7.4 -> unstable-2009-12-08
-Date: Wed, 15 Sep 2021 01:54:52 +0000
-Message-ID: <137942.patch.47856660b42b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] liba52: don't disable PIC
+Date: Wed, 15 Sep 2021 01:54:53 +0000
+Message-ID: <137942.patch.70a24553d399@nixpkgs.nixlore.dev>
 In-Reply-To: <137942@nixpkgs.nixlore.dev>
 References: <137942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137942/commits/47856660b42b95f14a3ead89e08fc241b1170ef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137942/commits/70a24553d399df00d23f3390bbbf955af28624ca
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The SourceForge site hasn't seen a release since 2002; the VideoLAN
-repository has over 7 years of additional changes and fixes, including
-quite a few by the maintainer listed on the SF site, so I'm going to
-take it as the canonical repository. I'm not sure if these ever saw
-formal release, so I've just tagged it with a commit date.
-
-VLC needs a trivial patch to accommodate a slight API change; this was
-previously reported and rejected in 2010
-(https://code.videolan.org/videolan/vlc/-/issues/3731) and a patch was
-shared and considered, but never applied, in 2012
-(https://mailman.videolan.org/pipermail/vlc-devel/2012-January/084325.html).
-I considered backing out this update in light of this, but I think
-carrying the tiny VLC patch is probably the better approach;
-other downstream consumers like GStreamer already handle both APIs, and
-the unreleased commits include some important-looking fixes (including
-potential UB).
-
-All of this is probably irrelevant in practice, since VLC prefers using
-libavcodec to decode AC3 where possible, and I imagine other software
-either follows suit or ought to. Arguably the liba52 package should just
-be removed.
+I'm hoping this fixes the test failure on i686, though I haven't tested
+it yet.
 ---
- pkgs/applications/video/vlc/default.nix       |  4 +++
- pkgs/development/libraries/liba52/default.nix | 25 +++++++++++--------
- 2 files changed, 19 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/liba52/default.nix | 10 +++----
+ .../libraries/liba52/no-disable-pic.patch     | 27 +++++++++++++++++++
+ 2 files changed, 31 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/libraries/liba52/no-disable-pic.patch
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index cf21e930c137..a7db294f54e2 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -71,6 +71,10 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace modules/text_renderer/freetype/platform_fonts.h --replace \
-       /usr/share/fonts/truetype/freefont ${freefont_ttf}/share/fonts/truetype
-+
-+    # Fix compilation with the unreleased liba52 in nixpkgs.
-+    substituteInPlace modules/codec/a52.c \
-+      --replace 'a52_init( 0 )' 'a52_init()'
-   '';
- 
-   # - Touch plugins (plugins cache keyed off mtime and file size:
 diff --git a/pkgs/development/libraries/liba52/default.nix b/pkgs/development/libraries/liba52/default.nix
-index 59c6794eae52..932e2f8ebfe2 100644
+index 932e2f8ebfe2..ae26fb7a523c 100644
 --- a/pkgs/development/libraries/liba52/default.nix
 +++ b/pkgs/development/libraries/liba52/default.nix
-@@ -1,22 +1,27 @@
--{lib, stdenv, fetchurl}:
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, autoreconfHook
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "liba52";
--  version = "0.7.4";
-+  version = "unstable-2009-12-08";
- 
--  src = fetchurl {
--    url = "https://${pname}.sourceforge.net/files/a52dec-${version}.tar.gz";
--    sha256 = "oh1ySrOzkzMwGUNTaH34LEdbXfuZdRPu9MJd5shl7DM=";
-+  src = fetchFromGitLab {
-+    domain = "code.videolan.org";
-+    owner = "videolan";
-+    repo = pname;
-+    rev = "ed8b14b70fc9a344e43c820fd94a542b2a5a75bb";
-+    sha256 = "1ynxh4s1pdqjfirdy3j0kcbbl1pfl5sdkq2w91s2npsfh74jsc8x";
+@@ -16,18 +16,16 @@ stdenv.mkDerivation rec {
+     sha256 = "1ynxh4s1pdqjfirdy3j0kcbbl1pfl5sdkq2w91s2npsfh74jsc8x";
    };
  
--  configureFlags = [
--    "--enable-shared"
--  ];
--
++  patches = [
++    ./no-disable-pic.patch
++  ];
++
    makeFlags = [
      "AR=${stdenv.cc.targetPrefix}ar"
    ];
  
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-   # fails 1 out of 1 tests with "BAD GLOBAL SYMBOLS" on i686
-   # which can also be fixed with
-   # hardeningDisable = lib.optional stdenv.isi686 "pic";
-@@ -25,7 +30,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook ];
  
+-  # fails 1 out of 1 tests with "BAD GLOBAL SYMBOLS" on i686
+-  # which can also be fixed with
+-  # hardeningDisable = lib.optional stdenv.isi686 "pic";
+-  # but it's better to disable tests than loose ASLR on i686
+-  doCheck = !stdenv.isi686;
+-
    meta = with lib; {
      description = "ATSC A/52 stream decoder";
--    homepage = "https://liba52.sourceforge.io/";
-+    homepage = "https://code.videolan.org/videolan/liba52";
-     platforms = platforms.unix;
-     license = licenses.gpl2Plus;
-   };
+     homepage = "https://code.videolan.org/videolan/liba52";
+diff --git a/pkgs/development/libraries/liba52/no-disable-pic.patch b/pkgs/development/libraries/liba52/no-disable-pic.patch
+new file mode 100644
+index 000000000000..81e5f483f8f5
+--- /dev/null
++++ b/pkgs/development/libraries/liba52/no-disable-pic.patch
+@@ -0,0 +1,27 @@
++From c04fb7d4a524e54d6e0cc7170ff1486a7c9af7d9 Mon Sep 17 00:00:00 2001
++From: Emily <vcs@emily.moe>
++Date: Tue, 14 Sep 2021 23:16:50 +0100
++Subject: [PATCH] configure.ac: don't disable PIC
++
++Based on https://github.com/videolan/vlc/blob/65dfe0cdc97bbb98ad34a690989636d40f326e32/contrib/src/a52/liba52-pic.patch.
++---
++ configure.ac | 3 ---
++ 1 file changed, 3 deletions(-)
++
++diff --git a/configure.ac b/configure.ac
++index 935ddec..c4ab49c 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -144,9 +144,6 @@ AC_CHECK_FUNCS([memalign gettimeofday ftime])
++ AC_SUBST([LIBA52_CFLAGS])
++ AC_SUBST([LIBA52_LIBS])
++ 
++-dnl avoid -fPIC when possible
++-AC_LIBTOOL_NON_PIC([LIBA52_CFLAGS="$LIBA52_CFLAGS -prefer-non-pic"])
++-
++ AC_ARG_ENABLE([fixed],
++     [  --enable-fixed          use fixed-point (integer-based) arithmetic])
++ AC_ARG_ENABLE([double],
++-- 
++2.32.0
++
