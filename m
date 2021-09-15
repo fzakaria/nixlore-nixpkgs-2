@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_submitting-changes.chapter.md:_add_rules_of_thu?= =?utf-8?q?mb_for_master/staging_=E2=80=A6?=
-Date: Wed, 15 Sep 2021 22:15:24 +0000
-Message-ID: <138052.r755665855@nixpkgs.nixlore.dev>
-In-Reply-To: <138052@nixpkgs.nixlore.dev>
-References: <138052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/haskell: Add r-deps information to build-report
+Date: Wed, 15 Sep 2021 22:23:58 +0000
+Message-ID: <138048.c920428178@nixpkgs.nixlore.dev>
+In-Reply-To: <138048@nixpkgs.nixlore.dev>
+References: <138048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052#pullrequestreview-755665855
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138048#issuecomment-920428178
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just some thoughts
+The ux is not yet great this way, I am open for suggestions as to how to format the information better.
+
+I am a bit weary of the increasing complexity of this script. But I think maintaining it outside of nixpkgs would mean even more overhead and I guess it’s not hurting anyone in tree?
