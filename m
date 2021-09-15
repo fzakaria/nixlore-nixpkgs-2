@@ -1,19 +1,15 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
-Date: Wed, 15 Sep 2021 07:49:35 +0000
-Message-ID: <136101.c919783350@nixpkgs.nixlore.dev>
-In-Reply-To: <136101@nixpkgs.nixlore.dev>
-References: <136101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install-tools: Fix handling of the -I flag
+Date: Wed, 15 Sep 2021 07:57:50 +0000
+Message-ID: <136124.c919788902@nixpkgs.nixlore.dev>
+In-Reply-To: <136124@nixpkgs.nixlore.dev>
+References: <136124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#issuecomment-919783350
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136124#issuecomment-919788902
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 136101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- oni2
+If you rebase to current master now, the ofborg coverage should be better
