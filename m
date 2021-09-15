@@ -1,55 +1,68 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/29] emacsPackages.sunrise-commander: use trivialBuild
-Date: Wed, 15 Sep 2021 02:02:32 +0000
-Message-ID: <137944.patch.5fa31a496280@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/29] emacsPackages.youtube-dl: use trivialBuild
+Date: Wed, 15 Sep 2021 02:02:33 +0000
+Message-ID: <137944.patch.a9883775495a@nixpkgs.nixlore.dev>
 In-Reply-To: <137944@nixpkgs.nixlore.dev>
 References: <137944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/5fa31a496280cc1fde10fa3aad7ff34d79cd5e5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/a9883775495a2260eafb733d53939c44787bfa64
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sunrise-commander/default.nix               | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+ .../elisp-packages/youtube-dl/default.nix     | 33 +++++++------------
+ 1 file changed, 12 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix b/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix
-index 095d79bdf62b..09889593fe69 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix
-@@ -1,10 +1,10 @@
- { lib
--, stdenv
-+, trivialBuild
- , fetchFromGitHub
- , emacs
- }:
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/youtube-dl/default.nix b/pkgs/applications/editors/emacs/elisp-packages/youtube-dl/default.nix
+index c99693463a64..065f76552b14 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/youtube-dl/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/youtube-dl/default.nix
+@@ -1,8 +1,12 @@
+-{ stdenv, fetchFromGitHub, emacs, lib }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, emacs
++}:
  
--stdenv.mkDerivation rec {
-+trivialBuild rec {
-   pname = "sunrise-commander";
-   version = "0.0.0+unstable=2021-07-22";
+-stdenv.mkDerivation {
++trivialBuild {
+   pname = "youtube-dl";
+-  version = "2018-10-12";
++  version = "0.0.0+unstable=2018-10-12";
  
-@@ -19,19 +19,6 @@ stdenv.mkDerivation rec {
-     emacs
-   ];
+   src = fetchFromGitHub {
+     owner = "skeeto";
+@@ -13,24 +17,11 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ emacs ];
  
 -  buildPhase = ''
 -    runHook preBuild
--    emacs -q --no-splash --directory=. --batch --file=batch-byte-compile *.el
+-    emacs -L . --batch -f batch-byte-compile *.el
 -    runHook postBuild
 -  '';
 -
 -  installPhase = ''
 -    runHook preInstall
--    mkdir -p $out/share/emacs/site-lisp
--    install *.el* $out/share/emacs/site-lisp
+-    install -d $out/share/emacs/site-lisp
+-    install *.el *.elc $out/share/emacs/site-lisp
 -    runHook postInstall
 -  '';
 -
-   meta = with lib; {
-     homepage = "https://github.com/sunrise-commander/sunrise-commander/";
-     description = "Orthodox (two-pane) file manager for Emacs";
+-  meta = {
+-    description = "Emacs frontend to the youtube-dl utility";
++  meta = with lib; {
++    description = "Emacs youtube-dl download manager";
+     homepage = "https://github.com/skeeto/youtube-dl-emacs";
+-    license = lib.licenses.unlicense;
+-    maintainers = with lib.maintainers; [ leungbk ];
+-    platforms = emacs.meta.platforms;
++    license = licenses.unlicense;
++    maintainers = with maintainers; [ leungbk ];
++    inherit (emacs.meta) platforms;
+   };
+ }
