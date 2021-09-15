@@ -1,36 +1,58 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] {id3lib,game-music-emu,mpd,a52dec,yabai,handbrake,cmus}: fix on aarch64-darwin
-Date: Wed, 15 Sep 2021 01:54:47 +0000
-Message-ID: <137942@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] id3lib: add libiconv on Darwin
+Date: Wed, 15 Sep 2021 01:54:48 +0000
+Message-ID: <137942.patch.55b13ba09288@nixpkgs.nixlore.dev>
+In-Reply-To: <137942@nixpkgs.nixlore.dev>
+References: <137942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137942/commits/55b13ba09288881d569e81af03ba8fdc0dc97d10
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The third in the series of quick Apple Silicon fixes, and maybe the last batch for now.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137942
-base-commit: d91cd9654f7b14115001bf4a920bd03593d530e6
+ pkgs/development/libraries/id3lib/default.nix | 9 +++++++--
+ pkgs/top-level/all-packages.nix               | 4 +++-
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/id3lib/default.nix b/pkgs/development/libraries/id3lib/default.nix
+index 141be2092a50..34ce21d7cbb9 100644
+--- a/pkgs/development/libraries/id3lib/default.nix
++++ b/pkgs/development/libraries/id3lib/default.nix
+@@ -1,4 +1,9 @@
+-{lib, stdenv, fetchurl, zlib}:
++{ lib
++, stdenv
++, fetchurl
++, zlib
++, libiconv
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "id3lib";
+@@ -9,7 +14,7 @@ stdenv.mkDerivation rec {
+     ./patch_id3lib_3.8.3_UTF16_writing_bug.diff
+   ];
+ 
+-  buildInputs = [ zlib ];
++  buildInputs = [ zlib ] ++ lib.optional stdenv.isDarwin libiconv;
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/id3lib/${pname}-${version}.tar.gz";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 424046b942b7..31358ac2e878 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16326,7 +16326,9 @@ with pkgs;
+ 
+   icu = icu69;
+ 
+-  id3lib = callPackage ../development/libraries/id3lib { };
++  id3lib = callPackage ../development/libraries/id3lib {
++    inherit (darwin) libiconv;
++  };
+ 
+   idasen = with python3Packages; toPythonApplication idasen;
+ 
