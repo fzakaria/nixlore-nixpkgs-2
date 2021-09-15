@@ -1,15 +1,15 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.torchvision-bin: 0.9.1 -> 0.10.0
-Date: Wed, 15 Sep 2021 09:02:15 +0000
-Message-ID: <135874.c919835139@nixpkgs.nixlore.dev>
-In-Reply-To: <135874@nixpkgs.nixlore.dev>
-References: <135874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_4: 4.1.0 -> 4.2.1
+Date: Wed, 15 Sep 2021 10:49:26 +0000
+Message-ID: <136004.c919910979@nixpkgs.nixlore.dev>
+In-Reply-To: <136004@nixpkgs.nixlore.dev>
+References: <136004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135874#issuecomment-919835139
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136004#issuecomment-919910979
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've removed the code of 0.9.1.
+ping @Profpatsch @mboes
