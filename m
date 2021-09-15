@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightburn: 1.0.01 -> 1.0.02
-Date: Wed, 15 Sep 2021 09:02:28 +0000
-Message-ID: <137845.c919835306@nixpkgs.nixlore.dev>
-In-Reply-To: <137845@nixpkgs.nixlore.dev>
-References: <137845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecl: fix nativeBuildInputs
+Date: Wed, 15 Sep 2021 09:03:05 +0000
+Message-ID: <137948.merged.1631696585@nixpkgs.nixlore.dev>
+In-Reply-To: <137948@nixpkgs.nixlore.dev>
+References: <137948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137845#issuecomment-919835306
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137948
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sorry I merged this to staging by mistake... (https://github.com/ryantm/nixpkgs-update/issues/253)
+Merged into master as 12178905337b1e337955d6c9e790e9c93d0714aa.
