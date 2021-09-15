@@ -1,24 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 92 on Sway - Menus are invisible and freeze the whole UI
-Date: Wed, 15 Sep 2021 14:30:13 +0000
-Message-ID: <137649.c920072651@nixpkgs.nixlore.dev>
-In-Reply-To: <137649@nixpkgs.nixlore.dev>
-References: <137649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lock-kernel-modules: use `udevadm settle`
+Date: Wed, 15 Sep 2021 14:33:50 +0000
+Message-ID: <138001.r755207789@nixpkgs.nixlore.dev>
+In-Reply-To: <138001@nixpkgs.nixlore.dev>
+References: <138001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137649#issuecomment-920072651
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138001#pullrequestreview-755207789
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Through home-manager.
+Approved.
 
-```nix
-  programs.firefox = {
-    enable = true;
-    package = pkgs.wrapFirefox pkgs.firefox-unwrapped {
-      forceWayland = true;
-    };
-  };
-```
+Reviewed-by: joachifm <joachifm@users.noreply.github.com>
