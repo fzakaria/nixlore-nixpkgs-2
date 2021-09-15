@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_submitting-changes.chapter.md:_add_rules_of_thu?= =?utf-8?q?mb_for_master/staging_=E2=80=A6?=
-Date: Wed, 15 Sep 2021 22:13:39 +0000
-Message-ID: <138052.rc709611558@nixpkgs.nixlore.dev>
-In-Reply-To: <138052.patch.816a7688b402@nixpkgs.nixlore.dev>
-References: <138052@nixpkgs.nixlore.dev> <138052.patch.816a7688b402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {id3lib,game-music-emu,mpd,a52dec,yabai,handbrake,cmus}: fix on aarch64-darwin
+Date: Wed, 15 Sep 2021 22:14:07 +0000
+Message-ID: <137942.c920423745@nixpkgs.nixlore.dev>
+In-Reply-To: <137942@nixpkgs.nixlore.dev>
+References: <137942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052#discussion_r709611558
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137942#issuecomment-920423745
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -234,6 +234,15 @@ digraph {
-> [...]
->  The `master` branch is the main development branch. It should only see non-breaking commits that do not cause mass rebuilds.
->  
-> +The guideline for proposed change is good for `master` branch:
-> +
-> +- Rebuild count is less than 1000 dependent 1000.
-> +- Rebuild count is between 1000 and 2000 lightweight packages (like python depends) and does not contain heavyweight package rebuilds (like `chromium` or `firefox`).
-> +- Kernel updates (they usually trigger about 2000 rebuilds).
-> +- Security fixes.
+`handbrake` fails for me on macos 10.15:
 
-Also really depends on the severity. If the exploitation is very unlikely and not practical at all we don't want to rebuild the entire world. For example there are sometimes CVEs which need root to be exploitet which in my opinion do not justify rebuilds over 5000.
+```
+builder for '/nix/store/bl50manhqg7nashcajkmkfdn4ifxrqqr-handbrake-1.4.1.drv' failed with exit code 2; last 10 log lines:
+                     ^
+  ../libhb/platform/macosx/vt_common.m:169:93: error: use of undeclared identifier 'kVTProfileLevel_HEVC_Main10_AutoLevel'; did you mean 'kVTProfileLevel_H264_Main_AutoLevel'?
+              vt_h265_10bit_available = is_hardware_encoder_available(kCMVideoCodecType_HEVC, kVTProfileLevel_HEVC_Main10_AutoLevel);
+                                                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                                                                              kVTProfileLevel_H264_Main_AutoLevel
+  /nix/store/avz81w2jaikr5hqs0q3n837h4ld67prf-apple-framework-VideoToolbox/Library/Frameworks/VideoToolbox.framework/Headers/VTCompressionProperties.h:258:29: note: 'kVTProfileLevel_H264_Main_AutoLevel' declared here
+  VT_EXPORT const CFStringRef kVTProfileLevel_H264_Main_AutoLevel API_AVAILABLE(macosx(10.9), ios(8.0), tvos(10.2));
+                              ^
+  1 warning and 1 error generated.
+  make: *** [../libhb/module.rules:15: libhb/platform/macosx/vt_common.o] Error 1
+```
