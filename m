@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mitscheme doesn't work (probably FHS problems)
-Date: Wed, 15 Sep 2021 02:53:55 +0000
-Message-ID: <137916.c919657171@nixpkgs.nixlore.dev>
-In-Reply-To: <137916@nixpkgs.nixlore.dev>
-References: <137916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viddy: init at 0.2.1
+Date: Wed, 15 Sep 2021 02:57:47 +0000
+Message-ID: <137833.rc708798882@nixpkgs.nixlore.dev>
+In-Reply-To: <137833.rc708438304@nixpkgs.nixlore.dev>
+References: <137833@nixpkgs.nixlore.dev> <137833.rc708438304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137916#issuecomment-919657171
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137833#discussion_r708798882
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- #137950
+> diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +let
+> +  pname = "viddy";
+> +  owner = "sachaos";
+> +  version = "0.2.1";
+> +in
+> +buildGoModule {
+> +  name = pname;
+> +  inherit version;
+
+no, we should use `pname` instead of just `name`
