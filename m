@@ -1,17 +1,30 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/haskell: Add r-deps information to build-report
-Date: Wed, 15 Sep 2021 22:23:58 +0000
-Message-ID: <138048.c920428178@nixpkgs.nixlore.dev>
-In-Reply-To: <138048@nixpkgs.nixlore.dev>
-References: <138048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlibm: 0.7.5 -> 0.8.0
+Date: Wed, 15 Sep 2021 22:44:45 +0000
+Message-ID: <138043.c920439880@nixpkgs.nixlore.dev>
+In-Reply-To: <138043@nixpkgs.nixlore.dev>
+References: <138043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138048#issuecomment-920428178
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138043#issuecomment-920439880
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ux is not yet great this way, I am open for suggestions as to how to format the information better.
+Result of `nixpkgs-review pr 138043` at f76566c4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am a bit weary of the increasing complexity of this script. But I think maintaining it outside of nixpkgs would mean even more overhead and I guess it’s not hurting anyone in tree?
+  3 packages marked as broken and skipped:
+
+- julia
+- julia-lts
+- julia_10
+
+  1 package skipped due to time constraints:
+
+- julia_15 (julia-stable)
+
+  2 packages built successfully:
+
+- lite
+- openlibm
