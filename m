@@ -1,54 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libsForQt5.mauikit: 1.2.2 -> 2.0.1
-Date: Wed, 15 Sep 2021 04:02:18 +0000
-Message-ID: <137959.patch.7abcd6621ad3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libsForQt5.mauikit-filebrowsing: 1.2.2 -> 2.0.1
+Date: Wed, 15 Sep 2021 04:02:19 +0000
+Message-ID: <137959.patch.5598d61c913f@nixpkgs.nixlore.dev>
 In-Reply-To: <137959@nixpkgs.nixlore.dev>
 References: <137959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137959/commits/7abcd6621ad3a6e4c9664cf866a88e2a9e84f01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137959/commits/5598d61c913ffdcec495c0bb9219dec5245bea88
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mauikit/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/mauikit-filebrowsing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mauikit/default.nix b/pkgs/development/libraries/mauikit/default.nix
-index 3991ee5551f0..2575e2566a29 100644
---- a/pkgs/development/libraries/mauikit/default.nix
-+++ b/pkgs/development/libraries/mauikit/default.nix
-@@ -6,20 +6,21 @@
- , kconfig
- , kcoreaddons
- , ki18n
-+, knotifications
- , qtbase
- , qtquickcontrols2
- }:
+diff --git a/pkgs/development/libraries/mauikit-filebrowsing/default.nix b/pkgs/development/libraries/mauikit-filebrowsing/default.nix
+index 5cce0382c8f0..1591988e0c0c 100644
+--- a/pkgs/development/libraries/mauikit-filebrowsing/default.nix
++++ b/pkgs/development/libraries/mauikit-filebrowsing/default.nix
+@@ -10,14 +10,14 @@
  
  mkDerivation rec {
-   pname = "mauikit";
+   pname = "mauikit-filebrowsing";
 -  version = "1.2.2";
 +  version = "2.0.1";
  
    src = fetchFromGitLab {
      domain = "invent.kde.org";
      owner = "maui";
-     repo = "mauikit";
+     repo = "mauikit-filebrowsing";
      rev = "v${version}";
--    sha256 = "1jz0a65bbznjg7aaq19rdyp956wn6xc1x4xigfkhj6mwsvnb49av";
-+    sha256 = "sha256-qz/MePMvyGR8lzR2xB2f9QENx04UHu0Xef7v0xcKovo=";
+-    sha256 = "1m56lil7w884wn8qycl7y55abvw2vanfy8c4g786200p6acsh3kl";
++    sha256 = "sha256-hiR0RbZTduH0noyzpewsNJAtSdCtiSmTP8SLMBgK3uA=";
    };
  
    nativeBuildInputs = [
-@@ -31,6 +32,7 @@ mkDerivation rec {
-     kconfig
-     kcoreaddons
-     ki18n
-+    knotifications
-     qtquickcontrols2
-   ];
- 
