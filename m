@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitui: do not compile openssl
-Date: Wed, 15 Sep 2021 01:48:44 +0000
-Message-ID: <137931.merged.1631670524@nixpkgs.nixlore.dev>
-In-Reply-To: <137931@nixpkgs.nixlore.dev>
-References: <137931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: disable flaky test
+Date: Wed, 15 Sep 2021 01:51:16 +0000
+Message-ID: <137936.r754592926@nixpkgs.nixlore.dev>
+In-Reply-To: <137936@nixpkgs.nixlore.dev>
+References: <137936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137931
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137936#pullrequestreview-754592926
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 964b74f6b47b0ffb82d59856eaf527b3b1a8c129.
+Approved.
+
+It's really weird why this would only be failing on ZFS (it seems to be working for me on btrfs), but this LGTM! :heart:
+
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
