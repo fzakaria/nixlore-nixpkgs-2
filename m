@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.05] github-runner: 2.279.0 -> 2.281.1
-Date: Wed, 15 Sep 2021 09:45:28 +0000
-Message-ID: <137162.c919867473@nixpkgs.nixlore.dev>
-In-Reply-To: <137162@nixpkgs.nixlore.dev>
-References: <137162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: fixup sandbox dns resolution failure
+Date: Wed, 15 Sep 2021 11:53:07 +0000
+Message-ID: <137197.c919950860@nixpkgs.nixlore.dev>
+In-Reply-To: <137197@nixpkgs.nixlore.dev>
+References: <137197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137162#issuecomment-919867473
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137197#issuecomment-919950860
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we need both if we want to do it automatically.
+Does any issue depend on this being merged?
