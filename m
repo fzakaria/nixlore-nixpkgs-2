@@ -1,31 +1,22 @@
-From: "^x3ro" <git@x3ro.dev>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] ksnip: Change license to `gpl2Plus`
-Date: Wed, 15 Sep 2021 21:52:20 +0000
-Message-ID: <138064.patch.53c4bea5093f@nixpkgs.nixlore.dev>
-In-Reply-To: <138064@nixpkgs.nixlore.dev>
-References: <138064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: 6.7 -> 6.8
+Date: Wed, 15 Sep 2021 21:53:35 +0000
+Message-ID: <138063.c920409001@nixpkgs.nixlore.dev>
+In-Reply-To: <138063@nixpkgs.nixlore.dev>
+References: <138063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138064/commits/53c4bea5093fc87b08bef5e6e3c45e2f6c2ce205
-X-GitHub-Login: x3rAx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138063#issuecomment-920409001
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ksnip/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Switching to draft. At least `gpm` fails to build docs with `6.8` compared to `6.7`. Will check more failures and will try to address this one.
 
-diff --git a/pkgs/tools/misc/ksnip/default.nix b/pkgs/tools/misc/ksnip/default.nix
-index e131f103557b..d78b45d9b7ac 100644
---- a/pkgs/tools/misc/ksnip/default.nix
-+++ b/pkgs/tools/misc/ksnip/default.nix
-@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
-       - User-defined actions for taking screenshot and post-processing.
-       - Many configuration options.
-     '';
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ x3ro ];
-     platforms = platforms.linux;
-   };
+```
+gpm.texinfo:95: bad argument to @headings: single
+make[1]: *** [Makefile:53: /build/gpm-1.20.7/doc/gpm.info] Error 1
+```
+
+Asked `texinfo` upstream if it's intended: https://lists.gnu.org/archive/html/bug-texinfo/2021-09/msg00011.html
