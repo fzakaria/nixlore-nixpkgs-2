@@ -1,65 +1,49 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/29] emacsPackages.isearch-prop: use trivialBuild
-Date: Wed, 15 Sep 2021 02:02:27 +0000
-Message-ID: <137944.patch.fa9c5db3ed80@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/29] emacsPackages.jam-mode: cosmetic changes
+Date: Wed, 15 Sep 2021 02:02:28 +0000
+Message-ID: <137944.patch.35b34e325dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <137944@nixpkgs.nixlore.dev>
 References: <137944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/fa9c5db3ed80dd9c7ca7d3aa6a500facc11667e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/35b34e325dcc109f759cbd06434a1fb3fd31b178
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/isearch-prop/default.nix   | 23 +++----------------
- 1 file changed, 3 insertions(+), 20 deletions(-)
+ .../emacs/elisp-packages/jam-mode/default.nix       | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix b/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
-index 67a4c87b95d4..6b298cee4891 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
-@@ -1,10 +1,10 @@
- { lib
- , stdenv
--, fetchFromGitHub
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/jam-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/jam-mode/default.nix
+index 0fd698ad2c16..09b7877c9deb 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/jam-mode/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/jam-mode/default.nix
+@@ -1,16 +1,23 @@
+-{ trivialBuild, lib, fetchurl }:
++{ lib
 +, trivialBuild
- , emacs
- }:
++, fetchurl
++}:
  
--stdenv.mkDerivation {
-+trivialBuild {
-   pname = "isearch-prop";
-   version = "0.0.0+unstable=2019-05-01";
+ trivialBuild rec {
+   pname = "jam-mode";
+   version = "0.3";
  
-@@ -15,28 +15,11 @@ stdenv.mkDerivation {
-     hash = "sha256-A1Kt4nm7iRV9J5yaLupwiNL5g7ddZvQs79dggmqZ7Rk=";
+   src = fetchurl {
+-    url = "https://dev.gentoo.org/~ulm/distfiles/jam-mode-${version}.el.xz";
+-    sha256 = "1jchgiy2rgvnb3swr6ar72yas6pj4inpgpcq78q01q6snflmi2fh";
++    url = "https://dev.gentoo.org/~ulm/distfiles/${pname}-${version}.el.xz";
++    hash = "sha256-0IlYqbPa4AAwOpjdd20k8hqtvDhZmcz1WHa/LHx8kMk=";
    };
  
--  buildInputs = [
--    emacs
--  ];
--
--  buildPhase = ''
--    runHook preBuild
--    emacs -L . --batch -f batch-byte-compile *.el
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--    install -d $out/share/emacs/site-lisp
--    install *.el *.elc $out/share/emacs/site-lisp
--    runHook postInstall
--  '';
--
+   unpackPhase = ''
++    runHook preUnpack
++
+     xz -cd $src > jam-mode.el
++
++    runHook postUnpack
+   '';
+ 
    meta = with lib; {
-     homepage = "https://www.emacswiki.org/emacs/IsearchPlus";
-     description = "Search text- or overlay-property contexts";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ leungbk ];
--    platforms = emacs.meta.platforms;
-+    inherit (emacs.meta) platforms;
-   };
- }
