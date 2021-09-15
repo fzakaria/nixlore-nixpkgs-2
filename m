@@ -1,40 +1,40 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/29] emacsPackages.isearch-plus: use trivialBuild
-Date: Wed, 15 Sep 2021 02:02:26 +0000
-Message-ID: <137944.patch.678858ee8370@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/29] emacsPackages.isearch-prop: use trivialBuild
+Date: Wed, 15 Sep 2021 02:02:27 +0000
+Message-ID: <137944.patch.fa9c5db3ed80@nixpkgs.nixlore.dev>
 In-Reply-To: <137944@nixpkgs.nixlore.dev>
 References: <137944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/678858ee837081ba413c217f8f0d95661cf30f2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/fa9c5db3ed80dd9c7ca7d3aa6a500facc11667e3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/isearch-plus/default.nix   | 23 +++----------------
+ .../elisp-packages/isearch-prop/default.nix   | 23 +++----------------
  1 file changed, 3 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix b/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
-index 1c11a2abff57..c28a17743421 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix b/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
+index 67a4c87b95d4..6b298cee4891 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/isearch-prop/default.nix
 @@ -1,10 +1,10 @@
  { lib
--, stdenv
+ , stdenv
+-, fetchFromGitHub
 +, trivialBuild
- , fetchFromGitHub
  , emacs
  }:
  
 -stdenv.mkDerivation {
 +trivialBuild {
-   pname = "isearch-plus";
-   version = "3434+unstable=2021-08-23";
+   pname = "isearch-prop";
+   version = "0.0.0+unstable=2019-05-01";
  
 @@ -15,28 +15,11 @@ stdenv.mkDerivation {
-     hash = "sha256-kD+Fyps3fc5YK6ATU1nrkKHazGMYJnU2gRcpQZf6A1E=";
+     hash = "sha256-A1Kt4nm7iRV9J5yaLupwiNL5g7ddZvQs79dggmqZ7Rk=";
    };
  
 -  buildInputs = [
@@ -56,9 +56,9 @@ index 1c11a2abff57..c28a17743421 100644
 -
    meta = with lib; {
      homepage = "https://www.emacswiki.org/emacs/IsearchPlus";
-     description = "Extensions to isearch";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ leungbk AndersonTorres ];
+     description = "Search text- or overlay-property contexts";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ leungbk ];
 -    platforms = emacs.meta.platforms;
 +    inherit (emacs.meta) platforms;
    };
