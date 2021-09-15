@@ -1,77 +1,58 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.velbus-aio: init at 2021.9.1
-Date: Wed, 15 Sep 2021 15:36:50 +0000
-Message-ID: <138021.patch.c9b0ede44834@nixpkgs.nixlore.dev>
-In-Reply-To: <138021@nixpkgs.nixlore.dev>
-References: <138021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
+Date: Wed, 15 Sep 2021 15:37:00 +0000
+Message-ID: <137601.c920130764@nixpkgs.nixlore.dev>
+In-Reply-To: <137601@nixpkgs.nixlore.dev>
+References: <137601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138021/commits/c9b0ede4483458a6d5fa383b3ebfc78b7af886ea
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#issuecomment-920130764
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/velbus-aio/default.nix     | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/velbus-aio/default.nix
+Those are good suggestions -- it makes the patch larger (across files) but
+at least it's more targeted.
+Will apply & thank you.
 
-diff --git a/pkgs/development/python-modules/velbus-aio/default.nix b/pkgs/development/python-modules/velbus-aio/default.nix
-new file mode 100644
-index 000000000000..e7fc0f62d5e3
---- /dev/null
-+++ b/pkgs/development/python-modules/velbus-aio/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, pyserial-asyncio
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "velbus-aio";
-+  version = "2021.9.1";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "Cereal2nd";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0q7jrjljp65lrazv2yjsiw69240vmhcss3dqrgxhq79dpyck6zfl";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pyserial-asyncio
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ " velbusaio" ];
-+
-+  meta = with lib; {
-+    description = "Python library to support the Velbus home automation system";
-+    homepage = "https://github.com/Cereal2nd/velbus-aio";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae27d628e26c..8a3118eaa5e3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9304,6 +9304,8 @@ in {
- 
-   venusian = callPackage ../development/python-modules/venusian { };
- 
-+  velbus-aio = callPackage ../development/python-modules/velbus-aio { };
-+
-   verboselogs = callPackage ../development/python-modules/verboselogs { };
- 
-   versioneer = callPackage ../development/python-modules/versioneer { };
+Farid Zakaria
+
+On Tue, Sep 14, 2021 at 10:28 PM Jörg Thalheim ***@***.***>
+wrote:
+
+> ***@***.**** commented on this pull request.
+> ------------------------------
+>
+> In pkgs/development/libraries/glibc/nix-nss-open-files.patch
+> <https://github.com/NixOS/nixpkgs/pull/137601#discussion_r708849362>:
+>
+> > @@ -0,0 +1,36 @@
+> +diff --git a/nss/nss_files/files-XXX.c b/nss/nss_files/files-XXX.c
+> +index 1db9e46127..6cef6b2f4e 100644
+> +--- a/nss/nss_files/files-XXX.c
+> ++++ b/nss/nss_files/files-XXX.c
+> +@@ -40,6 +40,7 @@
+> + #define ENTNAME_r	CONCAT(ENTNAME,_r)
+> +
+> + #define DATAFILE	"/etc/" DATABASE
+> ++#define NIX_DATAFILE "NIX_etc_" DATABASE
+>
+> I am not so sure if it is a good idea to do this for all entries yet.
+> Maybe we should start with /etc/protocols and /etc/services and than
+> expand on demand. So I would propose to define NIX_DATAFILE in those
+> files in uppercase and than do an ifdef NIX_DATAFILE in internal_setent.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/137601#pullrequestreview-754676239>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAETXDQGDBGZSCI2FYCFCTLUCAVIZANCNFSM5D4YKHAA>
+> .
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>.
+>
+>
