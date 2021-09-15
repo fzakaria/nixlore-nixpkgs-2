@@ -1,36 +1,43 @@
-From: "Tomoya Otabi" <tm.tomatoes@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blast: 2.11.0 -> 2.12.0
-Date: Wed, 15 Sep 2021 15:37:16 +0000
-Message-ID: <138022.patch.1e9bd43214de@nixpkgs.nixlore.dev>
-In-Reply-To: <138022@nixpkgs.nixlore.dev>
-References: <138022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtstyleplugin-kvantum: 0.20.1 -> 0.20.2
+Date: Wed, 15 Sep 2021 15:45:33 +0000
+Message-ID: <138019.c920138259@nixpkgs.nixlore.dev>
+In-Reply-To: <138019@nixpkgs.nixlore.dev>
+References: <138019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138022/commits/1e9bd43214de0e1a5d1939c1cebffb16c85e2675
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138019#issuecomment-920138259
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/blast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 138019` at f3e45d94 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/biology/blast/default.nix b/pkgs/applications/science/biology/blast/default.nix
-index 877b5b7d34c0..15e1b3eb9891 100644
---- a/pkgs/applications/science/biology/blast/default.nix
-+++ b/pkgs/applications/science/biology/blast/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "blast";
--  version = "2.11.0";
-+  version = "2.12.0";
- 
-   src = fetchurl {
-     url = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${version}/ncbi-blast-${version}+-src.tar.gz";
--    sha256 = "0m0r9vkw631ky1za1wilsfk9k9spwqh22nkrb9a57rbwmrc1i3nq";
-+    sha256 = "122bf45cyj3s3zv2lw1y1rhz7g22v0va560ai30xdjl8sk4wk8zx";
-   };
- 
-   sourceRoot = "ncbi-blast-${version}+-src/c++";
+  2 packages failed to build:
+
+- libsForQt512.qtstyleplugin-kvantum <https://gist.github.com/7a59234850d8f7eb83de8c4b21440322>
+- libsForQt514.qtstyleplugin-kvantum <https://gist.github.com/32b52c91ecc2540a536e8a1910960b69>
+
+  1 package built successfully:
+
+- libsForQt5.qtstyleplugin-kvantum (libsForQt515.qtstyleplugin-kvantum ,plasma5Packages.qtstyleplugin-kvantum)
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 138019` at f3e45d94 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- libsForQt512.qtstyleplugin-kvantum <https://gist.github.com/bdc1a7983c403f34fb05ff9afd7c1c2e>
+- libsForQt514.qtstyleplugin-kvantum <https://gist.github.com/aebf8092b7cdc57229c5b2850b15b14e>
+
+  1 package built successfully:
+
+- libsForQt5.qtstyleplugin-kvantum (libsForQt515.qtstyleplugin-kvantum ,plasma5Packages.qtstyleplugin-kvantum)
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
