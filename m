@@ -1,35 +1,36 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Tomoya Otabi" <tm.tomatoes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blast: 2.11.0 -> 2.12.0
-Date: Wed, 15 Sep 2021 15:37:15 +0000
-Message-ID: <138022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blast: 2.11.0 -> 2.12.0
+Date: Wed, 15 Sep 2021 15:37:16 +0000
+Message-ID: <138022.patch.1e9bd43214de@nixpkgs.nixlore.dev>
+In-Reply-To: <138022@nixpkgs.nixlore.dev>
+References: <138022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138022/commits/1e9bd43214de0e1a5d1939c1cebffb16c85e2675
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138022
-base-commit: ab30920f7e9c40510904c9c93e24122ff2212ebe
+ pkgs/applications/science/biology/blast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/blast/default.nix b/pkgs/applications/science/biology/blast/default.nix
+index 877b5b7d34c0..15e1b3eb9891 100644
+--- a/pkgs/applications/science/biology/blast/default.nix
++++ b/pkgs/applications/science/biology/blast/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "blast";
+-  version = "2.11.0";
++  version = "2.12.0";
+ 
+   src = fetchurl {
+     url = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${version}/ncbi-blast-${version}+-src.tar.gz";
+-    sha256 = "0m0r9vkw631ky1za1wilsfk9k9spwqh22nkrb9a57rbwmrc1i3nq";
++    sha256 = "122bf45cyj3s3zv2lw1y1rhz7g22v0va560ai30xdjl8sk4wk8zx";
+   };
+ 
+   sourceRoot = "ncbi-blast-${version}+-src/c++";
