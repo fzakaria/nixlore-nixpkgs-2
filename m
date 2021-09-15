@@ -1,16 +1,24 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orjson: init at 3.6.3
-Date: Wed, 15 Sep 2021 16:14:19 +0000
-Message-ID: <137969.c920161632@nixpkgs.nixlore.dev>
-In-Reply-To: <137969@nixpkgs.nixlore.dev>
-References: <137969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma-desktop: add missing dependency xf86inputlibinput for mouse settings
+Date: Wed, 15 Sep 2021 16:17:35 +0000
+Message-ID: <137899.rc709344725@nixpkgs.nixlore.dev>
+In-Reply-To: <137899.patch.4467663aaa4d@nixpkgs.nixlore.dev>
+References: <137899@nixpkgs.nixlore.dev> <137899.patch.4467663aaa4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137969#issuecomment-920161632
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137899#discussion_r709344725
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit message should probably say `python3Packages.orjson` instead of `orjson`, ofborg is not building anything
-@ofborg build python3Packages.orjson
+> diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+> @@ -42,12 +43,10 @@ mkDerivation {
+>    CXXFLAGS = [
+>      "-I${lib.getDev xorgserver}/include/xorg"
+>      "-I${lib.getDev xf86inputsynaptics}/include/xorg"
+> +    "-I${lib.getDev xf86inputevdev}/include/xorg"
+> +    "-I${lib.getDev xf86inputlibinput}/include/xorg"
+
+I don't really like these `-I` flags.
+There are some packaging issues on xf86* which generate .pc files with wrong include dir. Maybe I'll create another PR later.
