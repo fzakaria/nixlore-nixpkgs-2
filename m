@@ -1,43 +1,53 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minikube: 1.22.0 -> 1.23.0
-Date: Wed, 15 Sep 2021 17:58:33 +0000
-Message-ID: <138036.patch.fcaea23d6abc@nixpkgs.nixlore.dev>
-In-Reply-To: <138036@nixpkgs.nixlore.dev>
-References: <138036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xf86*: fix include dir
+Date: Wed, 15 Sep 2021 18:03:10 +0000
+Message-ID: <138029.c920254327@nixpkgs.nixlore.dev>
+In-Reply-To: <138029@nixpkgs.nixlore.dev>
+References: <138029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138036/commits/fcaea23d6abc598884d7b595d2debbd1662067b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138029#issuecomment-920254327
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/minikube/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 138029` at 60761842 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-index 2db814c635f0..e49d0450d900 100644
---- a/pkgs/applications/networking/cluster/minikube/default.nix
-+++ b/pkgs/applications/networking/cluster/minikube/default.nix
-@@ -11,9 +11,9 @@
- 
- buildGoModule rec {
-   pname = "minikube";
--  version = "1.22.0";
-+  version = "1.23.0";
- 
--  vendorSha256 = "sha256-zAXEwGJ3dnqN/+3k189zqppdiNHPyJ+mdZvDNEWQLsA=";
-+  vendorSha256 = "sha256-KhUmyQn97rXX49EFqUrR7UEm0J5gIdogUJMVW1Wjrdw=";
- 
-   doCheck = false;
- 
-@@ -21,7 +21,7 @@ buildGoModule rec {
-     owner = "kubernetes";
-     repo = "minikube";
-     rev = "v${version}";
--    sha256 = "sha256-wL/HsdV6MZcsR3Y8pGZ5WYUMJ7j+VyJGpLeLIXm5MJM=";
-+    sha256 = "sha256-Cf77qaAsavkSpSoBJz3kcPzL2SL7X9O9lCTYcm1tFFQ=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles pkg-config which ];
+  2 packages skipped due to time constraints:
+
+- libsForQt512.plasma-desktop
+- libsForQt514.plasma-desktop
+
+  9 packages built successfully:
+
+- libsForQt5.plasma-desktop (libsForQt515.plasma-desktop ,plasma5Packages.plasma-desktop)
+- lxqt.lxqt-config
+- pa_applet
+- xfce.xfce4settings (xfce.xfce4-settings)
+- xorg.xf86inputevdev
+- xorg.xf86inputjoystick
+- xorg.xf86inputlibinput
+- xorg.xf86inputmouse
+- xorg.xf86inputsynaptics
+
+--------
+
+Result of `nixpkgs-review pr 138029` at 60761842 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages skipped due to time constraints:
+
+- libsForQt512.plasma-desktop
+- libsForQt514.plasma-desktop
+
+  9 packages built successfully:
+
+- libsForQt5.plasma-desktop (libsForQt515.plasma-desktop ,plasma5Packages.plasma-desktop)
+- lxqt.lxqt-config
+- pa_applet
+- xfce.xfce4settings (xfce.xfce4-settings)
+- xorg.xf86inputevdev
+- xorg.xf86inputjoystick
+- xorg.xf86inputlibinput
+- xorg.xf86inputmouse
+- xorg.xf86inputsynaptics
