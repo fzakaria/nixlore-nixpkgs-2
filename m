@@ -1,27 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.aiohue: 2.6.1 -> 2.6.2
-Date: Wed, 15 Sep 2021 08:35:06 +0000
-Message-ID: <137949.c919815530@nixpkgs.nixlore.dev>
-In-Reply-To: <137949@nixpkgs.nixlore.dev>
-References: <137949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-firestore: 2.3.1 -> 2.3.2
+Date: Wed, 15 Sep 2021 08:35:19 +0000
+Message-ID: <137975.merged.1631694919@nixpkgs.nixlore.dev>
+In-Reply-To: <137975@nixpkgs.nixlore.dev>
+References: <137975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137949#issuecomment-919815530
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137975
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137949` at 04414cfe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant <https://gist.github.com/af247b105410c8af6bc8af2d92b7b6c8>
-
-  2 packages built successfully:
-
-- python38Packages.aiohue
-- python39Packages.aiohue
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Merged into master as 8c27300ab5e54f37f949f1e952f07f13d912bc26.
