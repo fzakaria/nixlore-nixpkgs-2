@@ -1,29 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmark-gfm: 0.29.0.gfm.0 -> 0.29.0.gfm.1
-Date: Wed, 15 Sep 2021 09:04:38 +0000
-Message-ID: <137978.c919837043@nixpkgs.nixlore.dev>
-In-Reply-To: <137978@nixpkgs.nixlore.dev>
-References: <137978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: 1.0.4673 -> 1.0.4836
+Date: Wed, 15 Sep 2021 09:17:15 +0000
+Message-ID: <137946.c919847041@nixpkgs.nixlore.dev>
+In-Reply-To: <137946@nixpkgs.nixlore.dev>
+References: <137946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137978#issuecomment-919837043
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137946#issuecomment-919847041
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137978` at 898bc910 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 137946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package built:
 
-- cmark-gfm
-- mindforger
-
---------
-
-Result of `nixpkgs-review pr 137978` at 898bc910 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- cmark-gfm
-- mindforger
+- vscode-extensions.ms-vsliveshare.vsliveshare
