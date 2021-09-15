@@ -1,36 +1,29 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo: 1.9.7p2 -> 1.9.8
-Date: Wed, 15 Sep 2021 12:52:13 +0000
-Message-ID: <138007.patch.e0618e34fd3f@nixpkgs.nixlore.dev>
-In-Reply-To: <138007@nixpkgs.nixlore.dev>
-References: <138007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] OpenStack: init several clients
+Date: Wed, 15 Sep 2021 12:52:51 +0000
+Message-ID: <137838.rc709155183@nixpkgs.nixlore.dev>
+In-Reply-To: <137838.patch.c3c981d590f2@nixpkgs.nixlore.dev>
+References: <137838@nixpkgs.nixlore.dev> <137838.patch.c3c981d590f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138007/commits/e0618e34fd3f390a3613f26fe99dc71da75ef991
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137838#discussion_r709155183
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-heatclient/default.nix b/pkgs/development/python-modules/python-heatclient/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  checkInputs = [
+> +    stestr
+> +    testscenarios
+> +    requests-mock
+> +  ];
+> +
+> +  checkPhase = ''
+> +    stestr run -e <(echo "\
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index e5207ea9d7b1..0198e9ab84a5 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sudo";
--  version = "1.9.7p2";
-+  version = "1.9.8";
- 
-   src = fetchurl {
-     url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
--    sha256 = "sha256-KLXucl2/iaeFL0LzCcqHfSgQqVMbTuz+WfOoS2tK/Kg=";
-+    sha256 = "sha256-8XNd6ZmATqGvBo+6aoLLZnTqZMeJgTspJm/TsWyylOY=";
-   };
- 
-   prePatch = ''
+```suggestion
+    stestr run -e <(echo "
+```
