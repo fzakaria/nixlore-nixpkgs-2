@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim 0.5.0 fails to build
-Date: Wed, 15 Sep 2021 21:13:52 +0000
-Message-ID: <137829.c920382861@nixpkgs.nixlore.dev>
-In-Reply-To: <137829@nixpkgs.nixlore.dev>
-References: <137829@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.beautifulsoup4 fails to build on Darwin
+Date: Wed, 15 Sep 2021 21:18:24 +0000
+Message-ID: <137678.c920389028@nixpkgs.nixlore.dev>
+In-Reply-To: <137678@nixpkgs.nixlore.dev>
+References: <137678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137829#issuecomment-920382861
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137678#issuecomment-920389028
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error message looks like it is trying to wrap a wrapped neovim, what is your config?
+Oh, I also found #137870 that might fix the issue in lxml.
