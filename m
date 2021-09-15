@@ -1,99 +1,98 @@
 From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mapserver: init at 7.6.4
-Date: Wed, 15 Sep 2021 04:47:43 +0000
-Message-ID: <137964.patch.65cec7a97ee2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mapcache: init at 1.10.0
+Date: Wed, 15 Sep 2021 04:47:44 +0000
+Message-ID: <137964.patch.937852df5226@nixpkgs.nixlore.dev>
 In-Reply-To: <137964@nixpkgs.nixlore.dev>
 References: <137964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137964/commits/65cec7a97ee26db10c0e302b937a2d47ed827091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137964/commits/937852df5226e3f2ebd7d0455be277fcbf8b87dd
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mapserver/default.nix | 60 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/servers/mapserver/default.nix
+ pkgs/servers/mapcache/default.nix | 59 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/servers/mapcache/default.nix
 
-diff --git a/pkgs/servers/mapserver/default.nix b/pkgs/servers/mapserver/default.nix
+diff --git a/pkgs/servers/mapcache/default.nix b/pkgs/servers/mapcache/default.nix
 new file mode 100644
-index 000000000000..4735264f0a97
+index 000000000000..ff502d203285
 --- /dev/null
-+++ b/pkgs/servers/mapserver/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/servers/mapcache/default.nix
+@@ -0,0 +1,59 @@
 +{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
-+, cairo, curl, fcgi, freetype, fribidi, gdal, geos, giflib, harfbuzz
-+, libjpeg, libpng, librsvg, libxml2, postgresql, proj, protobufc, zlib
-+, withPython ? true, swig, python
++, apacheHttpd, apr, aprutil, curl, db, fcgi, gdal, geos
++, libgeotiff, libjpeg, libpng, libtiff, pcre, pixman, proj, sqlite, zlib
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "mapserver";
-+  version = "7.6.4";
++  pname = "mapcache";
++  version = "1.10.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "MapServer";
-+    repo = "MapServer";
++    repo = pname;
 +    rev = "rel-${lib.replaceStrings [ "." ] [ "-" ] version}";
-+    sha256 = "sha256-NMo/7CtWYIP1oPKki09oDWLCbj2vPk3xCU4rkHq8YKY=";
++    sha256 = "sha256-HrvcJAf0a6tu8AKKuW5TaCtqPMgzH21fGMBxIfUzdgY=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +    pkg-config
-+  ] ++ lib.optional withPython swig;
++  ];
 +
 +  buildInputs = [
-+    cairo
++    apacheHttpd
++    apr
++    aprutil
 +    curl
++    db
 +    fcgi
-+    freetype
-+    fribidi
 +    gdal
 +    geos
-+    giflib
-+    harfbuzz
++    libgeotiff
 +    libjpeg
 +    libpng
-+    librsvg
-+    libxml2
-+    postgresql
++    libtiff
++    pcre
++    pixman
 +    proj
-+    protobufc
++    sqlite
 +    zlib
-+  ] ++ lib.optional withPython python;
++  ];
 +
 +  cmakeFlags = [
-+    "-DWITH_KML=ON"
-+    "-DWITH_SOS=ON"
-+    "-DWITH_RSVG=ON"
-+    "-DWITH_CURL=ON"
-+    "-DWITH_CLIENT_WMS=ON"
-+    "-DWITH_CLIENT_WFS=ON"
-+  ] ++ lib.optional withPython "-DWITH_PYTHON=ON";
++    "-DWITH_BERKELEY_DB=ON"
++    "-DWITH_MEMCACHE=ON"
++    "-DWITH_TIFF=ON"
++    "-DWITH_GEOTIFF=ON"
++    "-DWITH_PCRE=ON"
++    "-DAPACHE_MODULE_DIR=${placeholder "out"}/modules"
++  ];
 +
 +  meta = with lib; {
-+    description = "Platform for publishing spatial data and interactive mapping applications to the web";
-+    homepage = "https://mapserver.org/";
-+    changelog = "https://mapserver.org/development/changelog/";
++    description = "A server that implements tile caching to speed up access to WMS layers";
++    homepage = "https://mapserver.org/mapcache/";
++    changelog = "https://www.mapserver.org/development/changelog/mapcache/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ sikmir ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 424046b942b7..09acc9f0a49e 100644
+index 09acc9f0a49e..ebfb591a48a1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -6630,6 +6630,8 @@ with pkgs;
  
    makebootfat = callPackage ../tools/misc/makebootfat { };
  
-+  mapserver = callPackage ../servers/mapserver { };
++  mapcache = callPackage ../servers/mapcache { };
 +
+   mapserver = callPackage ../servers/mapserver { };
+ 
    martin = callPackage ../servers/martin {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
