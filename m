@@ -1,27 +1,74 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
-Date: Wed, 15 Sep 2021 05:28:33 +0000
-Message-ID: <137601.rc708849362@nixpkgs.nixlore.dev>
-In-Reply-To: <137601.patch.4687d7523bd0@nixpkgs.nixlore.dev>
-References: <137601@nixpkgs.nixlore.dev> <137601.patch.4687d7523bd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.breathe: 4.30.0 -> 4.31.0
+Date: Wed, 15 Sep 2021 05:49:42 +0000
+Message-ID: <137963.c919719785@nixpkgs.nixlore.dev>
+In-Reply-To: <137963@nixpkgs.nixlore.dev>
+References: <137963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r708849362
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137963#issuecomment-919719785
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/nix-nss-open-files.patch b/pkgs/development/libraries/glibc/nix-nss-open-files.patch
-> @@ -0,0 +1,36 @@
-> [...]
-> +index 1db9e46127..6cef6b2f4e 100644
-> +--- a/nss/nss_files/files-XXX.c
-> ++++ b/nss/nss_files/files-XXX.c
-> +@@ -40,6 +40,7 @@
-> + #define ENTNAME_r	CONCAT(ENTNAME,_r)
-> + 
-> + #define DATAFILE	"/etc/" DATABASE
-> ++#define NIX_DATAFILE "NIX_etc_" DATABASE
+Result of `nixpkgs-review pr 137963` at 2b6eb566 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am not so sure if it is a good idea to do this for all entries yet. Maybe we should start with `/etc/protocols` and `/etc/services` and than expand on demand. So I would propose to define `NIX_DATAFILE` in those files in uppercase `NIX_ETC_PROTOCOLS` and than do an `ifdef NIX_DATAFILE` in `internal_setent`.
+  2 packages built successfully:
+
+- python38Packages.breathe
+- python39Packages.breathe
+
+  2 suggestions:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/breathe/default.nix:20:0:
+```
+   |
+20 |     description = "Sphinx Doxygen renderer";
+   | ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/breathe/default.nix:17:3:
+```
+   |
+17 |   meta = {
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 137963` at 2b6eb566 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.breathe
+- python39Packages.breathe
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/breathe/default.nix:17:3:
+```
+   |
+17 |   meta = {
+   |   ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/breathe/default.nix:20:0:
+```
+   |
+20 |     description = "Sphinx Doxygen renderer";
+   | ^
+```
