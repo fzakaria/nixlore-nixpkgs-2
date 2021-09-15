@@ -1,78 +1,103 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/29] emacsPackages.emacspeak: use fetchFromGitHub
-Date: Wed, 15 Sep 2021 02:02:34 +0000
-Message-ID: <137944.patch.6288eddbfc10@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/29] emacsPackages.evil-markdown: 2020-06-01 -> 0.0.0+unstable=2021-07-21
+Date: Wed, 15 Sep 2021 02:02:35 +0000
+Message-ID: <137944.patch.b7d5013e7fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <137944@nixpkgs.nixlore.dev>
 References: <137944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/6288eddbfc10d9519f6727e53959f0a1fe2d80a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/b7d5013e7fc463ff350a50a1263e98b5c35338fd
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/emacspeak/default.nix      | 37 ++++++++++++++-----
- 1 file changed, 27 insertions(+), 10 deletions(-)
+ .../elisp-packages/evil-markdown/default.nix  | 51 ++++++++-----------
+ .../emacs/elisp-packages/manual-packages.nix  |  2 +
+ 2 files changed, 22 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/emacspeak/default.nix b/pkgs/applications/editors/emacs/elisp-packages/emacspeak/default.nix
-index 577f5136326c..84d724c3518b 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/emacspeak/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/emacspeak/default.nix
-@@ -1,16 +1,33 @@
--{ stdenv, fetchurl, makeWrapper, emacs, tcl, tclx, espeak-ng, lib }:
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix b/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix
+index 74fc1a179219..22f8ae64d9c0 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix
+@@ -1,46 +1,35 @@
+-{ stdenv, fetchFromGitHub, emacs, emacsPackages, lib }:
 +{ lib
-+, stdenv
++, trivialBuild
 +, fetchFromGitHub
-+, makeWrapper
 +, emacs
-+, tcl
-+, tclx
-+, espeak-ng
++, emacsPackages
 +}:
  
- stdenv.mkDerivation rec {
-   pname = "emacspeak";
-   version = "54.0";
+-let
+-  runtimeDeps = with emacsPackages; [
+-    evil
+-    markdown-mode
+-  ];
+-in
+-stdenv.mkDerivation {
++trivialBuild rec {
+   pname = "evil-markdown";
+-  version = "2020-06-01";
++  version = "0.0.0+unstable=2021-07-21";
  
--  src = fetchurl {
--    url = "https://github.com/tvraman/emacspeak/releases/download/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-wsIqiW4UtgdAhqPqgCKgF37+hAtmAelAEnme1W9PKes=";
-+  src = fetchFromGitHub {
-+    owner = "tvraman";
-+    repo = pname;
-+    rev = version;
-+    hash= "sha256-aOZ8PmkASJKETPhXhE9WQXyJS7SPe+d97fK/piqqzqc=";
+   src = fetchFromGitHub {
+     owner = "Somelauw";
+     repo = "evil-markdown";
+-    rev = "064fe9b4767470472356d20bdd08e2f30ebbc9ac";
+-    sha256 = "sha256-Kt2wxG1XCFowavVWtj0urM/yURKegonpZcxTy/+CrJY=";
++    rev = "8e6cc68af83914b2fa9fd3a3b8472573dbcef477";
++    hash = "sha256-HBBuZ1VWIn6kwK5CtGIvHM1+9eiNiKPH0GUsyvpUVN8=";
    };
  
--  nativeBuildInputs = [ makeWrapper emacs ];
--  buildInputs = [ tcl tclx espeak-ng ];
-+  nativeBuildInputs = [
-+    emacs
-+    makeWrapper
-+  ];
-+  buildInputs = [
-+    espeak-ng
-+    tcl
-+    tclx
-+  ];
+   buildInputs = [
+     emacs
+-  ] ++ runtimeDeps;
+-
+-  propagatedUserEnvPkgs = runtimeDeps;
++  ] ++ propagatedUserEnvPkgs;
  
-   preConfigure = ''
-     make config
-@@ -32,11 +49,11 @@ stdenv.mkDerivation rec {
-         --add-flags '-l "${placeholder "out"}/share/emacs/site-lisp/emacspeak/lisp/emacspeak-setup.elc"'
-   '';
+-  buildPhase = ''
+-    runHook preBuild
+-    emacs -L . --batch -f batch-byte-compile *.el
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -d $out/share/emacs/site-lisp
+-    install *.el *.elc $out/share/emacs/site-lisp
+-    runHook postInstall
+-  '';
++  propagatedUserEnvPkgs = with emacsPackages; [
++    evil
++    markdown-mode
++  ];
  
 -  meta = {
+-    description = "Vim-like keybindings for markdown-mode";
 +  meta = with lib; {
-     homepage = "https://github.com/tvraman/emacspeak/";
-     description = "Emacs extension that provides spoken output";
--    license = lib.licenses.gpl2;
--    maintainers = [ ];
--    platforms = lib.platforms.linux;
-+    license = licenses.gpl2Plus;
-+    maintainers = [ maintainers.AndersonTorres ];
-+    platforms = platforms.linux;
+     homepage = "https://github.com/Somelauw/evil-markdown";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ leungbk ];
+-    platforms = emacs.meta.platforms;
++    description = "Integrates Emacs evil and markdown";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ leungbk ];
++    inherit (emacs.meta) platforms;
    };
  }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index d792793d3643..d302b8b088a9 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -262,6 +262,8 @@
+ 
+   ebuild-mode = callPackage ./ebuild-mode { };
+ 
++  evil-markdown = callPackage ./evil-markdown { };
++
+   emacspeak = callPackage ./emacspeak { };
+ 
+   ess-R-object-popup = callPackage ./ess-R-object-popup { };
