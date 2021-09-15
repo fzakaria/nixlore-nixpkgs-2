@@ -1,21 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libogg: 1.3.4 -> 1.3.5
-Date: Wed, 15 Sep 2021 09:00:49 +0000
-Message-ID: <137973.c919834005@nixpkgs.nixlore.dev>
-In-Reply-To: <137973@nixpkgs.nixlore.dev>
-References: <137973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightburn: 1.0.01 -> 1.0.02
+Date: Wed, 15 Sep 2021 09:01:30 +0000
+Message-ID: <137845.r754854791@nixpkgs.nixlore.dev>
+In-Reply-To: <137845@nixpkgs.nixlore.dev>
+References: <137845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137973#issuecomment-919834005
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137845#pullrequestreview-754854791
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good, so long as thats not so many rebuilds that this should be staging.
+Approved.
 
-Rebased against master. Applied suggestions by @SuperSandro2000 .
+Runs.
 
-What is the rule of thumb for `staging` vs `master` decision? Something like 5k+?
+https://user-images.githubusercontent.com/20080233/133404431-cd5197c3-12ae-4886-a197-03fb7ad8e3c1.png
 
-From red color of `10.rebuild-linux: 501+` label I assumed 500 is big enough. But `10.rebuild-linux: 2501-5000` does not look as scary and now I'm confused :)
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
