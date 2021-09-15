@@ -1,34 +1,46 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.faustinoaq.lex-flex-yacc-bison: init at 0.0.3
-Date: Wed, 15 Sep 2021 08:21:42 +0000
-Message-ID: <137977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.faustinoaq.lex-flex-yacc-bison: init at 0.0.3
+Date: Wed, 15 Sep 2021 08:21:43 +0000
+Message-ID: <137977.patch.3baa393ae34b@nixpkgs.nixlore.dev>
+In-Reply-To: <137977@nixpkgs.nixlore.dev>
+References: <137977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137977/commits/3baa393ae34b0073e90be1ad825f4ff86440c68b
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137977
-base-commit: fe034d33be5ccf3efc850a6021a1ab41cf5831d1
+ pkgs/misc/vscode-extensions/default.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index c65307e50644..f2c2b9e29f53 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -564,6 +564,23 @@ let
+         };
+       };
+ 
++      faustinoaq.lex-flex-yacc-bison = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "lex-flex-yacc-bison";
++          publisher = "faustinoaq";
++          version = "0.0.3";
++          sha256 = "6254f52157dc796eae7bf135ac88c1c9cc19d884625331a1e634f9768722cc3d";
++        };
++        meta = with lib; {
++          changelog = "https://marketplace.visualstudio.com/items/faustinoaq.lex-flex-yacc-bison/changelog";
++          description = "Language support for Lex, Flex, Yacc and Bison.";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=faustinoaq.lex-flex-yacc-bison";
++          homepage = "https://github.com/faustinoaq/vscode-lex-flex-yacc-bison";
++          license = licenses.mit;
++          maintainers = with maintainers; [ angustrau ];
++        };
++      };
++
+       file-icons.file-icons = buildVscodeMarketplaceExtension {
+         meta = with lib; {
+           changelog = "https://marketplace.visualstudio.com/items/file-icons.file-icons/changelog";
