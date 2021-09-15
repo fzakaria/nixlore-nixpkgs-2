@@ -1,73 +1,55 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/29] emacsPackages.rect-mark: use trivialBuild
-Date: Wed, 15 Sep 2021 02:02:31 +0000
-Message-ID: <137944.patch.a4d539be9fdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/29] emacsPackages.sunrise-commander: use trivialBuild
+Date: Wed, 15 Sep 2021 02:02:32 +0000
+Message-ID: <137944.patch.5fa31a496280@nixpkgs.nixlore.dev>
 In-Reply-To: <137944@nixpkgs.nixlore.dev>
 References: <137944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/a4d539be9fdfe780bfa8cebb878f4acdab8f58d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/5fa31a496280cc1fde10fa3aad7ff34d79cd5e5e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/rect-mark/default.nix      | 39 +++++++------------
- 1 file changed, 15 insertions(+), 24 deletions(-)
+ .../sunrise-commander/default.nix               | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/rect-mark/default.nix b/pkgs/applications/editors/emacs/elisp-packages/rect-mark/default.nix
-index 2214b1448d30..aef7fbf8c9a0 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/rect-mark/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/rect-mark/default.nix
-@@ -1,35 +1,26 @@
--{ lib, stdenv, fetchurl, emacs }:
-+{ lib
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix b/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix
+index 095d79bdf62b..09889593fe69 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix
+@@ -1,10 +1,10 @@
+ { lib
+-, stdenv
 +, trivialBuild
-+, fetchFromGitHub
-+, emacs
-+ }:
+ , fetchFromGitHub
+ , emacs
+ }:
  
--stdenv.mkDerivation {
+-stdenv.mkDerivation rec {
 +trivialBuild rec {
-   pname = "rect-mark";
-   version = "1.4";
+   pname = "sunrise-commander";
+   version = "0.0.0+unstable=2021-07-22";
  
--  src = fetchurl {
--    url = "http://emacswiki.org/emacs/download/rect-mark.el";
--    sha256 = "0pyyg53z9irh5jdfvh2qp4pm8qrml9r7lh42wfmdw6c7f56qryh8";
-+  src = fetchFromGitHub {
-+    owner = "emacsmirror";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-/8T1VTYkKUxlNWXuuS54S5jpl4UxJBbgSuWc17a/VyM=";
-   };
- 
--  dontUnpack = true;
--
-   buildInputs = [ emacs ];
+@@ -19,19 +19,6 @@ stdenv.mkDerivation rec {
+     emacs
+   ];
  
 -  buildPhase = ''
--    cp $src rect-mark.el
--    emacs --batch -f batch-byte-compile rect-mark.el
+-    runHook preBuild
+-    emacs -q --no-splash --directory=. --batch --file=batch-byte-compile *.el
+-    runHook postBuild
 -  '';
 -
 -  installPhase = ''
 -    runHook preInstall
--    install -d $out/share/emacs/site-lisp
--    install rect-mark.el* $out/share/emacs/site-lisp
+-    mkdir -p $out/share/emacs/site-lisp
+-    install *.el* $out/share/emacs/site-lisp
 -    runHook postInstall
 -  '';
 -
--  meta = {
--    description = "Mark a rectangle of text with highlighting";
-+  meta = with lib; {
-     homepage = "http://emacswiki.org/emacs/RectangleMark";
--    license = lib.licenses.gpl2Plus;
--
--    platforms = lib.platforms.all;
-+    description = "Mark a rectangle of text with highlighting";
-+    license = licenses.gpl2Plus;
-+    inherit (emacs.meta) platforms;
-   };
- }
+   meta = with lib; {
+     homepage = "https://github.com/sunrise-commander/sunrise-commander/";
+     description = "Orthodox (two-pane) file manager for Emacs";
