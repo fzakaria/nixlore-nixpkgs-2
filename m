@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniserve: 0.15.0 -> 0.17.0
-Date: Wed, 15 Sep 2021 20:08:40 +0000
-Message-ID: <136338.merged.1631736520@nixpkgs.nixlore.dev>
-In-Reply-To: <136338@nixpkgs.nixlore.dev>
-References: <136338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.57.1 -> 0.59.1
+Date: Wed, 15 Sep 2021 20:10:47 +0000
+Message-ID: <136172.c920341780@nixpkgs.nixlore.dev>
+In-Reply-To: <136172@nixpkgs.nixlore.dev>
+References: <136172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136338
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136172#issuecomment-920341780
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca831be54c1588b44d3452f79a4cfa540a341856.
+Thanks for this, I steal these meson PRs for `nixpkgs-wayland` since wlroots/sway/wayfire want newest meson often.
