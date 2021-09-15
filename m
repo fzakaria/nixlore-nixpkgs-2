@@ -1,34 +1,50 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/documentation: use full option names
-Date: Wed, 15 Sep 2021 20:43:51 +0000
-Message-ID: <138056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/documentation: use full option names
+Date: Wed, 15 Sep 2021 20:43:52 +0000
+Message-ID: <138056.patch.4f78c74b5711@nixpkgs.nixlore.dev>
+In-Reply-To: <138056@nixpkgs.nixlore.dev>
+References: <138056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138056/commits/4f78c74b57117e5636de37a1300884392f38fc25
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138056
-base-commit: e832f895180fe7eb82bf8de58d3feb8e259080d2
+ nixos/modules/misc/documentation.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+index f22ea5f9aeb8..1d23b9b72442 100644
+--- a/nixos/modules/misc/documentation.nix
++++ b/nixos/modules/misc/documentation.nix
+@@ -163,11 +163,11 @@ in
+         description = ''
+           Whether to install documentation targeted at developers.
+           <itemizedlist>
+-          <listitem><para>This includes man pages targeted at developers if <option>man.enable</option> is
++          <listitem><para>This includes man pages targeted at developers if <option>documentation.man.enable</option> is
+                     set (this also includes "devman" outputs).</para></listitem>
+-          <listitem><para>This includes info pages targeted at developers if <option>info.enable</option>
++          <listitem><para>This includes info pages targeted at developers if <option>documentation.info.enable</option>
+                     is set (this also includes "devinfo" outputs).</para></listitem>
+-          <listitem><para>This includes other pages targeted at developers if <option>doc.enable</option>
++          <listitem><para>This includes other pages targeted at developers if <option>documentation.doc.enable</option>
+                     is set (this also includes "devdoc" outputs).</para></listitem>
+           </itemizedlist>
+         '';
+@@ -181,10 +181,10 @@ in
+           <itemizedlist>
+           <listitem><para>This includes man pages like
+                     <citerefentry><refentrytitle>configuration.nix</refentrytitle>
+-                    <manvolnum>5</manvolnum></citerefentry> if <option>man.enable</option> is
++                    <manvolnum>5</manvolnum></citerefentry> if <option>documentation.man.enable</option> is
+                     set.</para></listitem>
+           <listitem><para>This includes the HTML manual and the <command>nixos-help</command> command if
+-                    <option>doc.enable</option> is set.</para></listitem>
++                    <option>documentation.doc.enable</option> is set.</para></listitem>
+           </itemizedlist>
+         '';
+       };
