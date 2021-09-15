@@ -1,15 +1,15 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.beautifulsoup4 fails to build on Darwin
-Date: Wed, 15 Sep 2021 21:18:24 +0000
-Message-ID: <137678.c920389028@nixpkgs.nixlore.dev>
-In-Reply-To: <137678@nixpkgs.nixlore.dev>
-References: <137678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.40.5 -> 1.41.0
+Date: Wed, 15 Sep 2021 21:23:27 +0000
+Message-ID: <137994.merged.1631741007@nixpkgs.nixlore.dev>
+In-Reply-To: <137994@nixpkgs.nixlore.dev>
+References: <137994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137678#issuecomment-920389028
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137994
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I also found #137870 that might fix the issue in lxml.
+Merged into master as 12fff8a567a5f7720c120fd786cafebd0927ca0f.
