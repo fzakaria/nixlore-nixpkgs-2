@@ -1,38 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland-protocols: 1.22 -> 1.23
-Date: Wed, 15 Sep 2021 22:41:03 +0000
-Message-ID: <138071.patch.ee936a60aebf@nixpkgs.nixlore.dev>
-In-Reply-To: <138071@nixpkgs.nixlore.dev>
-References: <138071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: 6.7 -> 6.8
+Date: Wed, 15 Sep 2021 22:42:47 +0000
+Message-ID: <138063.c920437617@nixpkgs.nixlore.dev>
+In-Reply-To: <138063@nixpkgs.nixlore.dev>
+References: <138063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138071/commits/ee936a60aebf763081ec16e7837e7b56f069f7ba
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138063#issuecomment-920437617
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wayland/protocols.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index eedd7e1103d6..71131516f942 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wayland-protocols";
--  version = "1.22";
-+  version = "1.23";
- 
-   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
- 
-   src = fetchurl {
-     url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "19x5sp6mam71mf6vxh40rf9ycx6885hnsv1351qa95a9a81wzrwn";
-+    sha256 = "0xizccackgwszjhlq7jjiv2z2gwppljx0w32ga91bxlnby8z22kc";
-   };
- 
-   postPatch = lib.optionalString doCheck ''
+`texinfo-interactive-6.8` also fails own test: `FAIL: test_scripts/layout_formatting_fr_icons.sh`: https://lists.gnu.org/r/bug-texinfo/2021-02/msg00053.html.
