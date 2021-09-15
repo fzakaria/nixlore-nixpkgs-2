@@ -1,15 +1,15 @@
-From: "tollb" <tollb@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: 3.16.1 -> 3.17.0
-Date: Sun, 15 Aug 2021 23:40:35 +0000
-Message-ID: <128031.c899128433@nixpkgs.nixlore.dev>
-In-Reply-To: <128031@nixpkgs.nixlore.dev>
-References: <128031@nixpkgs.nixlore.dev>
+Subject: Re: Dota 2 no longer works on NixOS after nemestice update
+Date: Wed, 15 Sep 2021 01:20:20 +0000
+Message-ID: <128021.c919623486@nixpkgs.nixlore.dev>
+In-Reply-To: <128021@nixpkgs.nixlore.dev>
+References: <128021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128031#issuecomment-899128433
-X-GitHub-Login: tollb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128021#issuecomment-919623486
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to address a conflict introduced after PR was filed. NOTE: OfBorg test on darwin seems to have stalled.
+Can the issue be closed now?
