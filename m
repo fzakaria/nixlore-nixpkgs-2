@@ -1,69 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] python3Packages.async-upnp-client: 0.21.0 -> 0.21.3
-Date: Wed, 15 Sep 2021 16:12:22 +0000
-Message-ID: <138025.patch.f702a64062ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] python3Packages.stdlib-list: init at 0.8.0
+Date: Wed, 15 Sep 2021 16:12:23 +0000
+Message-ID: <138025.patch.b63e4fc84b0a@nixpkgs.nixlore.dev>
 In-Reply-To: <138025@nixpkgs.nixlore.dev>
 References: <138025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138025/commits/f702a64062abfa6fe2d5aeb8eb30eb88025be1cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138025/commits/b63e4fc84b0aa9fb29887530a1ea11f8ba13aeda
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../async-upnp-client/default.nix             | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ .../python-modules/stdlib-list/default.nix    | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stdlib-list/default.nix
 
-diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
-index 7f235485b757..f9256b11ae78 100644
---- a/pkgs/development/python-modules/async-upnp-client/default.nix
-+++ b/pkgs/development/python-modules/async-upnp-client/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/stdlib-list/default.nix b/pkgs/development/python-modules/stdlib-list/default.nix
+new file mode 100644
+index 000000000000..d654d2588066
+--- /dev/null
++++ b/pkgs/development/python-modules/stdlib-list/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, isPy27
++, fetchPypi
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "stdlib-list";
++  version = "0.8.0";
++  format = "setuptools";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "17vdn4q0sdlndc2fr9svapxx6366hnrhkn0fswp1xmr0jxqh7rd1";
++  };
++
++  pythonImportsCheck = [
++    "stdlib_list"
++  ];
++
++  # tests see mismatches to our standard library
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A list of Python Standard Libraries";
++    homepage = "https://github.com/jackmaney/python-stdlib-list";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 52a14a3365c2..73d246b3b88e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8592,6 +8592,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "async-upnp-client";
--  version = "0.21.0";
-+  version = "0.21.3";
-   disabled = pythonOlder "3.6";
+   stdiomask = callPackage ../development/python-modules/stdiomask { };
  
-   src = fetchFromGitHub {
-     owner = "StevenLooman";
-     repo = "async_upnp_client";
-     rev = version;
--    sha256 = "sha256-GKvljxm2N4pC8Mh+UOW170VPB3va9X9BuQXp6OJ/SSQ=";
-+    sha256 = "sha256-85MdzvNac199pZObhfGv33ycgzt4nr9eHYvSjMW6kq8=";
-   };
++  stdlib-list = callPackage ../development/python-modules/stdlib-list { };
++
+   stem = callPackage ../development/python-modules/stem { };
  
-   propagatedBuildInputs = [
-@@ -39,20 +39,22 @@ buildPythonPackage rec {
- 
-   disabledTests = [
-     # socket.gaierror: [Errno -2] Name or service not known
--    "test_get_local_ip"
-     "test_async_get_local_ip"
-+    "test_get_local_ip"
-     # OSError: [Errno 101] Network is unreachable
--    "test_subscribe_fail"
--    "test_subscribe_auto_resubscribe"
--    "test_subscribe_manual_resubscribe"
-     "test_auto_resubscribe_fail"
-+    "test_init"
-     "test_on_notify_dlna_event"
-     "test_on_notify_upnp_event"
--    "test_unsubscribe"
-+    "test_server_init"
-+    "test_server_start"
-+    "test_start_server"
-     "test_subscribe"
-+    "test_subscribe_auto_resubscribe"
-+    "test_subscribe_fail"
-+    "test_subscribe_manual_resubscribe"
-     "test_subscribe_renew"
--    "test_start_server"
--    "test_init"
-+    "test_unsubscribe"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "test_deferred_callback_url"
-   ];
+   stestr = callPackage ../development/python-modules/stestr { };
