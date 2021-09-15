@@ -1,42 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraformer: 0.8.15 -> 0.8.16
-Date: Wed, 15 Sep 2021 01:09:23 +0000
-Message-ID: <137935.patch.f4383bcab4ee@nixpkgs.nixlore.dev>
-In-Reply-To: <137935@nixpkgs.nixlore.dev>
-References: <137935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccache: disable flaky test
+Date: Wed, 15 Sep 2021 01:09:31 +0000
+Message-ID: <137936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137935/commits/f4383bcab4eef33cfbde4b2ac8aeedfb59d6d087
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137936
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/terraformer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+test.trim_dir has transient failures, currently assumed to be filesystem-specific as it fails on Linux systems using ZFS and on macOS (HFS+).
 
-diff --git a/pkgs/development/tools/misc/terraformer/default.nix b/pkgs/development/tools/misc/terraformer/default.nix
-index ac20ca26f808..a6dd19bf4587 100644
---- a/pkgs/development/tools/misc/terraformer/default.nix
-+++ b/pkgs/development/tools/misc/terraformer/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "terraformer";
--  version = "0.8.15";
-+  version = "0.8.16";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-d8DOUvUj5hdc1kcd0vgMufVIOJqV0eG4sXQIX597L/w=";
-+    sha256 = "sha256-W2Lt24wYYVLaQBtljWrReTZyHj6b9SPHKBdxaMJYUcU=";
-   };
- 
--  vendorSha256 = "sha256-VQ3yZQqpq9KbAkBDnQAfOE+axlT0GhvUpMIjb59PYT0=";
-+  vendorSha256 = "sha256-bJbPshTB5VOyyhY2iMVe1GLedRFbWBL4Q5eKLBsVrTA=";
- 
-   subPackages = [ "." ];
- 
+See discussion in https://github.com/NixOS/nixpkgs/pull/137387#issuecomment-917725240
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137936
+base-commit: 1c60aa79aaba86d6f7ce15edd3acec9ca30c89ef
