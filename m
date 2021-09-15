@@ -1,19 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: disable flaky test
-Date: Wed, 15 Sep 2021 01:51:16 +0000
-Message-ID: <137936.r754592926@nixpkgs.nixlore.dev>
-In-Reply-To: <137936@nixpkgs.nixlore.dev>
-References: <137936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextdns: 1.36.0 -> 1.37.2
+Date: Wed, 15 Sep 2021 01:52:02 +0000
+Message-ID: <137859.c919633955@nixpkgs.nixlore.dev>
+In-Reply-To: <137859@nixpkgs.nixlore.dev>
+References: <137859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137936#pullrequestreview-754592926
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137859#issuecomment-919633955
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 137859` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It's really weird why this would only be failing on ZFS (it seems to be working for me on btrfs), but this LGTM! :heart:
+  1 package built:
 
-Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
+- nextdns
