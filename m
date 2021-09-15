@@ -1,15 +1,18 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 92 on Sway - Menus are invisible and freeze the whole UI
-Date: Wed, 15 Sep 2021 16:41:44 +0000
-Message-ID: <137649.c920185263@nixpkgs.nixlore.dev>
-In-Reply-To: <137649@nixpkgs.nixlore.dev>
-References: <137649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter: add rydesun/tree-sitter-dot and update grammars
+Date: Wed, 15 Sep 2021 16:42:50 +0000
+Message-ID: <137955.c920186078@nixpkgs.nixlore.dev>
+In-Reply-To: <137955@nixpkgs.nixlore.dev>
+References: <137955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137649#issuecomment-920185263
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137955#issuecomment-920186078
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also worth trying: https://github.com/swaywm/sway/pull/6479
+tested with nvim-treesitter, i got two new errors with fennel
+
+  - ERROR: fennel(highlights): ...ed-0.5.0/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid node type at position 78
+  - ERROR: fennel(locals): ...ed-0.5.0/share/nvim/runtime/lua/vim/treesitter/query.lua:161: query: invalid node type at position 23
