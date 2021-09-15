@@ -1,37 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.censys: 2.0.6 -> 2.0.7
-Date: Wed, 15 Sep 2021 20:41:26 +0000
-Message-ID: <138055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.censys: 2.0.6 -> 2.0.7
+Date: Wed, 15 Sep 2021 20:41:27 +0000
+Message-ID: <138055.patch.0f2a56b89a56@nixpkgs.nixlore.dev>
+In-Reply-To: <138055@nixpkgs.nixlore.dev>
+References: <138055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138055/commits/0f2a56b89a56f28fe7db3a75be2232d1b3c3dcda
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.0.7
-
-Change log: https://github.com/censys/censys-python/releases/tag/v2.0.7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138055
-base-commit: e832f895180fe7eb82bf8de58d3feb8e259080d2
+ pkgs/development/python-modules/censys/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
+index 06e619676a67..09dc32c6b698 100644
+--- a/pkgs/development/python-modules/censys/default.nix
++++ b/pkgs/development/python-modules/censys/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "censys";
+-  version = "2.0.6";
++  version = "2.0.7";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.6";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "censys";
+     repo = "censys-python";
+     rev = "v${version}";
+-    sha256 = "sha256-Lbd2Pm79n0cFoGHC2rucxgZijzcVYVJJsq1yzqB9QLk=";
++    sha256 = "0s9y9956awl26rnrp5l78rbrjcwliqdijnmm7k6xm4hh7iak4q6z";
+   };
+ 
+   nativeBuildInputs = [
