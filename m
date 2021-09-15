@@ -1,39 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.screenlogicpy: 0.4.2 -> 0.4.3
-Date: Wed, 15 Sep 2021 20:05:11 +0000
-Message-ID: <138047.patch.127ac80e92dd@nixpkgs.nixlore.dev>
-In-Reply-To: <138047@nixpkgs.nixlore.dev>
-References: <138047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma-desktop: add missing dependency xf86inputlibinput for mouse settings
+Date: Wed, 15 Sep 2021 20:05:53 +0000
+Message-ID: <137899.rc709534596@nixpkgs.nixlore.dev>
+In-Reply-To: <137899.rc709344725@nixpkgs.nixlore.dev>
+References: <137899@nixpkgs.nixlore.dev> <137899.rc709344725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138047/commits/127ac80e92ddb47297c8e3c24408e19fc6fd8554
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137899#discussion_r709534596
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/screenlogicpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+> @@ -42,12 +43,10 @@ mkDerivation {
+>    CXXFLAGS = [
+>      "-I${lib.getDev xorgserver}/include/xorg"
+>      "-I${lib.getDev xf86inputsynaptics}/include/xorg"
+> +    "-I${lib.getDev xf86inputevdev}/include/xorg"
+> +    "-I${lib.getDev xf86inputlibinput}/include/xorg"
 
-diff --git a/pkgs/development/python-modules/screenlogicpy/default.nix b/pkgs/development/python-modules/screenlogicpy/default.nix
-index c8e7a81df1f6..1032f6256bb6 100644
---- a/pkgs/development/python-modules/screenlogicpy/default.nix
-+++ b/pkgs/development/python-modules/screenlogicpy/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "screenlogicpy";
--  version = "0.4.2";
-+  version = "0.4.3";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "dieselrabbit";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "158y34d140bh93l143plq53l7n7mcnmqi5mj7hj0j1ljccxpjcnj";
-+    sha256 = "0v0nbwz0w2m7kzvcl0fh2v2rk5ldsq22siyxq6d401pkpzwih25c";
-   };
- 
-   checkInputs = [
+Nice! should this pr or your pr be merged first? i think yours should be merged first
