@@ -1,19 +1,19 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wineWowPackages do not build on darwin x86_64
-Date: Wed, 15 Sep 2021 08:16:12 +0000
-Message-ID: <137734.c919802017@nixpkgs.nixlore.dev>
-In-Reply-To: <137734@nixpkgs.nixlore.dev>
-References: <137734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-remote: 2.1.1 -> 2.1.3
+Date: Wed, 15 Sep 2021 08:17:13 +0000
+Message-ID: <137970.r754807155@nixpkgs.nixlore.dev>
+In-Reply-To: <137970@nixpkgs.nixlore.dev>
+References: <137970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137734#issuecomment-919802017
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137970#pullrequestreview-754807155
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WineWOW needs a multilib compiler, because it compiles both 32 and 64 bit code in a single build. If nix on darwin doesn't provide that, that would be the place to start.
+Approved.
 
-Unfortunately, I don't have a mac and know little about how nix works on it.
+Tested locally on `aarch64-darwin` and `x86_64-darwin`, all good.
 
-Do wine32 and wine64 both work?
+Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
