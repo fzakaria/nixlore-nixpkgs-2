@@ -1,61 +1,66 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/29] emacsPackages.git-undo: use trivialBuild
-Date: Wed, 15 Sep 2021 02:02:24 +0000
-Message-ID: <137944.patch.5e373b5f9d80@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/29] emacsPackages.helm-words: use trivialBuild
+Date: Wed, 15 Sep 2021 02:02:25 +0000
+Message-ID: <137944.patch.8d70784b8bb4@nixpkgs.nixlore.dev>
 In-Reply-To: <137944@nixpkgs.nixlore.dev>
 References: <137944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/5e373b5f9d80df22c2b888296aa5b832f04949b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/8d70784b8bb47b11735eef305d2404b9e9f5e1b7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs/elisp-packages/git-undo/default.nix | 21 ++-----------------
- 1 file changed, 2 insertions(+), 19 deletions(-)
+ .../elisp-packages/helm-words/default.nix     | 35 +++++++++++--------
+ 1 file changed, 20 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix b/pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix
-index b23d36209e61..7c45b11c840d 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix
-@@ -4,7 +4,7 @@
- , emacs
- }:
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/helm-words/default.nix b/pkgs/applications/editors/emacs/elisp-packages/helm-words/default.nix
+index 0678492500d6..1cc7a23e17d1 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/helm-words/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/helm-words/default.nix
+@@ -1,23 +1,28 @@
+-{ lib, stdenv, fetchgit }:
++{ lib
++, trivialBuild
++, fetchFromGitHub
++, dictionary
++, emacs
++, helm
++}:
  
 -stdenv.mkDerivation {
-+trivialBuild {
-   pname = "git-undo";
-   version = "0.0.0+unstable=2019-12-21";
+-  name = "helm-words-20190917";
++trivialBuild rec {
++  pname = "helm-words";
++  version = "0.0.0+unstable=2019-03-12";
  
-@@ -15,28 +15,11 @@ stdenv.mkDerivation {
-     sha256 = "sha256-cVkK9EF6qQyVV3uVqnBEjF8e9nEx/8ixnM8PvxqCyYE=";
+-  src = fetchgit {
+-    url = "https://github.com/pronobis/helm-words.git";
++  src = fetchFromGitHub {
++    owner = "emacsmirror";
++    repo = pname;
+     rev = "e6387ece1940a06695b9d910de3d90252efb8d29";
+-    sha256 = "1ly0mbzlgc26fqvf7rxpmy698g0cf9qldrwrx022ar6r68l1h7xf";
++    hash = "sha256-rh8YKDLZZCUE6JnnRnFyDDyUjK+35+M2dkawR/+qwNM=";
    };
  
--  buildInputs = [
--    emacs
--  ];
--
--  buildPhase = ''
--    runHook preBuild
--    emacs -L . --batch -f batch-byte-compile *.el
--    runHook postBuild
--  '';
--
 -  installPhase = ''
--    runHook preInstall
--    install -d $out/share/emacs/site-lisp
--    install *.el *.elc $out/share/emacs/site-lisp
--    runHook postInstall
+-    mkdir -p $out/share/emacs/site-lisp
+-    cp *.el *.elc $out/share/emacs/site-lisp/
 -  '';
--
-   meta = with lib; {
-     homepage = "https://github.com/jwiegley/git-undo-el";
-     description = "Revert region to most recent Git-historical version";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ leungbk ];
--    platforms = emacs.meta.platforms;
++  packageRequires = [ helm dictionary ];
+ 
+-  meta = {
+-    description = "Emacs major mode for jade and stylus";
+-    homepage = "https://github.com/brianc/helm-words";
+-    license = lib.licenses.gpl3;
+-    platforms = lib.platforms.all;
++  meta = with lib; {
++    homepage = "https://github.com/emacsmirror/helm-words";
++    description = "Helm extension for looking up words in dictionaries and thesauri";
++    license = licenses.gpl3Plus;
 +    inherit (emacs.meta) platforms;
    };
  }
