@@ -1,59 +1,86 @@
-From: "Timothy DeHerrera" <tim.deh@pm.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] create-amis.sh: fix typo
-Date: Wed, 15 Sep 2021 00:36:01 +0000
-Message-ID: <137929.patch.3988440b124f@nixpkgs.nixlore.dev>
-In-Reply-To: <137929@nixpkgs.nixlore.dev>
-References: <137929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.sphinx_rtd_theme: 0.5.2 -> 1.0.0
+Date: Wed, 15 Sep 2021 00:40:04 +0000
+Message-ID: <137864.c919609136@nixpkgs.nixlore.dev>
+In-Reply-To: <137864@nixpkgs.nixlore.dev>
+References: <137864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137929/commits/3988440b124fc0576fda52d9753a640c1304dcd1
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137864#issuecomment-919609136
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/maintainers/scripts/ec2/amazon-image.nix | 4 ++--
- nixos/maintainers/scripts/ec2/create-amis.sh   | 7 ++-----
- 2 files changed, 4 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 137864` at 54efe7cc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index 6942b58f236e..e5aca9fe20f0 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -104,8 +104,8 @@ in {
-        ${pkgs.jq}/bin/jq -n \
-          --arg system_label ${lib.escapeShellArg config.system.nixos.label} \
-          --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
--         --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$bootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
--         --arg boot_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
-+         --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
-+         --arg boot_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$bootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
-          --arg root "$rootDisk" \
-          --arg boot "$bootDisk" \
-         '{}
-diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-index ee5019413a1d..712d9b548ff0 100755
---- a/nixos/maintainers/scripts/ec2/create-amis.sh
-+++ b/nixos/maintainers/scripts/ec2/create-amis.sh
-@@ -69,7 +69,7 @@ image_label="$(read_image_info .label)${zfs_disks:+-ZFS}"
- image_system=$(read_image_info .system)
- image_files=( $(read_image_info "${zfs_disks:+.disks.root}.file") )
- 
--image_logical_bytes=$(read_image_info "${zfs_disks:+.disks.root}.logical_bytes")
-+image_logical_bytes=$(read_image_info "${zfs_disks:+.disks.boot}.logical_bytes")
- 
- if [[ -n "$zfs_disks" ]]; then
-   image_files+=( $(read_image_info .disks.boot.file) )
-@@ -242,10 +242,7 @@ upload_image() {
-         if [[ -n "$zfs_disks" ]]; then
-             local root_snapshot_id=$(read_state "$region.$image_label.root.$image_system" snapshot_id)
- 
--            # currently there is a bug in the ZFS AMI derivation, mismatching logical_bytes
--            # root.logical_bytes should be boot.logical_bytes and vice versa
--            # work around until fixed
--            local root_image_logical_bytes=$(read_image_info ".disks.boot.logical_bytes")
-+            local root_image_logical_bytes=$(read_image_info ".disks.root.logical_bytes")
-             local root_image_logical_gigabytes=$(((root_image_logical_bytes-1)/1024/1024/1024+1)) # Round to the next GB
- 
-             block_device_mappings+=(
+  8 packages built successfully:
+
+- exaile
+- python38Packages.imantics
+- python38Packages.sphinx_rtd_theme
+- python38Packages.vyper
+- python39Packages.imantics
+- python39Packages.sphinx_rtd_theme
+- vyper (python39Packages.vyper)
+- tahoe-lafs
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/sphinx_rtd_theme/default.nix:39:3:
+```
+   |
+39 |   meta = with lib; {
+   |   ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'docutils<0.17' doesn't match anything in file 'setup.py'
+Near pkgs/development/python-modules/sphinx_rtd_theme/default.nix:40:0:
+```
+   |
+40 |     description = "ReadTheDocs.org theme for Sphinx";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 137864` at 54efe7cc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built successfully:
+
+- exaile
+- python38Packages.imantics
+- python38Packages.sphinx_rtd_theme
+- python38Packages.vyper
+- python39Packages.imantics
+- python39Packages.sphinx_rtd_theme
+- vyper (python39Packages.vyper)
+- tahoe-lafs
+
+  2 suggestions:
+
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'docutils<0.17' doesn't match anything in file 'setup.py'
+Near pkgs/development/python-modules/sphinx_rtd_theme/default.nix:40:0:
+```
+   |
+40 |     description = "ReadTheDocs.org theme for Sphinx";
+   | ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/sphinx_rtd_theme/default.nix:39:3:
+```
+   |
+39 |   meta = with lib; {
+   |   ^
+```
