@@ -1,36 +1,29 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma-desktop: add missing dependency xf86inputlibinput for mouse settings
-Date: Wed, 15 Sep 2021 19:49:48 +0000
-Message-ID: <137899.rc709524655@nixpkgs.nixlore.dev>
-In-Reply-To: <137899.rc709344725@nixpkgs.nixlore.dev>
-References: <137899@nixpkgs.nixlore.dev> <137899.rc709344725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trenchbroom, ericw-tools: init
+Date: Wed, 15 Sep 2021 19:51:59 +0000
+Message-ID: <138042.rc709526102@nixpkgs.nixlore.dev>
+In-Reply-To: <138042.patch.24ce53d71db5@nixpkgs.nixlore.dev>
+References: <138042@nixpkgs.nixlore.dev> <138042.patch.24ce53d71db5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137899#discussion_r709524655
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138042#discussion_r709526102
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-> @@ -42,12 +43,10 @@ mkDerivation {
->    CXXFLAGS = [
->      "-I${lib.getDev xorgserver}/include/xorg"
->      "-I${lib.getDev xf86inputsynaptics}/include/xorg"
-> +    "-I${lib.getDev xf86inputevdev}/include/xorg"
-> +    "-I${lib.getDev xf86inputlibinput}/include/xorg"
+> diff --git a/pkgs/applications/misc/trenchbroom/default.nix b/pkgs/applications/misc/trenchbroom/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      comment = meta.description;
+> +      categories = "Development";
+> +      exec = "trenchbroom";
+> +    })
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "http://kristianduske.com/trenchbroom";
 
-plasma-desktop seems to forget including evdev. We need a patch. I also upstream it: https://invent.kde.org/plasma/plasma-desktop/-/merge_requests/563
-
-```diff
---- a/kcms/mouse/backends/x11.cmake
-+++ b/kcms/mouse/backends/x11.cmake
-@@ -15,6 +15,7 @@ set(backend_LIBS
-     KF5::WindowSystem
-     Qt::X11Extras
-     PkgConfig::XORGLIBINPUT
-+    PkgConfig::EVDEV
-     X11::X11
-     X11::Xi
-     X11::Xcursor
+```suggestion
+    homepage = "https://trenchbroom.github.io/";
 ```
