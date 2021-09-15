@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmrig-mo: 6.14.1-mo2 -> 6.15.0-mo1
-Date: Wed, 15 Sep 2021 05:19:04 +0000
-Message-ID: <137966.patch.51e8290b19b3@nixpkgs.nixlore.dev>
-In-Reply-To: <137966@nixpkgs.nixlore.dev>
-References: <137966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
+Date: Wed, 15 Sep 2021 05:26:10 +0000
+Message-ID: <137601.rc708848436@nixpkgs.nixlore.dev>
+In-Reply-To: <137601.patch.4687d7523bd0@nixpkgs.nixlore.dev>
+References: <137601@nixpkgs.nixlore.dev> <137601.patch.4687d7523bd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137966/commits/51e8290b19b376d6432cf7e6c6039d8da0db23d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r708848436
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xmrig/moneroocean.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/glibc/nix-nss-open-files.patch b/pkgs/development/libraries/glibc/nix-nss-open-files.patch
+> @@ -0,0 +1,36 @@
+> [...]
+> +   if (*stream == NULL)
+> +     {
+> +-      *stream = __nss_files_fopen (DATAFILE);
+> +-
+> ++      const char *file = DATAFILE;
+> ++
+> ++      // use the Nix environment vaiable such as `NIX_etc_protocols`
+> ++      char *path = getenv (NIX_DATAFILE);
 
-diff --git a/pkgs/applications/misc/xmrig/moneroocean.nix b/pkgs/applications/misc/xmrig/moneroocean.nix
-index fa9f1644b50e..431aac070f24 100644
---- a/pkgs/applications/misc/xmrig/moneroocean.nix
-+++ b/pkgs/applications/misc/xmrig/moneroocean.nix
-@@ -2,13 +2,13 @@
- 
- xmrig.overrideAttrs (oldAttrs: rec {
-   pname = "xmrig-mo";
--  version = "6.14.1-mo2";
-+  version = "6.15.0-mo1";
- 
-   src = fetchFromGitHub {
-     owner = "MoneroOcean";
-     repo = "xmrig";
-     rev = "v${version}";
--    sha256 = "sha256-bfD/zxUo4ZDLRDpFbD/FCAvBISHvhRaYXwwiYFd10No=";
-+    sha256 = "sha256-2JT315JbjiU8gAwROZL820MYC/v3MPtJVsN+vsf4KDQ=";
-   };
- 
-   meta = with lib; {
+This should be definitely `secure_getenv` Just imagine someone is redirecting `/etc/passwd` in sudo...
