@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 92 on Sway - Menus are invisible and freeze the whole UI
-Date: Wed, 15 Sep 2021 11:08:55 +0000
-Message-ID: <137649.reopened.1631704135@nixpkgs.nixlore.dev>
-In-Reply-To: <137649@nixpkgs.nixlore.dev>
-References: <137649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] OpenStack: init several clients
+Date: Wed, 15 Sep 2021 11:09:30 +0000
+Message-ID: <137838.rc709080724@nixpkgs.nixlore.dev>
+In-Reply-To: <137838.rc708733216@nixpkgs.nixlore.dev>
+References: <137838@nixpkgs.nixlore.dev> <137838.rc708733216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137649
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137838#discussion_r709080724
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    pycodestyle
+> +  ];
+> +
+> +  checkPhase = ''
+> +    runHook preCheck
+> +
+> +    mkdir -p bin
+> +    export PATH="$PWD/bin:$PATH"
+
+Can you add a comment with that information? That would be great!
