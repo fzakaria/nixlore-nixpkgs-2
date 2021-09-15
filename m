@@ -1,103 +1,55 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/29] emacsPackages.evil-markdown: 2020-06-01 -> 0.0.0+unstable=2021-07-21
-Date: Wed, 15 Sep 2021 02:02:35 +0000
-Message-ID: <137944.patch.b7d5013e7fc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/29] emacsPackages.font-lock-plus: 20180101.25 -> 208+unstable=2018-01-01
+Date: Wed, 15 Sep 2021 02:02:36 +0000
+Message-ID: <137944.patch.08dd76ac5d14@nixpkgs.nixlore.dev>
 In-Reply-To: <137944@nixpkgs.nixlore.dev>
 References: <137944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/b7d5013e7fc463ff350a50a1263e98b5c35338fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/08dd76ac5d14cff4fd584f72efcd4a613bbb1f0b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/evil-markdown/default.nix  | 51 ++++++++-----------
- .../emacs/elisp-packages/manual-packages.nix  |  2 +
- 2 files changed, 22 insertions(+), 31 deletions(-)
+ .../elisp-packages/font-lock-plus/default.nix | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix b/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix
-index 74fc1a179219..22f8ae64d9c0 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix
-@@ -1,46 +1,35 @@
--{ stdenv, fetchFromGitHub, emacs, emacsPackages, lib }:
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix b/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix
+index 3cea9ae4ef09..019d241f507b 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix
+@@ -1,17 +1,22 @@
+-{ fetchurl, lib, trivialBuild, writeText }:
 +{ lib
-+, trivialBuild
 +, fetchFromGitHub
-+, emacs
-+, emacsPackages
++, trivialBuild
 +}:
  
--let
--  runtimeDeps = with emacsPackages; [
--    evil
--    markdown-mode
--  ];
--in
--stdenv.mkDerivation {
-+trivialBuild rec {
-   pname = "evil-markdown";
--  version = "2020-06-01";
-+  version = "0.0.0+unstable=2021-07-21";
+ trivialBuild {
+-  pname = "font-lock+";
+-  version = "20180101.25";
++  pname = "font-lock-plus";
++  version = "208+unstable=2018-01-01";
  
-   src = fetchFromGitHub {
-     owner = "Somelauw";
-     repo = "evil-markdown";
--    rev = "064fe9b4767470472356d20bdd08e2f30ebbc9ac";
--    sha256 = "sha256-Kt2wxG1XCFowavVWtj0urM/yURKegonpZcxTy/+CrJY=";
-+    rev = "8e6cc68af83914b2fa9fd3a3b8472573dbcef477";
-+    hash = "sha256-HBBuZ1VWIn6kwK5CtGIvHM1+9eiNiKPH0GUsyvpUVN8=";
+-  src = fetchurl {
+-    url = "https://www.emacswiki.org/emacs/download/font-lock%2b.el?revision=25";
+-    sha256 = "0197yzn4hbjmw5h3m08264b7zymw63pdafph5f3yzfm50q8p7kp4";
+-    name = "font-lock+.el";
++  src = fetchFromGitHub {
++    owner = "emacsmirror";
++    repo = "font-lock-plus";
++    rev = "f2c1ddcd4c9d581bd32be88fad026b49f98b6541";
++    hash = "sha256-lFmdVMXIIXZ9ZohAJw5rhxpTv017qIyzmpuKOWDdeJ4=";
    };
- 
-   buildInputs = [
-     emacs
--  ] ++ runtimeDeps;
--
--  propagatedUserEnvPkgs = runtimeDeps;
-+  ] ++ propagatedUserEnvPkgs;
- 
--  buildPhase = ''
--    runHook preBuild
--    emacs -L . --batch -f batch-byte-compile *.el
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--    install -d $out/share/emacs/site-lisp
--    install *.el *.elc $out/share/emacs/site-lisp
--    runHook postInstall
--  '';
-+  propagatedUserEnvPkgs = with emacsPackages; [
-+    evil
-+    markdown-mode
-+  ];
  
 -  meta = {
--    description = "Vim-like keybindings for markdown-mode";
+-    homepage = "https://melpa.org/#/font-lock+";
+-    license = lib.licenses.gpl2Plus;
 +  meta = with lib; {
-     homepage = "https://github.com/Somelauw/evil-markdown";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ leungbk ];
--    platforms = emacs.meta.platforms;
-+    description = "Integrates Emacs evil and markdown";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ leungbk ];
-+    inherit (emacs.meta) platforms;
++    homepage = "https://github.com/emacsmirror/font-lock-plus";
++    description = "Enhancements to standard library font-lock.el";
++    license = licenses.gpl2Plus;
    };
  }
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index d792793d3643..d302b8b088a9 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -262,6 +262,8 @@
- 
-   ebuild-mode = callPackage ./ebuild-mode { };
- 
-+  evil-markdown = callPackage ./evil-markdown { };
-+
-   emacspeak = callPackage ./emacspeak { };
- 
-   ess-R-object-popup = callPackage ./ess-R-object-popup { };
