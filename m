@@ -1,46 +1,39 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma-desktop: add missing dependency xf86inputlibinput for mouse settings
-Date: Wed, 15 Sep 2021 17:54:47 +0000
-Message-ID: <137899.rc709432885@nixpkgs.nixlore.dev>
-In-Reply-To: <137899.rc709344725@nixpkgs.nixlore.dev>
-References: <137899@nixpkgs.nixlore.dev> <137899.rc709344725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strace: remove strace-graph stuff
+Date: Wed, 15 Sep 2021 17:56:01 +0000
+Message-ID: <138035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137899#discussion_r709432885
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138035
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-> @@ -42,12 +43,10 @@ mkDerivation {
->    CXXFLAGS = [
->      "-I${lib.getDev xorgserver}/include/xorg"
->      "-I${lib.getDev xf86inputsynaptics}/include/xorg"
-> +    "-I${lib.getDev xf86inputevdev}/include/xorg"
-> +    "-I${lib.getDev xf86inputlibinput}/include/xorg"
+###### Motivation for this change
 
-i checked out your pr and applied this patch
-```diff
-diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-index 37134f240dc..60dfa987a46 100644
---- a/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-@@ -21,7 +21,8 @@ mkDerivation {
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     boost fontconfig ibus libcanberra_kde libpulseaudio libXcursor libXft xorgserver
--    libxkbfile phonon xf86inputevdev xf86inputsynaptics xinput xkeyboard_config
-+    libxkbfile phonon xinput xkeyboard_config
-+    xf86inputlibinput xf86inputevdev xf86inputsynaptics
- 
-     accounts-qt qtdeclarative qtquickcontrols qtquickcontrols2 qtsvg qtx11extras
- 
-```
-but during build i get
-```
-plasma-desktop> /build/plasma-desktop-5.22.4/kcms/mouse/backends/x11/x11_evdev_backend.cpp:26:10: fatal error: evdev-properties.h: No such file or directory
-plasma-desktop>    26 | #include <evdev-properties.h>
-plasma-desktop>       |          ^~~~~~~~~~~~~~~~~~~~
-```
-also tried `xf86inputevdev.dev` but same error
+strace-graph is no longer installed as of strace v5.11[1].  The perl build input was only needed for the patchShebangs line, but was causing pkgsStatic.strace to fail to build since pkgsStatic.perl is currently broken[2].
+
+[1]: https://github.com/strace/strace/commit/5685c0d0335246b37c57e65303c82206bdd45e65
+[2]: https://github.com/NixOS/nixpkgs/pull/133851#issuecomment-920220593
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138035
+base-commit: 2bb5cbf7f8b99a8d1d6646abe5ab993f6823212f
