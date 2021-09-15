@@ -1,25 +1,19 @@
-From: "ajeetdsouza" <ajeetdsouza@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging request: PSScriptAnalyzer
-Date: Wed, 15 Sep 2021 06:42:10 +0000
-Message-ID: <137967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcl: 0.6.1 -> 0.7.0
+Date: Wed, 15 Sep 2021 06:42:50 +0000
+Message-ID: <137606.r754719808@nixpkgs.nixlore.dev>
+In-Reply-To: <137606@nixpkgs.nixlore.dev>
+References: <137606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137967
-X-GitHub-Login: ajeetdsouza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137606#pullrequestreview-754719808
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-PSScriptAnalyzer is a static code checker and formatter for PowerShell scripts / modules.
+Build result looks good.
 
-**Metadata**
-
-* homepage URL: https://github.com/PowerShell/PSScriptAnalyzer
-* source URL: https://github.com/PowerShell/PSScriptAnalyzer
-* license: mit
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/137967
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
