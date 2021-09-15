@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Elisp cleanups
-Date: Wed, 15 Sep 2021 18:10:58 +0000
-Message-ID: <137944.c920260898@nixpkgs.nixlore.dev>
-In-Reply-To: <137944@nixpkgs.nixlore.dev>
-References: <137944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: save as root fixed
+Date: Wed, 15 Sep 2021 18:11:23 +0000
+Message-ID: <137912.c920261184@nixpkgs.nixlore.dev>
+In-Reply-To: <137912@nixpkgs.nixlore.dev>
+References: <137912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944#issuecomment-920260898
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137912#issuecomment-920261184
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres When this PR is done could you assign me? I'd be happy to review once changes stop coming in :)
+Well, I've splitted this into two commits. Hope it's good enough now.
