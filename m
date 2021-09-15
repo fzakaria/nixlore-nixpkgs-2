@@ -1,35 +1,97 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] orjson: init at 3.6.3
-Date: Wed, 15 Sep 2021 06:51:55 +0000
-Message-ID: <137969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.orjson: init at 3.6.3
+Date: Wed, 15 Sep 2021 06:51:56 +0000
+Message-ID: <137969.patch.6990bc645612@nixpkgs.nixlore.dev>
+In-Reply-To: <137969@nixpkgs.nixlore.dev>
+References: <137969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137969/commits/6990bc645612dc956d04498b28f947d3104de51a
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`orjson` now compiles using stable rust
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/137969
-base-commit: 1be22b2c1eec022875a14c5b3bb90daab18bb5b7
+ .../python-modules/orjson/default.nix         | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/orjson/default.nix
+
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+new file mode 100644
+index 000000000000..de30c84e6ecd
+--- /dev/null
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -0,0 +1,58 @@
++{ lib
++, stdenv
++, pythonOlder
++, rustPlatform
++, fetchFromGitHub
++, buildPythonPackage
++, libiconv
++, numpy
++, psutil
++, pytestCheckHook
++, python-dateutil
++, pytz
++, xxhash
++}:
++
++buildPythonPackage rec {
++  pname = "orjson";
++  version = "3.6.3";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "ijl";
++    repo = pname;
++    rev = version;
++    sha256 = "10clf13bp3fqd9b7n1isrfwz7sngcl1j6birqc1xyg9wzfw1kslj";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    sha256 = "163rf8k7qb1whjf78i8v5dlyif1sgvd9xkj8li81j45abgzkq86w";
++  };
++
++  format = "pyproject";
++
++  nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
++
++  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
++
++  checkInputs = [
++    numpy
++    psutil
++    pytestCheckHook
++    python-dateutil
++    pytz
++    xxhash
++  ];
++
++  pythonImportsCheck = [ pname ];
++
++  meta = with lib; {
++    description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy";
++    homepage = "https://github.com/ijl/orjson";
++    license = with licenses; [ asl20 mit ];
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ misuzu ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 032cc861e0e9..ae7cc06e4ece 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5155,6 +5155,8 @@ in {
+ 
+   orderedset = callPackage ../development/python-modules/orderedset { };
+ 
++  orjson = callPackage ../development/python-modules/orjson { };
++
+   orm = callPackage ../development/python-modules/orm { };
+ 
+   ortools = (toPythonModule (pkgs.or-tools.override { inherit (self) python; })).python;
