@@ -1,19 +1,36 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update mongodb to 4.4/5.0
-Date: Wed, 15 Sep 2021 12:06:07 +0000
-Message-ID: <137939.c919959871@nixpkgs.nixlore.dev>
-In-Reply-To: <137939@nixpkgs.nixlore.dev>
-References: <137939@nixpkgs.nixlore.dev>
+Subject: Re: Nix flake not working in git repository with LFS
+Date: Wed, 15 Sep 2021 12:09:22 +0000
+Message-ID: <137998.c919962071@nixpkgs.nixlore.dev>
+In-Reply-To: <137998@nixpkgs.nixlore.dev>
+References: <137998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137939#issuecomment-919959871
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137998#issuecomment-919962071
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kfiz please:
-
-- rebase on top of master
-- update 4.4 to 4.4.8
-- update 5.0 to 5.0.2
+```bash
+cd /tmp/
+mkdir test
+cd test/
+git init
+git lfs install
+curl -OL https://github.com/NixOS/nixpkgs/archive/refs/heads/master.zip
+git lfs track "*.zip"
+git add .gitattributes
+git add .
+git commit -m "Initial commit"
+git lfs ls-files
+cat /tmp/test/flake.nix
+{
+  outputs = inputs@{ self, nixpkgs }:
+  {
+    legacyPackages = nixpkgs.legacyPackages;
+  };
+}
+nix build .#hello
+```
+~~does not reproduce for me (on nixos-unstable though). Does it for you on your channel? (Maybe you need to download a smaller zip for me that took really long). Does your flake.nix look different?~~
