@@ -1,64 +1,72 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/29] emacsPackages.mu4e-patch: remove
-Date: Wed, 15 Sep 2021 02:02:40 +0000
-Message-ID: <137944.patch.1664f4fcbb6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/29] emacsPackages.org-mac-link: remove
+Date: Wed, 15 Sep 2021 02:02:41 +0000
+Message-ID: <137944.patch.813319ff8d83@nixpkgs.nixlore.dev>
 In-Reply-To: <137944@nixpkgs.nixlore.dev>
 References: <137944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/1664f4fcbb6b6fc0bd1e8f4db06edb3ff7dc9515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/813319ff8d8316f509b1c71ddfeadc02afcf85e5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nowadays it was superseded by message-view-patch, available in MELPA.
+It is already part of org-contrib package.
 ---
- .../elisp-packages/mu4e-patch/default.nix     | 38 -------------------
- 1 file changed, 38 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs/elisp-packages/mu4e-patch/default.nix
+ .../emacs/elisp-packages/manual-packages.nix  |  2 --
+ .../elisp-packages/org-mac-link/default.nix   | 32 -------------------
+ 2 files changed, 34 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs/elisp-packages/org-mac-link/default.nix
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/mu4e-patch/default.nix b/pkgs/applications/editors/emacs/elisp-packages/mu4e-patch/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 5cd416bde870..ee21f5b73f29 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -282,8 +282,6 @@
+ 
+   nano-theme = callPackage ./nano-theme { };
+ 
+-  org-mac-link = callPackage ./org-mac-link { };
+-
+   perl-completion = callPackage ./perl-completion { };
+ 
+   pod-mode = callPackage ./pod-mode { };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-mac-link/default.nix b/pkgs/applications/editors/emacs/elisp-packages/org-mac-link/default.nix
 deleted file mode 100644
-index 4a436339ebc4..000000000000
---- a/pkgs/applications/editors/emacs/elisp-packages/mu4e-patch/default.nix
+index a1328d8e8f42..000000000000
+--- a/pkgs/applications/editors/emacs/elisp-packages/org-mac-link/default.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
--{ stdenv, fetchFromGitHub, emacs, lib }:
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchurl, emacs }:
 -
 -stdenv.mkDerivation {
--  pname = "mu4e-patch";
--  version = "2019-05-09";
+-  pname = "org-mac-link";
+-  version = "1.2";
 -
--  src = fetchFromGitHub {
--    owner = "seanfarley";
--    repo = "mu4e-patch";
--    rev = "522da46c1653b1cacc79cde91d6534da7ae9517d";
--    sha256 = "sha256-1lV4dDuCdyCUXi/In2DzYJPEHuAc9Jfbz2ZecNZwn4I=";
+-  src = fetchurl {
+-    url = "https://raw.githubusercontent.com/stuartsierra/org-mode/master/contrib/lisp/org-mac-link.el";
+-    sha256 = "1gkzlfbhg289r1hbqd25szan1wizgk6s99h9xxjip5bjv0jywcx5";
 -  };
 -
--  buildInputs = [
--    emacs
--  ];
+-  dontUnpack = true;
+-
+-  buildInputs = [ emacs ];
 -
 -  buildPhase = ''
--    runHook preBuild
--    emacs -L . --batch -f batch-byte-compile *.el
--    runHook postBuild
+-    cp $src org-mac-link.el
+-    emacs --batch -f batch-byte-compile org-mac-link.el
 -  '';
 -
 -  installPhase = ''
--    runHook preInstall
 -    install -d $out/share/emacs/site-lisp
--    install *.el *.elc $out/share/emacs/site-lisp
--    runHook postInstall
+-    install org-mac-link.el $out/share/emacs/site-lisp
 -  '';
 -
 -  meta = {
--    description = "Colorize patch emails in mu4e";
--    homepage = "https://github.com/seanfarley/mu4e-patch";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ leungbk ];
--    platforms = emacs.meta.platforms;
+-    description = "Insert org-mode links to items selected in various Mac apps";
+-    homepage = "https://orgmode.org/worg/org-contrib/org-mac-link.html";
+-    license = lib.licenses.gpl3;
+-    platforms = lib.platforms.all;
 -  };
 -}
