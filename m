@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Enable rotation of log files
-Date: Wed, 15 Sep 2021 07:57:18 +0000
-Message-ID: <136725.merged.1631692638@nixpkgs.nixlore.dev>
-In-Reply-To: <136725@nixpkgs.nixlore.dev>
-References: <136725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_13: Fix the build on AArch64
+Date: Wed, 15 Sep 2021 11:15:04 +0000
+Message-ID: <136574.c919927383@nixpkgs.nixlore.dev>
+In-Reply-To: <136574@nixpkgs.nixlore.dev>
+References: <136574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136725
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136574#issuecomment-919927383
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe034d33be5ccf3efc850a6021a1ab41cf5831d1.
+FYI this is because libcxx and compiler-rt have different minimum compiler requirements to core LLVM. As per https://libcxx.llvm.org/#platform-and-compiler-support we need at least GCC 11 to build these, but it looks like you tried with GCC 9.3 and GCC 10.
