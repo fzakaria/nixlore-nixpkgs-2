@@ -1,55 +1,55 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] emacsPackages.font-lock-plus: 20180101.25 -> 208+unstable=2018-01-01
-Date: Wed, 15 Sep 2021 02:02:36 +0000
-Message-ID: <137944.patch.08dd76ac5d14@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] emacsPackages.nano-theme: 2021-06-05 -> 0.0.0+unstable=2021-06-29
+Date: Wed, 15 Sep 2021 02:02:37 +0000
+Message-ID: <137944.patch.0be9a0204367@nixpkgs.nixlore.dev>
 In-Reply-To: <137944@nixpkgs.nixlore.dev>
 References: <137944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/08dd76ac5d14cff4fd584f72efcd4a613bbb1f0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/0be9a02043670c86003e8c54a9a84c58a18b0fc4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/font-lock-plus/default.nix | 25 +++++++++++--------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ .../emacs/elisp-packages/nano-theme/default.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix b/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix
-index 3cea9ae4ef09..019d241f507b 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix
-@@ -1,17 +1,22 @@
--{ fetchurl, lib, trivialBuild, writeText }:
-+{ lib
-+, fetchFromGitHub
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix b/pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix
+index 8034f41a72d6..3bdf1a75f430 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix
+@@ -1,27 +1,20 @@
+ { lib
+-, stdenv
 +, trivialBuild
-+}:
+ , fetchFromGitHub
+ , emacs
+ }:
  
- trivialBuild {
--  pname = "font-lock+";
--  version = "20180101.25";
-+  pname = "font-lock-plus";
-+  version = "208+unstable=2018-01-01";
+-stdenv.mkDerivation rec {
++trivialBuild rec {
+   pname = "nano-theme";
+-  version = "2021-06-05";
++  version = "0.0.0+unstable=2021-06-29";
  
--  src = fetchurl {
--    url = "https://www.emacswiki.org/emacs/download/font-lock%2b.el?revision=25";
--    sha256 = "0197yzn4hbjmw5h3m08264b7zymw63pdafph5f3yzfm50q8p7kp4";
--    name = "font-lock+.el";
-+  src = fetchFromGitHub {
-+    owner = "emacsmirror";
-+    repo = "font-lock-plus";
-+    rev = "f2c1ddcd4c9d581bd32be88fad026b49f98b6541";
-+    hash = "sha256-lFmdVMXIIXZ9ZohAJw5rhxpTv017qIyzmpuKOWDdeJ4=";
+   src = fetchFromGitHub {
+     owner = "rougier";
+     repo  = pname;
+-    rev = "99ff1c5e78296a073c6e63b966045e0d83a136e7";
+-    hash = "sha256-IDVnl4J4hx2mlLaiA+tKxxRGcIyBULr2HBeY/GMHD90=";
++    rev = "4a231787a32b3019f9f0abb3511a112fd54bf685";
++    hash = "sha256-eco9BMKLhPuwFJb5QesbM6g3cZv3FdVvQ9fXq6D3Ifc=";
    };
  
--  meta = {
--    homepage = "https://melpa.org/#/font-lock+";
--    license = lib.licenses.gpl2Plus;
-+  meta = with lib; {
-+    homepage = "https://github.com/emacsmirror/font-lock-plus";
-+    description = "Enhancements to standard library font-lock.el";
-+    license = licenses.gpl2Plus;
-   };
- }
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/share/emacs/site-lisp
+-    install *.el $out/share/emacs/site-lisp
+-    runHook postInstall
+-  '';
+-
+   meta = {
+     homepage = "https://github.com/rougier/nano-theme";
+     description = "GNU Emacs / N Λ N O Theme";
