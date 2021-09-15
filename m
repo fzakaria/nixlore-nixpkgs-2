@@ -1,27 +1,27 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] create-amis.sh: configure from env and work with ZFS AMIs
-Date: Wed, 15 Sep 2021 00:45:57 +0000
-Message-ID: <137929.rc708755098@nixpkgs.nixlore.dev>
-In-Reply-To: <137929.patch.3988440b124f@nixpkgs.nixlore.dev>
-References: <137929@nixpkgs.nixlore.dev> <137929.patch.3988440b124f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] OpenStack: init several clients
+Date: Wed, 15 Sep 2021 00:46:12 +0000
+Message-ID: <137838.rc708755158@nixpkgs.nixlore.dev>
+In-Reply-To: <137838.rc708733216@nixpkgs.nixlore.dev>
+References: <137838@nixpkgs.nixlore.dev> <137838.rc708733216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137929#discussion_r708755098
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137838#discussion_r708755158
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-> @@ -15,18 +15,22 @@
+> diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
+> @@ -0,0 +1,77 @@
 > [...]
->           us-east-1 us-east-2 us-west-1 us-west-2
->           ca-central-1
->           ap-southeast-1 ap-southeast-2 ap-northeast-1 ap-northeast-2
->           ap-south-1 ap-east-1
-> -         sa-east-1)
-> +         sa-east-1}
+> +    pycodestyle
+> +  ];
 > +
-> +regions=($regions)
+> +  checkPhase = ''
+> +    runHook preCheck
+> +
+> +    mkdir -p bin
+> +    export PATH="$PWD/bin:$PATH"
 
-This may not be strictly necessary, but I didn't want to risk a breakage.
+This is used only during tests not install. Tests expect this application to be available as such. Arch did the same here.
