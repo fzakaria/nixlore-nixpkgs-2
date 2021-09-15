@@ -1,8 +1,8 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libogg: 1.3.4 -> 1.3.5
-Date: Wed, 15 Sep 2021 08:55:00 +0000
-Message-ID: <137973.closed.1631696100@nixpkgs.nixlore.dev>
+Date: Wed, 15 Sep 2021 08:55:57 +0000
+Message-ID: <137973.reopened.1631696157@nixpkgs.nixlore.dev>
 In-Reply-To: <137973@nixpkgs.nixlore.dev>
 References: <137973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
