@@ -1,38 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] profetch: 0.1.6 -> 0.1.7
-Date: Wed, 15 Sep 2021 20:20:28 +0000
-Message-ID: <138050.patch.bb47ec4d4cd9@nixpkgs.nixlore.dev>
-In-Reply-To: <138050@nixpkgs.nixlore.dev>
-References: <138050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] migen: init at unstable-2021-09-14
+Date: Wed, 15 Sep 2021 20:29:08 +0000
+Message-ID: <138016.c920353748@nixpkgs.nixlore.dev>
+In-Reply-To: <138016@nixpkgs.nixlore.dev>
+References: <138016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138050/commits/bb47ec4d4cd9eab6f01a4dd2dc104e85bcf81f76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138016#issuecomment-920353748
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/profetch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 138016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/profetch/default.nix b/pkgs/tools/misc/profetch/default.nix
-index d5118b346a6b..c113f48fd13d 100644
---- a/pkgs/tools/misc/profetch/default.nix
-+++ b/pkgs/tools/misc/profetch/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "profetch";
--  version = "0.1.6";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "RustemB";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1clh3l50wz6mlrw9kx0wh2bbhnz6bsksyh4ngz7givv4y3g9m702";
-+    sha256 = "sha256-JsjpPUXMN0jytRS4yzSjrseqHiEQ+YinklG+tIIy+Zo=";
-   };
- 
-   nativeBuildInputs = [ gprolog ];
+  2 packages built:
+
+- python38Packages.migen
+- python39Packages.migen
