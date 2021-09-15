@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraformer: 0.8.15 -> 0.8.16
-Date: Wed, 15 Sep 2021 02:37:00 +0000
-Message-ID: <137935.merged.1631673420@nixpkgs.nixlore.dev>
-In-Reply-To: <137935@nixpkgs.nixlore.dev>
-References: <137935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomino: init at 1.1.0
+Date: Wed, 15 Sep 2021 02:47:38 +0000
+Message-ID: <137708.merged.1631674058@nixpkgs.nixlore.dev>
+In-Reply-To: <137708@nixpkgs.nixlore.dev>
+References: <137708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137935
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137708
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ace974045bb81882ad0c16e3934580e81ca5d926.
+Merged into master as bef5fb44ab5881355ff92d20611e85caee7c8cb3.
