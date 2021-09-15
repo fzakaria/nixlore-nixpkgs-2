@@ -1,19 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tv: 0.5.1 -> 0.5.3
-Date: Wed, 15 Sep 2021 14:34:26 +0000
-Message-ID: <137958.r755208613@nixpkgs.nixlore.dev>
-In-Reply-To: <137958@nixpkgs.nixlore.dev>
-References: <137958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mycrypto: 1.7.16 -> 1.7.17
+Date: Wed, 15 Sep 2021 14:35:19 +0000
+Message-ID: <137910.r755209835@nixpkgs.nixlore.dev>
+In-Reply-To: <137910@nixpkgs.nixlore.dev>
+References: <137910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137958#pullrequestreview-755208613
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137910#pullrequestreview-755209835
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I will merge when the darwin ofborg passes
+Working fine.
 
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>
