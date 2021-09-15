@@ -1,55 +1,51 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/29] emacsPackages.nano-theme: 2021-06-05 -> 0.0.0+unstable=2021-06-29
-Date: Wed, 15 Sep 2021 02:02:37 +0000
-Message-ID: <137944.patch.0be9a0204367@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/29] emacsPackages.tramp: 2.5.0 -> 2.5.1
+Date: Wed, 15 Sep 2021 02:02:38 +0000
+Message-ID: <137944.patch.6dc725b31771@nixpkgs.nixlore.dev>
 In-Reply-To: <137944@nixpkgs.nixlore.dev>
 References: <137944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/0be9a02043670c86003e8c54a9a84c58a18b0fc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944/commits/6dc725b31771ad5ee59d782e4878c8695b49e7e1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs/elisp-packages/nano-theme/default.nix | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ .../editors/emacs/elisp-packages/tramp/default.nix    | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix b/pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix
-index 8034f41a72d6..3bdf1a75f430 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nano-theme/default.nix
-@@ -1,27 +1,20 @@
- { lib
--, stdenv
-+, trivialBuild
- , fetchFromGitHub
- , emacs
- }:
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix b/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix
+index 72dbf7a0f476..fee2cca6926a 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix
+@@ -7,11 +7,11 @@
  
--stdenv.mkDerivation rec {
-+trivialBuild rec {
-   pname = "nano-theme";
--  version = "2021-06-05";
-+  version = "0.0.0+unstable=2021-06-29";
+ stdenv.mkDerivation rec {
+   pname = "tramp";
+-  version = "2.5.0";
++  version = "2.5.1";
  
-   src = fetchFromGitHub {
-     owner = "rougier";
-     repo  = pname;
--    rev = "99ff1c5e78296a073c6e63b966045e0d83a136e7";
--    hash = "sha256-IDVnl4J4hx2mlLaiA+tKxxRGcIyBULr2HBeY/GMHD90=";
-+    rev = "4a231787a32b3019f9f0abb3511a112fd54bf685";
-+    hash = "sha256-eco9BMKLhPuwFJb5QesbM6g3cZv3FdVvQ9fXq6D3Ifc=";
+   src = fetchurl {
+     url = "mirror://gnu/tramp/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-w+6HJA8kFb75Z+7vM1zDnzOnkSSIXKnLVyCcEh+nMGY=";
++    hash = "sha256-+jjWBcj2dP9Xyj4dzpAX86KnajVa9eFDcjD9xTw6vks=";
    };
  
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/share/emacs/site-lisp
--    install *.el $out/share/emacs/site-lisp
--    runHook postInstall
--  '';
--
-   meta = {
-     homepage = "https://github.com/rougier/nano-theme";
-     description = "GNU Emacs / N Λ N O Theme";
+   buildInputs = [
+@@ -19,10 +19,11 @@ stdenv.mkDerivation rec {
+     texinfo
+   ];
+ 
+-  meta = {
++  meta = with lib; {
+     homepage = "https://www.gnu.org/software/tramp";
+-    description = "Transparently access remote files from Emacs. Newer versions than built-in.";
+-    license = lib.licenses.gpl3Plus;
++    description = "Transparently access remote files from Emacs (latest version)";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
+     inherit (emacs.meta) platforms;
+   };
+ }
