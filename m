@@ -1,34 +1,34 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ghc: Ensure that clang is hermetic
-Date: Wed, 15 Sep 2021 22:39:54 +0000
-Message-ID: <138070.patch.70257a979dd6@nixpkgs.nixlore.dev>
-In-Reply-To: <138070@nixpkgs.nixlore.dev>
-References: <138070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wayland-protocols: 1.22 -> 1.23
+Date: Wed, 15 Sep 2021 22:41:02 +0000
+Message-ID: <138071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138070/commits/70257a979dd693d0b05f8fad49cd1675b8dff960
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138071
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC uses clang for its assembler on Darwin. However, previously we
-failed to specify `CLANG`, meaning that the default value of
-`CLANG=clang` would be used.
----
- pkgs/development/compilers/ghc/8.10.7.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index cf841981e009..17ddcd303149 100644
---- a/pkgs/development/compilers/ghc/8.10.7.nix
-+++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -235,6 +235,8 @@ stdenv.mkDerivation (rec {
-     "--with-iconv-includes=${libiconv}/include"
-     "--with-iconv-libraries=${libiconv}/lib"
-   ] ++ lib.optionals stdenv.isDarwin [
-+    # N.B. GHC uses clang as its assembler on Darwin
-+    "CLANG=${llvmPackages.clang}/bin/clang"
-     "CFLAGS=--target=${stdenv.hostPlatform.config}"
-     "CONF_CC_OPTS_STAGE2=--target=${stdenv.hostPlatform.config}"
-   ] ++ lib.optionals (targetPlatform != hostPlatform) [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138071
+base-commit: 1c625bf8446304ff8590d88156a88e958e9dc159
