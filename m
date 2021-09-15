@@ -1,19 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telescope: 0.5.1 -> 0.5.2
-Date: Wed, 15 Sep 2021 09:57:01 +0000
-Message-ID: <137933.r754912773@nixpkgs.nixlore.dev>
-In-Reply-To: <137933@nixpkgs.nixlore.dev>
-References: <137933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update Electron
+Date: Wed, 15 Sep 2021 09:57:07 +0000
+Message-ID: <137940.merged.1631699827@nixpkgs.nixlore.dev>
+In-Reply-To: <137940@nixpkgs.nixlore.dev>
+References: <137940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137933#pullrequestreview-754912773
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137940
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-basic functionality works (i.e. able to browse the web)
-
-Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
+Merged into master as 17faa850c73b0de10ab0ffafa999033e17dc003d.
