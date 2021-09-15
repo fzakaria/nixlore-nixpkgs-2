@@ -1,18 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.13.2 -> 1.14.0
-Date: Wed, 15 Sep 2021 14:08:40 +0000
-Message-ID: <137986.c920052863@nixpkgs.nixlore.dev>
-In-Reply-To: <137986@nixpkgs.nixlore.dev>
-References: <137986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: save as root fixed
+Date: Wed, 15 Sep 2021 14:17:40 +0000
+Message-ID: <137912.rc709234497@nixpkgs.nixlore.dev>
+In-Reply-To: <137912.rc708926894@nixpkgs.nixlore.dev>
+References: <137912@nixpkgs.nixlore.dev> <137912.rc708926894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137986#issuecomment-920052863
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137912#discussion_r709234497
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The deno built and cached has version 1.13.2 rather than 1.14.0
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -108,6 +111,30 @@ let
+> [...]
+> +      # we unpack directly into the same name without .asar ending,
+> +      # which is adapted from hacking-skype-tutorial https://www.codepicky.com/hacking-electron-restyle-skype/
+> +      unpacked="resources/app/node_modules"
+> +
+> +      ${nodePackages.asar}/bin/asar extract "$packed" "$unpacked"
+> +      # we change paths to pkexec and bash
+> +      # as described here https://github.com/NixOS/nixpkgs/blob/fc553c0bc5411478e2448a707f74369ae9351e96/pkgs/tools/misc/etcher/default.nix#L49y
+> +      sed -i "
 
-I copied the shas for src cargo and rustyv8 and did a build and it hit the cache. Also 1.13.2. (Shouldn't happen with that tag and src sha as the Cargo.toml in the cli dir has the correct 1.14.0 version)
-I added an "echo hi" so the build would avoid the cache and did a full build. Outputs 1.14.0 correctly
+patchshebangs only replaces the shebang #!
