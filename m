@@ -1,17 +1,42 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: use libiconv on Darwin
-Date: Wed, 15 Sep 2021 00:34:31 +0000
-Message-ID: <137870.c919607134@nixpkgs.nixlore.dev>
-In-Reply-To: <137870@nixpkgs.nixlore.dev>
-References: <137870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] create-amis.sh: configure from env and work with ZFS AMIs
+Date: Wed, 15 Sep 2021 00:35:56 +0000
+Message-ID: <137929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137870#issuecomment-919607134
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137929
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think what's going on here is that the aarch64-darwin SDK (which is based on a newer macOS SDK than the x86_64-darwin one) has an `iconv.h` header but no `iconv` library, so (a) this header issue "just works out" on aarch64, and (b) there's a bunch of other weird downstream issues of build systems detecting `iconv.h` and expecting an `iconv` library that isn't there.
+###### Motivation for this change
+The existing script has several hardcoded values that can now be overriden from the environment to make it a bit more flexible. In addition, some logic has been added to make the multi-image output of the ZFS AMI added in #106574 work properly.
 
-I'm not sure what the correct resolution is; is `propagatedBuildInputs` usually used for header dependencies like this?
+It is also now possible to upload AMIs as private by setting the `PRIVATE` variable in the env.
+
+I am assuming we use this script somewhere in the CI chain so I tried to make the changes in such a way that it wouldn't break it's original API.
+
+The ZFS AMIs uploaded with this script have been tested and are working.
+
+###### Things done
+Built custom ZFS AMIs based on a work configuration and uploaded them successfully to a private s3 bucket using this script. Those AMIs were also successfully accessed with the bootstrap AWS key as well as keys specified in the NixOS config.
+
+Also have now used said AMIs in a production environment as a base for [bitte](https://github.com/input-output-hk/bitte) client nodes.
+
+### Testing Images:
+To assist with review, here are a few public AMIs built with the latest force push at time of writing:
+```nix
+  {
+    eu-central-1 = "ami-07cf06fc2cf0de485";
+    us-east-2 = "ami-08c2048194fde1422";
+    eu-west-1 = "ami-0ac83c4afcc9e6ecc";
+    us-east-1 = "ami-0baa6fb5107677998";
+  }
+```
+These are built from this expression:
+https://github.com/input-output-hk/bitte/blob/ami/pkgs/ami.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137929
+base-commit: ed4f741c9c7ff7d2283d216debd3a721fd1b6ec2
