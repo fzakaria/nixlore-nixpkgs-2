@@ -1,20 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.44.1 -> 0.45.1 and added aarch64 support
-Date: Wed, 15 Sep 2021 13:45:01 +0000
-Message-ID: <137703.rc709202638@nixpkgs.nixlore.dev>
-In-Reply-To: <137703.patch.11e662a2feef@nixpkgs.nixlore.dev>
-References: <137703@nixpkgs.nixlore.dev> <137703.patch.11e662a2feef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.file-roller: avoid wrapping the program twice
+Date: Wed, 15 Sep 2021 13:45:32 +0000
+Message-ID: <137841.merged.1631713532@nixpkgs.nixlore.dev>
+In-Reply-To: <137841@nixpkgs.nixlore.dev>
+References: <137841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137703#discussion_r709202638
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137841
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-> @@ -1,20 +1,26 @@
-> -{ lib, stdenv, fetchurl, ffmpeg, ffmpegSupport ? true, makeWrapper, nixosTests }:
-> +{ lib, stdenv, pkgs, fetchurl, ffmpeg, ffmpegSupport ? true, makeWrapper, nixosTests }:
-
-Why are we not using system as an input or even use lib?
+Merged into master as 0da8b6d580bc6474417b5e989c32668aeed2f04b.
