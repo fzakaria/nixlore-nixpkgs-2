@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Wed, 15 Sep 2021 02:21:15 +0000
-Message-ID: <128749.rc708786754@nixpkgs.nixlore.dev>
+Date: Wed, 15 Sep 2021 02:28:56 +0000
+Message-ID: <128749.rc708789253@nixpkgs.nixlore.dev>
 In-Reply-To: <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
 References: <128749@nixpkgs.nixlore.dev> <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r708786754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r708789253
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/fetchnodemodules/default.nix b/pkgs/build-support/fetchnodemodules/default.nix
 > @@ -0,0 +1,102 @@
-> +{ lib, stdenvNoCC, makeWrapper, nodejs }:
+> [...]
+> +            node_modules
+> +    else
+> +        # Copy all modules into a directory
+> +        mkdir -p $out/lib
+> +        cp -r node_modules $out/lib
 > +
-> +{ src
-> +, hash ? ""
-> +, sha256 ? ""
-> +, name ? null
-> +, production ? true
+> +        # Expose executables in node_modules/.bin
+> +        if [[ -n $exposeBin ]]; then
 
-perhaps the default should be false here ?
-My impression is that fetchNodeModules will fetch the node_modules. There is therefore a high chance that people will use those dependencies to build something. Building will require dev dependencies. I don't see a context in which it would make sense to not have the dev dependencies in the node_modules (since you won't be able to build the related project with it). Actually if you want to optimize the closure size, you might want to first have a dev dependencies, build the project then replace the node_modules folder with only production dependencies.
+just wondering here what the use case for this would be.
+Would we want to expose binaries from the node_modules of a project ?
+Were you thinking of `webpack` and those build executables for example ?
+I'm wondering if it's not better to provide the node_modules folder as is and let the consumers of that folder handle the binary paths ?
+(this is the approach that node2nix takes if I remember correctly). basically if you want in your consuming derivation use a single binary you can address it by path, if you want to make all of those available, you can do `export PATH=node_modules/.bin`
