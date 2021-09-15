@@ -1,120 +1,193 @@
 From: "^x3ro" <git@x3ro.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ksnip: init at 1.9.1
-Date: Wed, 15 Sep 2021 21:52:15 +0000
-Message-ID: <138064.patch.5f54cb62e1bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ksnip: Build from source
+Date: Wed, 15 Sep 2021 21:52:16 +0000
+Message-ID: <138064.patch.4f1e2dbc73cc@nixpkgs.nixlore.dev>
 In-Reply-To: <138064@nixpkgs.nixlore.dev>
 References: <138064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138064/commits/5f54cb62e1bcea49e6811e5a6106a8370ba2eec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138064/commits/4f1e2dbc73ccf8c81a77debcfddd3ec23d9f5303
 X-GitHub-Login: x3rAx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ksnip/default.nix | 81 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 +
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/tools/misc/ksnip/default.nix
+ .../libraries/kColorPicker/default.nix        | 33 +++++++++++++
+ .../libraries/kImageAnnotator/default.nix     | 39 ++++++++++++++++
+ pkgs/tools/misc/ksnip/default.nix             | 46 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 4 files changed, 97 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/libraries/kColorPicker/default.nix
+ create mode 100644 pkgs/development/libraries/kImageAnnotator/default.nix
 
-diff --git a/pkgs/tools/misc/ksnip/default.nix b/pkgs/tools/misc/ksnip/default.nix
+diff --git a/pkgs/development/libraries/kColorPicker/default.nix b/pkgs/development/libraries/kColorPicker/default.nix
 new file mode 100644
-index 000000000000..edd1f6100190
+index 000000000000..44ae276679ca
 --- /dev/null
-+++ b/pkgs/tools/misc/ksnip/default.nix
-@@ -0,0 +1,81 @@
++++ b/pkgs/development/libraries/kColorPicker/default.nix
+@@ -0,0 +1,33 @@
 +{ stdenv
 +, lib
-+, autoPatchelfHook
-+, wrapQtAppsHook
-+, fetchurl
-+, dpkg
++, cmake
++, fetchFromGitHub
 +, qtbase
-+, qtx11extras
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "ksnip";
-+  version = "1.9.1";
++  pname = "kColorPicker";
++  version = "0.1.6";
 +
-+  src = fetchurl {
-+    url = "https://github.com/ksnip/ksnip/releases/download/v${version}/ksnip-${version}-continuous.deb";
-+    sha256 = "0wabyhb6751jlbrr0872ks2klb6570yfjczn6fjb1albavsk8mml";
++  src = fetchFromGitHub {
++    owner = "ksnip";
++    repo = "kColorPicker";
++    rev = "v${version}";
++    sha256 = "1167xwk75yiz697vddbz3lq42l7ckhyl2cvigy4m05qgg9693ksd";
 +  };
 +
-+  sourceRoot = ".";
-+  unpackCmd = "dpkg-deb -x $src .";
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  buildInputs = [
-+    qtbase
-+    qtx11extras
-+  ];
++  dontWrapQtApps = true;
 +
 +  nativeBuildInputs = [
-+    autoPatchelfHook
-+    wrapQtAppsHook
-+    dpkg
++    cmake
++    qtbase
 +  ];
 +
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mv usr $out/
-+    ln -s $out/usr/bin/ksnip $out/bin/ksnip
-+  '';
-+
 +  meta = with lib; {
-+    homepage = "https://github.com/ksnip/ksnip";
-+    description = "Cross-platform screenshot tool wihth many annotation features";
-+    longDescription = ''
-+      Features:
-+
-+      - Supports Linux (X11, Plasma Wayland, GNOME Wayland and xdg-desktop-portal Wayland), Windows and macOS.
-+      - Screenshot of a custom rectangular area that can be drawn with mouse cursor.
-+      - Screenshot of last selected rectangular area without selecting again.
-+      - Screenshot of the screen/monitor where the mouse cursor is currently located.
-+      - Screenshot of full-screen, including all screens/monitors.
-+      - Screenshot of window that currently has focus.
-+      - Screenshot of window under mouse cursor.
-+      - Screenshot with or without mouse cursor.
-+      - Capture mouse cursor as annotation item that can be moved and deleted.
-+      - Customizable capture delay for all capture options.
-+      - Upload screenshots directly to imgur.com in anonymous or user mode.
-+      - Upload screenshots via custom user defined scripts.
-+      - Command-line support, for capturing screenshots and saving to default location, filename and format.
-+      - Filename wildcards for Year ($Y), Month ($M), Day ($D), Time ($T) and Counter (multiple # characters for number with zero-leading padding).
-+      - Print screenshot or save it to PDF/PS.
-+      - Annotate screenshots with pen, marker, rectangles, ellipses, texts and other tools.
-+      - Annotate screenshots with stickers and add custom stickers.
-+      - Obfuscate image regions with blur and pixelate.
-+      - Add effects to image (Drop Shadow, Grayscale, invert color or Border).
-+      - Add watermarks to captured images.
-+      - Global hotkeys for capturing screenshots (currently only for Windows and X11).
-+      - Tabs for screenshots and images.
-+      - Open existing images via dialog, drag-and-drop or paste from clipboard.
-+      - Run as single instance application (secondary instances send cli parameter to primary instance).
-+      - Pin screenshots in frameless windows that stay atop other windows.
-+      - User-defined actions for taking screenshot and post-processing.
-+      - Many configuration options.
-+    '';
-+    license = licenses.gpl2;
++    homepage = "https://github.com/ksnip/kImageAnnotator";
++    description = "Tool for annotating images";
++    license = licenses.lgpl3;
 +    maintainers = with maintainers; [ x3ro ];
 +    platforms = platforms.linux;
 +  };
 +}
+diff --git a/pkgs/development/libraries/kImageAnnotator/default.nix b/pkgs/development/libraries/kImageAnnotator/default.nix
+new file mode 100644
+index 000000000000..8daebeddefb3
+--- /dev/null
++++ b/pkgs/development/libraries/kImageAnnotator/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv
++, lib
++, cmake
++, fetchFromGitHub
++, kColorPicker
++, qtbase
++, qtsvg
++, qttranslations
++}:
++
++stdenv.mkDerivation rec {
++  pname = "kImageAnnotator";
++  version = "0.5.2";
++
++  src = fetchFromGitHub {
++    owner = "ksnip";
++    repo = "kImageAnnotator";
++    rev = "v${version}";
++    sha256 = "07m3il928gwzzab349grpaksqqv4n7r6mn317sx2jly0x0bpv0rh";
++  };
++
++  dontWrapQtApps = true;
++
++  nativeBuildInputs = [
++    cmake
++    kColorPicker
++    qtbase
++    qtsvg
++    qttranslations
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/ksnip/kImageAnnotator";
++    description = "Tool for annotating images";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ x3ro ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/misc/ksnip/default.nix b/pkgs/tools/misc/ksnip/default.nix
+index edd1f6100190..0e08780e38db 100644
+--- a/pkgs/tools/misc/ksnip/default.nix
++++ b/pkgs/tools/misc/ksnip/default.nix
+@@ -1,10 +1,12 @@
+ { stdenv
+ , lib
+-, autoPatchelfHook
+-, wrapQtAppsHook
+-, fetchurl
+-, dpkg
+-, qtbase
++, cmake
++, extra-cmake-modules
++, fetchFromGitHub
++, kColorPicker
++, kImageAnnotator
++, qtsvg
++, qttranslations
+ , qtx11extras
+ }:
+ 
+@@ -12,34 +14,28 @@ stdenv.mkDerivation rec {
+   pname = "ksnip";
+   version = "1.9.1";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/ksnip/ksnip/releases/download/v${version}/ksnip-${version}-continuous.deb";
+-    sha256 = "0wabyhb6751jlbrr0872ks2klb6570yfjczn6fjb1albavsk8mml";
++  src = fetchFromGitHub {
++    owner = "ksnip";
++    repo = "ksnip";
++    rev = "v${version}";
++    sha256 = "1izsk586n9fbm0di0hj6pxs7r0a6w554gpad1ghf247icr0pfc1l";
+   };
+ 
+-  sourceRoot = ".";
+-  unpackCmd = "dpkg-deb -x $src .";
++  dontWrapQtApps = true;
+ 
+-  dontConfigure = true;
+-  dontBuild = true;
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++    qttranslations
++  ];
+ 
+   buildInputs = [
+-    qtbase
++    kColorPicker
++    kImageAnnotator
++    qtsvg
+     qtx11extras
+   ];
+ 
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    wrapQtAppsHook
+-    dpkg
+-  ];
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    mv usr $out/
+-    ln -s $out/usr/bin/ksnip $out/bin/ksnip
+-  '';
+-
+   meta = with lib; {
+     homepage = "https://github.com/ksnip/ksnip";
+     description = "Cross-platform screenshot tool wihth many annotation features";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d683cd8f39f3..5e6c743d3091 100644
+index 5e6c743d3091..dab46d839969 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -899,6 +899,8 @@ with pkgs;
+@@ -16466,6 +16466,10 @@ with pkgs;
  
-   gofu = callPackage ../applications/misc/gofu { };
+   judy = callPackage ../development/libraries/judy { };
  
-+  ksnip = libsForQt5.callPackage ../tools/misc/ksnip { };
++  kColorPicker = libsForQt5.callPackage ../development/libraries/kColorPicker { };
 +
-   linux-router = callPackage ../tools/networking/linux-router { };
++  kImageAnnotator = libsForQt5.callPackage ../development/libraries/kImageAnnotator { };
++
+   kddockwidgets = libsForQt5.callPackage ../development/libraries/kddockwidgets { };
  
-   linux-router-without-wifi = linux-router.override { useWifiDependencies = false; };
+   keybinder = callPackage ../development/libraries/keybinder {
