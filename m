@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orjson: init at 3.6.3
-Date: Wed, 15 Sep 2021 16:55:14 +0000
-Message-ID: <137969.c920197876@nixpkgs.nixlore.dev>
-In-Reply-To: <137969@nixpkgs.nixlore.dev>
-References: <137969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kerbrute: init at 0.0.2
+Date: Wed, 15 Sep 2021 16:56:49 +0000
+Message-ID: <138028.c920199553@nixpkgs.nixlore.dev>
+In-Reply-To: <138028@nixpkgs.nixlore.dev>
+References: <138028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137969#issuecomment-920197876
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138028#issuecomment-920199553
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.orjson
+CC @SuperSandro2000
