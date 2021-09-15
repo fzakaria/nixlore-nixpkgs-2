@@ -1,33 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_scala=5F2=5F12:_2.12.14_=E2=86=92_2.12.15?=
-Date: Wed, 15 Sep 2021 12:51:42 +0000
-Message-ID: <138006.patch.953859d4097a@nixpkgs.nixlore.dev>
-In-Reply-To: <138006@nixpkgs.nixlore.dev>
-References: <138006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] OpenStack: init several clients
+Date: Wed, 15 Sep 2021 12:52:12 +0000
+Message-ID: <137838.rc709154633@nixpkgs.nixlore.dev>
+In-Reply-To: <137838.patch.823d821679e4@nixpkgs.nixlore.dev>
+References: <137838@nixpkgs.nixlore.dev> <137838.patch.823d821679e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138006/commits/953859d4097a95822dc3c4087c1f4597b267f439
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137838#discussion_r709154633
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/scala/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-manilaclient/default.nix b/pkgs/development/python-modules/python-manilaclient/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "2d90af35c5beccc53fa6b0f5a3c4b330a065e86924c33c42b017f18943ab2b05";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    pbr
 
-diff --git a/pkgs/development/compilers/scala/2.x.nix b/pkgs/development/compilers/scala/2.x.nix
-index 1ffdc5ec0263..571aeb0cc39f 100644
---- a/pkgs/development/compilers/scala/2.x.nix
-+++ b/pkgs/development/compilers/scala/2.x.nix
-@@ -20,8 +20,8 @@ let
-     };
- 
-     "2.12" = {
--      version = "2.12.14";
--      sha256 = "/X4+QDIogBOinAoUR8WX+vew5Jl2LA2YHbIQmel4BCY=";
-+      version = "2.12.15";
-+      sha256 = "F5RePKlHjQaoQ2BWqsa5r99g3q/cPjgsbAi2A5IberY=";
-       pname = "scala_2_12";
-     };
- 
+Also propagated
+
+```
+result/lib/python3.9/site-packages/manilaclient/__init__.py
+19:import pbr.version
+23:version_info = pbr.version.VersionInfo('python-manilaclient')
+```
