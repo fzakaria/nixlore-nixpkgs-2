@@ -1,27 +1,64 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] OpenStack: init several clients
-Date: Wed, 15 Sep 2021 13:33:04 +0000
-Message-ID: <137838.rc709191205@nixpkgs.nixlore.dev>
-In-Reply-To: <137838.rc709155624@nixpkgs.nixlore.dev>
-References: <137838@nixpkgs.nixlore.dev> <137838.rc709155624@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_scala=5F2=5F12:_2.12.14_=E2=86=92_2.12.15?=
+Date: Wed, 15 Sep 2021 13:33:11 +0000
+Message-ID: <138006.c920022909@nixpkgs.nixlore.dev>
+In-Reply-To: <138006@nixpkgs.nixlore.dev>
+References: <138006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137838#discussion_r709191205
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138006#issuecomment-920022909
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-ironicclient/default.nix b/pkgs/development/python-modules/python-ironicclient/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "b55516a72b995f92fb434619cbc1e2effa604c7fcaa6ac4afb8f5af1ea8193a4";
-> +  };
-> +
-> +  buildNativeInputs = [
-> +    pbr
+Result of `nixpkgs-review pr 138006` at 953859d4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done
+  1 package built successfully:
+
+- scala_2_12
+
+  1 suggestion:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/compilers/scala/2.x.nix:40:3:
+```
+   |
+40 |   name = "scala-${version}";
+   |   ^
+```
+Near pkgs/development/compilers/scala/2.x.nix:38:10:
+```
+   |
+38 |   inherit version;
+   |          ^
+```
+--------
+
+Result of `nixpkgs-review pr 138006` at 953859d4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- scala_2_12
+
+  1 suggestion:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/compilers/scala/2.x.nix:40:3:
+```
+   |
+40 |   name = "scala-${version}";
+   |   ^
+```
+Near pkgs/development/compilers/scala/2.x.nix:38:10:
+```
+   |
+38 |   inherit version;
+   |          ^
+```
