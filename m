@@ -1,38 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tilt: 0.22.4 -> 0.22.8
-Date: Wed, 15 Sep 2021 02:27:59 +0000
-Message-ID: <137947.patch.513c51721671@nixpkgs.nixlore.dev>
-In-Reply-To: <137947@nixpkgs.nixlore.dev>
-References: <137947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmt: 2.1.0 -> 2.1.1
+Date: Wed, 15 Sep 2021 02:32:59 +0000
+Message-ID: <137876.c919650169@nixpkgs.nixlore.dev>
+In-Reply-To: <137876@nixpkgs.nixlore.dev>
+References: <137876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137947/commits/513c51721671ef3ba023aa19d3f0b709c04cbc2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137876#issuecomment-919650169
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tilt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137876` at 1c9cbe8a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
-index 5710d456cefb..c43e3459212f 100644
---- a/pkgs/applications/networking/cluster/tilt/default.nix
-+++ b/pkgs/applications/networking/cluster/tilt/default.nix
-@@ -5,13 +5,13 @@ buildGoModule rec {
-   /* Do not use "dev" as a version. If you do, Tilt will consider itself
-     running in development environment and try to serve assets from the
-     source tree, which is not there once build completes.  */
--  version = "0.22.4";
-+  version = "0.22.8";
- 
-   src = fetchFromGitHub {
-     owner  = "tilt-dev";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-bu8U3eJc10tnQhLLX0FwDrlTUVpjZBW7V4gbc/tBTBU=";
-+    sha256 = "sha256-LUx/Ewk7wesHpFbdWZtjEkhYIEkEhJ3XqZ2WywmcqJg=";
-   };
-   vendorSha256 = null;
- 
+  1 package failed to build:
+
+- opensmt <https://gist.github.com/fa006a14fb1ec2075bfe0ee000a2fd7f>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
