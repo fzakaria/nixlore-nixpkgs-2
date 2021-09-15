@@ -1,29 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: 4.3.5 -> 4.3.8
-Date: Wed, 15 Sep 2021 03:11:58 +0000
-Message-ID: <137867.c919663891@nixpkgs.nixlore.dev>
-In-Reply-To: <137867@nixpkgs.nixlore.dev>
-References: <137867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.mdx: 1.10.1 -> 1.11.0
+Date: Wed, 15 Sep 2021 03:14:46 +0000
+Message-ID: <137952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137867#issuecomment-919663891
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137952
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137867` at d5c8c843 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+###### Motivation for this change
 
-- qbittorrent
-- qbittorrent-nox
+https://github.com/realworldocaml/mdx/releases/tag/1.11.0
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 137867` at d5c8c843 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 packages built successfully:
-
-- qbittorrent
-- qbittorrent-nox
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137952
+base-commit: c1285808855381191cbe487dc372bfb90f35ee3e
