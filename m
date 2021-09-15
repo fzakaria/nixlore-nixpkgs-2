@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nlohmann_json: 3.9.1 -> 3.10.2 and make checkPhase work
-Date: Wed, 15 Sep 2021 07:43:57 +0000
-Message-ID: <137019.merged.1631691837@nixpkgs.nixlore.dev>
-In-Reply-To: <137019@nixpkgs.nixlore.dev>
-References: <137019@nixpkgs.nixlore.dev>
+Subject: Re: gitlab: Does not rotate log files
+Date: Wed, 15 Sep 2021 07:57:18 +0000
+Message-ID: <136723.closed.1631692638@nixpkgs.nixlore.dev>
+In-Reply-To: <136723@nixpkgs.nixlore.dev>
+References: <136723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137019
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136723
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74f4bb9c43f4f455d96cc8ff8b12c668629a9435.
+Closed.
