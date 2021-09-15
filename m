@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-firestore: 2.3.1 -> 2.3.2
-Date: Wed, 15 Sep 2021 08:35:19 +0000
-Message-ID: <137975.merged.1631694919@nixpkgs.nixlore.dev>
-In-Reply-To: <137975@nixpkgs.nixlore.dev>
-References: <137975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sensu-go-backend: 6.4.1 -> 6.4.3
+Date: Wed, 15 Sep 2021 08:39:59 +0000
+Message-ID: <137915.rc708969716@nixpkgs.nixlore.dev>
+In-Reply-To: <137915.patch.fd017a7faec0@nixpkgs.nixlore.dev>
+References: <137915@nixpkgs.nixlore.dev> <137915.patch.fd017a7faec0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137915#discussion_r708969716
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c27300ab5e54f37f949f1e952f07f13d912bc26.
+> diff --git a/pkgs/servers/monitoring/sensu-go/default.nix b/pkgs/servers/monitoring/sensu-go/default.nix
+> @@ -4,14 +4,14 @@ let
+>    generic = { subPackages, pname, postInstall ? "" }:
+>      buildGoModule rec {
+>        inherit pname;
+> -      version = "6.4.1";
+> +      version = "6.4.3";
+>        shortRev = "3a1ac58"; # for internal version info
+
+This needs an update.
