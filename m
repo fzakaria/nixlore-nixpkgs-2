@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild: 0.12.27 -> 0.12.28
-Date: Wed, 15 Sep 2021 10:51:12 +0000
-Message-ID: <137992.patch.b7eb0b990b05@nixpkgs.nixlore.dev>
-In-Reply-To: <137992@nixpkgs.nixlore.dev>
-References: <137992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pyroma: backport upstream python-3.7 test fix
+Date: Wed, 15 Sep 2021 10:54:41 +0000
+Message-ID: <137895.c919914123@nixpkgs.nixlore.dev>
+In-Reply-To: <137895@nixpkgs.nixlore.dev>
+References: <137895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137992/commits/b7eb0b990b054146a7f6280725c08add4257642b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137895#issuecomment-919914123
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/esbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 137895` at 6b4002f4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
-index 083d374cd1ac..7e455c1fce40 100644
---- a/pkgs/development/tools/esbuild/default.nix
-+++ b/pkgs/development/tools/esbuild/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "esbuild";
--  version = "0.12.27";
-+  version = "0.12.28";
- 
-   src = fetchFromGitHub {
-     owner = "evanw";
-     repo = "esbuild";
-     rev = "v${version}";
--    sha256 = "sha256-UclUTfm6fxoYEEdEEmO/j+WLZLe8SFzt7+Tej4bR0RU=";
-+    sha256 = "sha256-SCOY70slGjTT9mUtaSr7qa1PF3nD7AM4AyP1CTVeWuY=";
-   };
- 
-   vendorSha256 = "sha256-QPkBR+FscUc3jOvH7olcGUhM6OW4vxawmNJuRQxPuGs=";
+  1 package failed to build:
+
+- prospector <https://gist.github.com/8ed25e2dafa11c7f8f19871fb91ecf02>
+
+  2 packages skipped due to time constraints:
+
+- apache-airflow
+- cq-editor
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
