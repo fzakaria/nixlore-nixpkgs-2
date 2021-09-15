@@ -1,39 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] python3Packages.pyopenuv: 2.1.0 -> 2.2.0
-Date: Wed, 15 Sep 2021 16:12:09 +0000
-Message-ID: <138025.patch.7b77921490b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] python3Packages.yeelight: 0.7.2 -> 0.7.4
+Date: Wed, 15 Sep 2021 16:12:10 +0000
+Message-ID: <138025.patch.19c8d521bb43@nixpkgs.nixlore.dev>
 In-Reply-To: <138025@nixpkgs.nixlore.dev>
 References: <138025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138025/commits/7b77921490b9fb8d08ecc0ed7d986a71c3a51e66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138025/commits/19c8d521bb43cff4c46aeea7ff56ba5de98dd794
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyopenuv/default.nix | 4 ++--
+ pkgs/development/python-modules/yeelight/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopenuv/default.nix b/pkgs/development/python-modules/pyopenuv/default.nix
-index 5560f3811fa3..15f8cf8883e8 100644
---- a/pkgs/development/python-modules/pyopenuv/default.nix
-+++ b/pkgs/development/python-modules/pyopenuv/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/yeelight/default.nix b/pkgs/development/python-modules/yeelight/default.nix
+index 9416ff7ef4e2..36b67e2daa22 100644
+--- a/pkgs/development/python-modules/yeelight/default.nix
++++ b/pkgs/development/python-modules/yeelight/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "pyopenuv";
--  version = "2.1.0";
-+  version = "2.2.0";
-   format = "pyproject";
+   pname = "yeelight";
+-  version = "0.7.3";
++  version = "0.7.4";
+   disabled = pythonOlder "3.4";
  
-   src = fetchFromGitHub {
-     owner = "bachya";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-S2X7cTArjiWOFjQGnrZ4AuhgN8t18wf9d6i9X5thRZg=";
-+    sha256 = "sha256-WYCIQTQbDh9U4nB+dgLXbBJXErC4l5Hnk8K5n4CctCw=";
+   src = fetchFromGitLab {
+     owner = "stavros";
+     repo = "python-yeelight";
+     rev = "v${version}";
+-    sha256 = "sha256-sdSzriAgY3LSOeyPB2Pe1k9iamStZ1OlYXJZviRa+TY=";
++    sha256 = "sha256-qpyD4o8YMVu6DiizuBs/44Vz0oPIMR4/YQwaCDNKpFI=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+   propagatedBuildInputs = [
