@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-utilities: 5.11.0 -> 5.11.1
-Date: Wed, 15 Sep 2021 07:45:49 +0000
-Message-ID: <137744.merged.1631691949@nixpkgs.nixlore.dev>
-In-Reply-To: <137744@nixpkgs.nixlore.dev>
-References: <137744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: save as root fixed
+Date: Wed, 15 Sep 2021 07:46:03 +0000
+Message-ID: <137912.rc708926894@nixpkgs.nixlore.dev>
+In-Reply-To: <137912.patch.ecf4ca4c2363@nixpkgs.nixlore.dev>
+References: <137912@nixpkgs.nixlore.dev> <137912.patch.ecf4ca4c2363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137744
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137912#discussion_r708926894
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e06072f81fdc1c3b55491ef220c12d3ac5163cfc.
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -108,6 +111,30 @@ let
+> [...]
+> +      # we unpack directly into the same name without .asar ending,
+> +      # which is adapted from hacking-skype-tutorial https://www.codepicky.com/hacking-electron-restyle-skype/
+> +      unpacked="resources/app/node_modules"
+> +
+> +      ${nodePackages.asar}/bin/asar extract "$packed" "$unpacked"
+> +      # we change paths to pkexec and bash
+> +      # as described here https://github.com/NixOS/nixpkgs/blob/fc553c0bc5411478e2448a707f74369ae9351e96/pkgs/tools/misc/etcher/default.nix#L49y
+> +      sed -i "
+
+Couldn't you use `patchShebangs`?
