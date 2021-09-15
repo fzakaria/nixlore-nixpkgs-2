@@ -1,38 +1,15 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos: test all hardened linux packages
-Date: Wed, 15 Sep 2021 11:05:02 +0000
-Message-ID: <137993.patch.ece216f87d78@nixpkgs.nixlore.dev>
-In-Reply-To: <137993@nixpkgs.nixlore.dev>
-References: <137993@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 92 on Sway - Menus are invisible and freeze the whole UI
+Date: Wed, 15 Sep 2021 11:05:35 +0000
+Message-ID: <137649.c919921246@nixpkgs.nixlore.dev>
+In-Reply-To: <137649@nixpkgs.nixlore.dev>
+References: <137649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137993/commits/ece216f87d78812b998dae84860673092153f261
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137649#issuecomment-919921246
+X-GitHub-Login: jmc-figueira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/kernel-generic.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
-index 3fdd3995b7aa..bed0dafbc9d8 100644
---- a/nixos/tests/kernel-generic.nix
-+++ b/nixos/tests/kernel-generic.nix
-@@ -23,13 +23,9 @@ let
-         assert "${linuxPackages.kernel.modDirVersion}" in machine.succeed("uname -a")
-       '';
-   }) args);
--  kernels = pkgs.linuxKernel.vanillaPackages // {
-+  kernels = pkgs.linuxKernel.vanillaPackages
-+    // pkgs.linuxKernel.hardenedPackages // {
-     inherit (pkgs.linuxKernel.packages)
--      linux_4_14_hardened
--      linux_4_19_hardened
--      linux_5_4_hardened
--      linux_5_10_hardened
--
-       linux_testing;
-   };
- 
+Unfortunately, it seems the fix has not worked for me. It _may_ be due to using the home-manager module; however, I have overriden its `firefox.package` to use the patched version and the only noticeable difference is that now a tiny vertical line appears where the context menus should be. The freezing caused by it and the fact that the menu itself is still unusable are still present, though.
