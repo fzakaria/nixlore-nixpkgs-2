@@ -1,27 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxychains-ng: init at 4.15
-Date: Wed, 15 Sep 2021 01:18:02 +0000
-Message-ID: <137541.rc708765651@nixpkgs.nixlore.dev>
-In-Reply-To: <137541.rc708757118@nixpkgs.nixlore.dev>
-References: <137541@nixpkgs.nixlore.dev> <137541.rc708757118@nixpkgs.nixlore.dev>
+Subject: Re: autokey does not work on KDE
+Date: Wed, 15 Sep 2021 01:19:49 +0000
+Message-ID: <137417.c919623338@nixpkgs.nixlore.dev>
+In-Reply-To: <137417@nixpkgs.nixlore.dev>
+References: <137417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137541#discussion_r708765651
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137417#issuecomment-919623338
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/proxychains-ng/default.nix b/pkgs/tools/networking/proxychains-ng/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "A preloader which hooks calls to sockets in dynamically linked programs and redirects it through one or more socks/http proxies";
-> +    homepage = "https://github.com/rofl0r/proxychains-ng";
-> +    license = licenses.gpl2Plus;
-> +    maintainers = with maintainers; [ zenithal ];
-> +    platforms = platforms.linux;
+Autokey qt was hard to get working so I chose to delete it during the build
 
-Maybe just check results from ofborg.
+the gtk should work since 
+https://github.com/NixOS/nixpkgs/pull/131165
+This pr and I also updated autokey in it
