@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] X11 fractional scaling patch for gnome-control-center and mutter #137549
-Date: Wed, 15 Sep 2021 18:32:46 +0000
-Message-ID: <137556.c920275564@nixpkgs.nixlore.dev>
-In-Reply-To: <137556@nixpkgs.nixlore.dev>
-References: <137556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macchina: 1.1.3 -> 1.1.4
+Date: Wed, 15 Sep 2021 18:33:18 +0000
+Message-ID: <138032.c920275861@nixpkgs.nixlore.dev>
+In-Reply-To: <138032@nixpkgs.nixlore.dev>
+References: <138032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137556#issuecomment-920275564
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138032#issuecomment-920275861
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone from GNOME team would have to find time to take a look.
+Result of `nixpkgs-review pr 138032` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- macchina
