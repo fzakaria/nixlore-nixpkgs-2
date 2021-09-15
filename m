@@ -1,15 +1,29 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.parany: 12.0.3 -> 12.1.1
-Date: Wed, 15 Sep 2021 05:14:02 +0000
-Message-ID: <137953.c919706188@nixpkgs.nixlore.dev>
-In-Reply-To: <137953@nixpkgs.nixlore.dev>
-References: <137953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
+Date: Wed, 15 Sep 2021 05:18:30 +0000
+Message-ID: <137601.rc708845560@nixpkgs.nixlore.dev>
+In-Reply-To: <137601.patch.4687d7523bd0@nixpkgs.nixlore.dev>
+References: <137601@nixpkgs.nixlore.dev> <137601.patch.4687d7523bd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137953#issuecomment-919706188
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r708845560
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> diff --git a/pkgs/development/libraries/glibc/nix-nss-open-files.patch b/pkgs/development/libraries/glibc/nix-nss-open-files.patch
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +   if (*stream == NULL)
+> +     {
+> +-      *stream = __nss_files_fopen (DATAFILE);
+> +-
+> ++      const char *file = DATAFILE;
+> ++
+> ++      // use the Nix environment vaiable such as `NIX_etc_protocols`
+
+```suggestion
++      // use the Nix environment variable such as `NIX_etc_protocols`
+```
