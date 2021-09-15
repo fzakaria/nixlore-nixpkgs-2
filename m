@@ -1,38 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] nixos/home-assistant: allow serial access for usb discovery and zwave_js
-Date: Wed, 15 Sep 2021 16:12:25 +0000
-Message-ID: <138025.patch.cf755399718e@nixpkgs.nixlore.dev>
-In-Reply-To: <138025@nixpkgs.nixlore.dev>
-References: <138025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.13.2 -> 1.14.0
+Date: Wed, 15 Sep 2021 16:13:39 +0000
+Message-ID: <137986.c920161063@nixpkgs.nixlore.dev>
+In-Reply-To: <137986@nixpkgs.nixlore.dev>
+References: <137986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138025/commits/cf755399718e2d1a1c7f36b48d95c56450f5ecef
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137986#issuecomment-920161063
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-via https://www.home-assistant.io/blog/2021/09/01/release-20219/#usb-discovery
-and https://www.home-assistant.io/integrations/usb/
----
- nixos/modules/services/misc/home-assistant.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index 73ec3b9a17a2..800bea4ff571 100644
---- a/nixos/modules/services/misc/home-assistant.nix
-+++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -310,11 +310,13 @@ in {
-           "serial_pm"
-           "sms"
-           "upb"
-+          "usb"
-           "velbus"
-           "w800rf32"
-           "xbee"
-           "zha"
-           "zwave"
-+          "zwave_js"
-         ];
-       in {
-         ExecStart = "${package}/bin/hass --runner --config '${cfg.configDir}'";
+Hmm... I got the correct version from this PR
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-137986]$ ./results/deno/bin/deno --version
+deno 1.14.0 (release, x86_64-unknown-linux-gnu)
+v8 9.4.146.15
+typescript 4.4.2
+```
