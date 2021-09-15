@@ -1,30 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlibm: 0.7.5 -> 0.8.0
-Date: Wed, 15 Sep 2021 22:44:45 +0000
-Message-ID: <138043.c920439880@nixpkgs.nixlore.dev>
-In-Reply-To: <138043@nixpkgs.nixlore.dev>
-References: <138043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libogg: 1.3.4 -> 1.3.5
+Date: Wed, 15 Sep 2021 22:46:35 +0000
+Message-ID: <137973.c920441650@nixpkgs.nixlore.dev>
+In-Reply-To: <137973@nixpkgs.nixlore.dev>
+References: <137973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138043#issuecomment-920439880
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137973#issuecomment-920441650
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138043` at f76566c4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages marked as broken and skipped:
-
-- julia
-- julia-lts
-- julia_10
-
-  1 package skipped due to time constraints:
-
-- julia_15 (julia-stable)
-
-  2 packages built successfully:
-
-- lite
-- openlibm
+Successfully builds `ffmpeg` and `mplayer` on macos 10.15
