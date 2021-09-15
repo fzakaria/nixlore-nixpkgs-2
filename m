@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "luna-spirito" <luna-spirito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastjet: 3.3.4 -> 3.4.0
-Date: Wed, 15 Sep 2021 15:35:32 +0000
-Message-ID: <136359.merged.1631720132@nixpkgs.nixlore.dev>
-In-Reply-To: <136359@nixpkgs.nixlore.dev>
-References: <136359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
+Date: Wed, 15 Sep 2021 17:17:10 +0000
+Message-ID: <136101.c920213783@nixpkgs.nixlore.dev>
+In-Reply-To: <136101@nixpkgs.nixlore.dev>
+References: <136101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136359
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#issuecomment-920213783
+X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab30920f7e9c40510904c9c93e24122ff2212ebe.
+@humancalico, thanks for reporting, but I could get use of more details... It successfully builds on machine.
