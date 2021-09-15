@@ -1,21 +1,26 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Tue, 14 Sep 2021 08:00:52 +0000
-Message-ID: <128749.c918909343@nixpkgs.nixlore.dev>
-In-Reply-To: <128749@nixpkgs.nixlore.dev>
-References: <128749@nixpkgs.nixlore.dev>
+Date: Wed, 15 Sep 2021 02:21:15 +0000
+Message-ID: <128749.rc708786754@nixpkgs.nixlore.dev>
+In-Reply-To: <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
+References: <128749@nixpkgs.nixlore.dev> <128749.patch.4e0c78ac6623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-918909343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#discussion_r708786754
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-today there was the new nix version released on nixpkgs-unstable
-```
-❯ nix --version
-nix (Nix) 2.4pre20210908_3c56f62
-```
+> diff --git a/pkgs/build-support/fetchnodemodules/default.nix b/pkgs/build-support/fetchnodemodules/default.nix
+> @@ -0,0 +1,102 @@
+> +{ lib, stdenvNoCC, makeWrapper, nodejs }:
+> +
+> +{ src
+> +, hash ? ""
+> +, sha256 ? ""
+> +, name ? null
+> +, production ? true
 
-just saying that the same problem of disappearing derivation happens with that new version as well.
+perhaps the default should be false here ?
+My impression is that fetchNodeModules will fetch the node_modules. There is therefore a high chance that people will use those dependencies to build something. Building will require dev dependencies. I don't see a context in which it would make sense to not have the dev dependencies in the node_modules (since you won't be able to build the related project with it). Actually if you want to optimize the closure size, you might want to first have a dev dependencies, build the project then replace the node_modules folder with only production dependencies.
