@@ -1,46 +1,107 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg.xf86*: fix include dir
-Date: Wed, 15 Sep 2021 16:58:40 +0000
-Message-ID: <138029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg.xf86*: fix include dir
+Date: Wed, 15 Sep 2021 16:58:41 +0000
+Message-ID: <138029.patch.60761842270d@nixpkgs.nixlore.dev>
+In-Reply-To: <138029@nixpkgs.nixlore.dev>
+References: <138029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138029/commits/60761842270d76d00750ddbd0244117ed449b369
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-`installFlags` do not work since .pc files are generated during configure phase. We need to override them with configure flags.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-```
-12 packages updated:
-lxqt-config pa-applet-unstable plasma-desktop plasma-desktop plasma-desktop plasma-desktop xf86-input-evdev xf86-input-joystick xf86-input-libinput xf86-input-mouse xf86-input-synaptics xfce4-settings
-
-2 packages marked as broken and skipped:
-libsForQt512.plasma-desktop libsForQt514.plasma-desktop
-
-9 packages built:
-plasma-desktop lxqt.lxqt-config pa_applet xfce.xfce4-settings xorg.xf86inputevdev xorg.xf86inputjoystick xorg.xf86inputlibinput xorg.xf86inputmouse xorg.xf86inputsynaptics
-```
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`installFlags` do not work since .pc files are generated during
+configure phase. We need to override them with configure flags.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138029
-base-commit: 254847bceaa6ebfcc123b5abbfeb1e49e9e4c5ba
+ pkgs/desktops/lxqt/lxqt-config/default.nix    |  4 ----
+ .../plasma-5/plasma-desktop/default.nix       |  6 -----
+ pkgs/servers/x11/xorg/overrides.nix           | 22 +++++++++----------
+ 3 files changed, 11 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/lxqt-config/default.nix b/pkgs/desktops/lxqt/lxqt-config/default.nix
+index 5913ec7a0d03..60e6ca3d4e82 100644
+--- a/pkgs/desktops/lxqt/lxqt-config/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-config/default.nix
+@@ -51,10 +51,6 @@ mkDerivation rec {
+     xorg.xf86inputlibinput.dev
+   ];
+ 
+-  postPatch = ''
+-    sed -i "/\''${XORG_LIBINPUT_INCLUDE_DIRS}/a ${xorg.xf86inputlibinput.dev}/include/xorg" lxqt-config-input/CMakeLists.txt
+-  '';
+-
+   passthru.updateScript = lxqtUpdateScript { inherit pname version src; };
+ 
+   meta = with lib; {
+diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+index d8ca0ddfdec3..37134f240dc3 100644
+--- a/pkgs/desktops/plasma-5/plasma-desktop/default.nix
++++ b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+@@ -40,14 +40,8 @@ mkDerivation {
+     sed '1i#include <cmath>' -i kcms/touchpad/backends/x11/synapticstouchpad.cpp
+   '';
+   CXXFLAGS = [
+-    "-I${lib.getDev xorgserver}/include/xorg"
+-    "-I${lib.getDev xf86inputsynaptics}/include/xorg"
+     ''-DNIXPKGS_HWCLOCK=\"${lib.getBin util-linux}/sbin/hwclock\"''
+   ];
+-  cmakeFlags = [
+-    "-DEvdev_INCLUDE_DIRS=${lib.getDev xf86inputevdev}/include/xorg"
+-    "-DXORGLIBINPUT_INCLUDE_DIRS=${lib.getDev xf86inputlibinput}/include/xorg"
+-  ];
+   postInstall = ''
+     # Display ~/Desktop contents on the desktop by default.
+     sed -i "''${!outputBin}/share/plasma/shells/org.kde.plasma.desktop/contents/defaults" \
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index ec43ae9d59d4..9932e46839a9 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -367,35 +367,35 @@ self: super:
+   xf86inputevdev = super.xf86inputevdev.overrideAttrs (attrs: {
+     outputs = [ "out" "dev" ]; # to get rid of xorgserver.dev; man is tiny
+     preBuild = "sed -e '/motion_history_proc/d; /history_size/d;' -i src/*.c";
+-    installFlags = [
+-      "sdkdir=${placeholder "out"}/include/xorg"
++    configureFlags = [
++      "--with-sdkdir=${placeholder "dev"}/include/xorg"
+     ];
+   });
+ 
+   xf86inputmouse = super.xf86inputmouse.overrideAttrs (attrs: {
+-    installFlags = [
+-      "sdkdir=${placeholder "out"}/include/xorg"
++    configureFlags = [
++      "--with-sdkdir=${placeholder "out"}/include/xorg"
+     ];
+   });
+ 
+   xf86inputjoystick = super.xf86inputjoystick.overrideAttrs (attrs: {
+-    installFlags = [
+-      "sdkdir=${placeholder "out"}/include/xorg"
++    configureFlags = [
++      "--with-sdkdir=${placeholder "out"}/include/xorg"
+     ];
+   });
+ 
+   xf86inputlibinput = super.xf86inputlibinput.overrideAttrs (attrs: {
+     outputs = [ "out" "dev" ];
+-    installFlags = [
+-      "sdkdir=${placeholder "dev"}/include/xorg"
++    configureFlags = [
++      "--with-sdkdir=${placeholder "dev"}/include/xorg"
+     ];
+   });
+ 
+   xf86inputsynaptics = super.xf86inputsynaptics.overrideAttrs (attrs: {
+     outputs = [ "out" "dev" ]; # *.pc pulls xorgserver.dev
+-    installFlags = [
+-      "sdkdir=${placeholder "out"}/include/xorg"
+-      "configdir=${placeholder "out"}/share/X11/xorg.conf.d"
++    configureFlags = [
++      "--with-sdkdir=${placeholder "dev"}/include/xorg"
++      "--with-xorg-conf-dir=${placeholder "out"}/share/X11/xorg.conf.d"
+     ];
+   });
+ 
