@@ -1,19 +1,21 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] [WIP] Qt 5.15 static build, help needed
-Date: Thu, 16 Sep 2021 07:32:46 +0000
-Message-ID: <136107.c920660873@nixpkgs.nixlore.dev>
-In-Reply-To: <136107@nixpkgs.nixlore.dev>
-References: <136107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Vim remove share/runtime/NAME prefix from the installed folder
+Date: Thu, 16 Sep 2021 09:26:16 +0000
+Message-ID: <136429.c920738297@nixpkgs.nixlore.dev>
+In-Reply-To: <136429@nixpkgs.nixlore.dev>
+References: <136429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136107#issuecomment-920660873
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136429#issuecomment-920738297
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I chose to use clang mainly because `"${pkgsStatic.stdenv.cc.cc.out}/include"` is empty whereas `"${stdenv.cc.cc.out}/include"` isn't. So the easiest way to solve this was to include libc++ instead of relying on the missing include dirs of the static gcc.
+Hello!
 
-gcc's c++ include is fine afaict, it just isn't in $out/include but in a different internal dir when cross-compiling. It still shows up in e.g. `$CC -E -v -`
+I think this PR broke help tags for vim plugins. From my investigation, it seems that the [`move-docs`](https://github.com/NixOS/nixpkgs/blob/bbd6421b0391f8822c68d51a39267bb7ab8ee2c0/pkgs/build-support/setup-hooks/move-docs.sh) setup hook is called, and moves the `$out/doc` folder into `$out/share/doc`, and messes up the `vim-gen-doc` hook.
 
-Not sure why icu has this linking issue, but setting postgresql's NIX_LDFLAGS to `-lstdc++ -lz` when using pkgsStatic and libstdc++ seems to fix the build, so I don't think any llvm-specific overrides are needed there.
+Another (really minor) break from my config, is that now every vim plugin now needs to have the `pname` attribute, which wasn't my case, since I used `writeTextDir` to generate a plugin on the fly.
+
+Thanks for the work as always!
