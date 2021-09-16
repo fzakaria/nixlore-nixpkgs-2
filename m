@@ -1,16 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: Fix compilation on aarch64-darwin
-Date: Thu, 16 Sep 2021 17:03:28 +0000
-Message-ID: <137512.c921075995@nixpkgs.nixlore.dev>
-In-Reply-To: <137512@nixpkgs.nixlore.dev>
-References: <137512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/activation-script: Fix dependencies for dry activation
+Date: Thu, 16 Sep 2021 17:22:45 +0000
+Message-ID: <137508.c921089134@nixpkgs.nixlore.dev>
+In-Reply-To: <137508@nixpkgs.nixlore.dev>
+References: <137508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137512#issuecomment-921075995
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137508#issuecomment-921089134
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about the Clang version? I expected a newer Clang version since Nixpkgs uses a newer Apple SDK on Apple Silicon.
-What I don't understand is why it now fails again when it compiled previously for you.
+@ryantm You should be able to remove your workaround: https://nixpk.gs/pr-tracker.html?pr=137508
