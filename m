@@ -1,17 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Elisp cleanups
-Date: Thu, 16 Sep 2021 23:16:37 +0000
-Message-ID: <137944.c921326005@nixpkgs.nixlore.dev>
-In-Reply-To: <137944@nixpkgs.nixlore.dev>
-References: <137944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livepeer: 0.5.15 -> 0.5.20
+Date: Thu, 16 Sep 2021 23:22:54 +0000
+Message-ID: <138023.c921328649@nixpkgs.nixlore.dev>
+In-Reply-To: <138023@nixpkgs.nixlore.dev>
+References: <138023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137944#issuecomment-921326005
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138023#issuecomment-921328649
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the tarball job. a3c0347b944342995677f46b6c5dc0c02c21e3ac contains invalid syntax.
+Result of `nixpkgs-review pr 138023` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fix in #138199
+  1 package built:
+
+- livepeer
