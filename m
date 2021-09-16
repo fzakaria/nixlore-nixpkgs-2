@@ -1,27 +1,27 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "j-hui" <j-hui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
-Date: Thu, 16 Sep 2021 03:20:10 +0000
-Message-ID: <137601.rc709721217@nixpkgs.nixlore.dev>
-In-Reply-To: <137601.rc708848436@nixpkgs.nixlore.dev>
-References: <137601@nixpkgs.nixlore.dev> <137601.rc708848436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viddy: init at 0.2.1
+Date: Thu, 16 Sep 2021 03:35:20 +0000
+Message-ID: <137833.rc709725636@nixpkgs.nixlore.dev>
+In-Reply-To: <137833.rc708438304@nixpkgs.nixlore.dev>
+References: <137833@nixpkgs.nixlore.dev> <137833.rc708438304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r709721217
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137833#discussion_r709725636
+X-GitHub-Login: j-hui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/nix-nss-open-files.patch b/pkgs/development/libraries/glibc/nix-nss-open-files.patch
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +   if (*stream == NULL)
-> +     {
-> +-      *stream = __nss_files_fopen (DATAFILE);
-> +-
-> ++      const char *file = DATAFILE;
-> ++
-> ++      // use the Nix environment vaiable such as `NIX_etc_protocols`
-> ++      char *path = getenv (NIX_DATAFILE);
+> +let
+> +  pname = "viddy";
+> +  owner = "sachaos";
+> +  version = "0.2.1";
+> +in
+> +buildGoModule {
+> +  name = pname;
+> +  inherit version;
 
-I was wondering why the locale patch doesn't have it.
+fixed, is this ok?
