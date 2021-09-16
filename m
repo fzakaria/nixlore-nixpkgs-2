@@ -1,47 +1,52 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Provide NSS modules globally, make nscd unnecessary
-Date: Thu, 16 Sep 2021 19:34:09 +0000
-Message-ID: <138178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nsswitch: use symlinkJoin instead of makeLibaryPath to build system.nssModules.path
+Date: Thu, 16 Sep 2021 19:34:10 +0000
+Message-ID: <138178.patch.b5a813e82975@nixpkgs.nixlore.dev>
+In-Reply-To: <138178@nixpkgs.nixlore.dev>
+References: <138178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178/commits/b5a813e82975ecb8c55f6a2e6b6926d7ff12e3c0
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Using nscd leaks DNS traffic across namespaces, [causes friction](https://github.com/NixOS/nixpkgs/issues/95107) in general.
+This makes this point to a single folder, not a colon-separated list of
+directories, which makes it much easier to symlink to it (what the
+next commit does).
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/135888
-Fixes: https://github.com/NixOS/nixpkgs/issues/105353
-Cc:    https://github.com/NixOS/nixpkgs/issues/52411#issuecomment-757347201
-
-This was long suggested in https://github.com/NixOS/nixpkgs/issues/55276.
-
-I ran the avahi tests.
-
-See the commit message(s) and release notes for details.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @zhenyavinogradov @3nprob
-
+This makes overriding *already existing* NSS modules harder, as we can't
+just pretend to the list, but it's probably a good idea to explicitly
+handle this, instead of silently shadowing - plus, I'm not aware of
+anything in nixpkgs actually overwriting existing NSS modules.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138178
-base-commit: 8a9595cfc03e00c1b4883cb001c9ee63a18edc1e
+ nixos/modules/config/nsswitch.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
+index 91a36cef10e6..d109be47edcc 100644
+--- a/nixos/modules/config/nsswitch.nix
++++ b/nixos/modules/config/nsswitch.nix
+@@ -14,14 +14,18 @@ with lib;
+       internal = true;
+       default = [];
+       description = ''
+-        Search path for NSS (Name Service Switch) modules.  This allows
+-        several DNS resolution methods to be specified via
++        Path containing NSS (Name Service Switch) modules.
++        This allows several DNS resolution methods to be specified via
+         <filename>/etc/nsswitch.conf</filename>.
+       '';
+       apply = list:
+         {
+           inherit list;
+-          path = makeLibraryPath list;
++          path = pkgs.symlinkJoin
++            {
++              name = "nss-modules";
++              paths = list;
++            } + "/lib";
+         };
+     };
+ 
