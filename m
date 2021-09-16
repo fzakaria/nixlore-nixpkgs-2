@@ -1,17 +1,37 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "afwlehmann" <afwlehmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] vscodium: 1.60.0 -> 1.60.1
-Date: Thu, 16 Sep 2021 07:42:52 +0000
-Message-ID: <138107.c920667029@nixpkgs.nixlore.dev>
-In-Reply-To: <138107@nixpkgs.nixlore.dev>
-References: <138107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] citrix_workspace: 21.06.0.28 -> 21.08.0.40; add glib-networking dependency
+Date: Thu, 16 Sep 2021 07:44:03 +0000
+Message-ID: <138109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138107#issuecomment-920667029
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138109
+X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe rebase on the latest 21.05 commit? You're right it seems unrelated...
+###### Motivation for this change
 
-It's already done, I'm on top of latest commit.
+- Fix an issue where Citrix Workspace complains about glib-networking missing for TLS/SSL support.
+- Have the latest available version of Citrix Workspace at hand.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138109
+base-commit: 80db552f624b82511b3a8c1ac9b9e50829705e89
