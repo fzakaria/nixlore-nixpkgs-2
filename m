@@ -1,27 +1,27 @@
-From: "j-hui" <j-hui@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viddy: init at 0.2.1
-Date: Thu, 16 Sep 2021 03:35:20 +0000
-Message-ID: <137833.rc709725636@nixpkgs.nixlore.dev>
-In-Reply-To: <137833.rc708438304@nixpkgs.nixlore.dev>
-References: <137833@nixpkgs.nixlore.dev> <137833.rc708438304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
+Date: Thu, 16 Sep 2021 03:39:42 +0000
+Message-ID: <137601.rc709727042@nixpkgs.nixlore.dev>
+In-Reply-To: <137601.rc708849362@nixpkgs.nixlore.dev>
+References: <137601@nixpkgs.nixlore.dev> <137601.rc708849362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137833#discussion_r709725636
-X-GitHub-Login: j-hui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r709727042
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/libraries/glibc/nix-nss-open-files.patch b/pkgs/development/libraries/glibc/nix-nss-open-files.patch
+> @@ -0,0 +1,36 @@
 > [...]
-> +let
-> +  pname = "viddy";
-> +  owner = "sachaos";
-> +  version = "0.2.1";
-> +in
-> +buildGoModule {
-> +  name = pname;
-> +  inherit version;
+> +index 1db9e46127..6cef6b2f4e 100644
+> +--- a/nss/nss_files/files-XXX.c
+> ++++ b/nss/nss_files/files-XXX.c
+> +@@ -40,6 +40,7 @@
+> + #define ENTNAME_r	CONCAT(ENTNAME,_r)
+> + 
+> + #define DATAFILE	"/etc/" DATABASE
+> ++#define NIX_DATAFILE "NIX_etc_" DATABASE
 
-fixed, is this ok?
+Thank you for the suggestion.
