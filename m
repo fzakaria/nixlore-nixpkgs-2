@@ -1,35 +1,36 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tomcat-native: 1.2.30 -> 1.2.31
-Date: Thu, 16 Sep 2021 13:19:18 +0000
-Message-ID: <138138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tomcat-native: 1.2.30 -> 1.2.31
+Date: Thu, 16 Sep 2021 13:19:19 +0000
+Message-ID: <138138.patch.1ddc9bd87b32@nixpkgs.nixlore.dev>
+In-Reply-To: <138138@nixpkgs.nixlore.dev>
+References: <138138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138138/commits/1ddc9bd87b32ca9522c5d678583853bb71b1cae4
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-http://tomcat.apache.org/native-doc/miscellaneous/changelog.html
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138138
-base-commit: 4474ecaa3cbfb39fd291ac7f096257e23a380674
+ pkgs/servers/http/tomcat/tomcat-native.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/tomcat/tomcat-native.nix b/pkgs/servers/http/tomcat/tomcat-native.nix
+index dfcbe5d0f18b..cf912d87a1d6 100644
+--- a/pkgs/servers/http/tomcat/tomcat-native.nix
++++ b/pkgs/servers/http/tomcat/tomcat-native.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tomcat-native";
+-  version = "1.2.30";
++  version = "1.2.31";
+ 
+   src = fetchurl {
+     url = "mirror://apache/tomcat/tomcat-connectors/native/${version}/source/${pname}-${version}-src.tar.gz";
+-    sha512 = "51a8c55214de166cace193c3330abe77cabea56c2d05efc8c3408bc06369c328899376c94c572725ebe2887f2faf99fea05d1819fa84c712d57fd309d0476953";
++    sha512 = "2aaa93f0acf3eb780d39faeda3ece3cf053d3b6e2918462f7183070e8ab32232e035e9062f7c07ceb621006d727d3596d9b4b948f4432b4f625327b72fdb0e49";
+   };
+ 
+   sourceRoot = "${pname}-${version}-src/native";
