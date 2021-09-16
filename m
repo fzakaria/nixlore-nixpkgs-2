@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdparm: 1.11 -> 1.12
-Date: Thu, 16 Sep 2021 08:52:53 +0000
-Message-ID: <135995.merged.1631782373@nixpkgs.nixlore.dev>
-In-Reply-To: <135995@nixpkgs.nixlore.dev>
-References: <135995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualbox: fix audio driver loading
+Date: Thu, 16 Sep 2021 11:11:38 +0000
+Message-ID: <136048.merged.1631790698@nixpkgs.nixlore.dev>
+In-Reply-To: <136048@nixpkgs.nixlore.dev>
+References: <136048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135995
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136048
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b28945e2f20e8b45f224721517a6d5c002badea.
+Merged into master as c97f15e81a93594e525b581865d21572b69aa42b.
