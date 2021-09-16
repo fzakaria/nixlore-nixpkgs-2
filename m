@@ -1,36 +1,72 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomcat-native: 1.2.30 -> 1.2.31
-Date: Thu, 16 Sep 2021 13:19:19 +0000
-Message-ID: <138138.patch.1ddc9bd87b32@nixpkgs.nixlore.dev>
-In-Reply-To: <138138@nixpkgs.nixlore.dev>
-References: <138138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.22.1 -> 1.22.2
+Date: Thu, 16 Sep 2021 13:19:30 +0000
+Message-ID: <138135.c920895897@nixpkgs.nixlore.dev>
+In-Reply-To: <138135@nixpkgs.nixlore.dev>
+References: <138135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138138/commits/1ddc9bd87b32ca9522c5d678583853bb71b1cae4
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138135#issuecomment-920895897
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/tomcat/tomcat-native.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 138135` at 946bbca9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/http/tomcat/tomcat-native.nix b/pkgs/servers/http/tomcat/tomcat-native.nix
-index dfcbe5d0f18b..cf912d87a1d6 100644
---- a/pkgs/servers/http/tomcat/tomcat-native.nix
-+++ b/pkgs/servers/http/tomcat/tomcat-native.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tomcat-native";
--  version = "1.2.30";
-+  version = "1.2.31";
- 
-   src = fetchurl {
-     url = "mirror://apache/tomcat/tomcat-connectors/native/${version}/source/${pname}-${version}-src.tar.gz";
--    sha512 = "51a8c55214de166cace193c3330abe77cabea56c2d05efc8c3408bc06369c328899376c94c572725ebe2887f2faf99fea05d1819fa84c712d57fd309d0476953";
-+    sha512 = "2aaa93f0acf3eb780d39faeda3ece3cf053d3b6e2918462f7183070e8ab32232e035e9062f7c07ceb621006d727d3596d9b4b948f4432b4f625327b72fdb0e49";
-   };
- 
-   sourceRoot = "${pname}-${version}-src/native";
+  2 packages built successfully:
+
+- kubectl
+- kubernetes
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/kubernetes/default.nix:37:15:
+```
+   |
+37 |   patches = [ ./fixup-addonmanager-lib-path.patch ];
+   |               ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/cluster/kubernetes/default.nix:62:3:
+```
+   |
+62 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 138135` at 946bbca9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- kubectl
+- kubernetes
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/cluster/kubernetes/default.nix:62:3:
+```
+   |
+62 |   installPhase = ''
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/kubernetes/default.nix:37:15:
+```
+   |
+37 |   patches = [ ./fixup-addonmanager-lib-path.patch ];
+   |               ^
+```
