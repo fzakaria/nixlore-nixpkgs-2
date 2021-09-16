@@ -1,22 +1,27 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kerbrute: init at 0.0.2
-Date: Thu, 16 Sep 2021 11:37:31 +0000
-Message-ID: <138028.rc710034310@nixpkgs.nixlore.dev>
-In-Reply-To: <138028.rc709522568@nixpkgs.nixlore.dev>
-References: <138028@nixpkgs.nixlore.dev> <138028.rc709522568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viddy: init at 0.2.1
+Date: Thu, 16 Sep 2021 11:39:01 +0000
+Message-ID: <137833.rc710035350@nixpkgs.nixlore.dev>
+In-Reply-To: <137833.rc708438304@nixpkgs.nixlore.dev>
+References: <137833@nixpkgs.nixlore.dev> <137833.rc708438304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138028#discussion_r710034310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137833#discussion_r710035350
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -3978,6 +3978,8 @@ in {
->  
->    kerberos = callPackage ../development/python-modules/kerberos { };
->  
-> +  kerbroute = callPackage ../tools/security/kerbrute { };
+> diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +let
+> +  pname = "viddy";
+> +  owner = "sachaos";
+> +  version = "0.2.1";
+> +in
+> +buildGoModule {
+> +  name = pname;
+> +  inherit version;
 
-my bad, it shouldn't be `python-packages.nix` because it does not have any importable module. so callPackage directly in `all-packages.nix` .
+Looks good to me.
