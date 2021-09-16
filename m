@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mark: 6.2 -> 6.3
-Date: Thu, 16 Sep 2021 16:36:28 +0000
-Message-ID: <138143.merged.1631810188@nixpkgs.nixlore.dev>
-In-Reply-To: <138143@nixpkgs.nixlore.dev>
-References: <138143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.35 -> 0.3.36
+Date: Thu, 16 Sep 2021 16:40:14 +0000
+Message-ID: <138160.c921059923@nixpkgs.nixlore.dev>
+In-Reply-To: <138160@nixpkgs.nixlore.dev>
+References: <138160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138143
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138160#issuecomment-921059923
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8c43f8eb7ad74d8fa784d12a789195fdd8120f6.
+Looks like the root-level meson.build did not get updated with the new version upstream so everything still reports 0.3.35. Paths still point to the 0.3.36 package and everything seems to work fine.
+
+EDIT: upstream already has a patch for the build file, will wait a bit to see if they amend the release tag or if we should just pull that patch in manually
