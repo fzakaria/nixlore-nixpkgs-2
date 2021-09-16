@@ -1,48 +1,26 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: make configuration composable
-Date: Thu, 16 Sep 2021 02:58:32 +0000
-Message-ID: <138086.patch.7f6600dc58d3@nixpkgs.nixlore.dev>
-In-Reply-To: <138086@nixpkgs.nixlore.dev>
-References: <138086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve: 0.5.1 -> 0.6.0, refactor, +binlore
+Date: Thu, 16 Sep 2021 03:21:34 +0000
+Message-ID: <138080.c920544847@nixpkgs.nixlore.dev>
+In-Reply-To: <138080@nixpkgs.nixlore.dev>
+References: <138080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138086/commits/7f6600dc58d3f81c6c210bea8a8a06fbe99368d3
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138080#issuecomment-920544847
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit allows to opt out of parts of configuration like:
-```
-  boot.kernel.features = {
-    video = false;
-    sound = false;
-    media = false;
-    virtualisation = false;
-    debug = false;
-    wireless = false;
-    external-firmware = false;
-    staging = false;
-    zram = false;
-    brcmfmac = false;
-  };
-```
+> 1 package failed to build:
+> * [arch-install-scripts](https://gist.github.com/8bd1a7cec7d5f2721c06926e433418ba)
 
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is roughly expected (though `arch-install-scripts` was merged after I branched off master to do this work, so I didn't realize I'd need to prep a fix for it.) I've force-pushed a ~workaround. I'm not testing on linux, so I haven't pre-checked this...
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 1ce4a21e2424..cb4c9a6e865d 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -23,7 +23,7 @@ let
- 
- 
-   # configuration items have to be part of a subattrs
--  flattenKConf =  nested: mapAttrs (_: head) (zipAttrs (attrValues nested));
-+  flattenKConf =  nested: mapAttrs (_: head) (zipAttrs (attrValues (filterAttrs (n: _v: features.${n} or true) nested)));
- 
-   whenPlatformHasEBPFJit =
-     mkIf (stdenv.hostPlatform.isAarch32 ||
+(Note: binlore and resholve will need "real" updates to handle util-linux, but the package is big and it'll take a bit to review it all. The usage that caused the build break above *is* actually a problem--it contains an un-resolved chroot command--but this problem was already present in the package before this update, and I'd guess most people who will want to chroot with it will already have a tolerable copy of chroot on path. I don't think this PR needs to wait for it.)
+
+> 1 suggestion:
+> * warning: unused-argument
+>   Unused argument: `bash`.
+
+Force-pushed a fix.
