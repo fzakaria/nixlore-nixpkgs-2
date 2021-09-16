@@ -1,31 +1,16 @@
-From: "happysalada" <raphael@megzari.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: fix sha256 on linux
-Date: Thu, 16 Sep 2021 16:07:23 +0000
-Message-ID: <138161.patch.65a010bcead2@nixpkgs.nixlore.dev>
-In-Reply-To: <138161@nixpkgs.nixlore.dev>
-References: <138161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] vscodium: 1.60.0 -> 1.60.1
+Date: Thu, 16 Sep 2021 16:08:26 +0000
+Message-ID: <138126.c921036921@nixpkgs.nixlore.dev>
+In-Reply-To: <138126@nixpkgs.nixlore.dev>
+References: <138126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138161/commits/65a010bcead26c971fe5b01bb02c4a9f02d02271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138126#issuecomment-921036921
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 818a0b12ae8e..fb2417389652 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -13,7 +13,7 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1lzw3svnaf11g8g50w3plymy16rbb71lcag46y1q3xdh62jbq8nc";
-+    x86_64-linux = "03z6wpzbvf046sl1mjvvcshy5czvr4bq2f3ajlr8bj39y9df93h9";
-     x86_64-darwin = "0cs5ikf5dxkg9qkyaq75h0rypil80sk6zmbb0s63191gj6l569yl";
-     aarch64-linux = "05ivgn72v05yy3a9qly4qx0qpyjd2r3ygdw978zc8z09694g5x3i";
-     armv7l-linux = "044izh9ap5s50k796zjcfk0p997b7sfryshp4gaxh3yf5qs0w7l9";
+I don't understand how the hash could have changed.
+I'm making a PR to fix this https://github.com/NixOS/nixpkgs/pull/138161
