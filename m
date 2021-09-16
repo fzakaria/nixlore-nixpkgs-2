@@ -1,32 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: remove isMachO helper function
-Date: Thu, 16 Sep 2021 23:17:10 +0000
-Message-ID: <138186.c921326221@nixpkgs.nixlore.dev>
-In-Reply-To: <138186@nixpkgs.nixlore.dev>
-References: <138186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.agda-input: Fix syntax error
+Date: Thu, 16 Sep 2021 23:17:45 +0000
+Message-ID: <138199.merged.1631834265@nixpkgs.nixlore.dev>
+In-Reply-To: <138199@nixpkgs.nixlore.dev>
+References: <138199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138186#issuecomment-921326221
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138199
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this help at all
-
-It does not:
-
-```
-x()
-{
-echo -n $'\xfe\xed\xfa\xcf'
-echo -n $'\xfe'$'\xed'$'\xfa'$'\xcf'
-}
-
-$ $(declare -F)
-x ()
-{
-    echo -n '����';
-    echo -n '�''�''�''�'
-}
-```
+Merged into master as 2cba5968a4a971d745f6af43c21fdcd41f5649b7.
