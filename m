@@ -1,15 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] vscodium: 1.60.0 -> 1.60.1
-Date: Thu, 16 Sep 2021 07:29:42 +0000
-Message-ID: <138107.c920656198@nixpkgs.nixlore.dev>
-In-Reply-To: <138107@nixpkgs.nixlore.dev>
-References: <138107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-agent: 7.30.2 -> 7.31.0
+Date: Thu, 16 Sep 2021 07:30:59 +0000
+Message-ID: <138105.c920658724@nixpkgs.nixlore.dev>
+In-Reply-To: <138105@nixpkgs.nixlore.dev>
+References: <138105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138107#issuecomment-920656198
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138105#issuecomment-920658724
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela or @happysalada : The issue seems to be unrelated to this PR, how can I fix this?
+Result of `nixpkgs-review pr 138105` at f1cf85d1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- datadog-agent
+- datadog-process-agent
+
+--------
+
+Result of `nixpkgs-review pr 138105` at f1cf85d1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- datadog-agent
+- datadog-process-agent
