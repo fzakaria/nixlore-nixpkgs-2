@@ -1,27 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: save as root fixed
-Date: Thu, 16 Sep 2021 21:15:36 +0000
-Message-ID: <137912.rc710492770@nixpkgs.nixlore.dev>
-In-Reply-To: <137912.rc710372714@nixpkgs.nixlore.dev>
-References: <137912@nixpkgs.nixlore.dev> <137912.rc710372714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] electron_12: 12.1.0 -> 12.1.1
+Date: Thu, 16 Sep 2021 22:21:07 +0000
+Message-ID: <137988.merged.1631830867@nixpkgs.nixlore.dev>
+In-Reply-To: <137988@nixpkgs.nixlore.dev>
+References: <137988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137912#discussion_r710492770
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137988
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -108,6 +111,18 @@ let
-> [...]
-> +    postPatch = ''
-> +      # this is a fix for "save as root" functionality
-> +      packed="resources/app/node_modules.asar"
-> +      unpacked="resources/app/node_modules"
-> +      ${nodePackages.asar}/bin/asar extract "$packed" "$unpacked"
-> +      substituteInPlace $unpacked/sudo-prompt/index.js \
-> +        --replace "/usr/bin/pkexec" "/run/wrappers/bin/pkexec" \
-> +        --replace "/bin/bash" "${bash}/bin/bash"
-
-Could you suggest the necessary change? I have, ehm, zero Nix experience.
+Merged into release-21.05 as ebf419e737bb8154b32010a322dcdffbea596443.
