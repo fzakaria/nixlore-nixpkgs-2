@@ -1,17 +1,20 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.35 -> 0.3.36
-Date: Thu, 16 Sep 2021 16:40:14 +0000
-Message-ID: <138160.c921059923@nixpkgs.nixlore.dev>
-In-Reply-To: <138160@nixpkgs.nixlore.dev>
-References: <138160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: fix sha256 on linux
+Date: Thu, 16 Sep 2021 16:47:30 +0000
+Message-ID: <138161.c921064964@nixpkgs.nixlore.dev>
+In-Reply-To: <138161@nixpkgs.nixlore.dev>
+References: <138161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138160#issuecomment-921059923
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138161#issuecomment-921064964
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the root-level meson.build did not get updated with the new version upstream so everything still reports 0.3.35. Paths still point to the 0.3.36 package and everything seems to work fine.
+Result of `nixpkgs-review pr 138161` at 65a010bc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-EDIT: upstream already has a patch for the build file, will wait a bit to see if they amend the release tag or if we should just pull that patch in manually
+  2 packages built successfully:
+
+- vscodium
+- vscodium-fhs
