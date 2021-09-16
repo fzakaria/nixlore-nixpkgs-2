@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] update blink and add related tool sipclients3
-Date: Thu, 16 Sep 2021 21:27:35 +0000
-Message-ID: <136924.rc710502236@nixpkgs.nixlore.dev>
-In-Reply-To: <136924.rc706661422@nixpkgs.nixlore.dev>
-References: <136924@nixpkgs.nixlore.dev> <136924.rc706661422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudatoolkit_11_{3,4}: init at 11.{3,4}.1
+Date: Thu, 16 Sep 2021 21:34:13 +0000
+Message-ID: <136655.c921271302@nixpkgs.nixlore.dev>
+In-Reply-To: <136655@nixpkgs.nixlore.dev>
+References: <136655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924#discussion_r710502236
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655#issuecomment-921271302
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "python3-application";
-> +  version = "3.0.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "AGProjects";
-> +    repo = "python3-application";
-> +    rev = "8209f3334c9b603fc81509333c38909755f663db";
+Right, I'm just worried about the potential linking issues when mixing libstdc++ versions between the stdenv.cc and cuda-host-compiler. For older toolkits our hands are tied, but cudatoolkit.cc = stdenv.cc should be the most reliable combo when permissible.
 
-Than we can't tag this as the version number. Can you just fetch that commit as a patch?
+(Hopefully someday once the gcc packaging is fully modularized, we can rewrap cudatoolkit.cc and stdenv.cc to use the same libstdc++)
