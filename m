@@ -1,36 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.minidump: 0.0.19 -> 0.0.20
-Date: Thu, 16 Sep 2021 21:05:05 +0000
-Message-ID: <138189.patch.f1cae8a9148b@nixpkgs.nixlore.dev>
-In-Reply-To: <138189@nixpkgs.nixlore.dev>
-References: <138189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pysdl2: fix build
+Date: Thu, 16 Sep 2021 21:05:28 +0000
+Message-ID: <138133.c921244348@nixpkgs.nixlore.dev>
+In-Reply-To: <138133@nixpkgs.nixlore.dev>
+References: <138133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138189/commits/f1cae8a9148bed5ccaef8f5e7a645675846b07d2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138133#issuecomment-921244348
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/minidump/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/python-modules/minidump/default.nix b/pkgs/development/python-modules/minidump/default.nix
-index 589b7e351c1e..2f1f4718c611 100644
---- a/pkgs/development/python-modules/minidump/default.nix
-+++ b/pkgs/development/python-modules/minidump/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "minidump";
--  version = "0.0.19";
-+  version = "0.0.20";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "67b3327cb96e319633653a353c6281703772335dc84797d6fdce7daf0b3be077";
-+    sha256 = "1rr91nnlzv7gnbcvv8qhbyx1kh2s4jdv7nv0qka5jya32rzjaigm";
-   };
- 
-   # Upstream doesn't have tests
+Result of `nixpkgs-review pr 138133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages built:
+
+- python38Packages.pysdl2
+- python38Packages.pytmx
+- python39Packages.pysdl2
+- python39Packages.pytmx
+- tauon
