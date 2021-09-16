@@ -1,32 +1,74 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ventoy-bin:_1.0.51_=E2=86=92_1.0.52?=
-Date: Thu, 16 Sep 2021 04:08:06 +0000
-Message-ID: <138094.patch.4f20984a1509@nixpkgs.nixlore.dev>
-In-Reply-To: <138094@nixpkgs.nixlore.dev>
-References: <138094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.gensim: 4.1.0 -> 4.1.1
+Date: Thu, 16 Sep 2021 04:23:48 +0000
+Message-ID: <138087.c920564578@nixpkgs.nixlore.dev>
+In-Reply-To: <138087@nixpkgs.nixlore.dev>
+References: <138087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138094/commits/4f20984a15092ad0b14d82996bb5dc20288272f8
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138087#issuecomment-920564578
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-catch up to upstream
----
- pkgs/tools/cd-dvd/ventoy-bin/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 138087` at 2b928617 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/cd-dvd/ventoy-bin/default.nix b/pkgs/tools/cd-dvd/ventoy-bin/default.nix
-index 334b3abdfc95..cd94a5cd895e 100644
---- a/pkgs/tools/cd-dvd/ventoy-bin/default.nix
-+++ b/pkgs/tools/cd-dvd/ventoy-bin/default.nix
-@@ -11,7 +11,7 @@ let arch = {
- }.${stdenv.hostPlatform.system} or (throw "Unsupported platform ${stdenv.hostPlatform.system}");
- in stdenv.mkDerivation rec {
-   pname = "ventoy-bin";
--  version = "1.0.51";
-+  version = "1.0.52";
- 
-   nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
-   buildInputs = [ hexdump exfat dosfstools e2fsprogs xz util-linux bash parted ];
+  2 packages built successfully:
+
+- python38Packages.gensim
+- python39Packages.gensim
+
+  2 suggestions:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/gensim/default.nix:38:0:
+```
+   |
+38 |     description = "Topic-modelling library";
+   | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/gensim/default.nix:40:5:
+```
+   |
+40 |     license = lib.licenses.lgpl21;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 138087` at 2b928617 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.gensim
+- python39Packages.gensim
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/gensim/default.nix:40:5:
+```
+   |
+40 |     license = lib.licenses.lgpl21;
+   |     ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/gensim/default.nix:38:0:
+```
+   |
+38 |     description = "Topic-modelling library";
+   | ^
+```
