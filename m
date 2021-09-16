@@ -1,17 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] align: init at 1.1.3
-Date: Thu, 16 Sep 2021 18:11:50 +0000
-Message-ID: <137893.r756623043@nixpkgs.nixlore.dev>
-In-Reply-To: <137893@nixpkgs.nixlore.dev>
-References: <137893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins followup
+Date: Thu, 16 Sep 2021 18:14:51 +0000
+Message-ID: <137885.rc710363163@nixpkgs.nixlore.dev>
+In-Reply-To: <137885.patch.087e816e377d@nixpkgs.nixlore.dev>
+References: <137885@nixpkgs.nixlore.dev> <137885.patch.087e816e377d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137893#pullrequestreview-756623043
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137885#discussion_r710363163
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
+> @@ -187,8 +187,10 @@ let
+>  
+>    rtpPath = ".";
+>  
+> -  nativeImpl = packages:
+> -  (let
+> +  /* Generates a packpath folder as expected by vim
+> +  */
 
-[buildGoModule](https://nixos.org/manual/nixpkgs/unstable/#ssec-language-go) is recommended over `buildGoPackage`
+```suggestion
+  # Generates a packpath folder as expected by vim
+```
