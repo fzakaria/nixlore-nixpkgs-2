@@ -1,42 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pueue: 1.0.2 -> 1.0.3
-Date: Thu, 16 Sep 2021 16:50:45 +0000
-Message-ID: <138165.patch.723d7d250b8a@nixpkgs.nixlore.dev>
-In-Reply-To: <138165@nixpkgs.nixlore.dev>
-References: <138165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: fix sha256 on linux
+Date: Thu, 16 Sep 2021 16:54:06 +0000
+Message-ID: <138161.c921069521@nixpkgs.nixlore.dev>
+In-Reply-To: <138161@nixpkgs.nixlore.dev>
+References: <138161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138165/commits/723d7d250b8aae490074c373dd096a2876876438
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138161#issuecomment-921069521
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pueue/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/pueue/default.nix b/pkgs/applications/misc/pueue/default.nix
-index 31879d376f9c..ac79f5be8460 100644
---- a/pkgs/applications/misc/pueue/default.nix
-+++ b/pkgs/applications/misc/pueue/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pueue";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "Nukesor";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rU+/fW7yF71MG5kEqjeJDC3uSBzCy0aUH5aVRpImYE8=";
-+    sha256 = "sha256-1iAXLs3O7EV7LfbXnajlDm75tQtanFInfNWZmnittlk=";
-   };
- 
--  cargoSha256 = "sha256-cmtxVNkYyrkrVXWb7xoJUByl7k1+uYRRVXI8jIHCC7Y=";
-+  cargoSha256 = "sha256-x/qRNxZS++DBq5B9+/9eXN95QZN/FSLi+3XyJ06Y1hg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+I have just hit this issue:
+```
+hash mismatch in fixed-output derivation '/nix/store/4wlfdjg5z3hw9g74s4pwgyd65hcv61kz-VSCodium-linux-x64-1.60.1.tar.gz':
+  wanted: sha256:1lzw3svnaf11g8g50w3plymy16rbb71lcag46y1q3xdh62jbq8nc
+  got:    sha256:03z6wpzbvf046sl1mjvvcshy5czvr4bq2f3ajlr8bj39y9df93h9
+```
