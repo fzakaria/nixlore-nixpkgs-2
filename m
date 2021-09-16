@@ -1,32 +1,66 @@
-From: "abdelq" <abdelq@users.noreply.github.com>
+From: "Abdelhakim Qbaich" <abdelhakim@qbaich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] egl-wayland: 1.1.7 -> 1.1.9
-Date: Thu, 16 Sep 2021 20:00:45 +0000
-Message-ID: <138180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] egl-wayland: 1.1.7 -> 1.1.9
+Date: Thu, 16 Sep 2021 20:00:46 +0000
+Message-ID: <138180.patch.49a2d9ba22d7@nixpkgs.nixlore.dev>
+In-Reply-To: <138180@nixpkgs.nixlore.dev>
+References: <138180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138180/commits/49a2d9ba22d78fc60917fed918c8ebc97ed458ea
 X-GitHub-Login: abdelq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138180
-base-commit: 94da5bc7adb5c0b9623f419b4a774d74a835b37d
+ pkgs/development/libraries/egl-wayland/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/egl-wayland/default.nix b/pkgs/development/libraries/egl-wayland/default.nix
+index 50a74088f2a7..3881f8f7ee38 100644
+--- a/pkgs/development/libraries/egl-wayland/default.nix
++++ b/pkgs/development/libraries/egl-wayland/default.nix
+@@ -5,10 +5,11 @@
+ , meson
+ , ninja
+ , wayland-scanner
++, libGL
+ , libX11
+ , mesa
+-, libGL
+ , wayland
++, wayland-protocols
+ }:
+ 
+ let
+@@ -41,7 +42,7 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "egl-wayland";
+-  version = "1.1.7";
++  version = "1.1.9";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -49,7 +50,7 @@ in stdenv.mkDerivation rec {
+     owner = "Nvidia";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-pqpJ6Uo50BouBU0wGaL21VH5rDiVHKAvJtfzL0YInXU=";
++    sha256 = "sha256-rcmGVEcOtKTR8sVkHV7Xb+8NuKWUapYn+/Fswi4z6Mc=";
+   };
+ 
+   depsBuildBuild = [
+@@ -65,10 +66,11 @@ in stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     eglexternalplatform
++    libGL
+     libX11
+     mesa
+-    libGL
+     wayland
++    wayland-protocols
+   ];
+ 
+   postFixup = ''
