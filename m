@@ -1,32 +1,24 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tomcat10: 10.0.6 -> 10.0.11
-Date: Thu, 16 Sep 2021 13:24:13 +0000
-Message-ID: <138139.patch.2b6f96fc1a86@nixpkgs.nixlore.dev>
-In-Reply-To: <138139@nixpkgs.nixlore.dev>
-References: <138139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyscf: backport of h5py fixes
+Date: Thu, 16 Sep 2021 13:26:12 +0000
+Message-ID: <138130.rc710116254@nixpkgs.nixlore.dev>
+In-Reply-To: <138130.rc710082167@nixpkgs.nixlore.dev>
+References: <138130@nixpkgs.nixlore.dev> <138130.rc710082167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138139/commits/2b6f96fc1a86f55e63db50e78cf66448f853163b
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138130#discussion_r710116254
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
+> @@ -13,6 +13,10 @@ buildPythonPackage rec {
+>      sha256  = "0xbwkjxxysfpqz72qn6n4a0zr2h6sprbcal8j7kzymh7swjy117w";
+>    };
+>  
+> +  # Backport from the 2.0.0 alpha releases of PySCF.
+> +  # H5Py > 3.3 deprecates the file modes, that PySCF sets.
+> +  patches = [ ./h5py.patch ];
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 080657a2ef4b..8b0f814177aa 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -38,7 +38,7 @@ in {
- 
-   tomcat10 = common {
-     versionMajor = "10";
--    versionMinor = "0.6";
--    sha256 = "1bpcxpsfws3b8ykq53vrcx3f04mvs5if80p329jm3x2dvdvj3d9n";
-+    versionMinor = "0.11";
-+    sha256 = "1hjvsxxxavni7bis1hm56281ffmf4x0zdh65zqkrnhqa1rbs0lg2";
-   };
- }
+I have no idea either how to pick that.
