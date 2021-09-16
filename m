@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trenchbroom, ericw-tools: init
-Date: Thu, 16 Sep 2021 17:29:57 +0000
-Message-ID: <138042.merged.1631813397@nixpkgs.nixlore.dev>
-In-Reply-To: <138042@nixpkgs.nixlore.dev>
-References: <138042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: introduce `forEachAttr` = flip mapAttrs
+Date: Thu, 16 Sep 2021 17:51:15 +0000
+Message-ID: <138012.c921108588@nixpkgs.nixlore.dev>
+In-Reply-To: <138012@nixpkgs.nixlore.dev>
+References: <138012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138042
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138012#issuecomment-921108588
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b66ca006c738cbe873703f7957c661875f8d2b4.
+I'm undecided.
+ - It's either this or a pipe operator `{ a = true; b = false; } | mapAttrs (k: v: f k (!v))`
+ - Most attrset functions end in `Attrs`, plural, despite the passed function operating on one attr at a time. `filterAttrs`, etc.
+ - Haskell has `for` instead of `forEach`. `forAttrs { } (k: v: foo)`. This satisfies the previous item and is still grammatically sensible.
+ - `flip mapAttrs { } f` was always an option, but apparently not appealing enough
+ - In open source we all work `forEachAttr` (compulsory dad joke)
