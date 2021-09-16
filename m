@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Fetcher testing
-Date: Thu, 16 Sep 2021 17:34:27 +0000
-Message-ID: <136022.c921097154@nixpkgs.nixlore.dev>
-In-Reply-To: <136022@nixpkgs.nixlore.dev>
-References: <136022@nixpkgs.nixlore.dev>
+Subject: Re: DNS responses are cached
+Date: Thu, 16 Sep 2021 18:03:40 +0000
+Message-ID: <135888.c921120235@nixpkgs.nixlore.dev>
+In-Reply-To: <135888@nixpkgs.nixlore.dev>
+References: <135888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136022#issuecomment-921097154
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135888#issuecomment-921120235
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/593
+Thanks for the digging! In that case, one more reason to work on https://github.com/NixOS/nixpkgs/issues/55276 :-)
