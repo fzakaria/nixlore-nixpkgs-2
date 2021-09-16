@@ -1,47 +1,41 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 8.1.3 -> 8.1.4
-Date: Thu, 16 Sep 2021 15:03:11 +0000
-Message-ID: <138154.patch.72a064fb9844@nixpkgs.nixlore.dev>
-In-Reply-To: <138154@nixpkgs.nixlore.dev>
-References: <138154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zabbix: 4.0.31 -> 4.0.33, 5.0.12 -> 5.0.15
+Date: Thu, 16 Sep 2021 15:07:13 +0000
+Message-ID: <138144.c920986454@nixpkgs.nixlore.dev>
+In-Reply-To: <138144@nixpkgs.nixlore.dev>
+References: <138144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138154/commits/72a064fb9844df2b94b38e85252f20ccad6a917d
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138144#issuecomment-920986454
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v8.1.4
----
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 138144` at 94683a07 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index a297dd0eea95..f1e96dca2b9d 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "grafana";
--  version = "8.1.3";
-+  version = "8.1.4";
- 
-   excludedPackages = "\\(alert_webhook_listener\\|clean-swagger\\|release_publisher\\|slow_proxy\\|slow_proxy_mac\\|macaron\\)";
- 
-@@ -10,12 +10,12 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "sha256-gJO21qTTiP6/8Oln0w89UYEYWb6pIlXvKfiALAUAjnM=";
-+    sha256 = "sha256-fBeiJL40TXY5UHdNUYQhy4wzuaoCidHAidN7aWJ2GnQ=";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "sha256-1ZZMZEErt/OD55mEu/mF2XrsZcDVk700jRkTcYK14rE=";
-+    sha256 = "sha256-a1fY4W8ZfA9wSb1DiNixTnwKhfoJ+salaRXcy1Y2t9Y=";
-   };
- 
-   vendorSha256 = "sha256-DFD6orsM5oDOLgHbCbrD+zNKVGbQT3Izm1VtNCZO40I=";
+  8 packages built successfully:
+
+- zabbix.agent (zabbix50.agent)
+- zabbix.agent2 (zabbix50.agent2)
+- zabbix.proxy-mysql (zabbix50.proxy-mysql)
+- zabbix.proxy-pgsql (zabbix50.proxy-pgsql)
+- zabbix.proxy-sqlite (zabbix50.proxy-sqlite)
+- zabbix.server (zabbix.server-pgsql ,zabbix50.server ,zabbix50.server-pgsql)
+- zabbix.server-mysql (zabbix50.server-mysql)
+- zabbix.web (zabbix50.web)
+
+--------
+
+Result of `nixpkgs-review pr 138144` at 94683a07 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built successfully:
+
+- zabbix.agent (zabbix50.agent)
+- zabbix.agent2 (zabbix50.agent2)
+- zabbix.proxy-mysql (zabbix50.proxy-mysql)
+- zabbix.proxy-pgsql (zabbix50.proxy-pgsql)
+- zabbix.proxy-sqlite (zabbix50.proxy-sqlite)
+- zabbix.server (zabbix.server-pgsql ,zabbix50.server ,zabbix50.server-pgsql)
+- zabbix.server-mysql (zabbix50.server-mysql)
+- zabbix.web (zabbix50.web)
