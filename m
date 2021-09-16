@@ -1,31 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.agate-sql: 0.5.7 -> 0.5.8
-Date: Thu, 16 Sep 2021 02:11:29 +0000
-Message-ID: <138083.c920519640@nixpkgs.nixlore.dev>
-In-Reply-To: <138083@nixpkgs.nixlore.dev>
-References: <138083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2021.8.2 -> 2021.9.0
+Date: Thu, 16 Sep 2021 02:42:11 +0000
+Message-ID: <138068.merged.1631760131@nixpkgs.nixlore.dev>
+In-Reply-To: <138068@nixpkgs.nixlore.dev>
+References: <138068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138083#issuecomment-920519640
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138068
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138083` at dcf4c0e2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- csvkit
-- python38Packages.agate-sql
-- python39Packages.agate-sql
-
---------
-
-Result of `nixpkgs-review pr 138083` at dcf4c0e2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- csvkit
-- python38Packages.agate-sql
-- python39Packages.agate-sql
+Merged into master as 08e938ed272fed96014c946d682cc6bdfef30891.
