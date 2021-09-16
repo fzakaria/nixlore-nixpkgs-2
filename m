@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fclones: add Darwin support, bump 0.14.0 -> 0.15.0
-Date: Thu, 16 Sep 2021 13:15:33 +0000
-Message-ID: <137626.merged.1631798133@nixpkgs.nixlore.dev>
-In-Reply-To: <137626@nixpkgs.nixlore.dev>
-References: <137626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.black: 21.8b0 -> 21.9b0
+Date: Thu, 16 Sep 2021 13:25:09 +0000
+Message-ID: <137799.merged.1631798709@nixpkgs.nixlore.dev>
+In-Reply-To: <137799@nixpkgs.nixlore.dev>
+References: <137799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137626
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137799
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d650c9a0f64506e8f3eaeadfe9c9ac1e8eb90608.
+Merged into staging as 13ab112c111165e28e66cb0c5e275631b5788060.
