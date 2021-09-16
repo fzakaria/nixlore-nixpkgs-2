@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flakes devShells recently broke with weird error
-Date: Thu, 16 Sep 2021 23:26:06 +0000
-Message-ID: <138157.c921330117@nixpkgs.nixlore.dev>
-In-Reply-To: <138157@nixpkgs.nixlore.dev>
-References: <138157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.zfs: 2.1.0 -> 2.1.1
+Date: Thu, 16 Sep 2021 23:32:22 +0000
+Message-ID: <138168.merged.1631835142@nixpkgs.nixlore.dev>
+In-Reply-To: <138168@nixpkgs.nixlore.dev>
+References: <138168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138157#issuecomment-921330117
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138168
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made a temporary fix for this issue, which just involves patching Nix (as opposed to patching stdenv and requiring a full rebuild): https://github.com/nix-community/nix-direnv/issues/113#issuecomment-921328351.
+Merged into master as f65f925f205601ab1f641f130b2b394675f6f375.
