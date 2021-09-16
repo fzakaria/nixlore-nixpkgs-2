@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Vim remove share/runtime/NAME prefix from the installed folder
-Date: Thu, 16 Sep 2021 11:36:55 +0000
-Message-ID: <136429.c920825105@nixpkgs.nixlore.dev>
-In-Reply-To: <136429@nixpkgs.nixlore.dev>
-References: <136429@nixpkgs.nixlore.dev>
+Subject: Re: unable to enable `CONFIG_DEBUG_INFO=y` `CONFIG_DEBUG_INFO_BTF=y` in the kernel
+Date: Thu, 16 Sep 2021 13:00:26 +0000
+Message-ID: <136515.c920879382@nixpkgs.nixlore.dev>
+In-Reply-To: <136515@nixpkgs.nixlore.dev>
+References: <136515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136429#issuecomment-920825105
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136515#issuecomment-920879382
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the report. Will try to fix & add a test for this later today.
+creating a option called `boot.kernelPatches.extraNativeBuildInputs` or something like that would probably be a good choice
