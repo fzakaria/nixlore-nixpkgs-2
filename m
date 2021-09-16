@@ -1,36 +1,59 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpg-tui: 0.7.4 -> 0.8.0
-Date: Thu, 16 Sep 2021 03:57:07 +0000
-Message-ID: <138090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpg-tui: 0.7.4 -> 0.8.0
+Date: Thu, 16 Sep 2021 03:57:08 +0000
+Message-ID: <138090.patch.9d75dd3bad95@nixpkgs.nixlore.dev>
+In-Reply-To: <138090@nixpkgs.nixlore.dev>
+References: <138090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138090/commits/9d75dd3bad956e5b88d35cc69abe469e8ba10a34
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/orhun/gpg-tui/blob/v0.8.0/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138090
-base-commit: 37f27661c17526834ebf1ff5bbcdf83ef0e1a698
+ pkgs/tools/security/gpg-tui/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/gpg-tui/default.nix b/pkgs/tools/security/gpg-tui/default.nix
+index 2f23d218c456..fb9bbcab212b 100644
+--- a/pkgs/tools/security/gpg-tui/default.nix
++++ b/pkgs/tools/security/gpg-tui/default.nix
+@@ -5,6 +5,7 @@
+ , gpgme
+ , libgpgerror
+ , libxcb
++, libxkbcommon
+ , python3
+ , AppKit
+ , Foundation
+@@ -15,16 +16,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gpg-tui";
+-  version = "0.7.4";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "orhun";
+     repo = "gpg-tui";
+     rev = "v${version}";
+-    sha256 = "sha256-PJLiP8o4HMkaHMrsnObpUdGtKLxIuXZhxva34U26i40=";
++    sha256 = "sha256-UUfZd6wTBoOyBdkidzxa3Fyc3GjeGdCT0n7jKmhdNa0=";
+   };
+ 
+-  cargoSha256 = "sha256-6fHMchoJO5Tss6kFTulDmI4aXS3YF5k6RqEWQbh5mNc=";
++  cargoSha256 = "sha256-yX/g/An06nx95IaxjfYVUofvDDS2ZjiNAZf3ivi6ZF0=";
+ 
+   nativeBuildInputs = [
+     gpgme # for gpgme-config
+@@ -36,6 +37,7 @@ rustPlatform.buildRustPackage rec {
+     gpgme
+     libgpgerror
+     libxcb
++    libxkbcommon
+   ] ++ lib.optionals stdenv.isDarwin [
+     AppKit
+     Foundation
