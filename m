@@ -1,15 +1,17 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: openjdk 17
-Date: Wed, 15 Sep 2021 23:56:38 +0000
-Message-ID: <137956.c920469732@nixpkgs.nixlore.dev>
+Date: Thu, 16 Sep 2021 00:00:17 +0000
+Message-ID: <137956.c920471083@nixpkgs.nixlore.dev>
 In-Reply-To: <137956@nixpkgs.nixlore.dev>
 References: <137956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137956#issuecomment-920469732
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137956#issuecomment-920471083
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aliases aren't great, as updating nixpkgs would mean (in this case) going from JDK 11 to JDK 17, which is likely to break something. We already have `openjdk${version}` attrs which can be used to "pin" to a specific JDK release.
+We already had some discussion about that: https://discourse.nixos.org/t/retirement-of-old-openjdk-releases/9929
+
+I still think that the best approach would be that the default jdk should point to the lts release or have a dedicated alias for that.
