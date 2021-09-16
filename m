@@ -1,19 +1,30 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] apr: add patch for CVE-2021-35940
-Date: Thu, 16 Sep 2021 23:34:32 +0000
-Message-ID: <138171.c921333078@nixpkgs.nixlore.dev>
-In-Reply-To: <138171@nixpkgs.nixlore.dev>
-References: <138171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] linuxHardened 2021-09-17
+Date: Thu, 16 Sep 2021 23:36:54 +0000
+Message-ID: <138204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138171#issuecomment-921333078
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138204
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah - I don't think the _full_ things to do template is useful, but I think parts of it are still useful as a way for people to check things off (e.g. like the "Before merging" checkbox the backport has anyway). For backports, especially things like this where there's just a patch with a small non-API-impacting diff, I tend to just do a smoketest of important downstream packages - although as you point out arguably we should be more rigorous for backports, not less :^)
+###### Motivation for this change
 
-Honestly, though, we should be aiming to get to a point where if it's not obviously malicious or bad for other reasons we should try to have sufficient automated tests where we can have reasonable confidence about merging things, or coping with the queue of PRs is impractical. Even having passthru.tests be a selection of "important" downstream packages would be useful for expanding the scope of what ofborg would build - e.g. in this case a full nixpkgs-review probably isn't useful because 100s of PHP-depending packages are... not particularly interesting to build for an apr change.
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Sorry, that was a bit of a rant :P
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138204
+base-commit: c54a79367051b9760cf4081c737d2a6dc03231a2
