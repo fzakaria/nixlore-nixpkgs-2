@@ -1,27 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.zfs: 2.1.0 -> 2.1.1
-Date: Thu, 16 Sep 2021 18:45:56 +0000
-Message-ID: <138168.rc710383708@nixpkgs.nixlore.dev>
-In-Reply-To: <138168.rc710373366@nixpkgs.nixlore.dev>
-References: <138168@nixpkgs.nixlore.dev> <138168.rc710373366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ksnip: init at 1.9.1
+Date: Thu, 16 Sep 2021 18:49:26 +0000
+Message-ID: <138064.rc710386791@nixpkgs.nixlore.dev>
+In-Reply-To: <138064.patch.d687093e669d@nixpkgs.nixlore.dev>
+References: <138064@nixpkgs.nixlore.dev> <138064.patch.d687093e669d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138168#discussion_r710383708
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138064#discussion_r710386791
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -207,23 +207,23 @@ in {
+> diff --git a/pkgs/development/libraries/kColorPicker/default.nix b/pkgs/development/libraries/kColorPicker/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> -    latestCompatibleLinuxPackages = linuxPackages_5_13;
-> +    latestCompatibleLinuxPackages = linuxPackages_5_14;
->  
->      # this package should point to a version / git revision compatible with the latest kernel release
-> -    version = "unstable-2021-08-30";
-> -    rev = "3b89d9518df2c7fd747e349873a3d4d498beb20e";
-> +    version = "2.1.1";
-> +    # rev = "0000000000000000000000000000000000000000";
+> +    sha256 = "1167xwk75yiz697vddbz3lq42l7ckhyl2cvigy4m05qgg9693ksd";
+> +  };
+> +
+> +  dontWrapQtApps = true;
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    qtbase
 
-Like, `master` doesn't add support for 5.15 yet, so what's the point of having an unstable where you don't gain support for any new kernels?
+This belongs into buildInputs.
