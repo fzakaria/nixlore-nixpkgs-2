@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Lemmy UI: init at 0.12.2
-Date: Thu, 16 Sep 2021 15:42:24 +0000
-Message-ID: <137186.c921016109@nixpkgs.nixlore.dev>
-In-Reply-To: <137186@nixpkgs.nixlore.dev>
-References: <137186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: fixup sandbox dns resolution failure
+Date: Thu, 16 Sep 2021 15:47:33 +0000
+Message-ID: <137197.rc710246006@nixpkgs.nixlore.dev>
+In-Reply-To: <137197.rc709868646@nixpkgs.nixlore.dev>
+References: <137197@nixpkgs.nixlore.dev> <137197.rc709868646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137186#issuecomment-921016109
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137197#discussion_r710246006
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind squashing the fix commit into the related other commits? otherwise lgtm
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -229,18 +229,26 @@ in rec {
+> [...]
+> +    ];
+>    });
+>  
+>    nixUnstable = lib.lowPrio (callPackage common rec {
+>      pname = "nix";
+>      version = "2.4${suffix}";
+> -    suffix = "pre20210908_${lib.substring 0 7 src.rev}";
+> +    suffix = "pre20210915_d2c8eed";
 
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/137186
-
-2 packages built:
-lemmy-server lemmy-ui
-```
+a bad rebase / oversight.
