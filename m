@@ -1,17 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudatoolkit_11_{3,4}: init at 11.{3,4}.1
-Date: Thu, 16 Sep 2021 21:25:54 +0000
-Message-ID: <136655.c921261514@nixpkgs.nixlore.dev>
-In-Reply-To: <136655@nixpkgs.nixlore.dev>
-References: <136655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] update blink and add related tool sipclients3
+Date: Thu, 16 Sep 2021 21:27:35 +0000
+Message-ID: <136924.rc710502236@nixpkgs.nixlore.dev>
+In-Reply-To: <136924.rc706661422@nixpkgs.nixlore.dev>
+References: <136924@nixpkgs.nixlore.dev> <136924.rc706661422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655#issuecomment-921261514
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924#discussion_r710502236
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did we agree to use gcc10 for cudatoolkit 11.4? Besides that LGTM. All the samples I tried out work on my machine.
+> diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "python3-application";
+> +  version = "3.0.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "AGProjects";
+> +    repo = "python3-application";
+> +    rev = "8209f3334c9b603fc81509333c38909755f663db";
 
-I picked gcc versions according to the docs [here](https://docs.nvidia.com/cuda/archive/11.3.1/cuda-installation-guide-linux/index.html#system-requirements) and [here](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#system-requirements). So according to NVIDIA they _should_ be happy combos. If we come across issues in updating the `cudatoolkit_11` alias, it should be pretty easy to detect any issues.
+Than we can't tag this as the version number. Can you just fetch that commit as a patch?
