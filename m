@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmsman: 3.7.2 -> 3.7.3
-Date: Thu, 16 Sep 2021 23:39:02 +0000
-Message-ID: <137793.merged.1631835542@nixpkgs.nixlore.dev>
-In-Reply-To: <137793@nixpkgs.nixlore.dev>
-References: <137793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel: use the fixed point instead of let
+Date: Thu, 16 Sep 2021 23:42:58 +0000
+Message-ID: <138054.c921336051@nixpkgs.nixlore.dev>
+In-Reply-To: <138054@nixpkgs.nixlore.dev>
+References: <138054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137793
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138054#issuecomment-921336051
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3da24e504d1946c5649d75e5055327d6f822b80.
+Yeah, I'm pretty bummed that the move completely broke all my kernel overrides, @xaverdh please give this a look if you can.
