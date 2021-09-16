@@ -1,17 +1,24 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.zfs: 2.1.0 -> 2.1.1
-Date: Thu, 16 Sep 2021 18:23:08 +0000
-Message-ID: <138168.c921139823@nixpkgs.nixlore.dev>
-In-Reply-To: <138168@nixpkgs.nixlore.dev>
-References: <138168@nixpkgs.nixlore.dev>
+Date: Thu, 16 Sep 2021 18:23:20 +0000
+Message-ID: <138168.rc710368909@nixpkgs.nixlore.dev>
+In-Reply-To: <138168.rc710368266@nixpkgs.nixlore.dev>
+References: <138168@nixpkgs.nixlore.dev> <138168.rc710368266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138168#issuecomment-921139823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138168#discussion_r710368909
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please also bump `zfsUnstable` to 2.1.1 otherwise `zfsUnstable` would be older than `zfsStable`.
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -207,13 +207,13 @@ in {
+>    # to be adapted
+>    zfsStable = common {
+>      # check the release notes for compatible kernels
+> -    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.14";
+> +    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.15";
+>      latestCompatibleLinuxPackages = linuxPackages_5_13;
 
-Done!
+Done
