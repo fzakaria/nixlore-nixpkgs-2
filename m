@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod: 5.14.3 -> 5.14.4
-Date: Thu, 16 Sep 2021 15:43:00 +0000
-Message-ID: <138067.merged.1631806980@nixpkgs.nixlore.dev>
-In-Reply-To: <138067@nixpkgs.nixlore.dev>
-References: <138067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] difftastic: use existing tree-sitter grammars when possible, bump version
+Date: Thu, 16 Sep 2021 15:44:43 +0000
+Message-ID: <138151.c921017996@nixpkgs.nixlore.dev>
+In-Reply-To: <138151@nixpkgs.nixlore.dev>
+References: <138151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138067
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138151#issuecomment-921017996
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b173e70e4d3e3bdee75866f76a0330d5f065321f.
+Diff LGTM. Will test.
