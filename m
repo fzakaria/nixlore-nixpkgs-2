@@ -1,38 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ticker: 4.2.1 -> 4.3.0
-Date: Thu, 16 Sep 2021 00:23:51 +0000
-Message-ID: <138079.patch.d56ea21008ed@nixpkgs.nixlore.dev>
-In-Reply-To: <138079@nixpkgs.nixlore.dev>
-References: <138079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ksnip: init at 1.9.1
+Date: Thu, 16 Sep 2021 00:24:23 +0000
+Message-ID: <138064.c920481190@nixpkgs.nixlore.dev>
+In-Reply-To: <138064@nixpkgs.nixlore.dev>
+References: <138064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138079/commits/d56ea21008ed2f047b00104b7399485bfe449346
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138064#issuecomment-920481190
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ticker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 138064` at 5f54cb62 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/ticker/default.nix b/pkgs/applications/misc/ticker/default.nix
-index 4de28e6a861a..f268a9f4ecec 100644
---- a/pkgs/applications/misc/ticker/default.nix
-+++ b/pkgs/applications/misc/ticker/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "ticker";
--  version = "4.2.1";
-+  version = "4.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "achannarasappa";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-T9pApuzATohiOUmWa+GBlLrlTNgKNMwtW6fSPO/NS6Y=";
-+    sha256 = "sha256-DdUXT8xrKd114U+CSwIgl7XczxQZGWVZA3tMU7461xY=";
-   };
- 
-   vendorSha256 = "sha256-vTB1RPg1LN44bkWrdGEXR6WRlM/Q2EITUO0yt5ar/zg=";
+  1 package failed to build:
+
+- ksnip <https://gist.github.com/0594119cbcb88fe4870281c5851b09a8>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 138064` at 5f54cb62 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- ksnip
