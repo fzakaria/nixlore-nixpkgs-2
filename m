@@ -1,37 +1,33 @@
 From: "Sibi Prabakaran" <sibi@psibi.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Try fixing it for darwin environments
-Date: Thu, 16 Sep 2021 16:03:24 +0000
-Message-ID: <138159.patch.acdb55278550@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Pass Security too
+Date: Thu, 16 Sep 2021 16:03:25 +0000
+Message-ID: <138159.patch.b1f8d3fffe62@nixpkgs.nixlore.dev>
 In-Reply-To: <138159@nixpkgs.nixlore.dev>
 References: <138159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138159/commits/acdb55278550a80c937eff909e948ee1a106c52a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138159/commits/b1f8d3fffe62be0d83800a2e4661195bdee05eab
 X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/amber/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/amber/default.nix b/pkgs/tools/security/amber/default.nix
-index 591e3a6fd5a7..76b0c1fa9824 100644
---- a/pkgs/tools/security/amber/default.nix
-+++ b/pkgs/tools/security/amber/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{ lib, stdenv, rustPlatform, fetchFromGitHub, Security }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5b6122b70fa1..5ff34ce7ac34 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1096,7 +1096,9 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
  
- rustPlatform.buildRustPackage rec {
-   # Renaming it to amber-secret because another package named amber exists
-@@ -14,6 +14,8 @@ rustPlatform.buildRustPackage rec {
+-  amber-secret = callPackage ../tools/security/amber { };
++  amber-secret = callPackage ../tools/security/amber {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
  
-   cargoSha256 = "0dmhlyrw6yd7p80v7anz5nrd28bcrhq27vzy605dinddvncjn13q";
- 
-+  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
-+
-   meta = with lib; {
-     description = "Manage secret values in-repo via public key cryptography";
-     homepage = "https://github.com/fpco/amber";
+   inherit (callPackages ../development/tools/ammonite {})
+     ammonite_2_12
