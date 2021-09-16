@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-drawer: 0.1.8 -> 0.1.11
-Date: Thu, 16 Sep 2021 14:53:45 +0000
-Message-ID: <138152.patch.992f8ee3a0d5@nixpkgs.nixlore.dev>
-In-Reply-To: <138152@nixpkgs.nixlore.dev>
-References: <138152@nixpkgs.nixlore.dev>
+Subject: kotlin-native
+Date: Thu, 16 Sep 2021 14:57:35 +0000
+Message-ID: <138153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138152/commits/992f8ee3a0d56131ece3417289a86872b14d6aad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138153
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nwg-drawer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/misc/nwg-drawer/default.nix b/pkgs/applications/misc/nwg-drawer/default.nix
-index 305529e4c811..b822a7ed117d 100644
---- a/pkgs/applications/misc/nwg-drawer/default.nix
-+++ b/pkgs/applications/misc/nwg-drawer/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "nwg-drawer";
--  version = "0.1.8";
-+  version = "0.1.11";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-XEMD5Z0RejySamxmkGBDoAj0ARUyPm/31EPuf96Whlk=";
-+    sha256 = "sha256-aUn9zvlNUuvm7Uo0wyzbkSLXfUDcKn1uxAu3pVwq0FA=";
-   };
- 
-   vendorSha256 = "sha256-HyrjquJ91ddkyS8JijHd9HjtfwSQykXCufa2wzl8RNk=";
+Kotlin Native backend (LLVM), tools (example, `cinterop`) and std library.
+
+**Metadata**
+
+* homepage URL: https://kotlinlang.org/docs/native-overview.html
+* source URL: https://github.com/JetBrains/kotlin
+* license: Apache 2
+* platforms: Linux-x86, Darwin-{x86, AArch64}, Windows NT-x86
+
+This issue is mainly to talk a bit about the inclusion before sending a merge request. I think there are 3 options and I am not familiar enough with nixpkgs conventions (or if no conventions exist what the current maintainers would prefer):
+
+a) Include it in the default kotlin package with a flag or as a subexpression.
+b) Include it alongside the default kotlin package (`pkgs/development/compilers/kotlin/native.nix`) as a separate package on top-level.
+c) Include it as another compiler separate from the current kotlin package (`pkgs/development/compilers/kotlin-native/default.nix`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138153
