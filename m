@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] session-desktop-appimage: init at 1.7.1
-Date: Wed, 15 Sep 2021 20:33:08 +0000
-Message-ID: <135831.merged.1631737988@nixpkgs.nixlore.dev>
-In-Reply-To: <135831@nixpkgs.nixlore.dev>
-References: <135831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pueue: 0.12.2 -> 1.0.1
+Date: Thu, 16 Sep 2021 00:52:06 +0000
+Message-ID: <135845.c920491417@nixpkgs.nixlore.dev>
+In-Reply-To: <135845@nixpkgs.nixlore.dev>
+References: <135845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135831
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135845#issuecomment-920491417
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e832f895180fe7eb82bf8de58d3feb8e259080d2.
+@ofborg build pueue
