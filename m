@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mat2: 0.12.1 -> 0.12.2
-Date: Thu, 16 Sep 2021 18:08:52 +0000
-Message-ID: <138164.rc710358916@nixpkgs.nixlore.dev>
-In-Reply-To: <138164.patch.5988f90d301b@nixpkgs.nixlore.dev>
-References: <138164@nixpkgs.nixlore.dev> <138164.patch.5988f90d301b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: 6.7 -> 6.8
+Date: Thu, 16 Sep 2021 18:08:59 +0000
+Message-ID: <138063.c921127662@nixpkgs.nixlore.dev>
+In-Reply-To: <138063@nixpkgs.nixlore.dev>
+References: <138063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138164#discussion_r710358916
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138063#issuecomment-921127662
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-> @@ -50,18 +50,6 @@ buildPythonPackage rec {
->      ./executable-name.patch
->      # hardcode path to mat2 executable
->      ./tests.patch
-> -    # remove for next release
-> -    (fetchpatch {
-
-Please remove the unused fetchpatch from inputs.
+Took slightly different approach: added `texinfo-6.8` in addition to existing `texinfo-6.7`. `gpm` uses `6.7` while default is `6.8`. That is enough to build packages for my system. Will test direct reverse dependencies a bit more and mark it as ready for review.
