@@ -1,38 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmrig: 6.14.1 -> 6.15.0
-Date: Thu, 16 Sep 2021 21:31:49 +0000
-Message-ID: <138193.patch.716c0a510b11@nixpkgs.nixlore.dev>
-In-Reply-To: <138193@nixpkgs.nixlore.dev>
-References: <138193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] github-runner: 2.282.0 -> 2.282.1
+Date: Thu, 16 Sep 2021 21:35:07 +0000
+Message-ID: <138194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138193/commits/716c0a510b115e50347a2be25bbc9440e93ac731
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138194
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xmrig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.05`, triggered by a label in #138115.
 
-diff --git a/pkgs/applications/misc/xmrig/default.nix b/pkgs/applications/misc/xmrig/default.nix
-index c0120e33992f..56c078fd9fc6 100644
---- a/pkgs/applications/misc/xmrig/default.nix
-+++ b/pkgs/applications/misc/xmrig/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xmrig";
--  version = "6.14.1";
-+  version = "6.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "xmrig";
-     repo = "xmrig";
-     rev = "v${version}";
--    sha256 = "sha256-JJ20LKA4gnPXO6d2Cegr3I67k+ZZc69hdL1dTUIF5OM=";
-+    sha256 = "sha256-AsYfByiI5W50T/kOhLtD/kUSwDOWMCo33OZ6WGmNcFk=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138194
+base-commit: 6ffcbaf54d123b5cfc4470465c0afdd7b029ba0b
