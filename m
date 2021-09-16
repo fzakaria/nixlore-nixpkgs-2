@@ -1,37 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.charset-normalizer: 2.0.1 -> 2.0.5
-Date: Thu, 16 Sep 2021 21:04:08 +0000
-Message-ID: <138188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.charset-normalizer: 2.0.1 -> 2.0.5
+Date: Thu, 16 Sep 2021 21:04:09 +0000
+Message-ID: <138188.patch.80b6041520b9@nixpkgs.nixlore.dev>
+In-Reply-To: <138188@nixpkgs.nixlore.dev>
+References: <138188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138188/commits/80b6041520b9cb02caf6d8e40fe93c3c9c5d7581
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.0.5
-
-Change log: https://github.com/Ousret/charset_normalizer/releases/tag/2.0.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138188
-base-commit: 89ee0b0d0272f303dd824f6844c4099af09deb73
+ .../development/python-modules/charset-normalizer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
+index dc0f5e1b296a..66d9e23668b4 100644
+--- a/pkgs/development/python-modules/charset-normalizer/default.nix
++++ b/pkgs/development/python-modules/charset-normalizer/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "charset-normalizer";
+-  version = "2.0.1";
++  version = "2.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Ousret";
+     repo = "charset_normalizer";
+     rev = version;
+-    sha256 = "04rnyrqay11kma9pzagi1mzhc0sq37ggpv39kad2d4ynm35v2hfq";
++    sha256 = "0pv6yf5ialc82iimsjbq3gp5hh02pg4a7sdma48gd81h4h8qd627";
+   };
+ 
+   checkInputs = [
