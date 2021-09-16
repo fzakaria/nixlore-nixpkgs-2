@@ -1,24 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.zfs: 2.1.0 -> 2.1.1
-Date: Thu, 16 Sep 2021 18:23:20 +0000
-Message-ID: <138168.rc710368909@nixpkgs.nixlore.dev>
-In-Reply-To: <138168.rc710368266@nixpkgs.nixlore.dev>
-References: <138168@nixpkgs.nixlore.dev> <138168.rc710368266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.userpath: 1.6.0 -> 1.7.0
+Date: Thu, 16 Sep 2021 18:24:34 +0000
+Message-ID: <138147.merged.1631816674@nixpkgs.nixlore.dev>
+In-Reply-To: <138147@nixpkgs.nixlore.dev>
+References: <138147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138168#discussion_r710368909
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138147
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -207,13 +207,13 @@ in {
->    # to be adapted
->    zfsStable = common {
->      # check the release notes for compatible kernels
-> -    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.14";
-> +    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.15";
->      latestCompatibleLinuxPackages = linuxPackages_5_13;
-
-Done
+Merged into master as 53adb97a634b4b0f5af670f1df498c75a2fe020c.
