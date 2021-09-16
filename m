@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] difftastic: use existing tree-sitter grammars when possible, bump version
-Date: Thu, 16 Sep 2021 15:44:43 +0000
-Message-ID: <138151.c921017996@nixpkgs.nixlore.dev>
-In-Reply-To: <138151@nixpkgs.nixlore.dev>
-References: <138151@nixpkgs.nixlore.dev>
+Subject: Re: coc-nvim (and other plugins in NeoVim) not working after latest update on unstable
+Date: Thu, 16 Sep 2021 15:46:19 +0000
+Message-ID: <138084.c921019279@nixpkgs.nixlore.dev>
+In-Reply-To: <138084@nixpkgs.nixlore.dev>
+References: <138084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138151#issuecomment-921017996
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138084#issuecomment-921019279
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff LGTM. Will test.
+probably linked to https://github.com/NixOS/nixpkgs/pull/136429 . Could you share your nix config ? exact commit version ? and ideally a working example in neovim/tests.nix . Do you use nix plug interface ?
