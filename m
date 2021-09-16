@@ -1,55 +1,38 @@
-From: "Phillip Seeber" <phillip.seeber@googlemail.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyscf: backport of h5py fixes, closes #138127
-Date: Thu, 16 Sep 2021 12:16:18 +0000
-Message-ID: <138130.patch.9c6998f54232@nixpkgs.nixlore.dev>
-In-Reply-To: <138130@nixpkgs.nixlore.dev>
-References: <138130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chonburi-font: init at unstable-2021-09-15
+Date: Thu, 16 Sep 2021 12:22:55 +0000
+Message-ID: <138131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138130/commits/9c6998f54232127bd5a083de19e5207a872ef0cf
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138131
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyscf: adding patch explanation
----
- pkgs/development/python-modules/pyscf/default.nix |  4 ++++
- pkgs/development/python-modules/pyscf/h5py.patch  | 13 +++++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyscf/h5py.patch
+OFL font: https://github.com/cadsondemak/chonburi
 
-diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-index 0af38e3f8bea..0be40b5dfe7c 100644
---- a/pkgs/development/python-modules/pyscf/default.nix
-+++ b/pkgs/development/python-modules/pyscf/default.nix
-@@ -13,6 +13,10 @@ buildPythonPackage rec {
-     sha256  = "0xbwkjxxysfpqz72qn6n4a0zr2h6sprbcal8j7kzymh7swjy117w";
-   };
- 
-+  # Backport from the 2.0.0 alpha releases of PySCF.
-+  # H5Py > 3.3 deprecates the file modes, that PySCF sets.
-+  patches = [ ./h5py.patch ];
-+
-   buildInputs = [
-     libcint
-     libxc
-diff --git a/pkgs/development/python-modules/pyscf/h5py.patch b/pkgs/development/python-modules/pyscf/h5py.patch
-new file mode 100644
-index 000000000000..160128633208
---- /dev/null
-+++ b/pkgs/development/python-modules/pyscf/h5py.patch
-@@ -0,0 +1,13 @@
-+diff --git a/pyscf/lib/misc.py b/pyscf/lib/misc.py
-+index ed43689ff..a8a0d0e20 100644
-+--- a/pyscf/lib/misc.py
-++++ b/pyscf/lib/misc.py
-+@@ -42,8 +42,6 @@ if h5py.version.version[:4] == '2.2.':
-+     sys.stderr.write('h5py-%s is found in your environment. '
-+                      'h5py-%s has bug in threading mode.\n'
-+                      'Async-IO is disabled.\n' % ((h5py.version.version,)*2))
-+-if h5py.version.version[:2] == '3.':
-+-    h5py.get_config().default_file_mode = 'a'
-+ 
-+ c_double_p = ctypes.POINTER(ctypes.c_double)
-+ c_int_p = ctypes.POINTER(ctypes.c_int)
+###### Motivation for this change
+
+Another free font, like `kanit-font`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138131
+base-commit: 2ad729547db233161407f3af22566e67628dd63f
