@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/openvpn: add network namespace support
-Date: Fri, 10 Sep 2021 15:08:28 +0000
-Message-ID: <109643.c916977338@nixpkgs.nixlore.dev>
+Date: Thu, 16 Sep 2021 17:51:20 +0000
+Message-ID: <109643.c921108638@nixpkgs.nixlore.dev>
 In-Reply-To: <109643@nixpkgs.nixlore.dev>
 References: <109643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109643#issuecomment-916977338
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109643#issuecomment-921108638
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/585
+- [X] Alias `services.openvpn.server.${server}.{up,down}` to `services.openvpn.server.${server}.settings.{up,down}` using `mkAliasDefinitions`.
+- [X] Add `services.openvpn.server.${server}.enable` option, `true` by default, to disable a server without commenting it out.
