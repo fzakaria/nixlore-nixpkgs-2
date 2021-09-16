@@ -1,19 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "abdelq" <abdelq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Provide NSS modules globally, make nscd unnecessary
-Date: Thu, 16 Sep 2021 19:48:16 +0000
-Message-ID: <138178.c921197148@nixpkgs.nixlore.dev>
-In-Reply-To: <138178@nixpkgs.nixlore.dev>
-References: <138178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libglvnd: 1.3.3 -> 1.3.4
+Date: Thu, 16 Sep 2021 19:59:54 +0000
+Message-ID: <138179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#issuecomment-921197148
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138179
+X-GitHub-Login: abdelq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This needs a bit more testing by more people, and I'm not entirely convinced if we should set `LD_LIBRARY_PATH`, or bake that as a lookup path into glibc.
-> 
-> The disadvantage with `LD_LIBRARY_PATH` is (IIRC) that it won't propagate to systemd units, so we'd need to manually add it to any systemd service file possibly doing NSS lookups.
+###### Things done
 
-If we can avoid having to fix systemd units one by one to use the system DNS, and continuing doing that forever, that sounds like the way to go to me
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138179
+base-commit: f7af99d450d92c34312ce908043222f094c42f78
