@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beautifulsoup4: remove lxml dependency on Darwin
-Date: Thu, 16 Sep 2021 21:10:27 +0000
-Message-ID: <138059.closed.1631826627@nixpkgs.nixlore.dev>
-In-Reply-To: <138059@nixpkgs.nixlore.dev>
-References: <138059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticsearch: support version 6
+Date: Thu, 16 Sep 2021 21:12:49 +0000
+Message-ID: <138163.r756806069@nixpkgs.nixlore.dev>
+In-Reply-To: <138163@nixpkgs.nixlore.dev>
+References: <138163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138059
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138163#pullrequestreview-756806069
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
