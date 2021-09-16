@@ -1,27 +1,31 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kerbrute: init at 0.0.2
-Date: Thu, 16 Sep 2021 18:44:35 +0000
-Message-ID: <138028.rc710382764@nixpkgs.nixlore.dev>
-In-Reply-To: <138028.rc709541028@nixpkgs.nixlore.dev>
-References: <138028@nixpkgs.nixlore.dev> <138028.rc709541028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viddy: init at 0.2.1
+Date: Thu, 16 Sep 2021 18:45:33 +0000
+Message-ID: <137833.rc710383422@nixpkgs.nixlore.dev>
+In-Reply-To: <137833.patch.50e10fe084d4@nixpkgs.nixlore.dev>
+References: <137833@nixpkgs.nixlore.dev> <137833.patch.50e10fe084d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138028#discussion_r710382764
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137833#discussion_r710383422
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/kerbrute/default.nix b/pkgs/tools/security/kerbrute/default.nix
+> diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
 > @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-ok/yttRSkCaEdV4aM2670qERjgDBll6Oi3L5TV5YEEA=";
-> +  };
-> +
-> +  # This package does not have any tests
-> +  doCheck = false;
+> +{ lib, buildGoModule, fetchFromGitHub }:
+> +let
+> +  pname = "viddy";
+> +  owner = "sachaos";
+> +  version = "0.2.1";
+> +in
+> +buildGoModule {
+> +  inherit pname version;
 
-(not if there's no importable module obvs.)
+```suggestion
+
+buildGoModule rec {
+  pname = "viddy";
+  version = "0.2.1";
+```
