@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNS responses are cached
-Date: Thu, 16 Sep 2021 18:03:40 +0000
-Message-ID: <135888.c921120235@nixpkgs.nixlore.dev>
-In-Reply-To: <135888@nixpkgs.nixlore.dev>
-References: <135888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
+Date: Thu, 16 Sep 2021 20:34:11 +0000
+Message-ID: <135789.c921225663@nixpkgs.nixlore.dev>
+In-Reply-To: <135789@nixpkgs.nixlore.dev>
+References: <135789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135888#issuecomment-921120235
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-921225663
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the digging! In that case, one more reason to work on https://github.com/NixOS/nixpkgs/issues/55276 :-)
+This all looks good to me. 7 and 8 both run and function.
