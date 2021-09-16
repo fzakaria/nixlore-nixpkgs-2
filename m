@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-agent: 0.18.2 -> 0.18.4
-Date: Thu, 16 Sep 2021 10:08:06 +0000
-Message-ID: <138119.patch.fea9321b05c1@nixpkgs.nixlore.dev>
-In-Reply-To: <138119@nixpkgs.nixlore.dev>
-References: <138119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pika-backup: 0.3.2 -> 0.3.5
+Date: Thu, 16 Sep 2021 10:11:15 +0000
+Message-ID: <138099.c920769692@nixpkgs.nixlore.dev>
+In-Reply-To: <138099@nixpkgs.nixlore.dev>
+References: <138099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138119/commits/fea9321b05c1ce6937296bbcbac997a9f2bd0150
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138099#issuecomment-920769692
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index c7c3fb37b702..67e611e9bb7d 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "grafana-agent";
--  version = "0.18.2";
-+  version = "0.18.4";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "agent";
--    sha256 = "sha256-yTCFMnOSRgMqL9KD26cYeJcQ1rrUBOf8I+i7IPExP9I=";
-+    sha256 = "sha256-NlktNBVljMgcivB0N/X3aAEJyZK2GyDD7o86qx/5YmQ=";
-   };
- 
-   vendorSha256 = "sha256-MZGOZB/mS3pmZuI35E/QkaNLLhbuW2DfZiih9OCXMj0=";
+Result of `nixpkgs-review pr 138099` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
