@@ -1,27 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: fixup sandbox dns resolution failure
-Date: Thu, 16 Sep 2021 07:46:11 +0000
-Message-ID: <137197.rc709868646@nixpkgs.nixlore.dev>
-In-Reply-To: <137197.patch.df246b8e6cb5@nixpkgs.nixlore.dev>
-References: <137197@nixpkgs.nixlore.dev> <137197.patch.df246b8e6cb5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Fjs=5Fstyle:_0.14.0_?= =?utf-8?q?=E2=86=92_0.14.1?=
+Date: Thu, 16 Sep 2021 07:51:15 +0000
+Message-ID: <137250.merged.1631778675@nixpkgs.nixlore.dev>
+In-Reply-To: <137250@nixpkgs.nixlore.dev>
+References: <137250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137197#discussion_r709868646
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137250
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -229,18 +229,26 @@ in rec {
-> [...]
-> +    ];
->    });
->  
->    nixUnstable = lib.lowPrio (callPackage common rec {
->      pname = "nix";
->      version = "2.4${suffix}";
-> -    suffix = "pre20210908_${lib.substring 0 7 src.rev}";
-> +    suffix = "pre20210915_d2c8eed";
-
-Why stop using the substring function?
+Merged into master as aef38ab3b2c808e26f9afdcf983df12c7e1964a5.
