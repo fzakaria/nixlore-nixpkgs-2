@@ -1,36 +1,43 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] grafana-agent: backport version bumps
-Date: Thu, 16 Sep 2021 15:23:11 +0000
-Message-ID: <138156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] grafana-agent: 0.13.1 -> 0.15.0
+Date: Thu, 16 Sep 2021 15:23:12 +0000
+Message-ID: <138156.patch.402aea0d6d81@nixpkgs.nixlore.dev>
+In-Reply-To: <138156@nixpkgs.nixlore.dev>
+References: <138156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138156/commits/402aea0d6d81f845f2e3bd3c7cf3228da943ef0d
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport the recent version bumps to 21.05.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b1b0903340816b646a6c5d3a9315dd3b77824a2b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138156
-base-commit: 4d7170376374e74c7aa52938004e354de1947373
+ pkgs/servers/monitoring/grafana-agent/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
+index 1f08dc3344a5..41b8b56fc441 100644
+--- a/pkgs/servers/monitoring/grafana-agent/default.nix
++++ b/pkgs/servers/monitoring/grafana-agent/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "grafana-agent";
+-  version = "0.13.1";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "agent";
+-    sha256 = "sha256-ySdBHlUSGIyhMwInoFT90mm+HfAkO/60wBPACQgxDAM=";
++    sha256 = "sha256-mRDd9G/VMbDwp/GYPoUE0v9j+BmUd08wOMJjgcg2qdo=";
+   };
+ 
+-  vendorSha256 = null;
++  vendorSha256 = "sha256-sQFWdBOjfYb1e7ZzHGgtgnuEQCU4xnkJTyzC/9DRcYs=";
+ 
+   # uses go-systemd, which uses libsystemd headers
+   # https://github.com/coreos/go-systemd/issues/351
