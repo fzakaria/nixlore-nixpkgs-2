@@ -1,46 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwacom: 1.11 -> 1.12
-Date: Thu, 16 Sep 2021 17:06:27 +0000
-Message-ID: <138137.c921077995@nixpkgs.nixlore.dev>
-In-Reply-To: <138137@nixpkgs.nixlore.dev>
-References: <138137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anytype: 0.18.68 -> 0.19.0
+Date: Thu, 16 Sep 2021 17:34:13 +0000
+Message-ID: <138166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138137#issuecomment-921077995
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138166
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138137` at 0a9a03f9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  9 packages marked as broken and skipped:
+###### Things done
 
-- googleearth-pro
-- invoice2data
-- keyfinder
-- linuxKernel.packages.hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_latest.virtualbox
-- pdfdiff
-- twinkle
-- unicap
-- xpdf
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2245 packages skipped due to time constraints:
-
-- AusweisApp2
-- OSCAR
-- adapta-gtk-theme
-- adwaita-qt
-- aj-snapshot
-- ajour
-- albert
-- amarok (amarok-kf5)
-- ams
-- android-file-transfer
-- ...
-
-  2 packages built successfully:
-
-- libinput
-- libwacom
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138166
+base-commit: 3b66ca006c738cbe873703f7957c661875f8d2b4
