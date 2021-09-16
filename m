@@ -1,17 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fio: 3.27 -> 3.28
-Date: Thu, 16 Sep 2021 12:34:52 +0000
-Message-ID: <137868.r756239770@nixpkgs.nixlore.dev>
+Date: Thu, 16 Sep 2021 12:34:55 +0000
+Message-ID: <137868.merged.1631795695@nixpkgs.nixlore.dev>
 In-Reply-To: <137868@nixpkgs.nixlore.dev>
 References: <137868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137868#pullrequestreview-756239770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137868
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Merged into master as 2c4f9e3120df86dcbabe4718fd1ae6d7a2157c5c.
