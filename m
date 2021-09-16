@@ -1,35 +1,54 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octopus: add CPU optimization flags
-Date: Thu, 16 Sep 2021 10:58:19 +0000
-Message-ID: <138123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octopus: add CPU optimization flags
+Date: Thu, 16 Sep 2021 10:58:20 +0000
+Message-ID: <138123.patch.bd69f3d6276a@nixpkgs.nixlore.dev>
+In-Reply-To: <138123@nixpkgs.nixlore.dev>
+References: <138123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138123/commits/bd69f3d6276a54d39988203809f3e65a5404cf88
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add some optional to `enable*` flags to make use of AVX-type CPU optimizations offered by the configure scripts.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138123
-base-commit: 0ecf2a99ddbfef2ddb541c0afbfbb27a54c8a8cb
+ .../science/chemistry/octopus/default.nix            | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/chemistry/octopus/default.nix b/pkgs/applications/science/chemistry/octopus/default.nix
+index 1927950c4fc4..732e97b9b095 100644
+--- a/pkgs/applications/science/chemistry/octopus/default.nix
++++ b/pkgs/applications/science/chemistry/octopus/default.nix
+@@ -1,6 +1,10 @@
+ { lib, stdenv, fetchFromGitLab, gfortran, perl, procps
+ , libyaml, libxc, fftw, blas, lapack, gsl, netcdf, arpack, autoreconfHook
+ , python3
++, enableFma ? stdenv.hostPlatform.fmaSupport
++, enableFma4 ? stdenv.hostPlatform.fma4Support
++, enableAvx ? stdenv.hostPlatform.avx2Support
++, enableAvx512 ? stdenv.hostPlatform.avx512Support
+ }:
+ 
+ assert (!blas.isILP64) && (!lapack.isILP64);
+@@ -35,14 +39,18 @@ stdenv.mkDerivation rec {
+     (python3.withPackages (ps: [ ps.pyyaml ]))
+   ];
+ 
+-  configureFlags = [
++  configureFlags = with lib; [
+     "--with-yaml-prefix=${libyaml}"
+     "--with-blas=-lblas"
+     "--with-lapack=-llapack"
+     "--with-fftw-prefix=${fftw.dev}"
+     "--with-gsl-prefix=${gsl}"
+     "--with-libxc-prefix=${libxc}"
+-  ];
++    "--enable-openmp"
++  ] ++ optional enableFma "--enable-fma3"
++    ++ optional enableFma4 "--enable-fma4"
++    ++ optional enableAvx "--enable-avx"
++    ++ optional enableAvx512 "--enable-avx512";
+ 
+   doCheck = false;
+   checkTarget = "check-short";
