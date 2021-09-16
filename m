@@ -1,35 +1,40 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_sbt-extras:_2021-08-04_=E2=86=92_2021-09-15?=
-Date: Thu, 16 Sep 2021 13:32:17 +0000
-Message-ID: <138141@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_sbt-extras:_2021-08-04_=E2=86=92_2021-09-15?=
+Date: Thu, 16 Sep 2021 13:32:18 +0000
+Message-ID: <138141.patch.b5cdae3f9b05@nixpkgs.nixlore.dev>
+In-Reply-To: <138141@nixpkgs.nixlore.dev>
+References: <138141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138141/commits/b5cdae3f9b05bb3b0ef3935b2d7d618ac1ecabe4
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138141
-base-commit: 1d55181de580aef53dce921cf3ae97a1b8a7188c
+ .../development/tools/build-managers/sbt-extras/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/sbt-extras/default.nix b/pkgs/development/tools/build-managers/sbt-extras/default.nix
+index b79e9ff1b7f3..53cb289cb30e 100644
+--- a/pkgs/development/tools/build-managers/sbt-extras/default.nix
++++ b/pkgs/development/tools/build-managers/sbt-extras/default.nix
+@@ -3,14 +3,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sbt-extras";
+-  rev = "d77c348e3f2fdfbd90b51ce0e5894405bb08687c";
+-  version = "2021-08-04";
++  rev = "bd4c3e80a0a07c78407422de13039ce5889fb4b0";
++  version = "2021-09-15";
+ 
+   src = fetchFromGitHub {
+     owner = "paulp";
+     repo = "sbt-extras";
+     inherit rev;
+-    sha256 = "u0stt4w0iK4h+5PMkqjp9m8kqvrKvM3m7lBcV2yXPKU=";
++    sha256 = "NBERpDSY1FoGzD0AXJx1yTG37fjzw+VsTAgkIBfJdhs=";
+   };
+ 
+   dontBuild = true;
