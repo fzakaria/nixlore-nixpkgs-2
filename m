@@ -1,15 +1,19 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-preexec: init at 0.4.1
-Date: Thu, 16 Sep 2021 20:32:34 +0000
-Message-ID: <138066.c921224705@nixpkgs.nixlore.dev>
-In-Reply-To: <138066@nixpkgs.nixlore.dev>
-References: <138066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ticker: 4.2.1 -> 4.3.0
+Date: Thu, 16 Sep 2021 20:32:36 +0000
+Message-ID: <138079.r756773078@nixpkgs.nixlore.dev>
+In-Reply-To: <138079@nixpkgs.nixlore.dev>
+References: <138079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138066#issuecomment-921224705
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138079#pullrequestreview-756773078
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the help @happysalada and thanks for volunteering maintainership @hawkw. Merged to master now.
+Approved.
+
+Change looks good to me. TUI works.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
