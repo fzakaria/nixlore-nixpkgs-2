@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] home-assistant: 2021.8.8 -> 2021.9.6
-Date: Thu, 16 Sep 2021 02:48:39 +0000
-Message-ID: <138025.merged.1631760519@nixpkgs.nixlore.dev>
-In-Reply-To: <138025@nixpkgs.nixlore.dev>
-References: <138025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
+Date: Thu, 16 Sep 2021 03:20:10 +0000
+Message-ID: <137601.rc709721217@nixpkgs.nixlore.dev>
+In-Reply-To: <137601.rc708848436@nixpkgs.nixlore.dev>
+References: <137601@nixpkgs.nixlore.dev> <137601.rc708848436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138025
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r709721217
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f12ff7aa5e7641296d1145235befe6de345decf.
+> diff --git a/pkgs/development/libraries/glibc/nix-nss-open-files.patch b/pkgs/development/libraries/glibc/nix-nss-open-files.patch
+> @@ -0,0 +1,36 @@
+> [...]
+> +   if (*stream == NULL)
+> +     {
+> +-      *stream = __nss_files_fopen (DATAFILE);
+> +-
+> ++      const char *file = DATAFILE;
+> ++
+> ++      // use the Nix environment vaiable such as `NIX_etc_protocols`
+> ++      char *path = getenv (NIX_DATAFILE);
+
+I was wondering why the locale patch doesn't have it.
