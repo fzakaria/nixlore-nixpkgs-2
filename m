@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins followup
-Date: Thu, 16 Sep 2021 18:14:51 +0000
-Message-ID: <137885.rc710363163@nixpkgs.nixlore.dev>
-In-Reply-To: <137885.patch.087e816e377d@nixpkgs.nixlore.dev>
-References: <137885@nixpkgs.nixlore.dev> <137885.patch.087e816e377d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] profetch: 0.1.6 -> 0.1.7
+Date: Thu, 16 Sep 2021 18:23:05 +0000
+Message-ID: <138050.r756634413@nixpkgs.nixlore.dev>
+In-Reply-To: <138050@nixpkgs.nixlore.dev>
+References: <138050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137885#discussion_r710363163
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138050#pullrequestreview-756634413
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
-> @@ -187,8 +187,10 @@ let
->  
->    rtpPath = ".";
->  
-> -  nativeImpl = packages:
-> -  (let
-> +  /* Generates a packpath folder as expected by vim
-> +  */
+Approved.
 
-```suggestion
-  # Generates a packpath folder as expected by vim
-```
+upstream diff doesn't include any changes to the executable
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
