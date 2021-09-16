@@ -1,15 +1,16 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] nixos/sourcehut: updates, fixes, hardening
-Date: Wed, 15 Sep 2021 20:05:46 +0000
-Message-ID: <133984.c920338522@nixpkgs.nixlore.dev>
-In-Reply-To: <133984@nixpkgs.nixlore.dev>
-References: <133984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.perl: Use `dontAddStaticConfigureFlags` instead of overriding
+Date: Thu, 16 Sep 2021 07:19:31 +0000
+Message-ID: <133851.c920642300@nixpkgs.nixlore.dev>
+In-Reply-To: <133851@nixpkgs.nixlore.dev>
+References: <133851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#issuecomment-920338522
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133851#issuecomment-920642300
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] Fix mistake on naming a patch.
+AFAIR, it did...
+I haven't used any of the `pkgsStatic` stuff in a while.
