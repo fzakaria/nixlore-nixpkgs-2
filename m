@@ -1,35 +1,40 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_zen: 5.14.3-zen1 -> 5.14.5-zen1
-Date: Thu, 16 Sep 2021 18:55:19 +0000
-Message-ID: <138172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_zen: 5.14.3-zen1 -> 5.14.5-zen1
+Date: Thu, 16 Sep 2021 18:55:20 +0000
+Message-ID: <138172.patch.4504dc51febc@nixpkgs.nixlore.dev>
+In-Reply-To: <138172@nixpkgs.nixlore.dev>
+References: <138172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138172/commits/4504dc51febcee42ddebe302929ced42d7fd9f40
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138172
-base-commit: 694d075b726ffaf0d27cfaa4ae6ae28422d1284f
+ pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+index 1c064059047e..2b703aac5fb5 100644
+--- a/pkgs/os-specific/linux/kernel/linux-zen.nix
++++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   # having the full version string here makes it easier to update
+-  modDirVersion = "5.14.3-zen1";
++  modDirVersion = "5.14.5-zen1";
+   parts = lib.splitString "-" modDirVersion;
+   version = lib.elemAt parts 0;
+   suffix = lib.elemAt parts 1;
+@@ -19,7 +19,7 @@ buildLinux (args // {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+     rev = "v${modDirVersion}";
+-    sha256 = "sha256-ByewBT+1z83jCuEMmNvtmhHaEk4qjHa2Kgue8wVfPIY=";
++    sha256 = "sha256-QwHSMlBXdwW9xD/evtoCJ+XFFSUhWr8m6oP7Xjtz54Q=";
+   };
+ 
+   structuredExtraConfig = with lib.kernel; {
