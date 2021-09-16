@@ -1,30 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ksnip: init at 1.9.1
-Date: Thu, 16 Sep 2021 00:24:23 +0000
-Message-ID: <138064.c920481190@nixpkgs.nixlore.dev>
-In-Reply-To: <138064@nixpkgs.nixlore.dev>
-References: <138064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resholve: 0.5.1 -> 0.6.0, refactor, +binlore
+Date: Thu, 16 Sep 2021 00:25:43 +0000
+Message-ID: <138080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138064#issuecomment-920481190
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138080
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138064` at 5f54cb62 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+###### Motivation for this change
 
-- ksnip <https://gist.github.com/0594119cbcb88fe4870281c5851b09a8>
+Update resholve from 0.5.1 -> 0.6.0
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+###### Things done
 
---------
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 138064` at 5f54cb62 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+cc @grahamc @cole-h (who have seen/tested/discussed drafts of this changeset)
 
-  1 package built successfully:
-
-- ksnip
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138080
+base-commit: 6cc26a9a3437f42da76c0c841f063acda0e7bbac
