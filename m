@@ -1,56 +1,37 @@
-From: "Winter" <winter@winter.cafe>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: remove isMachO helper function
-Date: Thu, 16 Sep 2021 20:58:26 +0000
-Message-ID: <138186.patch.f8edf7720d7d@nixpkgs.nixlore.dev>
-In-Reply-To: <138186@nixpkgs.nixlore.dev>
-References: <138186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.slack-sdk: 3.10.1 -> 3.11.0
+Date: Thu, 16 Sep 2021 21:00:42 +0000
+Message-ID: <138187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138186/commits/f8edf7720d7ddcc1e9c85f9a00f1797b1112fbdf
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138187
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 488395c0f80e2863e9cf83ffb029a330c8e19573.
+###### Motivation for this change
+Update to latest upstream release  3.11.0
 
-Currently, `nix print-dev-env` fails to execute if this function is present, because of its use of hex literals.
-Until this issue (https://github.com/NixOS/nix/issues/5262) is solved, we should revert this to prevent breakage.
+Change log: https://github.com/slackapi/python-slack-sdk/releases/tag/v3.11.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/stdenv/generic/setup.sh | 23 -----------------------
- 1 file changed, 23 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 4431936e3d40..ec5a5e6dcb9d 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -199,29 +199,6 @@ isELF() {
-     if [ "$magic" = $'\177ELF' ]; then return 0; else return 1; fi
- }
- 
--# Return success if the specified file is a Mach-O object.
--isMachO() {
--    local fn="$1"
--    local fd
--    local magic
--    exec {fd}< "$fn"
--    read -r -n 4 -u "$fd" magic
--    exec {fd}<&-
--    # https://opensource.apple.com/source/lldb/lldb-310.2.36/examples/python/mach_o.py.auto.html
--    if [[ "$magic" = $'\xfe\xed\xfa\xcf' || "$magic" = $'\xcf\xfa\xed\xfe' ]]; then
--        # MH_MAGIC_64 || MH_CIGAM_64
--        return 0;
--    elif [[ "$magic" = $'\xfe\xed\xfa\xce' || "$magic" = $'\xce\xfa\xed\xfe' ]]; then
--        # MH_MAGIC || MH_CIGAM
--        return 0;
--    elif [[ "$magic" = $'\xca\xfe\xba\xbe' || "$magic" = $'\xbe\xba\xfe\xca' ]]; then
--        # FAT_MAGIC || FAT_CIGAM
--        return 0;
--    else
--        return 1;
--    fi
--}
--
- # Return success if the specified file is a script (i.e. starts with
- # "#!").
- isScript() {
+GitHub: https://github.com/NixOS/nixpkgs/pull/138187
+base-commit: 30be7709375f833596d7cb92ec1d5be94e1642c2
