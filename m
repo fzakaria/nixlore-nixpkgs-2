@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drill: 0.7.0 -> 0.7.2
-Date: Thu, 16 Sep 2021 13:09:32 +0000
-Message-ID: <136851.c920886352@nixpkgs.nixlore.dev>
-In-Reply-To: <136851@nixpkgs.nixlore.dev>
-References: <136851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: Add updateScript
+Date: Thu, 16 Sep 2021 13:33:39 +0000
+Message-ID: <137043.merged.1631799219@nixpkgs.nixlore.dev>
+In-Reply-To: <137043@nixpkgs.nixlore.dev>
+References: <137043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136851#issuecomment-920886352
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137043
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin build is failing
+Merged into master as b558d1552b99869ffafab59f958b9cfcf0bcf822.
