@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profetch: 0.1.6 -> 0.1.7
-Date: Thu, 16 Sep 2021 18:23:11 +0000
-Message-ID: <138050.merged.1631816591@nixpkgs.nixlore.dev>
-In-Reply-To: <138050@nixpkgs.nixlore.dev>
-References: <138050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: save as root fixed
+Date: Thu, 16 Sep 2021 18:28:40 +0000
+Message-ID: <137912.rc710372714@nixpkgs.nixlore.dev>
+In-Reply-To: <137912.patch.ecf4ca4c2363@nixpkgs.nixlore.dev>
+References: <137912@nixpkgs.nixlore.dev> <137912.patch.ecf4ca4c2363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138050
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137912#discussion_r710372714
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cffdbf029055288186039449c9527e6f8349ddfa.
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -108,6 +111,18 @@ let
+> [...]
+> +    postPatch = ''
+> +      # this is a fix for "save as root" functionality
+> +      packed="resources/app/node_modules.asar"
+> +      unpacked="resources/app/node_modules"
+> +      ${nodePackages.asar}/bin/asar extract "$packed" "$unpacked"
+> +      substituteInPlace $unpacked/sudo-prompt/index.js \
+> +        --replace "/usr/bin/pkexec" "/run/wrappers/bin/pkexec" \
+> +        --replace "/bin/bash" "${bash}/bin/bash"
+
+Do we need readline support? If so please use bashInteractive.
