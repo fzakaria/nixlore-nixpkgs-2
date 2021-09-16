@@ -1,27 +1,15 @@
-From: "charlieshanley" <charlieshanley@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] update blink and add related tool sipclients3
-Date: Wed, 15 Sep 2021 15:02:47 +0000
-Message-ID: <136924.rc709279255@nixpkgs.nixlore.dev>
-In-Reply-To: <136924.rc706661951@nixpkgs.nixlore.dev>
-References: <136924@nixpkgs.nixlore.dev> <136924.rc706661951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudatoolkit_11_{3,4}: init at 11.{3,4}.1
+Date: Thu, 16 Sep 2021 03:15:04 +0000
+Message-ID: <136655.c920542524@nixpkgs.nixlore.dev>
+In-Reply-To: <136655@nixpkgs.nixlore.dev>
+References: <136655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136924#discussion_r709279255
-X-GitHub-Login: charlieshanley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655#issuecomment-920542524
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python3-sipsimple/default.nix b/pkgs/development/python-modules/python3-sipsimple/default.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +  version = "5.2.6";
-> +
-> +  src =
-> +    fetchFromGitHub {
-> +      name = pname;
-> +      owner = "AGProjects";
-> +      repo = "python3-sipsimple";
-> +      rev = "8271220956f7d76ed467398329530efa4546666a";
-
-A tag was added.
+Did we agree to use gcc10 for cudatoolkit 11.4? Besides that LGTM. All the samples I tried out work on my machine.
