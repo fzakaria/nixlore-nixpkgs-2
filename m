@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.black: 21.8b0 -> 21.9b0
-Date: Thu, 16 Sep 2021 13:25:09 +0000
-Message-ID: <137799.merged.1631798709@nixpkgs.nixlore.dev>
-In-Reply-To: <137799@nixpkgs.nixlore.dev>
-References: <137799@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_scala=5F2=5F12:_2.12.14_=E2=86=92_2.12.15?=
+Date: Thu, 16 Sep 2021 13:31:31 +0000
+Message-ID: <138006.merged.1631799091@nixpkgs.nixlore.dev>
+In-Reply-To: <138006@nixpkgs.nixlore.dev>
+References: <138006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137799
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138006
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 13ab112c111165e28e66cb0c5e275631b5788060.
+Merged into master as d388af3695c73709ce035f0319bd0793c135699a.
