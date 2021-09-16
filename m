@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mat2: 0.12.1 -> 0.12.2
-Date: Thu, 16 Sep 2021 21:58:56 +0000
-Message-ID: <138164.rc710527374@nixpkgs.nixlore.dev>
-In-Reply-To: <138164.rc710358916@nixpkgs.nixlore.dev>
-References: <138164@nixpkgs.nixlore.dev> <138164.rc710358916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] apr: add patch for CVE-2021-35940
+Date: Thu, 16 Sep 2021 22:17:48 +0000
+Message-ID: <138171.c921297223@nixpkgs.nixlore.dev>
+In-Reply-To: <138171@nixpkgs.nixlore.dev>
+References: <138171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138164#discussion_r710527374
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138171#issuecomment-921297223
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-> @@ -50,18 +50,6 @@ buildPythonPackage rec {
->      ./executable-name.patch
->      # hardcode path to mat2 executable
->      ./tests.patch
-> -    # remove for next release
-> -    (fetchpatch {
-
-https://github.com/NixOS/nixpkgs/pull/138196
+I built apr, apache 2.4, php 7.4 / php 8.0 on x86_64-linux. What did you build in #136194?
