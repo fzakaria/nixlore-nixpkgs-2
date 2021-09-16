@@ -1,64 +1,40 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: 0.3.35 -> 0.3.36
-Date: Thu, 16 Sep 2021 16:06:19 +0000
-Message-ID: <138160.patch.996b51ee8569@nixpkgs.nixlore.dev>
-In-Reply-To: <138160@nixpkgs.nixlore.dev>
-References: <138160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscodium: fix sha256 on linux
+Date: Thu, 16 Sep 2021 16:07:22 +0000
+Message-ID: <138161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138160/commits/996b51ee8569d7042ba1d92d87a51e9bf90e73b5
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138161
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/pipewire/bluez-hardware.conf.json       | 12 ++++++++++++
- pkgs/development/libraries/pipewire/default.nix      |  4 ++--
- 2 files changed, 14 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/desktops/pipewire/bluez-hardware.conf.json b/nixos/modules/services/desktops/pipewire/bluez-hardware.conf.json
-index a02cf13aa654..e5e7517e38d4 100644
---- a/nixos/modules/services/desktops/pipewire/bluez-hardware.conf.json
-+++ b/nixos/modules/services/desktops/pipewire/bluez-hardware.conf.json
-@@ -51,6 +51,18 @@
-     {
-       "name": "JBL LIVE650BTNC"
-     },
-+    {
-+      "name": "Motorola DC800",
-+      "no-features": [
-+        "sbc-xq"
-+      ]
-+    },
-+    {
-+      "name": "Motorola S305",
-+      "no-features": [
-+        "sbc-xq"
-+      ]
-+    },
-     {
-       "name": "Soundcore Life P2-L",
-       "no-features": [
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 3fd15f7b36cc..0ada18539984 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -58,7 +58,7 @@ let
- 
-   self = stdenv.mkDerivation rec {
-     pname = "pipewire";
--    version = "0.3.35";
-+    version = "0.3.36";
- 
-     outputs = [
-       "out"
-@@ -77,7 +77,7 @@ let
-       owner = "pipewire";
-       repo = "pipewire";
-       rev = version;
--      sha256 = "sha256-cGH0Hd4c4KLyynMb3LIwElwHD99apNiI40SwZC3KG/s=";
-+      sha256 = "sha256-kwoffB0Hi84T4Q0NaxLxsCyPV4R0LayX9kHmXU/vRPA=";
-     };
- 
-     patches = [
+https://hydra.nixos.org/build/153218137/nixlog/1
+
+I'm wondering how that sha256 could have changed ?
+
+if anybody has a linux machine to test, that would be great.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138161
+base-commit: 413d1cd38b798f8397dba24c2b1dcbd0f39321e4
