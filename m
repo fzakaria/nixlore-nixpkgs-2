@@ -1,38 +1,35 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype: 0.18.68 -> 0.19.0
-Date: Thu, 16 Sep 2021 17:34:14 +0000
-Message-ID: <138166.patch.0e23ab206607@nixpkgs.nixlore.dev>
-In-Reply-To: <138166@nixpkgs.nixlore.dev>
-References: <138166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bloop: 1.4.8 -> 1.4.9
+Date: Thu, 16 Sep 2021 17:36:12 +0000
+Message-ID: <138167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138166/commits/0e23ab20660758703ebd2f29a9d783bae986e838
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138167
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/anytype/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
-index 403973c46e7c..dcd0aa498c5b 100644
---- a/pkgs/applications/misc/anytype/default.nix
-+++ b/pkgs/applications/misc/anytype/default.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "anytype";
--  version = "0.18.68";
-+  version = "0.19.0";
-   name = "Anytype-${version}";
-   nameExecutable = pname;
-   src = fetchurl {
-     url = "https://at9412003.fra1.digitaloceanspaces.com/Anytype-${version}.AppImage";
-     name = "Anytype-${version}.AppImage";
--    sha256 = "sha256-VZYFMUgflc3LEk/nN7eoQbinGQS1AnPHmb8WgKzhGRM=";
-+    sha256 = "sha256-sqCq9/QFygFcOUNCCBReD+eEk/8gvhMsuVD3g/ZPAFg=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit name src; };
- in
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138167
+base-commit: 3b66ca006c738cbe873703f7957c661875f8d2b4
