@@ -1,32 +1,46 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zabbix40: 4.0.31 -> 4.0.33
-Date: Thu, 16 Sep 2021 13:37:05 +0000
-Message-ID: <138144.patch.68e2c5e22d12@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zabbix50: 5.0.12 -> 5.0.15
+Date: Thu, 16 Sep 2021 13:37:06 +0000
+Message-ID: <138144.patch.94683a072a6f@nixpkgs.nixlore.dev>
 In-Reply-To: <138144@nixpkgs.nixlore.dev>
 References: <138144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138144/commits/68e2c5e22d12b0c4cd14bb7bd788fd83333b8980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138144/commits/94683a072a6f7fc488e76f5cbf835bf80af1f117
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
+ pkgs/servers/monitoring/zabbix/agent2.nix   | 2 +-
  pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
+index 98fafa4265d6..97179fa26680 100644
+--- a/pkgs/servers/monitoring/zabbix/agent2.nix
++++ b/pkgs/servers/monitoring/zabbix/agent2.nix
+@@ -12,7 +12,7 @@ import ./versions.nix ({ version, sha256 }:
+ 
+     modRoot = "src/go";
+ 
+-    vendorSha256 = "07caz0jfy0r1vb1h9mhb169wyn949z9xj0pmvyamr2d8y3k3hbyd";
++    vendorSha256 = "1iyi7lnknr42gbv25illqnnjc7mshv73ih9anc6rxbf87n9s46ac";
+ 
+     nativeBuildInputs = [ autoreconfHook pkg-config ];
+     buildInputs = [ libiconv openssl pcre zlib ];
 diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index 154bc235406e..3cde16bdea5e 100644
+index 3cde16bdea5e..749b68bdcc80 100644
 --- a/pkgs/servers/monitoring/zabbix/versions.nix
 +++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -5,7 +5,7 @@ generic: {
+@@ -1,7 +1,7 @@
+ generic: {
+   v50 = generic {
+-    version = "5.0.12";
+-    sha256 = "1gxlsmvz3m3dm4qqgx5qg5zjs680salah17mdzm3m27w8srg13i5";
++    version = "5.0.15";
++    sha256 = "1q9xwixzdj3w9qmarpp8xbkjphsz4m185br8g6i9f96676hrw5ww";
    };
  
    v40 = generic {
--    version = "4.0.31";
--    sha256 = "1jfawwwqzd9bsywsn4qc7d1j2a4i8d92xg16k0f3y34pbmfm4603";
-+    version = "4.0.33";
-+    sha256 = "05pdqiql6xv1l7cn2piydsfjiaw6np0rbl1n5wg7bc7r4ikiyp4v";
-   };
- }
