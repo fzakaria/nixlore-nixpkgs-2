@@ -1,27 +1,25 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update mongodb to 4.4/5.0
-Date: Thu, 16 Sep 2021 06:37:33 +0000
-Message-ID: <137939.rc709820114@nixpkgs.nixlore.dev>
-In-Reply-To: <137939.rc709373734@nixpkgs.nixlore.dev>
-References: <137939@nixpkgs.nixlore.dev> <137939.rc709373734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.60.0 -> 1.60.1
+Date: Thu, 16 Sep 2021 06:37:47 +0000
+Message-ID: <138003.c920619795@nixpkgs.nixlore.dev>
+In-Reply-To: <138003@nixpkgs.nixlore.dev>
+References: <138003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137939#discussion_r709820114
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138003#issuecomment-920619795
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/1.76.nix b/pkgs/development/libraries/boost/1.76.nix
-> @@ -0,0 +1,14 @@
-> [...]
-> +  src = fetchurl {
-> +    urls = [
-> +      "mirror://sourceforge/boost/boost_1_76_0.tar.bz2"
-> +      "https://dl.bintray.com/boostorg/release/1.76.0/source/boost_1_76_0.tar.bz2"
-> +    ];
-> +    # SHA256 from http://www.boost.org/users/history/version_1_76_0.html
-> +    sha256 = "0hcc661savk32hx65997p0ss1awj6ala4cmz4w7lbi42x6k7nfgh";
-> +  };
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-Yes this is necessary as it is explicitly stated as requirement in downloaded archive. I've separated this update into a separate commit.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-138003-to-release-21.05 origin/release-21.05
+cd .worktree/backport-138003-to-release-21.05
+git checkout -b backport-138003-to-release-21.05
+ancref=$(git merge-base 7ac53ad7b954c1b349d4172c38767e8e77ac4640 6ddc49fac23d751094405a45db810daf2f65a5bf)
+git cherry-pick -x $ancref..6ddc49fac23d751094405a45db810daf2f65a5bf
+```
