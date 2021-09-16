@@ -1,12 +1,12 @@
 From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix: fixup sandbox dns resolution failure
-Date: Thu, 16 Sep 2021 15:47:33 +0000
-Message-ID: <137197.rc710246006@nixpkgs.nixlore.dev>
+Date: Thu, 16 Sep 2021 15:48:54 +0000
+Message-ID: <137197.rc710247215@nixpkgs.nixlore.dev>
 In-Reply-To: <137197.rc709868646@nixpkgs.nixlore.dev>
 References: <137197@nixpkgs.nixlore.dev> <137197.rc709868646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137197#discussion_r710246006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137197#discussion_r710247215
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    suffix = "pre20210908_${lib.substring 0 7 src.rev}";
 > +    suffix = "pre20210915_d2c8eed";
 
-a bad rebase / oversight.
+Thanks for catching that, I fixed
