@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coc-nvim (and other plugins in NeoVim) not working after latest update on unstable
-Date: Thu, 16 Sep 2021 15:46:19 +0000
-Message-ID: <138084.c921019279@nixpkgs.nixlore.dev>
-In-Reply-To: <138084@nixpkgs.nixlore.dev>
-References: <138084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] vscodium: 1.60.0 -> 1.60.1
+Date: Thu, 16 Sep 2021 15:59:13 +0000
+Message-ID: <138126.c921029550@nixpkgs.nixlore.dev>
+In-Reply-To: <138126@nixpkgs.nixlore.dev>
+References: <138126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138084#issuecomment-921019279
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138126#issuecomment-921029550
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-probably linked to https://github.com/NixOS/nixpkgs/pull/136429 . Could you share your nix config ? exact commit version ? and ideally a working example in neovim/tests.nix . Do you use nix plug interface ?
+Good question... Maybe the release was silently pulled and replaced?
