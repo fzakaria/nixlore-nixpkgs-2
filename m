@@ -1,17 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticsearch: support version 6
-Date: Thu, 16 Sep 2021 21:12:49 +0000
-Message-ID: <138163.r756806069@nixpkgs.nixlore.dev>
-In-Reply-To: <138163@nixpkgs.nixlore.dev>
-References: <138163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockle: 0.3.15 -> 0.4.2
+Date: Thu, 16 Sep 2021 21:17:49 +0000
+Message-ID: <138106.r756809464@nixpkgs.nixlore.dev>
+In-Reply-To: <138106@nixpkgs.nixlore.dev>
+References: <138106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138163#pullrequestreview-756806069
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138106#pullrequestreview-756809464
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+`nixpkgs-review` happy, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
