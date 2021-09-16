@@ -1,24 +1,34 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyscf: backport of h5py fixes
-Date: Thu, 16 Sep 2021 13:20:11 +0000
-Message-ID: <138130.rc710110731@nixpkgs.nixlore.dev>
-In-Reply-To: <138130.rc710082167@nixpkgs.nixlore.dev>
-References: <138130@nixpkgs.nixlore.dev> <138130.rc710082167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tomcat: 9.0.46 -> 9.0.53, 10.0.6 -> 10.0.11
+Date: Thu, 16 Sep 2021 13:24:11 +0000
+Message-ID: <138139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138130#discussion_r710110731
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138139
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-> @@ -13,6 +13,10 @@ buildPythonPackage rec {
->      sha256  = "0xbwkjxxysfpqz72qn6n4a0zr2h6sprbcal8j7kzymh7swjy117w";
->    };
->  
-> +  # Backport from the 2.0.0 alpha releases of PySCF.
-> +  # H5Py > 3.3 deprecates the file modes, that PySCF sets.
-> +  patches = [ ./h5py.patch ];
+###### Motivation for this change
 
-Yes, there is [this one](https://github.com/pyscf/pyscf/commit/967f7cf39ab8d273fb6bae6d43b1609c14ef4b39). But it is a merge commit and touches many other files. I haven't found anything how to get a patch from GitHub for just one file from a larger commit diff.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138139
+base-commit: 4474ecaa3cbfb39fd291ac7f096257e23a380674
