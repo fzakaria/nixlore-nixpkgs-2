@@ -1,35 +1,41 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_oh-my-zsh:_2021-09-10_=E2=86=92_2021-09-15?=
-Date: Thu, 16 Sep 2021 13:32:41 +0000
-Message-ID: <138142@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_oh-my-zsh:_2021-09-10_=E2=86=92_2021-09-15?=
+Date: Thu, 16 Sep 2021 13:32:42 +0000
+Message-ID: <138142.patch.58fc4b4a7526@nixpkgs.nixlore.dev>
+In-Reply-To: <138142@nixpkgs.nixlore.dev>
+References: <138142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138142/commits/58fc4b4a7526c130d5cc3142f614b2c55d7a5854
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138142
-base-commit: 1d55181de580aef53dce921cf3ae97a1b8a7188c
+ pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
+index 0681fe08f578..4cdad61a8abf 100644
+--- a/pkgs/shells/zsh/oh-my-zsh/default.nix
++++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
+@@ -5,15 +5,15 @@
+ , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2021-09-10";
++  version = "2021-09-15";
+   pname = "oh-my-zsh";
+-  rev = "735808f48d54aabce540f6c90294e21118104cf4";
++  rev = "93b557e291ba60286bcd49f5d3e4ac61730b3f7c";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "ohmyzsh";
+     repo = "ohmyzsh";
+-    sha256 = "fd/Y6kBqO/RO+LMUdCgGGHdHXWghj1YU+Pch5RLNAP0=";
++    sha256 = "71vJHlr+g8a+mTGBn4Bupog1lsmukJhl+qT8aVnd8pk=";
+   };
+ 
+   installPhase = ''
