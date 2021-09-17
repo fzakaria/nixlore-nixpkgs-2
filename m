@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc901.haskell-language-server: Fix build
-Date: Fri, 17 Sep 2021 14:30:10 +0000
-Message-ID: <138271.c921843970@nixpkgs.nixlore.dev>
-In-Reply-To: <138271@nixpkgs.nixlore.dev>
-References: <138271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq_8_14: init at 8.14+rc1
+Date: Fri, 17 Sep 2021 14:30:11 +0000
+Message-ID: <138274.c921843995@nixpkgs.nixlore.dev>
+In-Reply-To: <138274@nixpkgs.nixlore.dev>
+References: <138274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138271#issuecomment-921843970
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138274#issuecomment-921843995
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build haskell.packages.ghc901.haskell-language-server
+I also got this line in the log linked above: `make[1]: 'bin/votour' is up to date.`
