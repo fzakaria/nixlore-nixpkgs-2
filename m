@@ -1,115 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.fsspec: 2021.07.0 -> 2021.08.1, python3Packages.gcsfs: 2021.07.0 -> 2021.08.1
-Date: Fri, 17 Sep 2021 15:49:32 +0000
-Message-ID: <137276.c921901292@nixpkgs.nixlore.dev>
-In-Reply-To: <137276@nixpkgs.nixlore.dev>
-References: <137276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxychains-ng: init at 4.15
+Date: Fri, 17 Sep 2021 16:14:36 +0000
+Message-ID: <137541.rc711186497@nixpkgs.nixlore.dev>
+In-Reply-To: <137541.rc708757118@nixpkgs.nixlore.dev>
+References: <137541@nixpkgs.nixlore.dev> <137541.rc708757118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137276#issuecomment-921901292
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137541#discussion_r711186497
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137276` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/proxychains-ng/default.nix b/pkgs/tools/networking/proxychains-ng/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "A preloader which hooks calls to sockets in dynamically linked programs and redirects it through one or more socks/http proxies";
+> +    homepage = "https://github.com/rofl0r/proxychains-ng";
+> +    license = licenses.gpl2Plus;
+> +    maintainers = with maintainers; [ zenithal ];
+> +    platforms = platforms.linux;
 
-  8 packages marked as broken and skipped:
-
-- python38Packages.clifford
-- python38Packages.dask-jobqueue
-- python38Packages.dask-xgboost
-- python38Packages.rl-coach
-- python39Packages.clifford
-- python39Packages.dask-jobqueue
-- python39Packages.dask-xgboost
-- python39Packages.rl-coach
-
-  7 packages failed to build:
-
-- python38Packages.gcsfs
-- python38Packages.intake
-- python38Packages.spacy-transformers
-- python38Packages.streamz
-- python39Packages.gcsfs
-- python39Packages.intake
-- python39Packages.spacy-transformers
-
-  76 packages built:
-
-- python38Packages.aplpy
-- python38Packages.asdf
-- python38Packages.batchgenerators
-- python38Packages.caffe
-- python38Packages.dask
-- python38Packages.dask-gateway
-- python38Packages.dask-glm
-- python38Packages.dask-image
-- python38Packages.dask-ml
-- python38Packages.dask-mpi
-- python38Packages.datasets
-- python38Packages.datashader
-- python38Packages.distributed
-- python38Packages.fastparquet
-- python38Packages.fsspec
-- python38Packages.glymur
-- python38Packages.image-match
-- python38Packages.imagecorruptions
-- python38Packages.imgaug
-- python38Packages.mask-rcnn
-- python38Packages.pims
-- python38Packages.pyfftw
-- python38Packages.pyregion
-- python38Packages.pytest-astropy
-- python38Packages.pytest-astropy-header
-- python38Packages.reproject
-- python38Packages.s3fs
-- python38Packages.scikitimage
-- python38Packages.slicedimage
-- python38Packages.sparse
-- python38Packages.spectral-cube
-- python38Packages.stumpy
-- python38Packages.stytra
-- python38Packages.sunpy
-- python38Packages.tensorly
-- python38Packages.tokenizers
-- python38Packages.transformers
-- python39Packages.aplpy
-- python39Packages.asdf
-- python39Packages.batchgenerators
-- python39Packages.caffe
-- python39Packages.dask
-- python39Packages.dask-gateway
-- python39Packages.dask-glm
-- python39Packages.dask-image
-- python39Packages.dask-ml
-- python39Packages.dask-mpi
-- python39Packages.datasets
-- python39Packages.datashader
-- python39Packages.distributed
-- python39Packages.fastparquet
-- python39Packages.fsspec
-- python39Packages.glymur
-- python39Packages.image-match
-- python39Packages.imagecorruptions
-- python39Packages.imgaug
-- python39Packages.mask-rcnn
-- python39Packages.pims
-- python39Packages.pyfftw
-- python39Packages.pyregion
-- python39Packages.pytest-astropy
-- python39Packages.pytest-astropy-header
-- python39Packages.reproject
-- python39Packages.s3fs
-- python39Packages.scikitimage
-- python39Packages.slicedimage
-- python39Packages.sparse
-- python39Packages.spectral-cube
-- python39Packages.streamz
-- python39Packages.stumpy
-- python39Packages.stytra
-- python39Packages.sunpy
-- python39Packages.tensorly
-- python39Packages.tokenizers
-- python39Packages.transformers
-- tts
+[It is failing on darwin](https://logs.nix.ci/?key=nixos/nixpkgs.137541&attempt_id=84056fd3-fec8-4c13-98a0-84eaa683459f) (sorry we are lack of darwin reviewers and CI checks for darwin take long time).
