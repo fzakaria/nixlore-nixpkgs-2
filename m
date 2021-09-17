@@ -1,39 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylitterbot: 2021.8.1 -> 2021.9.0
-Date: Fri, 17 Sep 2021 07:59:36 +0000
-Message-ID: <138244.patch.8270da20bd9c@nixpkgs.nixlore.dev>
-In-Reply-To: <138244@nixpkgs.nixlore.dev>
-References: <138244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.elementpath: 2.3.1 -> 2.3.2
+Date: Fri, 17 Sep 2021 08:12:36 +0000
+Message-ID: <138230.c921599162@nixpkgs.nixlore.dev>
+In-Reply-To: <138230@nixpkgs.nixlore.dev>
+References: <138230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138244/commits/8270da20bd9ca05e1b5a07db10a79874e62b12b6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138230#issuecomment-921599162
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylitterbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 138230` at 2e262173 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
-index a305a8309a93..ac4531328fcf 100644
---- a/pkgs/development/python-modules/pylitterbot/default.nix
-+++ b/pkgs/development/python-modules/pylitterbot/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pylitterbot";
--  version = "2021.8.1";
-+  version = "2021.9.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "natekspencer";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-ULaybf2uV8lY9J9EHlszbnLWZJ0QO7y6BQxvdQX+nMU=";
-+    sha256 = "sha256-S25x9k6vBwnmJq15y5PVUWaTujT9UNHvgIX9uH+N8dY=";
-   };
- 
-   propagatedBuildInputs = [
+  14 packages built successfully:
+
+- banking
+- cyclonedx-python
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- python38Packages.elementpath
+- python38Packages.fints
+- python38Packages.pysaml2
+- python38Packages.sepaxml
+- python38Packages.xmlschema
+- python39Packages.elementpath
+- python39Packages.fints
+- python39Packages.pysaml2
+- python39Packages.sepaxml
+- python39Packages.xmlschema
+
+--------
+
+Result of `nixpkgs-review pr 138230` at 2e262173 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built successfully:
+
+- banking
+- cyclonedx-python
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- python38Packages.elementpath
+- python38Packages.fints
+- python38Packages.pysaml2
+- python38Packages.sepaxml
+- python38Packages.xmlschema
+- python39Packages.elementpath
+- python39Packages.fints
+- python39Packages.pysaml2
+- python39Packages.sepaxml
+- python39Packages.xmlschema
