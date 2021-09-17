@@ -1,18 +1,74 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `https://tarballs.nixos.org/imlib-1.9.15.tar.gz` is 404
-Date: Fri, 17 Sep 2021 07:07:44 +0000
-Message-ID: <138213.c921553141@nixpkgs.nixlore.dev>
-In-Reply-To: <138213@nixpkgs.nixlore.dev>
-References: <138213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.green: fix tests
+Date: Fri, 17 Sep 2021 07:09:14 +0000
+Message-ID: <138221.c921554024@nixpkgs.nixlore.dev>
+In-Reply-To: <138221@nixpkgs.nixlore.dev>
+References: <138221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138213#issuecomment-921553141
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138221#issuecomment-921554024
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-True, but I think that should be reported on https://github.com/NixOS/nixos-org-configurations
-@zimbatm maybe it's something related to https://github.com/NixOS/nixos-org-configurations/issues/161?
+Result of `nixpkgs-review pr 138221` at d272fdaa run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Nonetheless, I still think we should use the Gnome source, because it's also used by other repositories
+  3 packages built successfully:
+
+- passExtensions.pass-audit
+- python38Packages.green
+- python39Packages.green
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/green/default.nix:40:3:
+```
+   |
+40 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/green/default.nix:23:5:
+```
+   |
+23 |     ./tests.patch
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 138221` at d272fdaa run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- passExtensions.pass-audit
+- python38Packages.green
+- python39Packages.green
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/green/default.nix:40:3:
+```
+   |
+40 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/green/default.nix:23:5:
+```
+   |
+23 |     ./tests.patch
+   |     ^
+```
