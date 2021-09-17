@@ -1,34 +1,34 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: inherit NIX_BUILD_CORES for test suite
-Date: Fri, 17 Sep 2021 23:18:34 +0000
-Message-ID: <138340.patch.b81ef19d9400@nixpkgs.nixlore.dev>
-In-Reply-To: <138340@nixpkgs.nixlore.dev>
-References: <138340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs.pkgs.ement: unstable-2021-09-08 -> unstable-2021-09-16
+Date: Fri, 17 Sep 2021 23:22:22 +0000
+Message-ID: <138341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138340/commits/b81ef19d94004db513bfb8b63d27c59f971c96f5
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138341
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"auto" will impurely detect how many threads are available.
-Running the test suite with 128 threads will also consume about
-40GB of ram.
----
- pkgs/servers/home-assistant/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 9cd83d69eec3..866bbe25a866 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -743,7 +743,7 @@ in with py.pkgs; buildPythonApplication rec {
- 
-   pytestFlagsArray = [
-     # parallelize test run
--    "--numprocesses auto"
-+    "--numprocesses $NIX_BUILD_CORES"
-     # assign tests grouped by file to workers
-     "--dist loadfile"
-     # retry racy tests that end in "RuntimeError: Event loop is closed"
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138341
+base-commit: 9c45d3fa44137df05b0c140513b5eaf96508e7bb
