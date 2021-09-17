@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/apparmor: allow closure of selected mallocLib, fixes #125415
-Date: Fri, 17 Sep 2021 02:18:24 +0000
-Message-ID: <125966.c921402805@nixpkgs.nixlore.dev>
-In-Reply-To: <125966@nixpkgs.nixlore.dev>
-References: <125966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.*_5*: 5.0.0 -> 5.0.6
+Date: Fri, 17 Sep 2021 15:53:38 +0000
+Message-ID: <125736.c921904111@nixpkgs.nixlore.dev>
+In-Reply-To: <125736@nixpkgs.nixlore.dev>
+References: <125736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125966#issuecomment-921402805
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125736#issuecomment-921904111
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry @SuperSandro2000 I'm not familiar with `apparmor` enough to review this.
+FYI, I have just created a new PR with my changes: #138296
