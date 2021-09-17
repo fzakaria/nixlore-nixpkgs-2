@@ -1,39 +1,32 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] sundials: move gfortran to nativeBuildInputs
-Date: Fri, 17 Sep 2021 12:20:44 +0000
-Message-ID: <138268.patch.be7e4cc15bac@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] scikit-learn: move gfortran to nativeBuildInputs
+Date: Fri, 17 Sep 2021 12:20:45 +0000
+Message-ID: <138268.patch.7d1b3059fcf3@nixpkgs.nixlore.dev>
 In-Reply-To: <138268@nixpkgs.nixlore.dev>
 References: <138268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138268/commits/be7e4cc15baccf84f8c2fd3a84df7e833b6c259b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138268/commits/7d1b3059fcf362f569899d67ffee99e97ea88ece
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sundials/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/scikit-learn/0.20.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
-index f04b22abe8c6..75c238a430c4 100644
---- a/pkgs/development/libraries/sundials/default.nix
-+++ b/pkgs/development/libraries/sundials/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     hash = "sha256-SNp7qoFS3bIq7RsC2C0du0+/6iKs9nY0ARqgMDoQCkM=";
+diff --git a/pkgs/development/python-modules/scikit-learn/0.20.nix b/pkgs/development/python-modules/scikit-learn/0.20.nix
+index 81915e83d2dc..0ed863755897 100644
+--- a/pkgs/development/python-modules/scikit-learn/0.20.nix
++++ b/pkgs/development/python-modules/scikit-learn/0.20.nix
+@@ -16,7 +16,8 @@ buildPythonPackage rec {
+     sha256 = "1z3w2c50dwwa297j88pr16pyrjysagsvdj7vrlq40q8777rs7a6z";
    };
  
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake gfortran ];
+-  buildInputs = [ pillow gfortran glibcLocales ];
++  nativeBuildInputs = [ gfortran ];
++  buildInputs = [ pillow glibcLocales ];
+   propagatedBuildInputs = [ numpy scipy numpy.blas ];
+   checkInputs = [ pytest ];
  
-   buildInputs = [
-     python
-@@ -29,7 +29,6 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals (lapackSupport)
-     # Check that the same index size is used for both libraries
-     (assert (blas.isILP64 == lapack.isILP64); [
--      gfortran
-       blas
-       lapack
-     ])
