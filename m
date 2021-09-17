@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreddit: 0.15.1 -> 0.15.2
-Date: Fri, 17 Sep 2021 18:44:48 +0000
-Message-ID: <138252.merged.1631904288@nixpkgs.nixlore.dev>
-In-Reply-To: <138252@nixpkgs.nixlore.dev>
-References: <138252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell: Add a maintainer script for opening a new haskell-updates PR
+Date: Fri, 17 Sep 2021 18:45:50 +0000
+Message-ID: <138317.c922006961@nixpkgs.nixlore.dev>
+In-Reply-To: <138317@nixpkgs.nixlore.dev>
+References: <138317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138252
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138317#issuecomment-922006961
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 964d2f83052d7b4a6cb5da444624f5edbcb1b675.
+This could be merged in as-is, but I also want to add documentation to HACKING.md about how to use it and where it fits in to our workflow.
