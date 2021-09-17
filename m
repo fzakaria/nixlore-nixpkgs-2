@@ -1,15 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packaging request: xedit
-Date: Tue, 14 Sep 2021 21:32:05 +0000
-Message-ID: <116684.c919528252@nixpkgs.nixlore.dev>
-In-Reply-To: <116684@nixpkgs.nixlore.dev>
-References: <116684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xedit: init at 1.2.2
+Date: Fri, 17 Sep 2021 18:32:40 +0000
+Message-ID: <116778.c921999774@nixpkgs.nixlore.dev>
+In-Reply-To: <116778@nixpkgs.nixlore.dev>
+References: <116778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116684#issuecomment-919528252
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116778#issuecomment-921999774
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still need this.
+please resolve merge conflicts
