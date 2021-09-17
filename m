@@ -1,39 +1,33 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vim_configurable: fix cross compile
-Date: Fri, 17 Sep 2021 20:37:37 +0000
-Message-ID: <138325.patch.e13d27929ce4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimUtils.buildVimPlugin: fix cross compiles
+Date: Fri, 17 Sep 2021 20:37:38 +0000
+Message-ID: <138325.patch.b95e501450ee@nixpkgs.nixlore.dev>
 In-Reply-To: <138325@nixpkgs.nixlore.dev>
 References: <138325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138325/commits/e13d27929ce46247dccf963dd1d6226c1c2e0360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138325/commits/b95e501450ee49f46456f6a91626ec168654f749
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+generating docs requires executing the vim binary
 ---
- pkgs/applications/editors/vim/configurable.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/misc/vim-plugins/build-vim-plugin.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vim/configurable.nix b/pkgs/applications/editors/vim/configurable.nix
-index 5e1d9dc9cb8b..01561f4c2722 100644
---- a/pkgs/applications/editors/vim/configurable.nix
-+++ b/pkgs/applications/editors/vim/configurable.nix
-@@ -93,6 +93,16 @@ in stdenv.mkDerivation rec {
-     "--disable-nextaf_check"
-     "--disable-carbon_check"
-     "--disable-gtktest"
-+  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "vim_cv_toupper_broken=no"
-+    "--with-tlib=ncurses"
-+    "vim_cv_terminfo=yes"
-+    "vim_cv_tgetent=zero" # it does on native anyway
-+    "vim_cv_tty_group=tty"
-+    "vim_cv_tty_mode=0660"
-+    "vim_cv_getcwd_broken=no"
-+    "vim_cv_stat_ignores_slash=yes"
-+    "vim_cv_memmove_handles_overlap=yes"
-   ]
-     ++ lib.optional (guiSupport == "gtk2" || guiSupport == "gtk3") "--enable-gui=${guiSupport}"
-   ++ lib.optional stdenv.isDarwin
+diff --git a/pkgs/misc/vim-plugins/build-vim-plugin.nix b/pkgs/misc/vim-plugins/build-vim-plugin.nix
+index 5b235188c06a..3d36edb32325 100644
+--- a/pkgs/misc/vim-plugins/build-vim-plugin.nix
++++ b/pkgs/misc/vim-plugins/build-vim-plugin.nix
+@@ -29,7 +29,8 @@ rec {
+       # dont move the doc folder since vim expects it
+       forceShare= [ "man" "info" ];
+ 
+-      nativeBuildInputs = attrs.nativeBuildInputs or [] ++ [ vimGenDocHook ];
++      nativeBuildInputs = attrs.nativeBuildInputs or []
++      ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) vimGenDocHook;
+       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+ 
+       installPhase = ''
