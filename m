@@ -1,17 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/maddy: Add module for maddy
-Date: Fri, 17 Sep 2021 15:39:45 +0000
-Message-ID: <137260.c921895034@nixpkgs.nixlore.dev>
-In-Reply-To: <137260@nixpkgs.nixlore.dev>
-References: <137260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxychains-ng: init at 4.15
+Date: Fri, 17 Sep 2021 15:45:14 +0000
+Message-ID: <137541.rc711166213@nixpkgs.nixlore.dev>
+In-Reply-To: <137541.rc708757118@nixpkgs.nixlore.dev>
+References: <137541@nixpkgs.nixlore.dev> <137541.rc708757118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137260#issuecomment-921895034
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137541#discussion_r711166213
+X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe also add a comment that the user and group will be created if they are "maddy". Looks pretty good to me otherwise, but I don't use it, so I can't really give a final verdict
+> diff --git a/pkgs/tools/networking/proxychains-ng/default.nix b/pkgs/tools/networking/proxychains-ng/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "A preloader which hooks calls to sockets in dynamically linked programs and redirects it through one or more socks/http proxies";
+> +    homepage = "https://github.com/rofl0r/proxychains-ng";
+> +    license = licenses.gpl2Plus;
+> +    maintainers = with maintainers; [ zenithal ];
+> +    platforms = platforms.linux;
 
-Good point, I added it :)
+All checks have passed
