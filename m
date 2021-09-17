@@ -1,15 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nogroup fixes after #133166
-Date: Fri, 17 Sep 2021 20:28:18 +0000
-Message-ID: <138315.c922062680@nixpkgs.nixlore.dev>
-In-Reply-To: <138315@nixpkgs.nixlore.dev>
-References: <138315@nixpkgs.nixlore.dev>
+Subject: Re: VSCodium: hash mismatch in fixed-output derivation
+Date: Fri, 17 Sep 2021 20:29:14 +0000
+Message-ID: <138324.c922063192@nixpkgs.nixlore.dev>
+In-Reply-To: <138324@nixpkgs.nixlore.dev>
+References: <138324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138315#issuecomment-922062680
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138324#issuecomment-922063192
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried this with openntp in a virtual machine, and it worked. I can't say anything about the other services! Thanks!
+Possibly they replaced the file on the server? Could you submit a P/R fixing the hash?
