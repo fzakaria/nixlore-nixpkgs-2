@@ -1,15 +1,39 @@
-From: "SenchoPens" <SenchoPens@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: Re: coc-nvim (and other plugins in NeoVim) not working after latest update on unstable
+Subject: [PATCH 036/100] sundials: move gfortran to nativeBuildInputs
 Date: Fri, 17 Sep 2021 12:20:44 +0000
-Message-ID: <138084.c921753572@nixpkgs.nixlore.dev>
-In-Reply-To: <138084@nixpkgs.nixlore.dev>
-References: <138084@nixpkgs.nixlore.dev>
+Message-ID: <138268.patch.be7e4cc15bac@nixpkgs.nixlore.dev>
+In-Reply-To: <138268@nixpkgs.nixlore.dev>
+References: <138268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138084#issuecomment-921753572
-X-GitHub-Login: SenchoPens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138268/commits/be7e4cc15baccf84f8c2fd3a84df7e833b6c259b
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry, turns out I do not have the exact problem - I do not use vim-plug, I list my plugins in a home-manager neovim option `plugins`. I updated nixpkgs to master and the issue persists.
+---
+ pkgs/development/libraries/sundials/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
+index f04b22abe8c6..75c238a430c4 100644
+--- a/pkgs/development/libraries/sundials/default.nix
++++ b/pkgs/development/libraries/sundials/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     hash = "sha256-SNp7qoFS3bIq7RsC2C0du0+/6iKs9nY0ARqgMDoQCkM=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake gfortran ];
+ 
+   buildInputs = [
+     python
+@@ -29,7 +29,6 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals (lapackSupport)
+     # Check that the same index size is used for both libraries
+     (assert (blas.isILP64 == lapack.isILP64); [
+-      gfortran
+       blas
+       lapack
+     ])
