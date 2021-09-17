@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namecoin: nc0.21.1 -> nc0.22.0
-Date: Fri, 17 Sep 2021 15:11:43 +0000
-Message-ID: <138261.c921875228@nixpkgs.nixlore.dev>
-In-Reply-To: <138261@nixpkgs.nixlore.dev>
-References: <138261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq_8_14: init at 8.14+rc1
+Date: Fri, 17 Sep 2021 15:21:47 +0000
+Message-ID: <138274.c921882667@nixpkgs.nixlore.dev>
+In-Reply-To: <138274@nixpkgs.nixlore.dev>
+References: <138274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138261#issuecomment-921875228
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138274#issuecomment-921882667
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Yes, but I also want CI on the coq-nix-toolbox repo to pass fully, so I'll fix all the evaluation failures.
