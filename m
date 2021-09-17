@@ -1,38 +1,26 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferdi: 5.6.0 -> 5.6.2
-Date: Fri, 17 Sep 2021 17:05:33 +0000
-Message-ID: <138304.patch.11f81f907199@nixpkgs.nixlore.dev>
-In-Reply-To: <138304@nixpkgs.nixlore.dev>
-References: <138304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] dotnetCorePackages.*_5*: 5.0.0 -> 5.0.10
+Date: Fri, 17 Sep 2021 17:11:19 +0000
+Message-ID: <138296.r757688939@nixpkgs.nixlore.dev>
+In-Reply-To: <138296@nixpkgs.nixlore.dev>
+References: <138296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138304/commits/11f81f90719943eb3e6a4672b7983b1db4f44286
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138296#pullrequestreview-757688939
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLogs:
-* https://github.com/getferdi/ferdi/releases/tag/v5.6.1
-* https://github.com/getferdi/ferdi/releases/tag/v5.6.2
----
- .../networking/instant-messengers/ferdi/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/ferdi/default.nix b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-index 1b6bcd6758f8..05ba66f93703 100644
---- a/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-@@ -17,10 +17,10 @@ in
- mkFranzDerivation' rec {
-   pname = "ferdi";
-   name = "Ferdi";
--  version = "5.6.0";
-+  version = "5.6.2";
-   src = fetchurl {
-     url = "https://github.com/getferdi/ferdi/releases/download/v${version}/ferdi_${version}_amd64.deb";
--    sha256 = "sha256-yaAYNQAvbtArw9qAtbTDD11a9nH2OQEPE8QLg1E79Yc=";
-+    sha256 = "sha256-8rB7SnaIaeCXAaKELNO1CnxpV8TyeKRCVamwpATeia4=";
-   };
-   extraBuildInputs = [ xorg.libxshmfence ];
-   meta = with lib; {
+We should probably make a proper way to automatically update the sdks, however this PR LGTM
+
+```
+https://github.com/NixOS/nixpkgs/pull/138296
+
+24 packages built:
+azure-functions-core-tools btcpayserver depotdownloader discordchatexporter-cli dotnet-sdk_3 dotnet-sdk_5 dotnetCorePackages.aspnetcore_3_1 dotnetCorePackages.aspnetcore_5_0 dotnetCorePackages.net_5_0 dotnetCorePackages.netcore_3_1 github-runner jellyfin jetbrains.rider msbuild nbxplorer omnisharp-roslyn opentabletdriver osu-lazer python-language-server radarr roslyn ryujinx vscode-extensions.ms-vsliveshare.vsliveshare wasabibackend
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
