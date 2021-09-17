@@ -1,30 +1,39 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] emacs.pkgs.ess-R-object-popup: fix
-Date: Fri, 17 Sep 2021 13:26:15 +0000
-Message-ID: <138279.patch.5f03301dea3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] emacs.pkgs.evil-markdown: fix
+Date: Fri, 17 Sep 2021 13:26:16 +0000
+Message-ID: <138279.patch.df30b5d8ebfb@nixpkgs.nixlore.dev>
 In-Reply-To: <138279@nixpkgs.nixlore.dev>
 References: <138279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138279/commits/5f03301dea3b585f56f747512f72d18377099ef7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138279/commits/df30b5d8ebfb2e3909475c7081c78fc3fafcd038
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs/elisp-packages/ess-R-object-popup/default.nix  | 1 +
- 1 file changed, 1 insertion(+)
+ .../editors/emacs/elisp-packages/evil-markdown/default.nix     | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/ess-R-object-popup/default.nix b/pkgs/applications/editors/emacs/elisp-packages/ess-R-object-popup/default.nix
-index 9bbe7e4ca550..fa7725fbb94c 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/ess-R-object-popup/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/ess-R-object-popup/default.nix
-@@ -1,6 +1,7 @@
- { lib
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix b/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix
+index 22f8ae64d9c0..58c542a57f4f 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/evil-markdown/default.nix
+@@ -2,7 +2,6 @@
  , trivialBuild
  , fetchFromGitHub
-+, emacs
+ , emacs
+-, emacsPackages
  }:
  
  trivialBuild rec {
+@@ -20,7 +19,7 @@ trivialBuild rec {
+     emacs
+   ] ++ propagatedUserEnvPkgs;
+ 
+-  propagatedUserEnvPkgs = with emacsPackages; [
++  propagatedUserEnvPkgs = with emacs.pkgs; [
+     evil
+     markdown-mode
+   ];
