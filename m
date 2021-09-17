@@ -1,49 +1,36 @@
-From: "s-ol" <s-ol@users.noreply.github.com>
+From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package DaVinci Resolve
-Date: Fri, 17 Sep 2021 15:27:12 +0000
-Message-ID: <94032.c921886541@nixpkgs.nixlore.dev>
+Date: Fri, 17 Sep 2021 16:03:05 +0000
+Message-ID: <94032.c921910451@nixpkgs.nixlore.dev>
 In-Reply-To: <94032@nixpkgs.nixlore.dev>
 References: <94032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94032#issuecomment-921886541
-X-GitHub-Login: s-ol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94032#issuecomment-921910451
+X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks as if it either can't open or create a file that it expects to be present, though I'm not sure why – it should have write permissions, but then I'm not very familiar with any of these c++ libs. Maybe it needs to be executed in some pre-defined directory?
-
-your crashlog mentions a relative path `./logs/rollinglog.txt`. It seems likely that the call involving it would fail if there is no directory `logs` in the CWD when starting resolve.
-
-Here's the desktop file from ArchLinux:
+Ah, you're right: I tried creating that directory manually (relative to my own working dir) before but it didn't help, but your second guess was correct: `pwdx` shows that `resolve` will change directories to its own nix derivation once it starts:
 
 ```
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=DaVinci Resolve
-GenericName=DaVinci Resolve
-Comment=Revolutionary new tools for editing, visual effects, color correction and professional audio post production, all in a single application!
-Path=/opt/resolve/
-Exec=/opt/resolve/bin/resolve %U
-Terminal=false
-MimeType=application/x-resolveproj;
-Icon=/opt/resolve/graphics/DV_Resolve.png
-StartupNotify=true
-Name[en_US]=DaVinci Resolve
-StartupWMClass=resolve
+; pwdx 85155
+85155: /nix/store/7jvp10rlf867yg3d93q69zdj3938710r-davinci-resolve-17.2.1
 ```
 
-indeed it specifies `/opt/resolve/`, which has a `logs` subdirectory:
+Well, I'm not sure what to do about that (at least not in any nice way) – can we somehow prevent a binary from entering the nix store if we can't really change it / don't have its source?
+
+In the meantime: if I copy the entire davinci derivation to outside the nix store, make that writable, and then run `resolve` from within the fhsenv by hand, I get the following:
+
 ```
-ls /opt/resolve/
- AppRun                  'DaVinci Resolve Panels Setup'   filelist.txt    libs        'Resolve Disk Database'
- bin                      Developer                       Fusion          logs         scripts
- BlackmagicRAWPlayer      docs                            GPUCache        LUT          share
- BlackmagicRAWSpeedTest   DolbyVision                     graphics        Media       'Technical Documentation'
- configs                  easyDCP                         installer       Onboarding   UI_Resource
- Control                  Fairlight                       installer.dat   plugins
+ActCCMessage Already in Table: Code= c005, Mode= 13, Level=  1, CmdKey= -1, Option= 0
+ActCCMessage Already in Table: Code= c006, Mode= 13, Level=  1, CmdKey= -1, Option= 0
+ActCCMessage Already in Table: Code= c007, Mode= 13, Level=  1, CmdKey= -1, Option= 0
+ActCCMessage Already in Table: Code= 2282, Mode=  0, Level=  0, CmdKey= 8, Option= 0
+PnlMsgActionStringAdapter Already in Table: Code= 615e, Mode=  0, Level=  0, CmdKey= -1, Option= 0
+log4cxx: No appender could be found for logger (BtCommon).
+log4cxx: Please initialize the log4cxx system properly.
 ```
 
-However on ArchLinux, I can actually just run `/opt/resolve/bin/resolve` from anywhere, and it seems like it will change the working directory to `/opt/resolve` itself. In Nix the derivation output is read-only though, so that may also be where things are going wrong?
+and `pwdx` still shows it entering the nix store, though I'm not sure where it got the path from — `grep`, at least, doesn't find any mentions of the derivation's hash within davinci resolve …
