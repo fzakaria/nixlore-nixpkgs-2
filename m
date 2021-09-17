@@ -1,21 +1,402 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbedtls: fix gcc-11 build by disabling a warning
-Date: Fri, 17 Sep 2021 07:05:00 +0000
-Message-ID: <138202.r757128903@nixpkgs.nixlore.dev>
-In-Reply-To: <138202@nixpkgs.nixlore.dev>
-References: <138202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libglvnd: 1.3.3 -> 1.3.4
+Date: Fri, 17 Sep 2021 07:07:41 +0000
+Message-ID: <138179.c921553114@nixpkgs.nixlore.dev>
+In-Reply-To: <138179@nixpkgs.nixlore.dev>
+References: <138179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138202#pullrequestreview-757128903
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138179#issuecomment-921553114
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 138179` at 4295942d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Neat, verified locally that the build works with gcc11. Nice to get a head start on the warning sprint for the next gcc bump :)
+  199 packages marked as broken and skipped:
 
-Feel free to target master.
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- airtame
+- ams-lv2
+- apfelgrid
+- applgrid
+- artyFX
+- asymptote
+- autotrace
+- beignet
+- betaflight-configurator
+- blastem
+- bless
+- cassandra_2_1
+- cassandra_2_2
+- collectd
+- collectd-data
+- colmapWithCuda
+- cura_stable
+- deeptools
+- devede
+- displaycal
+- dvd-slideshow
+- easyeffects
+- echidna
+- electron_3
+- electron_4
+- electron_5
+- embree
+- embree2
+- emuflight-configurator
+- evilvte
+- exodus
+- ffmpeg_2
+- ffmpeg_2_8
+- ffmpeg_3
+- ffmpeg_3_4
+- forge
+- globalplatform
+- globulation2
+- gmtk
+- gnome_mplayer
+- gopro
+- gppcscconnectionplugin
+- gpshell
+- gpu-burn
+- grass
+- green-pdfviewer
+- gtkd
+- hip
+- hplipWithPlugin_3_16_11
+- hplip_3_16_11
+- impressive
+- intel-compute-runtime
+- intel-media-driver
+- invoice2data
+- isabelle
+- jboss
+- jfbpdf
+- jfbview
+- k2pdfopt
+- k3d
+- keyfinder
+- libav
+- libav_0_8
+- libav_11
+- libav_12
+- libgroove
+- librealsenseWithCuda
+- libvmi
+- linuxKernel.packages.hardkernel_4_14.xpadneo
+- linuxKernel.packages.linux_testing_bcachefs.xpadneo
+- linuxPackages_hardkernel_latest.xpadneo
+- linuxPackages_testing_bcachefs.xpadneo
+- loxodo
+- luxcorerender
+- magma
+- mame
+- meo
+- metamorphose2
+- mupdf_1_17
+- mvapich
+- nixui
+- nvtop
+- obs-studio-plugins.obs-ndi
+- odpdown
+- onedrive
+- openems
+- openrw
+- pcsxr
+- pdfdiff
+- pgadmin
+- photoflow
+- pig
+- plover.stable
+- poedit
+- polymake
+- processing
+- pulseeffects-legacy
+- python38Packages.HTSeq
+- python38Packages.caffe
+- python38Packages.cnvkit
+- python38Packages.dask-gateway
+- python38Packages.dask-jobqueue
+- python38Packages.dask-ml
+- python38Packages.dask-mpi
+- python38Packages.dask-xgboost
+- python38Packages.fipy
+- python38Packages.foundationdb51
+- python38Packages.foundationdb52
+- python38Packages.foundationdb60
+- python38Packages.foundationdb61
+- python38Packages.foxdot
+- python38Packages.ignite
+- python38Packages.pycuda
+- python38Packages.pygmt
+- python38Packages.pynvml
+- python38Packages.pyrealsense2WithCuda
+- python38Packages.python-csxcad
+- python38Packages.python-openems
+- python38Packages.pythonnet
+- python38Packages.pytorchWithCuda
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.streamz
+- python38Packages.stumpy
+- python38Packages.tensorflowWithCuda
+- python38Packages.textacy
+- python38Packages.thinc
+- python39Packages.HTSeq
+- python39Packages.caffe
+- python39Packages.cnvkit
+- python39Packages.dask-gateway
+- python39Packages.dask-jobqueue
+- python39Packages.dask-ml
+- python39Packages.dask-mpi
+- python39Packages.dask-xgboost
+- python39Packages.fipy
+- python39Packages.foundationdb51
+- python39Packages.foundationdb52
+- python39Packages.foundationdb60
+- python39Packages.foundationdb61
+- python39Packages.foxdot
+- python39Packages.ignite
+- python39Packages.pycuda
+- python39Packages.pygmt
+- python39Packages.pynvml
+- python39Packages.pyrealsense2WithCuda
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- python39Packages.pythonnet
+- python39Packages.pytorchWithCuda
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.streamz
+- python39Packages.stumpy
+- python39Packages.tensorflowWithCuda
+- python39Packages.textacy
+- python39Packages.thinc
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- qlandkartegt
+- qubes-core-vchan-xen
+- ring-daemon
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- root5
+- scribus
+- siril
+- sonic-pi
+- spark
+- split2flac
+- spotifywm
+- spring
+- springLobby
+- stepmania
+- termplay
+- tilix
+- tlaps
+- torchat
+- truecrack-cuda
+- truvari
+- twinkle
+- unetbootin
+- unicap
+- vbam
+- vcs
+- vp
+- winpdb
+- xfitter
+- xpdf
+- xsw
+- yosys-bluespec
+- zandronum
+- zgv
 
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+  14240 packages skipped due to time constraints:
+
+- AusweisApp2
+- CHOWTapeModel
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- MIDIVisualizer
+- R
+- SDL
+- SDL2
+- SDL2_gfx
+- ...
+
+  24 packages built successfully:
+
+- at-spi2-atk
+- at-spi2-core
+- atk (gnome.atk ,gnome2.atk)
+- cairo (gnome2.cairo)
+- djvulibre
+- epoxy
+- gdk-pixbuf (gnome.gdk-pixbuf)
+- gobject-introspection (gnome.gobject-introspection)
+- libgudev (gnome.libgudev)
+- librsvg (gnome.librsvg)
+- libsoup (gnome.libsoup)
+- pango (gnome2.pango)
+- harfbuzz
+- iconnamingutils
+- imagemagick
+- json-glib
+- lib2geom
+- libglvnd
+- libinput
+- libmbim
+- libva
+- libwacom
+- python39Packages.pycairo
+- sphinx (python39Packages.sphinx)
+
+--------
+
+Result of `nixpkgs-review pr 138179` at 4295942d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  91 packages marked as broken and skipped:
+
+- adobe-reader
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- adoptopenjdk-jre-openj9-bin-13
+- adoptopenjdk-jre-openj9-bin-14
+- adoptopenjdk-openj9-bin-13
+- adoptopenjdk-openj9-bin-14
+- airtame
+- autotrace
+- blastem
+- cassandra_2_1
+- cassandra_2_2
+- clickshare-csc1
+- curaByDagoma
+- cura_stable
+- displaycal
+- dvd-slideshow
+- electron_3
+- electron_4
+- electron_5
+- epsxe
+- erlang_basho_R16B02
+- evilvte
+- ffmpeg_2
+- ffmpeg_2_8
+- ffmpeg_3
+- ffmpeg_3_4
+- globalplatform
+- gnash
+- googleearth-pro
+- gppcscconnectionplugin
+- gpshell
+- grass
+- green-pdfviewer
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- hplipWithPlugin_3_16_11
+- hplip_3_16_11
+- impressive
+- invoice2data
+- jboss
+- jfbpdf
+- jfbview
+- k2pdfopt
+- keyfinder
+- libav
+- libav_0_8
+- libav_11
+- libav_12
+- libgroove
+- linuxKernel.packages.hardkernel_4_14.amdgpu-pro
+- linuxKernel.packages.hardkernel_4_14.virtualbox
+- linuxKernel.packages.hardkernel_4_14.xpadneo
+- linuxPackages_hardkernel_latest.amdgpu-pro
+- linuxPackages_hardkernel_latest.virtualbox
+- linuxPackages_hardkernel_latest.xpadneo
+- loxodo
+- metamorphose2
+- mupdf_1_17
+- odpdown
+- openrw
+- oven-media-engine
+- pcsxr
+- pdfdiff
+- pgadmin
+- pig
+- plover.stable
+- riak
+- ring-daemon
+- scallion
+- scribus
+- scyther
+- spark
+- stepmania
+- termplay
+- torchat
+- twinkle
+- unicap
+- unifi-video
+- vdrPlugins.markad
+- vdrPlugins.vaapidevice
+- vdrPlugins.xineliboutput
+- vp
+- winpdb
+- xpdf
+- xsw
+- zgv
+
+  15665 packages skipped due to time constraints:
+
+- AusweisApp2
+- CHOWTapeModel
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- MIDIVisualizer
+- OSCAR
+- R
+- SDL
+- SDL2
+- ...
+
+  29 packages built successfully:
+
+- at-spi2-atk
+- at-spi2-core
+- atk (gnome.atk ,gnome2.atk)
+- cairo (gnome2.cairo)
+- djvulibre
+- epoxy
+- gdk-pixbuf (gnome.gdk-pixbuf)
+- gobject-introspection (gnome.gobject-introspection)
+- gsettings-desktop-schemas (gnome.gsettings-desktop-schemas)
+- libgudev (gnome.libgudev)
+- librsvg (gnome.librsvg)
+- libsoup (gnome.libsoup)
+- pango (gnome2.pango)
+- harfbuzz
+- hipchat
+- iconnamingutils
+- imagemagick
+- json-glib
+- lib2geom
+- libGL
+- libass
+- libglvnd
+- libinput
+- libmbim
+- libva
+- libwacom
+- python39Packages.pycairo
+- python39Packages.pygobject3
+- sphinx (python39Packages.sphinx)
