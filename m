@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.mvllow.rose-pine: init at 1.3.6
-Date: Fri, 17 Sep 2021 13:15:39 +0000
-Message-ID: <138225.merged.1631884539@nixpkgs.nixlore.dev>
-In-Reply-To: <138225@nixpkgs.nixlore.dev>
-References: <138225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq_8_14: init at 8.14+rc1
+Date: Fri, 17 Sep 2021 13:15:57 +0000
+Message-ID: <138274.c921788883@nixpkgs.nixlore.dev>
+In-Reply-To: <138274@nixpkgs.nixlore.dev>
+References: <138274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138225
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138274#issuecomment-921788883
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8420fd6df9b70b10b88a66d4bfd085863e2f9d4.
+`coq_8_14` does build fine on my machine. I'm currently testing at https://github.com/coq-community/coq-nix-toolbox/actions/runs/1245604615 if there are packages in the already quite large `coqPackages_8_14` set that are not actually buildable.
