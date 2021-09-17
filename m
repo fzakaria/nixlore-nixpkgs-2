@@ -1,44 +1,30 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] emacs.pkgs.agda2-mode: fix
-Date: Fri, 17 Sep 2021 13:26:14 +0000
-Message-ID: <138279.patch.3f7b8b9eac8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] emacs.pkgs.ess-R-object-popup: fix
+Date: Fri, 17 Sep 2021 13:26:15 +0000
+Message-ID: <138279.patch.5f03301dea3b@nixpkgs.nixlore.dev>
 In-Reply-To: <138279@nixpkgs.nixlore.dev>
 References: <138279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138279/commits/3f7b8b9eac8a04803762d2be2bb79ee6c93ecc5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138279/commits/5f03301dea3b585f56f747512f72d18377099ef7
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs/elisp-packages/agda2-mode/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../editors/emacs/elisp-packages/ess-R-object-popup/default.nix  | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/agda2-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/agda2-mode/default.nix
-index 9f010921d629..2533153bd447 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/agda2-mode/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/agda2-mode/default.nix
-@@ -4,18 +4,18 @@
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/ess-R-object-popup/default.nix b/pkgs/applications/editors/emacs/elisp-packages/ess-R-object-popup/default.nix
+index 9bbe7e4ca550..fa7725fbb94c 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/ess-R-object-popup/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/ess-R-object-popup/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , trivialBuild
+ , fetchFromGitHub
++, emacs
+ }:
  
  trivialBuild rec {
-   pname = "agda-mode";
--  version = pkgs.haskellPackages.Agda.version;
-+  version = haskellPackages.Agda.version;
- 
-   dontUnpack = true;
- 
-   # already byte-compiled by Agda builder
-   buildPhase = ''
--    agda=`${pkgs.haskellPackages.Agda}/bin/agda-mode locate`
-+    agda=`${haskellPackages.Agda}/bin/agda-mode locate`
-     cp `dirname $agda`/*.el* .
-   '';
- 
-   meta = {
--    inherit (pkgs.haskellPackages.Agda.meta) homepage license;
-+    inherit (haskellPackages.Agda.meta) homepage license;
-     description = "Agda2-mode for Emacs extracted from Agda package";
-     longDescription = ''
-       Wrapper packages that liberates init.el from `agda-mode locate` magic.
