@@ -1,28 +1,36 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jdk16: No release version is packaged
-Date: Fri, 17 Sep 2021 03:08:36 +0000
-Message-ID: <138219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prs: 0.2.13 -> 0.3.2
+Date: Fri, 17 Sep 2021 03:30:32 +0000
+Message-ID: <138220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138219
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138220
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-jdk16 packages tag jdk-16+36 which is not a released version. Latest released version is 16.0.2+7
 
-/cc @petabyteboy @taku0 @edwtjo , can you comment on that?
+###### Motivation for this change
+https://gitlab.com/timvisee/prs/-/blob/v0.3.2/CHANGELOG.md
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-* jdk16
-# a list of nixos modules affected by the problem
-module:
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138219
+GitHub: https://github.com/NixOS/nixpkgs/pull/138220
+base-commit: a3c4956cf9cb921d61b4a5c30df6ef1c07d2fae4
