@@ -1,16 +1,22 @@
-From: "maydayv7" <maydayv7@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting xdg.portal.gtkUsePortal=true causes a significant delay when starting a GNOME session
-Date: Fri, 17 Sep 2021 08:47:30 +0000
-Message-ID: <135898.c921622227@nixpkgs.nixlore.dev>
-In-Reply-To: <135898@nixpkgs.nixlore.dev>
-References: <135898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.torchvision-bin: 0.9.1 -> 0.10.0
+Date: Fri, 17 Sep 2021 09:19:46 +0000
+Message-ID: <135874.c921644764@nixpkgs.nixlore.dev>
+In-Reply-To: <135874@nixpkgs.nixlore.dev>
+References: <135874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135898#issuecomment-921622227
-X-GitHub-Login: maydayv7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135874#issuecomment-921644764
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Facing the same issue, X11 GNOME 40.1, even `gdm` seems to be affected  
-No related logs found
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 135874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python38Packages.torchvision-bin
+- python39Packages.torchvision-bin
