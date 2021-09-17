@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.tezos-lmdb: remove at 7.4
-Date: Fri, 17 Sep 2021 19:40:54 +0000
-Message-ID: <137217.c922037260@nixpkgs.nixlore.dev>
-In-Reply-To: <137217@nixpkgs.nixlore.dev>
-References: <137217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsigcxx: 2.10.6 -> 3.0.7
+Date: Fri, 17 Sep 2021 21:00:39 +0000
+Message-ID: <137479.c922078660@nixpkgs.nixlore.dev>
+In-Reply-To: <137479@nixpkgs.nixlore.dev>
+References: <137479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137217#issuecomment-922037260
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137479#issuecomment-922078660
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May this be merged?
+@siraben would you mind reverting this on staging-next?
