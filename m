@@ -1,15 +1,29 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cloud-sql-proxy: 1.13 -> 1.25.0
-Date: Fri, 17 Sep 2021 02:11:15 +0000
-Message-ID: <138192.c921399477@nixpkgs.nixlore.dev>
-In-Reply-To: <138192@nixpkgs.nixlore.dev>
-References: <138192@nixpkgs.nixlore.dev>
+Date: Fri, 17 Sep 2021 02:12:15 +0000
+Message-ID: <138192.rc710670506@nixpkgs.nixlore.dev>
+In-Reply-To: <138192.patch.3c4fe82a3d7f@nixpkgs.nixlore.dev>
+References: <138192@nixpkgs.nixlore.dev> <138192.patch.3c4fe82a3d7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138192#issuecomment-921399477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138192#discussion_r710670506
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you squash the commits and change the commit message to your current title
+> diff --git a/pkgs/tools/misc/cloud-sql-proxy/default.nix b/pkgs/tools/misc/cloud-sql-proxy/default.nix
+> @@ -1,27 +1,25 @@
+> [...]
+>  
+>    meta = with lib; {
+>      description = "An authenticating proxy for Second Generation Google Cloud SQL databases";
+> -    homepage = "https://${goPackagePath}";
+> +    homepage = "https://github.com/GoogleCloudPlatform/cloudsql-proxy";
+>      license = licenses.asl20;
+> -    maintainers = [ maintainers.nicknovitski ];
+> +    maintainers = with maintainers; [ maintainers.nicknovitski ];
+
+```suggestion
+    maintainers = with maintainers; [ nicknovitski ];
+```
