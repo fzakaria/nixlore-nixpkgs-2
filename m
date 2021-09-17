@@ -1,34 +1,33 @@
-From: "jonathanfishbein1" <jonathanfishbein1@users.noreply.github.com>
+From: "jonathanfishbein1" <jonathanfishbein@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update Vscode Haskell extensions
-Date: Fri, 17 Sep 2021 02:49:05 +0000
-Message-ID: <138217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.haskell.haskell: 1.10 -> 1.61
+Date: Fri, 17 Sep 2021 02:49:06 +0000
+Message-ID: <138217.patch.d7b1157b9bf0@nixpkgs.nixlore.dev>
+In-Reply-To: <138217@nixpkgs.nixlore.dev>
+References: <138217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138217/commits/d7b1157b9bf0956397d8fbcced3fe2370db36e21
 X-GitHub-Login: jonathanfishbein1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138217
-base-commit: 325b91c372a5984fd783e443b2b01ce7409c7ad4
+ pkgs/misc/vscode-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index ba634b8238ab..37a0a0c0f5fb 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -775,8 +775,8 @@ let
+         mktplcRef = {
+           name = "haskell";
+           publisher = "haskell";
+-          version = "1.1.0";
+-          sha256 = "1wg06lyk0qn9jd6gi007sg7v0z9z8gwq7x2449d4ihs9n3w5l0gb";
++          version = "1.6.1";
++          sha256 = "1l6nrbqkq1p62dkmzs4sy0rxbid3qa1104s3fd9fzkmc1sldzgsn";
+         };
+         meta = with lib; {
+           license = licenses.mit;
