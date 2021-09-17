@@ -1,22 +1,20 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] amber: init at 0.1.1
-Date: Fri, 17 Sep 2021 12:50:26 +0000
-Message-ID: <138159.c921771339@nixpkgs.nixlore.dev>
-In-Reply-To: <138159@nixpkgs.nixlore.dev>
-References: <138159@nixpkgs.nixlore.dev>
+Subject: Re: `https://tarballs.nixos.org/imlib-1.9.15.tar.gz` is 404
+Date: Fri, 17 Sep 2021 12:50:57 +0000
+Message-ID: <138213.c921771640@nixpkgs.nixlore.dev>
+In-Reply-To: <138213@nixpkgs.nixlore.dev>
+References: <138213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138159#issuecomment-921771339
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138213#issuecomment-921771640
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @figsoda for the review!
+It's weird, I don't see this object in the S3 bucket. It seems like this issue is affecting other packages like pdf2xml, mk, keen4, azureus, aefs, xpf.
+openjdk which is loading the object from a sub-folder is fine, it's only the top-level ones that are missing.
 
-> maybe the file name should be amber-secret instead of amber?
+The bucket doesn't have Bucket Versioning or logging enabled so it's hard for me to find out what happened.
 
-I can change that if you feel strongly. But the reason I have kept it as amber is because:
-
-- amber is the name of the project
-- I'm using `amber-secret` because there is already another package named `amber` in the nixpkgs repo.
+One theory is that those were cached in CloudFront forever, which masked the original issue.
