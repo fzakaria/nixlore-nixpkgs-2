@@ -1,35 +1,96 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] buildRustCrate: Fix extra cross args
-Date: Fri, 17 Sep 2021 19:34:08 +0000
-Message-ID: <138322.patch.4337a821b846@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] buildRustCrate: Add `extraRustcOptsForBuildRs`
+Date: Fri, 17 Sep 2021 19:34:09 +0000
+Message-ID: <138322.patch.680ff1bb8129@nixpkgs.nixlore.dev>
 In-Reply-To: <138322@nixpkgs.nixlore.dev>
 References: <138322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138322/commits/4337a821b846f06a3ccd6dc1ff92daf4567f970e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138322/commits/680ff1bb8129198248d669fbd3cd90fa0f624b3c
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do proper list separation, use ld not cc because rustc doesn't `-Wl,`.
+`extraRustcOpts` should not be used for build.rs, lest it contain
+host-platform-specific options during cross builds.
 ---
- pkgs/build-support/rust/build-rust-crate/build-crate.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../rust/build-rust-crate/configure-crate.nix     |  4 ++--
+ .../rust/build-rust-crate/default.nix             | 15 +++++++++++++--
+ 2 files changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/rust/build-rust-crate/build-crate.nix b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
-index df3129d536dc..9a50633a58ea 100644
---- a/pkgs/build-support/rust/build-rust-crate/build-crate.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
-@@ -16,8 +16,10 @@
-         "--remap-path-prefix=$NIX_BUILD_TOP=/"
-         (mkRustcDepArgs dependencies crateRenames)
-         (mkRustcFeatureArgs crateFeatures)
-+      ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+        "--target" (rust.toRustTargetSpec stdenv.hostPlatform)
-+        "-C" "linker=${stdenv.hostPlatform.config}-ld"
-       ] ++ extraRustcOpts
--      ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--target ${rust.toRustTargetSpec stdenv.hostPlatform} -C linker=${stdenv.hostPlatform.config}-gcc"
-       # since rustc 1.42 the "proc_macro" crate is part of the default crate prelude
-       # https://github.com/rust-lang/cargo/commit/4d64eb99a4#diff-7f98585dbf9d30aa100c8318e2c77e79R1021-R1022
-       ++ lib.optional (lib.elem "proc-macro" crateType) "--extern proc_macro"
+diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+index 3eaba1736fcd..010b0ec60030 100644
+--- a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+@@ -13,7 +13,7 @@
+ , crateRenames
+ , crateVersion
+ , extraLinkFlags
+-, extraRustcOpts
++, extraRustcOptsForBuildRs
+ , libName
+ , libPath
+ , release
+@@ -24,7 +24,7 @@ let version_ = lib.splitString "-" crateVersion;
+     version = lib.splitVersion (lib.head version_);
+     rustcOpts = lib.foldl' (opts: opt: opts + " " + opt)
+         (if release then "-C opt-level=3" else "-C debuginfo=2")
+-        (["-C codegen-units=$NIX_BUILD_CORES -C incremental=no"] ++ extraRustcOpts);
++        (["-C codegen-units=$NIX_BUILD_CORES -C incremental=no"] ++ extraRustcOptsForBuildRs);
+     buildDeps = mkRustcDepArgs buildDependencies crateRenames;
+     authors = lib.concatStringsSep ":" crateAuthors;
+     optLevel = if release then 3 else 0;
+diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
+index e605c9550e53..9d5151f6e435 100644
+--- a/pkgs/build-support/rust/build-rust-crate/default.nix
++++ b/pkgs/build-support/rust/build-rust-crate/default.nix
+@@ -157,6 +157,11 @@ in
+    # Example: [ "-Z debuginfo=2" ]
+    # Default: []
+    , extraRustcOpts
++   # A list of extra options to pass to rustc when building a build.rs.
++   #
++   # Example: [ "-Z debuginfo=2" ]
++   # Default: []
++   , extraRustcOptsForBuildRs
+    # Whether to enable building tests.
+    # Use true to enable.
+    # Default: false
+@@ -198,6 +203,7 @@ let crate = crate_ // (lib.attrByPath [ crate_.crateName ] (attr: {}) crateOverr
+     nativeBuildInputs_ = nativeBuildInputs;
+     buildInputs_ = buildInputs;
+     extraRustcOpts_ = extraRustcOpts;
++    extraRustcOptsForBuildRs_ = extraRustcOptsForBuildRs;
+     buildTests_ = buildTests;
+ 
+     # crate2nix has a hack for the old bash based build script that did split
+@@ -276,12 +282,16 @@ stdenv.mkDerivation (rec {
+       lib.optionals (crate ? extraRustcOpts) crate.extraRustcOpts
+       ++ extraRustcOpts_
+       ++ (lib.optional (edition != null) "--edition ${edition}");
++    extraRustcOptsForBuildRs =
++      lib.optionals (crate ? extraRustcOptsForBuildRs) crate.extraRustcOptsForBuildRs
++      ++ extraRustcOptsForBuildRs_
++      ++ (lib.optional (edition != null) "--edition ${edition}");
+ 
+ 
+     configurePhase = configureCrate {
+       inherit crateName buildDependencies completeDeps completeBuildDeps crateDescription
+               crateFeatures crateRenames libName build workspace_member release libPath crateVersion
+-              extraLinkFlags extraRustcOpts
++              extraLinkFlags extraRustcOptsForBuildRs
+               crateAuthors crateHomepage verbose colors;
+     };
+     buildPhase = buildCrate {
+@@ -302,8 +312,9 @@ stdenv.mkDerivation (rec {
+   rust = rustc;
+   release = crate_.release or true;
+   verbose = crate_.verbose or true;
+-  extraRustcOpts = [];
+   features = [];
++  extraRustcOpts = [];
++  extraRustcOptsForBuildRs = [];
+   nativeBuildInputs = [];
+   buildInputs = [];
+   crateOverrides = defaultCrateOverrides;
