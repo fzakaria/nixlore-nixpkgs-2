@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.green: fix tests
-Date: Fri, 17 Sep 2021 17:54:45 +0000
-Message-ID: <138221.merged.1631901285@nixpkgs.nixlore.dev>
-In-Reply-To: <138221@nixpkgs.nixlore.dev>
-References: <138221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ytmusicapi: 0.19.1 -> 0.19.2
+Date: Fri, 17 Sep 2021 17:56:27 +0000
+Message-ID: <138228.r757725875@nixpkgs.nixlore.dev>
+In-Reply-To: <138228@nixpkgs.nixlore.dev>
+References: <138228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138221
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138228#pullrequestreview-757725875
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27a0b5aa3e291bf470201bea084db5e243f2b57d.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 138228 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- python38Packages.ytmusicapi
+- python39Packages.ytmusicapi
+- spotdl
+- ytmdl
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
