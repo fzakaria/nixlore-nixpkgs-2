@@ -1,138 +1,143 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] haskell.packages.ghc901.haskell-language-server: Fix build
-Date: Fri, 17 Sep 2021 18:38:27 +0000
-Message-ID: <138316.patch.d71129e1af35@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] haskell: Add a maintainer script for opening a new haskell-updates PR
+Date: Fri, 17 Sep 2021 18:38:28 +0000
+Message-ID: <138316.patch.ecce26dd5aef@nixpkgs.nixlore.dev>
 In-Reply-To: <138316@nixpkgs.nixlore.dev>
 References: <138316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138316/commits/d71129e1af35fb3975d6c7ac5607561452b68216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138316/commits/ecce26dd5aef112994caf31642200e6fdd3f2d46
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-ghc-9.0.x.nix               | 82 +++++++++++++++++--
- .../haskell-language-server/withWrapper.nix   |  2 +-
- pkgs/top-level/release-haskell.nix            |  4 +-
- 3 files changed, 76 insertions(+), 12 deletions(-)
+ .../scripts/haskell/merge-and-open-pr.sh      | 118 ++++++++++++++++++
+ 1 file changed, 118 insertions(+)
+ create mode 100755 maintainers/scripts/haskell/merge-and-open-pr.sh
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 1fdabf90966c..cd2d86421f34 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -104,14 +104,80 @@ self: super: {
-   # https://github.com/Soostone/retry/issues/71
-   retry = dontCheck super.retry;
- 
--  # hlint 3.3 needs a ghc-lib-parser newer than the one from stackage
--  hlint = super.hlint_3_3_4.overrideScope (self: super: {
--    ghc-lib-parser = overrideCabal self.ghc-lib-parser_9_0_1_20210324 {
--      doHaddock = false;
--    };
--    ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_0_0_4;
--  });
-+  # Hlint needs >= 3.3.4 for ghc 9 support.
-+  hlint = super.hlint_3_3_4;
- 
--  # pick right version for compiler
-+  # 2021-09-18: ghc-api-compat and ghc-lib-* need >= 9.0.x versions for hls and hlint
-   ghc-api-compat = doDistribute super.ghc-api-compat_9_0_1;
-+  ghc-lib-parser = self.ghc-lib-parser_9_0_1_20210324;
-+  ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_0_0_4;
-+  ghc-lib = self.ghc-lib_9_0_1_20210324;
+diff --git a/maintainers/scripts/haskell/merge-and-open-pr.sh b/maintainers/scripts/haskell/merge-and-open-pr.sh
+new file mode 100755
+index 000000000000..d73c09122350
+--- /dev/null
++++ b/maintainers/scripts/haskell/merge-and-open-pr.sh
+@@ -0,0 +1,118 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i bash -p git gh -I nixpkgs=.
++#
++# Script to merge the currently open haskell-updates PR into master, bump the
++# Stackage version and Hackage versions, and open the next haskell-updates PR.
 +
-+  # 2021-09-18: Need semialign >= 1.2 for correct bounds
-+  semialign = super.semialign_1_2;
++set -eu -o pipefail
 +
-+  # Will probably be needed for brittany support
-+  # https://github.com/lspitzner/czipwith/pull/2
-+  #czipwith = appendPatch super.czipwith
-+  #    (pkgs.fetchpatch {
-+  #      url = "https://github.com/lspitzner/czipwith/commit/b6245884ae83e00dd2b5261762549b37390179f8.patch";
-+  #      sha256 = "08rpppdldsdwzb09fmn0j55l23pwyls2dyzziw3yjc1cm0j5vic5";
-+  #    });
++# exit after printing first argument to this function
++function die {
++  # echo the first argument
++  echo "ERROR: $1"
++  echo "Aborting!"
 +
-+  # 2021-09-18: https://github.com/mokus0/th-extras/pull/8
-+  # Release is missing, but asked for in the above PR.
-+  th-extras = overrideCabal super.th-extras (old: {
-+      version = assert old.version == "0.0.0.4"; "unstable-2021-09-18";
-+      src = pkgs.fetchFromGitHub  {
-+        owner = "mokus0";
-+        repo = "th-extras";
-+        rev = "0d050b24ec5ef37c825b6f28ebd46787191e2a2d";
-+        sha256 = "045f36yagrigrggvyb96zqmw8y42qjsllhhx2h20q25sk5h44xsd";
-+      };
-+      libraryHaskellDepends = old.libraryHaskellDepends ++ [self.th-abstraction];
-+    });
++  exit 1
++}
 +
-+  # 2021-09-18: GHC 9 compat release is missing
-+  # Issue: https://github.com/obsidiansystems/dependent-sum/issues/65
-+  dependent-sum-template = dontCheck (appendPatch super.dependent-sum-template
-+      (pkgs.fetchpatch {
-+        url = "https://github.com/obsidiansystems/dependent-sum/commit/8cf4c7fbc3bfa2be475a17bb7c94a1e1e9a830b5.patch";
-+        sha256 = "02wyy0ciicq2x8lw4xxz3x5i4a550mxfidhm2ihh60ni6am498ff";
-+        stripLen = 2;
-+        extraPrefix = "";
-+      }));
++function help {
++  echo "Usage: $0 HASKELL_UPDATES_PR_NUM"
++  echo "Merge the currently open haskell-updates PR into master, and open the next one."
++  echo
++  echo "  -h, --help                print this help"
++  echo "  HASKELL_UPDATES_PR_NUM    number of the currently open PR on NixOS/nixpkgs"
++  echo "                            for the haskell-updates branch"
++  echo
++  echo "Example:"
++  echo "  \$ $0 137340"
 +
-+  # 2021-09-18: cabal2nix does not detect the need for ghc-api-compat.
-+  hiedb = overrideCabal super.hiedb (old: {
-+    libraryHaskellDepends = old.libraryHaskellDepends ++ [self.ghc-api-compat];
-+  });
++  exit 1
++}
 +
-+  # 2021-09-18: Need path >= 0.9.0 for ghc 9 compat
-+  path = self.path_0_9_0;
-+  # 2021-09-18: Need ormolu >= 0.3.0.0 for ghc 9 compat
-+  ormolu = self.ormolu_0_3_0_0;
-+  # 2021-09-18: https://github.com/haskell/haskell-language-server/issues/2206
-+  # Restrictive upper bound on ormolu
-+  hls-ormolu-plugin = doJailbreak super.hls-ormolu-plugin;
++# Read in the current haskell-updates PR number from the command line.
++while [[ $# -gt 0 ]]; do
++  key="$1"
 +
-+  # 2021-09-18: The following plugins don‘t work yet on ghc9.
-+  haskell-language-server = appendConfigureFlags (super.haskell-language-server.override {
-+    hls-tactics-plugin = null; # No upstream support, generic-lens-core fail
-+    hls-splice-plugin = null; # No upstream support in hls 1.4.0, should be fixed in 1.5
-+    hls-refine-imports-plugin = null; # same issue es splice-plugin
-+    hls-class-plugin = null; # No upstream support
++  case $key in
++    -h|--help)
++      help
++      ;;
++    *)
++      curr_haskell_updates_pr_num="$1"
++      shift
++      ;;
++  esac
++done
 +
-+    hls-fourmolu-plugin = null; # No upstream support, needs new fourmolu release
-+    hls-stylish-haskell-plugin = null; # No upstream support
-+    hls-brittany-plugin = null; # No upstream support, needs new brittany release
-+  }) [
-+    "-f-tactic"
-+    "-f-splice"
-+    "-f-refineimports"
-+    "-f-class"
++if [[ -z "${curr_haskell_updates_pr_num-}" ]] ; then
++  die "You must pass the current haskell-updates PR number as the first argument to this script."
++fi
 +
-+    "-f-fourmolu"
-+    "-f-brittany"
-+    "-f-stylishhaskell"
-+  ];
- }
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-index 3a356b36be9a..64e26698aed1 100644
---- a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-+++ b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-@@ -1,4 +1,4 @@
--{ lib, supportedGhcVersions ? [ "884" "8107" ], stdenv, haskellPackages
-+{ lib, supportedGhcVersions ? [ "884" "8107" "901" ], stdenv, haskellPackages
- , haskell }:
- #
- # The recommended way to override this package is
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 65b54b98870e..8801fc5246c2 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -306,9 +306,7 @@ let
-       Cabal_3_6_1_0 = with compilerNames; [ ghc884 ghc8107 ghc901 ghc921 ];
-       cabal2nix-unstable = all;
-       funcmp = all;
--      # Doesn't currently work on ghc-9.0:
--      # https://github.com/haskell/haskell-language-server/issues/297
--      haskell-language-server = with compilerNames; [ ghc884 ghc8107 ];
-+      haskell-language-server = all;
-       hoogle = all;
-       hsdns = all;
-       jailbreak-cabal = all;
++# Make sure you have gh authentication setup.
++if ! gh auth status 2>/dev/null ; then
++  die "You must setup the \`gh\` command.  Run \`gh auth login\`."
++fi
++
++# Fetch nixpkgs to get an up-to-date origin/haskell-updates branch.
++echo "Fetching origin..."
++git fetch origin >/dev/null
++
++# Make sure we are currently on a local haskell-updates branch.
++curr_branch="$(git rev-parse --abbrev-ref HEAD)"
++if [[ "$curr_branch" != "haskell-updates" ]]; then
++    die "Current branch is not called \"haskell-updates\"."
++fi
++
++# Make sure our local haskell-updates branch is on the same commit as
++# origin/haskell-updates.
++curr_branch_commit="$(git rev-parse haskell-updates)"
++origin_haskell_updates_commit="$(git rev-parse origin/haskell-updates)"
++if [[ "$curr_branch_commit" != "$origin_haskell_updates_commit" ]]; then
++    die "Current branch is not at the same commit as origin/haskell-updates"
++fi
++
++# Merge the current open haskell-updates PR.
++echo "Merging https://github.com/NixOS/nixpkgs/pull/${curr_haskell_updates_pr_num}..."
++gh pr merge --repo NixOS/nixpkgs --merge "$curr_haskell_updates_pr_num"
++
++# Update stackage, Hackage hashes, and regenerate Haskell package set
++echo "Updating Stackage..."
++./maintainers/scripts/haskell/update-stackage.sh --do-commit
++echo "Updating Hackage hashes..."
++./maintainers/scripts/haskell/update-hackage.sh --do-commit
++echo "Regenerating Hackage packages..."
++./maintainers/scripts/haskell/regenerate-hackage-packages.sh --do-commit
++
++# Push these new commits to the haskell-updates branch
++echo "Pushing commits just created to the haskell-updates branch"
++git push
++
++# Open new PR
++new_pr_body=$(cat <<EOF
++### This Merge
++
++This PR is the regular merge of the \`haskell-updates\` branch into \`master\`.
++
++This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
++
++We roughly aim to merge these \`haskell-updates\` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
++
++### haskellPackages Workflow Summary
++
++Our workflow is currently described in [\`pkgs/development/haskell-modules/HACKING.md\`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
++
++The short version is this:
++* We regularly update the Stackage and Hackage pins on \`haskell-updates\` (normally at the beginning of a merge window).
++* The community fixes builds of Haskell packages on that branch.
++* We aim at at least one merge of \`haskell-updates\` into \`master\` every two weeks.
++* We only do the merge if the [\`mergeable\`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
++* If a [\`maintained\`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
++
++---
++
++This is the follow-up to #${curr_haskell_updates_pr_num}. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
++EOF
++)
++
++echo "Opening a PR for the next haskell-updates merge cycle"
++gh pr create --repo NixOS/nixpkgs --base master --head haskell-updates --title "haskellPackages: update stackage and hackage" --body "$new_pr_body"
