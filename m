@@ -1,27 +1,18 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {pv,mosh}: fix on aarch64-darwin
-Date: Fri, 17 Sep 2021 16:36:03 +0000
-Message-ID: <137605.rc711200527@nixpkgs.nixlore.dev>
-In-Reply-To: <137605.rc710483663@nixpkgs.nixlore.dev>
-References: <137605@nixpkgs.nixlore.dev> <137605.rc710483663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add overwriteWebroot option
+Date: Fri, 17 Sep 2021 16:53:41 +0000
+Message-ID: <137937.c921942017@nixpkgs.nixlore.dev>
+In-Reply-To: <137937@nixpkgs.nixlore.dev>
+References: <137937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137605#discussion_r711200527
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137937#issuecomment-921942017
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
-> @@ -31,6 +31,14 @@ stdenv.mkDerivation rec {
-> [...]
->    postPatch = ''
-> +    # Fix build with Xcode 12.5 toolchain/case-insensitive filesystems
-> +    # Backport of https://github.com/mobile-shell/mosh/commit/12199114fe4234f791ef4c306163901643b40538;
-> +    # remove on next upstream release.
-> +    patch -p0 < ${fetchpatch {
-> +      url = "https://raw.githubusercontent.com/macports/macports-ports/70ca3f65e622c17582fd938602d800157ed951c3/net/mosh/files/patch-version-subdir.diff";
-> +      sha256 = "1yyh6d07y9zbdx4fb0r56zkq9nd9knwzj22v4dfi55k4k42qxapd";
-> +    }}
+A few notes:
 
-I agree, this should probably be in the list of patches instead of in postPatch.
+* Please split this into two commits. These are two technical changes and this makes it a bit easier to review :) 
+* Have you actually checked whether the latest nginx config is fine with all Nextcloud versions we support? I had to revert some changes in here in the past because older, still supported versions broke with that.
