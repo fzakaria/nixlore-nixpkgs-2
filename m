@@ -1,39 +1,36 @@
-From: "happysalada" <raphael@megzari.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: disable flaky test
-Date: Fri, 17 Sep 2021 06:55:25 +0000
-Message-ID: <138236.patch.dc294f2d94f0@nixpkgs.nixlore.dev>
-In-Reply-To: <138236@nixpkgs.nixlore.dev>
-References: <138236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencv: fix build
+Date: Fri, 17 Sep 2021 06:59:45 +0000
+Message-ID: <138237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138236/commits/dc294f2d94f0f96b34979dd1bc03857c7ae6c95f
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138237
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vector/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index 6c559ada9632..cf76462eb612 100644
---- a/pkgs/tools/misc/vector/default.nix
-+++ b/pkgs/tools/misc/vector/default.nix
-@@ -55,13 +55,15 @@ rustPlatform.buildRustPackage rec {
-   doCheck = !stdenv.isDarwin;
-   # healthcheck_grafana_cloud is trying to make a network access
-   # test_stream_errors is flaky on linux-aarch64
-+  # tcp_with_tls_intermediate_ca is flaky on linux-x86_64
-   checkPhase = ''
-     TZDIR=${tzdata}/share/zoneinfo cargo test \
-       --no-default-features \
-       --features ${lib.concatStringsSep "," features} \
-       -- --test-threads 1 \
-       --skip=sinks::loki::tests::healthcheck_grafana_cloud \
--      --skip=kubernetes::api_watcher::tests::test_stream_errors
-+      --skip=kubernetes::api_watcher::tests::test_stream_errors \
-+      --skip=sources::socket::test::tcp_with_tls_intermediate_ca
-   '';
- 
-   # recent overhauls of DNS support in 0.9 mean that we try to resolve
+Fixes https://github.com/NixOS/nixpkgs/pull/138091#issuecomment-921531799
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138237
+base-commit: 65b8408ce8e2c20770cb796f9ebaa1f9428ef82b
