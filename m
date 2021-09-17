@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] haskellPackages: update stackage and hackage
-Date: Fri, 17 Sep 2021 18:31:24 +0000
-Message-ID: <137340.merged.1631903484@nixpkgs.nixlore.dev>
-In-Reply-To: <137340@nixpkgs.nixlore.dev>
-References: <137340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.tezos-lmdb: remove at 7.4
+Date: Fri, 17 Sep 2021 19:40:54 +0000
+Message-ID: <137217.c922037260@nixpkgs.nixlore.dev>
+In-Reply-To: <137217@nixpkgs.nixlore.dev>
+References: <137217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137340
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137217#issuecomment-922037260
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 994364e14d1662953d537df20018a2728b0f6762.
+May this be merged?
