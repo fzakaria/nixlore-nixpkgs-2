@@ -1,18 +1,23 @@
-From: "pnmadelaine" <pnmadelaine@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add overwriteWebroot option
-Date: Fri, 17 Sep 2021 22:56:29 +0000
-Message-ID: <137937.c922123006@nixpkgs.nixlore.dev>
-In-Reply-To: <137937@nixpkgs.nixlore.dev>
-References: <137937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] create-amis.sh: configure from env and work with ZFS AMIs
+Date: Fri, 17 Sep 2021 23:04:38 +0000
+Message-ID: <137929.rc711393020@nixpkgs.nixlore.dev>
+In-Reply-To: <137929.patch.3988440b124f@nixpkgs.nixlore.dev>
+References: <137929@nixpkgs.nixlore.dev> <137929.patch.3988440b124f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137937#issuecomment-922123006
-X-GitHub-Login: pnmadelaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137929#discussion_r711393020
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Edit: Fixed
+> diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+> @@ -248,7 +273,7 @@ upload_image() {
+>          write_state "$state_key" ami_id "$ami_id"
+>      fi
+>  
+> -    make_image_public "$region" "$ami_id"
+> +    [[ -v PRIVATE ]] || make_image_public "$region" "$ami_id"
 
-I've been running this on my server for a few days without any major issue, and I realize only now that it actually broke some apps.
-I'm leaving the PR as a draft until I fix this.
+what's `-v` do for test? I don't see it in the manpage
