@@ -1,15 +1,16 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "timothee-haudebourg" <timothee-haudebourg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-sql-proxy: 1.13 -> 1.25.0
-Date: Fri, 17 Sep 2021 21:34:34 +0000
-Message-ID: <138192.merged.1631914474@nixpkgs.nixlore.dev>
-In-Reply-To: <138192@nixpkgs.nixlore.dev>
-References: <138192@nixpkgs.nixlore.dev>
+Subject: Typora
+Date: Fri, 17 Sep 2021 21:41:06 +0000
+Message-ID: <138329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138192
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138329
+X-GitHub-Login: timothee-haudebourg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3f5bbffb96b8896d13b14e4804f6bd80037228c.
+Typora has been removed by #137425 with the message "Newer versions of typora use anti-user encryption and refuse to start. As such it has been removed.". @SuperSandro2000 can we have a bit more details/motivation about why it has been removed? What do you mean by "anti-user encryption"? Why does it refuses to start? I don't see any issue discussing that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138329
