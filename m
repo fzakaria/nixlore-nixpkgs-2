@@ -1,27 +1,21 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] super-slicer.stable: 2.3.56.8 -> 2.3.56.9
-Date: Fri, 17 Sep 2021 05:39:20 +0000
-Message-ID: <136962.rc710765242@nixpkgs.nixlore.dev>
-In-Reply-To: <136962.patch.17162cdbc0a5@nixpkgs.nixlore.dev>
-References: <136962@nixpkgs.nixlore.dev> <136962.patch.17162cdbc0a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taoup: init at 1.1.14
+Date: Fri, 17 Sep 2021 07:44:54 +0000
+Message-ID: <136751.rc710829203@nixpkgs.nixlore.dev>
+In-Reply-To: <136751.rc710447412@nixpkgs.nixlore.dev>
+References: <136751@nixpkgs.nixlore.dev> <136751.rc710447412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136962#discussion_r710765242
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136751#discussion_r710829203
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-> @@ -1,24 +1,27 @@
-> [...]
-> -      sha256 = "sha256-em0OgrcPaV2VYM8DpvtVJjgdojStMF/ROUEtZ8iLZfo=";
->        rev = version;
->        fetchSubmodules = true;
->      };
->  
->      # We don't need PS overrides anymore, and gcode-viewer is embedded in the binary.
->      postInstall = null;
-> -    dontStrip = true;
+> diff --git a/pkgs/tools/misc/taoup/Gemfile b/pkgs/tools/misc/taoup/Gemfile
+> @@ -0,0 +1,3 @@
+> +source 'https://rubygems.org'
+> +
+> +gem 'ansi'
 
-Is there a reason to remove seperate debug symbols again?
+Thanks, added in #138240 - will update this shortly.
