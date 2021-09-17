@@ -1,29 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] use buildcatrust to generate trust stores
-Date: Fri, 17 Sep 2021 21:57:05 +0000
-Message-ID: <136777.rc711371798@nixpkgs.nixlore.dev>
-In-Reply-To: <136777.patch.91e495708137@nixpkgs.nixlore.dev>
-References: <136777@nixpkgs.nixlore.dev> <136777.patch.91e495708137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-irc 0.26.1 -> 0.30.0
+Date: Fri, 17 Sep 2021 22:10:35 +0000
+Message-ID: <137035.c922108469@nixpkgs.nixlore.dev>
+In-Reply-To: <137035@nixpkgs.nixlore.dev>
+References: <137035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136777#discussion_r711371798
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137035#issuecomment-922108469
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
-> @@ -31,93 +22,160 @@ stdenv.mkDerivation rec {
-> [...]
-> +      --ca_unpacked_output unbundled \
-> +      --p11kit_output ca-bundle.trust.p11-kit
->    '';
-> 
->    installPhase = ''
-> -    mkdir -pv $out/etc/ssl/certs
-> -    cp -v ca-bundle.crt $out/etc/ssl/certs
-> +    install -D ca-bundle.crt $out/etc/ssl/certs/ca-bundle.crt
-
-```suggestion
-    install -D ca-bundle.crt -t $out/etc/ssl/certs
-```
+This is purely historical (maybe due to cargo cult, maybe it *was* the best choice at the time); switching to a different library should be purely a matter of somebody taking the time and doing the work.
