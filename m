@@ -1,43 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lark-parser: 0.11.3 -> 0.12.0
-Date: Fri, 17 Sep 2021 18:42:56 +0000
-Message-ID: <138182.r757760958@nixpkgs.nixlore.dev>
-In-Reply-To: <138182@nixpkgs.nixlore.dev>
-References: <138182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell: Add a maintainer script for opening a new haskell-updates PR
+Date: Fri, 17 Sep 2021 18:43:49 +0000
+Message-ID: <138317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138182#pullrequestreview-757760958
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138317
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+This is a maintainer script for that automates merging the currently open haskell-updates PR, and creating the new PR.
 
-Result of nixpkgs-review pr 138182 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  21 packages built:
+I used this script for merging https://github.com/NixOS/nixpkgs/pull/137340 and opening https://github.com/NixOS/nixpkgs/pull/138316.
 
-- ansible (ansible_2_11 ,python39Packages.ansible-core)
-- charliecloud
-- home-assistant
-- python38Packages.aiohomekit
-- python38Packages.ansible-core
-- python38Packages.cassandra-driver
-- python38Packages.commentjson
-- python38Packages.gremlinpython
-- python38Packages.hypothesmith
-- python38Packages.lark-parser
-- python38Packages.radish-bdd
-- python38Packages.resolvelib
-- python39Packages.aiohomekit
-- python39Packages.cassandra-driver
-- python39Packages.commentjson
-- python39Packages.gremlinpython
-- python39Packages.hypothesmith
-- python39Packages.lark-parser
-- python39Packages.radish-bdd
-- python39Packages.resolvelib
-- terraform-compliance
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138317
+base-commit: 191e69df85b1e9c79582458a9d2ba0aedb87a840
