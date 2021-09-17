@@ -1,38 +1,15 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatoolkit: fix build
-Date: Fri, 17 Sep 2021 05:34:30 +0000
-Message-ID: <138231.patch.810e595e4e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <138231@nixpkgs.nixlore.dev>
-References: <138231@nixpkgs.nixlore.dev>
+Subject: Re: Cudatoolkit not building
+Date: Fri, 17 Sep 2021 05:37:27 +0000
+Message-ID: <138215.c921513364@nixpkgs.nixlore.dev>
+In-Reply-To: <138215@nixpkgs.nixlore.dev>
+References: <138215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138231/commits/810e595e4e4d7a8dd10a694bb4103d694bebccaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138215#issuecomment-921513364
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a workaround for a segfault in patchelf
-when attempting to set an empty rpath
----
- pkgs/development/compilers/cudatoolkit/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-index c8a1964814e5..585277064ab1 100644
---- a/pkgs/development/compilers/cudatoolkit/common.nix
-+++ b/pkgs/development/compilers/cudatoolkit/common.nix
-@@ -193,11 +193,11 @@ stdenv.mkDerivation rec {
-           --set-interpreter "''$(cat $NIX_CC/nix-support/dynamic-linker)" $i
-       fi
-       if [[ $i =~ libcudart ]]; then
--        rpath2=
-+        patchelf --remove-rpath $i
-       else
-         rpath2=$rpath:$lib/lib:$out/jre/lib/amd64/jli:$out/lib:$out/lib64:$out/nvvm/lib:$out/nvvm/lib64
-+        patchelf --set-rpath "$rpath2" --force-rpath $i
-       fi
--      patchelf --set-rpath "$rpath2" --force-rpath $i
-     done < <(find $out $lib $doc -type f -print0)
-   '';
- 
+Hey, thanks for pointing this out. You're right that this has already been fixed in patchelf, but it will be a while before the next patchelf release is cut and merged via staging-next. Until then, I think it's worthwhile to work around this - please take a look at https://github.com/NixOS/nixpkgs/pull/138231 and let me know if that fixes your issue.
