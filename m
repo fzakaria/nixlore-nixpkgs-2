@@ -1,19 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherrytree: 0.99.40 -> 0.99.41
-Date: Fri, 17 Sep 2021 14:08:48 +0000
-Message-ID: <138101.c921826979@nixpkgs.nixlore.dev>
-In-Reply-To: <138101@nixpkgs.nixlore.dev>
-References: <138101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] wireguard-tools: 1.0.20210424 -> 1.0.20210914
+Date: Fri, 17 Sep 2021 14:09:13 +0000
+Message-ID: <138282.r757508944@nixpkgs.nixlore.dev>
+In-Reply-To: <138282@nixpkgs.nixlore.dev>
+References: <138282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138101#issuecomment-921826979
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138282#pullrequestreview-757508944
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- cherrytree
+Reviewed-by: zx2c4 <zx2c4@users.noreply.github.com>
