@@ -1,69 +1,39 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] nixos/nntp-proxy: define group, fix after #133166
-Date: Fri, 17 Sep 2021 18:37:53 +0000
-Message-ID: <138315.patch.0083507aac68@nixpkgs.nixlore.dev>
-In-Reply-To: <138315@nixpkgs.nixlore.dev>
-References: <138315@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] haskellPackages: update stackage and hackage
+Date: Fri, 17 Sep 2021 18:38:20 +0000
+Message-ID: <138316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138315/commits/0083507aac68175c73ef835825ee03cab6c52ec2
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138316
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/ids.nix                       |  2 +-
- nixos/modules/services/networking/nntp-proxy.nix | 14 +++++++-------
- 2 files changed, 8 insertions(+), 8 deletions(-)
+### This Merge
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index f62d702b0488..79a7ba3867dc 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -262,7 +262,7 @@ in
-       pdnsd = 229;
-       octoprint = 230;
-       avahi-autoipd = 231;
--      nntp-proxy = 232;
-+      # nntp-proxy = 232; #dynamically allocated as of 2021-09-17
-       mjpg-streamer = 233;
-       #radicale = 234;# dynamically allocated as of 2021-09-03
-       hydra-queue-runner = 235;
-diff --git a/nixos/modules/services/networking/nntp-proxy.nix b/nixos/modules/services/networking/nntp-proxy.nix
-index cc061bf6e3b9..0083990cff5a 100644
---- a/nixos/modules/services/networking/nntp-proxy.nix
-+++ b/nixos/modules/services/networking/nntp-proxy.nix
-@@ -6,8 +6,6 @@ let
- 
-   inherit (pkgs) nntp-proxy;
- 
--  proxyUser = "nntp-proxy";
--
-   cfg = config.services.nntp-proxy;
- 
-   configBool = b: if b then "TRUE" else "FALSE";
-@@ -210,16 +208,18 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    users.users.${proxyUser} =
--      { uid = config.ids.uids.nntp-proxy;
--        description = "NNTP-Proxy daemon user";
--      };
-+    users.users.nntp-proxy = {
-+      isSystemUser = true;
-+      group = "nntp-proxy";
-+      description = "NNTP-Proxy daemon user";
-+    };
-+    users.groups.nntp-proxy = {};
- 
-     systemd.services.nntp-proxy = {
-       description = "NNTP proxy";
-       after = [ "network.target" "nss-lookup.target" ];
-       wantedBy = [ "multi-user.target" ];
--      serviceConfig = { User="${proxyUser}"; };
-+      serviceConfig = { User="nntp-proxy"; };
-       serviceConfig.ExecStart = "${nntp-proxy}/bin/nntp-proxy ${confFile}";
-       preStart = ''
-         if [ ! \( -f ${cfg.sslCert} -a -f ${cfg.sslKey} \) ]; then
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in
+[`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #137340. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138316
+base-commit: a23c4520a0e502bbed2f6f5c0eaec8d092358a99
