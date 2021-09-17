@@ -1,36 +1,108 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.simplekml: 1.3.5 -> 1.3.6
-Date: Fri, 17 Sep 2021 11:31:11 +0000
-Message-ID: <138264.patch.41856f1eff4e@nixpkgs.nixlore.dev>
-In-Reply-To: <138264@nixpkgs.nixlore.dev>
-References: <138264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mypy-protobuf: Add missing inputs
+Date: Fri, 17 Sep 2021 11:32:04 +0000
+Message-ID: <138198.c921725110@nixpkgs.nixlore.dev>
+In-Reply-To: <138198@nixpkgs.nixlore.dev>
+References: <138198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138264/commits/41856f1eff4e33532afc32aa5b0a687c86abd943
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138198#issuecomment-921725110
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/simplekml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 138198` at 8ae61d08 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/simplekml/default.nix b/pkgs/development/python-modules/simplekml/default.nix
-index 42e93d63faee..0d5020c59958 100644
---- a/pkgs/development/python-modules/simplekml/default.nix
-+++ b/pkgs/development/python-modules/simplekml/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "simplekml";
--  version = "1.3.5";
-+  version = "1.3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "17h48r1dsfz4g9xcxh1xq85h20hiz7qzzymc1gla96bj2wh4wyv5";
-+    sha256 = "cda687be2754395fcab664e908ebf589facd41e8436d233d2be37a69efb1c536";
-   };
- 
-   # no tests are defined in 1.3.5
+  1 package skipped due to time constraints:
+
+- or-tools
+
+  8 packages built successfully:
+
+- python38Packages.mypy-protobuf
+- python38Packages.ortools
+- python38Packages.types-futures
+- python38Packages.types-protobuf
+- python39Packages.mypy-protobuf
+- python39Packages.ortools
+- python39Packages.types-futures
+- python39Packages.types-protobuf
+
+  3 suggestions:
+
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/mypy-protobuf/default.nix:17:0:
+```
+   |
+17 |     description = "Generate mypy stub files from protobuf specs";
+   | ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/types-futures/default.nix:13:0:
+```
+   |
+13 |     description = "Typing stubs for futures";
+   | ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/types-protobuf/default.nix:15:0:
+```
+   |
+15 |     description = "Typing stubs for protobuf";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 138198` at 8ae61d08 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- or-tools
+
+  8 packages built successfully:
+
+- python38Packages.mypy-protobuf
+- python38Packages.ortools
+- python38Packages.types-futures
+- python38Packages.types-protobuf
+- python39Packages.mypy-protobuf
+- python39Packages.ortools
+- python39Packages.types-futures
+- python39Packages.types-protobuf
+
+  3 suggestions:
+
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/types-futures/default.nix:13:0:
+```
+   |
+13 |     description = "Typing stubs for futures";
+   | ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/mypy-protobuf/default.nix:17:0:
+```
+   |
+17 |     description = "Generate mypy stub files from protobuf specs";
+   | ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/types-protobuf/default.nix:15:0:
+```
+   |
+15 |     description = "Typing stubs for protobuf";
+   | ^
+```
