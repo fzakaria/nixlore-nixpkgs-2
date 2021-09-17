@@ -1,15 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneshot: 1.5.0 -> 1.5.1
-Date: Fri, 17 Sep 2021 01:19:13 +0000
-Message-ID: <137983.merged.1631841553@nixpkgs.nixlore.dev>
-In-Reply-To: <137983@nixpkgs.nixlore.dev>
-References: <137983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kerbrute: init at 0.0.2
+Date: Fri, 17 Sep 2021 01:21:45 +0000
+Message-ID: <138028.rc710634850@nixpkgs.nixlore.dev>
+In-Reply-To: <138028.rc709541633@nixpkgs.nixlore.dev>
+References: <138028@nixpkgs.nixlore.dev> <138028.rc709541633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137983
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138028#discussion_r710634850
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 131453bfcc36d57aa8164cc5d2899b62d005d521.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3978,6 +3978,8 @@ in {
+>  
+>    kerberos = callPackage ../development/python-modules/kerberos { };
+>  
+> +  kerbroute = callPackage ../tools/security/kerbrute { };
+
+it is called `kerbrute`. fixed it.
