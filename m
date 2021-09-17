@@ -1,19 +1,25 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Fri, 17 Sep 2021 06:01:40 +0000
-Message-ID: <128749.c921522257@nixpkgs.nixlore.dev>
+Date: Fri, 17 Sep 2021 09:40:06 +0000
+Message-ID: <128749.c921658164@nixpkgs.nixlore.dev>
 In-Reply-To: <128749@nixpkgs.nixlore.dev>
 References: <128749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-921522257
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-921658164
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the interest of discussion I went ahead and did an implementation for yarn
-https://github.com/NixOS/nixpkgs/pull/138233
-(handles both yarn.lock and package-lock.json)
-I would be happy to get feedback on it.
-My thinking is that if it takes to get another 3 months before we get npmlock2nix in nixpkgs but we can get a fetcher in next week, then it's that much earlier that we can start making a transition for the js eco-system.
+Have we considered the old `haskellPackages`-like workflow?
+
+ - contributors submit changes to the config file only
+ - update automation runs on a branch `node-updates` (like `haskell-updates`)
+ - hydra builds it and runs the relevant tests
+ - merge weekly
+
+This is the old workflow though. Nowadays contributors do generate the exprs, because it's fast, but `haskellPackages` has done without that for a long time.
+For this to be feasible on node, contributors would have to run with a minimal config file which is sufficient for their package only, so they can regenerate the expressions and test in a reasonable amount of time.
+
+It does avoid the technical issues.
