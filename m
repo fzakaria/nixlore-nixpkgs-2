@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Yarn fetcher
-Date: Fri, 17 Sep 2021 06:04:06 +0000
-Message-ID: <138233.c921523421@nixpkgs.nixlore.dev>
-In-Reply-To: <138233@nixpkgs.nixlore.dev>
-References: <138233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: 4.12.2 -> 4.13.0
+Date: Fri, 17 Sep 2021 06:06:39 +0000
+Message-ID: <138195.merged.1631858799@nixpkgs.nixlore.dev>
+In-Reply-To: <138195@nixpkgs.nixlore.dev>
+References: <138195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138233#issuecomment-921523421
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138195
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/future-of-npm-packages-in-nixpkgs/14285/18
+Merged into master as af2a58c0571888fa3dfd98b392788c88e76ffd7c.
