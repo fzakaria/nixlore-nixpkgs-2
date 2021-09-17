@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbedtls: fix gcc-11 build by disabling a warning
-Date: Fri, 17 Sep 2021 07:31:13 +0000
-Message-ID: <138202.c921569209@nixpkgs.nixlore.dev>
-In-Reply-To: <138202@nixpkgs.nixlore.dev>
-References: <138202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 4.26.0 -> 4.26.3
+Date: Fri, 17 Sep 2021 07:35:16 +0000
+Message-ID: <138177.c921576244@nixpkgs.nixlore.dev>
+In-Reply-To: <138177@nixpkgs.nixlore.dev>
+References: <138177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138202#issuecomment-921569209
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138177#issuecomment-921576244
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea! Rebased against `master` and fixed freshly introduced comment typo.
+Manual backport in #138238
