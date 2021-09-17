@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apr: add patch for CVE-2021-35940
-Date: Fri, 17 Sep 2021 02:15:04 +0000
-Message-ID: <136194.c921401105@nixpkgs.nixlore.dev>
-In-Reply-To: <136194@nixpkgs.nixlore.dev>
-References: <136194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogun: remove non-distributable SVMlight code
+Date: Fri, 17 Sep 2021 05:00:52 +0000
+Message-ID: <136526.c921485285@nixpkgs.nixlore.dev>
+In-Reply-To: <136526@nixpkgs.nixlore.dev>
+References: <136526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136194#issuecomment-921401105
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136526#issuecomment-921485285
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @risicle!
+> Shogun is using non-distributable SVMLight code that should be removed from the package.
+> 
+> SVMLight uses a [non-standard license](https://github.com/shogun-toolbox/shogun/blob/shogun_6.1.4/doc/license/LICENSE_SVMlight.md) that doesn't allow distribution without the author's permission:
+
+Seems like it would also be a good idea to set `meta.license = if withSvmLight then licenses.unfree else licenses.gpl3` so that it isn't redistributed by hydra.
