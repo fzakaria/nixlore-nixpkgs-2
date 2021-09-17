@@ -1,64 +1,27 @@
-From: "dmivankov" <dmivankov@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: podman run doesn't work under user account
-Date: Fri, 17 Sep 2021 12:10:20 +0000
-Message-ID: <138266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tabnine: 3.5.49 -> 3.6.8
+Date: Fri, 17 Sep 2021 12:12:47 +0000
+Message-ID: <138218.c921748861@nixpkgs.nixlore.dev>
+In-Reply-To: <138218@nixpkgs.nixlore.dev>
+References: <138218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138266
-X-GitHub-Login: dmivankov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138218#issuecomment-921748861
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Podman can't run containers when invoked by non-root user.
+Result of `nixpkgs-review pr 138218` at 66946247 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. get podman package
-2. (optional) set `virtualisation.podman.enable = true` and do `nixos-rebuild switch`
-3. run `podman run docker.io/library/alpine:latest`
-4. getting
-```console
-Trying to pull docker.io/library/alpine:latest...
-Getting image source signatures
-Copying blob a0d0a0d46f8b done  
-Copying config 14119a10ab done  
-Writing manifest to image destination
-Storing signatures
-  Error processing tar file(exit status 1): potentially insufficient UIDs or GIDs available in user namespace (requested 0:42 for /etc/shadow): Check /etc/subuid and /etc/subgid: lchown /etc/shadow: invalid argument
-Error: Error committing the finished image: error adding layer with blob "sha256:a0d0a0d46f8b52473982a3c466318f479767577551a53ffc9074c9fa7035982e": Error processing tar file(exit status 1): potentially insufficient UIDs or GIDs available in user namespace (requested 0:42 for /etc/shadow): Check /etc/subuid and /etc/subgid: lchown /etc/shadow: invalid argument
-```
+  1 package failed to build:
 
-### Expected behavior
-alpine container should start
+- vimPlugins.completion-tabnine <https://gist.github.com/01fb5a57fb1bdca395370ba2461f9ea8>
 
-### Notify maintainers
-@adisbladis @saschagrunert @vdemeester @zowoq 
+  2 packages built successfully:
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+- tabnine
+- vimPlugins.compe-tabnine
 
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.43, NixOS, 21.05.993.93963c27b93 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.05.993.93963c27b93"`
- - channels(divankov): `"nixos-18.09-18.09.2574.a7e559a5504, nixpkgs-unstable-21.11pre312229.08ef0f28e3a, stable1803-18.03.133402.cb0e20d6db9, stable1809-18.09.2574.a7e559a5504, stable2003-20.03.3328.6d1a044fc9f, stable2009-20.09.4393.068984c00e0, stable2105-21.05.2873.6bfe71f2a4e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- podman
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/138266
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
