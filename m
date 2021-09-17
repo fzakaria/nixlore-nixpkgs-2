@@ -1,47 +1,25 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruffle: nightly-2021-05-14 -> nightly-2021-09-17
-Date: Fri, 17 Sep 2021 18:15:52 +0000
-Message-ID: <138311.patch.88917249ba26@nixpkgs.nixlore.dev>
-In-Reply-To: <138311@nixpkgs.nixlore.dev>
-References: <138311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: move --enable-deterministic-archives flag into GNU wrapper
+Date: Fri, 17 Sep 2021 18:17:50 +0000
+Message-ID: <138289.rc711261759@nixpkgs.nixlore.dev>
+In-Reply-To: <138289.rc711255454@nixpkgs.nixlore.dev>
+References: <138289@nixpkgs.nixlore.dev> <138289.rc711255454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138311/commits/88917249ba2694a06d2a2e4e3e0de0eb15d20a49
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138289#discussion_r711261759
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/ruffle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -286,7 +286,9 @@ in with passthru; stdenv.mkDerivation {
+>    CPPFLAGS = concatStringsSep " " (map (p: "-I${getDev p}/include") buildInputs);
+>    LDFLAGS = concatStringsSep " " (map (p: "-L${getLib p}/lib") buildInputs);
+>    LIBS = "${optionalString (!stdenv.isDarwin) "-lcrypt"} ${optionalString (ncurses != null) "-lncurses"}";
+> -  NIX_LDFLAGS = optionalString (stdenv.isLinux && !stdenv.hostPlatform.isMusl) "-lgcc_s" + optionalString stdenv.hostPlatform.isMusl "-lgcc_eh";
+> +  NIX_LDFLAGS =
+> +    optionalString (stdenv.isLinux && !stdenv.hostPlatform.isMusl && !(stdenv.hostPlatform.useLLVM or false)) "-lgcc_s"
+> +    + optionalString (stdenv.hostPlatform.isMusl && !(stdenv.hostPlatform.useLLVM or false)) "-lgcc_eh";
 
-diff --git a/pkgs/misc/emulators/ruffle/default.nix b/pkgs/misc/emulators/ruffle/default.nix
-index 84837322e971..8cbdaf21a864 100644
---- a/pkgs/misc/emulators/ruffle/default.nix
-+++ b/pkgs/misc/emulators/ruffle/default.nix
-@@ -13,13 +13,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruffle";
--  version = "nightly-2021-05-14";
-+  version = "nightly-2021-09-17";
- 
-   src = fetchFromGitHub {
-     owner = "ruffle-rs";
-     repo = pname;
-     rev = version;
--    sha256 = "15azv8y7a4sgxvvhl7z45jyxj91b4nn681vband5726c7znskhwl";
-+    sha256 = "sha256-N4i13vx/hWzFf2DT3lToAAnbMgIaUL/B2C3WI1el3ps=";
-   };
- 
-   nativeBuildInputs = [
-@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage rec {
-     wrapProgram $out/bin/ruffle_desktop --prefix LD_LIBRARY_PATH ':' ${vulkan-loader}/lib
-   '';
- 
--  cargoSha256 = "0ihy4rgw9b4yqlqs87rx700h3a8wm02wpahhg7inic1lcag4bxif";
-+  cargoSha256 = "sha256-6B6bSIU15Ca1/lLYij9YjpFykbJhOGZieydNXis/Cw8=";
- 
-   meta = with lib; {
-     description = "An Adobe Flash Player emulator written in the Rust programming language.";
+fair enough, I just hacked this together earlier. I think `stdenv.isLinux && stdenv.cc.isGNU` can be simplified to just `stdenv.cc.isGNU` in practice? Hard to tell whether there is actual merit to the `isLinux` thing or it was just a case of not darwin.
