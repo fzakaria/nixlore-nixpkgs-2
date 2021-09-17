@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] vscodium: 1.60.0 -> 1.60.1
-Date: Fri, 17 Sep 2021 07:18:16 +0000
-Message-ID: <138126.c921559431@nixpkgs.nixlore.dev>
-In-Reply-To: <138126@nixpkgs.nixlore.dev>
-References: <138126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tanka: 0.17.2 -> 0.17.3
+Date: Fri, 17 Sep 2021 07:18:22 +0000
+Message-ID: <138074.merged.1631863102@nixpkgs.nixlore.dev>
+In-Reply-To: <138074@nixpkgs.nixlore.dev>
+References: <138074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138126#issuecomment-921559431
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138074
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would say yes, feel free to tag me.
+Merged into master as 0b875203944e0dc7a35a189a41c2b648da1586a2.
