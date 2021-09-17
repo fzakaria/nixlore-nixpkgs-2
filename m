@@ -1,33 +1,31 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] arpack: move gfortran to nativeBuildInputs
-Date: Fri, 17 Sep 2021 12:20:37 +0000
-Message-ID: <138268.patch.f61aa16302a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] blas: move gfortran to nativeBuildInputs
+Date: Fri, 17 Sep 2021 12:20:38 +0000
+Message-ID: <138268.patch.5ed6afda44f0@nixpkgs.nixlore.dev>
 In-Reply-To: <138268@nixpkgs.nixlore.dev>
 References: <138268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138268/commits/f61aa16302a9a6f545136951f588f1610e1ec291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138268/commits/5ed6afda44f00b69e360fde5c62587954dce7650
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/arpack/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/libraries/science/math/blas/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/science/math/arpack/default.nix b/pkgs/development/libraries/science/math/arpack/default.nix
-index a26a3bb6d8d9..88336f21ed27 100644
---- a/pkgs/development/libraries/science/math/arpack/default.nix
-+++ b/pkgs/development/libraries/science/math/arpack/default.nix
-@@ -22,9 +22,8 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/development/libraries/science/math/blas/default.nix b/pkgs/development/libraries/science/math/blas/default.nix
+index 85a73ccd5697..cfdc102e0447 100644
+--- a/pkgs/development/libraries/science/math/blas/default.nix
++++ b/pkgs/development/libraries/science/math/blas/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-LjYNmcm9yEB6YYiMQKqFP7QhlCDruCZNtIbLiGBGirM=";
+   };
  
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake gfortran ];
-   buildInputs = assert (blas.isILP64 == lapack.isILP64); [
--    gfortran
-     blas
-     lapack
-     eigen
+-  buildInputs = [ gfortran ];
++  nativeBuildInputs = [ gfortran ];
+ 
+   configurePhase = ''
+     echo >make.inc  "SHELL = ${stdenv.shell}"
