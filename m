@@ -1,67 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages are still built against zfsStable when boot.zfs.enableUnstable
-Date: Sat, 21 Aug 2021 10:47:35 +0000
-Message-ID: <109031.c903098032@nixpkgs.nixlore.dev>
-In-Reply-To: <109031@nixpkgs.nixlore.dev>
-References: <109031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openboardview: Init at 8.0
+Date: Fri, 17 Sep 2021 15:30:22 +0000
+Message-ID: <108999.rc711155673@nixpkgs.nixlore.dev>
+In-Reply-To: <108999.rc554781670@nixpkgs.nixlore.dev>
+References: <108999@nixpkgs.nixlore.dev> <108999.rc554781670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109031#issuecomment-903098032
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108999#discussion_r711155673
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had a quick look at how much an overlay would cost us in rebuilds and it doesn't look like much. The only major dependent in my system closure is libvirt which takes a few minutes to build at worst.
+> diff --git a/pkgs/applications/science/electronics/openboardviewer/default.nix b/pkgs/applications/science/electronics/openboardviewer/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  src_wgl = fetchurl {
+> +    url = "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/e82287b71f66a88194f4a39e35fdac83dbf72707/xml/wgl.xml";
+> +    sha256 = "4f36192884ce3e95b3a27d4ae1763fa57aba677fd31b421f8c496140f17538b6";
+> +  };
+> +
+> +  buildInputs = with pkgs; [
+> +    (SDL2.override { withStatic = true; }).dev
+> +    gnumake cmake python3Full pkg-config zlib
 
-All packages that depend on zfs
-- bareos
-- ceph
-- ceph
-- ceph-client
-- ceph-csi
-- collectd
-- collectd-data
-- diffoscope
-- docker-machine-kvm
-- docker-machine-kvm2
-- easysnap-unstable
-- gnome-boxes
-- libguestfs
-- libguestfs
-- libvirt
-- libvirt-glib
-- libvmi
-- minikube
-- minishift
-- nixops-with-plugins
-- ocaml-libvirt
-- partitionmanager
-- perl5.32.1-Sys-Virt
-- perl5.34.0-Sys-Virt
-- python3.8-guestfs
-- python3.8-libvirt
-- python3.9-guestfs
-- python3.9-libvirt
-- qemu
-- ruby2.6.8-ruby-libvirt
-- ruby2.7.4-ruby-libvirt
-- ruby3.0.2-ruby-libvirt
-- samba
-- sanoid
-- terraform-provider-libvirt
-- terraform-provider-libvirt
-- terraform-with-plugins
-- vagrant
-- virt-manager
-- virt-manager
-- virt-manager-qt
-- virt-manager-qt
-- virt-top
-- virt-viewer
-- virt-viewer
-- virtlyst
-- zfs
-- zfstools
-
-I think that makes it a straightforward and easy solution without many downsides.
+After some investigation, the issue was a too new GCC version. GCC 10 causes that error, GCC 9 works fine.
