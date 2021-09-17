@@ -1,18 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add overwriteWebroot option
-Date: Fri, 17 Sep 2021 16:53:41 +0000
-Message-ID: <137937.c921942017@nixpkgs.nixlore.dev>
-In-Reply-To: <137937@nixpkgs.nixlore.dev>
-References: <137937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvise: use /bin.bash from nix store
+Date: Fri, 17 Sep 2021 16:59:32 +0000
+Message-ID: <138039.rc711215071@nixpkgs.nixlore.dev>
+In-Reply-To: <138039.patch.5cc72dbec4b8@nixpkgs.nixlore.dev>
+References: <138039@nixpkgs.nixlore.dev> <138039.patch.5cc72dbec4b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137937#issuecomment-921942017
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138039#discussion_r711215071
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few notes:
+> diff --git a/pkgs/development/tools/misc/cvise/default.nix b/pkgs/development/tools/misc/cvise/default.nix
+> @@ -20,10 +20,16 @@ buildPythonApplication rec {
+>    ];
+>  
+>    nativeBuildInputs = [ cmake flex llvm.dev ];
+> -  buildInputs = [ libclang llvm llvm.dev unifdef ];
+> +  buildInputs = [ bash libclang llvm llvm.dev unifdef ];
 
-* Please split this into two commits. These are two technical changes and this makes it a bit easier to review :) 
-* Have you actually checked whether the latest nginx config is fine with all Nextcloud versions we support? I had to revert some changes in here in the past because older, still supported versions broke with that.
+is this needed?
