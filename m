@@ -1,46 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mackerel-agent: 0.72.1 -> 0.72.2
-Date: Fri, 17 Sep 2021 10:01:55 +0000
-Message-ID: <138257.patch.b8d708318d31@nixpkgs.nixlore.dev>
-In-Reply-To: <138257@nixpkgs.nixlore.dev>
-References: <138257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.cleanSource: ignore sockets
+Date: Fri, 17 Sep 2021 10:04:09 +0000
+Message-ID: <138258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138257/commits/b8d708318d31df4d91ed7835ee11ffc4d5e0b2a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138258
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/mackerel-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm working on a project that involves running a virtual machine
+monitor program, which creates a control socket in the project
+directory (because it doesn't make sense to put it anywhere else).
+This obviously isn't part of the source of my program, so I think
+cleanSource should filter it out.
 
-diff --git a/pkgs/servers/monitoring/mackerel-agent/default.nix b/pkgs/servers/monitoring/mackerel-agent/default.nix
-index 21776c352af1..a4d82ef8406c 100644
---- a/pkgs/servers/monitoring/mackerel-agent/default.nix
-+++ b/pkgs/servers/monitoring/mackerel-agent/default.nix
-@@ -2,20 +2,20 @@
- 
- buildGoModule rec {
-   pname = "mackerel-agent";
--  version = "0.72.1";
-+  version = "0.72.2";
- 
-   src = fetchFromGitHub {
-     owner = "mackerelio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-pUbZY+TjSZNOrmRarYVUDI0HoIUMY0LacdFSdqQ/7D4=";
-+    sha256 = "sha256-oiY3L4aBF+QhpZDTkwTmWPLoTgm+RUYCov5+gOxJqew=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-   checkInputs = lib.optionals (!stdenv.isDarwin) [ nettools ];
-   buildInputs = lib.optionals (!stdenv.isDarwin) [ iproute2 ];
- 
--  vendorSha256 = "sha256-trVfF4voye6CQ5WK78yBT86fgSUFyxaCtsZx6kXgYGE=";
-+  vendorSha256 = "sha256-dfBJXA1Lc4+TL1nIk4bZ4m4QEO1r29GPyGtZrE+LrZc=";
- 
-   subPackages = [ "." ];
- 
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138258
+base-commit: d4f282e39317ac50aac58d26034047f33b72b151
