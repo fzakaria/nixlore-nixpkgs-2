@@ -1,17 +1,19 @@
-From: "kidonng" <kidonng@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnm: 1.26.0 -> 1.27.0
-Date: Fri, 17 Sep 2021 14:05:27 +0000
-Message-ID: <138229.r757504782@nixpkgs.nixlore.dev>
-In-Reply-To: <138229@nixpkgs.nixlore.dev>
-References: <138229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherrytree: 0.99.40 -> 0.99.41
+Date: Fri, 17 Sep 2021 14:08:48 +0000
+Message-ID: <138101.c921826979@nixpkgs.nixlore.dev>
+In-Reply-To: <138101@nixpkgs.nixlore.dev>
+References: <138101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138229#pullrequestreview-757504782
-X-GitHub-Login: kidonng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138101#issuecomment-921826979
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 138101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: kidonng <kidonng@users.noreply.github.com>
+  1 package built:
+
+- cherrytree
