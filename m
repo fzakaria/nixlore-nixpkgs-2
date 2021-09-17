@@ -1,17 +1,18 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] element-desktop: build native modules
-Date: Fri, 17 Sep 2021 06:52:14 +0000
-Message-ID: <132633.c921544973@nixpkgs.nixlore.dev>
-In-Reply-To: <132633@nixpkgs.nixlore.dev>
-References: <132633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wordpress: caddy support
+Date: Fri, 17 Sep 2021 09:20:21 +0000
+Message-ID: <132663.c921645149@nixpkgs.nixlore.dev>
+In-Reply-To: <132663@nixpkgs.nixlore.dev>
+References: <132663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132633#issuecomment-921544973
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132663#issuecomment-921645149
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It didn’t work either (got the same error). I tried doing that, but my homeserver requires SAML auth, so it’s possible that after completing the authentication, when the browser opens the link in the app, it uses the browser environment, which doesn’t have the overridden HOME variable?
+> If you don't mind rebasing, I can help you get this merged.
+> (the one advantage of having the virtualhosts is that now caddy config is merged and not overridden, so caddy users can use caddy to expose other things).
 
-I also tried moving the ~/.config/Element and ~/.config/Riot directories, but it didn’t work either (same error). I’ve also tried resetting the message search index (by clicking the Reset button), but it only resulted in a spinner spinning indefinitely.
+Thank you for the info and for your work! I rebased this PR and it should work now :+1:
