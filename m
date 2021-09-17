@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `https://tarballs.nixos.org/imlib-1.9.15.tar.gz` is 404
-Date: Fri, 17 Sep 2021 05:15:30 +0000
-Message-ID: <138213.c921504493@nixpkgs.nixlore.dev>
-In-Reply-To: <138213@nixpkgs.nixlore.dev>
-References: <138213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] vscodium: 1.60.0 -> 1.60.1
+Date: Fri, 17 Sep 2021 05:17:28 +0000
+Message-ID: <138126.c921506841@nixpkgs.nixlore.dev>
+In-Reply-To: <138126@nixpkgs.nixlore.dev>
+References: <138126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138213#issuecomment-921504493
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138126#issuecomment-921506841
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can replace it with https://download.gnome.org/sources/imlib/1.9/imlib-1.9.15.tar.gz. Would you mind creating a PR with this change?
+Yep, we got the explanation now :)
