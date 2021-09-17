@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.sphinx-argparse: 0.2.5 -> 0.3.1
-Date: Fri, 17 Sep 2021 19:21:05 +0000
-Message-ID: <137883.r757789188@nixpkgs.nixlore.dev>
-In-Reply-To: <137883@nixpkgs.nixlore.dev>
-References: <137883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypandoc: 1.6.3 -> 1.6.4
+Date: Fri, 17 Sep 2021 19:21:23 +0000
+Message-ID: <137892.r757789408@nixpkgs.nixlore.dev>
+In-Reply-To: <137892@nixpkgs.nixlore.dev>
+References: <137892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137883#pullrequestreview-757789188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137892#pullrequestreview-757789408
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,10 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 137883 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 137892 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
-- python38Packages.sphinx-argparse
-- python39Packages.sphinx-argparse
+- apostrophe (uberwriter)
+- python38Packages.pypandoc
+- python39Packages.pypandoc
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
