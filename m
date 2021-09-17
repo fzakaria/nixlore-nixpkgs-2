@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner: outdated runner fails silently
-Date: Wed, 15 Sep 2021 09:46:23 +0000
-Message-ID: <120263.closed.1631699183@nixpkgs.nixlore.dev>
-In-Reply-To: <120263@nixpkgs.nixlore.dev>
-References: <120263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [staging] boost: bump default version to 1.7x
+Date: Fri, 17 Sep 2021 16:51:57 +0000
+Message-ID: <120259.rc711210343@nixpkgs.nixlore.dev>
+In-Reply-To: <120259.rc645598560@nixpkgs.nixlore.dev>
+References: <120259@nixpkgs.nixlore.dev> <120259.rc645598560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120263
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120259#discussion_r711210343
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13442,7 +13442,7 @@ in
+>    boost174 = callPackage ../development/libraries/boost/1.74.nix { };
+>    boost175 = callPackage ../development/libraries/boost/1.75.nix { };
+>    boost17x = boost175;
+> -  boost = boost16x;
+> +  boost = boost17x;
+
+Targeting at a merge base of staging and master makes more sense, there binary cache should be available for testing.
