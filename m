@@ -1,47 +1,34 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plexamp: 3.7.0 -> 3.7.1
-Date: Fri, 17 Sep 2021 00:12:33 +0000
-Message-ID: <138206.patch.d5c3d46935a1@nixpkgs.nixlore.dev>
-In-Reply-To: <138206@nixpkgs.nixlore.dev>
-References: <138206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/extra-layouts: avoid all rebuilds
+Date: Fri, 17 Sep 2021 00:14:08 +0000
+Message-ID: <138207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138206/commits/d5c3d46935a13a7317b00dbb466c97097c21b444
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138207
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/plexamp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-index 7e1865462e63..81912379de1d 100644
---- a/pkgs/applications/audio/plexamp/default.nix
-+++ b/pkgs/applications/audio/plexamp/default.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "plexamp";
--  version = "3.7.0";
-+  version = "3.7.1";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://plexamp.plex.tv/plexamp.plex.tv/desktop/Plexamp-${version}.AppImage";
-     name="${pname}-${version}.AppImage";
--    sha512 = "YixaO54+V9RTYS+Of7AVvBtxUEuCdbzlJmyIBj5k8jlD0bvRP1XwIIeADnofKBLAa2ZsmiQunznPLsjQWgr4JA==";
-+    sha512 = "n+ZFfKYUx6silpH4bGNRdh5JJPchjKNzFLAhZQPecK2DkmygY35/ZYUNSBioqxuGKax+I/mY5podmQ5iD95ohQ==";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
-@@ -34,7 +34,7 @@ in appimageTools.wrapType2 {
-   meta = with lib; {
-     description = "A beautiful Plex music player for audiophiles, curators, and hipsters";
-     homepage = "https://plexamp.com/";
--    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/31";
-+    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/32";
-     license = licenses.unfree;
-     maintainers = with maintainers; [ killercup synthetica ];
-     platforms = [ "x86_64-linux" ];
+Just setting the XKB_CONFIG_ROOT should be enough, so we don't need to
+rebuild the xserver, xkbcomp and other packages anymore.
+However, the variable has to be passed explicitely to scripts running at
+build time: in particular to xkbvalidate and xkb-console-keymap.
+
+###### Things done
+
+- [x] Tested in xfce
+- [x] Tested in gnome
+- [x] Tested in virtual console (`console.useXkbConfig`)
+- [x] Built manual
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138207
+base-commit: 701089b2b137b1e3bb0c774f7363a9c5ac3c4d47
