@@ -1,17 +1,15 @@
-From: "massimo-zaniboni" <massimo-zaniboni@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docs: Improved the installation instructions of the Pleroma service
-Date: Fri, 17 Sep 2021 14:58:51 +0000
-Message-ID: <134257.c921865702@nixpkgs.nixlore.dev>
-In-Reply-To: <134257@nixpkgs.nixlore.dev>
-References: <134257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vc: 1.4.1 -> 1.4.2
+Date: Fri, 17 Sep 2021 15:54:14 +0000
+Message-ID: <134146.merged.1631894054@nixpkgs.nixlore.dev>
+In-Reply-To: <134146@nixpkgs.nixlore.dev>
+References: <134146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134257#issuecomment-921865702
-X-GitHub-Login: massimo-zaniboni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134146
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I hope this won't frustrate you too much and turn you out of the NixOS project. I really hope to see you contribute to this project again in the future :)
-
-Don't worry: I have a lot of things queued myself, so I understand your situation!!! :-)
+Merged into master as f63e1bb4db7a0e92eaf4e0da607a2e802ee8f5b6.
