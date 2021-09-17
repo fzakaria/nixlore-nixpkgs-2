@@ -1,17 +1,25 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Popups are broken in Jetbrains applications
-Date: Fri, 17 Sep 2021 18:35:57 +0000
-Message-ID: <138310.c922001522@nixpkgs.nixlore.dev>
-In-Reply-To: <138310@nixpkgs.nixlore.dev>
-References: <138310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.charset-normalizer: 2.0.1 -> 2.0.5
+Date: Fri, 17 Sep 2021 18:36:10 +0000
+Message-ID: <138188.r757755918@nixpkgs.nixlore.dev>
+In-Reply-To: <138188@nixpkgs.nixlore.dev>
+References: <138188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138310#issuecomment-922001522
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138188#pullrequestreview-757755918
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It helps to downgrade IDEA. I can't get `2021.2.1` version working. `2021.2.2` doesn't work too.
+since this change causes over 500 rebuilds, do you mind targeting the staging branch
 
-Maybe we should downgrade to `2021.2` until JB fixes their stuff?..
+```
+# finding the common merge base will avoid pinging all CODEOWNERs
+common=$(git merge-base origin/master origin/staging)
+git rebase --onto=$common HEAD~1 # or however many commits you want to pull
+git push .. ... --force
+```
+then change the base branch in the github PR from `master` -> `staging`
+
+See https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch for more details on staging branch
