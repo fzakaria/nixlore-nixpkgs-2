@@ -1,24 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-secret-manager: 2.7.0 -> 2.7.1
-Date: Fri, 17 Sep 2021 18:02:03 +0000
-Message-ID: <138222.r757730266@nixpkgs.nixlore.dev>
-In-Reply-To: <138222@nixpkgs.nixlore.dev>
-References: <138222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squeekboard: fix build with rust 1.54
+Date: Fri, 17 Sep 2021 18:04:46 +0000
+Message-ID: <138307.rc711254056@nixpkgs.nixlore.dev>
+In-Reply-To: <138307.patch.5e792015a034@nixpkgs.nixlore.dev>
+References: <138307@nixpkgs.nixlore.dev> <138307.patch.5e792015a034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138222#pullrequestreview-757730266
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138307#discussion_r711254056
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/accessibility/squeekboard/default.nix b/pkgs/applications/accessibility/squeekboard/default.nix
+> @@ -37,6 +38,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "0148ynzmapxfrlccikf20ikmi0ssbkn9fl5wi6nh6azflv50pzzn";
+>    };
 
-LGTM
+```suggestion
 
-Result of nixpkgs-review pr 138222 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.google-cloud-secret-manager
-- python39Packages.google-cloud-secret-manager
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+  # remove when updating from 1.14.0
+```
