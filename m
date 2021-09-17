@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] joplin-desktop: 2.3.5 -> 2.4.6
-Date: Fri, 17 Sep 2021 13:46:46 +0000
-Message-ID: <138041.merged.1631886406@nixpkgs.nixlore.dev>
-In-Reply-To: <138041@nixpkgs.nixlore.dev>
-References: <138041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.13.2 -> 1.14.0
+Date: Fri, 17 Sep 2021 14:00:04 +0000
+Message-ID: <137986.c921820063@nixpkgs.nixlore.dev>
+In-Reply-To: <137986@nixpkgs.nixlore.dev>
+References: <137986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138041
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137986#issuecomment-921820063
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eda7b3d00e380950e57ec6fb67d15f45deecb0f8.
+Yeah looks good. I must have messed something up or had an issue with nixpkgs-review
+Manual build worked fine, several other good reports. Please merge :slightly_smiling_face:
