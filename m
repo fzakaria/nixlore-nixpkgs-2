@@ -1,31 +1,60 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Vanilla" <neko@hydev.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.antfu.slidev: init at 0.3.2
-Date: Fri, 17 Sep 2021 00:37:17 +0000
-Message-ID: <138209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.antfu.slidev: init at 0.3.2
+Date: Fri, 17 Sep 2021 00:37:18 +0000
+Message-ID: <138209.patch.97bbfa3da434@nixpkgs.nixlore.dev>
+In-Reply-To: <138209@nixpkgs.nixlore.dev>
+References: <138209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138209/commits/97bbfa3da434f205d02aa66ce335451a55b81f44
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138209
-base-commit: 590bd1db94494bb56d39c578d9e5474f1b22d2a5
+ pkgs/misc/vscode-extensions/default.nix | 30 ++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index ba634b8238ab..a2039629d246 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -117,15 +117,29 @@ let
+         };
+       };
+ 
+-      antfu.icons-carbon = buildVscodeMarketplaceExtension {
+-        mktplcRef = {
+-          name = "icons-carbon";
+-          publisher = "antfu";
+-          version = "0.2.2";
+-          sha256 = "0mfap16la09mn0jhvy8s3dainrmjz64vra7d0d4fbcpgg420kv3f";
++      antfu = {
++        icons-carbon = buildVscodeMarketplaceExtension {
++          mktplcRef = {
++            name = "icons-carbon";
++            publisher = "antfu";
++            version = "0.2.2";
++            sha256 = "0mfap16la09mn0jhvy8s3dainrmjz64vra7d0d4fbcpgg420kv3f";
++          };
++          meta = with lib; {
++            license = licenses.mit;
++          };
+         };
+-        meta = with lib; {
+-          license = licenses.mit;
++
++        slidev = buildVscodeMarketplaceExtension {
++          mktplcRef = {
++            publisher = "antfu";
++            name = "slidev";
++            version = "0.3.2";
++            sha256 = "sha256-vzmByEiKZIkd707Bs4RGQrMII5sghYlkQI6aAJOHFcY=";
++          };
++          meta = with lib; {
++            license = licenses.mit;
++          };
+         };
+       };
+ 
