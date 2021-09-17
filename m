@@ -1,20 +1,17 @@
-From: "nberlee" <nberlee@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: pam_mkhomedir umask to 0077
-Date: Fri, 17 Sep 2021 06:04:25 +0000
-Message-ID: <133006.c921523598@nixpkgs.nixlore.dev>
-In-Reply-To: <133006@nixpkgs.nixlore.dev>
-References: <133006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] element-desktop: build native modules
+Date: Fri, 17 Sep 2021 06:52:14 +0000
+Message-ID: <132633.c921544973@nixpkgs.nixlore.dev>
+In-Reply-To: <132633@nixpkgs.nixlore.dev>
+References: <132633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133006#issuecomment-921523598
-X-GitHub-Login: nberlee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132633#issuecomment-921544973
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe the urgency is not clear; this is a security issue:
-pam_mkhomedir creates home directories which are world readable (755). This is unexpected because normal (users.users.*/adduser/useradd) behavior is to create home directories with 700.
+It didn’t work either (got the same error). I tried doing that, but my homeserver requires SAML auth, so it’s possible that after completing the authentication, when the browser opens the link in the app, it uses the browser environment, which doesn’t have the overridden HOME variable?
 
-The umask set here does not relate to the umask of the newly created user when logged in.
-
-Please tell me what to do to get this merged.
+I also tried moving the ~/.config/Element and ~/.config/Riot directories, but it didn’t work either (same error). I’ve also tried resetting the message search index (by clicking the Reset button), but it only resulted in a spinner spinning indefinitely.
