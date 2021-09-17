@@ -1,27 +1,29 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.packages.ghc901.haskell-language-server: Fix build
-Date: Fri, 17 Sep 2021 14:27:28 +0000
-Message-ID: <138271.rc711105465@nixpkgs.nixlore.dev>
+Date: Fri, 17 Sep 2021 14:28:41 +0000
+Message-ID: <138271.rc711106522@nixpkgs.nixlore.dev>
 In-Reply-To: <138271.patch.d71129e1af35@nixpkgs.nixlore.dev>
 References: <138271@nixpkgs.nixlore.dev> <138271.patch.d71129e1af35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138271#discussion_r711105465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138271#discussion_r711106522
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-> @@ -104,14 +104,69 @@ self: super: {
-> [...]
-> +        url = "https://github.com/obsidiansystems/dependent-sum/commit/8cf4c7fbc3bfa2be475a17bb7c94a1e1e9a830b5.patch";
-> +        sha256 = "02wyy0ciicq2x8lw4xxz3x5i4a550mxfidhm2ihh60ni6am498ff";
-> +        stripLen = 2;
-> +        extraPrefix = "";
-> +      }));
-> +
-> +  hiedb = overrideCabal super.hiedb (old: {
-> +    libraryHaskellDepends = old.libraryHaskellDepends ++ [self.ghc-api-compat];
+> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+> @@ -303,9 +303,7 @@ let
+>        Cabal_3_6_1_0 = with compilerNames; [ ghc884 ghc8107 ghc901 ghc921 ];
+>        cabal2nix-unstable = all;
+>        funcmp = all;
+> -      # Doesn't currently work on ghc-9.0:
+> -      # https://github.com/haskell/haskell-language-server/issues/297
+> -      haskell-language-server = with compilerNames; [ ghc884 ghc8107 ];
+> +      haskell-language-server = with compilerNames; [ ghc884 ghc8107 ghc901 ];
 
-Is this hidden behind a flag or why doesn't cabal2nix pick up on this?
+`all` doesn't include `ghc921` atm and won't anytime soon probably because basically nothing works.
+
+```suggestion
+      haskell-language-server = all;
+```
