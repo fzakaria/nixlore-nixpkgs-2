@@ -1,37 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symfony-cli: 4.26.0 -> 4.26.3
-Date: Fri, 17 Sep 2021 07:26:51 +0000
-Message-ID: <138238.patch.912279a742ad@nixpkgs.nixlore.dev>
-In-Reply-To: <138238@nixpkgs.nixlore.dev>
-References: <138238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.zeroconf: 0.36.2 -> 0.36.4
+Date: Fri, 17 Sep 2021 07:29:49 +0000
+Message-ID: <138239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138238/commits/912279a742ad1e06d20309de0f5e166aba9ce3b1
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138239
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff6fb898ac11223e281cffac992246e3b6c31a97)
----
- pkgs/development/tools/symfony-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to new upstream release 0.36.4
 
-diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-index 6ff541b933c4..07d7c0ded366 100644
---- a/pkgs/development/tools/symfony-cli/default.nix
-+++ b/pkgs/development/tools/symfony-cli/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "symfony-cli";
--  version = "4.25.4";
-+  version = "4.26.3";
- 
-   src = fetchurl {
-     url = "https://github.com/symfony/cli/releases/download/v${version}/symfony_linux_amd64.gz";
--    sha256 = "94ade97d79e6949022ac45e4f8f9c025a9e3efa54a1a891a086a24eb9a9765a7";
-+    sha256 = "sha256-les12GheTKr4XvZpE4YIyNMaXWizeB0COhDiMcYYC7o=";
-   };
- 
-   dontBuild = true;
+Change log: https://github.com/jstasiak/python-zeroconf/releases/tag/0.36.4
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138239
+base-commit: 0b875203944e0dc7a35a189a41c2b648da1586a2
