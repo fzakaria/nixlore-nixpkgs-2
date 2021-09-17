@@ -1,24 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.vidstab: 1.7.3 -> 1.7.4
-Date: Fri, 17 Sep 2021 23:26:25 +0000
-Message-ID: <137839.r757914398@nixpkgs.nixlore.dev>
-In-Reply-To: <137839@nixpkgs.nixlore.dev>
-References: <137839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] create-amis.sh: configure from env and work with ZFS AMIs
+Date: Fri, 17 Sep 2021 23:35:11 +0000
+Message-ID: <137929.rc711400424@nixpkgs.nixlore.dev>
+In-Reply-To: <137929.rc711393020@nixpkgs.nixlore.dev>
+References: <137929@nixpkgs.nixlore.dev> <137929.rc711393020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137839#pullrequestreview-757914398
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137929#discussion_r711400424
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+> @@ -248,7 +273,7 @@ upload_image() {
+>          write_state "$state_key" ami_id "$ami_id"
+>      fi
+>  
+> -    make_image_public "$region" "$ami_id"
+> +    [[ -v PRIVATE ]] || make_image_public "$region" "$ami_id"
 
-LGTM
+from the bash man page:
+```
+-v varname
+    True if the shell variable varname is set (has been assigned a value). 
+```
 
-Result of nixpkgs-review pr 137839 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.vidstab
-- python39Packages.vidstab
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Basically if this variable is set to any value, then the script will not try and make the AMIs public.
