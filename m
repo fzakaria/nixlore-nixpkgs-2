@@ -1,30 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darktile: init at 0.0.10
-Date: Fri, 17 Sep 2021 15:50:57 +0000
-Message-ID: <136326.rc711170291@nixpkgs.nixlore.dev>
-In-Reply-To: <136326.patch.dead56b7f1d9@nixpkgs.nixlore.dev>
-References: <136326@nixpkgs.nixlore.dev> <136326.patch.dead56b7f1d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogun: remove non-distributable SVMlight code
+Date: Fri, 17 Sep 2021 18:05:31 +0000
+Message-ID: <136526.c921983962@nixpkgs.nixlore.dev>
+In-Reply-To: <136526@nixpkgs.nixlore.dev>
+References: <136526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136326#discussion_r711170291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136526#issuecomment-921983962
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/darktile/default.nix b/pkgs/applications/terminal-emulators/darktile/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +, libX11
-> +, libXcursor
-> +, libXrandr
-> +, libXinerama
-> +, libXi
-> +, libXext
-> +, libXxf86vm
-> +, libGL }:
+> > Shogun is using non-distributable SVMLight code that should be removed from the package.
+> > SVMLight uses a [non-standard license](https://github.com/shogun-toolbox/shogun/blob/shogun_6.1.4/doc/license/LICENSE_SVMlight.md) that doesn't allow distribution without the author's permission:
+> 
+> Seems like it would also be a good idea to set `meta.license = if withSvmLight then licenses.unfree else licenses.gpl3` so that it isn't redistributed by hydra.
 
-```suggestion
-, libGL
-}:
-```
+That's a good catch, I didn't think about it.
+
+Fixed on latest force-push.
