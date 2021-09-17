@@ -1,21 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pleroma: 2.4.0 -> 2.4.1
-Date: Fri, 17 Sep 2021 13:13:03 +0000
-Message-ID: <138275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pleroma: 2.4.0 -> 2.4.1
+Date: Fri, 17 Sep 2021 13:13:04 +0000
+Message-ID: <138275.patch.e9e3758c04c9@nixpkgs.nixlore.dev>
+In-Reply-To: <138275@nixpkgs.nixlore.dev>
+References: <138275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138275/commits/e9e3758c04c9b96de6027d591bd94cbeb8a958bd
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was no changes needed in terms of dependencies, `mix.nix` stays untouched.
-
-I use that on my homeserver ATM, it seems to fix the sync issues I had with the Mastodon instances lately.
-
-Changelog:
-```
 Changed
 - Make mix pleroma.database set_text_search_config run concurrently
   and indefinitely
@@ -37,26 +33,28 @@ Fixed
 - AdminAPI: List available frontends when static/frontends folder is missing
 - Make activity search properly use language-aware GIN indexes
 - AdminAPI: Fix suggestions for MRF Policies
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @yu-re-ka @happysalada @Duponin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138275
-base-commit: 36e21638f5f308d8985035bca9c14595c0a3b65f
+ pkgs/servers/pleroma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
+index 356d320d4d1f..21d65b40aace 100644
+--- a/pkgs/servers/pleroma/default.nix
++++ b/pkgs/servers/pleroma/default.nix
+@@ -7,14 +7,14 @@
+ 
+ beamPackages.mixRelease rec {
+   pname = "pleroma";
+-  version = "2.4.0";
++  version = "2.4.1";
+ 
+   src = fetchFromGitLab {
+     domain = "git.pleroma.social";
+     owner = "pleroma";
+     repo = "pleroma";
+     rev = "v${version}";
+-    sha256 = "sha256-1zp/qVk2K3q8AtkfXab0MBAHaQnY5enVtfdu64FFPhg=";
++    sha256 = "sha256-XYZIf8/Vznl4FvVAOy5GVfTBTCwhfUol/3vWWIDwIxQ=";
+   };
+ 
+   mixNixDeps = import ./mix.nix {
