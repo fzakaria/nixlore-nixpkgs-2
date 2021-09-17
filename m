@@ -1,15 +1,22 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.crc: Builds with dontCheck
-Date: Fri, 17 Sep 2021 12:49:34 +0000
-Message-ID: <138269.c921770810@nixpkgs.nixlore.dev>
-In-Reply-To: <138269@nixpkgs.nixlore.dev>
-References: <138269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] amber: init at 0.1.1
+Date: Fri, 17 Sep 2021 12:50:26 +0000
+Message-ID: <138159.c921771339@nixpkgs.nixlore.dev>
+In-Reply-To: <138159@nixpkgs.nixlore.dev>
+References: <138159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138269#issuecomment-921770810
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138159#issuecomment-921771339
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(This should have gone into haskell-updates. But I was afraid of the ping-all-commiters-rebase-dance and this is a leave package, so whatever.)
+Thanks @figsoda for the review!
+
+> maybe the file name should be amber-secret instead of amber?
+
+I can change that if you feel strongly. But the reason I have kept it as amber is because:
+
+- amber is the name of the project
+- I'm using `amber-secret` because there is already another package named `amber` in the nixpkgs repo.
