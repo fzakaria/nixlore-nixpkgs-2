@@ -1,15 +1,22 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "pnmadelaine" <pnmadelaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xf86*: fix include dir
-Date: Fri, 17 Sep 2021 17:10:49 +0000
-Message-ID: <138029.c921952394@nixpkgs.nixlore.dev>
-In-Reply-To: <138029@nixpkgs.nixlore.dev>
-References: <138029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add overwriteWebroot option
+Date: Fri, 17 Sep 2021 17:14:47 +0000
+Message-ID: <137937.c921954764@nixpkgs.nixlore.dev>
+In-Reply-To: <137937@nixpkgs.nixlore.dev>
+References: <137937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138029#issuecomment-921952394
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137937#issuecomment-921954764
+X-GitHub-Login: pnmadelaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> A few notes:
+> 
+>     * Please split this into two commits. These are two technical changes and this makes it a bit easier to review :)
+noted
+
+> 
+>     * Have you actually checked whether the latest nginx config is fine with all Nextcloud versions we support? I had to revert some changes in here in the past because older, still supported versions broke with that.
+That's a good point. It works with nextcloud22 on my server but I didn't try older versions.
