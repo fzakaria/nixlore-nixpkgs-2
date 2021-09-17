@@ -1,40 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.elementpath: 2.3.1 -> 2.3.2
-Date: Fri, 17 Sep 2021 05:33:46 +0000
-Message-ID: <138230.patch.2e2621732bd9@nixpkgs.nixlore.dev>
-In-Reply-To: <138230@nixpkgs.nixlore.dev>
-References: <138230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudatoolkit: fix build
+Date: Fri, 17 Sep 2021 05:34:29 +0000
+Message-ID: <138231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138230/commits/2e2621732bd903d1dfb0e88508348abb6ac720e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138231
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elementpath/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a workaround for a segfault in patchelf when attempting to set an empty rpath (https://github.com/NixOS/patchelf/issues/313, https://github.com/NixOS/patchelf/pull/319).
 
-diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
-index 538de4ba7de9..810b5dfedd01 100644
---- a/pkgs/development/python-modules/elementpath/default.nix
-+++ b/pkgs/development/python-modules/elementpath/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "2.3.1";
-+  version = "2.3.2";
-   pname = "elementpath";
- 
-   disabled = pythonOlder "3.6";
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-     owner = "sissaschool";
-     repo = "elementpath";
-     rev = "v${version}";
--    sha256 = "1imjilhmbw08469irlbr3am5zksbg327n7mznxfixrigq9d65qx6";
-+    sha256 = "01h68v077xbcnqn9v52i8d6s6i7ds3zycn3ddn11hc074m4gg3af";
-   };
- 
-   # avoid circular dependency with xmlschema which directly depends on this
+###### Motivation for this change
+
+Fixes https://github.com/NixOS/nixpkgs/issues/138215
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138231
+base-commit: 644e1ca5c55aa308716a2869f288803ae5d05383
