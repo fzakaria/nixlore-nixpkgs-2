@@ -1,27 +1,35 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coc-nvim (and other plugins in NeoVim) not working after latest update on unstable
-Date: Fri, 17 Sep 2021 15:31:00 +0000
-Message-ID: <138084.c921888960@nixpkgs.nixlore.dev>
-In-Reply-To: <138084@nixpkgs.nixlore.dev>
-References: <138084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orjail: init at 1.1
+Date: Fri, 17 Sep 2021 15:36:40 +0000
+Message-ID: <138293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138084#issuecomment-921888960
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138293
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged that MR but indeed it does not fix the vim-plug issue. I've tried starting the binary built with
-```
-neovim.override {
-    configure = {
-            # Use the default plugin list shipped with nixpkgs
-            plug.plugins = with pkgs.vimPlugins; [
-               coc-nvim
-               gruvbox
-            ];
-    };
-}
-```
-and I see `[coc.nvim] "node" is not executable, checkout https://nodejs.org/en/download/(B` which looks correct since the wrapper has `withNodeJs ? false` as default and there doesn't seem to be any override to provide node when installing coc-nvim anyway.
+###### Motivation for this change
+Adds package [orjail](https://github.com/orjail/orjail), a program to run applications inside a "sandbox" tunneling all traffic through the Tor network.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138293
+base-commit: 1987379d6759fe8c519dafe40cc848229d000a6e
