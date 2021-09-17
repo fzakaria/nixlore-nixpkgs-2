@@ -1,19 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shogun: remove non-distributable SVMlight code
-Date: Fri, 17 Sep 2021 05:00:52 +0000
-Message-ID: <136526.c921485285@nixpkgs.nixlore.dev>
-In-Reply-To: <136526@nixpkgs.nixlore.dev>
-References: <136526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puppet-bolt: init at 3.17.0
+Date: Fri, 17 Sep 2021 09:24:49 +0000
+Message-ID: <136398.c921648127@nixpkgs.nixlore.dev>
+In-Reply-To: <136398@nixpkgs.nixlore.dev>
+References: <136398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136526#issuecomment-921485285
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136398#issuecomment-921648127
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shogun is using non-distributable SVMLight code that should be removed from the package.
-> 
-> SVMLight uses a [non-standard license](https://github.com/shogun-toolbox/shogun/blob/shogun_6.1.4/doc/license/LICENSE_SVMlight.md) that doesn't allow distribution without the author's permission:
+@SuperSandro2000 Do you mind merging this one? Sorry for tagging you personally, but you seem to be very active in PR reviews (thanks a lot for that btw).
 
-Seems like it would also be a good idea to set `meta.license = if withSvmLight then licenses.unfree else licenses.gpl3` so that it isn't redistributed by hydra.
+I just replicated the way puppet-lint was packaged, so should be quite straightforward.
