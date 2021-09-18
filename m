@@ -1,36 +1,24 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apycula: init at 0.0.1a9
-Date: Sat, 18 Sep 2021 18:00:01 +0000
-Message-ID: <138450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib: Add attrsets.mainProgram
+Date: Sat, 18 Sep 2021 18:00:02 +0000
+Message-ID: <138418.rc711621457@nixpkgs.nixlore.dev>
+In-Reply-To: <138418.patch.49eb934f7ced@nixpkgs.nixlore.dev>
+References: <138418@nixpkgs.nixlore.dev> <138418.patch.49eb934f7ced@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138450
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418#discussion_r711621457
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -496,6 +496,10 @@ rec {
+>    getDev = getOutput "dev";
+>    getMan = getOutput "man";
+>  
+> +  /* Get a package's main executable's path */
 
-Add [apycula](https://github.com/YosysHQ/apicula), open source tools for working with Gowin FPGAs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/138450
-base-commit: ca67994224c253ac2c305392f8e58b3be78fea49
+```suggestion
+  /* Get path to main executable of a package */
+```
