@@ -1,22 +1,34 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib: Add attrsets.mainProgram
-Date: Sat, 18 Sep 2021 18:36:38 +0000
-Message-ID: <138418.rc711625324@nixpkgs.nixlore.dev>
-In-Reply-To: <138418.rc711621457@nixpkgs.nixlore.dev>
-References: <138418@nixpkgs.nixlore.dev> <138418.rc711621457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conftest: 0.27.0 -> 0.28.0
+Date: Sat, 18 Sep 2021 18:36:48 +0000
+Message-ID: <138452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418#discussion_r711625324
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138452
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -496,6 +496,10 @@ rec {
->    getDev = getOutput "dev";
->    getMan = getOutput "man";
->  
-> +  /* Get a package's main executable's path */
+conftest: 0.27.0 -> 0.28.0
 
-@samuelgrf The suggested change seems like unidiomatic English to me, but I just pushed an alternative formulation without nested `'s`.  Can you confirm this solves the issue you saw, or clarify what was the issue?
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138452
+base-commit: 6a836f785b7c1cab199f54c158d368ea540ba713
