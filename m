@@ -1,20 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.mizani: init at 0.7.3
-Date: Sat, 18 Sep 2021 11:30:18 +0000
-Message-ID: <137458.c922262542@nixpkgs.nixlore.dev>
-In-Reply-To: <137458@nixpkgs.nixlore.dev>
-References: <137458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ghcjs: init at 8.10.7
+Date: Sat, 18 Sep 2021 16:24:19 +0000
+Message-ID: <137066.c922335563@nixpkgs.nixlore.dev>
+In-Reply-To: <137066@nixpkgs.nixlore.dev>
+References: <137066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137458#issuecomment-922262542
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137066#issuecomment-922335563
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 137458` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+ghcjs is quite big and 2.9GB over the output limit on Hydra at the moment, so we can't provide binary cache for it.
 
-  2 packages built:
+Any ideas how we can cut this down? Building the libraries separately and individually could be a solution, but not sure if it is even possible.
 
-- python38Packages.mizani
-- python39Packages.mizani
+```
+> du --max-depth 2 -h /nix/store/jnlca2nvk61mxr6x0pgqchfnrfnzwsjd-ghcjs-8.10.7/
+57M	/nix/store/jnlca2nvk61mxr6x0pgqchfnrfnzwsjd-ghcjs-8.10.7/bin
+20M	/nix/store/jnlca2nvk61mxr6x0pgqchfnrfnzwsjd-ghcjs-8.10.7/lib/ghcjs-8.10.7
+3.8G	/nix/store/jnlca2nvk61mxr6x0pgqchfnrfnzwsjd-ghcjs-8.10.7/lib/js-ghcjs-ghcjs-8.10.7-ghc8_10_7
+3.8G	/nix/store/jnlca2nvk61mxr6x0pgqchfnrfnzwsjd-ghcjs-8.10.7/lib
+112K	/nix/store/jnlca2nvk61mxr6x0pgqchfnrfnzwsjd-ghcjs-8.10.7/share/doc
+112K	/nix/store/jnlca2nvk61mxr6x0pgqchfnrfnzwsjd-ghcjs-8.10.7/share
+3.9G	/nix/store/jnlca2nvk61mxr6x0pgqchfnrfnzwsjd-ghcjs-8.10.7/
+```
