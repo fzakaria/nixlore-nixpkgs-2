@@ -1,39 +1,31 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: fix build
-Date: Sat, 18 Sep 2021 16:31:30 +0000
-Message-ID: <138443.patch.a34f7dbb7383@nixpkgs.nixlore.dev>
-In-Reply-To: <138443@nixpkgs.nixlore.dev>
-References: <138443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] palemoon: 29.4.0.2 -> 29.4.1
+Date: Sat, 18 Sep 2021 16:32:02 +0000
+Message-ID: <138356.c922336466@nixpkgs.nixlore.dev>
+In-Reply-To: <138356@nixpkgs.nixlore.dev>
+References: <138356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138443/commits/a34f7dbb73831240702c1f60ca24e6f856622575
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138356#issuecomment-922336466
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/chromium/common.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+```
+[…]Traceback (most recent call last):
+78 0:56.57(B   File "/build/source/platform/config/pythonpath.py", line 56, in <module>
+78 0:56.57(B     main(sys.argv[1:])
+78 0:56.57(B   File "/build/source/platform/config/pythonpath.py", line 48, in main
+78 0:56.57(B     execfile(script, frozenglobals)
+78 0:56.57(B   File "/build/source/platform/python/mozbuild/mozbuild/action/xpidl-process.py", line 20, in <module>
+78 0:56.57(B     from xpidl.typelib import write_typelib
+78 0:56.57(B   File "/build/source/platform/xpcom/idl-parser/xpidl/typelib.py", line 13, in <module>
+78 0:56.57(B     import xpt
+78 0:56.57(B EOFError: EOF read where object expected
+78 0:56.57(B
+78 0:56.57(B make[6]: *** [Makefile:44: ../../../dist/bin/components/dom_bindings.xpt] Error 1
+```
+Same error as [last time](https://github.com/NixOS/nixpkgs/pull/134844#issuecomment-902983712). I usually build PM with 24 - 36 threads and have never had this issue, but maybe going that high (ofborg goes even higher) leads to inconsistencies with the build system?
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index be3eff9bd955..09b4cefa7ae8 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -88,6 +88,8 @@ let
-   gnSystemLibraries = lib.optionals (!chromiumVersionAtLeast "93") [
-     "ffmpeg"
-     "snappy"
-+  ] ++ lib.optionals (!chromiumVersionAtLeast "95") [
-+    "zlib"
-   ] ++ [
-     "flac"
-     "libjpeg"
-@@ -95,7 +97,6 @@ let
-     "libwebp"
-     "libxslt"
-     "opus"
--    "zlib"
-   ];
- 
-   opusWithCustomModes = libopus.override {
+I'll run a nixpkgs-review.
