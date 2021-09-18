@@ -1,27 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsixel: 1.8.6 -> 1.10.1 (fix build + security)
-Date: Sat, 18 Sep 2021 18:15:18 +0000
-Message-ID: <138445.rc711623128@nixpkgs.nixlore.dev>
-In-Reply-To: <138445.patch.86682241081f@nixpkgs.nixlore.dev>
-References: <138445@nixpkgs.nixlore.dev> <138445.patch.86682241081f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumDev: fix build
+Date: Sat, 18 Sep 2021 18:21:01 +0000
+Message-ID: <138443.r758082528@nixpkgs.nixlore.dev>
+In-Reply-To: <138443@nixpkgs.nixlore.dev>
+References: <138443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138445#discussion_r711623128
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138443#pullrequestreview-758082528
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libsixel/default.nix b/pkgs/development/libraries/libsixel/default.nix
-> @@ -1,30 +1,45 @@
-> [...]
->  
-> -  configureFlags = [
-> -    "--enable-tests"
-> +  buildInputs = [
-> +    libbsd gdk-pixbuf gd
->    ];
->  
-> -  doCheck = true;
+Approved.
 
-Adding `-Dtests=enabled` to `mesonFlags` brings the tests back, which pass for me on nixos x86_64
+Thanks!
+
+Might or might not get fixed by https://chromium-review.googlesource.com/c/chromium/src/+/3162976.
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
