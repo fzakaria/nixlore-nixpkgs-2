@@ -1,51 +1,91 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hedgedoc: 1.8.2 -> 1.9.0, fixes CVE-2021-39175
-Date: Sat, 18 Sep 2021 22:43:10 +0000
-Message-ID: <138468.patch.0a10c17c8d01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hedgedoc: fix eval with `allowAliases = false`
+Date: Sat, 18 Sep 2021 22:43:11 +0000
+Message-ID: <138468.patch.e187f77cebfb@nixpkgs.nixlore.dev>
 In-Reply-To: <138468@nixpkgs.nixlore.dev>
 References: <138468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138468/commits/0a10c17c8d01e5f9fefa3d6dbb7802a3cbce7e23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138468/commits/e187f77cebfb7ef016e6ee1c34b132b4c082a94e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/hedgedoc/hedgedoc/releases/tag/1.9.0
-
-As documented in the Nix expression, I unfortunately had to patch
-`yarn.lock` manually (the `yarn.nix` result isn't affected by this). By
-adding a `git+https`-prefix to
-`midi "https://github.com/paulrosen/MIDI.js.git#abcjs"` in the lock-file
-I ensured that `yarn` actually uses the `MIDI.js` from the offline-cache
-from `yarn2nix` rather than trying to download a tarball from GitHub.
-
-Also, this release contains a fix for CVE-2021-39175 which doesn't seem
-to be backported to 1.8. To quote NVD[1]:
-
-> In versions prior to 1.9.0, an unauthenticated attacker can inject
-> arbitrary JavaScript into the speaker-notes of the slide-mode feature
-> by embedding an iframe hosting the malicious code into the slides or by
-> embedding the HedgeDoc instance into another page.
-
-Even though it "only" has a medium rating by NVD (6.1), this seems
-rather problematic to me (also, GitHub rates this as "High"), so it's
-actually a candidate for a backport.
-
-[1] https://nvd.nist.gov/vuln/detail/CVE-2021-39175
 ---
- pkgs/servers/web-apps/hedgedoc/default.nix  |   18 +-
- pkgs/servers/web-apps/hedgedoc/package.json |   56 +-
- pkgs/servers/web-apps/hedgedoc/yarn.lock    | 4961 ++++++++++---------
- pkgs/servers/web-apps/hedgedoc/yarn.nix     | 3928 ++++++++-------
- 4 files changed, 4524 insertions(+), 4439 deletions(-)
+ pkgs/servers/web-apps/hedgedoc/yarn.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-[nixlore: this patch is 653869 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
-diff --git a/pkgs/servers/web-apps/hedgedoc/package.json b/pkgs/servers/web-apps/hedgedoc/package.json
-diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.lock b/pkgs/servers/web-apps/hedgedoc/yarn.lock
 diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.nix b/pkgs/servers/web-apps/hedgedoc/yarn.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/0a10c17c8d01e5f9fefa3d6dbb7802a3cbce7e23.patch
+index 069080b33250..8ba21d8f5f03 100644
+--- a/pkgs/servers/web-apps/hedgedoc/yarn.nix
++++ b/pkgs/servers/web-apps/hedgedoc/yarn.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, fetchgit, linkFarm, runCommandNoCC, gnutar }: rec {
++{ fetchurl, fetchgit, linkFarm, runCommand, gnutar }: rec {
+   offline_cache = linkFarm "offline" packages;
+   packages = [
+     {
+@@ -691,7 +691,7 @@
+           sha256 = "194m65wax0q2iqc1237iix6gsyyzjjmbifk4lm0bni7x2qa5alrx";
+         };
+       in
+-        runCommandNoCC "Idle.js" { buildInputs = [gnutar]; } ''
++        runCommand "Idle.js" { buildInputs = [gnutar]; } ''
+           # Set u+w because tar-fs can't unpack archives with read-only dirs
+           # https://github.com/mafintosh/tar-fs/issues/79
+           tar cf $out --mode u+w -C ${repo} .
+@@ -2395,7 +2395,7 @@
+           sha256 = "0b6axzi9kwsd24pcqfk5rmy9nhsdyklpd3z8w9wiynd64435dilz";
+         };
+       in
+-        runCommandNoCC "CodeMirror.git" { buildInputs = [gnutar]; } ''
++        runCommand "CodeMirror.git" { buildInputs = [gnutar]; } ''
+           # Set u+w because tar-fs can't unpack archives with read-only dirs
+           # https://github.com/mafintosh/tar-fs/issues/79
+           tar cf $out --mode u+w -C ${repo} .
+@@ -3467,7 +3467,7 @@
+           sha256 = "0hlv66cxrqih7spnissl44jd8f8x9dyvzc68fn0g2fwwrnpjjib7";
+         };
+       in
+-        runCommandNoCC "diff-match-patch.git" { buildInputs = [gnutar]; } ''
++        runCommand "diff-match-patch.git" { buildInputs = [gnutar]; } ''
+           # Set u+w because tar-fs can't unpack archives with read-only dirs
+           # https://github.com/mafintosh/tar-fs/issues/79
+           tar cf $out --mode u+w -C ${repo} .
+@@ -6171,7 +6171,7 @@
+           sha256 = "0rl29jmhv7vhadzb6d08hi9g64227r9j10fh3d0lbgxinrib5gma";
+         };
+       in
+-        runCommandNoCC "js-sequence-diagrams.git" { buildInputs = [gnutar]; } ''
++        runCommand "js-sequence-diagrams.git" { buildInputs = [gnutar]; } ''
+           # Set u+w because tar-fs can't unpack archives with read-only dirs
+           # https://github.com/mafintosh/tar-fs/issues/79
+           tar cf $out --mode u+w -C ${repo} .
+@@ -6859,7 +6859,7 @@
+           sha256 = "036v1a9z79mc961xxx0rw8p6n2w1z8bnqpapgfg2kbw8f87jfxyi";
+         };
+       in
+-        runCommandNoCC "lz-string.git" { buildInputs = [gnutar]; } ''
++        runCommand "lz-string.git" { buildInputs = [gnutar]; } ''
+           # Set u+w because tar-fs can't unpack archives with read-only dirs
+           # https://github.com/mafintosh/tar-fs/issues/79
+           tar cf $out --mode u+w -C ${repo} .
+@@ -7235,7 +7235,7 @@
+           sha256 = "0yh3hyx2h57lnfs2wcyj90qw0vrm57adf2fks9q5hjr5zgqy9sfw";
+         };
+       in
+-        runCommandNoCC "meta-marked" { buildInputs = [gnutar]; } ''
++        runCommand "meta-marked" { buildInputs = [gnutar]; } ''
+           # Set u+w because tar-fs can't unpack archives with read-only dirs
+           # https://github.com/mafintosh/tar-fs/issues/79
+           tar cf $out --mode u+w -C ${repo} .
+@@ -7451,7 +7451,7 @@
+           sha256 = "0vhb1harjvr6vzbqwqdhrfc9r3nk3lpl2srm895r977fq3ngkc2a";
+         };
+       in
+-        runCommandNoCC "MIDI.js.git" { buildInputs = [gnutar]; } ''
++        runCommand "MIDI.js.git" { buildInputs = [gnutar]; } ''
+           # Set u+w because tar-fs can't unpack archives with read-only dirs
+           # https://github.com/mafintosh/tar-fs/issues/79
+           tar cf $out --mode u+w -C ${repo} .
