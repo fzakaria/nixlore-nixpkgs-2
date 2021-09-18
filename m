@@ -1,51 +1,69 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seatd: 0.5.0 -> 0.6.2
-Date: Sat, 18 Sep 2021 11:16:01 +0000
-Message-ID: <138408.patch.bdac6826b78c@nixpkgs.nixlore.dev>
-In-Reply-To: <138408@nixpkgs.nixlore.dev>
-References: <138408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zeroconf: 0.36.2 -> 0.36.4
+Date: Sat, 18 Sep 2021 11:16:45 +0000
+Message-ID: <138239.c922261236@nixpkgs.nixlore.dev>
+In-Reply-To: <138239@nixpkgs.nixlore.dev>
+References: <138239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138408/commits/bdac6826b78c183ff2dd18e8db0b2825a60fd586
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138239#issuecomment-922261236
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release fixes CVE-2021-41387, but we are not affected, because
-the issue was only introduced in 0.6.0, which we never packaged.
+Result of `nixpkgs-review pr 138239` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Co-authored-by: Michael Weiss <dev.primeos@gmail.com>
----
- pkgs/applications/misc/seatd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  1 package failed to build:
 
-diff --git a/pkgs/applications/misc/seatd/default.nix b/pkgs/applications/misc/seatd/default.nix
-index 98f278e0c3a7..0565c8add3b8 100644
---- a/pkgs/applications/misc/seatd/default.nix
-+++ b/pkgs/applications/misc/seatd/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "seatd";
--  version = "0.5.0";
-+  version = "0.6.2";
- 
-   src = fetchFromSourcehut {
-     owner = "~kennylevinsen";
-     repo = "seatd";
-     rev = version;
--    sha256 = "sha256-JwlJLHkRgSRqfQEhXbzuFTmhxfbwKVdLICPbTDbC9M0=";
-+    sha256 = "0c07i1nq0k60xmcsnr37ryqs7nzbg4qfq6fzbnzwbh1yhr8kypcm";
-   };
- 
-   outputs = [ "bin" "out" "dev" "man" ];
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ systemd ];
- 
--  mesonFlags = [ "-Dlogind=enabled" "-Dbuiltin=enabled" ];
-+  mesonFlags = [ "-Dlibseat-logind=systemd" "-Dlibseat-builtin=enabled" ];
- 
-   meta = with lib; {
-     description = "A universal seat management library";
+- expliot
+
+  47 packages built:
+
+- calibre
+- catt
+- cinnamon.warpinator
+- cura
+- curaLulzbot
+- dpt-rp1-py
+- esphome
+- gnomecast
+- home-assistant
+- home-assistant-cli
+- mkchromecast
+- octoprint
+- platformio
+- python38Packages.PyChromecast
+- python38Packages.aioesphomeapi
+- python38Packages.aiohomekit
+- python38Packages.boschshcpy
+- python38Packages.devolo-home-control-api
+- python38Packages.envoy-reader
+- python38Packages.envoy-utils
+- python38Packages.hap-python
+- python38Packages.libpurecool
+- python38Packages.libsoundtouch
+- python38Packages.netdisco
+- python38Packages.openwebifpy
+- python38Packages.pyatv
+- python38Packages.python-miio
+- python38Packages.pyvizio
+- python38Packages.webthing
+- python38Packages.zeroconf
+- python39Packages.PyChromecast
+- python39Packages.aioesphomeapi
+- python39Packages.aiohomekit
+- python39Packages.boschshcpy
+- python39Packages.devolo-home-control-api
+- python39Packages.envoy-reader
+- python39Packages.envoy-utils
+- python39Packages.hap-python
+- python39Packages.libpurecool
+- python39Packages.libsoundtouch
+- python39Packages.netdisco
+- python39Packages.openwebifpy
+- python39Packages.pyatv
+- python39Packages.python-miio
+- python39Packages.pyvizio
+- python39Packages.webthing
+- python39Packages.zeroconf
