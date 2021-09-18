@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.databricks-connect: 8.1.12 -> 8.1.13
-Date: Sat, 18 Sep 2021 02:21:04 +0000
-Message-ID: <138357.patch.a369e75c758e@nixpkgs.nixlore.dev>
-In-Reply-To: <138357@nixpkgs.nixlore.dev>
-References: <138357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autorestic: init at 1.2.0
+Date: Sat, 18 Sep 2021 02:21:06 +0000
+Message-ID: <138350.rc711426029@nixpkgs.nixlore.dev>
+In-Reply-To: <138350.patch.fd010f6ba6c4@nixpkgs.nixlore.dev>
+References: <138350@nixpkgs.nixlore.dev> <138350.patch.fd010f6ba6c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138357/commits/a369e75c758e8abc08e51463a864e16dca243935
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138350#discussion_r711426029
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/databricks-connect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/backup/autorestic/default.nix b/pkgs/tools/backup/autorestic/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +buildGoModule rec {
+> +  name = "autorestic";
+> +  version = "1.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cupcakearmy";
+> +    repo = "${name}";
 
-diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
-index 06a5b227d29a..38095ea009df 100644
---- a/pkgs/development/python-modules/databricks-connect/default.nix
-+++ b/pkgs/development/python-modules/databricks-connect/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "databricks-connect";
--  version = "8.1.12";
-+  version = "8.1.13";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "84e2db897731461a1d6bccd17923c7e8cd0f2512df018287b62fea55fd61891d";
-+    sha256 = "2833679bccd507e3eac9ec931cfae85c8070a78ad1286159475b7d3b79a40dc2";
-   };
- 
-   sourceRoot = ".";
+```suggestion
+    repo = pname;
+```
