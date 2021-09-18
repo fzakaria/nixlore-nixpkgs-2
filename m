@@ -1,58 +1,34 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: writeResholve and writeResholveBin
-Date: Sat, 18 Sep 2021 16:23:25 +0000
-Message-ID: <138442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumDev: fix build
+Date: Sat, 18 Sep 2021 16:31:29 +0000
+Message-ID: <138443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138442
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138443
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I often end up using [`writeShellScript` and `writeShellScriptBin`](https://github.com/NixOS/nixpkgs/blob/325b91c372a5984fd783e443b2b01ce7409c7ad4/pkgs/build-support/trivial-builders.nix#L200-L250) for adhoc scripts in my NixOS config or even for quick tools in packages. I thought it would be useful to have `writeResholve` and `writeResholveBin`. I started writing these out but ran into a couple of problems with reusing the current `resholvePackage` framework.
+###### Motivation for this change
 
-- Requires a `version` which is annoying for this kind of thing.
-- Doesn't support a top-level output.
+###### Things done
 
-I got the following very quick prototype working, but it would be hard to extend this to `writeResholve` due to the second point above.
-
-```nix
-writeResholveBin =
-	pname:
-	{
-		version ? "none",
-
-		fake ? { external = []; },
-		inputs ? [],
-		interpreter ? "${pkgs.zsh}/bin/zsh",
-	}:
-	script: pkgs.resholvePackage {
-		inherit pname version;
-
-		src = null;
-		dontUnpack = true;
-
-		solutions = {
-			default = {
-				scripts = [ "bin/${pname}" ];
-				inherit fake inputs interpreter;
-			};
-		};
-
-		installPhase = ''
-			install -D ${
-				pkgs.writeText
-					"${pname}-pre-resholve"
-					"#!${interpreter}\n${script}"
-			} $out/bin/${pname}
-		'';
-	};
-```
-
-I wonder if it would be possible to extract a simple function that takes a derivation and applies resholve solutions to the specified paths. This would allow easily mapping to either the top-level or bin directory case.
-
-cc @abathur
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138442
+GitHub: https://github.com/NixOS/nixpkgs/pull/138443
+base-commit: 325b91c372a5984fd783e443b2b01ce7409c7ad4
