@@ -1,39 +1,49 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] apache-jena: 3.7.0 -> 4.2.0, apache-jena-fuseki: 3.13.1 -> 4.2.0
-Date: Sat, 18 Sep 2021 20:33:23 +0000
-Message-ID: <138457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] apache-jena: 3.7.0 -> 4.2.0
+Date: Sat, 18 Sep 2021 20:33:24 +0000
+Message-ID: <138457.patch.f54d2792e0bb@nixpkgs.nixlore.dev>
+In-Reply-To: <138457@nixpkgs.nixlore.dev>
+References: <138457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138457/commits/f54d2792e0bbfcd31900fd4a22cdd977d5bafad8
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-39239
-
-I know *nothing* about apache jena, so any input is appreciated. I'm just trying to plug the (apparently fairly big) hole.
-
-Don't know what to do about stable. Tempted to just mark it as vulnerable, as it's such a big jump.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138457
-base-commit: ef9c06512bdec723fb3007a259c375006f422084
+ pkgs/servers/nosql/apache-jena/binary.nix | 4 ++--
+ pkgs/top-level/all-packages.nix           | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/nosql/apache-jena/binary.nix b/pkgs/servers/nosql/apache-jena/binary.nix
+index 71c8c4a45dc6..2ceb4afc0cd0 100644
+--- a/pkgs/servers/nosql/apache-jena/binary.nix
++++ b/pkgs/servers/nosql/apache-jena/binary.nix
+@@ -3,10 +3,10 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="apache-jena";
+-    version = "3.7.0";
++    version = "4.2.0";
+     name="${baseName}-${version}";
+     url="http://archive.apache.org/dist/jena/binaries/apache-jena-${version}.tar.gz";
+-    sha256 = "12w125hlhcib23cckk77cx7p9rzs57dbmmn90f7v8107d437j4mq";
++    sha256 = "1yiqlsp1g2fladal8mj164b9s0qsl5csllg54p7x7w63wf7gixnq";
+   };
+   buildInputs = [
+     makeWrapper
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dbf23a650454..ee123b2bb341 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19893,7 +19893,7 @@ with pkgs;
+   cassandra = cassandra_3_11;
+ 
+   apache-jena = callPackage ../servers/nosql/apache-jena/binary.nix {
+-    java = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
++    java = jre;
+   };
+ 
+   apache-jena-fuseki = callPackage ../servers/nosql/apache-jena/fuseki-binary.nix {
