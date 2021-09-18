@@ -1,19 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow overriding fetchFromGitLab protocol.
-Date: Sat, 18 Sep 2021 08:24:32 +0000
-Message-ID: <138033.r758041946@nixpkgs.nixlore.dev>
-In-Reply-To: <138033@nixpkgs.nixlore.dev>
-References: <138033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autoPatchelfHook: improve arch/ABI compatibility, fix packages that use stdenvNoCC
+Date: Sat, 18 Sep 2021 08:28:04 +0000
+Message-ID: <137886.c922240315@nixpkgs.nixlore.dev>
+In-Reply-To: <137886@nixpkgs.nixlore.dev>
+References: <137886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138033#pullrequestreview-758041946
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137886#issuecomment-922240315
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please change the commit message to:
-
-`fetchgitlab: Allow overriding protocol`
+Hum there used to have a github action to do it automatically, but maybe it does not exist anymore. Yes in theory PRs with > 500 rebuilds should target staging.
