@@ -1,35 +1,71 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.wandb: init at 0.12.7
-Date: Sat, 18 Sep 2021 23:09:41 +0000
-Message-ID: <138474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.yaspin: init at 2.1.0
+Date: Sat, 18 Sep 2021 23:09:42 +0000
+Message-ID: <138474.patch.c28f99abe9b2@nixpkgs.nixlore.dev>
+In-Reply-To: <138474@nixpkgs.nixlore.dev>
+References: <138474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138474/commits/c28f99abe9b2c5e37c6017518ce391dc013f126a
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the Weights & Biases client API to nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138474
-base-commit: c7c997a0662bf88264db52cbc41e67884eb7a1ff
+ .../python-modules/yaspin/default.nix         | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yaspin/default.nix
+
+diff --git a/pkgs/development/python-modules/yaspin/default.nix b/pkgs/development/python-modules/yaspin/default.nix
+new file mode 100644
+index 000000000000..012ee677ae0e
+--- /dev/null
++++ b/pkgs/development/python-modules/yaspin/default.nix
+@@ -0,0 +1,32 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, lib
++, poetry-core
++, termcolor
++}:
++
++buildPythonPackage rec {
++  pname = "yaspin";
++  version = "2.1.0";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "pavdmyt";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0vhh4mp706kz5fba8nvr9jm51jsd32xj97m3law6ixw3lj91sh1a";
++  };
++
++  nativeBuildInputs = [ poetry-core ];
++
++  propagatedBuildInputs = [ termcolor ];
++
++  pythonImportsCheck = [ "yaspin" ];
++
++  meta = with lib; {
++    description = "Yet Another Terminal Spinner";
++    homepage = "https://github.com/pavdmyt/yaspin";
++    license = licenses.mit;
++    maintainers = with maintainers; [ samuela ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2f415e50f96f..c30ec5911672 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10229,6 +10229,8 @@ in {
+ 
+   yarl = callPackage ../development/python-modules/yarl { };
+ 
++  yaspin = callPackage ../development/python-modules/yaspin { };
++
+   yaswfp = callPackage ../development/python-modules/yaswfp { };
+ 
+   yattag = callPackage ../development/python-modules/yattag { };
