@@ -1,18 +1,26 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib: Add attrsets.mainProgram
-Date: Sat, 18 Sep 2021 18:45:06 +0000
-Message-ID: <138418.c922354595@nixpkgs.nixlore.dev>
-In-Reply-To: <138418@nixpkgs.nixlore.dev>
-References: <138418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memorymapping: constrain to darwin (fails on linux)
+Date: Sat, 18 Sep 2021 18:50:10 +0000
+Message-ID: <138404.rc711626842@nixpkgs.nixlore.dev>
+In-Reply-To: <138404.rc711605224@nixpkgs.nixlore.dev>
+References: <138404@nixpkgs.nixlore.dev> <138404.rc711605224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418#issuecomment-922354595
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138404#discussion_r711626842
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `mainProgram` is not very ambiguous, but there are `lib.maintainers` and `lib.platforms` which are also meta attributes
+> diff --git a/pkgs/development/libraries/memorymapping/default.nix b/pkgs/development/libraries/memorymapping/default.nix
+> @@ -37,7 +37,9 @@ stdenv.mkDerivation {
+>      description = "fmemopen for Mac OS and iOS";
+>      license = licenses.asl20;
+>      maintainers = with maintainers; [ veprbl ];
+> -    platforms = platforms.unix;
+> +    # Uses BSD-style funopen() to implement glibc-style fmemopen().
+> +    # Add more BSDs if you need to.
+> +    platforms = platforms.darwin;
+>      broken = stdenv.isAarch64;
 
-I don't understand what you mean here, this seems like a nonsequitur to me.
-How do `lib.{maintainers, platforms}` (which are attrsets) relate to the proposed function?
+Fair point. So you imply that musl is also not supported? If that's the case, your original change makes more sense.
