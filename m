@@ -1,42 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] macchina: 1.1.5 -> 1.1.6
-Date: Sat, 18 Sep 2021 09:41:59 +0000
-Message-ID: <138392.patch.70e69cb1c2b0@nixpkgs.nixlore.dev>
-In-Reply-To: <138392@nixpkgs.nixlore.dev>
-References: <138392@nixpkgs.nixlore.dev>
+Subject: python39Packages.envisage fails build/test:AttributeError: 'NoneType' object has no attribute 'shell'
+Date: Sat, 18 Sep 2021 09:43:03 +0000
+Message-ID: <138393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138392/commits/70e69cb1c2b0f36e77b97536cf4f5463fc4cd7e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138393
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/macchina/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`python39Packages.envisage` fails to build as: https://hydra.nixos.org/build/153066757
 
-diff --git a/pkgs/tools/misc/macchina/default.nix b/pkgs/tools/misc/macchina/default.nix
-index 323429033b6c..042902d080c1 100644
---- a/pkgs/tools/misc/macchina/default.nix
-+++ b/pkgs/tools/misc/macchina/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "macchina";
--  version = "1.1.5";
-+  version = "1.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "Macchina-CLI";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZrBjpmyc9cHaaVzMAdksFVa3iEX/FWCCcdwyPH66E5s=";
-+    sha256 = "sha256-JiyJU+5bKXHUgaRyUKdgINbMxkv2XXAkuoouQv9SEow=";
-   };
- 
--  cargoSha256 = "sha256-pINaBieDf+2GGid2vsgvNYy0zwjxXaPcBw0Yoy6KGi8=";
-+  cargoSha256 = "sha256-pychP3OHXMv23TtZbaMOPBbEoJh4R03ySzEdwADTmFI=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Foundation ];
+```
+============ 20 failed, 205 passed, 4 skipped, 7 warnings in 4.12s =============
+Error in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "/build/envisage-6.0.1/envisage/plugins/ipython_kernel/kernelapp.py", line 188, in close
+    self.close_shell()
+  File "/build/envisage-6.0.1/envisage/plugins/ipython_kernel/kernelapp.py", line 205, in close_shell
+    shell = self.kernel.shell
+AttributeError: 'NoneType' object has no attribute 'shell'
+```
+
+### Notify maintainers
+
+@knedlsepp 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: python39Packages.envisage
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138393
