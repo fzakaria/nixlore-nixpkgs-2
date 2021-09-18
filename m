@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hdate: 0.10.3 -> 0.10.4
-Date: Sat, 18 Sep 2021 12:16:47 +0000
-Message-ID: <138243.merged.1631967407@nixpkgs.nixlore.dev>
-In-Reply-To: <138243@nixpkgs.nixlore.dev>
-References: <138243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: move --enable-deterministic-archives flag into GNU wrapper
+Date: Sat, 18 Sep 2021 12:17:39 +0000
+Message-ID: <138289.rc711582869@nixpkgs.nixlore.dev>
+In-Reply-To: <138289.rc711198321@nixpkgs.nixlore.dev>
+References: <138289@nixpkgs.nixlore.dev> <138289.rc711198321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138243
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138289#discussion_r711582869
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a00e2e34a3d45afbe2b38b952b4a7fcd631a46c.
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -375,12 +375,7 @@ in
+>        targetPlatform = localSystem;
+>        inherit config;
+>  
+> -      preHook = ''
+> -        # Make "strip" produce deterministic output, by setting
+> -        # timestamps etc. to a fixed value.
+> -        commonStripFlags="--enable-deterministic-archives"
+
+Done.
