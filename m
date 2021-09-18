@@ -1,17 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.denoland.vscode-deno: init at 3.9.1
-Date: Sat, 18 Sep 2021 00:40:50 +0000
-Message-ID: <138342.r757928343@nixpkgs.nixlore.dev>
-In-Reply-To: <138342@nixpkgs.nixlore.dev>
-References: <138342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenmpt: default to supporting pulseaudio
+Date: Sat, 18 Sep 2021 00:41:19 +0000
+Message-ID: <138345.c922148221@nixpkgs.nixlore.dev>
+In-Reply-To: <138345@nixpkgs.nixlore.dev>
+References: <138345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138342#pullrequestreview-757928343
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138345#issuecomment-922148221
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+cc: @SuperSandro2000
