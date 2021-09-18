@@ -1,40 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.tomli: 1.1.0 -> 1.2.1
-Date: Sat, 18 Sep 2021 15:11:27 +0000
-Message-ID: <138433.patch.29cbcc0dabd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.mdformat: 0.7.9 -> 0.7.10
+Date: Sat, 18 Sep 2021 15:11:28 +0000
+Message-ID: <138433.patch.6d81313dd3cb@nixpkgs.nixlore.dev>
 In-Reply-To: <138433@nixpkgs.nixlore.dev>
 References: <138433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138433/commits/29cbcc0dabd0255fb8aca7533ecfa1b5e617802a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138433/commits/6d81313dd3cb38b075824afa864882a060ab1de9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tomli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mdformat/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tomli/default.nix b/pkgs/development/python-modules/tomli/default.nix
-index 79cd5a4f500c..19a0fe6135e5 100644
---- a/pkgs/development/python-modules/tomli/default.nix
-+++ b/pkgs/development/python-modules/tomli/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/mdformat/default.nix b/pkgs/development/python-modules/mdformat/default.nix
+index 43f95bc952a2..101ed2aa1346 100644
+--- a/pkgs/development/python-modules/mdformat/default.nix
++++ b/pkgs/development/python-modules/mdformat/default.nix
+@@ -6,20 +6,22 @@
+ , poetry-core
+ , pytestCheckHook
+ , pythonOlder
++, tomli
+ , typing-extensions
+ }:
  
  buildPythonPackage rec {
-   pname = "tomli";
--  version = "1.1.0";
-+  version = "1.2.1";
+   pname = "mdformat";
+-  version = "0.7.9";
++  version = "0.7.10";
    format = "pyproject";
+-  disabled = pythonOlder "3.6";
++
++  disabled = pythonOlder "3.7";
  
-   outputs = [
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "hukkin";
+   src = fetchFromGitHub {
+     owner = "executablebooks";
      repo = pname;
      rev = version;
--    sha256 = "1cj6iil9sii1zl0l4pw7h4alcnhwdbxinpph2f0rm5rghrp6prjm";
-+    sha256 = "sha256-30AQ9MQmclcjl1d83mIoxFXzaJn1OFKQlVxayqC5NxY=";
+-    sha256 = "sha256-qGRZCDo/ACSXtJa4omepjaR0KNWeR4vvvUUbQpKlrtI=";
++    sha256 = "sha256-Zw7ZGV/Hd0MRxxQVwkjtE6MJXNLQ0A0PJlQr4x9h2ww=";
    };
  
-   nativeBuildInputs = [ flit-core ];
+   nativeBuildInputs = [
+@@ -28,6 +30,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     markdown-it-py
++    tomli
+   ] ++ lib.optionals (pythonOlder "3.10") [
+     importlib-metadata
+   ] ++ lib.optionals (pythonOlder "3.7") [
