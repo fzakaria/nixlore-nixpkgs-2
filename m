@@ -1,128 +1,90 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pantheon-tweaks: init at 1.0.1
-Date: Sat, 18 Sep 2021 14:32:35 +0000
-Message-ID: <138428.patch.dde5b46c5abd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/pantheon-tweaks: init
+Date: Sat, 18 Sep 2021 14:32:36 +0000
+Message-ID: <138428.patch.f126efd82027@nixpkgs.nixlore.dev>
 In-Reply-To: <138428@nixpkgs.nixlore.dev>
 References: <138428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138428/commits/dde5b46c5abd66198e56149157e591ae9d729707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138428/commits/f126efd820273736a7910777641e4ed5563ba091
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../system/pantheon-tweaks/default.nix        | 68 +++++++++++++++++++
- .../system/pantheon-tweaks/fix-paths.patch    | 13 ++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 83 insertions(+)
- create mode 100644 pkgs/applications/system/pantheon-tweaks/default.nix
- create mode 100644 pkgs/applications/system/pantheon-tweaks/fix-paths.patch
+ .../from_md/release-notes/rl-2111.section.xml |  7 +++++++
+ .../manual/release-notes/rl-2111.section.md   |  2 ++
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/pantheon-tweaks.nix    | 19 +++++++++++++++++++
+ 4 files changed, 29 insertions(+)
+ create mode 100644 nixos/modules/programs/pantheon-tweaks.nix
 
-diff --git a/pkgs/applications/system/pantheon-tweaks/default.nix b/pkgs/applications/system/pantheon-tweaks/default.nix
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index d6eb800f0aa0..ab9ce2415d6d 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -273,6 +273,13 @@
+           <link linkend="opt-services.touchegg.enable">services.touchegg</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://github.com/pantheon-tweaks/pantheon-tweaks">pantheon-tweaks</link>,
++          an unofficial system settings panel for Pantheon. Available as
++          <link linkend="opt-programs.pantheon-tweaks.enable">programs.pantheon-tweaks</link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-incompatibilities">
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 466d64d435c3..1a9144cd44a2 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -86,6 +86,8 @@ subsonic-compatible api. Available as [navidrome](#opt-services.navidrome.enable
+ 
+ - [touchegg](https://github.com/JoseExposito/touchegg), a multi-touch gesture recognizer. Available as [services.touchegg](#opt-services.touchegg.enable).
+ 
++- [pantheon-tweaks](https://github.com/pantheon-tweaks/pantheon-tweaks), an unofficial system settings panel for Pantheon. Available as [programs.pantheon-tweaks](#opt-programs.pantheon-tweaks.enable).
++
+ ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
+ 
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index b556afae653a..3a0fd65d3b3f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -171,6 +171,7 @@
+   ./programs/npm.nix
+   ./programs/noisetorch.nix
+   ./programs/oblogout.nix
++  ./programs/pantheon-tweaks.nix
+   ./programs/partition-manager.nix
+   ./programs/plotinus.nix
+   ./programs/proxychains.nix
+diff --git a/nixos/modules/programs/pantheon-tweaks.nix b/nixos/modules/programs/pantheon-tweaks.nix
 new file mode 100644
-index 000000000000..5834e8d96308
+index 000000000000..0b8a19ea22c0
 --- /dev/null
-+++ b/pkgs/applications/system/pantheon-tweaks/default.nix
-@@ -0,0 +1,68 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, nix-update-script
-+, meson
-+, ninja
-+, pkg-config
-+, python3
-+, vala
-+, gtk3
-+, libgee
-+, pantheon
-+}:
++++ b/nixos/modules/programs/pantheon-tweaks.nix
+@@ -0,0 +1,19 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "pantheon-tweaks";
-+  version = "1.0.1";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "pantheon-tweaks";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-tAfDxX/RD7pO5PN/LaZ92Cj/iZtBI/EHb0+pORfYnPM=";
-+  };
-+
-+  patches = [
-+    ./fix-paths.patch
-+  ];
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-+    vala
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    libgee
-+    pantheon.granite
-+    pantheon.switchboard
-+  ];
-+
-+  postPatch = ''
-+    chmod +x meson/post_install.py
-+    patchShebangs meson/post_install.py
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = pname;
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "Unofficial system settings panel for Pantheon";
-+    longDescription = ''
-+      Unofficial system settings panel for Pantheon
-+      that lets you easily and safely customise your desktop's appearance.
-+      Use programs.pantheon-tweaks.enable to add this to your switchboard.
-+    '';
-+    homepage = "https://github.com/pantheon-tweaks/pantheon-tweaks";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
++{
++  meta = {
 +    maintainers = teams.pantheon.members;
 +  };
-+}
-diff --git a/pkgs/applications/system/pantheon-tweaks/fix-paths.patch b/pkgs/applications/system/pantheon-tweaks/fix-paths.patch
-new file mode 100644
-index 000000000000..b2e0e0a7b4c8
---- /dev/null
-+++ b/pkgs/applications/system/pantheon-tweaks/fix-paths.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/Settings/ThemeSettings.vala b/src/Settings/ThemeSettings.vala
-+index 589121b..8e9c81e 100644
-+--- a/src/Settings/ThemeSettings.vala
-++++ b/src/Settings/ThemeSettings.vala
-+@@ -29,7 +29,7 @@ public class PantheonTweaks.ThemeSettings {
-+         var themes = new Gee.ArrayList<string> ();
-+ 
-+         string[] dirs = {
-+-            "/usr/share/" + path + "/",
-++            "/run/current-system/sw/share/" + path + "/",
-+             Environment.get_home_dir () + "/." + path + "/",
-+             Environment.get_home_dir () + "/.local/share/" + path + "/"};
-+ 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dbf23a650454..130239932d7e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8021,6 +8021,8 @@ with pkgs;
- 
-   pamtester = callPackage ../tools/security/pamtester { };
- 
-+  pantheon-tweaks = callPackage ../applications/system/pantheon-tweaks { };
 +
-   paperless-ng = callPackage ../applications/office/paperless-ng { };
- 
-   paperwork = callPackage ../applications/office/paperwork/paperwork-gtk.nix { };
++  ###### interface
++  options = {
++    programs.pantheon-tweaks.enable = mkEnableOption "Pantheon Tweaks, an unofficial system settings panel for Pantheon";
++  };
++
++  ###### implementation
++  config = mkIf config.programs.pantheon-tweaks.enable {
++    services.xserver.desktopManager.pantheon.extraSwitchboardPlugs = [ pkgs.pantheon-tweaks ];
++  };
++}
