@@ -1,18 +1,25 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib: Add attrsets.mainProgram
-Date: Sat, 18 Sep 2021 18:32:02 +0000
-Message-ID: <138418.c922352583@nixpkgs.nixlore.dev>
-In-Reply-To: <138418@nixpkgs.nixlore.dev>
-References: <138418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5Packages.ksysguard: remove if !allowAliases
+Date: Sat, 18 Sep 2021 18:34:38 +0000
+Message-ID: <138395.rc711625155@nixpkgs.nixlore.dev>
+In-Reply-To: <138395.rc711598120@nixpkgs.nixlore.dev>
+References: <138395@nixpkgs.nixlore.dev> <138395.rc711598120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418#issuecomment-922352583
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138395#discussion_r711625155
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> should this be renamed to `getMainProgram` instead?
+> diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+> @@ -164,6 +162,8 @@ let
+>          parachute = callPackage ./3rdparty/kwin/scripts/parachute.nix { };
+>        };
+>  
+> +    } // lib.optionalAttrs (config.allowAliases or true) {
+> +      ksysguard = throw "ksysguard has been replaced with plasma-systemmonitor";
 
-As Alyssa said, that seemed unambiguous and clear, while still being concise.
-I could change it if it is ambiguous to others or inconsistent with other lib functions, though.
+Yes, exactly like how other such errors work -- compare to pkgs.ytop, as a randomly chosen example.
+
+When aliases are enabled, we produce errors, when they're disabled, the attribute just doesn't exist.
