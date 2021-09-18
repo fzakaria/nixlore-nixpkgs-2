@@ -1,49 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_gegl:_0.4.30_=E2=86=92_0.4.32?=
-Date: Sat, 18 Sep 2021 11:20:46 +0000
-Message-ID: <138410.patch.e9574d0c04a7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_gimp:_2.10.24_=E2=86=92_2.10.28?=
+Date: Sat, 18 Sep 2021 11:20:47 +0000
+Message-ID: <138410.patch.8e2a0342dceb@nixpkgs.nixlore.dev>
 In-Reply-To: <138410@nixpkgs.nixlore.dev>
 References: <138410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138410/commits/e9574d0c04a728a98822e3c75dfa4728f09704a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138410/commits/8e2a0342dcebac64e7f8aed16586e4f886523647
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gegl/-/blob/GEGL_0_4_32/docs/NEWS.adoc
+https://www.gimp.org/news/2021/09/18/gimp-2-10-28-released/
+https://gitlab.gnome.org/GNOME/gimp/-/blob/473b05ea3a302757da555b9c5649f91793906044/NEWS#L11
 ---
- pkgs/development/libraries/gegl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/gimp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
-index 11f4f070c08f..3277faa4c2d6 100644
---- a/pkgs/development/libraries/gegl/default.nix
-+++ b/pkgs/development/libraries/gegl/default.nix
-@@ -36,14 +36,14 @@
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+index 08d3f122aab5..86550b873719 100644
+--- a/pkgs/applications/graphics/gimp/default.nix
++++ b/pkgs/applications/graphics/gimp/default.nix
+@@ -53,13 +53,13 @@ let
+   python = python2.withPackages (pp: [ pp.pygtk ]);
+ in stdenv.mkDerivation rec {
+   pname = "gimp";
+-  version = "2.10.24";
++  version = "2.10.28";
  
- stdenv.mkDerivation rec {
-   pname = "gegl";
--  version = "0.4.30";
-+  version = "0.4.32";
- 
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "https://download.gimp.org/pub/gegl/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-wRJ4LPQJaWniMhfM36vkIoTjXVQ1/wxD1A5McPrsqN0=";
-+    sha256 = "sha256-Zo48a5+vdfsAUScBw2J0q28iqLoF7GLb8YfTS40pj6E=";
+     url = "http://download.gimp.org/pub/gimp/v${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "17lq6ns5qhspd171zqh76yf98xnn5n0hcl7hbhbx63cc6ribf6xx";
++    sha256 = "T03CLP8atfAm/qoqtV4Fd1s6EeGYGGtHvat5y/oHiCY=";
    };
  
-   nativeBuildInputs = [
-@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
--    "-Ddocs=true"
-+    "-Dgtk-doc=true"
-     "-Dmrg=disabled" # not sure what that is
-     "-Dsdl2=disabled"
-     "-Dpygobject=disabled"
+   patches = [
