@@ -1,15 +1,19 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] ghc: mark broken for musl + integer-simple builds
-Date: Sat, 18 Sep 2021 13:03:39 +0000
-Message-ID: <130441.c922273616@nixpkgs.nixlore.dev>
+Date: Sat, 18 Sep 2021 13:07:51 +0000
+Message-ID: <130441.c922274183@nixpkgs.nixlore.dev>
 In-Reply-To: <130441@nixpkgs.nixlore.dev>
 References: <130441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441#issuecomment-922273616
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441#issuecomment-922274183
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And I was under the impression that it was “in principle working”, because at least on release-20.05, https://github.com/NixOS/nixpkgs/commit/35192bf8c4151c57aa6d37064ffeeee5510ce397 was all that’s needed to get it working :-) (see master branch of https://github.com/dfinity/ic-hs if you are unsure). But since that was still one patch extra, your impression wasn’t wrong, and so #129289 surely was an appreciated improvement! Not sure why integer-simple worked at some point in the past, but not after your improvements.
+> I'm surprised this is a problem. I was under the impression that absolutely no Haskell stuff built with pkgsMusl recently
+
+Niklas fixed a regression, the binary GHC started to segfault with musl due to a new ABI incompatibility. 20.05 was a long time ago and any number of things could have changed in upstream projects as well as nixpkgs. It doesn't really help that `pkgsMusl` tends to be a less tested codepath in nixpkgs as well.
+
+integer-simple probably should work, it's just a matter of working out what the build system is doing. I think Niklas had a sound theory what the problem was and it may or may not be easy to fix.
