@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: pam_mkhomedir umask to 0077
-Date: Sat, 18 Sep 2021 01:29:57 +0000
-Message-ID: <133006.c922155975@nixpkgs.nixlore.dev>
-In-Reply-To: <133006@nixpkgs.nixlore.dev>
-References: <133006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkShellMinimal: Create an ultra minimal nix-shell
+Date: Sat, 18 Sep 2021 09:04:24 +0000
+Message-ID: <132617.c922244970@nixpkgs.nixlore.dev>
+In-Reply-To: <132617@nixpkgs.nixlore.dev>
+References: <132617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133006#issuecomment-922155975
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#issuecomment-922244970
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this qualifies for a release notes entry.
+Looks like you missed this review item https://github.com/NixOS/nixpkgs/pull/132617/files#r682575668
