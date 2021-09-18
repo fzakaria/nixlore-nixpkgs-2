@@ -1,88 +1,98 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] nixos/tsm-backup: enable most systemd sandboxing options
-Date: Sat, 18 Sep 2021 09:16:07 +0000
-Message-ID: <138386.patch.c5effcaaeac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] nixos/tsm-{client,backup}: use new type `nonEmptyStr`
+Date: Sat, 18 Sep 2021 09:16:08 +0000
+Message-ID: <138386.patch.c2192ed77ae5@nixpkgs.nixlore.dev>
 In-Reply-To: <138386@nixpkgs.nixlore.dev>
 References: <138386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138386/commits/c5effcaaeac42e3d54dd04985645ab2600641ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138386/commits/c2192ed77ae517094a235dfb0ef33d7b88d81212
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables some systemd sandboxing
-options for the `tsm-backup.service`.
-Those settings have been determined by expermentation.
-This commit tries hard to protect the filesystem from
-write access, but not to hide anything from read access,
-so users can backup all files they choose to backup.
-An exception are API filesystems (`/dev`, `/proc`, `/sys`):
-As their "files" are not stored on persistent storage,
-they are sandboxed away as much as possible.
+The module option type `nonEmptyStr` was introduced in commit
 
-Note that the service still has to run with root
-privileges to reach files with limited access permissions.
-The obvious alternative to use a dedicated user account and
-the `CAP_DAC_READ_SEARCH` capability to permit system-wide
-read access while blocking write access does not work.
-Experiments have shown that `dsmc` verifies access permissions
-for each file before attempting to open it for reading.
-Hence `dsmc` refuses to copy files where the file permission
-mode blocks read access -- even if process capabilities
-would allow it to proceed irrespective of permissions.
+https://github.com/NixOS/nixpkgs/commit/a3c5f0cba8fa9c4d9782ef83757be6e4028f54b7
+
+The tsm modules previously simply used
+`strMatching ".+"` to prevent empty option strings,
+but the new type is more thorough as
+it also catches space-only strings.
 ---
- nixos/modules/services/backup/tsm.nix | 39 ++++++++++++++++++++-------
- 1 file changed, 29 insertions(+), 10 deletions(-)
+ nixos/modules/programs/tsm-client.nix | 6 +++---
+ nixos/modules/services/backup/tsm.nix | 8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
+diff --git a/nixos/modules/programs/tsm-client.nix b/nixos/modules/programs/tsm-client.nix
+index 421beec86e50..28db96253875 100644
+--- a/nixos/modules/programs/tsm-client.nix
++++ b/nixos/modules/programs/tsm-client.nix
+@@ -7,7 +7,7 @@ let
+   inherit (lib.modules) mkDefault mkIf;
+   inherit (lib.options) literalExpression mkEnableOption mkOption;
+   inherit (lib.strings) concatStringsSep optionalString toLower;
+-  inherit (lib.types) addCheck attrsOf lines nullOr package path port str strMatching submodule;
++  inherit (lib.types) addCheck attrsOf lines nonEmptyStr nullOr package path port str strMatching submodule;
+ 
+   # Checks if given list of strings contains unique
+   # elements when compared without considering case.
+@@ -35,7 +35,7 @@ let
+       '';
+     };
+     options.server = mkOption {
+-      type = strMatching ".+";
++      type = nonEmptyStr;
+       example = "tsmserver.company.com";
+       description = ''
+         Host/domain name or IP address of the IBM TSM server.
+@@ -56,7 +56,7 @@ let
+       '';
+     };
+     options.node = mkOption {
+-      type = strMatching ".+";
++      type = nonEmptyStr;
+       example = "MY-TSM-NODE";
+       description = ''
+         Target node name on the IBM TSM server.
 diff --git a/nixos/modules/services/backup/tsm.nix b/nixos/modules/services/backup/tsm.nix
-index d138e163e34f..0017a6f69c16 100644
+index 0017a6f69c16..4e690ac6ecda 100644
 --- a/nixos/modules/services/backup/tsm.nix
 +++ b/nixos/modules/services/backup/tsm.nix
-@@ -87,16 +87,35 @@ in
-       environment.DSM_LOG = "/var/log/tsm-backup/";
-       # TSM needs a HOME dir to store certificates.
-       environment.HOME = "/var/lib/tsm-backup";
--      # for exit status description see
--      # https://www.ibm.com/docs/en/spectrum-protect/8.1.13?topic=clients-client-return-codes
--      serviceConfig.SuccessExitStatus = "4 8";
--      # The `-se` option must come after the command.
--      # The `-optfile` option suppresses a `dsm.opt`-not-found warning.
--      serviceConfig.ExecStart =
--        "${cfgPrg.wrappedPackage}/bin/dsmc ${cfg.command} -se='${cfg.servername}' -optfile=/dev/null";
--      serviceConfig.LogsDirectory = "tsm-backup";
--      serviceConfig.StateDirectory = "tsm-backup";
--      serviceConfig.StateDirectoryMode = "0750";
-+      serviceConfig = {
-+        # for exit status description see
-+        # https://www.ibm.com/docs/en/spectrum-protect/8.1.13?topic=clients-client-return-codes
-+        SuccessExitStatus = "4 8";
-+        # The `-se` option must come after the command.
-+        # The `-optfile` option suppresses a `dsm.opt`-not-found warning.
-+        ExecStart =
-+          "${cfgPrg.wrappedPackage}/bin/dsmc ${cfg.command} -se='${cfg.servername}' -optfile=/dev/null";
-+        LogsDirectory = "tsm-backup";
-+        StateDirectory = "tsm-backup";
-+        StateDirectoryMode = "0750";
-+        # systemd sandboxing
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        #PrivateTmp = true;  # would break backup of {/var,}/tmp
-+        #PrivateUsers = true;  # would block backup of /home/*
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = "read-only";
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "noaccess";
-+        ProtectSystem = "strict";
-+        RestrictNamespaces = true;
-+        RestrictSUIDSGID = true;
-+      };
-       startAt = mkIf (cfg.autoTime!=null) cfg.autoTime;
+@@ -5,7 +5,7 @@ let
+   inherit (lib.attrsets) hasAttr;
+   inherit (lib.modules) mkDefault mkIf;
+   inherit (lib.options) mkEnableOption mkOption;
+-  inherit (lib.types) nullOr strMatching;
++  inherit (lib.types) nonEmptyStr nullOr;
+ 
+   options.services.tsmBackup = {
+     enable = mkEnableOption ''
+@@ -15,7 +15,7 @@ let
+       <option>programs.tsmClient.enable</option>
+     '';
+     command = mkOption {
+-      type = strMatching ".+";
++      type = nonEmptyStr;
+       default = "backup";
+       example = "incr";
+       description = ''
+@@ -24,7 +24,7 @@ let
+       '';
      };
-   };
+     servername = mkOption {
+-      type = strMatching ".+";
++      type = nonEmptyStr;
+       example = "mainTsmServer";
+       description = ''
+         Create a systemd system service
+@@ -41,7 +41,7 @@ let
+       '';
+     };
+     autoTime = mkOption {
+-      type = nullOr (strMatching ".+");
++      type = nullOr nonEmptyStr;
+       default = null;
+       example = "12:00";
+       description = ''
