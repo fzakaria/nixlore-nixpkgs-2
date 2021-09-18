@@ -1,27 +1,24 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] autorestic: init at 1.2.0
-Date: Sat, 18 Sep 2021 02:37:28 +0000
-Message-ID: <138350.rc711428057@nixpkgs.nixlore.dev>
-In-Reply-To: <138350.rc711426029@nixpkgs.nixlore.dev>
-References: <138350@nixpkgs.nixlore.dev> <138350.rc711426029@nixpkgs.nixlore.dev>
+Date: Sat, 18 Sep 2021 02:45:59 +0000
+Message-ID: <138350.rc711428986@nixpkgs.nixlore.dev>
+In-Reply-To: <138350.patch.fd010f6ba6c4@nixpkgs.nixlore.dev>
+References: <138350@nixpkgs.nixlore.dev> <138350.patch.fd010f6ba6c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138350#discussion_r711428057
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138350#discussion_r711428986
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/backup/autorestic/default.nix b/pkgs/tools/backup/autorestic/default.nix
 > @@ -0,0 +1,36 @@
-> [...]
+> +{ lib, fetchFromGitHub, installShellFiles, buildGoModule }:
 > +
 > +buildGoModule rec {
 > +  name = "autorestic";
-> +  version = "1.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "cupcakearmy";
-> +    repo = "${name}";
 
-Do you mean `repo = restic` ?
+```suggestion
+ pname = "autorestic";
+```
