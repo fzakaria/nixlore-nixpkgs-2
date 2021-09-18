@@ -1,27 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kerbrute: init at 0.0.2
-Date: Sat, 18 Sep 2021 04:55:23 +0000
-Message-ID: <138028.rc711485394@nixpkgs.nixlore.dev>
-In-Reply-To: <138028.rc709541028@nixpkgs.nixlore.dev>
-References: <138028@nixpkgs.nixlore.dev> <138028.rc709541028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk: 0.10.0 -> 0.13.1
+Date: Sat, 18 Sep 2021 06:40:13 +0000
+Message-ID: <137972.merged.1631947213@nixpkgs.nixlore.dev>
+In-Reply-To: <137972@nixpkgs.nixlore.dev>
+References: <137972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138028#discussion_r711485394
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137972
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/kerbrute/default.nix b/pkgs/tools/security/kerbrute/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-ok/yttRSkCaEdV4aM2670qERjgDBll6Oi3L5TV5YEEA=";
-> +  };
-> +
-> +  # This package does not have any tests
-> +  doCheck = false;
-
-Fixed it.
+Merged into master as 204c1b2524aa165ca33f85754195a4fc09044333.
