@@ -1,36 +1,125 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ruby: remove build references from cross compiles
-Date: Sat, 18 Sep 2021 05:35:37 +0000
-Message-ID: <138368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ruby: remove references to baseRuby
+Date: Sat, 18 Sep 2021 05:35:38 +0000
+Message-ID: <138368.patch.4e955d210143@nixpkgs.nixlore.dev>
+In-Reply-To: <138368@nixpkgs.nixlore.dev>
+References: <138368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138368/commits/4e955d210143f1c6c7b8d8af9a0684506dd14c68
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cross-compiling ruby pulls the host/build "baseruby" into the resulting closure, as well as bash, grep, coreutils... There's already a cleaning step for `useRailsExpress`, so I added a similar one for cross too.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138368
-base-commit: 88d66d43080776f2cff363278d2d6b6f43ffa16e
+ .../development/interpreters/ruby/default.nix | 39 ++++++++-----------
+ 1 file changed, 17 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 7ab397bfc191..96214f011f70 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -17,21 +17,10 @@ let
+   # Contains the ruby version heuristics
+   rubyVersion = import ./ruby-version.nix { inherit lib; };
+ 
+-  # Needed during postInstall
+-  buildRuby =
+-    if stdenv.hostPlatform == stdenv.buildPlatform
+-    then "$out/bin/ruby"
+-    else "${buildPackages.ruby}/bin/ruby";
+-
+   generic = { version, sha256 }: let
+     ver = version;
+     tag = ver.gitTag;
+     atLeast30 = lib.versionAtLeast ver.majMin "3.0";
+-    baseruby = self.override {
+-      useRailsExpress = false;
+-      docSupport = false;
+-      rubygemsSupport = false;
+-    };
+     self = lib.makeOverridable (
+       { stdenv, buildPackages, lib
+       , fetchurl, fetchpatch, fetchFromSavannah, fetchFromGitHub
+@@ -59,6 +48,12 @@ let
+       , buildEnv, bundler, bundix
+       , libiconv, libobjc, libunwind, Foundation
+       , makeWrapper, buildRubyGem, defaultGemConfig
++      , baseRuby ? buildPackages.ruby.override {
++          useRailsExpress = false;
++          docSupport = false;
++          rubygemsSupport = false;
++        }
++      , useBaseRuby ? stdenv.hostPlatform != stdenv.buildPlatform || useRailsExpress
+       }:
+       stdenv.mkDerivation rec {
+         pname = "ruby";
+@@ -81,7 +76,7 @@ let
+ 
+         nativeBuildInputs = [ autoreconfHook bison ]
+           ++ (op docSupport groff)
+-          ++ op (stdenv.buildPlatform != stdenv.hostPlatform) buildPackages.ruby;
++          ++ op useBaseRuby baseRuby;
+         buildInputs = [ autoconf ]
+           ++ (op fiddleSupport libffi)
+           ++ (ops cursesSupport [ ncurses readline ])
+@@ -134,19 +129,17 @@ let
+         '';
+ 
+         configureFlags = ["--enable-shared" "--enable-pthread" "--with-soname=ruby-${version}"]
+-          ++ op useRailsExpress "--with-baseruby=${baseruby}/bin/ruby"
++          ++ op useBaseRuby "--with-baseruby=${baseRuby}/bin/ruby"
+           ++ op (!jitSupport) "--disable-jit-support"
+           ++ op (!docSupport) "--disable-install-doc"
+-          ++ op (jemallocSupport) "--with-jemalloc"
++          ++ op jemallocSupport "--with-jemalloc"
+           ++ ops stdenv.isDarwin [
+             # on darwin, we have /usr/include/tk.h -- so the configure script detects
+             # that tk is installed
+             "--with-out-ext=tk"
+             # on yosemite, "generating encdb.h" will hang for a very long time without this flag
+             "--with-setjmp-type=setjmp"
+-          ]
+-          ++ op (stdenv.hostPlatform != stdenv.buildPlatform)
+-             "--with-baseruby=${buildRuby}";
++          ];
+ 
+         preConfigure = opString docSupport ''
+           configureFlagsArray+=("--with-ridir=$devdoc/share/ri")
+@@ -208,13 +201,14 @@ let
+           # Add rbconfig shim so ri can find docs
+           mkdir -p $devdoc/lib/ruby/site_ruby
+           cp ${./rbconfig.rb} $devdoc/lib/ruby/site_ruby/rbconfig.rb
+-        '' + opString useRailsExpress ''
++          sed -i '/^  CONFIG\["\(BASERUBY\|SHELL\|GREP\|EGREP\|MKDIR_P\|MAKEDIRS\|INSTALL\)"\]/d' $rbConfig
++        '' + opString useBaseRuby ''
+           # Prevent the baseruby from being included in the closure.
+-          sed -i '/^  CONFIG\["BASERUBY"\]/d' $rbConfig
+-          sed -i "s|'--with-baseruby=${baseruby}/bin/ruby'||" $rbConfig
++          sed -i "s|'--with-baseruby=${baseRuby}/bin/ruby'||" $rbConfig
+         '';
+ 
+-        disallowedRequisites = op (!jitSupport) stdenv.cc.cc;
++        disallowedRequisites = op (!jitSupport) stdenv.cc.cc
++          ++ op useBaseRuby baseRuby;
+ 
+         meta = with lib; {
+           description = "The Ruby language";
+@@ -227,7 +221,6 @@ let
+         passthru = rec {
+           version = ver;
+           rubyEngine = "ruby";
+-          baseRuby = baseruby;
+           libPath = "lib/${rubyEngine}/${ver.libDir}";
+           gemPath = "lib/${rubyEngine}/gems/${ver.libDir}";
+           devEnv = import ./dev.nix {
+@@ -246,6 +239,8 @@ let
+           minorVersion = ver.minor;
+           teenyVersion = ver.tiny;
+           patchLevel = ver.patchLevel;
++        } // lib.optionalAttrs useBaseRuby {
++          inherit baseRuby;
+         };
+       }
+     ) args; in self;
