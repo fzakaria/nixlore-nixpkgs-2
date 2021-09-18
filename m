@@ -1,21 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: re-add isMachO helper function
-Date: Sat, 18 Sep 2021 02:35:05 +0000
-Message-ID: <138334.r757939422@nixpkgs.nixlore.dev>
-In-Reply-To: <138334@nixpkgs.nixlore.dev>
-References: <138334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autorestic: init at 1.2.0
+Date: Sat, 18 Sep 2021 02:36:41 +0000
+Message-ID: <138350.rc711427898@nixpkgs.nixlore.dev>
+In-Reply-To: <138350.rc711426127@nixpkgs.nixlore.dev>
+References: <138350@nixpkgs.nixlore.dev> <138350.rc711426127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138334#pullrequestreview-757939422
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138350#discussion_r711427898
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/backup/autorestic/default.nix b/pkgs/tools/backup/autorestic/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "High level CLI utility for restic";
+> +    homepage = "https://github.com/cupcakearmy/autorestic";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ renesat ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-I did a quick test and it works, although only for LC_ALL=C, although that's not a fault of this PR.
-
-Perhaps a better approach would be to convert it to do `[ "$(od -An -N4 -t x1 /bin/sh)" = " cf fa ed fe" ] && echo true || echo false`.
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+I do not add FreeBSD because in package repo install script using only Linux and Darwin and in restic package usings this platforms.
