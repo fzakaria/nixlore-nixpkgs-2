@@ -1,22 +1,15 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocrmypdf: move to python3Packages
-Date: Sat, 18 Sep 2021 22:57:53 +0000
-Message-ID: <138463.rc711651822@nixpkgs.nixlore.dev>
-In-Reply-To: <138463.rc711647124@nixpkgs.nixlore.dev>
-References: <138463@nixpkgs.nixlore.dev> <138463.rc711647124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmv-go: 0.1.3 -> 0.1.4
+Date: Sat, 18 Sep 2021 22:58:22 +0000
+Message-ID: <138432.merged.1632005902@nixpkgs.nixlore.dev>
+In-Reply-To: <138432@nixpkgs.nixlore.dev>
+References: <138432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138463#discussion_r711651822
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138432
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless-ng/default.nix b/pkgs/applications/office/paperless-ng/default.nix
-> @@ -5,7 +5,6 @@
->  , ghostscript
->  , imagemagick
->  , jbig2enc
-> -, ocrmypdf
-
-I've just built it successfully from nixpkgs's master branch, no problems here :/
+Merged into master as ed55c1a44435d36eb4e35da67d0f1faa6e423f04.
