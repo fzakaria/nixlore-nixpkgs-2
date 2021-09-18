@@ -1,15 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jdreaver" <jdreaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 6.0.0 -> 6.1.0
-Date: Sat, 18 Sep 2021 11:18:45 +0000
-Message-ID: <135877.c922261417@nixpkgs.nixlore.dev>
-In-Reply-To: <135877@nixpkgs.nixlore.dev>
-References: <135877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
+Date: Sat, 18 Sep 2021 15:27:17 +0000
+Message-ID: <136039.rc711604204@nixpkgs.nixlore.dev>
+In-Reply-To: <136039.rc711010805@nixpkgs.nixlore.dev>
+References: <136039@nixpkgs.nixlore.dev> <136039.rc711010805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135877#issuecomment-922261417
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#discussion_r711604204
+X-GitHub-Login: jdreaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mstone I see https://github.com/thefloweringash/sigtool/pull/7 was merged.  Can we make any progress here?
+> diff --git a/nixos/tests/prowlarr.nix b/nixos/tests/prowlarr.nix
+> @@ -0,0 +1,18 @@
+> +import ./make-test-python.nix ({ lib, ... }:
+> +
+> +with lib;
+> +
+> +{
+> +  name = "prowlarr";
+> +  meta.maintainers = with maintainers; [ ];
+
+ah good catch, thanks!
