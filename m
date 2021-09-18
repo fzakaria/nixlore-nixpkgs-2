@@ -1,15 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtscrcpy: init at 1.7.0
-Date: Fri, 17 Sep 2021 08:01:44 +0000
-Message-ID: <131674.closed.1631865704@nixpkgs.nixlore.dev>
-In-Reply-To: <131674@nixpkgs.nixlore.dev>
-References: <131674@nixpkgs.nixlore.dev>
+Subject: Re: Python application spends 5s on importing modules: it doesn't attempt to load pyc files
+Date: Sat, 18 Sep 2021 05:30:05 +0000
+Message-ID: <132023.c922188322@nixpkgs.nixlore.dev>
+In-Reply-To: <132023@nixpkgs.nixlore.dev>
+References: <132023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131674
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132023#issuecomment-922188322
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/120858 has been merged to master, and I can confirm `numberstation` on my Pinephone is now starting in 4s rather than 7s.
