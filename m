@@ -1,71 +1,34 @@
 From: "nicoo" <nicoo@debian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] node-packages: Simplify & uniformise PUPEETER_EXECUTABLE_PATH
-Date: Sat, 18 Sep 2021 12:55:08 +0000
-Message-ID: <138418.patch.628d8a833209@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lib.attrsets.mainProgram: Use package name if meta.mainProgram unset
+Date: Sat, 18 Sep 2021 12:55:09 +0000
+Message-ID: <138418.patch.c8dad1cdc37e@nixpkgs.nixlore.dev>
 In-Reply-To: <138418@nixpkgs.nixlore.dev>
 References: <138418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418/commits/628d8a8332095a6efb0d152ff6309ffd734380bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418/commits/c8dad1cdc37e8fe29a890d20ef720548ffc66409
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes things more readable & uniform (see inconsistent use of `.outPath`) and
-robust against `chromium` becoming a multi-output package.
-
-No functional change in the current state of nixpkgs:
-
-	nix-repl> :l <nixpkgs>
-	Added 14970 variables.
-
-	nix-repl> "${pkgs.chromium}/bin/chromium"
-	"/nix/store/4lrnzi90yv1fhlip0l26xb6p2n7402aj-chromium-93.0.4577.82/bin/chromium"
-
-	nix-repl> "${pkgs.chromium.outPath}/bin/chromium"
-	"/nix/store/4lrnzi90yv1fhlip0l26xb6p2n7402aj-chromium-93.0.4577.82/bin/chromium"
-
-	nix-repl> lib.mainProgram pkgs.chromium
-	"/nix/store/4lrnzi90yv1fhlip0l26xb6p2n7402aj-chromium-93.0.4577.82/bin/chromium"
+This behaviour is the same as `nix run`; thanks to @alyssais for the
+suggestion.
 ---
- pkgs/development/node-packages/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ lib/attrsets.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index 159625810bf0..4e3309988767 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -1,4 +1,4 @@
--{ pkgs, nodejs, stdenv, applyPatches, fetchFromGitHub, fetchpatch, fetchurl }:
-+{ lib, pkgs, nodejs, stdenv, applyPatches, fetchFromGitHub, fetchpatch, fetchurl }:
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 0b887efc0fd1..f35a7f90c2eb 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -497,7 +497,8 @@ rec {
+   getMan = getOutput "man";
  
- let
-   since = (version: pkgs.lib.versionAtLeast nodejs.version version);
-@@ -33,7 +33,7 @@ let
-       '';
-       postInstall = ''
-         wrapProgram $out/bin/aws-azure-login \
--            --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium}/bin/chromium
-+            --set PUPPETEER_EXECUTABLE_PATH ${lib.mainProgram pkgs.chromium}
-       '';
-     };
+   /* Get a package's main executable's path */
+-  mainProgram = pkg: "${getBin pkg}/bin/${pkg.meta.mainProgram}";
++  mainProgram = pkg:
++    "${getBin pkg}/bin/${pkg.meta.mainProgram or (lib.getName pkg)}";
  
-@@ -68,7 +68,7 @@ let
-       '';
-       postInstall = ''
-         wrapProgram $out/bin/fast \
--          --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
-+          --set PUPPETEER_EXECUTABLE_PATH ${lib.mainProgram pkgs.chromium}
-       '';
-     });
- 
-@@ -240,7 +240,7 @@ let
-       '';
-       postInstall = ''
-         wrapProgram $out/bin/mmdc \
--        --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
-+        --set PUPPETEER_EXECUTABLE_PATH ${lib.mainProgram pkgs.chromium}
-       '';
-     });
- 
+   /* Pick the outputs of packages to place in buildInputs */
+   chooseDevOutputs = drvs: builtins.map getDev drvs;
