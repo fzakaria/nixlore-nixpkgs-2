@@ -1,46 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/22] ansible: fix https url
-Date: Sat, 18 Sep 2021 02:15:55 +0000
-Message-ID: <138355.patch.248a53d37abc@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/22] ansible_2_11.collections: 4.4.0 -> 4.5.0
+Date: Sat, 18 Sep 2021 02:15:56 +0000
+Message-ID: <138355.patch.c1aea1347e28@nixpkgs.nixlore.dev>
 In-Reply-To: <138355@nixpkgs.nixlore.dev>
 References: <138355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138355/commits/248a53d37abca949ab16ae662d0b98bc411a07a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138355/commits/c1aea1347e28cc0c715f0a47a55c540235925e10
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b113d0c2039ab55212638dcd1a6d0de44ce321f6)
+(cherry picked from commit 6cb6e67ba1133bbf4ce05d1b550dbc8c7140c0ae)
 ---
- pkgs/development/python-modules/ansible/collections.nix | 2 +-
- pkgs/development/python-modules/ansible/legacy.nix      | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ansible/core.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/collections.nix b/pkgs/development/python-modules/ansible/collections.nix
-index 05aa0b2b2945..0c58defb583f 100644
---- a/pkgs/development/python-modules/ansible/collections.nix
-+++ b/pkgs/development/python-modules/ansible/collections.nix
-@@ -72,7 +72,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
+index 0e2d705cc887..9b81a3e3375f 100644
+--- a/pkgs/development/python-modules/ansible/core.nix
++++ b/pkgs/development/python-modules/ansible/core.nix
+@@ -23,8 +23,8 @@
  
-   meta = with lib; {
-     description = "Radically simple IT automation";
--    homepage = "http://www.ansible.com";
-+    homepage = "https://www.ansible.com";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ hexa ];
+ let
+   ansible-collections = callPackage ./collections.nix {
+-    version = "4.4.0";
+-    sha256 = "031n22j0lsmh69x6i6gkva81j68b4yzh1pbg3q2h4bknl85q46ag";
++    version = "4.5.0";
++    sha256 = "1c8dspqy4in7sgz10y1pggwnh1hv79wap7p7xhai0f0s6nr54lyc";
    };
-diff --git a/pkgs/development/python-modules/ansible/legacy.nix b/pkgs/development/python-modules/ansible/legacy.nix
-index 7eb0f3f94049..e7687f9b99de 100644
---- a/pkgs/development/python-modules/ansible/legacy.nix
-+++ b/pkgs/development/python-modules/ansible/legacy.nix
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   meta = with lib; {
--    homepage = "http://www.ansible.com";
-+    homepage = "https://www.ansible.com";
-     description = "Radically simple IT automation";
-     license = [ licenses.gpl3 ] ;
-     maintainers = with maintainers; [ joamaki costrouc hexa ];
+ in
+ buildPythonPackage rec {
