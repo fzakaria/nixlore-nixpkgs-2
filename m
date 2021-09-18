@@ -1,37 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python39Packages.envisage fails build/test:AttributeError: 'NoneType' object has no attribute 'shell'
-Date: Sat, 18 Sep 2021 09:43:03 +0000
-Message-ID: <138393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenmpt: default to supporting pulseaudio
+Date: Sat, 18 Sep 2021 09:43:32 +0000
+Message-ID: <138345.rc711566483@nixpkgs.nixlore.dev>
+In-Reply-To: <138345.rc711565007@nixpkgs.nixlore.dev>
+References: <138345@nixpkgs.nixlore.dev> <138345.rc711565007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138393
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138345#discussion_r711566483
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python39Packages.envisage` fails to build as: https://hydra.nixos.org/build/153066757
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26475,7 +26475,9 @@ with pkgs;
+>  
+>    vivaldi-widevine = callPackage ../applications/networking/browsers/vivaldi/widevine.nix { };
+>  
+> -  libopenmpt = callPackage ../applications/audio/libopenmpt { };
+> +  libopenmpt = callPackage ../applications/audio/libopenmpt {
+> +    usePulseAudio = config.pulseaudio or stdenv.isLinux;
 
-```
-============ 20 failed, 205 passed, 4 skipped, 7 warnings in 4.12s =============
-Error in atexit._run_exitfuncs:
-Traceback (most recent call last):
-  File "/build/envisage-6.0.1/envisage/plugins/ipython_kernel/kernelapp.py", line 188, in close
-    self.close_shell()
-  File "/build/envisage-6.0.1/envisage/plugins/ipython_kernel/kernelapp.py", line 205, in close_shell
-    shell = self.kernel.shell
-AttributeError: 'NoneType' object has no attribute 'shell'
-```
+hm, I guess `stdenv` is available in there.
 
-### Notify maintainers
+1. that's what (some) other packages like `libao` 
+2. I thought it was related to deps like this that might only be enabled on certain platforms, and thus that determination might be made at the all-packages level?
 
-@knedlsepp 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: python39Packages.envisage
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/138393
+I'm not sure, I can change the patch to just be `s/false/stdenv.isLinux`.
