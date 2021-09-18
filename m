@@ -1,47 +1,42 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ng: fix redis connection
-Date: Sat, 18 Sep 2021 15:50:52 +0000
-Message-ID: <138438.patch.d80949067f6f@nixpkgs.nixlore.dev>
-In-Reply-To: <138438@nixpkgs.nixlore.dev>
-References: <138438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/programs/tmux: specify wanted plugins
+Date: Sat, 18 Sep 2021 15:56:46 +0000
+Message-ID: <138439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138438/commits/d80949067f6f724e8513aae939c308ad5b571b86
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138439
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-paperless-ng is not yet compatible with aioredis 2, which was updated
-with the last python update, so pin its version to 1.3.1.
----
- pkgs/applications/office/paperless-ng/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/paperless-ng/default.nix b/pkgs/applications/office/paperless-ng/default.nix
-index e84b3c794433..f36d46a7f0dd 100644
---- a/pkgs/applications/office/paperless-ng/default.nix
-+++ b/pkgs/applications/office/paperless-ng/default.nix
-@@ -27,12 +27,20 @@ let
-       # https://github.com/Koed00/django-q/issues/526
-       django-q = super.django-q.overridePythonAttrs (oldAttrs: rec {
-         version = "1.3.4";
--        src = super.fetchPypi {
--          inherit (oldAttrs) pname;
-+        src = oldAttrs.src.override {
-           inherit version;
-           sha256 = "Uj1U3PG2YVLBtlj5FPAO07UYo0MqnezUiYc4yo274Q8=";
-         };
-       });
-+
-+      # Incompatible with aioredis 2
-+      aioredis = super.aioredis.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.3.1";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "0fi7jd5hlx8cnv1m97kv9hc4ih4l8v15wzkqwsp73is4n0qazy0m";
-+        };
-+      });
-     };
-   };
- 
+###### Motivation for this change
+Currently it's rather difficult to install tmux plugins. The process involves two steps:
+  1. Specify the correct `pkg.tmuxPlugins` package in `environment.systemPackages`
+  2. Adding to the configuration file to instantiate the plugin.
+
+This commit allows the user to specify a list of plugins under `programs.tmux.plugins`.
+
+Testted with `nixos-rebuild build-vm`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138439
+base-commit: 0773ddbeba8abed32c2ff8025fa71b24f5f1225a
