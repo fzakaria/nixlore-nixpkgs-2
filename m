@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next 2021-09-17
-Date: Sat, 18 Sep 2021 14:05:54 +0000
-Message-ID: <138268.c922281371@nixpkgs.nixlore.dev>
-In-Reply-To: <138268@nixpkgs.nixlore.dev>
-References: <138268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferdi: 5.6.0 -> 5.6.2
+Date: Sat, 18 Sep 2021 14:06:30 +0000
+Message-ID: <138304.c922281453@nixpkgs.nixlore.dev>
+In-Reply-To: <138304@nixpkgs.nixlore.dev>
+References: <138304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138268#issuecomment-922281371
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138304#issuecomment-922281453
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to do a conflict resolution in github ui and it didn't work so well
-https://github.com/NixOS/nixpkgs/pull/138425
+worked in a vm, not sure what is causing the issue
