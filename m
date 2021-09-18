@@ -1,40 +1,24 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.17.1 -> 5.17.2
-Date: Sat, 18 Sep 2021 11:22:28 +0000
-Message-ID: <138411.patch.f9958a835a40@nixpkgs.nixlore.dev>
-In-Reply-To: <138411@nixpkgs.nixlore.dev>
-References: <138411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustCrate: Fix some things for cross builds
+Date: Sat, 18 Sep 2021 11:25:17 +0000
+Message-ID: <138321.rc711577409@nixpkgs.nixlore.dev>
+In-Reply-To: <138321.patch.443076118675@nixpkgs.nixlore.dev>
+References: <138321@nixpkgs.nixlore.dev> <138321.patch.443076118675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138411/commits/f9958a835a408e575d466aa72eddc07bcc30f400
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138321#discussion_r711577409
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+> @@ -13,7 +13,7 @@
+>  , crateRenames
+>  , crateVersion
+>  , extraLinkFlags
+> -, extraRustcOpts
+> +, extraRustcOptsForBuild
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index d14422fa9ef0..4c9a1b30e670 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -25,7 +25,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.17.1"; # Please backport all updates to the stable channel.
-+  version = "5.17.2"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "sha256-gJ5jDMdEx2YSmPtNfv2gKKAgPfRJcb3Aabti/DgHaIU=";
-+    sha256 = "1fmn2i6k3zh3d37234yxbawzf85fa66xybcli7xffli39czxbcj3";
-   };
- 
-   nativeBuildInputs = [
+I find it a bit confusing that extraRustcOpsForBuild is used in the configuration phase and extraRustcOps is used in the build phase.
+Would it make sense to rename this to something like extracRustcOpsForConf ? Not sure, just thinking out loud.
