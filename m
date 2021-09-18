@@ -1,41 +1,58 @@
 From: "Michael Stone" <m@mstone.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] sigtool: 2a13539d -> 0.1.0
-Date: Sat, 18 Sep 2021 18:38:34 +0000
-Message-ID: <138453.patch.bf060b81900a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] darwin.stdenv: make sigtool updates recommended by @thefloweringash
+Date: Sat, 18 Sep 2021 18:38:35 +0000
+Message-ID: <138453.patch.0c07b002c395@nixpkgs.nixlore.dev>
 In-Reply-To: <138453@nixpkgs.nixlore.dev>
 References: <138453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138453/commits/bf060b81900ac51c7fa7df8c50a005ed18ba1584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138453/commits/0c07b002c395f79508c17f79d61792a36386ec75
 X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/sigtool/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+While reviewing NixOS/nixpkgs#138453, @thefloweringash recommended two darwin
+stdenv edits in the following [gist]:
 
-diff --git a/pkgs/os-specific/darwin/sigtool/default.nix b/pkgs/os-specific/darwin/sigtool/default.nix
-index 2de7f800dd3c..a06837fabe12 100644
---- a/pkgs/os-specific/darwin/sigtool/default.nix
-+++ b/pkgs/os-specific/darwin/sigtool/default.nix
-@@ -1,13 +1,14 @@
- { lib, stdenv, fetchFromGitHub, pkg-config, openssl }:
+  1. a comment on how to simplify boostrapTools.installPhase in the future and
+
+  2. an adjustment for a change made by an earlier commit to change `codesign`
+     from being a shell-script wrapper to native binary.
+
+[gist]: https://gist.github.com/thefloweringash/032517aec4e929c41a85efb24b33e16c
+---
+ pkgs/stdenv/darwin/default.nix              | 6 ++++++
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index b5a9f0cc5cb9..81313fb390ec 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -268,6 +268,12 @@ rec {
+               ${bootstrapTools}/bin/codesign > $out/bin/codesign
+             chmod a+x $out/bin/codesign
+           '';
++          # on next bootstrap tools update, use the following:
++          # installPhase = ''
++          #   mkdir -p $out/bin
++          #   ln -s ${bootstrapTools}/bin/sigtool  $out/bin
++          #   ln -s ${bootstrapTools}/bin/codesign $out/bin
++          # '';
+         };
  
--stdenv.mkDerivation {
--  name = "sigtool";
-+stdenv.mkDerivation rec {
-+  pname = "sigtool";
-+  version = "0.1.0";
+         print-reexports = stdenv.mkDerivation {
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index c62e72f6047c..434eadb38bf0 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -206,7 +206,7 @@ in rec {
+       done
  
-   src = fetchFromGitHub {
-     owner = "thefloweringash";
-     repo = "sigtool";
--    rev = "2a13539dc4893f39412a3fb810afc78b183df3df";
--    sha256 = "sha256-iCsdklN3crFx6CKsMIUP/fA3twLh4ArQh7OsVug5UjE=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-GSVkF1BkZEkIF+q0SsoCuE0q48DRclE3E+qKc6JEc/0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+       for i in $out/bin/*; do
+-        if test -x "$i" -a ! -L "$i" -a "$(basename $i)" != codesign; then
++        if test -x "$i" -a ! -L "$i"; then
+           echo "Adding @executable_path to rpath in $i"
+           ${stdenv.cc.targetPrefix}install_name_tool -add_rpath '@executable_path/../lib' $i
+         fi
