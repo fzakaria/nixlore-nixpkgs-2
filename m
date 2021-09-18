@@ -1,26 +1,18 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memorymapping: constrain to darwin (fails on linux)
-Date: Sat, 18 Sep 2021 18:50:10 +0000
-Message-ID: <138404.rc711626842@nixpkgs.nixlore.dev>
-In-Reply-To: <138404.rc711605224@nixpkgs.nixlore.dev>
-References: <138404@nixpkgs.nixlore.dev> <138404.rc711605224@nixpkgs.nixlore.dev>
+Subject: Re: Exception handling for systemd-boot fails
+Date: Sat, 18 Sep 2021 18:51:47 +0000
+Message-ID: <138367.c922355648@nixpkgs.nixlore.dev>
+In-Reply-To: <138367@nixpkgs.nixlore.dev>
+References: <138367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138404#discussion_r711626842
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138367#issuecomment-922355648
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/memorymapping/default.nix b/pkgs/development/libraries/memorymapping/default.nix
-> @@ -37,7 +37,9 @@ stdenv.mkDerivation {
->      description = "fmemopen for Mac OS and iOS";
->      license = licenses.asl20;
->      maintainers = with maintainers; [ veprbl ];
-> -    platforms = platforms.unix;
-> +    # Uses BSD-style funopen() to implement glibc-style fmemopen().
-> +    # Add more BSDs if you need to.
-> +    platforms = platforms.darwin;
->      broken = stdenv.isAarch64;
-
-Fair point. So you imply that musl is also not supported? If that's the case, your original change makes more sense.
+Removed 
+`nvtop
+ cudaPackages.cudatoolkit_11`
+It helped somehow. I can now update flake without error.
