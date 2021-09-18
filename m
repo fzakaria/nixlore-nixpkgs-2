@@ -1,37 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchmail: 6.4.21 -> 6.4.22
-Date: Sat, 18 Sep 2021 17:37:46 +0000
-Message-ID: <138447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchmail: 6.4.21 -> 6.4.22
+Date: Sat, 18 Sep 2021 17:37:47 +0000
+Message-ID: <138447.patch.6194ad2397c6@nixpkgs.nixlore.dev>
+In-Reply-To: <138447@nixpkgs.nixlore.dev>
+References: <138447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138447/commits/6194ad2397c65779e0e7411a8799b990f56ed746
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-39272
-
-Good old starttls fails.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138447
-base-commit: 98cb2c44a8ad4183caa6ce8d2bb92277cf82d72a
+ pkgs/applications/misc/fetchmail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/fetchmail/default.nix b/pkgs/applications/misc/fetchmail/default.nix
+index 4baa3a094261..03da468b7d47 100644
+--- a/pkgs/applications/misc/fetchmail/default.nix
++++ b/pkgs/applications/misc/fetchmail/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fetchmail";
+-  version = "6.4.21";
++  version = "6.4.22";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/fetchmail/fetchmail-${version}.tar.xz";
+-    sha256 = "sha256-akWcHK/XodqlzRNxQNpgwYyEtWmc2OckmnnDM0LJnR0=";
++    sha256 = "111cc6zfmb53f2a844iiyp3j2symcg8xd4m2kwb04mj3b6yihs6c";
+   };
+ 
+   buildInputs = [ openssl ];
