@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python application spends 5s on importing modules: it doesn't attempt to load pyc files
-Date: Sat, 18 Sep 2021 05:30:08 +0000
-Message-ID: <132023.closed.1631943008@nixpkgs.nixlore.dev>
-In-Reply-To: <132023@nixpkgs.nixlore.dev>
-References: <132023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Darwin Application Launcher creation expression
+Date: Sat, 18 Sep 2021 19:06:06 +0000
+Message-ID: <131891.c922357807@nixpkgs.nixlore.dev>
+In-Reply-To: <131891@nixpkgs.nixlore.dev>
+References: <131891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132023
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891#issuecomment-922357807
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 If folks are happy with this PR, any possibility it could get merged?  Thanks!
