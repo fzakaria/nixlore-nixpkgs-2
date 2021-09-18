@@ -1,13 +1,13 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.formulahendry.terminal: init at 0.0.10
-Date: Sat, 18 Sep 2021 00:26:33 +0000
-Message-ID: <138344.rc711410799@nixpkgs.nixlore.dev>
-In-Reply-To: <138344.patch.83b8e20d8f76@nixpkgs.nixlore.dev>
-References: <138344@nixpkgs.nixlore.dev> <138344.patch.83b8e20d8f76@nixpkgs.nixlore.dev>
+Date: Sat, 18 Sep 2021 00:32:21 +0000
+Message-ID: <138344.rc711411810@nixpkgs.nixlore.dev>
+In-Reply-To: <138344.rc711410799@nixpkgs.nixlore.dev>
+References: <138344@nixpkgs.nixlore.dev> <138344.rc711410799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138344#discussion_r711410799
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138344#discussion_r711411810
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +          meta = {
 > +            license = lib.licenses.mit;
 
-I can't find a license in the repository or on vs marketplace, are you sure this is mit licensed?
+I cannot found them too... But I noticed these issues:
+https://github.com/formulahendry/vscode-terminal/issues/32
+https://github.com/formulahendry/vscode-auto-rename-tag/issues/553
+and I assume the license is mit...
