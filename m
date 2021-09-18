@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc901.haskell-language-server: Fix build
-Date: Sat, 18 Sep 2021 13:06:15 +0000
-Message-ID: <138271.merged.1631970375@nixpkgs.nixlore.dev>
-In-Reply-To: <138271@nixpkgs.nixlore.dev>
-References: <138271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Moved pyradio from radio/ into audio/ folder
+Date: Sat, 18 Sep 2021 13:07:27 +0000
+Message-ID: <138414.c922274127@nixpkgs.nixlore.dev>
+In-Reply-To: <138414@nixpkgs.nixlore.dev>
+References: <138414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138271
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138414#issuecomment-922274127
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d01504565a8fd21e2a047e2051cd74b59d80df6d.
+you only changed the path to the file and did no edit the expression therefore there was no need to rebuild it
