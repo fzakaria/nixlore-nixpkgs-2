@@ -1,19 +1,24 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "alarsyo" <alarsyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] linuxPackages.bcc: fix build
-Date: Sat, 18 Sep 2021 22:25:01 +0000
-Message-ID: <138465.c922382266@nixpkgs.nixlore.dev>
-In-Reply-To: <138465@nixpkgs.nixlore.dev>
-References: <138465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocrmypdf: move to python3Packages
+Date: Sat, 18 Sep 2021 22:28:24 +0000
+Message-ID: <138463.rc711649114@nixpkgs.nixlore.dev>
+In-Reply-To: <138463.rc711647124@nixpkgs.nixlore.dev>
+References: <138463@nixpkgs.nixlore.dev> <138463.rc711647124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138465#issuecomment-922382266
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138463#discussion_r711649114
+X-GitHub-Login: alarsyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be tempted to say we just don't need btf kind float on nixos kernels (I had the same problem on another distro so have a patch to rip it off somewhere...), but they don't have btf enabled anyway so I'm assuming you're compiling your own kernels and then anything goes wrt. target version and you might need it...
+> diff --git a/pkgs/applications/office/paperless-ng/default.nix b/pkgs/applications/office/paperless-ng/default.nix
+> @@ -5,7 +5,6 @@
+>  , ghostscript
+>  , imagemagick
+>  , jbig2enc
+> -, ocrmypdf
 
-Ultimately upstream libbpfland prefers embedding while distros prefer using distro's version of the lib so I don't really care either way, but I also don't see the harm in just upgrading glibc's kernel headers to 5.14 -- kernel headers are part of the userspace api which is guaranted to be stable, so there's no harm in being ahead of the running kernel version.
+As far as I know this is still needed (see their [requirements](https://github.com/jonaswinkler/paperless-ng/blob/7bc8325df910ab57ed07849a3ce49a3011ba55b6/requirements.txt#L58)).
 
-So /shrug, leaving it up to whoever can take this kind of decisions.
+Did it use to work without that dependency?
