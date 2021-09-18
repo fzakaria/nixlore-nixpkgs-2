@@ -1,15 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: fix cross-compilation, enable strictDeps
-Date: Sat, 18 Sep 2021 13:26:06 +0000
-Message-ID: <138303.c922276350@nixpkgs.nixlore.dev>
-In-Reply-To: <138303@nixpkgs.nixlore.dev>
-References: <138303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bosh-cli: 6.4.6 -> 6.4.7
+Date: Sat, 18 Sep 2021 13:27:05 +0000
+Message-ID: <138351.r758062311@nixpkgs.nixlore.dev>
+In-Reply-To: <138351@nixpkgs.nixlore.dev>
+References: <138351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138303#issuecomment-922276350
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138351#pullrequestreview-758062311
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall the change LGTM, but I'm traveling without a laptop for the next few days and so I'm not able to actually test this. This seems fairly safe so feel free to get this merged regardless.
+Approved.
+
+Builds & runs, macos 10.15 & nixos x86_64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
