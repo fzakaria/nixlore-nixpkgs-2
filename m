@@ -1,31 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python39Packages.ansible-runner fails build/test: === 91 failed, 1837 passed
-Date: Sat, 18 Sep 2021 08:54:30 +0000
-Message-ID: <138381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sidplayfp: 2.2.1 -> 2.2.2
+Date: Sat, 18 Sep 2021 08:56:53 +0000
+Message-ID: <138295.r758044407@nixpkgs.nixlore.dev>
+In-Reply-To: <138295@nixpkgs.nixlore.dev>
+References: <138295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138381
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138295#pullrequestreview-758044407
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python39Packages.ansible-runner` fails build as: https://hydra.nixos.org/build/153550048
+Approved.
 
-```
-...
-=== 91 failed, 1837 passed, 18 skipped, 52 deselected, 2 warnings in 12.38s ====
-```
+Played a SID file for testing, works fine.
 
-### Notify maintainers
-
-@costrouc 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: python39Packages.ansible-runner
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/138381
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
