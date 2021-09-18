@@ -1,178 +1,34 @@
-From: "LucaFulchir" <LucaFulchir@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: podman rootless startup: missing dependency in systemd PATH
-Date: Sat, 18 Sep 2021 14:01:15 +0000
-Message-ID: <138423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsMacport: get rid of stdenv override, fix aarch64-darwin build
+Date: Sat, 18 Sep 2021 14:04:21 +0000
+Message-ID: <138424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138423
-X-GitHub-Login: LucaFulchir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138424
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-I'm on nixos unstable
+###### Things done
 
-I'm trying to start a rootless podman container via podman. basically define a podman container the nix way, but starting it from a user.  
-
-Podman can not start because it needs the `newuidmap` binary (from the `shadow` package, which is not in the `PATH` of the systemd:
-
-```
-Error: command required for rootless mode with multiple IDs: exec: "newuidmap": executable file not found in $PATH
-```
-Note: all works if we start the same container with the root user
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. have a non-root user
-2. in nix, define a set of subuid/subgid for that user:
-```
-    users.users = {
-      my-podman-user = {
-        subUidRanges = [{
-          startUid = 200000;
-          count = 100000;
-        }];
-        subGidRanges = [{
-          startGid = 200000;
-          count = 100000;
-        }];
-      };
-```
-3. define a podman container (the only important thing is probably the uidmap/gidmap):
-```
-  virtualisation = {
-    podman.enable = true;
-    oci-containers = {
-      backend = "podman";
-      containers = {
-        "alpine" = {
-          image = "docker.io/library/alpine:latest";
-          extraOptions = [
-            "--name=alpine"
-            "--systemd=always"
-            "-h=test.fqdn"
-            "--dns=1.1.1.1"
-            "--network=host"
-            "--uidmap=0:1:65536"
-            "--gidmap=0:1:65536"
-          ];
-          cmd = [ "sleep" "600" ];
-        };
-      };
-    };
-  };
-```
-4. override the systemd unit of that container so it starts as a non-root user, then add a couple of environment varialbes
-```
-  systemd = {
-    services = {
-     "podman-alpine" = {
-       serviceConfig = {
-         User="my-podman-user";
-         Group="my-podman-user";
-       };
-       environment = {
-         HOME="/home/my-podman-user";
-         XDG_RUNTIME_DIR="/run/user/${MY_PODMAN_USER_UID}";
-         DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${MY_PODMAN_USER_UID}/bus";
-       };
-     };
-```
-5. LOGIN as that user. Important: we need a valid systemd session, with a valid dbus socket. This manual login can be avoided with more nix conf (see later) but it's simpler this way
-6. `nix-rebuild switch`
-7. `journactl -eu podman-alpine`
-```
-Error: command required for rootless mode with multiple IDs: exec: "newuidmap": executable file not found in $PATH
-```
-
-### Expected behavior
-The podman container starts under the given user.
-
-### Additional context
-
-This part is only for those that want to try with a more stable setup, and can be ignored as long as you login as your podman user before starting the podman container
-
-Adapted from here: https://serverfault.com/questions/892465/starting-systemd-services-sharing-a-session-d-bus-on-headless-system
-
-Basically we need to create a valid systemd user session for your podman user, and a dbus one, too
-
-I did not create the systemd-user files like the guide above, but relied on system-level ones since the nix configuration only generates units on system level, not at user level AFAIK
-
-* add systemd lingering for the podman user:
-```
-  system.activationScripts = {
-    enableLingering = ''
-      # remove all existing lingering users
-      rm -r /var/lib/systemd/linger
-      mkdir /var/lib/systemd/linger
-      # enable for the subset of declared users
-      touch /var/lib/systemd/linger/my-podman-user
-    '';
-  };
-```
-* make sure the user dbus session starts at boot (change uid accordingly):
-```
-  systemd = {
-    services = {
-     "dbus-podman" = {
-        description = "D-Bus for podman user";
-        serviceConfig = {
-          User="my-podman-user";
-          Group="my-podman-user";
-        };
-        requires = [ "dbus-podman.socket" ];
-        serviceConfig = {
-          "ExecStart" = "/run/current-system/sw/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation";
-          "ExecReload" = "/run/current-system/sw/bin/dbus-send --print-reply --session --type=method_call --dest=org.freedesktop.DBus / org.freedesktop.DBus.ReloadConfig";
-        };
-       environment = {
-         HOME="/home/pm-ctr";
-         XDG_RUNTIME_DIR="/run/user/${MY_PODMAN_UID}";
-         DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${MY_PODMAN_UID}/bus";
-       };
-     };
-    sockets = {
-      "dbus-podman" = {
-        description = "D-Bus Socket for podman";
-        after = [ "network.target" ];
-        socketConfig = {
-          "ListenStream" = "/run/user/${MY_PODMAN_UID}/bus";
-          "SocketUser" = "my-podman-user";
-          "SocketGroup" = "my-podman-user";
-          "SocketMode" = "0660";
-        };
-        wantedBy = [ "sockets.target" ];
-      };
-    };
-  };
-```
-* add the dbus dependency in your previous container systemd override:
-```
-requires = [ "dbus-podman.service" ];
-```
-
-### Notify maintainers
-
-@adisbladis
-@saschagrunert
-@vdemeester
-@zowoq
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 5.10.52, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.11pre316472.47eaf6727bd"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138423
+GitHub: https://github.com/NixOS/nixpkgs/pull/138424
+base-commit: bacc31ff571ece62147f3ba70cb6d8d8f483a949
