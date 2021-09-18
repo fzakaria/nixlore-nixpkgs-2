@@ -1,20 +1,20 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: tsm-client package: broken on 20.09 due to "patchelf: unsupported overlap of SHT_NOTE and PT_NOTE"
-Date: Sat, 18 Sep 2021 09:23:15 +0000
-Message-ID: <106257.c922247382@nixpkgs.nixlore.dev>
+Date: Sat, 18 Sep 2021 18:39:08 +0000
+Message-ID: <106257.c922353595@nixpkgs.nixlore.dev>
 In-Reply-To: <106257@nixpkgs.nixlore.dev>
 References: <106257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106257#issuecomment-922247382
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106257#issuecomment-922353595
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+No worries, thanks for investigating this intricate issue!
+I'm sorry to say that I am unable to verify, as that server where I used tsm never got the upgrade to 21.05 and is decomissioned now. :sweat_smile: 
 
-With https://github.com/NixOS/nixpkgs/pull/135477 the branch `staging-next` got merged into `master`.  This includes an update to `patchelf` version 0.13 in commit https://github.com/NixOS/nixpkgs/commit/46398325f5ad6a733c116e21dd3baa8b73220f9c .  That update should fix the issue at hand.  I successfully tested `tsm-client` 8.1.8.0 with recent unstable commit ff748a82a5fff004c952f32eacd64604a6f4036f .  However, I don't expect `patchelf` updates to be backported to NixOS 21.05 (let alone 20.09).
+:+1: for updating tsm-client to the latest version, that'll be helpful for the next time. :)
 
-Given the opportunity, I filed a pull request to update `tsm-client` to the latest version: https://github.com/NixOS/nixpkgs/pull/138386 .  I intend to file another pull request for NixOS 21.05 which backports the update and also includes the patchelf workaround from https://github.com/NixOS/nixpkgs/pull/106340 .  However, to avoid duplicate work, I will wait until https://github.com/NixOS/nixpkgs/pull/138386 gets accepted.
-
-Dear @florianjacob, sorry it took so long until it got fixed.  Can you verify that `tsm-client` now works for you in `nixos-unstable` channel?  If you can spare the time, maybe you can also test the changes in https://github.com/NixOS/nixpkgs/pull/138386 in your environment and post a review there.
+As the patchelf issues also appeared in other contexts and were reproduced by other people, and are presumably fixed now, I'll proceed and close this issue.
