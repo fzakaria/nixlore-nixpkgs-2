@@ -1,26 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-cases: 3.6.3 -> 3.6.4
-Date: Sat, 18 Sep 2021 16:41:51 +0000
-Message-ID: <138431.c922337627@nixpkgs.nixlore.dev>
-In-Reply-To: <138431@nixpkgs.nixlore.dev>
-References: <138431@nixpkgs.nixlore.dev>
+Subject: Re: writeResholve and writeResholveBin
+Date: Sat, 18 Sep 2021 16:43:07 +0000
+Message-ID: <138442.c922337783@nixpkgs.nixlore.dev>
+In-Reply-To: <138442@nixpkgs.nixlore.dev>
+References: <138442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138431#issuecomment-922337627
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138442#issuecomment-922337783
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138431` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks for poking at this. I know there's demand for them but haven't had the bandwidth + a good use-case to drive decisions.
 
-  1 package failed to build:
+I've assumed we'd need to extract the input-validation and invocation-building functions from resholvePackage, so that it's easier to re-combine them to support other uses.
 
-- home-assistant
-
-  4 packages built:
-
-- python38Packages.pysiaalarm
-- python38Packages.pytest-cases
-- python39Packages.pysiaalarm
-- python39Packages.pytest-cases
+I'll take a look at that shortly, and hopefully be able to report back with a new branch in the resholve repo.
