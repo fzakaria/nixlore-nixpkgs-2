@@ -1,17 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostapd: workaround networkd timing issue to bring up wlan bridge correctly
-Date: Sat, 18 Sep 2021 08:52:00 +0000
-Message-ID: <138348.c922243427@nixpkgs.nixlore.dev>
-In-Reply-To: <138348@nixpkgs.nixlore.dev>
-References: <138348@nixpkgs.nixlore.dev>
+Subject: python39Packages.ansible-runner fails build/test: === 91 failed, 1837 passed
+Date: Sat, 18 Sep 2021 08:54:30 +0000
+Message-ID: <138381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138348#issuecomment-922243427
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138381
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems this issue should be properly fixed in networkd, rather than here. I'm more interested in whether the same issue happens when using the `nework-interfaces-scripted` variant of a network bridge, which is NixOS specific.
+`python39Packages.ansible-runner` fails build as: https://hydra.nixos.org/build/153550048
 
-Can you share some snippet of you network configuration so I can try this out?
+```
+...
+=== 91 failed, 1837 passed, 18 skipped, 52 deselected, 2 warnings in 12.38s ====
+```
+
+### Notify maintainers
+
+@costrouc 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: python39Packages.ansible-runner
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138381
