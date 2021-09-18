@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] amber: init at 0.1.1
-Date: Sat, 18 Sep 2021 20:33:31 +0000
-Message-ID: <138159.c922369814@nixpkgs.nixlore.dev>
-In-Reply-To: <138159@nixpkgs.nixlore.dev>
-References: <138159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osl: fix build by overriding llvm-as path
+Date: Sat, 18 Sep 2021 20:37:14 +0000
+Message-ID: <138454.r758090090@nixpkgs.nixlore.dev>
+In-Reply-To: <138454@nixpkgs.nixlore.dev>
+References: <138454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138159#issuecomment-922369814
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138454#pullrequestreview-758090090
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin build failed, i think you need `CoreFoundation` and `Security` in `buildInputs`, inherited from `darwin.apple_sdk.frameworks` inside `all-packages.nix`
+Approved.
+
+Fixes it for me, nixos x86_64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
