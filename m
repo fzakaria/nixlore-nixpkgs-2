@@ -1,46 +1,65 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] tree-sitter: add and update grammars; vimPlugins: update
-Date: Sat, 18 Sep 2021 23:50:20 +0000
-Message-ID: <138476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] tree-sitter-clojure: init
+Date: Sat, 18 Sep 2021 23:50:21 +0000
+Message-ID: <138476.patch.19bd423fadd9@nixpkgs.nixlore.dev>
+In-Reply-To: <138476@nixpkgs.nixlore.dev>
+References: <138476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138476/commits/19bd423fadd91b900899959038cf7f6471434dcd
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-adds tree sitter grammars for clojure, dart, elisp, rst, and vim
-switched to a maintained version of tree-sitter-zig which is used by nvim-treesitter, see https://github.com/nvim-treesitter/nvim-treesitter/pull/1675
-updates tree sitter grammars
-updates vim plugins because nvim-treesitter includes changes that are needed for the new version of tree-sitter-fennel
-
-https://github.com/sogaiu/tree-sitter-clojure
-https://github.com/usernobody14/tree-sitter-dart
-https://github.com/wilfred/tree-sitter-elisp
-https://github.com/stsewd/tree-sitter-rst
-https://github.com/vigoux/tree-sitter-viml
-https://github.com/maxxnino/tree-sitter-zig
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138476
-base-commit: 1cf01b5215032228c9a3c7860adde5ee0e0cc160
+ .../tools/parsing/tree-sitter/grammars/default.nix    |  1 +
+ .../tree-sitter/grammars/tree-sitter-clojure.json     | 11 +++++++++++
+ pkgs/development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 3 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-clojure.json
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 9acd39b7448e..0cb828aeb639 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -3,6 +3,7 @@
+   tree-sitter-bash = (builtins.fromJSON (builtins.readFile ./tree-sitter-bash.json));
+   tree-sitter-c = (builtins.fromJSON (builtins.readFile ./tree-sitter-c.json));
+   tree-sitter-c-sharp = (builtins.fromJSON (builtins.readFile ./tree-sitter-c-sharp.json));
++  tree-sitter-clojure = (builtins.fromJSON (builtins.readFile ./tree-sitter-clojure.json));
+   tree-sitter-comment = (builtins.fromJSON (builtins.readFile ./tree-sitter-comment.json));
+   tree-sitter-cpp = (builtins.fromJSON (builtins.readFile ./tree-sitter-cpp.json));
+   tree-sitter-css = (builtins.fromJSON (builtins.readFile ./tree-sitter-css.json));
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-clojure.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-clojure.json
+new file mode 100644
+index 000000000000..3fccfc5f7b01
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-clojure.json
+@@ -0,0 +1,11 @@
++{
++  "url": "https://github.com/sogaiu/tree-sitter-clojure",
++  "rev": "39bf0977d223879436c1425fe6bfeb3bcfd86f92",
++  "date": "2021-08-15T13:16:31+09:00",
++  "path": "/nix/store/7kpf74gw4a68fby6jiw4n7lc4jfkgcf4-tree-sitter-clojure",
++  "sha256": "0ryj75znysvyvv4qaghygx1srrhlwhfmzmdilm652prkgj6yzh6b",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index c5771a565306..8e4b62933e51 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -70,6 +70,10 @@ let
+   # If you need a grammar that already exists in the official orga,
+   # make sure to give it a different name.
+   otherGrammars = {
++    "tree-sitter-clojure" = {
++      orga = "sogaiu";
++      repo = "tree-sitter-clojure";
++    };
+     "tree-sitter-comment" = {
+       orga = "stsewd";
+       repo = "tree-sitter-comment";
