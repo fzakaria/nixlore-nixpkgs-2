@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: re-add isMachO helper function
-Date: Sat, 18 Sep 2021 15:59:25 +0000
-Message-ID: <138334.c922332290@nixpkgs.nixlore.dev>
-In-Reply-To: <138334@nixpkgs.nixlore.dev>
-References: <138334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] varnish6/7: updates
+Date: Sat, 18 Sep 2021 16:02:11 +0000
+Message-ID: <138058.c922332711@nixpkgs.nixlore.dev>
+In-Reply-To: <138058@nixpkgs.nixlore.dev>
+References: <138058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138334#issuecomment-922332290
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138058#issuecomment-922332711
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setup hooks are sourced, so as long as the order is alright (and you could add it early in the darwin stdenv), it should work just fine.
+Update: the following patch fixes it for me on macos 10.15: https://github.com/varnishcache/varnish-cache/pull/3700
