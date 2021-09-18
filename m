@@ -1,37 +1,34 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: memorymapping fails to build: src/fmemopen.c:62:18: error: invalid operands to binary >= (have 'fpos_t' and 'int')
-Date: Sat, 18 Sep 2021 08:31:42 +0000
-Message-ID: <138378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/unbound: remove symlink /etc/unbound/unbound.conf
+Date: Sat, 18 Sep 2021 08:33:54 +0000
+Message-ID: <138379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138378
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138379
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`memorymapping` fails to build as: https://hydra.nixos.org/build/153173858
-```
-src/fmemopen.c: In function 'seekfn':
-src/fmemopen.c:62:18: error: invalid operands to binary >= (have 'fpos_t' and 'int')
-   62 |       if (offset >= 0) {
-      |                  ^~
-src/fmemopen.c:63:9: error: aggregate value used where an integer was expected
-   63 |         pos = (size_t)offset;
-      |         ^~~
-src/fmemopen.c:70:18: error: invalid operands to binary >= (have 'fpos_t' and 'int')
-   70 |       if (offset >= 0 || (size_t)(-offset) <= mem->pos) {
-      |                  ^~
-```
-### Notify maintainers
+###### Motivation for this change
 
-@veprbl
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: memorymapping
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138378
+GitHub: https://github.com/NixOS/nixpkgs/pull/138379
+base-commit: 483b311b17efa6e42cd5a48736d6578af357bcfe
