@@ -1,17 +1,15 @@
-From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima: 0.6.3 -> 0.6.4
-Date: Sat, 18 Sep 2021 18:38:39 +0000
-Message-ID: <138387.r758083514@nixpkgs.nixlore.dev>
-In-Reply-To: <138387@nixpkgs.nixlore.dev>
-References: <138387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: 6.7 -> 6.8
+Date: Sat, 18 Sep 2021 18:41:09 +0000
+Message-ID: <138063.c922353926@nixpkgs.nixlore.dev>
+In-Reply-To: <138063@nixpkgs.nixlore.dev>
+References: <138063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138387#pullrequestreview-758083514
-X-GitHub-Login: voanhduy1512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138063#issuecomment-922353926
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: voanhduy1512 <voanhduy1512@users.noreply.github.com>
+Rebuilt a bunch of packages that import `texinfo` directly and found only two extra failures: `fwknop` and `iksemel`. Left both on `6.7`. I think we are ready for `staging`.
