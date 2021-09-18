@@ -1,50 +1,48 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/toxvpn: define group, fix eval after #133166
-Date: Sat, 18 Sep 2021 16:21:50 +0000
-Message-ID: <138441.patch.fd04a872bcc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/tvheadend: define group, fix eval after #133166
+Date: Sat, 18 Sep 2021 16:21:51 +0000
+Message-ID: <138441.patch.23d14d89b867@nixpkgs.nixlore.dev>
 In-Reply-To: <138441@nixpkgs.nixlore.dev>
 References: <138441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138441/commits/fd04a872bcc94c8eba9a34328d593e1d9d62f250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138441/commits/23d14d89b8678944f8f8211f6366bba3d54f930c
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/ids.nix                   | 2 +-
- nixos/modules/services/networking/toxvpn.nix | 4 +++-
+ nixos/modules/misc/ids.nix                      | 2 +-
+ nixos/modules/services/networking/tvheadend.nix | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 61a472c6adfd..96626a96b958 100644
+index 96626a96b958..001d5805e4ac 100644
 --- a/nixos/modules/misc/ids.nix
 +++ b/nixos/modules/misc/ids.nix
-@@ -276,7 +276,7 @@ in
-       sniproxy = 244;
-       nzbget = 245;
-       mosquitto = 246;
--      toxvpn = 247;
-+      #toxvpn = 247; # dynamically allocated as of 2021-09-18
-       # squeezelite = 248; # DynamicUser = true
-       turnserver = 249;
-       #smokeping = 250;# dynamically allocated as of 2021-09-03
-diff --git a/nixos/modules/services/networking/toxvpn.nix b/nixos/modules/services/networking/toxvpn.nix
-index 9e97faeebc1e..1765ef3ea2d9 100644
---- a/nixos/modules/services/networking/toxvpn.nix
-+++ b/nixos/modules/services/networking/toxvpn.nix
-@@ -59,10 +59,12 @@ with lib;
- 
-     users.users = {
-       toxvpn = {
--        uid        = config.ids.uids.toxvpn;
-+        isSystemUser = true;
-+        group = "toxvpn";
-         home       = "/var/lib/toxvpn";
-         createHome = true;
-       };
+@@ -231,7 +231,7 @@ in
+       skydns = 197;
+       # ripple-rest = 198; # unused, removed 2017-08-12
+       # nix-serve = 199; # unused, removed 2020-12-12
+-      tvheadend = 200;
++      #tvheadend = 200; # dynamically allocated as of 2021-09-18
+       uwsgi = 201;
+       gitit = 202;
+       riemanntools = 203;
+diff --git a/nixos/modules/services/networking/tvheadend.nix b/nixos/modules/services/networking/tvheadend.nix
+index ccf879996631..19a10a03bd9b 100644
+--- a/nixos/modules/services/networking/tvheadend.nix
++++ b/nixos/modules/services/networking/tvheadend.nix
+@@ -29,8 +29,10 @@ in
+       description = "Tvheadend Service user";
+       home        = "/var/lib/tvheadend";
+       createHome  = true;
+-      uid         = config.ids.uids.tvheadend;
++      isSystemUser = true;
++      group = "tvheadend";
      };
-+    users.groups.toxvpn = {};
-   };
- }
++    users.groups.tvheadend = {};
+ 
+     systemd.services.tvheadend = {
+       description = "Tvheadend TV streaming server";
