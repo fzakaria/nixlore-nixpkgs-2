@@ -1,15 +1,16 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: correct sha256
-Date: Sat, 18 Sep 2021 19:09:58 +0000
-Message-ID: <138427.c922358446@nixpkgs.nixlore.dev>
-In-Reply-To: <138427@nixpkgs.nixlore.dev>
-References: <138427@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_android-studio-canary:_2021.1.1.11_=E2=86=92_20?= =?utf-8?q?21.1.1.12?=
+Date: Sat, 18 Sep 2021 19:12:13 +0000
+Message-ID: <138333.c922358785@nixpkgs.nixlore.dev>
+In-Reply-To: <138333@nixpkgs.nixlore.dev>
+References: <138333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138427#issuecomment-922358446
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138333#issuecomment-922358785
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, ofborg fails with `No space left on device`
+/marvin opt-in
+/status needs_reviewer
