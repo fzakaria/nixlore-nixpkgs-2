@@ -1,24 +1,27 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocrmypdf: move to python3Packages
-Date: Sat, 18 Sep 2021 22:28:24 +0000
-Message-ID: <138463.rc711649114@nixpkgs.nixlore.dev>
-In-Reply-To: <138463.rc711647124@nixpkgs.nixlore.dev>
-References: <138463@nixpkgs.nixlore.dev> <138463.rc711647124@nixpkgs.nixlore.dev>
+Subject: Package Request: ctx terminal
+Date: Sat, 18 Sep 2021 22:30:22 +0000
+Message-ID: <138467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138463#discussion_r711649114
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138467
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless-ng/default.nix b/pkgs/applications/office/paperless-ng/default.nix
-> @@ -5,7 +5,6 @@
->  , ghostscript
->  , imagemagick
->  , jbig2enc
-> -, ocrmypdf
+**Project description**
 
-As far as I know this is still needed (see their [requirements](https://github.com/jonaswinkler/paperless-ng/blob/7bc8325df910ab57ed07849a3ce49a3011ba55b6/requirements.txt#L58)).
+A UTF-8 vector graphics and audio capable terminal.
 
-Did it use to work without that dependency?
+Not a high priority, already available in Flatpak.  But it seems cool, so just want to get it in the pkg queue.
+
+**Metadata**
+
+* homepage URL:  https://ctx.graphics/terminal/
+* source URL:  https://ctx.graphics/files.html
+* license:  terminal GPLv3+, renderer LGPLv3+
+* platforms:  linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138467
