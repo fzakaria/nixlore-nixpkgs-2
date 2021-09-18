@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] ghc: mark broken for musl + integer-simple builds
-Date: Sat, 18 Sep 2021 13:48:20 +0000
-Message-ID: <130441.c922278984@nixpkgs.nixlore.dev>
+Date: Sat, 18 Sep 2021 14:29:32 +0000
+Message-ID: <130441.c922294580@nixpkgs.nixlore.dev>
 In-Reply-To: <130441@nixpkgs.nixlore.dev>
 References: <130441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441#issuecomment-922278984
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441#issuecomment-922294580
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, iirc that was Nilkas' theory as well. Adding `gmp` to `buildInputs` (should maybe be `nativeBuildInputs`?) may be save to add in conjunction with `disallowedRequisites` to prevent `gmp` from leaking into the resulting GHC.
-
-Can maybe look into this later after I've finished compiling GHCJS :p
+Ha, with that, `nix-build -A pkgsMusl.haskell.packages.integer-simple.ghc884.hello` works indeed! Whether `buildInputs` or `nativeBuildInputs` I’ll leave to the experts :-)
