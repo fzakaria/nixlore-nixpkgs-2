@@ -1,45 +1,19 @@
-From: "Poscat" <poscat@mail.poscat.moe>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/unbound: remove symlink /etc/unbound/unbound.conf
-Date: Sat, 18 Sep 2021 08:33:55 +0000
-Message-ID: <138379.patch.4fc29708a33f@nixpkgs.nixlore.dev>
-In-Reply-To: <138379@nixpkgs.nixlore.dev>
-References: <138379@nixpkgs.nixlore.dev>
+Subject: Re: python39Packages.flask_migrate fails build/test: Error: No such template 'custom_template'
+Date: Sat, 18 Sep 2021 08:43:49 +0000
+Message-ID: <138330.c922242340@nixpkgs.nixlore.dev>
+In-Reply-To: <138330@nixpkgs.nixlore.dev>
+References: <138330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138379/commits/4fc29708a33f75774fed85bd989300957cb6dd1f
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138330#issuecomment-922242340
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/unbound.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+Bisected down to 6ec7b884bd0e3759dd93ee4bbed5e43a392c9cf7 "python3Packages.Flask-Migrate: 3.0.1 -> 3.1.0".
 
-diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-index 6d7178047ea8..26f1f7247c94 100644
---- a/nixos/modules/services/networking/unbound.nix
-+++ b/nixos/modules/services/networking/unbound.nix
-@@ -215,8 +215,6 @@ in {
-       networkmanager.dns = "unbound";
-     };
- 
--    environment.etc."unbound/unbound.conf".source = confFile;
--
-     systemd.services.unbound = {
-       description = "Unbound recursive Domain Name Server";
-       after = [ "network.target" ];
-@@ -234,12 +232,8 @@ in {
-         ''}
-       '';
- 
--      restartTriggers = [
--        confFile
--      ];
--
-       serviceConfig = {
--        ExecStart = "${cfg.package}/bin/unbound -p -d -c /etc/unbound/unbound.conf";
-+        ExecStart = "${cfg.package}/bin/unbound -p -d -c ${confFile}";
-         ExecReload = "+/run/current-system/sw/bin/kill -HUP $MAINPID";
- 
-         NotifyAccess = "main";
+Reverting locally fixes test. Was part of https://github.com/NixOS/nixpkgs/pull/135832.
+
+Adding @mweinelt
