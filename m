@@ -1,49 +1,71 @@
 From: "nicoo" <nicoo@debian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lib: Add attrsets.mainProgram
-Date: Sat, 18 Sep 2021 12:55:07 +0000
-Message-ID: <138418.patch.2ff08fa4d3af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] node-packages: Simplify & uniformise PUPEETER_EXECUTABLE_PATH
+Date: Sat, 18 Sep 2021 12:55:08 +0000
+Message-ID: <138418.patch.628d8a833209@nixpkgs.nixlore.dev>
 In-Reply-To: <138418@nixpkgs.nixlore.dev>
 References: <138418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418/commits/2ff08fa4d3afce259ba4c32d305851d0f80119b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418/commits/628d8a8332095a6efb0d152ff6309ffd734380bd
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This helper function provides the path to a package's main program, as a string.
-It handles correctly multi-output packages, and relies on the package's
-`meta.mainProgram` attribute.
----
- lib/attrsets.nix | 3 +++
- lib/default.nix  | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+Makes things more readable & uniform (see inconsistent use of `.outPath`) and
+robust against `chromium` becoming a multi-output package.
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 31fddc59e20e..0b887efc0fd1 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -496,6 +496,9 @@ rec {
-   getDev = getOutput "dev";
-   getMan = getOutput "man";
+No functional change in the current state of nixpkgs:
+
+	nix-repl> :l <nixpkgs>
+	Added 14970 variables.
+
+	nix-repl> "${pkgs.chromium}/bin/chromium"
+	"/nix/store/4lrnzi90yv1fhlip0l26xb6p2n7402aj-chromium-93.0.4577.82/bin/chromium"
+
+	nix-repl> "${pkgs.chromium.outPath}/bin/chromium"
+	"/nix/store/4lrnzi90yv1fhlip0l26xb6p2n7402aj-chromium-93.0.4577.82/bin/chromium"
+
+	nix-repl> lib.mainProgram pkgs.chromium
+	"/nix/store/4lrnzi90yv1fhlip0l26xb6p2n7402aj-chromium-93.0.4577.82/bin/chromium"
+---
+ pkgs/development/node-packages/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 159625810bf0..4e3309988767 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, nodejs, stdenv, applyPatches, fetchFromGitHub, fetchpatch, fetchurl }:
++{ lib, pkgs, nodejs, stdenv, applyPatches, fetchFromGitHub, fetchpatch, fetchurl }:
  
-+  /* Get a package's main executable's path */
-+  mainProgram = pkg: "${getBin pkg}/bin/${pkg.meta.mainProgram}";
-+
-   /* Pick the outputs of packages to place in buildInputs */
-   chooseDevOutputs = drvs: builtins.map getDev drvs;
+ let
+   since = (version: pkgs.lib.versionAtLeast nodejs.version version);
+@@ -33,7 +33,7 @@ let
+       '';
+       postInstall = ''
+         wrapProgram $out/bin/aws-azure-login \
+-            --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium}/bin/chromium
++            --set PUPPETEER_EXECUTABLE_PATH ${lib.mainProgram pkgs.chromium}
+       '';
+     };
  
-diff --git a/lib/default.nix b/lib/default.nix
-index bb99a1be8a8c..904fa3058f01 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -78,7 +78,7 @@ let
-       genAttrs isDerivation toDerivation optionalAttrs
-       zipAttrsWithNames zipAttrsWith zipAttrs recursiveUpdateUntil
-       recursiveUpdate matchAttrs overrideExisting getOutput getBin
--      getLib getDev getMan chooseDevOutputs zipWithNames zip
-+      getLib getDev getMan mainProgram chooseDevOutputs zipWithNames zip
-       recurseIntoAttrs dontRecurseIntoAttrs cartesianProductOfSets;
-     inherit (self.lists) singleton forEach foldr fold foldl foldl' imap0 imap1
-       concatMap flatten remove findSingle findFirst any all count
+@@ -68,7 +68,7 @@ let
+       '';
+       postInstall = ''
+         wrapProgram $out/bin/fast \
+-          --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
++          --set PUPPETEER_EXECUTABLE_PATH ${lib.mainProgram pkgs.chromium}
+       '';
+     });
+ 
+@@ -240,7 +240,7 @@ let
+       '';
+       postInstall = ''
+         wrapProgram $out/bin/mmdc \
+-        --set PUPPETEER_EXECUTABLE_PATH ${pkgs.chromium.outPath}/bin/chromium
++        --set PUPPETEER_EXECUTABLE_PATH ${lib.mainProgram pkgs.chromium}
+       '';
+     });
+ 
