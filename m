@@ -1,15 +1,37 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostapd: workaround networkd timing issue to bring up wlan bridge correctly
-Date: Sat, 18 Sep 2021 21:26:36 +0000
-Message-ID: <138348.c922376145@nixpkgs.nixlore.dev>
-In-Reply-To: <138348@nixpkgs.nixlore.dev>
-References: <138348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chia: 1.2.6 -> 1.2.7
+Date: Sat, 18 Sep 2021 21:27:04 +0000
+Message-ID: <138464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138348#issuecomment-922376145
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138464
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj i believe it does, see https://github.com/NixOS/nixpkgs/issues/30225, but there is another workaround by having hostapd join the wlan interface to the bridge (but this does't seem to work with networkd, see my comment there). My wireless gateway/bridge config, not using this PR: https://github.com/edrex/nixos-config/blob/master/hosts/whitecanyon/router.nix (subtly linked above too, seems like putting labels on link just obfuscates)
+minor bugfix release, just for completeness
+
+###### Motivation for this change
+https://github.com/Chia-Network/chia-blockchain/releases/tag/1.2.7
+###### Things done
+bump
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138464
+base-commit: 8fac2b1cbea1f7355eff41d9f6c1465fcb6201c0
