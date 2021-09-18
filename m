@@ -1,25 +1,22 @@
-From: "byrongibson" <byrongibson@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: sysz - an fzf terminal UI for systemctl
-Date: Sat, 18 Sep 2021 23:07:59 +0000
-Message-ID: <138472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/lock-kernel-modules: use `udevadm settle`"
+Date: Sat, 18 Sep 2021 23:08:40 +0000
+Message-ID: <138473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138472
-X-GitHub-Login: byrongibson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138473
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Motivation for this change
 
-A terminal UI utility for using systemctl interactively via fzf.
+This reverts commit dc34788a25664926a04393d5f20a266c4a884385,
+which is reportedly breaking networking on hardened profiles.
 
-**Metadata**
-
-* homepage URL: https://github.com/joehillen/sysz
-* source URL: https://github.com/joehillen/sysz
-* license: Unlicense
-* platforms: linux, darwin
+cc: @izorkin
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138472
+GitHub: https://github.com/NixOS/nixpkgs/pull/138473
+base-commit: ed55c1a44435d36eb4e35da67d0f1faa6e423f04
