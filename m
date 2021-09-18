@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gimp:_2.10.24_=E2=86=92_2.10.28?=
-Date: Sat, 18 Sep 2021 13:49:08 +0000
-Message-ID: <138410.c922279083@nixpkgs.nixlore.dev>
-In-Reply-To: <138410@nixpkgs.nixlore.dev>
-References: <138410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tts: 0.3.0 -> 0.3.1
+Date: Sat, 18 Sep 2021 13:49:48 +0000
+Message-ID: <138413.c922279147@nixpkgs.nixlore.dev>
+In-Reply-To: <138413@nixpkgs.nixlore.dev>
+References: <138413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138410#issuecomment-922279083
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138413#issuecomment-922279147
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually thinking harder it probably suggests we're using a too-old gtk2.
+Result of `nixpkgs-review pr 138413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tts
