@@ -1,38 +1,38 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monitor: 0.8.1 -> 0.9.5
-Date: Sat, 18 Sep 2021 13:10:28 +0000
-Message-ID: <138419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monitor: 0.8.1 -> 0.9.5
+Date: Sat, 18 Sep 2021 13:10:29 +0000
+Message-ID: <138419.patch.ab5e9cebcd1b@nixpkgs.nixlore.dev>
+In-Reply-To: <138419@nixpkgs.nixlore.dev>
+References: <138419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138419/commits/ab5e9cebcd1b1a18412f25518407421e20114034
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is broken on `master` currently.
-
-https://github.com/stsdc/monitor/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138419
-base-commit: af5ba65b9f4b9fee755fb6701400b7d61d1804e3
+ pkgs/applications/system/monitor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/system/monitor/default.nix b/pkgs/applications/system/monitor/default.nix
+index 588839b859da..9fdcf62ee985 100644
+--- a/pkgs/applications/system/monitor/default.nix
++++ b/pkgs/applications/system/monitor/default.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "monitor";
+-  version = "0.8.1";
++  version = "0.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "stsdc";
+     repo = "monitor";
+     rev = version;
+-    sha256 = "111g2f3y5lmz91m755jz0x8yx5cx9ym484gch8wcv80dmr7ilb1y";
++    sha256 = "sha256-eTsPn2Z1++KsZnnBnZ2s9fKK2HguPw+JqaRRkxQDiAk=";
+     fetchSubmodules = true;
+   };
+ 
