@@ -1,58 +1,32 @@
 From: "Michael Stone" <m@mstone.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] darwin.stdenv: make sigtool updates recommended by @thefloweringash
-Date: Sat, 18 Sep 2021 18:38:35 +0000
-Message-ID: <138453.patch.0c07b002c395@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] sigtool: simplify rev argument
+Date: Sat, 18 Sep 2021 18:38:36 +0000
+Message-ID: <138453.patch.0273a15785b4@nixpkgs.nixlore.dev>
 In-Reply-To: <138453@nixpkgs.nixlore.dev>
 References: <138453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138453/commits/0c07b002c395f79508c17f79d61792a36386ec75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138453/commits/0273a15785b4f49df0a31808b2404319755a1add
 X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While reviewing NixOS/nixpkgs#138453, @thefloweringash recommended two darwin
-stdenv edits in the following [gist]:
-
-  1. a comment on how to simplify boostrapTools.installPhase in the future and
-
-  2. an adjustment for a change made by an earlier commit to change `codesign`
-     from being a shell-script wrapper to native binary.
-
-[gist]: https://gist.github.com/thefloweringash/032517aec4e929c41a85efb24b33e16c
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/stdenv/darwin/default.nix              | 6 ++++++
- pkgs/stdenv/darwin/make-bootstrap-tools.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/os-specific/darwin/sigtool/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index b5a9f0cc5cb9..81313fb390ec 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -268,6 +268,12 @@ rec {
-               ${bootstrapTools}/bin/codesign > $out/bin/codesign
-             chmod a+x $out/bin/codesign
-           '';
-+          # on next bootstrap tools update, use the following:
-+          # installPhase = ''
-+          #   mkdir -p $out/bin
-+          #   ln -s ${bootstrapTools}/bin/sigtool  $out/bin
-+          #   ln -s ${bootstrapTools}/bin/codesign $out/bin
-+          # '';
-         };
+diff --git a/pkgs/os-specific/darwin/sigtool/default.nix b/pkgs/os-specific/darwin/sigtool/default.nix
+index a06837fabe12..6c600097f09b 100644
+--- a/pkgs/os-specific/darwin/sigtool/default.nix
++++ b/pkgs/os-specific/darwin/sigtool/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "thefloweringash";
+     repo = "sigtool";
+-    rev = "refs/tags/v${version}";
++    rev = "v${version}";
+     sha256 = "sha256-GSVkF1BkZEkIF+q0SsoCuE0q48DRclE3E+qKc6JEc/0=";
+   };
  
-         print-reexports = stdenv.mkDerivation {
-diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-index c62e72f6047c..434eadb38bf0 100644
---- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-@@ -206,7 +206,7 @@ in rec {
-       done
- 
-       for i in $out/bin/*; do
--        if test -x "$i" -a ! -L "$i" -a "$(basename $i)" != codesign; then
-+        if test -x "$i" -a ! -L "$i"; then
-           echo "Adding @executable_path to rpath in $i"
-           ${stdenv.cc.targetPrefix}install_name_tool -add_rpath '@executable_path/../lib' $i
-         fi
