@@ -1,15 +1,25 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.flocq:_3.3.1_=E2=86=92_3.4.2?=
-Date: Sat, 18 Sep 2021 08:02:10 +0000
-Message-ID: <138326.c922236986@nixpkgs.nixlore.dev>
-In-Reply-To: <138326@nixpkgs.nixlore.dev>
-References: <138326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: move --enable-deterministic-archives flag into GNU wrapper
+Date: Sat, 18 Sep 2021 08:07:47 +0000
+Message-ID: <138289.rc711543943@nixpkgs.nixlore.dev>
+In-Reply-To: <138289.rc711255454@nixpkgs.nixlore.dev>
+References: <138289@nixpkgs.nixlore.dev> <138289.rc711255454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138326#issuecomment-922236986
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138289#discussion_r711543943
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build framac coqPackages.interval
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -286,7 +286,9 @@ in with passthru; stdenv.mkDerivation {
+>    CPPFLAGS = concatStringsSep " " (map (p: "-I${getDev p}/include") buildInputs);
+>    LDFLAGS = concatStringsSep " " (map (p: "-L${getLib p}/lib") buildInputs);
+>    LIBS = "${optionalString (!stdenv.isDarwin) "-lcrypt"} ${optionalString (ncurses != null) "-lncurses"}";
+> -  NIX_LDFLAGS = optionalString (stdenv.isLinux && !stdenv.hostPlatform.isMusl) "-lgcc_s" + optionalString stdenv.hostPlatform.isMusl "-lgcc_eh";
+> +  NIX_LDFLAGS =
+> +    optionalString (stdenv.isLinux && !stdenv.hostPlatform.isMusl && !(stdenv.hostPlatform.useLLVM or false)) "-lgcc_s"
+> +    + optionalString (stdenv.hostPlatform.isMusl && !(stdenv.hostPlatform.useLLVM or false)) "-lgcc_eh";
+
+I doubt it's necessary with e.g. gcc on Darwin.  So I think we should first check if cc is gcc, and then say if it's Musl do gcc_eh, and if it's Glibc do gcc_s.
