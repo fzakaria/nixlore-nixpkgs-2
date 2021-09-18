@@ -1,34 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lisgd: 0.3.1 -> 0.3.2
-Date: Sat, 18 Sep 2021 23:28:17 +0000
-Message-ID: <138475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lisgd: 0.3.1 -> 0.3.2
+Date: Sat, 18 Sep 2021 23:28:18 +0000
+Message-ID: <138475.patch.046f81842fbe@nixpkgs.nixlore.dev>
+In-Reply-To: <138475@nixpkgs.nixlore.dev>
+References: <138475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138475/commits/046f81842fbe326713ba53131260d2315dcfdf75
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138475
-base-commit: 1cf01b5215032228c9a3c7860adde5ee0e0cc160
+ pkgs/tools/inputmethods/lisgd/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/lisgd/default.nix b/pkgs/tools/inputmethods/lisgd/default.nix
+index 8b26e35c0541..368f1efa7593 100644
+--- a/pkgs/tools/inputmethods/lisgd/default.nix
++++ b/pkgs/tools/inputmethods/lisgd/default.nix
+@@ -4,19 +4,20 @@
+ , writeText
+ , libinput
+ , libX11
++, wayland
+ , conf ? null
+ , patches ? [ ]
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lisgd";
+-  version = "0.3.1";
++  version = "0.3.2";
+ 
+   src = fetchFromSourcehut {
+     owner = "~mil";
+     repo = "lisgd";
+     rev = version;
+-    sha256 = "sha256-A8SsF5k4GwfVCj8JtodNWoLdPzaA9YsoP5EHHakUguc=";
++    sha256 = "sha256-yE2CUv1XDvo8fW0bLS1O2oxgDUu4drCO3jFpxPgAYKU=";
+   };
+ 
+   inherit patches;
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libinput
+     libX11
++    wayland
+   ];
+ 
+   makeFlags = [
