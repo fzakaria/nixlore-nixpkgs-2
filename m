@@ -1,25 +1,41 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: move --enable-deterministic-archives flag into GNU wrapper
-Date: Sat, 18 Sep 2021 08:07:47 +0000
-Message-ID: <138289.rc711543943@nixpkgs.nixlore.dev>
-In-Reply-To: <138289.rc711255454@nixpkgs.nixlore.dev>
-References: <138289@nixpkgs.nixlore.dev> <138289.rc711255454@nixpkgs.nixlore.dev>
+Subject: dhallPackages.dhall-packages fails to build:
+Date: Sat, 18 Sep 2021 08:09:10 +0000
+Message-ID: <138374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138289#discussion_r711543943
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138374
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -286,7 +286,9 @@ in with passthru; stdenv.mkDerivation {
->    CPPFLAGS = concatStringsSep " " (map (p: "-I${getDev p}/include") buildInputs);
->    LDFLAGS = concatStringsSep " " (map (p: "-L${getLib p}/lib") buildInputs);
->    LIBS = "${optionalString (!stdenv.isDarwin) "-lcrypt"} ${optionalString (ncurses != null) "-lncurses"}";
-> -  NIX_LDFLAGS = optionalString (stdenv.isLinux && !stdenv.hostPlatform.isMusl) "-lgcc_s" + optionalString stdenv.hostPlatform.isMusl "-lgcc_eh";
-> +  NIX_LDFLAGS =
-> +    optionalString (stdenv.isLinux && !stdenv.hostPlatform.isMusl && !(stdenv.hostPlatform.useLLVM or false)) "-lgcc_s"
-> +    + optionalString (stdenv.hostPlatform.isMusl && !(stdenv.hostPlatform.useLLVM or false)) "-lgcc_eh";
+`dhallPackages.dhall-packages` fails to build as: https://hydra.nixos.org/build/153554204
 
-I doubt it's necessary with e.g. gcc on Darwin.  So I think we should first check if cc is gcc, and then say if it's Musl do gcc_eh, and if it's Glibc do gcc_s.
+```
+dhall: 
+Error: Failed to resolve imports. Error list:
+
+ /nix/store/x4llzr6mpaaawbg0g1ggc7gh040wzjlv-Prelude-12.0.0-9f248138f69ee5e22192dc3d0417d5c77b189e04-source/Prelude/JSON/package.dhall
+   /nix/store/x4llzr6mpaaawbg0g1ggc7gh040wzjlv-Prelude-12.0.0-9f248138f69ee5e22192dc3d0417d5c77b189e04-source/Prelude/JSON/renderYAML
+  sha256:862b535f6b905f1ce4b83207c58dd53ce5af0026da4c0960a3aec90fdbbb3eb0
+     /nix/store/x4llzr6mpaaawbg0g1ggc7gh040wzjlv-Prelude-12.0.0-9f248138f69ee5e22192dc3d0417d5c77b189e04-source/Prelude/Optional/map
+  sha256:e7f44219250b89b094fbf9996e04b5daafc0902d864113420072ae60706ac73d
+
+Error: Unbound variable: Optional/fold
+
+10         Optional/fold
+```
+
+### Notify maintainers
+
+Maybe @Gabriel439 ?  (`dhallPackages.dhall-packages.meta.maintainers` is not present).
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: dhallPackages.dhall-packages
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138374
