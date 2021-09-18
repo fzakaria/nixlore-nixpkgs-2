@@ -1,13 +1,13 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging-next] linuxPackages.bcc: fix build
-Date: Sat, 18 Sep 2021 23:19:51 +0000
-Message-ID: <138465.rc711653916@nixpkgs.nixlore.dev>
-In-Reply-To: <138465.patch.88b8df5c21b7@nixpkgs.nixlore.dev>
-References: <138465@nixpkgs.nixlore.dev> <138465.patch.88b8df5c21b7@nixpkgs.nixlore.dev>
+Date: Sat, 18 Sep 2021 23:27:00 +0000
+Message-ID: <138465.rc711654433@nixpkgs.nixlore.dev>
+In-Reply-To: <138465.rc711653916@nixpkgs.nixlore.dev>
+References: <138465@nixpkgs.nixlore.dev> <138465.rc711653916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138465#discussion_r711653916
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138465#discussion_r711654433
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://salsa.debian.org/debian/bpfcc/-/raw/master/debian/patches/0004-compat-defs.patch";
 
-point to the commit id of current master instead of master, in case debian removes the patch or its content changes? (build will break with checksum, but if we can make build not break instead...)
+Oops good catch. Obviously should be a permalink.
