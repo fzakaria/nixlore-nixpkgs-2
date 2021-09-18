@@ -1,41 +1,36 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dhallPackages.dhall-packages fails to build:
-Date: Sat, 18 Sep 2021 08:09:10 +0000
-Message-ID: <138374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.labltk: add version 8.06.11 for OCaml 4.13
+Date: Sat, 18 Sep 2021 08:10:17 +0000
+Message-ID: <138375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138374
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138375
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dhallPackages.dhall-packages` fails to build as: https://hydra.nixos.org/build/153554204
+###### Motivation for this change
 
-```
-dhall: 
-Error: Failed to resolve imports. Error list:
+Support for OCaml 4.13
 
- /nix/store/x4llzr6mpaaawbg0g1ggc7gh040wzjlv-Prelude-12.0.0-9f248138f69ee5e22192dc3d0417d5c77b189e04-source/Prelude/JSON/package.dhall
-   /nix/store/x4llzr6mpaaawbg0g1ggc7gh040wzjlv-Prelude-12.0.0-9f248138f69ee5e22192dc3d0417d5c77b189e04-source/Prelude/JSON/renderYAML
-  sha256:862b535f6b905f1ce4b83207c58dd53ce5af0026da4c0960a3aec90fdbbb3eb0
-     /nix/store/x4llzr6mpaaawbg0g1ggc7gh040wzjlv-Prelude-12.0.0-9f248138f69ee5e22192dc3d0417d5c77b189e04-source/Prelude/Optional/map
-  sha256:e7f44219250b89b094fbf9996e04b5daafc0902d864113420072ae60706ac73d
+###### Things done
 
-Error: Unbound variable: Optional/fold
-
-10         Optional/fold
-```
-
-### Notify maintainers
-
-Maybe @Gabriel439 ?  (`dhallPackages.dhall-packages.meta.maintainers` is not present).
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: dhallPackages.dhall-packages
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138374
+GitHub: https://github.com/NixOS/nixpkgs/pull/138375
+base-commit: 483b311b17efa6e42cd5a48736d6578af357bcfe
