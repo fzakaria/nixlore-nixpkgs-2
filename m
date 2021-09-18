@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ng: fix redis connection
-Date: Sat, 18 Sep 2021 19:38:05 +0000
-Message-ID: <138438.r758086956@nixpkgs.nixlore.dev>
-In-Reply-To: <138438@nixpkgs.nixlore.dev>
-References: <138438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib: Add attrsets.mainProgram
+Date: Sat, 18 Sep 2021 19:57:19 +0000
+Message-ID: <138418.c922365287@nixpkgs.nixlore.dev>
+In-Reply-To: <138418@nixpkgs.nixlore.dev>
+References: <138418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138438#pullrequestreview-758086956
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418#issuecomment-922365287
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, but didn't run the software
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+I think `mainProgram` is fine, I just personally prefer `getMainProgram`
