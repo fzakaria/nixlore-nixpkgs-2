@@ -1,34 +1,44 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memorymapping: constrain to darwin (fails on linux)
-Date: Sat, 18 Sep 2021 10:57:20 +0000
-Message-ID: <138404.patch.b0270f4fd291@nixpkgs.nixlore.dev>
-In-Reply-To: <138404@nixpkgs.nixlore.dev>
-References: <138404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundlerEnv: fix documentation argument
+Date: Sat, 18 Sep 2021 11:00:47 +0000
+Message-ID: <138405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138404/commits/b0270f4fd29137c062cc3ba7d1a07b4a63b0a01c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138405
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: https://github.com/NixOS/nixpkgs/issues/138378
----
- pkgs/development/libraries/memorymapping/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/memorymapping/default.nix b/pkgs/development/libraries/memorymapping/default.nix
-index ebab23fe471e..91af205f0320 100644
---- a/pkgs/development/libraries/memorymapping/default.nix
-+++ b/pkgs/development/libraries/memorymapping/default.nix
-@@ -37,7 +37,9 @@ stdenv.mkDerivation {
-     description = "fmemopen for Mac OS and iOS";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ veprbl ];
--    platforms = platforms.unix;
-+    # Uses BSD-style funopen() to implement glibc-style fmemopen().
-+    # Add more BSDs if you need to.
-+    platforms = platforms.darwin;
-     broken = stdenv.isAarch64;
-   };
- }
+This was ignored before.  Now that it's passed through, it's possible to do
+```nix
+(bundlerEnv {
+  name = "...";
+  gemdir = ./.;
+  document = [ "ri" ];
+}).env
+```
+and get an environment where ri can be used to read gem documentation.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138405
+base-commit: bc9b956714ed6eac5f8888322aac5bc41389defa
