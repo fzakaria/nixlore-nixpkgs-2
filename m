@@ -1,24 +1,29 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: default to supporting pulseaudio
-Date: Sat, 18 Sep 2021 13:40:40 +0000
-Message-ID: <138345.rc711592042@nixpkgs.nixlore.dev>
-In-Reply-To: <138345.rc711565007@nixpkgs.nixlore.dev>
-References: <138345@nixpkgs.nixlore.dev> <138345.rc711565007@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gimp:_2.10.24_=E2=86=92_2.10.28?=
+Date: Sat, 18 Sep 2021 13:41:48 +0000
+Message-ID: <138410.c922278195@nixpkgs.nixlore.dev>
+In-Reply-To: <138410@nixpkgs.nixlore.dev>
+References: <138410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138345#discussion_r711592042
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138410#issuecomment-922278195
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26475,7 +26475,9 @@ with pkgs;
->  
->    vivaldi-widevine = callPackage ../applications/networking/browsers/vivaldi/widevine.nix { };
->  
-> -  libopenmpt = callPackage ../applications/audio/libopenmpt { };
-> +  libopenmpt = callPackage ../applications/audio/libopenmpt {
-> +    usePulseAudio = config.pulseaudio or stdenv.isLinux;
+On macos 10.15:
 
-Most packages I've worked with do these kinds of platform-specific decisions in the package's code instead of the all-packages level. I'd prefer to stick with this & make it `s/false/stdenv.isLinux`.
+```
+  CC       gui.o
+gui.c:285:36: error: use of undeclared identifier 'GDK_OSX_BIG_SUR'; did you mean 'GDK_OSX_TIGER'?
+  if (gdk_quartz_osx_version () >= GDK_OSX_BIG_SUR)
+                                   ^~~~~~~~~~~~~~~
+                                   GDK_OSX_TIGER
+/nix/store/zfafclah6qr545n47kwp5jv44mg2zybv-gtk+-2.24.32-dev/include/gtk-2.0/gdk/gdkquartz.h:46:3: note: 'GDK_OSX_TIGER' declared here
+  GDK_OSX_TIGER = 4,
+  ^
+1 error generated.
+```
+
+down to us using an old macos sdk?
