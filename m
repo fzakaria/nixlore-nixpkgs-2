@@ -1,35 +1,17 @@
-From: "Eric Drechsel" <eric@pdxhub.org>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hostapd: workaround bring up wlan bridge correctly
-Date: Sat, 18 Sep 2021 01:19:44 +0000
-Message-ID: <138348.patch.40764bb26eeb@nixpkgs.nixlore.dev>
-In-Reply-To: <138348@nixpkgs.nixlore.dev>
-References: <138348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc901.haskell-language-server: Fix build
+Date: Sat, 18 Sep 2021 01:20:20 +0000
+Message-ID: <138271.c922154458@nixpkgs.nixlore.dev>
+In-Reply-To: <138271@nixpkgs.nixlore.dev>
+References: <138271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138348/commits/40764bb26eeb89938f3413b4a21f96a2cf5efd87
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138271#issuecomment-922154458
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream: https://github.com/systemd/systemd/issues/936
----
- nixos/modules/services/networking/hostapd.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+I rebased onto 1.4. Now also the ormolu plugin works.
 
-diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-index f719ff59cc7f..2e948d329c00 100644
---- a/nixos/modules/services/networking/hostapd.nix
-+++ b/nixos/modules/services/networking/hostapd.nix
-@@ -212,6 +212,11 @@ in
- 
-         serviceConfig =
-           { ExecStart = "${pkgs.hostapd}/bin/hostapd ${configFile}";
-+            # ensure hostapd isn't marked started until wlan's operational state is "carrier" or higher
-+            ExecStartPost = mkIf config.networking.useNetworkd [
-+              "${pkgs.systemd}/lib/systemd/systemd-networkd-wait-online -i ${cfg.interface} -o carrier"
-+              "networkctl reconfigure ${cfg.interface}" # bring up the bridge
-+            ];
-             Restart = "always";
-           };
-       };
+@ofborg build haskell.packages.ghc901.haskell-language-server
