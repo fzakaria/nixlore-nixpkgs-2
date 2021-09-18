@@ -1,21 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] OpenStack: init several clients
-Date: Sat, 18 Sep 2021 16:45:50 +0000
-Message-ID: <137838.c922338121@nixpkgs.nixlore.dev>
-In-Reply-To: <137838@nixpkgs.nixlore.dev>
-References: <137838@nixpkgs.nixlore.dev>
+Subject: Re: vimPlugins.fzf-vim is broken
+Date: Sat, 18 Sep 2021 18:02:00 +0000
+Message-ID: <137652.c922348219@nixpkgs.nixlore.dev>
+In-Reply-To: <137652@nixpkgs.nixlore.dev>
+References: <137652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137838#issuecomment-922338121
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137652#issuecomment-922348219
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> Is it a bad idea?
-
-> sure, go ahead.
-
-Funny answer.
-
-`passthru.tests` done.
+there was an update of plugins here so it should be fine now https://github.com/NixOS/nixpkgs/pull/138265
