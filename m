@@ -1,23 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ghc: mark broken for musl + integer-simple builds
-Date: Fri, 17 Sep 2021 16:14:53 +0000
-Message-ID: <130441.c921918774@nixpkgs.nixlore.dev>
-In-Reply-To: <130441@nixpkgs.nixlore.dev>
-References: <130441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Pantheon 6.0.2
+Date: Sat, 18 Sep 2021 06:58:21 +0000
+Message-ID: <130380.c922228826@nixpkgs.nixlore.dev>
+In-Reply-To: <130380@nixpkgs.nixlore.dev>
+References: <130380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130441#issuecomment-921918774
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130380#issuecomment-922228826
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just came across this while trying to upgrade nixpkgs in one of my projects. There `nixpkgs.pkgsMusl.haskell.packages.integer-simple.ghc8104` used to work in the past just fine, and we used it Was that just by accident?
+I hope the locking issue has been resolved in https://github.com/elementary/gala/issues/1214#issuecomment-922173066 (please say so if not). If there are no other merge blockers, can I merge this once rebuild on my system finishes and the system works?
 
-<https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-881323743>
-
-> I’ll try to build it with `pkgsStatic`. I admit that I didn’t understand the difference so far.
-
-`pkgsMusl` uses native compilation with musl and links dynamically. `pkgsStatic` builds a cross toolchain and that has the same host architecture (and kernel) as the build platform, but uses static linking and musl (build will be dynamically linked and using glibc usually).
-
-For haskellPackages this is means the difference between haskell deps statically linked, but system libraries (gmp, ...) linked dynamically to proper static binaries (with some limitations of course).
+@davidak
