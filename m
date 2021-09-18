@@ -1,15 +1,32 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-utils: fix vim-plug plugins
-Date: Sat, 18 Sep 2021 09:32:52 +0000
-Message-ID: <138349.c922248569@nixpkgs.nixlore.dev>
-In-Reply-To: <138349@nixpkgs.nixlore.dev>
-References: <138349@nixpkgs.nixlore.dev>
+Subject: python39Packages.sqlalchemy-continuum fails build/tests: = 1 failed, 9 passed, ...
+Date: Sat, 18 Sep 2021 09:36:47 +0000
+Message-ID: <138390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138349#issuecomment-922248569
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138390
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-very cool you could find the issue, I had dismissed this since the neovim.test.run_nvim_with_plug seemed to work. I think one better approach would be to remove `path ? ".",` from the buildVimPlugin function (it's easy enough to run as a postprocess) but I can do this later: best to fix the issue ASAP
+`python39Packages.sqlalchemy-continuum` fails to build as: https://hydra.nixos.org/build/153101820
+
+```
+= 1 failed, 9 passed, 91 skipped, 3702 warnings, 651 errors in 145.33s (0:02:25) =
+```
+
+All sorts of attribute access errors.
+
+### Notify maintainers
+
+Looks like there is no maintainer.  `python39Packages.ihatemoney` seems to be the only user. Adding @symphorien 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: python39Packages.sqlalchemy-continuum
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138390
