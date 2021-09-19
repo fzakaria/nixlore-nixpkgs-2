@@ -1,20 +1,27 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.py-air-control-exporter: 0.3.0 -> 0.3.1
-Date: Sun, 19 Sep 2021 09:48:38 +0000
-Message-ID: <138513.c922445602@nixpkgs.nixlore.dev>
-In-Reply-To: <138513@nixpkgs.nixlore.dev>
-References: <138513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fabla: init at 1.3.2
+Date: Sun, 19 Sep 2021 09:54:36 +0000
+Message-ID: <138505.rc711717609@nixpkgs.nixlore.dev>
+In-Reply-To: <138505.patch.0d9d5d50dd82@nixpkgs.nixlore.dev>
+References: <138505@nixpkgs.nixlore.dev> <138505.patch.0d9d5d50dd82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138513#issuecomment-922445602
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138505#discussion_r711717609
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/fabla/default.nix b/pkgs/applications/audio/fabla/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "fabla";
+> +  version = "1.3.2";
+> +
+> +  src = fetchTarball {
+> +    url = "https://github.com/openAVproductions/openAV-Fabla/tarball/master";
+> +    sha256 = "1f6sh7y855xvhcnc9r73pdxnldwcs6f9ssvbypkwi5alkfa9zf14";
+> +  };
 
-  2 packages built:
-
-- python38Packages.py-air-control-exporter
-- python39Packages.py-air-control-exporter
+Please use `fetchFromGitHub` and track a specific tag.
