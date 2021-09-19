@@ -1,41 +1,42 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] qshowdiff: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 21:01:46 +0000
-Message-ID: <138573.patch.4b951f0a6fbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] odpdown: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 21:01:47 +0000
+Message-ID: <138573.patch.4ff280efd727@nixpkgs.nixlore.dev>
 In-Reply-To: <138573@nixpkgs.nixlore.dev>
 References: <138573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138573/commits/4b951f0a6fbd656a546f69e2ced3a58eeade8868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138573/commits/4ff280efd727d34de76607740655b55f00cb24a0
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/qshowdiff/default.nix | 10 ++++++----
+ pkgs/tools/typesetting/odpdown/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/text/qshowdiff/default.nix b/pkgs/tools/text/qshowdiff/default.nix
-index 251427f03c5b..8396e39e6d1c 100644
---- a/pkgs/tools/text/qshowdiff/default.nix
-+++ b/pkgs/tools/text/qshowdiff/default.nix
-@@ -1,12 +1,14 @@
--{lib, stdenv, fetchurl, qt4, perl, pkg-config }:
-+{ lib, stdenv, fetchFromGitHub, qt4, perl, pkg-config }:
+diff --git a/pkgs/tools/typesetting/odpdown/default.nix b/pkgs/tools/typesetting/odpdown/default.nix
+index 7b20d230b9f7..85dcece956fb 100644
+--- a/pkgs/tools/typesetting/odpdown/default.nix
++++ b/pkgs/tools/typesetting/odpdown/default.nix
+@@ -1,13 +1,15 @@
+-{ lib, fetchurl, pythonPackages, libreoffice }:
++{ lib, fetchFromGitHub, pythonPackages, libreoffice }:
  
- stdenv.mkDerivation rec {
-   pname = "qshowdiff";
-   version = "1.2";
+ pythonPackages.buildPythonApplication rec {
+ 
+   pname = "odpdown";
+   version = "0.4.1";
  
 -  src = fetchurl {
--    url = "https://github.com/danfis/qshowdiff/archive/v${version}.tar.gz";
--    sha256 = "027959xbzvi5c2w9y1x122sr5i26k9mvp43banz2wln6gd860n1a";
+-    url = "https://github.com/thorstenb/odpdown/archive/v${version}.tar.gz";
+-    sha256 = "005eecc73c65b9d4c09532547940718a7b308cd565f62a213dfa040827d4d565";
 +  src = fetchFromGitHub {
-+    owner = "danfis";
-+    repo = "qshowdiff";
++    owner = "thorstenb";
++    repo = "odpdown";
 +    rev = "v${version}";
-+    sha256 = "g3AWQ6/LSF59ztzdgNuLi+8d6fFTPiC9z0yXMdPdB5U=";
++    sha256 = "r2qbgD9PAalbypt+vjp2YcYggUGPQMEG2FDxMtohqG4=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+   propagatedBuildInputs = with pythonPackages; [ libreoffice lpod lxml mistune pillow pygments ];
