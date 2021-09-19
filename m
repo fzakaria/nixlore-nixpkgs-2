@@ -1,36 +1,35 @@
-From: "charlieshanley" <charlieshanley@users.noreply.github.com>
+From: "Charlie Hanley" <charles.scott.hanley+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python3-eventlib: init at 0.3.0
-Date: Sun, 19 Sep 2021 23:38:17 +0000
-Message-ID: <138591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add chanley
+Date: Sun, 19 Sep 2021 23:38:18 +0000
+Message-ID: <138591.patch.8f97f906035c@nixpkgs.nixlore.dev>
+In-Reply-To: <138591@nixpkgs.nixlore.dev>
+References: <138591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138591/commits/8f97f906035c16055bd71d9c586f481fdfddf800
 X-GitHub-Login: charlieshanley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Split from #136924. This adds a dependency of blink-qt and sipclients3, which I intend to add.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138591
-base-commit: 1bb9a3e44a4ec6e874b46609a7885e32f211e71f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bdce9f9c93ed..5d0b50375906 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1853,6 +1853,12 @@
+     githubId = 1762540;
+     name = "Changlin Li";
+   };
++  chanley = {
++    email = "charlieshanley@gmail.com";
++    github = "charlieshanley";
++    githubId = 8228888;
++    name = "Charlie Hanley";
++  };
+   CharlesHD = {
+     email = "charleshdespointes@gmail.com";
+     github = "CharlesHD";
