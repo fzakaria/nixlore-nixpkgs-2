@@ -1,15 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.cirq-core: 0.11.0 -> 0.12.0
-Date: Sun, 19 Sep 2021 21:03:54 +0000
-Message-ID: <138502.c922536779@nixpkgs.nixlore.dev>
-In-Reply-To: <138502@nixpkgs.nixlore.dev>
-References: <138502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-09-17 -> 2021-09-18
+Date: Sun, 19 Sep 2021 21:03:57 +0000
+Message-ID: <138530.merged.1632085437@nixpkgs.nixlore.dev>
+In-Reply-To: <138530@nixpkgs.nixlore.dev>
+References: <138530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138502#issuecomment-922536779
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138530
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for doing this, I know it's a lot of work. FWIW, these packages also exist in [my NUR](https://github.com/drewrisinger/nur-packages) if you need to reference them/check for disabled tests, I usually update that quickly b/c there's less review, haven't had time to backport these to mainstream nixpkgs. I'll try to get to reviewing this a little later.
+Merged into master as e75d2427be8803f856d678e2027ba5cbdcd45ce4.
