@@ -1,41 +1,61 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] apacheHttpdPackages.mod_wsgi: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 13:28:34 +0000
-Message-ID: <138526.patch.677643972fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] slimserver: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 13:28:35 +0000
+Message-ID: <138526.patch.5d982374d011@nixpkgs.nixlore.dev>
 In-Reply-To: <138526@nixpkgs.nixlore.dev>
 References: <138526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526/commits/677643972fb428e709832d9be4afba364e367854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526/commits/5d982374d011dfa95d940d96e79a16022d032ec2
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/apache-modules/mod_wsgi/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/servers/slimserver/default.nix | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/http/apache-modules/mod_wsgi/default.nix b/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
-index 6a029ce1dccd..945f34ac9161 100644
---- a/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
-@@ -1,12 +1,14 @@
--{ lib, stdenv, fetchurl, apacheHttpd, python, ncurses }:
-+{ lib, stdenv, fetchFromGitHub, apacheHttpd, python, ncurses }:
+diff --git a/pkgs/servers/slimserver/default.nix b/pkgs/servers/slimserver/default.nix
+index 3e28f5010499..7296635c7ddc 100644
+--- a/pkgs/servers/slimserver/default.nix
++++ b/pkgs/servers/slimserver/default.nix
+@@ -1,13 +1,24 @@
+-{ lib, fetchurl, makeWrapper
+-, perlPackages, flac, faad2, sox, lame, monkeysAudio, wavpack }:
++{ lib
++, fetchFromGitHub
++, makeWrapper
++, perlPackages
++, flac
++, faad2
++, sox
++, lame
++, monkeysAudio
++, wavpack
++}:
  
- stdenv.mkDerivation rec {
-   pname = "mod_wsgi";
-   version = "4.9.0";
+ perlPackages.buildPerlPackage rec {
+   pname = "slimserver";
+   version = "7.9.2";
  
 -  src = fetchurl {
--    url = "https://github.com/GrahamDumpleton/mod_wsgi/archive/${version}.tar.gz";
--    sha256 = "sha256-Cm84CvhUuFoxUeVKPDO1IMSm4hqZvK165d37/jGnS1A=";
+-    url = "https://github.com/Logitech/slimserver/archive/${version}.tar.gz";
+-    sha256 = "1rn9y7xvg5aqmgcbfpi7lcqy8d7hgwqx8b2llzpzrv7854zm1wcw";
 +  src = fetchFromGitHub {
-+    owner = "GrahamDumpleton";
-+    repo = "mod_wsgi";
++    owner = "Logitech";
++    repo = "slimserver";
 +    rev = version;
-+    hash = "sha256-gaWA6m4ENYtm88hCaoqrcIooA0TBI7Kj6fU6pPShoo4=";
++    hash = "sha256-P4CSu/ff6i48uWV5gXsJgayZ1S1s0RAqa5O5y3Y0g9Y=";
    };
  
-   buildInputs = [ apacheHttpd python ncurses ];
+   buildInputs = [
+@@ -73,7 +84,7 @@ perlPackages.buildPerlPackage rec {
+     # relax audio scan version constraints
+     substituteInPlace lib/Audio/Scan.pm --replace "0.93" "1.01"
+     substituteInPlace modules.conf --replace "Audio::Scan 0.93 0.95" "Audio::Scan 0.93"
+-    '';
++  '';
+ 
+   preConfigurePhase = "";
+ 
