@@ -1,101 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] python3Packages.rpcq: init at 3.9.2
-Date: Sun, 19 Sep 2021 08:08:22 +0000
-Message-ID: <138502.patch.44cfa2dc00b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] python3Pakcages.rfc3339: init at 6.2
+Date: Sun, 19 Sep 2021 08:08:23 +0000
+Message-ID: <138502.patch.7cbcb6216b4d@nixpkgs.nixlore.dev>
 In-Reply-To: <138502@nixpkgs.nixlore.dev>
 References: <138502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138502/commits/44cfa2dc00b1e8a8b461b086a2277ebf28d097e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138502/commits/7cbcb6216b4ddb7cc3012bc5ae75f381ce97f6af
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rpcq/default.nix           | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/rpcq/default.nix
+ .../python-modules/rfc3339/default.nix        | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rfc3339/default.nix
 
-diff --git a/pkgs/development/python-modules/rpcq/default.nix b/pkgs/development/python-modules/rpcq/default.nix
+diff --git a/pkgs/development/python-modules/rfc3339/default.nix b/pkgs/development/python-modules/rfc3339/default.nix
 new file mode 100644
-index 000000000000..671038c8b468
+index 000000000000..4b1355e511a8
 --- /dev/null
-+++ b/pkgs/development/python-modules/rpcq/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/rfc3339/default.nix
+@@ -0,0 +1,26 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, msgpack
-+, numpy
-+, pytest-asyncio
-+, pytestCheckHook
-+, python-rapidjson
-+, pythonOlder
-+, pyzmq
-+, ruamel-yaml
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rpcq";
-+  version = "3.9.2";
++  pname = "rfc3339";
++  version = "6.2";
 +
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "rigetti";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1vvf6y7459f8aamhkcxx36ajiai143s2vwg751x0dl0lx7hp3yn5";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1l6l1bh91i2r4dwcm86hlkx8cbh1xwgsk8hb4jvr5y5fxxg3ng6m";
 +  };
 +
-+  propagatedBuildInputs = [
-+    msgpack
-+    python-rapidjson
-+    pyzmq
-+    ruamel-yaml
-+  ];
++  # Project has no tests
++  doCheck = false;
 +
-+  checkInputs = [
-+    numpy
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "msgpack>=0.6,<1.0" "msgpack"
-+  '';
-+
-+  pythonImportsCheck = [ "rpcq" ];
++  pythonImportsCheck = [ "rfc3339" ];
 +
 +  meta = with lib; {
-+    description = "The RPC framework and message specification for rigetti Quantum Cloud services";
-+    homepage = "https://github.com/rigetti/rpcq";
-+    license = licenses.asl20;
++    description = "Format dates according to the RFC 3339";
++    homepage = "https://hg.sr.ht/~henryprecheur/rfc3339";
++    license = licenses.isc;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 70a534aae074..c009d0a95000 100644
+index c009d0a95000..4b9ea9254386 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1465,6 +1465,8 @@ in {
+@@ -6655,6 +6655,8 @@ in {
  
-   cirq-google = callPackage ../development/python-modules/cirq-google { };
+   pyquery = callPackage ../development/python-modules/pyquery { };
  
-+  cirq-rigetti = callPackage ../development/python-modules/cirq-rigetti { };
++  pyquil = callPackage ../development/python-modules/pyquil { };
 +
-   cirq-pasqal = callPackage ../development/python-modules/cirq-pasqal { };
+   pyrabbit2 = callPackage ../development/python-modules/pyrabbit2 { };
  
-   cirq-web = callPackage ../development/python-modules/cirq-web { };
-@@ -7918,6 +7920,8 @@ in {
+   pyrad = callPackage ../development/python-modules/pyrad { };
+@@ -7834,6 +7836,8 @@ in {
  
-   routes = callPackage ../development/python-modules/routes { };
+   retworkx = callPackage ../development/python-modules/retworkx { };
  
-+  rpcq = callPackage ../development/python-modules/rpcq { };
++  rfc3339 = callPackage ../development/python-modules/rfc3339 { };
 +
-   rpdb = callPackage ../development/python-modules/rpdb { };
+   rfc3339-validator = callPackage ../development/python-modules/rfc3339-validator { };
  
-   rply = callPackage ../development/python-modules/rply { };
+   rfc3986 = callPackage ../development/python-modules/rfc3986 { };
