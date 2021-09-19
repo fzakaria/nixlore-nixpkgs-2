@@ -1,25 +1,38 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.63.01_(backpo?= =?utf-8?q?rt_to_release-21.05)?=
-Date: Sun, 19 Sep 2021 22:17:04 +0000
-Message-ID: <138586@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.63.01?=
+Date: Sun, 19 Sep 2021 22:17:05 +0000
+Message-ID: <138586.patch.c7951ddf2190@nixpkgs.nixlore.dev>
+In-Reply-To: <138586@nixpkgs.nixlore.dev>
+References: <138586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138586/commits/c7951ddf21909c5e69e2cd301cb258465d07e753
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This cherry-picks the commit
-
-    nvidia_x11: 470.57.02 → 470.63.01
-
-to allow builds with `linuxPackages_latest`. Fixes #137507.
-
-Should be tested somewhat before merge, hence draft.
-
+(cherry picked from commit ff0dfaaee0975cc0deb118f51120e281eccc6497)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138586
-base-commit: 038f11b863040bb18ac5d2b29f1f451816de5591
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 059fef24d83d..c818063e0d3d 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -19,10 +19,10 @@ rec {
+   # Policy: use the highest stable version as the default (on our master).
+   stable = if stdenv.hostPlatform.system == "x86_64-linux"
+     then generic {
+-      version = "470.57.02";
+-      sha256_64bit = "sha256-VdeuEEgn+qeel1Mh/itg+d1C+/9lZCBTRDwOVv20xH0=";
+-      settingsSha256 = "sha256-DJg5QbyuKJmPpLQVYgTLvucI1e9YgQOO16690VXIWvk=";
+-      persistencedSha256 = "sha256-Cqv6oUFnsSi3S1sjplJKeq9bI2pqgBXPPb11HOJSlDo=";
++      version = "470.63.01";
++      sha256_64bit = "sha256:057dsc0j3136r5gc08id3rwz9c0x7i01xkcwfk77vqic9b6486kg";
++      settingsSha256 = "sha256:0lizp4hn49yvca2yd76yh3awld98pkaa35a067lpcld35vb5brgv";
++      persistencedSha256 = "sha256:1f3gdpa23ipjy2xwf7qnxmw7w8xxhqy25rmcz34xkngjf4fn4pbs";
+     }
+     else legacy_390;
+ 
