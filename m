@@ -1,19 +1,25 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.toybox: fix build
-Date: Sun, 19 Sep 2021 17:49:42 +0000
-Message-ID: <138529.r758172143@nixpkgs.nixlore.dev>
-In-Reply-To: <138529@nixpkgs.nixlore.dev>
-References: <138529@nixpkgs.nixlore.dev>
+Subject: Re: kdenlive cannot import videos anymore (missing libavformat)
+Date: Sun, 19 Sep 2021 17:54:53 +0000
+Message-ID: <138283.c922511973@nixpkgs.nixlore.dev>
+In-Reply-To: <138283@nixpkgs.nixlore.dev>
+References: <138283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138529#pullrequestreview-758172143
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138283#issuecomment-922511973
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Maybe it's because MLT is built with `ffmpeg` and `kdenlive` is built with `ffmpeg-full`?
 
-Tested on NixOS x86_64
+Yes, this seems to be the case. At least it's related to this. A workaround is this derivation:
 
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+```nix
+(kdenlive.override {
+        mlt = mlt.override {
+          ffmpeg = ffmpeg-full;
+        };
+      })
+```
