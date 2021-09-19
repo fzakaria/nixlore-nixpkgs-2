@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ghcjs: init at 8.10.7
-Date: Sun, 19 Sep 2021 14:48:51 +0000
-Message-ID: <137066.c922485740@nixpkgs.nixlore.dev>
-In-Reply-To: <137066@nixpkgs.nixlore.dev>
-References: <137066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.tezos-lmdb: remove at 7.4
+Date: Sun, 19 Sep 2021 18:49:26 +0000
+Message-ID: <137217.r758176403@nixpkgs.nixlore.dev>
+In-Reply-To: <137217@nixpkgs.nixlore.dev>
+References: <137217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137066#issuecomment-922485740
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137217#pullrequestreview-758176403
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building the libraries separately is always something I'm keen to do in general. I'll try to see if we can investigate.
+Changes requested.
+
+Sadly I will still need this for LIGO even after the latest upgrades. We could remove it now but I'll have to re-add it soon.
+
+I'm OK with removing it now since I'm still having other problems with the current version.
