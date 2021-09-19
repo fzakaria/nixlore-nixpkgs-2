@@ -1,25 +1,20 @@
-From: "Hal223" <Hal223@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.5.4 -> 0.5.11
-Date: Sun, 13 Dec 2026 18:09:37 +0000
-Message-ID: <601763.rc4905467731@nixpkgs.nixlore.dev>
-In-Reply-To: <601763.rc4903486992@nixpkgs.nixlore.dev>
-References: <601763@nixpkgs.nixlore.dev> <601763.rc4903486992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] haproxy: 2.3.13 -> 2.3.14
+Date: Sun, 19 Sep 2021 18:06:13 +0000
+Message-ID: <138556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601763#discussion_r4905467731
-X-GitHub-Login: Hal223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138556
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-> @@ -57,14 +59,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    # Tests create a local http server to check update functionality
->    __darwinAllowLocalNetworking = true;
->  
-> -  # Due to issues with incorrect import paths with the actual app, I have disabled the checks below. Need to report upstream.
-> +  preCheck = ''
-> +    export HOME=$(mktemp -d)
-> +    export TMPDIR=$(mktemp -d)
+Bot-based backport to `release-21.05`, triggered by a label in #138518.
 
-The `writableTmpDirAsHomeHook` alone is not enough, puts HOME in /build; kept the TMPDIR precheck so HOME is not inside it, that way `durable_staging_is_not_under_the_temp_directory` passes
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138556
+base-commit: d7789bdd9f2cc4d8b26ae4f47902fae5a650cac1
