@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint.python.pkgs.ender3v2tempfix: init at unstable-2021-04-27
-Date: Sun, 19 Sep 2021 11:43:26 +0000
-Message-ID: <136349.merged.1632051806@nixpkgs.nixlore.dev>
-In-Reply-To: <136349@nixpkgs.nixlore.dev>
-References: <136349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/owncast: init at 0.0.8
+Date: Sun, 19 Sep 2021 11:45:43 +0000
+Message-ID: <136233.c922460430@nixpkgs.nixlore.dev>
+In-Reply-To: <136233@nixpkgs.nixlore.dev>
+References: <136233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136349
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136233#issuecomment-922460430
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4313ba13b23b814f15fdbec63a1d5fcd0bf74ef.
+Works on my nixos machine. IMHO an nginx module would be nice, especially as websockets are required for chat to work.
+LGTM
