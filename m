@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poco: propagate dependencies imported by CMake scripts
-Date: Fri, 17 Sep 2021 23:00:47 +0000
-Message-ID: <98186.merged.1631919647@nixpkgs.nixlore.dev>
-In-Reply-To: <98186@nixpkgs.nixlore.dev>
-References: <98186@nixpkgs.nixlore.dev>
+Subject: Re: KiCad: Create App Bundle with CMake fails on macOS CoreFoundation RPATH @rpath
+Date: Sun, 19 Sep 2021 01:24:18 +0000
+Message-ID: <98203.c922398236@nixpkgs.nixlore.dev>
+In-Reply-To: <98203@nixpkgs.nixlore.dev>
+References: <98203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98186
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98203#issuecomment-922398236
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f205e5ebc2606702d1bb1faa3914e44eff31e19.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
