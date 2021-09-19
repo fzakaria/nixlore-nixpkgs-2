@@ -1,17 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pkgs/tools/misc: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 17:16:51 +0000
-Message-ID: <138550.c922507088@nixpkgs.nixlore.dev>
-In-Reply-To: <138550@nixpkgs.nixlore.dev>
-References: <138550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/misc: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 17:18:38 +0000
+Message-ID: <138536.rc711775538@nixpkgs.nixlore.dev>
+In-Reply-To: <138536.rc711775116@nixpkgs.nixlore.dev>
+References: <138536@nixpkgs.nixlore.dev> <138536.rc711775116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138550#issuecomment-922507088
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138536#discussion_r711775538
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hint: You can use `repo = pname;` in most cases where these values are equal. (for `tio` you can even use `owner = pname;` too)
+> diff --git a/pkgs/misc/drivers/xboxdrv/default.nix b/pkgs/misc/drivers/xboxdrv/default.nix
+> @@ -1,15 +1,27 @@
+> [...]
+>    inherit version;
+>  
+> -  src = fetchurl {
+> -    url = "https://github.com/xboxdrv/xboxdrv/archive/v${version}.tar.gz";
+> -    sha256 = "0jx2wqmc7602dxyj19n3h8x0cpy929h7c0h39vcc5rf0q74fh3id";
+> +  src = fetchFromGitHub {
+> +    owner = "xboxdrv";
+> +    repo = "xboxdrv";
 
-Why?  It adds a layer of indirection without any maintainability gain, since those values being the same is coincidental at best.
+i am not going to add this suggestion.
+variables should only used if the values change often/are unpredictable.
+if they are static leave them static. otherwise debugging is more cumbersome.
