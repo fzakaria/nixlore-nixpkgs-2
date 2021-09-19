@@ -1,15 +1,32 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoronix-test-suite: run missing hooks: preInstall, postInstall
+Subject: [PATCH 08/12] mapnik: mark as broken
 Date: Sun, 19 Sep 2021 01:00:35 +0000
-Message-ID: <138444.merged.1632013235@nixpkgs.nixlore.dev>
-In-Reply-To: <138444@nixpkgs.nixlore.dev>
-References: <138444@nixpkgs.nixlore.dev>
+Message-ID: <138479.patch.c826ba3f6ba8@nixpkgs.nixlore.dev>
+In-Reply-To: <138479@nixpkgs.nixlore.dev>
+References: <138479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138444
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479/commits/c826ba3f6ba8c8be7a2a983d42a79f4115afeb63
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3841fc3c88a45866ec172f2c3bd2eec34e7f88b0.
+It is incompatible with PROJ 8.
+We cannot use proj7 because gdal has to use the same version.
+---
+ pkgs/development/libraries/mapnik/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/mapnik/default.nix b/pkgs/development/libraries/mapnik/default.nix
+index c2556a428a15..6fff0c1e1bbc 100644
+--- a/pkgs/development/libraries/mapnik/default.nix
++++ b/pkgs/development/libraries/mapnik/default.nix
+@@ -96,5 +96,7 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ hrdinka ];
+     license = licenses.lgpl21;
+     platforms = platforms.all;
++    # https://github.com/mapnik/mapnik/issues/4232
++    broken = lib.versionAtLeast proj.version "8.0.0";
+   };
+ }
