@@ -1,29 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs/servers: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 20:16:49 +0000
-Message-ID: <138526.c922530262@nixpkgs.nixlore.dev>
-In-Reply-To: <138526@nixpkgs.nixlore.dev>
-References: <138526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenmpt: default to supporting pulseaudio
+Date: Sun, 19 Sep 2021 20:24:21 +0000
+Message-ID: <138345.c922531299@nixpkgs.nixlore.dev>
+In-Reply-To: <138345@nixpkgs.nixlore.dev>
+References: <138345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526#issuecomment-922530262
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138345#issuecomment-922531299
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On nixos x86_64
+Basically, this PR is only changing whether this particular lib has PulseAudio support built in natively. Without this PR, this particular lib is, by default, not built with native Pulse support. However, if it uses ALSA, things will still work (*) for Pulse users due to how ALSA/pulse are configured in NixOS.
 
-```
-builder for '/nix/store/j7ixx9ll3r59cxs0v7mbhqjhv6xc3bl2-mod_fastcgi-2.4.7.1.drv' failed with exit code 1; last 10 log lines:
-  unpacking source archive /nix/store/p4ag3062fia843q6sla2rmbpy0n2nbzl-source
-  source root is source
-  patching sources
-  applying patch /nix/store/pw15rd1k2jjh08sy4945xvh3mzwniljd-compile-against-apache24.diff
-  patching file fcgi.h
-  Hunk #2 FAILED at 61.
-  Hunk #3 FAILED at 369.
-  2 out of 3 hunks FAILED -- saving rejects to file fcgi.h.rej
-  patching file mod_fastcgi.c
-  Hunk #2 succeeded at 3017 (offset -1 lines).
-```
+If you use PipeWire, presumably you want native PipeWire support, and short of that, native Pulse support.
+
+After this is merged, I'll probably open issues for looking at removing the config option entirely and defaulting to building with pulse everywhere. If per-packages want to make it configurable, thats one thing, but a global package overide that (somewhat needlessly) splits nixpkgs in two... Seems bad.
+
+(*): This is what I was told, and must somewhat be true given how many things seem to be built in nixpkgs without pulse by default.
