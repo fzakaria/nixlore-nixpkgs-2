@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "x3rAx" <x3rAx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 92.0.4515.159 -> 93.0.4577.82
-Date: Sun, 19 Sep 2021 20:31:42 +0000
-Message-ID: <138520.c922532906@nixpkgs.nixlore.dev>
-In-Reply-To: <138520@nixpkgs.nixlore.dev>
-References: <138520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ksnip: init at 1.9.1
+Date: Sun, 19 Sep 2021 20:41:37 +0000
+Message-ID: <138064.rc711800199@nixpkgs.nixlore.dev>
+In-Reply-To: <138064.rc711709886@nixpkgs.nixlore.dev>
+References: <138064@nixpkgs.nixlore.dev> <138064.rc711709886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138520#issuecomment-922532906
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138064#discussion_r711800199
+X-GitHub-Login: x3rAx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually backported in #138567.
+> diff --git a/pkgs/tools/misc/ksnip/default.nix b/pkgs/tools/misc/ksnip/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +      - Tabs for screenshots and images.
+> +      - Open existing images via dialog, drag-and-drop or paste from clipboard.
+> +      - Run as single instance application (secondary instances send cli parameter to primary instance).
+> +      - Pin screenshots in frameless windows that stay atop other windows.
+> +      - User-defined actions for taking screenshot and post-processing.
+> +      - Many configuration options.
+> +    '';
+> +    license = licenses.gpl2;
+
+Interesting, I didn't know about that. Thanks for pointing this out :)
