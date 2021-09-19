@@ -1,31 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/servers/maddy/default.nix
-Date: Sun, 19 Sep 2021 08:41:06 +0000
-Message-ID: <138508.patch.a6aed3b61fa3@nixpkgs.nixlore.dev>
-In-Reply-To: <138508@nixpkgs.nixlore.dev>
-References: <138508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] atftp: 0.7.4 -> 0.7.5, enable tests
+Date: Sun, 19 Sep 2021 08:51:30 +0000
+Message-ID: <138456.merged.1632041490@nixpkgs.nixlore.dev>
+In-Reply-To: <138456@nixpkgs.nixlore.dev>
+References: <138456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138508/commits/a6aed3b61fa3769e76b0d61c2d850dec1fed0b00
-X-GitHub-Login: lxea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138456
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/maddy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/maddy/default.nix b/pkgs/servers/maddy/default.nix
-index bb184f988c8a..658d5e34fb33 100644
---- a/pkgs/servers/maddy/default.nix
-+++ b/pkgs/servers/maddy/default.nix
-@@ -31,7 +31,7 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     description = "Composable all-in-one mail server";
--    homepage = "https://foxcpp.dev/maddy";
-+    homepage = "https://maddy.email";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [];
-   };
+Merged into release-21.05 as 317f0270aaee0c8a0c180287d8cd44e9f070f997.
