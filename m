@@ -1,22 +1,16 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between lua and luajit while using `makeNeovimConfig`
-Date: Sun, 19 Sep 2021 00:22:01 +0000
-Message-ID: <138477.c922393284@nixpkgs.nixlore.dev>
-In-Reply-To: <138477@nixpkgs.nixlore.dev>
-References: <138477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] sourceHighlight: fix build on darwin
+Date: Sun, 19 Sep 2021 00:26:14 +0000
+Message-ID: <138451.c922393618@nixpkgs.nixlore.dev>
+In-Reply-To: <138451@nixpkgs.nixlore.dev>
+References: <138451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138477#issuecomment-922393284
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138451#issuecomment-922393618
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think extraLuaPackages is supposed to extract the packages from its first argument. Try this:
-```
-  environment.systemPackages = with pkgs; [
-    (wrapNeovimUnstable neovim-unwrapped (neovimUtils.makeNeovimConfig {
-      extraLuaPackages = ps: [ ps.alt-getopt ];
-    }))
-  ];
-```
+Here are the logs for reference, thank you for this!
+https://hydra.nixos.org/build/153617605/nixlog/1
