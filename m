@@ -1,15 +1,327 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dhallPackages.dhall-packages fails to build:
-Date: Sun, 19 Sep 2021 03:03:00 +0000
-Message-ID: <138374.c922407525@nixpkgs.nixlore.dev>
-In-Reply-To: <138374@nixpkgs.nixlore.dev>
-References: <138374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pomerium: 0.14.7 -> 0.15.7
+Date: Sun, 19 Sep 2021 03:03:50 +0000
+Message-ID: <138359.c922407587@nixpkgs.nixlore.dev>
+In-Reply-To: <138359@nixpkgs.nixlore.dev>
+References: <138359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138374#issuecomment-922407525
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138359#issuecomment-922407587
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix is up here: https://github.com/NixOS/nixpkgs/pull/138487
+Result of `nixpkgs-review pr 138359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  114 packages marked as broken and skipped:
+
+- falkon
+- kexi
+- libsForQt512.akonadi-calendar
+- libsForQt512.akonadi-calendar-tools
+- libsForQt512.akonadi-contacts
+- libsForQt512.akonadi-import-wizard
+- libsForQt512.akonadiconsole
+- libsForQt512.akregator
+- libsForQt512.calendarsupport
+- libsForQt512.eventviews
+- libsForQt512.incidenceeditor
+- libsForQt512.kaccounts-providers
+- libsForQt512.kaddressbook
+- libsForQt512.kalarm
+- libsForQt512.kde-cli-tools
+- libsForQt512.kdepim-addons
+- libsForQt512.kdepim-runtime
+- libsForQt512.kdeplasma-addons
+- libsForQt512.kgpg
+- libsForQt512.khotkeys
+- libsForQt512.kinfocenter
+- libsForQt512.kio-gdrive
+- libsForQt512.kmail
+- libsForQt512.kmail-account-wizard
+- libsForQt512.kmailtransport
+- libsForQt512.kmenuedit
+- libsForQt512.knotes
+- libsForQt512.konqueror
+- libsForQt512.kontact
+- libsForQt512.korganizer
+- libsForQt512.kreport
+- libsForQt512.krohnkite
+- libsForQt512.ksystemstats
+- libsForQt512.kwin-dynamic-workspaces
+- libsForQt512.kwin-tiling
+- libsForQt512.libgravatar
+- libsForQt512.libkdepim
+- libsForQt512.libkgapi
+- libsForQt512.libksieve
+- libsForQt512.libksysguard
+- libsForQt512.mailcommon
+- libsForQt512.mailimporter
+- libsForQt512.marble
+- libsForQt512.mbox-importer
+- libsForQt512.messagelib
+- libsForQt512.parachute
+- libsForQt512.pim-data-exporter
+- libsForQt512.pim-sieve-editor
+- libsForQt512.pimcommon
+- libsForQt512.plasma-browser-integration
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-disks
+- libsForQt512.plasma-systemmonitor
+- libsForQt512.plasma-vault
+- libsForQt512.plasma-workspace
+- libsForQt512.powerdevil
+- libsForQt512.systemsettings
+- libsForQt514.akonadi-calendar
+- libsForQt514.akonadi-calendar-tools
+- libsForQt514.akonadi-contacts
+- libsForQt514.akonadi-import-wizard
+- libsForQt514.akonadiconsole
+- libsForQt514.akregator
+- libsForQt514.calendarsupport
+- libsForQt514.eventviews
+- libsForQt514.incidenceeditor
+- libsForQt514.kaccounts-providers
+- libsForQt514.kaddressbook
+- libsForQt514.kalarm
+- libsForQt514.kde-cli-tools
+- libsForQt514.kdepim-addons
+- libsForQt514.kdepim-runtime
+- libsForQt514.kdeplasma-addons
+- libsForQt514.kgpg
+- libsForQt514.khotkeys
+- libsForQt514.kinfocenter
+- libsForQt514.kio-gdrive
+- libsForQt514.kmail
+- libsForQt514.kmail-account-wizard
+- libsForQt514.kmailtransport
+- libsForQt514.kmenuedit
+- libsForQt514.knotes
+- libsForQt514.konqueror
+- libsForQt514.kontact
+- libsForQt514.korganizer
+- libsForQt514.kreport
+- libsForQt514.krohnkite
+- libsForQt514.ksystemstats
+- libsForQt514.kwin-dynamic-workspaces
+- libsForQt514.kwin-tiling
+- libsForQt514.libgravatar
+- libsForQt514.libkdepim
+- libsForQt514.libkgapi
+- libsForQt514.libksieve
+- libsForQt514.libksysguard
+- libsForQt514.mailcommon
+- libsForQt514.mailimporter
+- libsForQt514.marble
+- libsForQt514.mbox-importer
+- libsForQt514.messagelib
+- libsForQt514.parachute
+- libsForQt514.pim-data-exporter
+- libsForQt514.pim-sieve-editor
+- libsForQt514.pimcommon
+- libsForQt514.plasma-browser-integration
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-disks
+- libsForQt514.plasma-systemmonitor
+- libsForQt514.plasma-vault
+- libsForQt514.plasma-workspace
+- libsForQt514.powerdevil
+- libsForQt514.systemsettings
+- multibootusb
+- toggldesktop
+
+  45 packages failed to build:
+
+- calligra
+- cq-editor
+- csound-qt
+- discourse
+- discourseAllPlugins
+- gitlab
+- gitlab-ee
+- golden-cheetah
+- gollum
+- libsForQt5.plasma-vault (libsForQt515.plasma-vault ,plasma5Packages.plasma-vault)
+- qt512.full (libsForQt512.full)
+- qt512.qtwebengine (libsForQt512.qtwebengine)
+- qt512.qtwebview (libsForQt512.qtwebview)
+- qt514.full (libsForQt514.full)
+- qt514.qtwebengine (libsForQt514.qtwebengine)
+- qt514.qtwebview (libsForQt514.qtwebview)
+- mendeley
+- minizincide
+- musescore
+- nmapsi4
+- p4v
+- plex-media-player
+- postgresql11Packages.plv8
+- postgresql12Packages.plv8
+- postgresqlPackages.plv8 (postgresql13Packages.plv8)
+- python-qt
+- python38Packages.spyder
+- python38Packages.tumpa
+- python39Packages.tumpa
+- rubyPackages.coffee-script (rubyPackages_2_7.coffee-script)
+- rubyPackages.execjs (rubyPackages_2_7.execjs)
+- rubyPackages.github-pages (rubyPackages_2_7.github-pages)
+- rubyPackages.jekyll-coffeescript (rubyPackages_2_7.jekyll-coffeescript)
+- rubyPackages.libv8 (rubyPackages_2_7.libv8)
+- rubyPackages_2_6.coffee-script
+- rubyPackages_2_6.execjs
+- rubyPackages_2_6.github-pages
+- rubyPackages_2_6.jekyll-coffeescript
+- rubyPackages_2_6.libv8
+- rubyPackages_3_0.coffee-script
+- rubyPackages_3_0.execjs
+- rubyPackages_3_0.github-pages
+- rubyPackages_3_0.jekyll-coffeescript
+- rubyPackages_3_0.libv8
+- v8
+
+  144 packages built:
+
+- amarok (amarok-kf5)
+- angelfish
+- anki
+- ankisyncd
+- aseprite-unfree
+- calamares
+- calibre
+- chromium
+- clipgrab
+- cutter
+- digikam
+- eagle
+- envoy
+- fast-cli
+- fcitx-engines.libpinyin
+- fcitx5-chinese-addons
+- freecad
+- frescobaldi
+- ghostwriter
+- globalprotect-openconnect
+- gn
+- hqplayer-desktop
+- hydrus
+- insync-v3
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- kbibtex
+- kdeltachat
+- kdev-php
+- kdev-python
+- kdevelop
+- kdevelop-unwrapped
+- kiwix
+- libsForQt5.akonadi-calendar (libsForQt515.akonadi-calendar ,plasma5Packages.akonadi-calendar)
+- libsForQt5.akonadi-calendar-tools (libsForQt515.akonadi-calendar-tools ,plasma5Packages.akonadi-calendar-tools)
+- libsForQt5.akonadi-contacts (libsForQt515.akonadi-contacts ,plasma5Packages.akonadi-contacts)
+- libsForQt5.akonadi-import-wizard (libsForQt515.akonadi-import-wizard ,plasma5Packages.akonadi-import-wizard)
+- libsForQt5.akonadiconsole (libsForQt515.akonadiconsole ,plasma5Packages.akonadiconsole)
+- libsForQt5.akregator (libsForQt515.akregator ,plasma5Packages.akregator)
+- libsForQt5.calendarsupport (libsForQt515.calendarsupport ,plasma5Packages.calendarsupport)
+- libsForQt5.eventviews (libsForQt515.eventviews ,plasma5Packages.eventviews)
+- qt5Full (qt5.full)
+- libsForQt5.incidenceeditor (libsForQt515.incidenceeditor ,plasma5Packages.incidenceeditor)
+- libsForQt5.kaccounts-providers (libsForQt515.kaccounts-providers ,plasma5Packages.kaccounts-providers)
+- libsForQt5.kaddressbook (libsForQt515.kaddressbook ,plasma5Packages.kaddressbook)
+- libsForQt5.kalarm (libsForQt515.kalarm ,plasma5Packages.kalarm)
+- libsForQt5.kde-cli-tools (libsForQt515.kde-cli-tools ,plasma5Packages.kde-cli-tools)
+- libsForQt5.kdepim-addons (libsForQt515.kdepim-addons ,plasma5Packages.kdepim-addons)
+- libsForQt5.kdepim-runtime (libsForQt515.kdepim-runtime ,plasma5Packages.kdepim-runtime)
+- libsForQt5.kdeplasma-addons (libsForQt515.kdeplasma-addons ,plasma5Packages.kdeplasma-addons)
+- libsForQt5.kgpg (libsForQt515.kgpg ,plasma5Packages.kgpg)
+- libsForQt5.khotkeys (libsForQt515.khotkeys ,plasma5Packages.khotkeys)
+- libsForQt5.kinfocenter (libsForQt515.kinfocenter ,plasma5Packages.kinfocenter)
+- libsForQt5.kio-gdrive (libsForQt515.kio-gdrive ,plasma5Packages.kio-gdrive)
+- libsForQt5.kmail (libsForQt515.kmail ,plasma5Packages.kmail)
+- libsForQt5.kmail-account-wizard (libsForQt515.kmail-account-wizard ,plasma5Packages.kmail-account-wizard)
+- libsForQt5.kmailtransport (libsForQt515.kmailtransport ,plasma5Packages.kmailtransport)
+- libsForQt5.kmenuedit (libsForQt515.kmenuedit ,plasma5Packages.kmenuedit)
+- libsForQt5.knotes (libsForQt515.knotes ,plasma5Packages.knotes)
+- libsForQt5.konqueror (libsForQt515.konqueror ,plasma5Packages.konqueror)
+- libsForQt5.kontact (libsForQt515.kontact ,plasma5Packages.kontact)
+- libsForQt5.korganizer (libsForQt515.korganizer ,plasma5Packages.korganizer)
+- libsForQt5.kreport (libsForQt515.kreport ,plasma5Packages.kreport)
+- libsForQt5.krohnkite (libsForQt515.krohnkite ,plasma5Packages.krohnkite)
+- libsForQt5.ksystemstats (libsForQt515.ksystemstats ,plasma5Packages.ksystemstats)
+- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces ,plasma5Packages.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling ,plasma5Packages.kwin-tiling)
+- libsForQt5.libgravatar (libsForQt515.libgravatar ,plasma5Packages.libgravatar)
+- libsForQt5.libkdepim (libsForQt515.libkdepim ,plasma5Packages.libkdepim)
+- libsForQt5.libkgapi (libsForQt515.libkgapi ,plasma5Packages.libkgapi)
+- libsForQt5.libksieve (libsForQt515.libksieve ,plasma5Packages.libksieve)
+- libsForQt5.libksysguard (libsForQt515.libksysguard ,plasma5Packages.libksysguard)
+- libsForQt5.mailcommon (libsForQt515.mailcommon ,plasma5Packages.mailcommon)
+- libsForQt5.mailimporter (libsForQt515.mailimporter ,plasma5Packages.mailimporter)
+- libsForQt5.marble (libsForQt515.marble ,plasma5Packages.marble)
+- libsForQt5.mbox-importer (libsForQt515.mbox-importer ,plasma5Packages.mbox-importer)
+- libsForQt5.messagelib (libsForQt515.messagelib ,plasma5Packages.messagelib)
+- libsForQt5.parachute (libsForQt515.parachute ,plasma5Packages.parachute)
+- libsForQt5.pim-data-exporter (libsForQt515.pim-data-exporter ,plasma5Packages.pim-data-exporter)
+- libsForQt5.pim-sieve-editor (libsForQt515.pim-sieve-editor ,plasma5Packages.pim-sieve-editor)
+- libsForQt5.pimcommon (libsForQt515.pimcommon ,plasma5Packages.pimcommon)
+- libsForQt5.plasma-browser-integration (libsForQt515.plasma-browser-integration ,plasma5Packages.plasma-browser-integration)
+- libsForQt5.plasma-desktop (libsForQt515.plasma-desktop ,plasma5Packages.plasma-desktop)
+- libsForQt5.plasma-disks (libsForQt515.plasma-disks ,plasma5Packages.plasma-disks)
+- libsForQt5.plasma-systemmonitor (libsForQt515.plasma-systemmonitor ,plasma5Packages.plasma-systemmonitor)
+- libsForQt5.plasma-workspace (libsForQt515.plasma-workspace ,plasma5Packages.plasma-workspace)
+- libsForQt5.powerdevil (libsForQt515.powerdevil ,plasma5Packages.powerdevil)
+- qt5.qtwebengine (libsForQt5.qtwebengine ,qt515.qtwebengine)
+- qt5.qtwebview (libsForQt5.qtwebview ,qt515.qtwebview)
+- libsForQt5.systemsettings (libsForQt515.systemsettings ,plasma5Packages.systemsettings)
+- luminanceHDR
+- mellowplayer
+- merkaartor
+- mindforger
+- mnemosyne
+- neovide
+- nextcloud-client
+- onionshare-gui
+- patray
+- pentobi
+- pomerium
+- psi
+- puppeteer-cli
+- python38Packages.foxdot
+- python38Packages.pyqtwebengine
+- python38Packages.pyside2
+- python38Packages.pyside2-tools
+- python38Packages.pywebview
+- python39Packages.foxdot
+- python39Packages.pyqtwebengine
+- python39Packages.pyside2
+- python39Packages.pyside2-tools
+- python39Packages.pywebview
+- qmapshack
+- qolibri
+- qsyncthingtray
+- qutebrowser
+- rssguard
+- rstudio
+- rstudioWrapper
+- seafile-client
+- semantik
+- sigil
+- skrooge
+- sl1-to-photon
+- sonic-pi
+- supercollider
+- supercollider_scel
+- syncplay
+- syncthingtray
+- tageditor
+- teamspeak_client
+- tellico
+- texmaker
+- trojita
+- ungoogled-chromium
+- vnote
+- wacomtablet
+- webmacs
+- yuzu-ea
+- yuzu-mainline
+- zanshin
+- zeal
+- zombietrackergps
