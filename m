@@ -1,15 +1,16 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-spellcheck: init at 0.8.13
-Date: Sun, 19 Sep 2021 01:14:41 +0000
-Message-ID: <138458.r758101714@nixpkgs.nixlore.dev>
-In-Reply-To: <138458@nixpkgs.nixlore.dev>
-References: <138458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] proj: 7.2.1 -> 8.1.1
+Date: Sun, 19 Sep 2021 01:25:54 +0000
+Message-ID: <138479.c922398461@nixpkgs.nixlore.dev>
+In-Reply-To: <138479@nixpkgs.nixlore.dev>
+References: <138479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138458#pullrequestreview-758101714
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479#issuecomment-922398461
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Does somebody know the URLs for GPlates 2.3.0? See https://www.earthbyte.org/download-gplates-2-3/
+cc @kmicklas
