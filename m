@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ospd: init at 21.4.3
-Date: Sun, 19 Sep 2021 09:36:08 +0000
-Message-ID: <137034.c922444205@nixpkgs.nixlore.dev>
-In-Reply-To: <137034@nixpkgs.nixlore.dev>
-References: <137034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] super-slicer.stable: 2.3.56.8 -> 2.3.56.9
+Date: Sun, 19 Sep 2021 10:30:42 +0000
+Message-ID: <136962.c922450835@nixpkgs.nixlore.dev>
+In-Reply-To: <136962@nixpkgs.nixlore.dev>
+References: <136962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137034#issuecomment-922444205
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136962#issuecomment-922450835
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+I think I've tried building without "dontStrip", and got unusable symbols in the end. I will try again nonetheless, I may be mistaken -- a lot of flag juggling was taking place)
