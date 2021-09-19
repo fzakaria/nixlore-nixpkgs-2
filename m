@@ -1,25 +1,27 @@
-From: "jdreaver" <jdreaver@users.noreply.github.com>
+From: "stackshadow" <stackshadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
-Date: Sat, 18 Sep 2021 15:27:17 +0000
-Message-ID: <136039.rc711604204@nixpkgs.nixlore.dev>
-In-Reply-To: <136039.rc711010805@nixpkgs.nixlore.dev>
-References: <136039@nixpkgs.nixlore.dev> <136039.rc711010805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-server: init code-server-module
+Date: Sun, 19 Sep 2021 12:53:05 +0000
+Message-ID: <135601.rc711740459@nixpkgs.nixlore.dev>
+In-Reply-To: <135601.rc703826357@nixpkgs.nixlore.dev>
+References: <135601@nixpkgs.nixlore.dev> <135601.rc703826357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#discussion_r711604204
-X-GitHub-Login: jdreaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#discussion_r711740459
+X-GitHub-Login: stackshadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/prowlarr.nix b/nixos/tests/prowlarr.nix
-> @@ -0,0 +1,18 @@
-> +import ./make-test-python.nix ({ lib, ... }:
+> diff --git a/nixos/modules/services/web-apps/code-server.nix b/nixos/modules/services/web-apps/code-server.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +        type = types.str;
+> +      };
 > +
-> +with lib;
-> +
-> +{
-> +  name = "prowlarr";
-> +  meta.maintainers = with maintainers; [ ];
+> +      user = mkOption {
+> +        default = defaultUser;
+> +        example = "yourUser";
+> +        description = ''
+> +          The user to run Syncthing as.
 
-ah good catch, thanks!
+Done :+1:
