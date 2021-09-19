@@ -1,32 +1,25 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.toybox: fix build
-Date: Sun, 19 Sep 2021 13:54:58 +0000
-Message-ID: <138529.patch.6a0e161495e3@nixpkgs.nixlore.dev>
-In-Reply-To: <138529@nixpkgs.nixlore.dev>
-References: <138529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/rust: add missing fetchfromGitHub to derivation example
+Date: Sun, 19 Sep 2021 13:56:44 +0000
+Message-ID: <138528.rc711748974@nixpkgs.nixlore.dev>
+In-Reply-To: <138528.patch.ddba13642faa@nixpkgs.nixlore.dev>
+References: <138528@nixpkgs.nixlore.dev> <138528.patch.ddba13642faa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138529/commits/6a0e161495e39007351521af003fffb648667fff
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138528#discussion_r711748974
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/toybox/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -20,12 +20,16 @@ or use Mozilla's [Rust nightlies overlay](#using-the-rust-nightlies-overlay).
+>  Rust applications are packaged by using the `buildRustPackage` helper from `rustPlatform`:
+>  
+>  ```nix
+> -{ lib, rustPlatform }:
+> +{ lib, fetchFromGitHub, rustPlatform }:
+>  
+> -rustPlatform.buildRustPackage rec {
 
-diff --git a/pkgs/tools/misc/toybox/default.nix b/pkgs/tools/misc/toybox/default.nix
-index 9e3b1ecc6b5a..0f41f15d9fdb 100644
---- a/pkgs/tools/misc/toybox/default.nix
-+++ b/pkgs/tools/misc/toybox/default.nix
-@@ -18,7 +18,8 @@ stdenv.mkDerivation rec {
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ]; # needed for cross
--  buildInputs = lib.optionals enableStatic [ stdenv.cc.libc stdenv.cc.libc.static ];
-+  buildInputs = lib.optionals (enableStatic && stdenv.cc.libc ? static)
-+    [ stdenv.cc.libc stdenv.cc.libc.static ];
- 
-   postPatch = "patchShebangs .";
- 
+`rec` on the builder is cleaner than `let`ting the `pname` and `version`, however.
