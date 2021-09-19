@@ -1,34 +1,31 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/rust: add missing fetchfromGitHub to derivation example
-Date: Sun, 19 Sep 2021 13:43:48 +0000
-Message-ID: <138528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/rust: add missing fetchfromGitHub to derivation example
+Date: Sun, 19 Sep 2021 13:43:49 +0000
+Message-ID: <138528.patch.ddba13642faa@nixpkgs.nixlore.dev>
+In-Reply-To: <138528@nixpkgs.nixlore.dev>
+References: <138528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138528/commits/ddba13642faa09e75167f7b44e22f85f29f8390f
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138528
-base-commit: ca67994224c253ac2c305392f8e58b3be78fea49
+ doc/languages-frameworks/rust.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 9de9a06465f8..71f197af53da 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -20,7 +20,7 @@ or use Mozilla's [Rust nightlies overlay](#using-the-rust-nightlies-overlay).
+ Rust applications are packaged by using the `buildRustPackage` helper from `rustPlatform`:
+ 
+ ```nix
+-{ lib, rustPlatform }:
++{ lib, fetchFromGitHub, rustPlatform }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ripgrep";
