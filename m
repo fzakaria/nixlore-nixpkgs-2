@@ -1,15 +1,18 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vendir: 0.22.0 -> 0.23.0
-Date: Sun, 19 Sep 2021 16:02:32 +0000
-Message-ID: <138449.merged.1632067352@nixpkgs.nixlore.dev>
-In-Reply-To: <138449@nixpkgs.nixlore.dev>
-References: <138449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdnf: switch back to default stdenv.
+Date: Sun, 19 Sep 2021 16:03:11 +0000
+Message-ID: <138540.c922496918@nixpkgs.nixlore.dev>
+In-Reply-To: <138540@nixpkgs.nixlore.dev>
+References: <138540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138449
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138540#issuecomment-922496918
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 277746f73f37af3ff0276d5260b9fc65f06f2076.
+> The commit message still doesn't make sense — the version you changed the PR title to is good, can you use that as the commit message too?
+
+ugh, sorry. clearly I need more coffee this morning :)
+done
