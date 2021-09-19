@@ -1,13 +1,13 @@
-From: "pnmadelaine" <pnmadelaine@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] camlboot: init unstable-2021-09-08
-Date: Sun, 19 Sep 2021 19:02:04 +0000
-Message-ID: <138519.rc711788454@nixpkgs.nixlore.dev>
+Date: Sun, 19 Sep 2021 19:06:28 +0000
+Message-ID: <138519.rc711788863@nixpkgs.nixlore.dev>
 In-Reply-To: <138519.rc711771959@nixpkgs.nixlore.dev>
 References: <138519@nixpkgs.nixlore.dev> <138519.rc711771959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138519#discussion_r711788454
-X-GitHub-Login: pnmadelaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138519#discussion_r711788863
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    patchShebangs compile_ocamlc.sh
 
-If I add `runHook prePatch` and `runHook postPatch` at the beginning and the end of `postPatch` then the derivation gets stuck in a loop at build time.
-I'm not familiar with hooks and I have no idea what is going on...
+Oof, this _is_ a postPatch. Do not add pre/postPatch here because that will cause an infinite loop as you discovered, sorry :facepalm: 
+
+You do need to add preBuild/postBuild/preInstall/postInstall.
