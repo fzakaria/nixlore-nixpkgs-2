@@ -1,30 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] proj: 7.2.1 -> 8.1.1
-Date: Sun, 19 Sep 2021 07:49:06 +0000
-Message-ID: <138479.rc711701469@nixpkgs.nixlore.dev>
-In-Reply-To: <138479.patch.7d38eec7c557@nixpkgs.nixlore.dev>
-References: <138479@nixpkgs.nixlore.dev> <138479.patch.7d38eec7c557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] linuxPackages.bcc: fix build
+Date: Sun, 19 Sep 2021 07:49:50 +0000
+Message-ID: <138465.c922431190@nixpkgs.nixlore.dev>
+In-Reply-To: <138465@nixpkgs.nixlore.dev>
+References: <138465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479#discussion_r711701469
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138465#issuecomment-922431190
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18447,6 +18447,8 @@ with pkgs;
->  
->    proj = callPackage ../development/libraries/proj { };
->  
-> +  proj7 = callPackage ../development/libraries/proj/7.nix { };
-
-Should this be called
-```suggestion
-  proj_7 = callPackage ../development/libraries/proj/7.nix { };
-```
-and should I use
-```suggestion
-  proj7 = proj.overrideAttrs (...)
-```
-instead?
+Headers update is in PR #136358; that surely won't make it into the current staging-next iteration anymore.
