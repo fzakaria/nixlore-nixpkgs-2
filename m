@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.22 -> 0.1.23
-Date: Sun, 19 Sep 2021 02:56:42 +0000
-Message-ID: <138097.merged.1632020202@nixpkgs.nixlore.dev>
-In-Reply-To: <138097@nixpkgs.nixlore.dev>
-References: <138097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio-filemanager: 0.9.10 -> 0.9.12
+Date: Sun, 19 Sep 2021 03:01:16 +0000
+Message-ID: <138092.r758106617@nixpkgs.nixlore.dev>
+In-Reply-To: <138092@nixpkgs.nixlore.dev>
+References: <138092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138097
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138092#pullrequestreview-758106617
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64a94dc1cb90f800748901c90281714c0eaf8047.
+Approved.
+
+Launches.
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
