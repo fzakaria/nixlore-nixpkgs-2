@@ -1,13 +1,13 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgs/misc: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 17:18:38 +0000
-Message-ID: <138536.rc711775538@nixpkgs.nixlore.dev>
+Date: Sun, 19 Sep 2021 17:25:20 +0000
+Message-ID: <138536.rc711776302@nixpkgs.nixlore.dev>
 In-Reply-To: <138536.rc711775116@nixpkgs.nixlore.dev>
 References: <138536@nixpkgs.nixlore.dev> <138536.rc711775116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138536#discussion_r711775538
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138536#discussion_r711776302
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "xboxdrv";
 > +    repo = "xboxdrv";
 
-i am not going to add this suggestion.
-variables should only used if the values change often/are unpredictable.
-if they are static leave them static. otherwise debugging is more cumbersome.
+No problem
