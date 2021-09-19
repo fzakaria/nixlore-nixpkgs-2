@@ -1,38 +1,48 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] python3Packages.libarcus: fix build against protobuf 3.18+
-Date: Sun, 19 Sep 2021 20:22:37 +0000
-Message-ID: <138565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.libarcus: fix build against protobuf 3.18+
+Date: Sun, 19 Sep 2021 20:22:38 +0000
+Message-ID: <138565.patch.d9eefb5d67b1@nixpkgs.nixlore.dev>
+In-Reply-To: <138565@nixpkgs.nixlore.dev>
+References: <138565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138565/commits/d9eefb5d67b16a488bef29e1c67dbda4f217bc95
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still needs upstream resolution (https://github.com/Ultimaker/libArcus/issues/121), but we can grab a ~~Void Linux~~ Vcpkg patch in the meantime
-
-###### Motivation for this change
-
-For https://github.com/NixOS/nixpkgs/pull/138268
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Still needs upstream resolution,
+but we can grab a Vcpkg patch in the meantime
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138565
-base-commit: 759c4c9da102e13cadc044e3c5f2869d6ee45f45
+ pkgs/development/python-modules/libarcus/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/libarcus/default.nix b/pkgs/development/python-modules/libarcus/default.nix
+index 7b0b09dcb14c..4002f527a451 100644
+--- a/pkgs/development/python-modules/libarcus/default.nix
++++ b/pkgs/development/python-modules/libarcus/default.nix
+@@ -1,4 +1,5 @@
+ { lib, buildPythonPackage, python, fetchFromGitHub
++, fetchpatch
+ , cmake, sip_4, protobuf, pythonOlder }:
+ 
+ buildPythonPackage rec {
+@@ -13,7 +14,16 @@ buildPythonPackage rec {
+     sha256 = "1ahka8s8fjwymyr7pca7i7h51ikfr35zy4nkzfcjn946x7p0dprf";
+   };
+ 
+-  disabled = pythonOlder "3.4.0";
++  patches = [
++    # Fix build against protobuf 3.18+
++    # https://github.com/Ultimaker/libArcus/issues/121
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/coryan/vcpkg/f69b85aa403b04e7d442c90db3418d484e44024f/ports/arcus/0001-fix-protobuf-deprecated.patch";
++      sha256 = "0bqj7pxzpwsamknd6gadj419x6mwx8wnlfzg4zqn6cax3cmasjb2";
++    })
++  ];
++
++  disabled = pythonOlder "3.4";
+ 
+   propagatedBuildInputs = [ sip_4 ];
+   nativeBuildInputs = [ cmake ];
