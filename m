@@ -1,74 +1,114 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] python3Pakcages.rfc3339: init at 6.2
-Date: Sun, 19 Sep 2021 08:08:23 +0000
-Message-ID: <138502.patch.7cbcb6216b4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] python3Packages.qcs-api-client: init at 0.8.0
+Date: Sun, 19 Sep 2021 08:08:24 +0000
+Message-ID: <138502.patch.db11997b78d7@nixpkgs.nixlore.dev>
 In-Reply-To: <138502@nixpkgs.nixlore.dev>
 References: <138502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138502/commits/7cbcb6216b4ddb7cc3012bc5ae75f381ce97f6af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138502/commits/db11997b78d7a7d90bc012b84efff35911a1a226
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rfc3339/default.nix        | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/rfc3339/default.nix
+ .../python-modules/qcs-api-client/default.nix | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 2 files changed, 68 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/qcs-api-client/default.nix
 
-diff --git a/pkgs/development/python-modules/rfc3339/default.nix b/pkgs/development/python-modules/rfc3339/default.nix
+diff --git a/pkgs/development/python-modules/qcs-api-client/default.nix b/pkgs/development/python-modules/qcs-api-client/default.nix
 new file mode 100644
-index 000000000000..4b1355e511a8
+index 000000000000..1e5e254e4a87
 --- /dev/null
-+++ b/pkgs/development/python-modules/rfc3339/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/qcs-api-client/default.nix
+@@ -0,0 +1,66 @@
 +{ lib
++, attrs
 +, buildPythonPackage
 +, fetchPypi
++, httpx
++, iso8601
++, pydantic
++, pyjwt
++, pytest-asyncio
++, pytestCheckHook
++, python-dateutil
++, pythonOlder
++, respx
++, retrying
++, rfc3339
++, toml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rfc3339";
-+  version = "6.2";
++  pname = "qcs-api-client";
++  version = "0.8.0";
++
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1l6l1bh91i2r4dwcm86hlkx8cbh1xwgsk8hb4jvr5y5fxxg3ng6m";
++    sha256 = "1c0g3aa2pk4zd40banap2j797080qivd42q7imla2yvv6cvq24b8";
 +  };
++
++  propagatedBuildInputs = [
++    attrs
++    httpx
++    iso8601
++    pydantic
++    pyjwt
++    python-dateutil
++    retrying
++    rfc3339
++    toml
++  ];
++
++  checkInputs = [
++    pytest-asyncio
++    pytestCheckHook
++    respx
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "attrs>=20.1.0,<21.0.0" "attrs" \
++      --replace "httpx>=0.15.0,<0.16.0" "httpx" \
++      --replace "pyjwt>=1.7.1,<2.0.0" "pyjwt"
++  '';
 +
 +  # Project has no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "rfc3339" ];
++  pythonImportsCheck = [ "qcs_api_client" ];
 +
 +  meta = with lib; {
-+    description = "Format dates according to the RFC 3339";
-+    homepage = "https://hg.sr.ht/~henryprecheur/rfc3339";
-+    license = licenses.isc;
++    description = "Python library for accessing the Rigetti QCS API";
++    homepage = "https://pypi.org/project/qcs-api-client/";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c009d0a95000..4b9ea9254386 100644
+index 4b9ea9254386..5494755526f1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6655,6 +6655,8 @@ in {
+@@ -6655,8 +6655,6 @@ in {
  
    pyquery = callPackage ../development/python-modules/pyquery { };
  
-+  pyquil = callPackage ../development/python-modules/pyquil { };
-+
+-  pyquil = callPackage ../development/python-modules/pyquil { };
+-
    pyrabbit2 = callPackage ../development/python-modules/pyrabbit2 { };
  
    pyrad = callPackage ../development/python-modules/pyrad { };
-@@ -7834,6 +7836,8 @@ in {
+@@ -7605,6 +7603,8 @@ in {
  
-   retworkx = callPackage ../development/python-modules/retworkx { };
+   qcengine = callPackage ../development/python-modules/qcengine { };
  
-+  rfc3339 = callPackage ../development/python-modules/rfc3339 { };
++  qcs-api-client = callPackage ../development/python-modules/qcs-api-client { };
 +
-   rfc3339-validator = callPackage ../development/python-modules/rfc3339-validator { };
+   qdarkstyle = callPackage ../development/python-modules/qdarkstyle { };
  
-   rfc3986 = callPackage ../development/python-modules/rfc3986 { };
+   qdldl = callPackage ../development/python-modules/qdldl { };
