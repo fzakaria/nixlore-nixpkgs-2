@@ -1,27 +1,15 @@
-From: "x3rAx" <x3rAx@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ksnip: init at 1.9.1
-Date: Sun, 19 Sep 2021 20:41:37 +0000
-Message-ID: <138064.rc711800199@nixpkgs.nixlore.dev>
-In-Reply-To: <138064.rc711709886@nixpkgs.nixlore.dev>
-References: <138064@nixpkgs.nixlore.dev> <138064.rc711709886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-diet: init at 1.2.2
+Date: Sun, 19 Sep 2021 20:45:04 +0000
+Message-ID: <138535.merged.1632084304@nixpkgs.nixlore.dev>
+In-Reply-To: <138535@nixpkgs.nixlore.dev>
+References: <138535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138064#discussion_r711800199
-X-GitHub-Login: x3rAx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138535
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ksnip/default.nix b/pkgs/tools/misc/ksnip/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +      - Tabs for screenshots and images.
-> +      - Open existing images via dialog, drag-and-drop or paste from clipboard.
-> +      - Run as single instance application (secondary instances send cli parameter to primary instance).
-> +      - Pin screenshots in frameless windows that stay atop other windows.
-> +      - User-defined actions for taking screenshot and post-processing.
-> +      - Many configuration options.
-> +    '';
-> +    license = licenses.gpl2;
-
-Interesting, I didn't know about that. Thanks for pointing this out :)
+Merged into master as 4baebb5c1686e13b3c0f0a2d4e2f94a26ab79598.
