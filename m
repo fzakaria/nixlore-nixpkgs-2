@@ -1,66 +1,20 @@
-From: "figsoda" <figsoda@pm.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tally: init at 1.0.0
-Date: Sun, 19 Sep 2021 15:55:20 +0000
-Message-ID: <138542.patch.abbbc072b135@nixpkgs.nixlore.dev>
-In-Reply-To: <138542@nixpkgs.nixlore.dev>
-References: <138542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] wget: 1.21.1 -> 1.21.2
+Date: Sun, 19 Sep 2021 15:57:41 +0000
+Message-ID: <138543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138542/commits/abbbc072b1353d8c8dbc58a6d8f3fdf83a48fa03
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138543
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-tally/default.nix        | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 +++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/tools/rust/cargo-tally/default.nix
+Bot-based backport to `release-21.05`, triggered by a label in #138522.
 
-diff --git a/pkgs/development/tools/rust/cargo-tally/default.nix b/pkgs/development/tools/rust/cargo-tally/default.nix
-new file mode 100644
-index 000000000000..21a5b470a2e9
---- /dev/null
-+++ b/pkgs/development/tools/rust/cargo-tally/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, rustPlatform, fetchCrate, stdenv, DiskArbitration, Foundation, IOKit }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cargo-tally";
-+  version = "1.0.0";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "16r60ddrqsss5nagfb5g49md8wwm4zbp9sffbm23bhlqhxh35y0i";
-+  };
-+
-+  cargoSha256 = "0ffq67vy0pa7va8j93g03bralz7lck6ds1hidbpzzkp13pdcgf97";
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    DiskArbitration
-+    Foundation
-+    IOKit
-+  ];
-+
-+  meta = with lib; {
-+    description = "Graph the number of crates that depend on your crate over time";
-+    homepage = "https://github.com/dtolnay/cargo-tally";
-+    license = with licenses; [ asl20 /* or */ mit ];
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb1330550ecd..0bc01a693405 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12433,6 +12433,9 @@ with pkgs;
-   cargo-spellcheck = callPackage ../development/tools/rust/cargo-spellcheck { };
-   cargo-sweep = callPackage ../development/tools/rust/cargo-sweep { };
-   cargo-sync-readme = callPackage ../development/tools/rust/cargo-sync-readme {};
-+  cargo-tally = callPackage ../development/tools/rust/cargo-tally {
-+    inherit (darwin.apple_sdk.frameworks) DiskArbitration Foundation IOKit;
-+  };
-   cargo-udeps = callPackage ../development/tools/rust/cargo-udeps {
-     inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
-   };
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138543
+base-commit: 79cfaa09fa73866147a4a58511d6c5f36f7972a4
