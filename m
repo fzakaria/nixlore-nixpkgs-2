@@ -1,27 +1,16 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "pnmadelaine" <pnmadelaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
-Date: Sun, 19 Sep 2021 16:49:10 +0000
-Message-ID: <137601.rc711771983@nixpkgs.nixlore.dev>
-In-Reply-To: <137601.rc711734689@nixpkgs.nixlore.dev>
-References: <137601@nixpkgs.nixlore.dev> <137601.rc711734689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add overwriteWebroot option
+Date: Sun, 19 Sep 2021 17:00:29 +0000
+Message-ID: <137937.c922504808@nixpkgs.nixlore.dev>
+In-Reply-To: <137937@nixpkgs.nixlore.dev>
+References: <137937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r711771983
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137937#issuecomment-922504808
+X-GitHub-Login: pnmadelaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/packages/etc-files.section.md b/doc/builders/packages/etc-files.section.md
-> @@ -0,0 +1,18 @@
-> [...]
-> +Certain calls in glibc require access to runtime files found in /etc such as `/etc/protocols` or `/etc/services`
-> +
-> +> [getprotobyname](https://linux.die.net/man/3/getprotobyname) is one such function
-> +
-> +On non-NixOS distributions these files are typically provided by packages (i.e. _netbase_) if not already pre-installed in your distribution.
-> +This can cause some non-reproducibility for some code if they rely on these files being present.
-> +
-> +The simplest way to add these files to your dependency closure is by exporting the `NIX_ETC_PROTOCOLS` or `NIX_ETC_SERVICES` environment variable pointing it to the [iana-etc](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.iana-etc.x86_64-linux) package.
-
-Do you want me to write an example with `buildInputs` And explicitly mention the hook?
+From the tests in `nixos/tests/nextcloud` only `basic` is successful on `nixos-unstable`.
+I've run it on my branch for all versions of Nextcloud avalaible and it seems to work.
