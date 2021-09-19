@@ -1,21 +1,27 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] super-slicer.stable: 2.3.56.8 -> 2.3.56.9
-Date: Sun, 19 Sep 2021 07:44:03 +0000
-Message-ID: <136962.r758120837@nixpkgs.nixlore.dev>
-In-Reply-To: <136962@nixpkgs.nixlore.dev>
-References: <136962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ospd: init at 21.4.3
+Date: Sun, 19 Sep 2021 09:00:46 +0000
+Message-ID: <137034.rc711710781@nixpkgs.nixlore.dev>
+In-Reply-To: <137034.rc705090467@nixpkgs.nixlore.dev>
+References: <137034@nixpkgs.nixlore.dev> <137034.rc705090467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136962#pullrequestreview-758120837
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137034#discussion_r711710781
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/ospd/default.nix b/pkgs/development/python-modules/ospd/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    owner = "greenbone";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1i4nfvxgxibqmqb6jwih951960sm2zy00i1wnjfnwb6za1xkpbkp";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    poetry
 
-It seems that ```dontStrip = true;``` is superfluous when using ```separateDebugInfo = true;```, e.g. from the usage in pkgs/development/libraries/glibc/default.nix. I'm not sure if this even skips stripping the binaries, e.g. still increasing the file size. I think it would be best to remove ```dontStrip```
-
-Sorry, I didn't catch this in the previous review.
-
-I've successfully sliced a model with both versions, so besides the issue above it looks good. :)
+In fact, this packages works with `setuptools` just fine.
