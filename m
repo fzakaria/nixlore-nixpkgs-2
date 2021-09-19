@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: help text for unfree outdated (and wrong)
+Subject: Re: Unable to compile Idris2 FFI-readline example.
 Date: Sun, 19 Sep 2021 02:23:38 +0000
-Message-ID: <116340.c922404966@nixpkgs.nixlore.dev>
-In-Reply-To: <116340@nixpkgs.nixlore.dev>
-References: <116340@nixpkgs.nixlore.dev>
+Message-ID: <116443.c922404962@nixpkgs.nixlore.dev>
+In-Reply-To: <116443@nixpkgs.nixlore.dev>
+References: <116443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116340#issuecomment-922404966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116443#issuecomment-922404962
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
