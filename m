@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Customizing vim breaks remembering last file position
-Date: Thu, 16 Sep 2021 21:23:19 +0000
-Message-ID: <94350.closed.1631827399@nixpkgs.nixlore.dev>
-In-Reply-To: <94350@nixpkgs.nixlore.dev>
-References: <94350@nixpkgs.nixlore.dev>
+Subject: Re: install-grub.pl fails when / is tmpfs
+Date: Sun, 19 Sep 2021 01:24:39 +0000
+Message-ID: <94210.c922398296@nixpkgs.nixlore.dev>
+In-Reply-To: <94210@nixpkgs.nixlore.dev>
+References: <94210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94350
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94210#issuecomment-922398296
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
