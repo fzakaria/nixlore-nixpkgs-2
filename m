@@ -1,37 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pikepdf: 2.16.1 -> 3.0.0
-Date: Sun, 19 Sep 2021 11:09:18 +0000
-Message-ID: <138517.patch.a6daf02e96a9@nixpkgs.nixlore.dev>
-In-Reply-To: <138517@nixpkgs.nixlore.dev>
-References: <138517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haproxy: 2.3.13 -> 2.3.14
+Date: Sun, 19 Sep 2021 11:09:25 +0000
+Message-ID: <138518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138517/commits/a6daf02e96a968533f852f5c45e9fb37971197b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138518
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index a7d9faf98a9c..53122f52d657 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -24,12 +24,12 @@
- 
- buildPythonPackage rec {
-   pname = "pikepdf";
--  version = "2.16.1";
-+  version = "3.0.0";
-   disabled = ! isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-4k3/avMfHrcy/LXbRniDXR8xJkOZb9zZ2+uKylK8Dd4=";
-+    sha256 = "3c17937e230b22afa975e69130e89df2911dd1e2c7bbe200138684154e428843";
-   };
- 
-   buildInputs = [
+Fixes CVE-2021-40346.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- haproxy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138518
+base-commit: f21f2b07d785eb22530a5bc8b1adacb9ca91fea8
