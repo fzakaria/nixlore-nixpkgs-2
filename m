@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1: Convert into a scope
-Date: Sun, 19 Sep 2021 01:23:37 +0000
-Message-ID: <114503.c922398148@nixpkgs.nixlore.dev>
-In-Reply-To: <114503@nixpkgs.nixlore.dev>
-References: <114503@nixpkgs.nixlore.dev>
+Subject: Re: Adding Lithium HTTP C++ library
+Date: Sun, 19 Sep 2021 01:24:35 +0000
+Message-ID: <114376.c922398289@nixpkgs.nixlore.dev>
+In-Reply-To: <114376@nixpkgs.nixlore.dev>
+References: <114376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114503#issuecomment-922398148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114376#issuecomment-922398289
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
