@@ -1,25 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: restore OpenCL support.
-Date: Sun, 19 Sep 2021 01:08:25 +0000
-Message-ID: <136402.rc711663359@nixpkgs.nixlore.dev>
-In-Reply-To: <136402.rc702472564@nixpkgs.nixlore.dev>
-References: <136402@nixpkgs.nixlore.dev> <136402.rc702472564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint.python.pkgs.ender3v2tempfix: init at unstable-2021-04-27
+Date: Sun, 19 Sep 2021 04:15:43 +0000
+Message-ID: <136349.c922412661@nixpkgs.nixlore.dev>
+In-Reply-To: <136349@nixpkgs.nixlore.dev>
+References: <136349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136402#discussion_r711663359
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136349#issuecomment-922412661
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -13,6 +13,7 @@
->  , withValgrind ? !stdenv.isDarwin && lib.meta.availableOn stdenv.hostPlatform valgrind-light, valgrind-light
->  , enableGalliumNine ? stdenv.isLinux
->  , enableOSMesa ? stdenv.isLinux
-> +, libclc
-
-i suggested it before, but it seem not to be done yet
-
-https://github.com/NixOS/nixpkgs/issues/89187#issuecomment-636227881
-https://github.com/NixOS/nixpkgs/pull/111065#issuecomment-879325651
+changed commit message
