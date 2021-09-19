@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
-Date: Sun, 19 Sep 2021 12:09:46 +0000
-Message-ID: <137601.rc711734689@nixpkgs.nixlore.dev>
-In-Reply-To: <137601.patch.4687d7523bd0@nixpkgs.nixlore.dev>
-References: <137601@nixpkgs.nixlore.dev> <137601.patch.4687d7523bd0@nixpkgs.nixlore.dev>
+Date: Sun, 19 Sep 2021 16:49:10 +0000
+Message-ID: <137601.rc711771983@nixpkgs.nixlore.dev>
+In-Reply-To: <137601.rc711734689@nixpkgs.nixlore.dev>
+References: <137601@nixpkgs.nixlore.dev> <137601.rc711734689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r711734689
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r711771983
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +The simplest way to add these files to your dependency closure is by exporting the `NIX_ETC_PROTOCOLS` or `NIX_ETC_SERVICES` environment variable pointing it to the [iana-etc](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.iana-etc.x86_64-linux) package.
 
-```suggestion
-The simplest way to add [iana-etc](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.iana-etc.x86_64-linux) to your buildInputs:
-
-<example-here>
-
-This will set `NIX_ETC_PROTOCOLS` and `NIX_ETC_SERVICES` environment variables to files in the `iana-etc` package
-```
+Do you want me to write an example with `buildInputs` And explicitly mention the hook?
