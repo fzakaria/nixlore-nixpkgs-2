@@ -1,15 +1,30 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Fixes after #133166
-Date: Sun, 19 Sep 2021 17:15:03 +0000
-Message-ID: <138441.merged.1632071703@nixpkgs.nixlore.dev>
-In-Reply-To: <138441@nixpkgs.nixlore.dev>
-References: <138441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/misc: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 17:15:36 +0000
+Message-ID: <138536.rc711775116@nixpkgs.nixlore.dev>
+In-Reply-To: <138536.patch.c9cc172332a6@nixpkgs.nixlore.dev>
+References: <138536@nixpkgs.nixlore.dev> <138536.patch.c9cc172332a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138441
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138536#discussion_r711775116
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07d82812bcc3c6ee3a97feca06faecf83516522a.
+> diff --git a/pkgs/misc/drivers/xboxdrv/default.nix b/pkgs/misc/drivers/xboxdrv/default.nix
+> @@ -1,15 +1,27 @@
+> [...]
+>    inherit version;
+>  
+> -  src = fetchurl {
+> -    url = "https://github.com/xboxdrv/xboxdrv/archive/v${version}.tar.gz";
+> -    sha256 = "0jx2wqmc7602dxyj19n3h8x0cpy929h7c0h39vcc5rf0q74fh3id";
+> +  src = fetchFromGitHub {
+> +    owner = "xboxdrv";
+> +    repo = "xboxdrv";
+
+```suggestion
+    owner = pname;
+    repo = pname;
+```
