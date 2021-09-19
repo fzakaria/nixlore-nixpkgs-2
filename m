@@ -1,21 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: default to supporting pulseaudio
-Date: Sun, 19 Sep 2021 20:24:21 +0000
-Message-ID: <138345.c922531299@nixpkgs.nixlore.dev>
-In-Reply-To: <138345@nixpkgs.nixlore.dev>
-References: <138345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove @sdll from maintainers
+Date: Sun, 19 Sep 2021 20:27:41 +0000
+Message-ID: <138388.c922532125@nixpkgs.nixlore.dev>
+In-Reply-To: <138388@nixpkgs.nixlore.dev>
+References: <138388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138345#issuecomment-922531299
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138388#issuecomment-922532125
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically, this PR is only changing whether this particular lib has PulseAudio support built in natively. Without this PR, this particular lib is, by default, not built with native Pulse support. However, if it uses ALSA, things will still work (*) for Pulse users due to how ALSA/pulse are configured in NixOS.
+I think its a good thing to add checks to enforce styling guidelines, but changing mkDerivation for this is probably not worth it
 
-If you use PipeWire, presumably you want native PipeWire support, and short of that, native Pulse support.
-
-After this is merged, I'll probably open issues for looking at removing the config option entirely and defaulting to building with pulse everywhere. If per-packages want to make it configurable, thats one thing, but a global package overide that (somewhat needlessly) splits nixpkgs in two... Seems bad.
-
-(*): This is what I was told, and must somewhat be true given how many things seem to be built in nixpkgs without pulse by default.
+maybe we can have some kind of style lints in ofborg to make sure that at least new packages does it
