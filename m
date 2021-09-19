@@ -1,42 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tremor-rs: 0.11.5 -> 0.11.6
-Date: Sun, 19 Sep 2021 15:53:14 +0000
-Message-ID: <138541.patch.183710009626@nixpkgs.nixlore.dev>
-In-Reply-To: <138541@nixpkgs.nixlore.dev>
-References: <138541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wget: 1.21.1 -> 1.21.2
+Date: Sun, 19 Sep 2021 15:53:15 +0000
+Message-ID: <138522.merged.1632066795@nixpkgs.nixlore.dev>
+In-Reply-To: <138522@nixpkgs.nixlore.dev>
+References: <138522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138541/commits/183710009626e81af20afeb055b47c866a18c69c
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138522
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tremor-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
-index 5f6acfd9696f..c88fca0aebcb 100644
---- a/pkgs/tools/misc/tremor-rs/default.nix
-+++ b/pkgs/tools/misc/tremor-rs/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tremor";
--  version = "0.11.5";
-+  version = "0.11.6";
- 
-   src = fetchFromGitHub {
-     owner = "tremor-rs";
-     repo = "tremor-runtime";
-     rev = "v${version}";
--    sha256 = "sha256-fE0f0tCI2V+HqHZwn9cO+xs0o3o6w0nrJg9Et0zJMOE=";
-+    sha256 = "1ldqa4q7q9afrbjh7adinav21zsh26pqqvrd6q9542r90mxnygmx";
-   };
- 
--  cargoHash = "sha256-dky9ejzMgKXlzpg+9bmkd7th+EHBpNmZJkgYt2pjuuI=";
-+  cargoSha256 = "0ivxd5mhvcpzv9wf859vwyiq1s0bbd9vdk6fy6m81bn5ykihx7ar";
- 
-   nativeBuildInputs = [ cmake pkg-config installShellFiles ];
- 
+Merged into master as 248eeddcddf680b5e92c5da149db1ce7e980a2c5.
