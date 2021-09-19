@@ -1,47 +1,30 @@
-From: "pranaysashank" <pranaysashank@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add --with-versioned-syms to ncurses' configure.
-Date: Sun, 19 Sep 2021 17:56:57 +0000
-Message-ID: <138555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncurses: add --with-versioned-syms
+Date: Sun, 19 Sep 2021 17:56:58 +0000
+Message-ID: <138555.patch.6113b0fe4104@nixpkgs.nixlore.dev>
+In-Reply-To: <138555@nixpkgs.nixlore.dev>
+References: <138555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138555/commits/6113b0fe410436d1b1a00881b86e2b42e6e61946
 X-GitHub-Login: pranaysashank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The ghc binary distribution requires versioned symbols in `libtinfo/libncurses`. Without this change, the loader gives warning `no version information available`
-```
-[nix-shell:~/df/nix/nixpkgs]$ ghc --version
-/nix/store/n2k3l4dnn439ifv53am52vvdvkw2g16g-ghc-9.2.0.20210821-binary/lib/ghc-9.2.0.20210821/bin/ghc: /nix/store/m8ranjrd8ilm4acgkdzr3vmvc47vsa2x-ncurses-6.2/lib/libtinfo.so.6: no version information available (required by /nix/store/n2k3l4dnn439ifv53am52vvdvkw2g16g-ghc-9.2.0.20210821-binary/lib/ghc-9.2.0.20210821/bin/../haskeline-0.8.2/libHShaskeline-0.8.2-ghc9.2.0.20210821.so)
-/nix/store/n2k3l4dnn439ifv53am52vvdvkw2g16g-ghc-9.2.0.20210821-binary/lib/ghc-9.2.0.20210821/bin/ghc: /nix/store/m8ranjrd8ilm4acgkdzr3vmvc47vsa2x-ncurses-6.2/lib/libtinfo.so.6: no version information available (required by /nix/store/n2k3l4dnn439ifv53am52vvdvkw2g16g-ghc-9.2.0.20210821-binary/lib/ghc-9.2.0.20210821/bin/../ghc-9.2.0.20210821/libHSghc-9.2.0.20210821-ghc9.2.0.20210821.so)
-/nix/store/n2k3l4dnn439ifv53am52vvdvkw2g16g-ghc-9.2.0.20210821-binary/lib/ghc-9.2.0.20210821/bin/ghc: /nix/store/m8ranjrd8ilm4acgkdzr3vmvc47vsa2x-ncurses-6.2/lib/libtinfo.so.6: no version information available (required by /nix/store/n2k3l4dnn439ifv53am52vvdvkw2g16g-ghc-9.2.0.20210821-binary/lib/ghc-9.2.0.20210821/bin/../terminfo-0.4.1.4/libHSterminfo-0.4.1.4-ghc9.2.0.20210821.so)
-The Glorious Glasgow Haskell Compilation System, version 9.2.0.20210821
-```
-with this change
-```
-[nix-shell:~/df/nix/nixpkgs]$ ghc --version
-The Glorious Glasgow Haskell Compilation System, version 9.2.0.20210821
-```
-This PR https://github.com/NixOS/nixpkgs/pull/126991 also was adding this option, but looks like it was abandoned.
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138555
-base-commit: c7bd5063298cc50259a11ec62afc2795b789af2b
+ pkgs/development/libraries/ncurses/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index 6c97b37a25fe..efab246bb1f0 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
+     "--enable-symlinks"
+     "--with-manpage-format=normal"
+     "--disable-stripping"
++    "--with-versioned-syms"
+   ] ++ lib.optional unicodeSupport "--enable-widec"
+     ++ lib.optional (!withCxx) "--without-cxx"
+     ++ lib.optional (abiVersion == "5") "--with-abi-version=5"
