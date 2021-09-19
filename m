@@ -1,30 +1,16 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixops doesn't build
-Date: Sun, 19 Sep 2021 21:49:54 +0000
-Message-ID: <138584@nixpkgs.nixlore.dev>
+Subject: Re: Desktop files created by Chromium should point to wrapper
+Date: Sun, 19 Sep 2021 21:55:21 +0000
+Message-ID: <138572.c922542948@nixpkgs.nixlore.dev>
+In-Reply-To: <138572@nixpkgs.nixlore.dev>
+References: <138572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138584
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138572#issuecomment-922542948
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-nixops doesn't build.
-
-### Steps To Reproduce
-`nix-build -A nixops`
-
-```
-error: brotlicffi-1.0.9.2 not supported for interpreter python2.7
-(use '--show-trace' to show detailed location information)
-```
-
-### Notify maintainers
-
-@adisbladis @AmineChikhaoui @edolstra @rob @domenkozar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/138584
+Ok, I was assuming NixOS put it there.
+Chromium creating `.desktop` files at runtime sucks... (unfortunately it's not even surprising :o)
