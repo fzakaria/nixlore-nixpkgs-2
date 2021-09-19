@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] [21.05] Ansible: Backport updates
-Date: Sun, 19 Sep 2021 23:02:30 +0000
-Message-ID: <138355.r758194731@nixpkgs.nixlore.dev>
-In-Reply-To: <138355@nixpkgs.nixlore.dev>
-References: <138355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/servers: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 23:03:25 +0000
+Message-ID: <138526.c922550999@nixpkgs.nixlore.dev>
+In-Reply-To: <138526@nixpkgs.nixlore.dev>
+References: <138526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138355#pullrequestreview-758194731
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526#issuecomment-922550999
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+any idea why it did not fail before? for me the code looks identical.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+i can easily remove the commit.
