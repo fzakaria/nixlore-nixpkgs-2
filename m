@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] atftp: 0.7.4 -> 0.7.5, enable tests
-Date: Sun, 19 Sep 2021 08:51:30 +0000
-Message-ID: <138456.merged.1632041490@nixpkgs.nixlore.dev>
-In-Reply-To: <138456@nixpkgs.nixlore.dev>
-References: <138456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ksnip: init at 1.9.1
+Date: Sun, 19 Sep 2021 08:53:59 +0000
+Message-ID: <138064.rc711709886@nixpkgs.nixlore.dev>
+In-Reply-To: <138064.patch.53c4bea5093f@nixpkgs.nixlore.dev>
+References: <138064@nixpkgs.nixlore.dev> <138064.patch.53c4bea5093f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138456
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138064#discussion_r711709886
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 317f0270aaee0c8a0c180287d8cd44e9f070f997.
+> diff --git a/pkgs/tools/misc/ksnip/default.nix b/pkgs/tools/misc/ksnip/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +      - Tabs for screenshots and images.
+> +      - Open existing images via dialog, drag-and-drop or paste from clipboard.
+> +      - Run as single instance application (secondary instances send cli parameter to primary instance).
+> +      - Pin screenshots in frameless windows that stay atop other windows.
+> +      - User-defined actions for taking screenshot and post-processing.
+> +      - Many configuration options.
+> +    '';
+> +    license = licenses.gpl2;
+
+Please specify GPL2-only / GPL2-or-later.
