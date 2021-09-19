@@ -1,37 +1,124 @@
-From: "Horhik" <Horhik@users.noreply.github.com>
+From: "horhik" <horhik@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] fabla: init at 1.3.2
-Date: Sun, 19 Sep 2021 08:30:00 +0000
-Message-ID: <138505@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] Add Fabla. An open-source LV2 drum sampler plugin instrument
+Date: Sun, 19 Sep 2021 08:30:01 +0000
+Message-ID: <138505.patch.737594b1aa26@nixpkgs.nixlore.dev>
+In-Reply-To: <138505@nixpkgs.nixlore.dev>
+References: <138505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138505/commits/737594b1aa267fecf4ea70bec519c30f638508d0
 X-GitHub-Login: Horhik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Add Fabla.
-An open-source LV2 drum sampler plugin instrument
-
-###### Motivation for this change
-Needed more VST/LV2 plugins in nixpkgs
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
- - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138505
-base-commit: 594e35cc4696d207d0c0b31f3c04a63790adab3b
+ maintainers/maintainer-list.nix           |  6 ++
+ pkgs/applications/audio/fabla/default.nix | 68 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 3 files changed, 76 insertions(+)
+ create mode 100644 pkgs/applications/audio/fabla/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bdce9f9c93ed..b516ab8568f0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12572,5 +12572,11 @@
+     github = "mbprtpmnr";
+     githubId = 88109321;
+   };
++  horhik = {
++    name = "horhik";
++    email = "horhik@tuta.io";
++    github = "horhik";
++    githubId = 46262811;
++  };
+ 
+ }
+diff --git a/pkgs/applications/audio/fabla/default.nix b/pkgs/applications/audio/fabla/default.nix
+new file mode 100644
+index 000000000000..735d9bac7c9d
+--- /dev/null
++++ b/pkgs/applications/audio/fabla/default.nix
+@@ -0,0 +1,68 @@
++{ lib, stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, jack2
++, cairo
++, liblo
++, libsndfile
++, libsamplerate
++, ntk
++, cmake
++, lv2
++, gnumake
++, libXdmcp
++, libxcb
++}:
++
++stdenv.mkDerivation rec {
++  pname = "fabla";
++  version = "1.3.2";
++
++  src = fetchTarball {
++#    owner = "openAVproductions";
++#    repo = "openAV-Luppp";
++#    rev = "release-${version}";
++    url = "https://github.com/openAVproductions/openAV-Fabla/tarball/master";
++    sha256 = "1f6sh7y855xvhcnc9r73pdxnldwcs6f9ssvbypkwi5alkfa9zf14";
++  };
++
++#  configurePhase = ''
++#
++#   mkdir build
++#   cd build
++#   cmake ..
++#  '';
++# buildPhase = ''
++#   make -j4
++#   make install
++#   '';
++#
++  nativeBuildInputs = [
++    cmake
++    gnumake
++    pkg-config
++  ];
++
++  buildInputs = [
++#    openav_ctlra
++    lv2
++    jack2
++    cairo
++    liblo
++    libsndfile
++    libsamplerate
++    ntk
++    libXdmcp
++    libxcb
++  ];
++
++  meta = with lib; {
++    homepage = "http://openavproductions.com/fabla/"; 
++    description = "Fabla is an open-source LV2 drum sampler plugin instrument.";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ prusnak horhik];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e0ea4643cf5..f8ddefe30d9d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24657,6 +24657,8 @@ with pkgs;
+ 
+   giada = callPackage ../applications/audio/giada {};
+ 
++  fabla = callPackage ../applications/audio/fabla {};
++
+   giara = callPackage ../applications/networking/giara { };
+ 
+   gitit = callPackage ../applications/misc/gitit {};
