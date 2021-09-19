@@ -1,17 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] proj: 7.2.1 -> 8.1.1
-Date: Sun, 19 Sep 2021 18:22:37 +0000
-Message-ID: <138479.c922515660@nixpkgs.nixlore.dev>
-In-Reply-To: <138479@nixpkgs.nixlore.dev>
-References: <138479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-backup: 0.39.0 -> 0.40.0
+Date: Sun, 19 Sep 2021 18:23:19 +0000
+Message-ID: <138497.c922515739@nixpkgs.nixlore.dev>
+In-Reply-To: <138497@nixpkgs.nixlore.dev>
+References: <138497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479#issuecomment-922515660
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138497#issuecomment-922515739
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does somebody know the URLs for GPlates 2.3.0? See https://www.earthbyte.org/download-gplates-2-3/
+Result of `nixpkgs-review pr 138497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I managed to update GPlates but I'm still trying to convince upstream to make the tarball available under a nice URL: https://discourse.gplates.org/t/gplates-2-3-released/374/3
+  1 package built:
+
+- github-backup
