@@ -1,43 +1,49 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] b2sum: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 21:01:42 +0000
-Message-ID: <138573.patch.7cfe1ab75b09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] daemonize: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 21:01:43 +0000
+Message-ID: <138573.patch.11031d1c0c71@nixpkgs.nixlore.dev>
 In-Reply-To: <138573@nixpkgs.nixlore.dev>
 References: <138573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138573/commits/7cfe1ab75b0996cf87457b9bb50ae66d4dea4a8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138573/commits/11031d1c0c716fe6927af41a048511884d453f81
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/b2sum/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/tools/system/daemonize/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/security/b2sum/default.nix b/pkgs/tools/security/b2sum/default.nix
-index 393043df6758..bf415e7554e6 100644
---- a/pkgs/tools/security/b2sum/default.nix
-+++ b/pkgs/tools/security/b2sum/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchzip, openmp ? null }:
-+{ lib, stdenv, fetchFromGitHub, openmp ? null }:
+diff --git a/pkgs/tools/system/daemonize/default.nix b/pkgs/tools/system/daemonize/default.nix
+index b79da1986d73..b3cf2a4356f6 100644
+--- a/pkgs/tools/system/daemonize/default.nix
++++ b/pkgs/tools/system/daemonize/default.nix
+@@ -1,18 +1,20 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchFromGitHub }:
  
- with lib;
+ stdenv.mkDerivation rec {
+   pname = "daemonize";
+   version = "1.7.8";
  
-@@ -6,9 +6,11 @@ stdenv.mkDerivation {
-   pname = "b2sum";
-   version = "unstable-2018-06-11";
- 
--  src = fetchzip {
--    url = "https://github.com/BLAKE2/BLAKE2/archive/320c325437539ae91091ce62efec1913cd8093c2.tar.gz";
--    sha256 = "0agmc515avdpr64bsgv87wby2idm0d3wbndxzkhdfjgzhgv0rb8k";
+-  src = fetchurl {
+-    url    = "https://github.com/bmc/daemonize/archive/release-${version}.tar.gz";
+-    sha256 = "0q2c3i3si3k7wfhl6fyckkmkc81yp67pz52p3ggis79p4nczri10";
 +  src = fetchFromGitHub {
-+    owner = "BLAKE2";
-+    repo = "BLAKE2";
-+    rev = "320c325437539ae91091ce62efec1913cd8093c2";
-+    sha256 = "E60M9oP/Sdfg/L3ZxUcDtUXhFz9oP72IybdtVUJh9Sk=";
++    owner = "bmc";
++    repo = "daemonize";
++    rev = "release-${version}";
++    sha256 = "1e6LZXf/lK7sB2CbXwOg7LOi0Q8IBQNAa4d7rX0Ej3A=";
    };
  
-   sourceRoot = "source/b2sum";
+   meta = with lib; {
+     description = "Runs a command as a Unix daemon";
+-    homepage    = "http://software.clapper.org/daemonize/";
+-    license     = licenses.bsd3;
++    homepage = "http://software.clapper.org/daemonize/";
++    license = licenses.bsd3;
+     platforms = with platforms; linux ++ freebsd ++ darwin;
+   };
+ }
