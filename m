@@ -1,35 +1,43 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] pkgs/tools: switch to fetchFromGitHub part 2
-Date: Sun, 19 Sep 2021 21:01:41 +0000
-Message-ID: <138573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] b2sum: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 21:01:42 +0000
+Message-ID: <138573.patch.7cfe1ab75b09@nixpkgs.nixlore.dev>
+In-Reply-To: <138573@nixpkgs.nixlore.dev>
+References: <138573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138573/commits/7cfe1ab75b0996cf87457b9bb50ae66d4dea4a8b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-use fetchFromGitHub
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138573
-base-commit: e83a6a94fae214005e1e84551fe06e2b375ae56d
+ pkgs/tools/security/b2sum/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/b2sum/default.nix b/pkgs/tools/security/b2sum/default.nix
+index 393043df6758..bf415e7554e6 100644
+--- a/pkgs/tools/security/b2sum/default.nix
++++ b/pkgs/tools/security/b2sum/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchzip, openmp ? null }:
++{ lib, stdenv, fetchFromGitHub, openmp ? null }:
+ 
+ with lib;
+ 
+@@ -6,9 +6,11 @@ stdenv.mkDerivation {
+   pname = "b2sum";
+   version = "unstable-2018-06-11";
+ 
+-  src = fetchzip {
+-    url = "https://github.com/BLAKE2/BLAKE2/archive/320c325437539ae91091ce62efec1913cd8093c2.tar.gz";
+-    sha256 = "0agmc515avdpr64bsgv87wby2idm0d3wbndxzkhdfjgzhgv0rb8k";
++  src = fetchFromGitHub {
++    owner = "BLAKE2";
++    repo = "BLAKE2";
++    rev = "320c325437539ae91091ce62efec1913cd8093c2";
++    sha256 = "E60M9oP/Sdfg/L3ZxUcDtUXhFz9oP72IybdtVUJh9Sk=";
+   };
+ 
+   sourceRoot = "source/b2sum";
