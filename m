@@ -1,15 +1,15 @@
-From: "thbkrshw" <thbkrshw@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sysz: init at 1.2.2
-Date: Sun, 19 Sep 2021 08:37:09 +0000
-Message-ID: <138507.c922437182@nixpkgs.nixlore.dev>
-In-Reply-To: <138507@nixpkgs.nixlore.dev>
-References: <138507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfis: 0.6.5 -> 0.6.9
+Date: Sun, 19 Sep 2021 08:39:20 +0000
+Message-ID: <138103.c922437426@nixpkgs.nixlore.dev>
+In-Reply-To: <138103@nixpkgs.nixlore.dev>
+References: <138103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138507#issuecomment-922437182
-X-GitHub-Login: thbkrshw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138103#issuecomment-922437426
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #138472
+@ofborg build alfis alfis-nogui
