@@ -1,17 +1,19 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seatd: 0.5.0 -> 0.6.2
-Date: Sun, 19 Sep 2021 18:54:50 +0000
-Message-ID: <138408.r758176740@nixpkgs.nixlore.dev>
-In-Reply-To: <138408@nixpkgs.nixlore.dev>
-References: <138408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove @sdll from maintainers
+Date: Sun, 19 Sep 2021 18:59:58 +0000
+Message-ID: <138388.c922520357@nixpkgs.nixlore.dev>
+In-Reply-To: <138388@nixpkgs.nixlore.dev>
+References: <138388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138408#pullrequestreview-758176740
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138388#issuecomment-922520357
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+i personally prefer having
+```
+maintainers = with maintainers; [ ];
+```
+instead of removing the whole line
