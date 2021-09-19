@@ -1,20 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs/servers: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 13:31:33 +0000
-Message-ID: <138526.rc711745661@nixpkgs.nixlore.dev>
-In-Reply-To: <138526.rc711745580@nixpkgs.nixlore.dev>
-References: <138526@nixpkgs.nixlore.dev> <138526.rc711745580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pomerium: 0.14.7 -> 0.15.7
+Date: Sun, 19 Sep 2021 13:32:43 +0000
+Message-ID: <138359.c922474627@nixpkgs.nixlore.dev>
+In-Reply-To: <138359@nixpkgs.nixlore.dev>
+References: <138359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526#discussion_r711745661
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138359#issuecomment-922474627
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix b/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, stdenv, fetchurl, apacheHttpd }:
-> +{ lib, stdenv, fetchFromGitHub, apacheHttpd }:
-
-still required according to evaluation.
+OK, this gn bump doesn't work with this v8 build... Taking a look.
