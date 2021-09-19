@@ -1,29 +1,18 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fabla: init at 1.3.2
-Date: Sun, 19 Sep 2021 09:55:55 +0000
-Message-ID: <138505.rc711717746@nixpkgs.nixlore.dev>
-In-Reply-To: <138505.patch.0d9d5d50dd82@nixpkgs.nixlore.dev>
-References: <138505@nixpkgs.nixlore.dev> <138505.patch.0d9d5d50dd82@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firejail: Remove symlink check patch
+Date: Sun, 19 Sep 2021 09:57:40 +0000
+Message-ID: <138514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138505#discussion_r711717746
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138514
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/fabla/default.nix b/pkgs/applications/audio/fabla/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    libxcb
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "http://openavproductions.com/fabla/"; 
-> +    description = "Fabla is an open-source LV2 drum sampler plugin instrument.";
-> +    license = licenses.gpl2;
-> +    maintainers = with maintainers; [ prusnak horhik];
+This patch fixes an issue using Firejail on NixOS mentioned here https://github.com/netblue30/firejail/issues/2758#issuecomment-805174951
+Even one specifies a custom hosts file with command line argument `--hosts-file`, firejail is still checking if `/etc/hosts` is a symlink and fails. This patch removes the check which is not needed on NixOS.
 
-```suggestion
-    maintainers = with maintainers; [ prusnak horhik ];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138514
+base-commit: 5a4d8e54c3b252700e85774c8189f078447876bb
