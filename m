@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ksnip: init at 1.9.1
-Date: Sun, 19 Sep 2021 08:53:59 +0000
-Message-ID: <138064.rc711709886@nixpkgs.nixlore.dev>
-In-Reply-To: <138064.patch.53c4bea5093f@nixpkgs.nixlore.dev>
-References: <138064@nixpkgs.nixlore.dev> <138064.patch.53c4bea5093f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/lock-kernel-modules: use `udevadm settle`"
+Date: Sun, 19 Sep 2021 08:55:05 +0000
+Message-ID: <138473.c922439374@nixpkgs.nixlore.dev>
+In-Reply-To: <138473@nixpkgs.nixlore.dev>
+References: <138473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138064#discussion_r711709886
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138473#issuecomment-922439374
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ksnip/default.nix b/pkgs/tools/misc/ksnip/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +      - Tabs for screenshots and images.
-> +      - Open existing images via dialog, drag-and-drop or paste from clipboard.
-> +      - Run as single instance application (secondary instances send cli parameter to primary instance).
-> +      - Pin screenshots in frameless windows that stay atop other windows.
-> +      - User-defined actions for taking screenshot and post-processing.
-> +      - Many configuration options.
-> +    '';
-> +    license = licenses.gpl2;
+I think the problem is that I had to move `defaultUnit` (multi-user.target) from `after` to `before` to make the `nixosTests.hardened` test pass. Without this the kernel would lock too late.
 
-Please specify GPL2-only / GPL2-or-later.
+Doing what you suggest will fix the networking, but more things will still break, probably.
