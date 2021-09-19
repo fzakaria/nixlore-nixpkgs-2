@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option does not support flakes
-Date: Tue, 14 Sep 2021 07:00:02 +0000
-Message-ID: <97855.c918866548@nixpkgs.nixlore.dev>
-In-Reply-To: <97855@nixpkgs.nixlore.dev>
-References: <97855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] foundationdb: add branch 6.2
+Date: Sun, 19 Sep 2021 01:23:42 +0000
+Message-ID: <97683.c922398165@nixpkgs.nixlore.dev>
+In-Reply-To: <97683@nixpkgs.nixlore.dev>
+References: <97683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97855#issuecomment-918866548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97683#issuecomment-922398165
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
