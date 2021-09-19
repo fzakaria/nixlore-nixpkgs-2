@@ -1,38 +1,60 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-llvm-lines: init at 0.4.11
-Date: Sun, 19 Sep 2021 17:27:25 +0000
-Message-ID: <138552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-llvm-lines: init at 0.4.11
+Date: Sun, 19 Sep 2021 17:27:26 +0000
+Message-ID: <138552.patch.cab1a84f28cf@nixpkgs.nixlore.dev>
+In-Reply-To: <138552@nixpkgs.nixlore.dev>
+References: <138552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138552/commits/cab1a84f28cf61d6a5c4a167afb5e712ca8d88c7
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-cargo-llvm-lines is a cargo subcommand to count the number of lines of LLVM IR across all instantiations of a generic function
-
-https://github.com/dtolnay/cargo-llvm-lines
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138552
-base-commit: 07d82812bcc3c6ee3a97feca06faecf83516522a
+ .../tools/rust/cargo-llvm-lines/default.nix   | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/cargo-llvm-lines/default.nix
+
+diff --git a/pkgs/development/tools/rust/cargo-llvm-lines/default.nix b/pkgs/development/tools/rust/cargo-llvm-lines/default.nix
+new file mode 100644
+index 000000000000..570f92d5e855
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-llvm-lines/default.nix
+@@ -0,0 +1,22 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-llvm-lines";
++  version = "0.4.11";
++
++  src = fetchFromGitHub {
++    owner = "dtolnay";
++    repo = pname;
++    rev = version;
++    sha256 = "1p1agxsarkhw1mlqxawb2pj0fvsdyvi1rpp11p2k7fm341z1j71p";
++  };
++
++  cargoSha256 = "1b5py9md3lkqjyn9jkl6bdynfri0yvqvrfj2frbps0hqbxiv30jl";
++
++  meta = with lib; {
++    description = "Count the number of lines of LLVM IR across all instantiations of a generic function";
++    homepage = "https://github.com/dtolnay/cargo-llvm-lines";
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb1330550ecd..1bbd85cf2d95 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12369,6 +12369,7 @@ with pkgs;
+   cargo-kcov = callPackage ../tools/package-management/cargo-kcov { };
+   cargo-graph = callPackage ../tools/package-management/cargo-graph { };
+   cargo-license = callPackage ../tools/package-management/cargo-license { };
++  cargo-llvm-lines = callPackage ../development/tools/rust/cargo-llvm-lines { };
+   cargo-outdated = callPackage ../tools/package-management/cargo-outdated {};
+   cargo-release = callPackage ../tools/package-management/cargo-release {
+     inherit (darwin.apple_sdk.frameworks) Security;
