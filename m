@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ng: fix redis connection
-Date: Sun, 19 Sep 2021 05:28:04 +0000
-Message-ID: <138438.c922417732@nixpkgs.nixlore.dev>
-In-Reply-To: <138438@nixpkgs.nixlore.dev>
-References: <138438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] atftp: 0.7.4 -> 0.7.5, enable tests
+Date: Sun, 19 Sep 2021 06:13:13 +0000
+Message-ID: <138456.c922421534@nixpkgs.nixlore.dev>
+In-Reply-To: <138456@nixpkgs.nixlore.dev>
+References: <138456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138438#issuecomment-922417732
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138456#issuecomment-922421534
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have an idea about why two tests fail on aarch64?
+@ofborg eval
+@ofborg build atftp
