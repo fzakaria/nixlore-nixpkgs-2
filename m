@@ -1,17 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastavro: init at 1.4.4
-Date: Sat, 18 Sep 2021 22:47:26 +0000
-Message-ID: <137685.c922384357@nixpkgs.nixlore.dev>
-In-Reply-To: <137685@nixpkgs.nixlore.dev>
-References: <137685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] orjson: init at 3.6.3
+Date: Sun, 19 Sep 2021 02:50:37 +0000
+Message-ID: <137969.c922406717@nixpkgs.nixlore.dev>
+In-Reply-To: <137969@nixpkgs.nixlore.dev>
+References: <137969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137685#issuecomment-922384357
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137969#issuecomment-922406717
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please squash the commit? Thanks.
+Result of `nixpkgs-review pr 137969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sure, done in https://github.com/NixOS/nixpkgs/commit/501cff7c32b2e664a74ca9e00073851cfa679a84
+  2 packages built:
+
+- python38Packages.orjson
+- python39Packages.orjson
