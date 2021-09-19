@@ -1,19 +1,37 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pkgs/tools: switch to fetchFromGitHub part 2
-Date: Sun, 19 Sep 2021 22:13:35 +0000
-Message-ID: <138573.c922545121@nixpkgs.nixlore.dev>
-In-Reply-To: <138573@nixpkgs.nixlore.dev>
-References: <138573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.zeroconf: 0.36.4 -> 0.36.5
+Date: Sun, 19 Sep 2021 22:16:25 +0000
+Message-ID: <138585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138573#issuecomment-922545121
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138585
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sha256` is already deprecated and replaced by `hash`.
-i wrote an shell-script to automatically recalculate the hashes.
+###### Motivation for this change
+Update to new upstream release 0.36.5
 
-i perfectly understand why you want the `sha256`.
-On the other hand i am not feeling well by being slowed down by software that it is not dependent on. Ideally the software should be updated. if i see it correctly `nix-update` supports it already: [structure](https://github.com/Mic92/nix-update/blob/b167cc623191bc8bb1afbc7f3ab5ac0a039f70dd/nix_update/eval.py#L28), [calculating hashes](https://github.com/Mic92/nix-update/blob/b167cc623191bc8bb1afbc7f3ab5ac0a039f70dd/nix_update/update.py#L54)
+Change log: https://github.com/jstasiak/python-zeroconf/releases/tag/0.36.5
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138585
+base-commit: 1857bae31011d823bb0f4a0349a28d2aab2b7279
