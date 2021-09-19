@@ -1,41 +1,50 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] fcgiwrap: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 13:28:32 +0000
-Message-ID: <138526.patch.3c1229409876@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] apacheHttpdPackages.mod_fastcgi: switch to fetchFromGitHub & mark as broken
+Date: Sun, 19 Sep 2021 13:28:33 +0000
+Message-ID: <138526.patch.c85679ef62f5@nixpkgs.nixlore.dev>
 In-Reply-To: <138526@nixpkgs.nixlore.dev>
 References: <138526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526/commits/3c12294098762298166a210558c781df092b9846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526/commits/c85679ef62f5071bf548759b190ea071684aaa6b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/fcgiwrap/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../http/apache-modules/mod_fastcgi/default.nix       | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/fcgiwrap/default.nix b/pkgs/servers/fcgiwrap/default.nix
-index 3e0a4e5d9940..eee65c3a5d1f 100644
---- a/pkgs/servers/fcgiwrap/default.nix
-+++ b/pkgs/servers/fcgiwrap/default.nix
-@@ -1,12 +1,14 @@
--{ lib, stdenv, fetchurl, systemd, fcgi, autoreconfHook, pkg-config }:
-+{ lib, stdenv, fetchFromGitHub, systemd, fcgi, autoreconfHook, pkg-config }:
+diff --git a/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix b/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix
+index eeabbc1f30dc..39f21b189378 100644
+--- a/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix
++++ b/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, apacheHttpd }:
++{ lib, stdenv, fetchFromGitHub, fetchurl, apacheHttpd }:
  
- stdenv.mkDerivation rec {
-   pname = "fcgiwrap";
-   version = "1.1.0";
+ let
+   apache-24-patch = fetchurl {
+@@ -11,9 +11,11 @@ stdenv.mkDerivation rec {
+   pname = "mod_fastcgi";
+   version = "2.4.7.1";
  
 -  src = fetchurl {
--    url = "https://github.com/gnosek/fcgiwrap/archive/${version}.tar.gz";
--    sha256 = "07y6s4mm86cv7p1ljz94sxnqa89y9amn3vzwsnbq5hrl4vdy0zac";
+-    url = "https://github.com/FastCGI-Archives/mod_fastcgi/archive/${version}.tar.gz";
+-    sha256 = "12g6vcfl9jl8rqf8lzrkdxg2ngca310d3d6an563xqcgrkp8ga55";
 +  src = fetchFromGitHub {
-+    owner = "gnosek";
-+    repo = "fcgiwrap";
++    owner = "FastCGI-Archives";
++    repo = "mod_fastcgi";
 +    rev = version;
-+    hash = "sha256-znAsZk+aB2XO2NK8Mjc+DLwykYKHolnVQPErlaAx3Oc=";
++    hash = "sha256-ovir59kCjKkgbraX23nsmzlMzGdeNTyj3MQd8cgvLsg=";
    };
  
-   NIX_CFLAGS_COMPILE = "-Wno-error=implicit-fallthrough";
+   patches = [ apache-24-patch ];
+@@ -42,5 +44,6 @@ stdenv.mkDerivation rec {
+ 
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.peti ];
++    broken = true; # patch 'compile-against-apache24.diff' no longer works
+   };
+ }
