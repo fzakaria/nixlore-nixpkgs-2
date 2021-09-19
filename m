@@ -1,55 +1,42 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] contacts: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 16:59:13 +0000
-Message-ID: <138550.patch.c1429659c750@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] profile-sync-daemon: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 16:59:14 +0000
+Message-ID: <138550.patch.4d0269b8cec4@nixpkgs.nixlore.dev>
 In-Reply-To: <138550@nixpkgs.nixlore.dev>
 References: <138550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138550/commits/c1429659c7508afd42726773395d64600158f702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138550/commits/4d0269b8cec47d27476a2535ea4be897cc510036
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/contacts/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/tools/misc/profile-sync-daemon/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/contacts/default.nix b/pkgs/tools/misc/contacts/default.nix
-index 7b652f36a19f..e0b1613735f8 100644
---- a/pkgs/tools/misc/contacts/default.nix
-+++ b/pkgs/tools/misc/contacts/default.nix
+diff --git a/pkgs/tools/misc/profile-sync-daemon/default.nix b/pkgs/tools/misc/profile-sync-daemon/default.nix
+index d0bd0c76a839..c14d3b07a37c 100644
+--- a/pkgs/tools/misc/profile-sync-daemon/default.nix
++++ b/pkgs/tools/misc/profile-sync-daemon/default.nix
 @@ -1,12 +1,14 @@
--{ lib, stdenv, fetchurl, xcbuildHook, Foundation, AddressBook }:
-+{ lib, stdenv, fetchFromGitHub, xcbuildHook, Foundation, AddressBook }:
+-{ lib, stdenv, fetchurl, util-linux, coreutils}:
++{ lib, stdenv, fetchFromGitHub, util-linux, coreutils }:
  
- stdenv.mkDerivation {
-   version = "1.1a-3";
-   pname = "contacts";
+ stdenv.mkDerivation rec {
+-  version = "6.44";
+   pname = "profile-sync-daemon";
++  version = "6.44";
  
 -  src = fetchurl {
--    url = "https://github.com/dhess/contacts/archive/4092a3c6615d7a22852a3bafc44e4aeeb698aa8f.tar.gz";
--    sha256 = "0wdqc1ndgrdhqapvvgx5xihc750szv08lp91x4l6n0gh59cpxpg3";
+-    url = "https://github.com/graysky2/profile-sync-daemon/archive/v${version}.tar.gz";
+-    sha256 = "sha256-+iQr7T99X/jYYgq0xNHLPCJG5mZU/6dN76Z1FB51Z54=";
 +  src = fetchFromGitHub {
-+    owner = "dhess";
-+    repo = "contacts";
-+    rev = "4092a3c6615d7a22852a3bafc44e4aeeb698aa8f";
-+    hash = "sha256-Li/c5uf9rfpuU+hduuSm7EmhVwIIkS72dqzmN+0cE3A=";
++    owner = "graysky2";
++    repo = "profile-sync-daemon";
++    rev = "v${version}";
++    hash = "sha256-7sEC2b4mzgbDTFgpH5abZ/kiwEmGdbKkTLiD73Efdls=";
    };
  
-   nativeBuildInputs = [ xcbuildHook ];
-@@ -19,10 +21,10 @@ stdenv.mkDerivation {
- 
-   meta = with lib; {
-     description = "Access contacts from the Mac address book from command-line";
--    homepage    = "http://www.gnufoo.org/contacts/contacts.html";
--    license     = licenses.gpl2;
-+    homepage = "http://www.gnufoo.org/contacts/contacts.html";
-+    license = licenses.gpl2;
-     maintainers = with maintainers; [ jwiegley ];
--    platforms   = lib.platforms.darwin;
-+    platforms = lib.platforms.darwin;
-     hydraPlatforms = lib.platforms.darwin;
-   };
- }
+   installPhase = ''
