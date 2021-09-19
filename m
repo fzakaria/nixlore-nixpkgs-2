@@ -1,19 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] joplin-desktop: 2.3.5 -> 2.4.6
-Date: Sun, 19 Sep 2021 18:49:34 +0000
-Message-ID: <138041.c922519028@nixpkgs.nixlore.dev>
-In-Reply-To: <138041@nixpkgs.nixlore.dev>
-References: <138041@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_submitting-changes.chapter.md:_add_rules_of_thu?= =?utf-8?q?mb_for_master/staging_=E2=80=A6?=
+Date: Sun, 19 Sep 2021 20:52:59 +0000
+Message-ID: <138052.rc711801427@nixpkgs.nixlore.dev>
+In-Reply-To: <138052.rc709609897@nixpkgs.nixlore.dev>
+References: <138052@nixpkgs.nixlore.dev> <138052.rc709609897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138041#issuecomment-922519028
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052#discussion_r711801427
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, its better practice to make a separate branch for contributions. ie: joplin-desktop-2.4.6
+> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+> @@ -234,6 +234,15 @@ digraph {
+>  
+>  The `master` branch is the main development branch. It should only see non-breaking commits that do not cause mass rebuilds.
+>  
+> +The guideline for proposed change is good for `master` branch:
+> +
+> +- Rebuild count is less than 1000 dependent 1000.
 
-Commit message should've been one single commit: `joplin-desktop: 2.3.5 -> 2.4.6`
-
-You can learn how to squash commits at: https://git-rebase.io/
+Oh wow. That sentence did not survive the edits /o\. Reworded the whole section and transformed into `Important update with rebuild count less than 1000 dependent packages and does not contain heavyweight packages like chromium or firefox. `
