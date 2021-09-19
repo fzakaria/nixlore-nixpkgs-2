@@ -1,17 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-spellcheck: init at 0.8.13
-Date: Sun, 19 Sep 2021 02:42:13 +0000
-Message-ID: <138458.r758105911@nixpkgs.nixlore.dev>
-In-Reply-To: <138458@nixpkgs.nixlore.dev>
-References: <138458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prs: 0.2.13 -> 0.3.2
+Date: Sun, 19 Sep 2021 02:47:15 +0000
+Message-ID: <138220.merged.1632019635@nixpkgs.nixlore.dev>
+In-Reply-To: <138220@nixpkgs.nixlore.dev>
+References: <138220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138458#pullrequestreview-758105911
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138220
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Merged into master as 9358f9a9541aa2970e3bb0ac014707fb40f31af0.
