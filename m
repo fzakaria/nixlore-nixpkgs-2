@@ -1,15 +1,24 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "nix6839" <nix6839@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] element-{web,desktop}: 1.8.4 -> 1.8.5
-Date: Sun, 19 Sep 2021 03:31:33 +0000
-Message-ID: <138331.c922409597@nixpkgs.nixlore.dev>
-In-Reply-To: <138331@nixpkgs.nixlore.dev>
-References: <138331@nixpkgs.nixlore.dev>
+Subject: Package Request: Notion note app
+Date: Sun, 19 Sep 2021 04:03:44 +0000
+Message-ID: <138489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138331#issuecomment-922409597
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138489
+X-GitHub-Login: nix6839
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this. Was traveling so I didn't have time to look into it.
+**Project description**
+The all-in-one workspace for your notes, tasks, wikis, and databases.
+
+**Metadata**
+
+* homepage URL: <https://www.notion.so>
+* source URL: <https://github.com/notion-enhancer/notion-repackaged/releases>
+* license: MIT
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138489
