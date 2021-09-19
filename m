@@ -1,34 +1,24 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mesa: add llvm as dependency for llvm-config-native
-Date: Sun, 19 Sep 2021 20:42:36 +0000
-Message-ID: <138569.patch.5d30f708b952@nixpkgs.nixlore.dev>
-In-Reply-To: <138569@nixpkgs.nixlore.dev>
-References: <138569@nixpkgs.nixlore.dev>
+Subject: Chromium initial_preferences is not read
+Date: Sun, 19 Sep 2021 20:53:36 +0000
+Message-ID: <138570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138569/commits/5d30f708b952a5f86a5df33468a03ce4dff59b24
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138570
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/136926
----
- pkgs/development/libraries/mesa/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+### Describe the bug
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 1d7b73a54196..035ff3b6e9c3 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -93,6 +93,10 @@ self = stdenv.mkDerivation {
-     ++ lib.optional stdenv.isLinux "driversdev"
-     ++ lib.optional enableOpenCL "opencl";
- 
-+  preConfigure = ''
-+    PATH=${llvmPackages.libllvm.dev}/bin:$PATH
-+  '';
-+
-   # TODO: Figure out how to enable opencl without having a runtime dependency on clang
-   mesonFlags = [
-     "--sysconfdir=/etc"
+Some preferences can not be set via a enterprise policy. These can only be changed for newly created profiles by creating an `initial_preferences` file.
+
+I was expecting it to read `/etc/chromium/initial_preferences`, but strace told me it only looks at `/nix/store/ys7kd25ibqy3vf1rzsc0bh3xlaw12v2g-chromium-unwrapped-95.0.4638.10/libexec/chromium/initial_preferences`.
+
+One should be able to add an initial_preferences file without recompiling chromium.
+
+We should probably patch this function: https://source.chromium.org/chromium/chromium/src/+/main:chrome/browser/first_run/first_run_internal_linux.cc;l=21?q=kinitialpref
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138570
