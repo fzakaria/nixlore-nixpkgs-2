@@ -1,23 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/rust: add missing fetchfromGitHub to derivation example
-Date: Sun, 19 Sep 2021 14:01:23 +0000
-Message-ID: <138528.rc711749603@nixpkgs.nixlore.dev>
-In-Reply-To: <138528.rc711748709@nixpkgs.nixlore.dev>
-References: <138528@nixpkgs.nixlore.dev> <138528.rc711748709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq_8_14: init at 8.14+rc1
+Date: Sun, 19 Sep 2021 14:03:46 +0000
+Message-ID: <138274.c922479207@nixpkgs.nixlore.dev>
+In-Reply-To: <138274@nixpkgs.nixlore.dev>
+References: <138274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138528#discussion_r711749603
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138274#issuecomment-922479207
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -20,12 +20,16 @@ or use Mozilla's [Rust nightlies overlay](#using-the-rust-nightlies-overlay).
->  Rust applications are packaged by using the `buildRustPackage` helper from `rustPlatform`:
->  
->  ```nix
-> -{ lib, rustPlatform }:
-> +{ lib, fetchFromGitHub, rustPlatform }:
-
-I'm usually sorting with {lib, stdenv, pkgs} in front and the sorted lexicographically. The real ripgrep expression also has this order.
+IIUC the only blocking thing to merge this PR would be to understand the CI failure, but despite the failure being reproducible on ofborg runs, it is truly incomprehensible since it never occurred while building locally or on the coq-nix-toolbox CI (and I have checked that the derivations being built are the same). Are there some known outside parameters that can influence how a derivation is built? I believe that my initial build was sandboxed as it ran on my NixOS machine.
