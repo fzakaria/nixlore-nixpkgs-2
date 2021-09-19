@@ -1,30 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/misc: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 17:15:36 +0000
-Message-ID: <138536.rc711775116@nixpkgs.nixlore.dev>
-In-Reply-To: <138536.patch.c9cc172332a6@nixpkgs.nixlore.dev>
-References: <138536@nixpkgs.nixlore.dev> <138536.patch.c9cc172332a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md4c: fix generated pkg-config .pc files
+Date: Sun, 19 Sep 2021 17:16:36 +0000
+Message-ID: <138286.c922507064@nixpkgs.nixlore.dev>
+In-Reply-To: <138286@nixpkgs.nixlore.dev>
+References: <138286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138536#discussion_r711775116
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138286#issuecomment-922507064
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/xboxdrv/default.nix b/pkgs/misc/drivers/xboxdrv/default.nix
-> @@ -1,15 +1,27 @@
-> [...]
->    inherit version;
->  
-> -  src = fetchurl {
-> -    url = "https://github.com/xboxdrv/xboxdrv/archive/v${version}.tar.gz";
-> -    sha256 = "0jx2wqmc7602dxyj19n3h8x0cpy929h7c0h39vcc5rf0q74fh3id";
-> +  src = fetchFromGitHub {
-> +    owner = "xboxdrv";
-> +    repo = "xboxdrv";
-
-```suggestion
-    owner = pname;
-    repo = pname;
-```
+Maybe some [r13y](https://r13y.com/) issue? Anyway, thanks for the patch!
