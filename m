@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ristate: init at unstable-2021-09-10
-Date: Sun, 19 Sep 2021 22:08:08 +0000
-Message-ID: <137623.merged.1632089288@nixpkgs.nixlore.dev>
-In-Reply-To: <137623@nixpkgs.nixlore.dev>
-References: <137623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet: update all Jitsi components to stable release 6293
+Date: Sun, 19 Sep 2021 22:16:42 +0000
+Message-ID: <137681.c922545514@nixpkgs.nixlore.dev>
+In-Reply-To: <137681@nixpkgs.nixlore.dev>
+References: <137681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137623
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137681#issuecomment-922545514
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c47481db1ccd6e95b9cc90ffbf70f5980b24963f.
+Ah and https://nvd.nist.gov/vuln/detail/CVE-2021-39205 in jitsi-meet itself is fixed from 2.0.6173 onwards
