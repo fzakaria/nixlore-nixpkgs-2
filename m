@@ -1,15 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mandoc: 1.14.5 -> 1.14.6
-Date: Sun, 19 Sep 2021 19:15:16 +0000
-Message-ID: <138560.c922522365@nixpkgs.nixlore.dev>
-In-Reply-To: <138560@nixpkgs.nixlore.dev>
-References: <138560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svd2rust: 0.18.0 -> 0.19.0
+Date: Sun, 19 Sep 2021 19:16:05 +0000
+Message-ID: <138561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138560#issuecomment-922522365
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138561
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mandoc pkgsMusl.mandoc pkgsLLVM.mandoc pkgsStatic.mandoc
+###### Motivation for this change
+
+Update [svd2rust](https://github.com/rust-embedded/svd2rust) to the latest version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138561
+base-commit: 0428e50fc7940d786ff70e9e5181a4b1f0de69f3
