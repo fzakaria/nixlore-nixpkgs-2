@@ -1,35 +1,50 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] pkgs/tools/misc: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 16:59:10 +0000
-Message-ID: <138550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] aspcud: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 16:59:11 +0000
+Message-ID: <138550.patch.b6d6778447d9@nixpkgs.nixlore.dev>
+In-Reply-To: <138550@nixpkgs.nixlore.dev>
+References: <138550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138550/commits/b6d6778447d9bf240f1954d2b3ca3de70e067ea8
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-use fetchFromGitHub
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138550
-base-commit: e89c396d660e39d71e6a8ab88175405e75952138
+ pkgs/tools/misc/aspcud/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/aspcud/default.nix b/pkgs/tools/misc/aspcud/default.nix
+index a50bc311f247..ef1b6a5a4ca5 100644
+--- a/pkgs/tools/misc/aspcud/default.nix
++++ b/pkgs/tools/misc/aspcud/default.nix
+@@ -1,14 +1,22 @@
+-{ lib, stdenv, fetchzip
+-, boost, clasp, cmake, gringo, re2c
++{ lib
++, stdenv
++, fetchFromGitHub
++, boost
++, clasp
++, cmake
++, gringo
++, re2c
+ }:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.9.5";
+   pname = "aspcud";
+ 
+-  src = fetchzip {
+-    url = "https://github.com/potassco/aspcud/archive/v${version}.tar.gz";
+-    sha256 = "sha256-d04GPMoz6PMGq6iiul0zT1C9Mljdl9uJJ2C8MIwcmaw=";
++  src = fetchFromGitHub {
++    owner = "potassco";
++    repo = "aspcud";
++    rev = "v${version}";
++    hash = "sha256-d04GPMoz6PMGq6iiul0zT1C9Mljdl9uJJ2C8MIwcmaw=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
