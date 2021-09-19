@@ -1,40 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.scikit-hep-testdata: 0.4.7 -> 0.4.8
-Date: Sun, 19 Sep 2021 09:24:05 +0000
-Message-ID: <138510.patch.858995941834@nixpkgs.nixlore.dev>
-In-Reply-To: <138510@nixpkgs.nixlore.dev>
-References: <138510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/lock-kernel-modules: use `udevadm settle`"
+Date: Sun, 19 Sep 2021 09:26:15 +0000
+Message-ID: <138473.c922443083@nixpkgs.nixlore.dev>
+In-Reply-To: <138473@nixpkgs.nixlore.dev>
+References: <138473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138510/commits/8589959418348ec3e98361ceaf7ded75cd914f7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138473#issuecomment-922443083
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/scikit-hep-testdata/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-index ae982e4d3755..d4e31966da2c 100644
---- a/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-+++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-@@ -11,7 +11,7 @@
+Maybe, but I have to change the test for that. Can you try this patch? (to be applied after dc34788a)
+```
+diff --git a/nixos/modules/security/lock-kernel-modules.nix b/nixos/modules/security/lock-kernel-modules.nix
+index 3c4cc69e0e3..065587bc286 100644
+--- a/nixos/modules/security/lock-kernel-modules.nix
++++ b/nixos/modules/security/lock-kernel-modules.nix
+@@ -35,10 +35,10 @@ with lib;
+       wants = [ "systemd-udevd.service" ];
+       wantedBy = [ config.systemd.defaultUnit ];
  
- buildPythonPackage rec {
-   pname = "scikit-hep-testdata";
--  version = "0.4.7";
-+  version = "0.4.8";
-   format = "pyproject";
+-      before = [ config.systemd.defaultUnit ];
+       after =
+         [ "firewall.service"
+           "systemd-modules-load.service"
++           config.systemd.defaultUnit
+         ];
  
-   # fetch from github as we want the data files
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "scikit-hep";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0bydqgl7pxmj7nb952p08q64d15d8hbvfdnzkbx9wr71mw7cf3vm";
-+    sha256 = "0x5p42c9iqwdx15gdvccddlx4a5a8aix7h01345afrlgpnnpqcv4";
-   };
- 
-   nativeBuildInputs = [
+       unitConfig.ConditionPathIsReadWrite = "/proc/sys/kernel";
+```
