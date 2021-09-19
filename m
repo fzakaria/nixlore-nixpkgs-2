@@ -1,39 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python3Packages.cirq-core: 0.11.0 -> 0.12.0
-Date: Sun, 19 Sep 2021 08:08:17 +0000
-Message-ID: <138502@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python3Packages.cirq-core: 0.11.0 -> 0.12.0
+Date: Sun, 19 Sep 2021 08:08:18 +0000
+Message-ID: <138502.patch.1b87824b9487@nixpkgs.nixlore.dev>
+In-Reply-To: <138502@nixpkgs.nixlore.dev>
+References: <138502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138502/commits/1b87824b948749ce9cf7d1c67a56c025ffded52f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.12.0
-
-Change log: https://github.com/quantumlib/Cirq/releases/tag/v0.12.0
-
-Upstream restructured some parts and this requires additional packages.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138502
-base-commit: be5d1c3ca2cd5adc38a63b0c874e04d3ae943c17
+ .../python-modules/cirq-core/default.nix         | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
+index 54e2fa1954df..f4ed369517ca 100644
+--- a/pkgs/development/python-modules/cirq-core/default.nix
++++ b/pkgs/development/python-modules/cirq-core/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
+@@ -26,9 +26,10 @@
+ , freezegun
+ , pytest-asyncio
+ }:
++
+ buildPythonPackage rec {
+   pname = "cirq-core";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -36,7 +37,7 @@ buildPythonPackage rec {
+     owner = "quantumlib";
+     repo = "cirq";
+     rev = "v${version}";
+-    hash = "sha256-JaKTGnkYhzIFb35SGaho8DRupoT0JFYKA5+rJEq4oXw=";
++    sha256 = "sha256-NPaADiRoPL0KoLugtk0vsnTGuRDK85e4j9kHv9aO/Po=";
+   };
+ 
+   sourceRoot = "source/${pname}";
+@@ -45,8 +46,7 @@ buildPythonPackage rec {
+     substituteInPlace requirements.txt \
+       --replace "matplotlib~=3.0" "matplotlib" \
+       --replace "networkx~=2.4" "networkx" \
+-      --replace "numpy~=1.16" "numpy" \
+-      --replace "requests~=2.18" "requests"
++      --replace "numpy~=1.16" "numpy"
+   '';
+ 
+   propagatedBuildInputs = [
+@@ -89,10 +89,10 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    description = "A framework for creating, editing, and invoking Noisy Intermediate Scale Quantum (NISQ) circuits.";
++    description = "Framework for creating, editing, and invoking Noisy Intermediate Scale Quantum (NISQ) circuits";
+     homepage = "https://github.com/quantumlib/cirq";
+     changelog = "https://github.com/quantumlib/Cirq/releases/tag/v${version}";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ drewrisinger ];
++    maintainers = with maintainers; [ drewrisinger fab ];
+   };
+ }
