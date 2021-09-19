@@ -1,38 +1,48 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell: update maintainer script for merging and opening PR to also upload package versions to Hackage
-Date: Sun, 19 Sep 2021 01:04:13 +0000
-Message-ID: <138480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell: update script for merging `haskell-updates` PR to upload package versions to Hackage
+Date: Sun, 19 Sep 2021 01:04:14 +0000
+Message-ID: <138480.patch.5ecf5108337f@nixpkgs.nixlore.dev>
+In-Reply-To: <138480@nixpkgs.nixlore.dev>
+References: <138480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138480/commits/5ecf5108337f2ef55aad3c445140e160ef05b3db
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `maintainers/scripts/haskell/merge-and-open-pr.sh` to also upload Haskell package versions in NixOS to Hackage.  Also update a few other log messages and info in the docs.
-
-I've used the code here to merge https://github.com/NixOS/nixpkgs/pull/138316 and open https://github.com/NixOS/nixpkgs/pull/138596, so I'm thinking this should be working well now.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138480
-base-commit: c8eca71bc06a50e0128d0ea9b73db962703b8e0d
+ maintainers/scripts/haskell/merge-and-open-pr.sh | 3 +++
+ pkgs/development/haskell-modules/HACKING.md      | 4 ++++
+ 2 files changed, 7 insertions(+)
+
+diff --git a/maintainers/scripts/haskell/merge-and-open-pr.sh b/maintainers/scripts/haskell/merge-and-open-pr.sh
+index d73c09122350..66c336f199c8 100755
+--- a/maintainers/scripts/haskell/merge-and-open-pr.sh
++++ b/maintainers/scripts/haskell/merge-and-open-pr.sh
+@@ -75,6 +75,9 @@ fi
+ echo "Merging https://github.com/NixOS/nixpkgs/pull/${curr_haskell_updates_pr_num}..."
+ gh pr merge --repo NixOS/nixpkgs --merge "$curr_haskell_updates_pr_num"
+ 
++# Update the list of Haskell package versions in NixOS on Hackage.
++./maintainers/scripts/haskell/upload-nixos-package-list-to-hackage.sh
++
+ # Update stackage, Hackage hashes, and regenerate Haskell package set
+ echo "Updating Stackage..."
+ ./maintainers/scripts/haskell/update-stackage.sh --do-commit
+diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
+index 5e996548e495..df15f997203c 100644
+--- a/pkgs/development/haskell-modules/HACKING.md
++++ b/pkgs/development/haskell-modules/HACKING.md
+@@ -210,6 +210,10 @@ opening the next one.  When you want to merge the currently open
+     $ gh auth login
+     ```
+ 
++1.  Make sure you have setup your `~/.cabal/config` file for authentication
++    for uploading the NixOS package versions to Hackage.  See the following
++    section for details on how to do this.
++
+ 1.  Make sure you have correctly marked packages broken.  One of the previous
+     sections explains how to do this.
+ 
