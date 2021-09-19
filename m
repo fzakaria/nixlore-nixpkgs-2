@@ -1,10 +1,12 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] kwin: fix build against libglvnd 1.3.4+
-Date: Sun, 19 Sep 2021 18:43:11 +0000
-Message-ID: <138559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kwin: fix build against libglvnd 1.3.4+
+Date: Sun, 19 Sep 2021 18:43:12 +0000
+Message-ID: <138559.patch.879de382a6a0@nixpkgs.nixlore.dev>
+In-Reply-To: <138559@nixpkgs.nixlore.dev>
+References: <138559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138559/commits/879de382a6a086a33e2df931e681a84c76032b7d
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +16,30 @@ https://hydra.nixos.org/build/153586964
 https://bugs.kde.org/show_bug.cgi?id=440372
 https://invent.kde.org/plasma/kwin/-/merge_requests/1404
 https://invent.kde.org/plasma/kwin/-/merge_requests/1420
-
-###### Motivation for this change
-
-For https://github.com/NixOS/nixpkgs/pull/138268
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138559
-base-commit: 78ca5a3e457c7c1d3f1b77be60d8531426f875e6
+ pkgs/desktops/plasma-5/kwin/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
+index e6e49a591810..c650f4ef83df 100644
+--- a/pkgs/desktops/plasma-5/kwin/default.nix
++++ b/pkgs/desktops/plasma-5/kwin/default.nix
+@@ -40,6 +40,18 @@ mkDerivation {
+     ./0002-xwayland.patch
+     ./0003-plugins-qpa-allow-using-nixos-wrapper.patch
+     ./0001-NixOS-Unwrap-executable-name-for-.desktop-search.patch
++    # Fix build against libglvnd 1.3.4+
++    # Remove with release 5.22.90
++    (fetchpatch {
++      url = "https://invent.kde.org/plasma/kwin/-/commit/839710201c389b7f4ed248cb3818e755a37ce977.patch";
++      sha256 = "09rldhy0sbmqdfpyjzwm20cwnmrmj0w2751vyi5xlr414g0rzyc1";
++    })
++    # Fixup previous patch for i686
++    # Remove with release 5.22.90
++    (fetchpatch {
++      url = "https://invent.kde.org/plasma/kwin/-/commit/38e24ecd6416a975db0989c21b70d6a4cc242f35.patch";
++      sha256 = "0zsjmzswcnvfd2jm1c8i9aijpbap1141mjv6y4j282bplyqlp966";
++    })
+   ];
+   CXXFLAGS = [
+     ''-DNIXPKGS_XWAYLAND=\"${lib.getBin xwayland}/bin/Xwayland\"''
