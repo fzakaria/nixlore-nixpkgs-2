@@ -1,45 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] osm2xmap: use proj7
-Date: Sun, 19 Sep 2021 01:00:29 +0000
-Message-ID: <138479.patch.3553854f1297@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] xygrib: use proj_7
+Date: Sun, 19 Sep 2021 01:00:30 +0000
+Message-ID: <138479.patch.b73a99edcb55@nixpkgs.nixlore.dev>
 In-Reply-To: <138479@nixpkgs.nixlore.dev>
 References: <138479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479/commits/3553854f1297cd9ec0ab8b1acc47c10406ddf76d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479/commits/b73a99edcb559caeb80b137fa6286d02b2d4def4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It is incompatible with PROJ 8:
+https://github.com/opengribs/XyGrib/issues/200
 ---
- pkgs/applications/misc/osm2xmap/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/xygrib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/osm2xmap/default.nix b/pkgs/applications/misc/osm2xmap/default.nix
-index 4f2af99ab14d..f9f880050ed6 100644
---- a/pkgs/applications/misc/osm2xmap/default.nix
-+++ b/pkgs/applications/misc/osm2xmap/default.nix
+diff --git a/pkgs/applications/misc/xygrib/default.nix b/pkgs/applications/misc/xygrib/default.nix
+index 864ea27ede77..580faa360268 100644
+--- a/pkgs/applications/misc/xygrib/default.nix
++++ b/pkgs/applications/misc/xygrib/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, libroxml, proj, libyamlcpp, boost } :
-+{ lib, stdenv, fetchFromGitHub, libroxml, proj_7, libyamlcpp, boost } :
+-{ lib, stdenv, fetchFromGitHub, wrapQtAppsHook, cmake, bzip2, qtbase, qttools, libnova, proj, libpng, openjpeg }:
++{ lib, stdenv, fetchFromGitHub, wrapQtAppsHook, cmake, bzip2, qtbase, qttools, libnova, proj_7, libpng, openjpeg }:
  
  stdenv.mkDerivation rec {
-   pname = "osm2xmap";
-@@ -14,14 +14,14 @@ stdenv.mkDerivation rec {
-   makeFlags = [
-     "GIT_VERSION=${version}"
-     "GIT_TIMESTAMP="
--    "SHAREDIR=${placeholder "out"}/share/osm2xmap"
-+    "SHAREDIR=${placeholder "out"}/share/osm2xmap/"
-     "INSTALL_BINDIR=${placeholder "out"}/bin"
-     "INSTALL_MANDIR=${placeholder "out"}/share/man/man1"
-   ];
+   version = "1.2.6.1";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   };
  
-   NIX_CFLAGS_COMPILE = "-DACCEPT_USE_OF_DEPRECATED_PROJ_API_H";
+   nativeBuildInputs = [ cmake qttools wrapQtAppsHook ];
+-  buildInputs = [ bzip2 qtbase libnova proj openjpeg libpng ];
++  buildInputs = [ bzip2 qtbase libnova proj_7 openjpeg libpng ];
+   cmakeFlags = [ "-DOPENJPEG_INCLUDE_DIR=${openjpeg.dev}/include/openjpeg-${lib.versions.majorMinor openjpeg.version}" ]
+     ++ lib.optionals stdenv.isDarwin [ "-DLIBNOVA_LIBRARY=${libnova}/lib/libnova.dylib" ];
  
--  buildInputs = [ libroxml proj libyamlcpp boost ];
-+  buildInputs = [ libroxml proj_7 libyamlcpp boost ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/sembruk/osm2xmap";
