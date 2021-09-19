@@ -1,20 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs/servers: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 14:36:11 +0000
-Message-ID: <138526.rc711754531@nixpkgs.nixlore.dev>
-In-Reply-To: <138526.rc711745580@nixpkgs.nixlore.dev>
-References: <138526@nixpkgs.nixlore.dev> <138526.rc711745580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apycula: init at 0.0.1a9
+Date: Sun, 19 Sep 2021 14:46:10 +0000
+Message-ID: <138450.rc711755940@nixpkgs.nixlore.dev>
+In-Reply-To: <138450.rc711700414@nixpkgs.nixlore.dev>
+References: <138450@nixpkgs.nixlore.dev> <138450.rc711700414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526#discussion_r711754531
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138450#discussion_r711755940
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix b/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, stdenv, fetchurl, apacheHttpd }:
-> +{ lib, stdenv, fetchFromGitHub, apacheHttpd }:
+> diff --git a/pkgs/development/python-modules/apycula/default.nix b/pkgs/development/python-modules/apycula/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, pandas
+> +, pillow
+> +, crcmod
+> +, openpyxl
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "Apycula";
 
-is fixed
+Fixed.  Thank you for the review!
