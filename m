@@ -1,34 +1,34 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linkerd_edge: 21.8.2 -> 21.9.3
-Date: Sun, 19 Sep 2021 19:59:08 +0000
-Message-ID: <138563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linkerd_edge: 21.8.2 -> 21.9.3
+Date: Sun, 19 Sep 2021 19:59:09 +0000
+Message-ID: <138563.patch.e253005922e8@nixpkgs.nixlore.dev>
+In-Reply-To: <138563@nixpkgs.nixlore.dev>
+References: <138563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138563/commits/e253005922e824df12573a141e58c053db9ecd15
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-linkerd_edge: 21.8.2 -> 21.9.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138563
-base-commit: 39b0c5ecc5f2991470e5fba4bd83935d88ee0016
+ pkgs/applications/networking/cluster/linkerd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
+index da77ffad3afc..6d5d5d1bd4a3 100644
+--- a/pkgs/applications/networking/cluster/linkerd/default.nix
++++ b/pkgs/applications/networking/cluster/linkerd/default.nix
+@@ -64,8 +64,8 @@ in
+     };
+     edge = generic {
+       channel = "edge";
+-      version = "21.8.2";
+-      sha256 = "sha256-jMYJ/mLWvuje4ZRuRbzMaqhz8kyn1bYGITJxkyw5Fyg=";
+-      vendorSha256 = "sha256-18QB2GOxHfnP4GQaF0aohY5kEOg0xN/c+Sp33Ww/1uQ=";
++      version = "21.9.3";
++      sha256 = "0swqx4myvr24visj39icg8g90kj325pvf22bq447rnm0whq3cnyz";
++      vendorSha256 = "sha256-fMtAR66TwMNR/HCVQ9Jg3sJ0XBx2jUKDG7/ts0lEZM4=";
+     };
+   }
