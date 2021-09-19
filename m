@@ -1,39 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.plexapi: 4.7.0 -> 4.7.1
-Date: Sun, 19 Sep 2021 01:54:02 +0000
-Message-ID: <138484.patch.f573a1b2c435@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.aioswitcher: 2.0.5 -> 2.0.6
+Date: Sun, 19 Sep 2021 01:54:03 +0000
+Message-ID: <138484.patch.cba7d5d90e53@nixpkgs.nixlore.dev>
 In-Reply-To: <138484@nixpkgs.nixlore.dev>
 References: <138484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138484/commits/f573a1b2c435ee4e62edf9c24050e8674dfeafcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138484/commits/cba7d5d90e53094255b36816a04764a9803b4858
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plexapi/default.nix | 4 ++--
+ pkgs/development/python-modules/aioswitcher/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
-index 2df3e3a17c84..eba416fd3562 100644
---- a/pkgs/development/python-modules/plexapi/default.nix
-+++ b/pkgs/development/python-modules/plexapi/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/aioswitcher/default.nix b/pkgs/development/python-modules/aioswitcher/default.nix
+index a3146da188c0..f4d1541a1398 100644
+--- a/pkgs/development/python-modules/aioswitcher/default.nix
++++ b/pkgs/development/python-modules/aioswitcher/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "plexapi";
--  version = "4.7.0";
-+  version = "4.7.1";
-   disabled = pythonOlder "3.5";
+   pname = "aioswitcher";
+-  version = "2.0.5";
++  version = "2.0.6";
+   format = "pyproject";
  
    src = fetchFromGitHub {
-     owner = "pkkid";
-     repo = "python-plexapi";
+     owner = "TomerFi";
+     repo = pname;
      rev = version;
--    sha256 = "1gh36ln9ki69rs7ml9syqq956i996rdi145qffjwb3736zylrzkp";
-+    sha256 = "sha256-kZREcjLBSWXGULEKfWiherRCl5UXLOw4f3JFaqs8dXw=";
+-    sha256 = "sha256-q1toEKEqTJuZbsrqDjfbUWsQmrwiu2MtcoWqKKRUEJA=";
++    sha256 = "sha256-zgfgM3orhm2ZPp3Cf803adNzPeMOdRGX+sN6rhK1OT4=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
