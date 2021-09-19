@@ -1,41 +1,43 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] beanstalkd: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 13:28:30 +0000
-Message-ID: <138526.patch.3d9480f720d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] couchpotato: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 13:28:31 +0000
+Message-ID: <138526.patch.d69406b88cfb@nixpkgs.nixlore.dev>
 In-Reply-To: <138526@nixpkgs.nixlore.dev>
 References: <138526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526/commits/3d9480f720d861d718487aa2c5fc9b6b8370a47a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526/commits/d69406b88cfb6a21a69e376da0b5fb44f97ba4eb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/beanstalkd/default.nix | 10 ++++++----
+ pkgs/servers/couchpotato/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/beanstalkd/default.nix b/pkgs/servers/beanstalkd/default.nix
-index 9bfe3182d653..71966a32cf0f 100644
---- a/pkgs/servers/beanstalkd/default.nix
-+++ b/pkgs/servers/beanstalkd/default.nix
-@@ -1,12 +1,14 @@
--{ lib, stdenv, fetchurl, installShellFiles, nixosTests }:
-+{ lib, stdenv, fetchFromGitHub, installShellFiles, nixosTests }:
+diff --git a/pkgs/servers/couchpotato/default.nix b/pkgs/servers/couchpotato/default.nix
+index 40941123ebc4..d276c02487df 100644
+--- a/pkgs/servers/couchpotato/default.nix
++++ b/pkgs/servers/couchpotato/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, python2Packages, lib }:
++{ fetchFromGitHub, python2Packages, lib }:
  
- stdenv.mkDerivation rec {
-   version = "1.12";
-   pname = "beanstalkd";
+ with python2Packages;
+ 
+@@ -7,9 +7,11 @@ buildPythonApplication rec {
+   version = "3.0.1";
+   disabled = isPy3k;
  
 -  src = fetchurl {
--    url = "https://github.com/kr/beanstalkd/archive/v${version}.tar.gz";
--    sha256 = "0gw8aygysnjzzfjgfzivy5vajla9adg2zcr4h8rrdf0xyykpwfpl";
+-    url = "https://github.com/CouchPotato/CouchPotatoServer/archive/build/${version}.tar.gz";
+-    sha256 = "1xwjis3ijh1rff32mpdsphmsclf0lkpd3phpgxkccrigq1m9r3zh";
 +  src = fetchFromGitHub {
-+    owner = "kr";
-+    repo = "beanstalkd";
-+    rev = "v${version}";
-+    hash = "sha256-HChpVZ02l08CObrb4+ZEjBiXeQMMYi6zhSWUTDxuEao=";
++    owner = "CouchPotato";
++    repo = "CouchPotatoServer";
++    rev = "build/${version}";
++    hash = "sha256-0k8MqLnqYjhHPE9/jncTFIj1T4F2aXU4mXdeEimDB7M=";
    };
  
-   hardeningDisable = [ "fortify" ];
+   format = "other";
