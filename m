@@ -1,20 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.22.1 -> 1.22.2
-Date: Sun, 19 Sep 2021 00:15:33 +0000
-Message-ID: <138135.c922392713@nixpkgs.nixlore.dev>
-In-Reply-To: <138135@nixpkgs.nixlore.dev>
-References: <138135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] opencv3: fix build
+Date: Sun, 19 Sep 2021 00:15:45 +0000
+Message-ID: <138353.r758100159@nixpkgs.nixlore.dev>
+In-Reply-To: <138353@nixpkgs.nixlore.dev>
+References: <138353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138135#issuecomment-922392713
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138353#pullrequestreview-758100159
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138135` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+WFM macos 10.15
 
-- kubectl
-- kubernetes
+Reviewed-by: risicle <risicle@users.noreply.github.com>
