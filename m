@@ -1,96 +1,48 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] qgis: fix build with PROJ 8
-Date: Sun, 19 Sep 2021 01:00:36 +0000
-Message-ID: <138479.patch.042eebd8d91c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python3Packages.geopandas: fix tests
+Date: Sun, 19 Sep 2021 01:00:37 +0000
+Message-ID: <138479.patch.7e6325efd413@nixpkgs.nixlore.dev>
 In-Reply-To: <138479@nixpkgs.nixlore.dev>
 References: <138479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479/commits/042eebd8d91c16fbe44186bbf33b478c9edb780b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479/commits/7e6325efd413bd72df9b9a89af9669f843120b11
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Schütz <nix@dotlambda.de>
 ---
- pkgs/applications/gis/qgis/unwrapped.nix | 55 ++++++++++++++++++++----
- 1 file changed, 47 insertions(+), 8 deletions(-)
+ .../python-modules/geopandas/default.nix          | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index bdd8ace1e3d5..70b5ffcc707c 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -1,9 +1,42 @@
--{ mkDerivation, lib, fetchFromGitHub, cmake, ninja, flex, bison, proj, geos
--, xlibsWrapper, sqlite, gsl, qwt, fcgi, python3Packages, libspatialindex
--, libspatialite, postgresql, txt2tags, openssl, libzip, hdf5, netcdf, exiv2
--, protobuf, qtbase, qtsensors, qca-qt5, qtkeychain, qscintilla, qtserialport
--, qtxmlpatterns, withGrass ? true, grass, withWebKit ? true, qtwebkit }:
--with lib;
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, fetchpatch
-+, cmake
-+, ninja
-+, flex
-+, bison
-+, proj
-+, geos
-+, xlibsWrapper
-+, sqlite
-+, gsl
-+, qwt
-+, fcgi
-+, python3Packages
-+, libspatialindex
-+, libspatialite
-+, postgresql
-+, txt2tags
-+, openssl
-+, libzip
-+, hdf5
-+, netcdf
-+, exiv2
-+, protobuf
-+, qtbase
-+, qtsensors
-+, qca-qt5
-+, qtkeychain
-+, qscintilla
-+, qtserialport
-+, qtxmlpatterns
-+, withGrass ? true
-+, grass
-+, withWebKit ? true
-+, qtwebkit
-+}:
-+
- let
-   pythonBuildInputs = with python3Packages; [
-     qscintilla-qt5
-@@ -25,8 +58,7 @@ let
-   ];
- in mkDerivation rec {
-   version = "3.16.10";
--  pname = "qgis";
--  name = "${pname}-unwrapped-${version}";
-+  pname = "qgis-unwrapped";
+diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
+index 7bd45a2b46ee..82acdbb8548e 100644
+--- a/pkgs/development/python-modules/geopandas/default.nix
++++ b/pkgs/development/python-modules/geopandas/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPythonPackage, fetchFromGitHub, pythonOlder
++{ lib, stdenv, buildPythonPackage, fetchFromGitHub, fetchpatch, pythonOlder
+ , pandas, shapely, fiona, pyproj
+ , pytestCheckHook, Rtree }:
  
-   src = fetchFromGitHub {
-     owner = "qgis";
-@@ -35,6 +67,13 @@ in mkDerivation rec {
-     sha256 = "sha256-/lsfyTDlkZNIVHg5qgZW7qfOyTC2+1r3ZbsnQmEdy30=";
+@@ -14,6 +14,19 @@ buildPythonPackage rec {
+     sha256 = "sha256-58X562OkRzZ4UTNMTwXW4U5czoa5tbSMBCcE90DqbaE=";
    };
  
 +  patches = [
 +    (fetchpatch {
-+      url = "https://github.com/qgis/QGIS/commit/fc1ac8bef8dcc3194857ecd32519aca4867b4fa1.patch";
-+      sha256 = "106smg3drx8c7yxzfhd1c7xrq757l5cfxx8lklihyvr4a7wc9gpy";
++      name = "skip-pandas-master-fillna-test.patch";
++      url = "https://github.com/geopandas/geopandas/pull/1878.patch";
++      sha256 = "1yw3i4dbhaq7f02n329b9y2cqxbwlz9db81mhgrfc7af3whwysdb";
++    })
++    (fetchpatch {
++      name = "fix-proj4strings-test.patch";
++      url = "https://github.com/geopandas/geopandas/pull/1958.patch";
++      sha256 = "0kzmpq5ry87yvhqr6gnh9p2606b06d3ynzjvw0hpp9fncczpc2yn";
 +    })
 +  ];
 +
-   passthru = {
-     inherit pythonBuildInputs;
-     inherit python3Packages;
+   propagatedBuildInputs = [
+     pandas
+     shapely
