@@ -1,39 +1,79 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wget: 1.21.1 -> 1.21.2
-Date: Sun, 19 Sep 2021 15:57:42 +0000
-Message-ID: <138543.patch.c1f3dffbeea8@nixpkgs.nixlore.dev>
-In-Reply-To: <138543@nixpkgs.nixlore.dev>
-References: <138543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] proj: 7.2.1 -> 8.1.1
+Date: Sun, 19 Sep 2021 15:59:09 +0000
+Message-ID: <138479.c922496264@nixpkgs.nixlore.dev>
+In-Reply-To: <138479@nixpkgs.nixlore.dev>
+References: <138479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138543/commits/c1f3dffbeea830ed80d9c6a1ef25e00009462cd2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479#issuecomment-922496264
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-31879.
+Result of `nixpkgs-review pr 138479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 303cce3fa06ef9bd97e9fcd35b8c5be683800995)
----
- pkgs/tools/networking/wget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  3 packages marked as broken and skipped:
 
-diff --git a/pkgs/tools/networking/wget/default.nix b/pkgs/tools/networking/wget/default.nix
-index efdd16e630bc..423363b56c28 100644
---- a/pkgs/tools/networking/wget/default.nix
-+++ b/pkgs/tools/networking/wget/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wget";
--  version = "1.21.1";
-+  version = "1.21.2";
- 
-   src = fetchurl {
-     url = "mirror://gnu/wget/${pname}-${version}.tar.lz";
--    sha256 = "sha256-25u+U0fm+qBvx4gF7rgIsmiXlFXq2QA6YIVpydT8kK0=";
-+    sha256 = "sha256-FyejMKhqyss+V2Fc4mj18pl4v3rexKvmow03Age8kbM=";
-   };
- 
-   patches = [
+- openspace
+- python39Packages.basemap
+- qlandkartegt
+
+  1 package failed to build:
+
+- gplates
+
+  51 packages built:
+
+- cloudcompare
+- gdal (python39Packages.gdal)
+- gdal_2
+- gmt
+- libLAS
+- libgeotiff
+- libspatialite
+- mapproxy
+- merkaartor
+- octavePackages.octproj
+- openorienteering-mapper
+- osm2pgsql
+- osm2xmap
+- paraview
+- pdal
+- postgis (postgresql13Packages.postgis)
+- postgresql11Packages.postgis
+- postgresql12Packages.postgis
+- proj
+- proj7
+- python38Packages.basemap
+- python38Packages.cartopy
+- python38Packages.fiona
+- python38Packages.gdal
+- python38Packages.geopandas
+- python38Packages.osmnx
+- python38Packages.owslib
+- python38Packages.pygmt
+- python38Packages.pyproj
+- python38Packages.rasterio
+- python38Packages.worldengine
+- python39Packages.cartopy
+- python39Packages.fiona
+- python39Packages.geopandas
+- python39Packages.osmnx
+- python39Packages.owslib
+- python39Packages.pygmt
+- python39Packages.pyproj
+- python39Packages.rasterio
+- python39Packages.worldengine
+- pytrainer
+- qgis
+- qgis-unwrapped
+- qmapshack
+- readosm
+- saga
+- spatialite_tools
+- sumo
+- udig
+- valhalla
+- xastir
