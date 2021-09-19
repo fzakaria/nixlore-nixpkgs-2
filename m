@@ -1,39 +1,38 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ksnip: init at 1.9.1
-Date: Sun, 19 Sep 2021 15:55:00 +0000
-Message-ID: <138064.rc711765241@nixpkgs.nixlore.dev>
-In-Reply-To: <138064.rc711709886@nixpkgs.nixlore.dev>
-References: <138064@nixpkgs.nixlore.dev> <138064.rc711709886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-tally: init at 1.0.0
+Date: Sun, 19 Sep 2021 15:55:19 +0000
+Message-ID: <138542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138064#discussion_r711765241
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138542
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ksnip/default.nix b/pkgs/tools/misc/ksnip/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +      - Tabs for screenshots and images.
-> +      - Open existing images via dialog, drag-and-drop or paste from clipboard.
-> +      - Run as single instance application (secondary instances send cli parameter to primary instance).
-> +      - Pin screenshots in frameless windows that stay atop other windows.
-> +      - User-defined actions for taking screenshot and post-processing.
-> +      - Many configuration options.
-> +    '';
-> +    license = licenses.gpl2;
+###### Motivation for this change
 
-Sometimes the README states whether the project is licensed GPL2 or GPL2+. In this case it didn't, so I checked one of the source files:
+cargo-tally is a cargo subcommand to graph the number of crates that depend on your crate over time
 
-https://github.com/ksnip/ksnip/blob/23710265fe604a28992c70a554cacb13d49e8196/src/main.cpp#L7
+https://github.com/dtolnay/cargo-tally
 
-which contains:
+###### Things done
 
-```
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
-```
-"(at your option) any later version" imples `gpl2Plus`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138542
+base-commit: c0423f6304aa5aec46aa3eb55b8937b4932dcf03
