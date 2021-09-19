@@ -1,27 +1,21 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] diffsitter: init at 0.7.1
-Date: Thu, 16 Sep 2021 14:38:36 +0000
-Message-ID: <130835.rc710184034@nixpkgs.nixlore.dev>
-In-Reply-To: <130835.rc673877969@nixpkgs.nixlore.dev>
-References: <130835@nixpkgs.nixlore.dev> <130835.rc673877969@nixpkgs.nixlore.dev>
+Date: Sun, 19 Sep 2021 19:12:49 +0000
+Message-ID: <130835.c922522099@nixpkgs.nixlore.dev>
+In-Reply-To: <130835@nixpkgs.nixlore.dev>
+References: <130835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#discussion_r710184034
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#issuecomment-922522099
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/diffsitter/default.nix b/pkgs/tools/text/diffsitter/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  version = "0.6.6";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "afnanenayet";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-I4DruNglY8iok+UN/nvlKoqQJgL+F9O+9S0+64lk7OE=";
-> +    fetchSubmodules = true;
+**Reminder: Please review!**
 
-for now maybe we can use an approach similar to #138151
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
