@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skaffold: 1.20.0 -> 1.21.0
-Date: Sun, 08 Aug 2021 03:58:56 +0000
-Message-ID: <116980.closed.1628395136@nixpkgs.nixlore.dev>
-In-Reply-To: <116980@nixpkgs.nixlore.dev>
-References: <116980@nixpkgs.nixlore.dev>
+Subject: Re: libgccjit: libatomic.a(init.o) has no symbols on macOS Big Sur
+Date: Sun, 19 Sep 2021 01:24:13 +0000
+Message-ID: <117010.c922398227@nixpkgs.nixlore.dev>
+In-Reply-To: <117010@nixpkgs.nixlore.dev>
+References: <117010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116980
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117010#issuecomment-922398227
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
