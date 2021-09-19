@@ -1,50 +1,41 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] apacheHttpdPackages.mod_fastcgi: switch to fetchFromGitHub & mark as broken
-Date: Sun, 19 Sep 2021 13:28:33 +0000
-Message-ID: <138526.patch.c85679ef62f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] apacheHttpdPackages.mod_wsgi: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 13:28:34 +0000
+Message-ID: <138526.patch.677643972fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <138526@nixpkgs.nixlore.dev>
 References: <138526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526/commits/c85679ef62f5071bf548759b190ea071684aaa6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526/commits/677643972fb428e709832d9be4afba364e367854
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../http/apache-modules/mod_fastcgi/default.nix       | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/servers/http/apache-modules/mod_wsgi/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix b/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix
-index eeabbc1f30dc..39f21b189378 100644
---- a/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_fastcgi/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, apacheHttpd }:
-+{ lib, stdenv, fetchFromGitHub, fetchurl, apacheHttpd }:
+diff --git a/pkgs/servers/http/apache-modules/mod_wsgi/default.nix b/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
+index 6a029ce1dccd..945f34ac9161 100644
+--- a/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
++++ b/pkgs/servers/http/apache-modules/mod_wsgi/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, stdenv, fetchurl, apacheHttpd, python, ncurses }:
++{ lib, stdenv, fetchFromGitHub, apacheHttpd, python, ncurses }:
  
- let
-   apache-24-patch = fetchurl {
-@@ -11,9 +11,11 @@ stdenv.mkDerivation rec {
-   pname = "mod_fastcgi";
-   version = "2.4.7.1";
+ stdenv.mkDerivation rec {
+   pname = "mod_wsgi";
+   version = "4.9.0";
  
 -  src = fetchurl {
--    url = "https://github.com/FastCGI-Archives/mod_fastcgi/archive/${version}.tar.gz";
--    sha256 = "12g6vcfl9jl8rqf8lzrkdxg2ngca310d3d6an563xqcgrkp8ga55";
+-    url = "https://github.com/GrahamDumpleton/mod_wsgi/archive/${version}.tar.gz";
+-    sha256 = "sha256-Cm84CvhUuFoxUeVKPDO1IMSm4hqZvK165d37/jGnS1A=";
 +  src = fetchFromGitHub {
-+    owner = "FastCGI-Archives";
-+    repo = "mod_fastcgi";
++    owner = "GrahamDumpleton";
++    repo = "mod_wsgi";
 +    rev = version;
-+    hash = "sha256-ovir59kCjKkgbraX23nsmzlMzGdeNTyj3MQd8cgvLsg=";
++    hash = "sha256-gaWA6m4ENYtm88hCaoqrcIooA0TBI7Kj6fU6pPShoo4=";
    };
  
-   patches = [ apache-24-patch ];
-@@ -42,5 +44,6 @@ stdenv.mkDerivation rec {
- 
-     platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.peti ];
-+    broken = true; # patch 'compile-against-apache24.diff' no longer works
-   };
- }
+   buildInputs = [ apacheHttpd python ncurses ];
