@@ -1,15 +1,18 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "vroad" <vroad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint.python.pkgs.ender3v2tempfix: init at unstable-2021-04-27
-Date: Sun, 19 Sep 2021 04:15:43 +0000
-Message-ID: <136349.c922412661@nixpkgs.nixlore.dev>
-In-Reply-To: <136349@nixpkgs.nixlore.dev>
-References: <136349@nixpkgs.nixlore.dev>
+Subject: Re: awscli2 build fails on nixpkgs-unstable on Darwin
+Date: Sun, 19 Sep 2021 08:00:02 +0000
+Message-ID: <136214.c922432468@nixpkgs.nixlore.dev>
+In-Reply-To: <136214@nixpkgs.nixlore.dev>
+References: <136214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136349#issuecomment-922412661
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136214#issuecomment-922432468
+X-GitHub-Login: vroad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changed commit message
+awscli2 has been failing to build on nixpkgs-21.05-darwin as well.
+Is this caused by the same issue as one in nixpkgs-unstable?
+
+https://hydra.nixos.org/build/152940542
