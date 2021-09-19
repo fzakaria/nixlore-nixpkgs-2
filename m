@@ -1,15 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] phoronix-test-suite: run missing hooks: preInstall, postInstall
-Date: Sun, 19 Sep 2021 09:45:41 +0000
-Message-ID: <138498.merged.1632044741@nixpkgs.nixlore.dev>
-In-Reply-To: <138498@nixpkgs.nixlore.dev>
-References: <138498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.py-air-control-exporter: 0.3.0 -> 0.3.1
+Date: Sun, 19 Sep 2021 09:48:38 +0000
+Message-ID: <138513.c922445602@nixpkgs.nixlore.dev>
+In-Reply-To: <138513@nixpkgs.nixlore.dev>
+References: <138513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138498
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138513#issuecomment-922445602
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 79cfaa09fa73866147a4a58511d6c5f36f7972a4.
+Result of `nixpkgs-review pr 138513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.py-air-control-exporter
+- python39Packages.py-air-control-exporter
