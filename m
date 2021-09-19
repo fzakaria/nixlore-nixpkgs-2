@@ -1,43 +1,43 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] afuse: switch to fetchFromGitHub
-Date: Sun, 19 Sep 2021 15:08:52 +0000
-Message-ID: <138534.patch.3722e4fbcc4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] bbswitch: switch to fetchFromGitHub
+Date: Sun, 19 Sep 2021 15:08:53 +0000
+Message-ID: <138534.patch.2653630f27e6@nixpkgs.nixlore.dev>
 In-Reply-To: <138534@nixpkgs.nixlore.dev>
 References: <138534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138534/commits/3722e4fbcc4dec45d7a21f7d6fbd7d6182c5418c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138534/commits/2653630f27e645136a7631ca8aab4309613699fb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/afuse/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/bbswitch/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/afuse/default.nix b/pkgs/os-specific/linux/afuse/default.nix
-index 75c44e111725..e5cc3bd9790a 100644
---- a/pkgs/os-specific/linux/afuse/default.nix
-+++ b/pkgs/os-specific/linux/afuse/default.nix
-@@ -1,11 +1,14 @@
--{ lib, stdenv, fetchurl, pkg-config, autoreconfHook, fuse }:
-+{ lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook, fuse }:
+diff --git a/pkgs/os-specific/linux/bbswitch/default.nix b/pkgs/os-specific/linux/bbswitch/default.nix
+index fbd34afdaf8f..4d081225f11e 100644
+--- a/pkgs/os-specific/linux/bbswitch/default.nix
++++ b/pkgs/os-specific/linux/bbswitch/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, kernel, runtimeShell }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, kernel, runtimeShell }:
  
--stdenv.mkDerivation {
--  name = "afuse-0.4.1";
-+stdenv.mkDerivation rec {
-+  pname = "afuse-0.4.1";
-+  version = "0.4.1";
+ let
+   baseName = "bbswitch";
+@@ -10,9 +10,11 @@ in
+ stdenv.mkDerivation {
+   inherit name;
  
 -  src = fetchurl {
--    url = "https://github.com/pcarrier/afuse/archive/v0.4.1.tar.gz";
--    sha256 = "1sfhicmxppkvdd4z9klfn63snb71gr9hff6xij1gzk94xg6m0ycc";
+-    url = "https://github.com/Bumblebee-Project/${baseName}/archive/v${version}.tar.gz";
+-    sha256 = "0xql1nv8dafnrcg54f3jsi3ny3cd2ca9iv73pxpgxd2gfczvvjkn";
 +  src = fetchFromGitHub {
-+    owner = "pcarrier";
-+    repo = "afuse";
++    owner = "Bumblebee-Project";
++    repo = "bbswitch";
 +    rev = "v${version}";
-+    hash = "sha256-JivJ/xRxUiR0Mnm41T0514kF+T7ePeGpk4IHhWApKBo=";
++    hash = "sha256-FHC8myKnouNDERVds2QCJj1ZstjHrOzFpb+FDiSBjL4=";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   patches = [
