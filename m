@@ -1,24 +1,35 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python3-eventlib: init at 0.3.0
-Date: Mon, 20 Sep 2021 18:08:22 +0000
-Message-ID: <138591.r758947262@nixpkgs.nixlore.dev>
-In-Reply-To: <138591@nixpkgs.nixlore.dev>
-References: <138591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python3-gnutls: init at 3.1.9
+Date: Mon, 20 Sep 2021 18:09:32 +0000
+Message-ID: <138707.rc712400359@nixpkgs.nixlore.dev>
+In-Reply-To: <138707.patch.d492860ff73c@nixpkgs.nixlore.dev>
+References: <138707@nixpkgs.nixlore.dev> <138707.patch.d492860ff73c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138591#pullrequestreview-758947262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138707#discussion_r712400359
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/python3-gnutls/default.nix b/pkgs/development/python-modules/python3-gnutls/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [ twisted pyopenssl service-identity ];
+> +
+> +  patches = [ ./libgnutls-path.patch ];
+> +  postPatch = ''
+> +    sed -i 's|@gnutlslib@|'"${lib.getLib gnutls}/lib"'|g' gnutls/library/__init__.py
+> +  '';
 
-LGTM
-
-Result of nixpkgs-review pr 138591 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.python3-eventlib
-- python39Packages.python3-eventlib
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+There's a common helper for this
+```suggestion
+  patches = [ 
+    (substituteAll {
+      src = ./libgnutls-path.patch;
+      gnutlslib = "${lib.getLib gnutls}/lib";
+    })
+   ];
+```
