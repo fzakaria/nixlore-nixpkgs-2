@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add some missing Vim packages
-Date: Thu, 16 Sep 2021 21:20:16 +0000
-Message-ID: <107356.closed.1631827216@nixpkgs.nixlore.dev>
-In-Reply-To: <107356@nixpkgs.nixlore.dev>
-References: <107356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnudatalanguage: Init at 1.0.0
+Date: Mon, 20 Sep 2021 16:31:57 +0000
+Message-ID: <107056.c923087510@nixpkgs.nixlore.dev>
+In-Reply-To: <107056@nixpkgs.nixlore.dev>
+References: <107056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107356
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107056#issuecomment-923087510
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/44
