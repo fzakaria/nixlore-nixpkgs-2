@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/lighthouse: initial lighthouse ethereum service
-Date: Mon, 20 Sep 2021 12:33:51 +0000
-Message-ID: <128984.rc712123121@nixpkgs.nixlore.dev>
-In-Reply-To: <128984.patch.75a850f80a5d@nixpkgs.nixlore.dev>
-References: <128984@nixpkgs.nixlore.dev> <128984.patch.75a850f80a5d@nixpkgs.nixlore.dev>
+Date: Mon, 20 Sep 2021 12:46:06 +0000
+Message-ID: <128984.rc712131979@nixpkgs.nixlore.dev>
+In-Reply-To: <128984.rc712123121@nixpkgs.nixlore.dev>
+References: <128984@nixpkgs.nixlore.dev> <128984.rc712123121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128984#discussion_r712123121
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128984#discussion_r712131979
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    unset NIX_REDIRECTS LD_PRELOAD
 > +  '';
 
-```suggestion
-```
-not required. We don't save the envs or something similar.
+@SuperSandro2000 All other thest using libredirect seem to explicitly unset the variables. Any idea why?
