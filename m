@@ -1,38 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: vault-1.7.4: 2 advisories [5.3]
-Date: Mon, 20 Sep 2021 13:21:50 +0000
-Message-ID: <138697@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: vim-8.2.2567: 1 advisory [7.8]
+Date: Mon, 20 Sep 2021 13:21:51 +0000
+Message-ID: <138698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138698
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=vault&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vault+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=vim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vim+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-38554](https://nvd.nist.gov/vuln/detail/CVE-2021-38554) CVSSv3=5.3 (nixos-21.05)
-* [ ] [CVE-2021-38553](https://nvd.nist.gov/vuln/detail/CVE-2021-38553) CVSSv3=4.4 (nixos-21.05)
+* [ ] [CVE-2021-3770](https://nvd.nist.gov/vuln/detail/CVE-2021-3770) CVSSv3=7.8 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-38554
+### CVE-2021-3770
 
-HashiCorp Vault and Vault Enterprise’s UI erroneously cached and exposed user-viewed secrets between sessions in a single shared browser. Fixed in 1.8.0 and pending 1.7.4 / 1.6.6 releases.
-
-### CVE-2021-38553
-
-HashiCorp Vault and Vault Enterprise 1.4.0 through 1.7.3 initialized an underlying database file associated with the Integrated Storage feature with excessively broad filesystem permissions. Fixed in Vault and Vault Enterprise 1.8.0.
+vim is vulnerable to Heap-based Buffer Overflow
 
 -----
 Scanned versions: nixos-21.05: 6120ac5cd20.
 
-Cc @Chili-Man
-Cc @lnl7
-Cc @offlinehacker
-Cc @pradeepchhetri
-Cc @rushmorem
+Cc @equirosa
+Cc @lovek323
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138697
+GitHub: https://github.com/NixOS/nixpkgs/issues/138698
