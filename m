@@ -1,42 +1,38 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: thunderbird-78.14.0: 3 advisories [8.8]
-Date: Mon, 20 Sep 2021 13:21:49 +0000
-Message-ID: <138696@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: vault-1.7.4: 2 advisories [5.3]
+Date: Mon, 20 Sep 2021 13:21:50 +0000
+Message-ID: <138697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138697
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=thunderbird&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=thunderbird+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=vault&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vault+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-29981](https://nvd.nist.gov/vuln/detail/CVE-2021-29981) CVSSv3=8.8 (nixos-21.05, nixos-unstable)
-* [ ] [CVE-2021-29982](https://nvd.nist.gov/vuln/detail/CVE-2021-29982) CVSSv3=6.5 (nixos-21.05, nixos-unstable)
-* [ ] [CVE-2021-29987](https://nvd.nist.gov/vuln/detail/CVE-2021-29987) CVSSv3=6.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-38554](https://nvd.nist.gov/vuln/detail/CVE-2021-38554) CVSSv3=5.3 (nixos-21.05)
+* [ ] [CVE-2021-38553](https://nvd.nist.gov/vuln/detail/CVE-2021-38553) CVSSv3=4.4 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-29981
+### CVE-2021-38554
 
-An issue present in lowering/register allocation could have led to obscure but deterministic register confusion failures in JITted code that would lead to a potentially exploitable crash. This vulnerability affects Firefox < 91 and Thunderbird < 91.
+HashiCorp Vault and Vault Enterprise’s UI erroneously cached and exposed user-viewed secrets between sessions in a single shared browser. Fixed in 1.8.0 and pending 1.7.4 / 1.6.6 releases.
 
-### CVE-2021-29982
+### CVE-2021-38553
 
-Due to incorrect JIT optimization, we incorrectly interpreted data from the wrong type of object, resulting in the potential leak of a single bit of memory. This vulnerability affects Firefox < 91 and Thunderbird < 91.
-
-### CVE-2021-29987
-
-After requesting multiple permissions, and closing the first permission panel, subsequent permission panels will be displayed in a different position but still record a click in the default location, making it possible to trick a user into accepting a permission they did not want to. *This bug only affects Firefox on Linux. Other operating systems are unaffected.*. This vulnerability affects Firefox < 91 and Thunderbird < 91.
+HashiCorp Vault and Vault Enterprise 1.4.0 through 1.7.3 initialized an underlying database file associated with the Integrated Storage feature with excessively broad filesystem permissions. Fixed in Vault and Vault Enterprise 1.8.0.
 
 -----
-Scanned versions: nixos-21.05: 6120ac5cd20; nixos-unstable: bc9b956714e.
+Scanned versions: nixos-21.05: 6120ac5cd20.
 
-Cc @edolstra
-Cc @lovesegfault
-Cc @nbp
-Cc @vcunat
+Cc @Chili-Man
+Cc @lnl7
+Cc @offlinehacker
+Cc @pradeepchhetri
+Cc @rushmorem
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138696
+GitHub: https://github.com/NixOS/nixpkgs/issues/138697
