@@ -1,17 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viddy: init at 0.2.1
-Date: Mon, 20 Sep 2021 08:25:21 +0000
-Message-ID: <137833.r758363774@nixpkgs.nixlore.dev>
-In-Reply-To: <137833@nixpkgs.nixlore.dev>
-References: <137833@nixpkgs.nixlore.dev>
+Subject: Re: Elasticsearch: failed to start
+Date: Mon, 20 Sep 2021 09:00:17 +0000
+Message-ID: <137914.c922745388@nixpkgs.nixlore.dev>
+In-Reply-To: <137914@nixpkgs.nixlore.dev>
+References: <137914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137833#pullrequestreview-758363774
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137914#issuecomment-922745388
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Thanks!
