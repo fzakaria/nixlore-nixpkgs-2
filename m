@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mikepurvis" <mikepurvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-client: 2021-07-27T06-46-19Z -> 2021-09-02T09-21-27Z
-Date: Mon, 20 Sep 2021 15:43:12 +0000
-Message-ID: <137851.merged.1632152592@nixpkgs.nixlore.dev>
-In-Reply-To: <137851@nixpkgs.nixlore.dev>
-References: <137851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow overriding fetchFromGitLab protocol.
+Date: Mon, 20 Sep 2021 16:10:17 +0000
+Message-ID: <138033.c923069284@nixpkgs.nixlore.dev>
+In-Reply-To: <138033@nixpkgs.nixlore.dev>
+References: <138033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137851
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138033#issuecomment-923069284
+X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71ceba6c520a06910ccffc7f660151a1d764490e.
+@prusnak Thanks for looking! I've updating the commit as requested.
