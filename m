@@ -1,19 +1,26 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 6.0.0 -> 6.1.0
-Date: Mon, 20 Sep 2021 11:15:02 +0000
-Message-ID: <135877.c922835267@nixpkgs.nixlore.dev>
-In-Reply-To: <135877@nixpkgs.nixlore.dev>
-References: <135877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [staging] {cc,binutils}-wrapper: fixes for PIE hardening
+Date: Mon, 20 Sep 2021 17:13:19 +0000
+Message-ID: <135619.rc712361591@nixpkgs.nixlore.dev>
+In-Reply-To: <135619.patch.37d089c1af9c@nixpkgs.nixlore.dev>
+References: <135619@nixpkgs.nixlore.dev> <135619.patch.37d089c1af9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135877#issuecomment-922835267
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135619#discussion_r712361591
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I understand, the following should be done:
-* wait for https://github.com/NixOS/nixpkgs/pull/138453 to be merged then rebase this PR on it,
-* add `sigtool` as a conditional nativeBuildInput on darwin (and remove `echo "#!${stdenv.shell}" > scripts/entitlement.sh`).
+> diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
+> @@ -34,6 +34,16 @@ if (( "${NIX_DEBUG:-0}" >= 1 )); then
+>    fi
+>  fi
+>  
+> +# Ensure PIE flags occur before PIC, if applicable
+> +if [ "${hardeningEnableMap[pie]-}" = 1 ]; then
+> +  if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling CFlags -fPIE >&2; fi
+> +  hardeningCFlags+=('-fPIE')
 
-Am I missing something?
+Can we instead do
+`hardeningCFlags =( '-fPIE' "${hardeningCFlags[@]}" )`
