@@ -1,34 +1,63 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcre2: 10.36 -> 10.37
-Date: Mon, 20 Sep 2021 18:17:29 +0000
-Message-ID: <138733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcre2: 10.36 -> 10.37
+Date: Mon, 20 Sep 2021 18:17:30 +0000
+Message-ID: <138733.patch.04b176df0093@nixpkgs.nixlore.dev>
+In-Reply-To: <138733@nixpkgs.nixlore.dev>
+References: <138733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138733/commits/04b176df0093e4764cfddb87ff0e6c1de89312ec
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138733
-base-commit: 97b41604e758bc7b8d1d4f7f227c04281f6edeed
+ pkgs/development/libraries/pcre2/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
+index 188fa9b16b7e..dbf8f6b750f8 100644
+--- a/pkgs/development/libraries/pcre2/default.nix
++++ b/pkgs/development/libraries/pcre2/default.nix
+@@ -1,30 +1,33 @@
+-{ lib, stdenv, fetchurl }:
++{ lib
++, stdenv
++, fetchurl
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pcre2";
+-  version = "10.36";
++  version = "10.37";
+   src = fetchurl {
+     url = "https://ftp.pcre.org/pub/pcre/${pname}-${version}.tar.bz2";
+-    sha256 = "0p3699msps07p40g9426lvxa3b41rg7k2fn7qxl2jm0kh4kkkvx9";
++    hash = "sha256-TZWpbouAUpiTtFYr4SZI15i5V7G6Gq45YGu8KrlW0nA=";
+   };
+ 
+   # Disable jit on Apple Silicon, https://github.com/zherczeg/sljit/issues/51
+   configureFlags = [
+     "--enable-pcre2-16"
+     "--enable-pcre2-32"
+-  ] ++ lib.optional (!stdenv.hostPlatform.isRiscV && !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)) "--enable-jit";
++  ] ++ lib.optional (!stdenv.hostPlatform.isRiscV &&
++                     !(stdenv.hostPlatform.isDarwin &&
++                       stdenv.hostPlatform.isAarch64)) "--enable-jit";
+ 
+   outputs = [ "bin" "dev" "out" "doc" "man" "devdoc" ];
+ 
+-  doCheck = false; # fails 1 out of 3 tests, looks like a bug
+-
+   postFixup = ''
+     moveToOutput bin/pcre2-config "$dev"
+   '';
+ 
+   meta = with lib; {
+-    description = "Perl Compatible Regular Expressions";
+     homepage = "http://www.pcre.org/";
++    description = "Perl Compatible Regular Expressions";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ttuegel ];
+     platforms = platforms.all;
