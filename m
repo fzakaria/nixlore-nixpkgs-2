@@ -1,95 +1,39 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsixel: 1.8.6 -> 1.10.1
-Date: Mon, 20 Sep 2021 07:57:24 +0000
-Message-ID: <138620.patch.53063b4e3cc3@nixpkgs.nixlore.dev>
-In-Reply-To: <138620@nixpkgs.nixlore.dev>
-References: <138620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slack: 4.18.0 -> 4.19.x
+Date: Mon, 20 Sep 2021 07:59:11 +0000
+Message-ID: <138621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138620/commits/53063b4e3cc31ccf9e512c07196965f7241921d8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138621
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Switched to maintained fork of libsixel
-- Linked CVEs were fixed in 1.10.1
+###### Motivation for this change
 
-(cherry picked from commit 86682241081f7e291b8df454f60c0200b7f26050)
+Upgrade Slack:
+
+- macOS to 4.19.0
+- linux to 4.19.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../libraries/libsixel/default.nix            | 50 ++++++++++++++-----
- 1 file changed, 38 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/development/libraries/libsixel/default.nix b/pkgs/development/libraries/libsixel/default.nix
-index 0d5a54f9693e..549f4385fa56 100644
---- a/pkgs/development/libraries/libsixel/default.nix
-+++ b/pkgs/development/libraries/libsixel/default.nix
-@@ -1,30 +1,56 @@
--{lib, stdenv, fetchFromGitHub}:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, libbsd
-+, gdk-pixbuf
-+, gd
-+, libjpeg
-+, pkg-config
-+, fetchpatch
-+}:
- stdenv.mkDerivation rec {
--  version = "1.8.6";
-   pname = "libsixel";
-+  version = "1.10.1";
- 
-   src = fetchFromGitHub {
-+    owner = "libsixel";
-     repo = "libsixel";
-     rev = "v${version}";
--    owner = "saitoha";
--    sha256 = "1saxdj6sldv01g6w6yk8vr7px4bl31xca3a82j6v1j3fw5rbfphy";
-+    sha256 = "sha256-ACypJTFjXSzBjo4hQzUiJOqnaRaZnYX+/NublN9sbBo=";
-   };
- 
--  configureFlags = [
--    "--enable-tests"
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/libsixel/libsixel/commit/4d3e53ee007f3b71f638875f9fabbba658b2ca8a.patch";
-+      sha256 = "sha256-iDfsTyUczjtzV3pt1ZErbhVO2rMm2ZYKWSBl+ru+5HA=";
-+    })
-+  ];
-+
-+  buildInputs = [
-+    libbsd gdk-pixbuf gd
-+  ];
-+
-+  nativeBuildInputs = [
-+    meson ninja pkg-config
-   ];
- 
-   doCheck = true;
- 
-+  mesonFlags = [
-+    "-Dtests=enabled"
-+    # build system seems to be broken here, it still seems to handle jpeg
-+    # through some other ways.
-+    "-Djpeg=disabled"
-+    "-Dpng=disabled"
-+  ];
-+
-   meta = with lib; {
-     description = "The SIXEL library for console graphics, and converter programs";
--    homepage = "http://saitoha.github.com/libsixel";
-+    homepage = "https://github.com/libsixel/libsixel";
-     maintainers = with maintainers; [ vrthra ];
-     license = licenses.mit;
--    platforms = with platforms; unix;
--    knownVulnerabilities = [
--      "CVE-2020-11721" # https://github.com/saitoha/libsixel/issues/134
--      "CVE-2020-19668" # https://github.com/saitoha/libsixel/issues/136
--    ];
-+    platforms = platforms.unix;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/138621
+base-commit: ab9569913ad347f8adcd9f80f3d14e6c26f0a1d5
