@@ -1,36 +1,35 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] aws-workspaces: fix patchelf for liblttng-ust
-Date: Mon, 20 Sep 2021 18:20:25 +0000
-Message-ID: <138734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] aws-workspaces: fix patchelf for liblttng-ust
+Date: Mon, 20 Sep 2021 18:20:26 +0000
+Message-ID: <138734.patch.73c7b9c8c70b@nixpkgs.nixlore.dev>
+In-Reply-To: <138734@nixpkgs.nixlore.dev>
+References: <138734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138734/commits/73c7b9c8c70b6b41b2a48ee718dc30a43bde2311
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
+Copied from github-runner @ fb7ac89d69cbf9eb0457e5fe688250616e7e2e3d
 Fixes #138727
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138734
-base-commit: 0985ed6b41893a7e0b0697861527dbd057b51f13
+ .../applications/networking/remote/aws-workspaces/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
+index 9efaa18e31f9..4e00cb9bdb42 100644
+--- a/pkgs/applications/networking/remote/aws-workspaces/default.nix
++++ b/pkgs/applications/networking/remote/aws-workspaces/default.nix
+@@ -45,6 +45,10 @@ stdenv.mkDerivation rec {
+     ${dpkg}/bin/dpkg -x $src $out
+   '';
+ 
++  preFixup = ''
++    patchelf --replace-needed liblttng-ust.so.0 liblttng-ust.so $out/bin/libcoreclrtraceptprovider.so
++  '';
++
+   installPhase = ''
+     mkdir -p $out/bin
+     mv $out/opt/workspacesclient/* $out/bin
