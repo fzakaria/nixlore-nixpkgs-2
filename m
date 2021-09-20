@@ -1,27 +1,44 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: cpio-2.13: 1 advisory [7.8]
-Date: Mon, 20 Sep 2021 13:15:17 +0000
-Message-ID: <138652@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: curl-7.76.1: 4 advisories [7.5]
+Date: Mon, 20 Sep 2021 13:15:18 +0000
+Message-ID: <138653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138653
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=cpio&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=cpio+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=curl&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=curl+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-38185](https://nvd.nist.gov/vuln/detail/CVE-2021-38185) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-22926](https://nvd.nist.gov/vuln/detail/CVE-2021-22926) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-22922](https://nvd.nist.gov/vuln/detail/CVE-2021-22922) CVSSv3=6.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-22923](https://nvd.nist.gov/vuln/detail/CVE-2021-22923) CVSSv3=5.3 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-22925](https://nvd.nist.gov/vuln/detail/CVE-2021-22925) CVSSv3=5.3 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-38185
+### CVE-2021-22926
 
-GNU cpio through 2.13 allows attackers to execute arbitrary code via a crafted pattern file, because of a dstring.c ds_fgetstr integer overflow that triggers an out-of-bounds heap write. NOTE: it is unclear whether there are common cases where the pattern file, associated with the -E option, is untrusted data.
+libcurl-using applications can ask for a specific client certificate to be used in a transfer. This is done with the `CURLOPT_SSLCERT` option (`--cert` with the command line tool).When libcurl is built to use the macOS native TLS library Secure Transport, an application can ask for the client certificate by name or with a file name - using the same option. If the name exists as a file, it will be used instead of by name.If the appliction runs with a current working directory that is writable by other users (like `/tmp`), a malicious user can create a file name with the same name as the app wants to use by name, and thereby trick the application to use the file based cert instead of the one referred to by name making libcurl send the wrong client certificate in the TLS connection handshake.
+
+### CVE-2021-22922
+
+When curl is instructed to download content using the metalink feature, thecontents is verified against a hash provided in the metalink XML file.The metalink XML file points out to the client how to get the same contentfrom a set of different URLs, potentially hosted by different servers and theclient can then download the file from one or several of them. In a serial orparallel manner.If one of the servers hosting the contents has been breached and the contentsof the specific file on that server is replaced with a modified payload, curlshould detect this when the hash of the file mismatches after a completeddownload. It should remove the contents and instead try getting the contentsfrom another URL. This is not done, and instead such a hash mismatch is onlymentioned in text and the potentially malicious content is kept in the file ondisk.
+
+### CVE-2021-22923
+
+When curl is instructed to get content using the metalink feature, and a user name and password are used to download the metalink XML file, those same credentials are then subsequently passed on to each of the servers from which curl will download or try to download the contents from. Often contrary to the user's expectations and intentions and without telling the user it happened.
+
+### CVE-2021-22925
+
+curl supports the `-t` command line option, known as `CURLOPT_TELNETOPTIONS`in libcurl. This rarely used option is used to send variable=content pairs toTELNET servers.Due to flaw in the option parser for sending `NEW_ENV` variables, libcurlcould be made to pass on uninitialized data from a stack based buffer to theserver. Therefore potentially revealing sensitive internal information to theserver using a clear-text network protocol.This could happen because curl did not call and use sscanf() correctly whenparsing the string provided by the application.
 
 -----
 Scanned versions: nixos-21.05: 6120ac5cd20; nixos-unstable: bc9b956714e.
 
+Cc @lovek323
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138652
+GitHub: https://github.com/NixOS/nixpkgs/issues/138653
