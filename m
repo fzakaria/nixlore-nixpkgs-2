@@ -1,32 +1,37 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.qtbase: Enable parallel building
-Date: Mon, 20 Sep 2021 21:52:26 +0000
-Message-ID: <138755.patch.dfe2998cba24@nixpkgs.nixlore.dev>
-In-Reply-To: <138755@nixpkgs.nixlore.dev>
-References: <138755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyads: 3.3.7 -> 3.3.8
+Date: Mon, 20 Sep 2021 22:06:51 +0000
+Message-ID: <138756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138755/commits/dfe2998cba241f28469396264870a1f4ac576c87
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138756
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 54a62ba0080cc5d40567dc0f492389e199c6e3a9)
----
- pkgs/development/libraries/qt-5/modules/qtbase.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 3.3.8
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index 0d0bef342b02..2536e03bc757 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -94,6 +94,8 @@ stdenv.mkDerivation {
- 
-   propagatedNativeBuildInputs = [ lndir ];
- 
-+  enableParallelBuilding = true;
-+
-   outputs = [ "bin" "dev" "out" ];
- 
-   inherit patches;
+Change log: https://github.com/stlehmann/pyads/releases/tag/3.3.8
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138756
+base-commit: 01a635f58bba461bc5668883610f420ab59498ed
