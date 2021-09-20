@@ -1,19 +1,38 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxHeaders: 5.12 -> 5.14
-Date: Mon, 20 Sep 2021 18:42:13 +0000
-Message-ID: <136358.c923182996@nixpkgs.nixlore.dev>
-In-Reply-To: <136358@nixpkgs.nixlore.dev>
-References: <136358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtbase: Enable parallel building
+Date: Mon, 20 Sep 2021 21:03:41 +0000
+Message-ID: <136493.c923306843@nixpkgs.nixlore.dev>
+In-Reply-To: <136493@nixpkgs.nixlore.dev>
+References: <136493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136358#issuecomment-923182996
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136493#issuecomment-923306843
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased this PR against current `staging`. I hope it's intended result.
+Copying my comment from here https://github.com/NixOS/nixpkgs/pull/126710#issuecomment-923272490
 
-I assume something is controversial here (missing one-off world rebuild? i don't know how to trigger it).
+after parallel enabled
+```
+[artturin@nixos:~/nixpkgs]$ time nix build .#libsForQt5.qtbase --cores 100
 
-Should I move gcc/llvm fixes to a separate PR if it helps them get merged faster? I'm afraid I'm about to send more patches against `llvm` and `gcc` to support gcc-11 and that would conflict in `patches = ` area.
+warning: Git tree '/home/artturin/nixpkgs' is dirty
+[1/0/1 built, 0.0 MiB DL] building qtbase-5.15.2 (buildPhase): g++ -c -pipe -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility
+
+real    5m33.720s
+user    0m0.722s
+sys     0m0.462s
+```
+
+before
+```
+[artturin@nixos:~/nixpkgs]$ time nix build .#libsForQt5.qtbase --cores 100
+warning: Git tree '/home/artturin/nixpkgs' is dirty
+[1/0/1 built] building qtbase-5.15.2 (buildPhase): g++ -c -include .pch/Qt5Widgets -pipe -O2 -std=c++1z -fvisibility=hidden -fvis
+
+real    25m33.321s
+user    0m0.476s
+sys     0m0.396s
+```
