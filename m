@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.ciso8601: 2.1.3 -> 2.2.0
-Date: Mon, 20 Sep 2021 21:33:05 +0000
-Message-ID: <133325.closed.1632173585@nixpkgs.nixlore.dev>
+Date: Mon, 20 Sep 2021 21:34:59 +0000
+Message-ID: <133325.reopened.1632173699@nixpkgs.nixlore.dev>
 In-Reply-To: <133325@nixpkgs.nixlore.dev>
 References: <133325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
