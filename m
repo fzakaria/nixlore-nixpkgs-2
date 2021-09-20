@@ -1,37 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/vmware-guest: fix setuid wrapper
-Date: Mon, 20 Sep 2021 21:48:51 +0000
-Message-ID: <138754.patch.74c572d2f854@nixpkgs.nixlore.dev>
-In-Reply-To: <138754@nixpkgs.nixlore.dev>
-References: <138754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fakeroot: Use a fixed git commit as a reference in patch URLs
+Date: Mon, 20 Sep 2021 21:49:39 +0000
+Message-ID: <138728.merged.1632174579@nixpkgs.nixlore.dev>
+In-Reply-To: <138728@nixpkgs.nixlore.dev>
+References: <138728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138754/commits/74c572d2f8542142907696eda82f8c4ced383045
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138728
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 904f68fb0, setuid/owner/group are required.
----
- nixos/modules/virtualisation/vmware-guest.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-index 9f5e183c7c58..7b25ffc440f8 100644
---- a/nixos/modules/virtualisation/vmware-guest.nix
-+++ b/nixos/modules/virtualisation/vmware-guest.nix
-@@ -52,7 +52,12 @@ in
-       }
-     ];
- 
--    security.wrappers.vmware-user-suid-wrapper.source = "${open-vm-tools}/bin/vmware-user-suid-wrapper";
-+    security.wrappers.vmware-user-suid-wrapper =
-+      { setuid = true;
-+        owner = "root";
-+        group = "root";
-+        source = "${open-vm-tools}/bin/vmware-user-suid-wrapper";
-+      };
- 
-     environment.etc.vmware-tools.source = "${open-vm-tools}/etc/vmware-tools/*";
- 
+Merged into master as 01a635f58bba461bc5668883610f420ab59498ed.
