@@ -1,40 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asyncstdlib: 3.9.2 -> 3.10.1
-Date: Mon, 20 Sep 2021 07:35:25 +0000
-Message-ID: <138617.patch.93c56d878df2@nixpkgs.nixlore.dev>
-In-Reply-To: <138617@nixpkgs.nixlore.dev>
-References: <138617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moodle: 3.11.2 -> 3.11.3
+Date: Mon, 20 Sep 2021 07:35:38 +0000
+Message-ID: <138616.c922695403@nixpkgs.nixlore.dev>
+In-Reply-To: <138616@nixpkgs.nixlore.dev>
+References: <138616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138617/commits/93c56d878df28d2d043f58bab86efe095cad3b33
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138616#issuecomment-922695403
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncstdlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/asyncstdlib/default.nix b/pkgs/development/python-modules/asyncstdlib/default.nix
-index dc68584d668f..a2434a9cb626 100644
---- a/pkgs/development/python-modules/asyncstdlib/default.nix
-+++ b/pkgs/development/python-modules/asyncstdlib/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "asyncstdlib";
--  version = "3.9.2";
-+  version = "3.10.1";
-   disabled = pythonOlder "3.7";
-   format = "flit";
- 
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "maxfischer2781";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "04z0x2n4a7503h6xf853p7if218magi98x397648wb21l4gh3zwv";
-+    sha256 = "sha256-D8XaBny/m6dXMz6k/FhVX/5t8guNdJsfiX4cVQV4VIY=";
-   };
- 
-   propagatedBuildInputs = [
+VM test seems to be failing with:
+~~~
+vm-test-run-moodle> machine # [   51.560464] moodle-init-start[1227]: Error code: ddlexecuteerror !!
+vm-test-run-moodle> machine # [   51.561417] moodle-init-start[1227]: !! Stack trace: * line 492 of /lib/dml/moodle_database.php: ddl_change_structure_exception thrown
+vm-test-run-moodle> machine # [   51.562966] moodle-init-start[1227]: * line 1098 of /lib/dml/mysqli_native_moodle_database.php: call to moodle_database-&gt;query_end()
+vm-test-run-moodle> machine # [   51.564533] moodle-init-start[1227]: * line 77 of /lib/ddl/database_manager.php: call to mysqli_native_moodle_database-&gt;change_database_structure()
+vm-test-run-moodle> machine # [   51.566237] moodle-init-start[1227]: * line 427 of /lib/ddl/database_manager.php: call to database_manager-&gt;execute_sql_arr()
+vm-test-run-moodle> machine # [   51.567760] moodle-init-start[1227]: * line 372 of /lib/ddl/database_manager.php: call to database_manager-&gt;install_from_xmldb_structure()
+vm-test-run-moodle> machine # [   51.569420] moodle-init-start[1227]: * line 1802 of /lib/upgradelib.php: call to database_manager-&gt;install_from_xmldb_file()
+vm-test-run-moodle> machine # [   51.570921] moodle-init-start[1227]: * line 479 of /lib/installlib.php: call to install_core()
+vm-test-run-moodle> machine # [   51.572119] moodle-init-start[1227]: * line 186 of /admin/cli/install_database.php: call to install_cli_database()
+vm-test-run-moodle> machine # [   51.573503] moodle-init-start[1227]:  !!
