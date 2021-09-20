@@ -1,38 +1,39 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] py-slvs: Init at 1.0.1
-Date: Mon, 20 Sep 2021 10:43:18 +0000
-Message-ID: <138630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jvanbruegge
+Date: Mon, 20 Sep 2021 10:43:19 +0000
+Message-ID: <138630.patch.07dd8daf3e32@nixpkgs.nixlore.dev>
+In-Reply-To: <138630@nixpkgs.nixlore.dev>
+References: <138630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138630/commits/07dd8daf3e3263dd18071073b6ae90029255cfdf
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly, there are no clean urls for this package available, so
-fetchFromPypi does not work
-
-###### Motivation for this change
-This binding is needed for the [assembly3 workbench](https://github.com/realthunder/FreeCAD_assembly3) of freecad
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138630
-base-commit: ea1eae5b47014d721080ec464fe44ff72f95467e
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bdce9f9c93ed..11d3e430a7ee 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5518,6 +5518,16 @@
+     githubId = 2396926;
+     name = "Justin Woo";
+   };
++  jvanbruegge = {
++    email = "supermanitu@gmail.com";
++    github = "jvanbruegge";
++    githubId = 1529052;
++    name = "Jan van Brügge";
++    keys = [{
++      longkeyid = "rsa4096/0x366572BE7D6C78A2";
++      fingerprint = "3513 5CE5 77AD 711F 3825  9A99 3665 72BE 7D6C 78A2";
++    }];
++  };
+   jwatt = {
+     email = "jwatt@broken.watch";
+     github = "jjwatt";
