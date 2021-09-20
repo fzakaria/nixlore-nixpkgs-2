@@ -1,27 +1,31 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: ArchiSteamFarm-4.3.1.0: 1 advisory [7.5]
-Date: Mon, 20 Sep 2021 13:15:08 +0000
-Message-ID: <138645@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: HedgeDoc-1.8.2: 1 advisory [6.1]
+Date: Mon, 20 Sep 2021 13:15:10 +0000
+Message-ID: <138646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138646
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=ArchiSteamFarm&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=ArchiSteamFarm+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=HedgeDoc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=HedgeDoc+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-32794](https://nvd.nist.gov/vuln/detail/CVE-2021-32794) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-39175](https://nvd.nist.gov/vuln/detail/CVE-2021-39175) CVSSv3=6.1 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-32794
+### CVE-2021-39175
 
-ArchiSteamFarm is a C# application with primary purpose of idling Steam cards from multiple accounts simultaneously. Due to a bug in ASF code `POST /Api/ASF` ASF API endpoint responsible for updating global ASF config incorrectly removed `IPCPassword` from the resulting config when the caller did not specify it explicitly. Due to the above, it was possible for the user to accidentally remove `IPCPassword` security measure from his IPC interface when updating global ASF config, which exists as part of global config update functionality in ASF-ui. Removal of `IPCPassword` possesses a security risk, as unauthorized users may in result access the IPC interface after such modification. The issue is patched in ASF V5.1.2.4 and future versions. We recommend to manually verify that `IPCPassword` is specified after update, and if not, set it accordingly. In default settings, ASF is configured to allow IPC access from `localhost` only and should not affect majority of users.
+HedgeDoc is a platform to write and share markdown. In versions prior to 1.9.0, an unauthenticated attacker can inject arbitrary JavaScript into the speaker-notes of the slide-mode feature by embedding an iframe hosting the malicious code into the slides or by embedding the HedgeDoc instance into another page. The problem is patched in version 1.9.0. There are no known workarounds aside from upgrading.
 
 -----
-Scanned versions: nixos-21.05: 6120ac5cd20; nixos-unstable: bc9b956714e.
+Scanned versions: nixos-unstable: bc9b956714e.
+
+Cc @globin
+Cc @ma27
+Cc @willibutz
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138645
+GitHub: https://github.com/NixOS/nixpkgs/issues/138646
