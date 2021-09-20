@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [staging] {cc,binutils}-wrapper: fixes for PIE hardening
-Date: Mon, 20 Sep 2021 17:13:19 +0000
-Message-ID: <135619.rc712361591@nixpkgs.nixlore.dev>
-In-Reply-To: <135619.patch.37d089c1af9c@nixpkgs.nixlore.dev>
-References: <135619@nixpkgs.nixlore.dev> <135619.patch.37d089c1af9c@nixpkgs.nixlore.dev>
+Date: Mon, 20 Sep 2021 17:53:15 +0000
+Message-ID: <135619.rc712389116@nixpkgs.nixlore.dev>
+In-Reply-To: <135619.rc712361591@nixpkgs.nixlore.dev>
+References: <135619@nixpkgs.nixlore.dev> <135619.rc712361591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135619#discussion_r712361591
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135619#discussion_r712389116
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,5 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling CFlags -fPIE >&2; fi
 > +  hardeningCFlags+=('-fPIE')
 
-Can we instead do
-`hardeningCFlags =( '-fPIE' "${hardeningCFlags[@]}" )`
+Great idea, that is SO much cleaner than what I have. Gonna run the rebuild gauntlet on this and get back to you.
