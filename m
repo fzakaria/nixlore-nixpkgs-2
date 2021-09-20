@@ -1,63 +1,15 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcre2: 10.36 -> 10.37
-Date: Mon, 20 Sep 2021 18:17:30 +0000
-Message-ID: <138733.patch.04b176df0093@nixpkgs.nixlore.dev>
-In-Reply-To: <138733@nixpkgs.nixlore.dev>
-References: <138733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.libarcus: fix build against protobuf 3.18+
+Date: Mon, 20 Sep 2021 18:17:49 +0000
+Message-ID: <138565.c923165697@nixpkgs.nixlore.dev>
+In-Reply-To: <138565@nixpkgs.nixlore.dev>
+References: <138565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138733/commits/04b176df0093e4764cfddb87ff0e6c1de89312ec
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138565#issuecomment-923165697
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pcre2/default.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
-index 188fa9b16b7e..dbf8f6b750f8 100644
---- a/pkgs/development/libraries/pcre2/default.nix
-+++ b/pkgs/development/libraries/pcre2/default.nix
-@@ -1,30 +1,33 @@
--{ lib, stdenv, fetchurl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "pcre2";
--  version = "10.36";
-+  version = "10.37";
-   src = fetchurl {
-     url = "https://ftp.pcre.org/pub/pcre/${pname}-${version}.tar.bz2";
--    sha256 = "0p3699msps07p40g9426lvxa3b41rg7k2fn7qxl2jm0kh4kkkvx9";
-+    hash = "sha256-TZWpbouAUpiTtFYr4SZI15i5V7G6Gq45YGu8KrlW0nA=";
-   };
- 
-   # Disable jit on Apple Silicon, https://github.com/zherczeg/sljit/issues/51
-   configureFlags = [
-     "--enable-pcre2-16"
-     "--enable-pcre2-32"
--  ] ++ lib.optional (!stdenv.hostPlatform.isRiscV && !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)) "--enable-jit";
-+  ] ++ lib.optional (!stdenv.hostPlatform.isRiscV &&
-+                     !(stdenv.hostPlatform.isDarwin &&
-+                       stdenv.hostPlatform.isAarch64)) "--enable-jit";
- 
-   outputs = [ "bin" "dev" "out" "doc" "man" "devdoc" ];
- 
--  doCheck = false; # fails 1 out of 3 tests, looks like a bug
--
-   postFixup = ''
-     moveToOutput bin/pcre2-config "$dev"
-   '';
- 
-   meta = with lib; {
--    description = "Perl Compatible Regular Expressions";
-     homepage = "http://www.pcre.org/";
-+    description = "Perl Compatible Regular Expressions";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ttuegel ];
-     platforms = platforms.all;
+Hmm you're right, that is kind of suspicious. I haven't tried running any dependencies but that seems like a good idea.
