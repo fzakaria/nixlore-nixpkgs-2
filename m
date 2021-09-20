@@ -1,31 +1,31 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: jitsi-meet-1.0.5307: 1 advisory [7.5]
-Date: Mon, 20 Sep 2021 13:21:25 +0000
-Message-ID: <138676@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: kitty-0.23.1: 1 advisory [9.8]
+Date: Mon, 20 Sep 2021 13:21:26 +0000
+Message-ID: <138677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138677
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=jitsi-meet&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=jitsi-meet+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=kitty&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=kitty+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-33506](https://nvd.nist.gov/vuln/detail/CVE-2021-33506) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2016-2563](https://nvd.nist.gov/vuln/detail/CVE-2016-2563) CVSSv3=9.8 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-33506
+### CVE-2016-2563
 
-jitsi-meet-prosody in Jitsi Meet before 2.0.5963-1 does not ensure that restrict_room_creation is set by default. This can allow an attacker to circumvent conference moderation.
+Stack-based buffer overflow in the SCP command-line utility in PuTTY before 0.67 and KiTTY 0.66.6.3 and earlier allows remote servers to cause a denial of service (stack memory corruption) or execute arbitrary code via a crafted SCP-SINK file-size response to an SCP download request.
 
 -----
 Scanned versions: nixos-unstable: bc9b956714e.
 
-Cc @petabyteboy
-Cc @ryantm
-Cc @yu-re-ka
+Cc @Luflosi
+Cc @rvolosatovs
+Cc @tex
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138676
+GitHub: https://github.com/NixOS/nixpkgs/issues/138677
