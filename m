@@ -1,45 +1,19 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: add option to install a youtube-dl alias
-Date: Mon, 20 Sep 2021 09:47:21 +0000
-Message-ID: <138626.patch.bac5fde04820@nixpkgs.nixlore.dev>
-In-Reply-To: <138626@nixpkgs.nixlore.dev>
-References: <138626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto: update homepage and correct license
+Date: Mon, 20 Sep 2021 09:54:20 +0000
+Message-ID: <138622.r758442038@nixpkgs.nixlore.dev>
+In-Reply-To: <138622@nixpkgs.nixlore.dev>
+References: <138622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138626/commits/bac5fde048203c8cd5f1f5445f38757383223f4d
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138622#pullrequestreview-758442038
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-youtube-dl development seems to have stalled and yt-dlp is the de-facto upstream
-nowadays. This provides an easy way to use yt-dlp as a drop-in replacement:
+Approved.
 
-    youtube-dl = yt-dlp.override { withAlias = true; };
----
- pkgs/tools/misc/yt-dlp/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Changes look good
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index e2c90ef05308..40af80a4606d 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -12,6 +12,7 @@
- , rtmpSupport ? true
- , phantomjsSupport ? false
- , hlsEncryptedSupport ? true
-+, withAlias ? false # Provides bin/youtube-dl for backcompat
- }:
- 
- buildPythonPackage rec {
-@@ -50,6 +51,10 @@ buildPythonPackage rec {
-   # Requires network
-   doCheck = false;
- 
-+  postInstall = lib.optionalString withAlias ''
-+      ln -s "$out/bin/yt-dlp" "$out/bin/youtube-dl"
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/yt-dlp/yt-dlp/";
-     description = "Command-line tool to download videos from YouTube.com and other sites (youtube-dl fork)";
+Reviewed-by: davidak <davidak@users.noreply.github.com>
