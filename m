@@ -1,27 +1,36 @@
-From: "charlieshanley" <charlieshanley@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python3-gnutls: init at 3.1.9
-Date: Mon, 20 Sep 2021 13:47:29 +0000
-Message-ID: <138707.rc712183741@nixpkgs.nixlore.dev>
-In-Reply-To: <138707.patch.d492860ff73c@nixpkgs.nixlore.dev>
-References: <138707@nixpkgs.nixlore.dev> <138707.patch.d492860ff73c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] capnproto: fix cross; fix static
+Date: Mon, 20 Sep 2021 13:50:00 +0000
+Message-ID: <138708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138707#discussion_r712183741
-X-GitHub-Login: charlieshanley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138708
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python3-gnutls/default.nix b/pkgs/development/python-modules/python3-gnutls/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  version = "3.1.9";
-> +
-> +  disabled = !isPy3k;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "AGProjects";
-> +    repo = "python3-gnutls";
-> +    rev = "324b78f7cd3d9fe58c89c7f0b2bf94199bd6a6e5"; # version not tagged
+See commit messages for explanation.
 
-Darcs patch was sent to upstream tagging the version, but is not yet accepted.
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138708
+base-commit: 057d9623fc5646f4215a0cf7df9b50772c7b2c2c
