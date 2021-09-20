@@ -1,23 +1,29 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librsvg: fix cross
-Date: Sun, 19 Sep 2021 23:13:57 +0000
-Message-ID: <136231.r758195547@nixpkgs.nixlore.dev>
-In-Reply-To: <136231@nixpkgs.nixlore.dev>
-References: <136231@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_syncserver:_1.8.0_=E2=86=92_1.9.1?=
+Date: Mon, 20 Sep 2021 00:28:33 +0000
+Message-ID: <136435.rc711828495@nixpkgs.nixlore.dev>
+In-Reply-To: <136435.patch.251e7d8acfb7@nixpkgs.nixlore.dev>
+References: <136435@nixpkgs.nixlore.dev> <136435.patch.251e7d8acfb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136231#pullrequestreview-758195547
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136435#discussion_r711828495
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/venusian/1.2.0.nix b/pkgs/development/python-modules/venusian/1.2.0.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    pytest
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A library for deferring decorator actions";
+> +    homepage = "https://pylonsproject.org/";
+> +    license = licenses.bsd0;
+> +    maintainers = syncserver.maintainers;
 
-LGTM, except for one comment I left.
-
-<s>Note that I'm building this currently, but I have some other packages in the queue so it might take a while.</s>
-
-Fixing the comment I described fixes the build, but otherwise it fails (because the cache file can't be found).
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+```suggestion
+    maintainers = syncserver.meta.maintainers;
+```
