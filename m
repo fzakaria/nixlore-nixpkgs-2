@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: default to supporting pulseaudio
-Date: Mon, 20 Sep 2021 05:45:21 +0000
-Message-ID: <138345.merged.1632116721@nixpkgs.nixlore.dev>
-In-Reply-To: <138345@nixpkgs.nixlore.dev>
-References: <138345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pkgs/tools: switch to fetchFromGitHub part 1
+Date: Mon, 20 Sep 2021 05:58:23 +0000
+Message-ID: <138551.r758270074@nixpkgs.nixlore.dev>
+In-Reply-To: <138551@nixpkgs.nixlore.dev>
+References: <138551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138345
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138551#pullrequestreview-758270074
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a44482ab55fc7e087087ed88682fba32184f12a.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
