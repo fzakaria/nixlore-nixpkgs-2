@@ -1,29 +1,32 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: libssh-0.8.9: 1 advisory [6.5]
+Subject: Vulnerability roundup 106: libzapojit-0.0.3: 1 advisory [5.9]
 Date: Mon, 20 Sep 2021 13:21:33 +0000
-Message-ID: <138684@nixpkgs.nixlore.dev>
+Message-ID: <138685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138685
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libssh&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libssh+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libzapojit&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libzapojit+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-3634](https://nvd.nist.gov/vuln/detail/CVE-2021-3634) CVSSv3=6.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-39360](https://nvd.nist.gov/vuln/detail/CVE-2021-39360) CVSSv3=5.9 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-3634
+### CVE-2021-39360
 
-A flaw has been found in libssh in versions prior to 0.9.6. The SSH protocol keeps track of two shared secrets during the lifetime of the session. One of them is called secret_hash and the other session_id. Initially, both of them are the same, but after key re-exchange, previous session_id is kept and used as an input to new secret_hash. Historically, both of these buffers had shared length variable, which worked as long as these buffers were same. But the key re-exchange operation can also change the key exchange method, which can be based on hash of different size, eventually creating "secret_hash" of different size than the session_id has. This becomes an issue when the session_id memory is zeroed or when it is used again during second key re-exchange.
+In GNOME libzapojit through 0.0.3, zpj-skydrive.c does not enable TLS certificate verification on the SoupSessionSync objects it creates, leaving users vulnerable to network MITM attacks. NOTE: this is similar to CVE-2016-20011.
 
 -----
 Scanned versions: nixos-21.05: 6120ac5cd20; nixos-unstable: bc9b956714e.
 
-Cc @svanderburg
+Cc @dasj19
+Cc @hedning
+Cc @jtojnar
+Cc @maxeaubrey
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138684
+GitHub: https://github.com/NixOS/nixpkgs/issues/138685
