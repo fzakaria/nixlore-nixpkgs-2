@@ -1,18 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] proj: 7.2.1 -> 8.1.1
-Date: Mon, 20 Sep 2021 05:31:03 +0000
-Message-ID: <138479.c922647440@nixpkgs.nixlore.dev>
-In-Reply-To: <138479@nixpkgs.nixlore.dev>
-References: <138479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenmpt: default to supporting pulseaudio
+Date: Mon, 20 Sep 2021 05:45:21 +0000
+Message-ID: <138345.merged.1632116721@nixpkgs.nixlore.dev>
+In-Reply-To: <138345@nixpkgs.nixlore.dev>
+References: <138345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479#issuecomment-922647440
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138345
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Expected Python to be a framework
-
-Didn't Apple have plans to not ship macOS with Python anymore?
-Should I set GPlates' `meta.platforms` to `linux`?
+Merged into master as 0a44482ab55fc7e087087ed88682fba32184f12a.
