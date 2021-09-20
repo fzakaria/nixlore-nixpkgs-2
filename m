@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: envoy-1.16.4: 4 advisories [8.3]
-Date: Mon, 20 Sep 2021 13:15:22 +0000
-Message-ID: <138656@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: envoy-1.17.3: 4 advisories [8.3]
+Date: Mon, 20 Sep 2021 13:15:23 +0000
+Message-ID: <138657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138657
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,10 +12,10 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=envoy&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=envoy+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-32777](https://nvd.nist.gov/vuln/detail/CVE-2021-32777) CVSSv3=8.3 (nixos-21.05)
-* [ ] [CVE-2021-32779](https://nvd.nist.gov/vuln/detail/CVE-2021-32779) CVSSv3=8.3 (nixos-21.05)
-* [ ] [CVE-2021-32778](https://nvd.nist.gov/vuln/detail/CVE-2021-32778) CVSSv3=7.5 (nixos-21.05)
-* [ ] [CVE-2021-32781](https://nvd.nist.gov/vuln/detail/CVE-2021-32781) CVSSv3=7.5 (nixos-21.05)
+* [ ] [CVE-2021-32777](https://nvd.nist.gov/vuln/detail/CVE-2021-32777) CVSSv3=8.3 (nixos-unstable)
+* [ ] [CVE-2021-32779](https://nvd.nist.gov/vuln/detail/CVE-2021-32779) CVSSv3=8.3 (nixos-unstable)
+* [ ] [CVE-2021-32778](https://nvd.nist.gov/vuln/detail/CVE-2021-32778) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2021-32781](https://nvd.nist.gov/vuln/detail/CVE-2021-32781) CVSSv3=7.5 (nixos-unstable)
 
 ## CVE details
 
@@ -36,9 +36,9 @@ Envoy is an open source L7 proxy and communication bus designed for large modern
 Envoy is an open source L7 proxy and communication bus designed for large modern service oriented architectures. In affected versions after Envoy sends a locally generated response it must stop further processing of request or response data. However when local response is generated due the internal buffer overflow while request or response is processed by the filter chain the operation may not be stopped completely and result in accessing a freed memory block. A specifically constructed request delivered by an untrusted downstream or upstream peer in the presence of extensions that modify and increase the size of request or response bodies resulting in a Denial of Service when using extensions that modify and increase the size of request or response bodies, such as decompressor filter. Envoy versions 1.19.1, 1.18.4, 1.17.4, 1.16.5 contain fixes to address incomplete termination of request processing after locally generated response. As a workaround disable Envoy's decompressor, json-transcoder or grpc-web extensions or proprietary extensions that modify and increase the size of request or response bodies, if feasible.
 
 -----
-Scanned versions: nixos-21.05: 6120ac5cd20.
+Scanned versions: nixos-unstable: bc9b956714e.
 
 Cc @lukegb
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138656
+GitHub: https://github.com/NixOS/nixpkgs/issues/138657
