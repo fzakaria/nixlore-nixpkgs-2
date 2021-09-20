@@ -1,15 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 106: pjsip-2.10: 1 advisory [6.5]
+Subject: Vulnerability roundup 106: plib-1.8.5: 1 advisory [8.8]
 Date: Mon, 20 Sep 2021 13:21:41 +0000
-Message-ID: <138691.c922923012@nixpkgs.nixlore.dev>
-In-Reply-To: <138691@nixpkgs.nixlore.dev>
-References: <138691@nixpkgs.nixlore.dev>
+Message-ID: <138692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138691#issuecomment-922923012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138692
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #133968, #120406
+[search](https://search.nix.gsc.io/?q=plib&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=plib+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-38714](https://nvd.nist.gov/vuln/detail/CVE-2021-38714) CVSSv3=8.8 (nixos-21.05, nixos-unstable)
+
+## CVE details
+
+### CVE-2021-38714
+
+In Plib through 1.85, there is an integer overflow vulnerability that could result in arbitrary code execution. The vulnerability is found in ssgLoadTGA() function in src/ssg/ssgLoadTGA.cxx file.
+
+-----
+Scanned versions: nixos-21.05: 6120ac5cd20; nixos-unstable: bc9b956714e.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138692
