@@ -1,38 +1,33 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender: darwin add Applications and bin symlinks
-Date: Mon, 20 Sep 2021 05:22:20 +0000
-Message-ID: <138602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender: darwin add Applications and bin symlinks
+Date: Mon, 20 Sep 2021 05:22:21 +0000
+Message-ID: <138602.patch.6a6c479c84de@nixpkgs.nixlore.dev>
+In-Reply-To: <138602@nixpkgs.nixlore.dev>
+References: <138602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138602/commits/6a6c479c84debfc4079adea42d376cfeef29e439
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-blender for darwin does not have the Applications folder (which is how App get added to the Applications folder on darwin. Note I'm not 100% sure here, but I checked how Alacritty was doing it and it seems to be the right way).
-
-This also adds a bin directory on darwin so that Blender can be started from a terminal.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138602
-base-commit: 2b65a74aba274a06a673dfb6f28b96cbe0b032fb
+ pkgs/applications/misc/blender/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 59de68797830..3dfa6d9ab513 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -143,6 +143,10 @@ stdenv.mkDerivation rec {
+       --prefix PATH : $program_PATH \
+       --prefix PYTHONPATH : "$program_PYTHONPATH" \
+       --add-flags '--python-use-system-env'
++  '' + lib.optionalString stdenv.isDarwin ''
++    mkdir -p $out/Applications/Blender.app
++    ln -s $out/Blender.app $out/Applications/Blender.app
++    ln -s $out/Blender.app/Contents/MacOS $out/bin
+   '';
+ 
+   # Set RUNPATH so that libcuda and libnvrtc in /run/opengl-driver(-32)/lib can be
