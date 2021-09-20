@@ -1,29 +1,36 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: wolfssl-4.7.0: 1 advisory [5.9]
-Date: Mon, 20 Sep 2021 13:21:56 +0000
-Message-ID: <138703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vdexExtractor: init at 0.6.0
+Date: Mon, 20 Sep 2021 13:22:42 +0000
+Message-ID: <138704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138703
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138704
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=wolfssl&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=wolfssl+in%3Apath&type=Code)
+###### Motivation for this change
 
-* [ ] [CVE-2021-38597](https://nvd.nist.gov/vuln/detail/CVE-2021-38597) CVSSv3=5.9 (nixos-21.05)
+Closes  #130943.
 
-## CVE details
+###### Things done
 
-### CVE-2021-38597
-
-wolfSSL before 4.8.1 incorrectly skips OCSP verification in certain situations of irrelevant response data that contains the NoCheck extension.
-
------
-Scanned versions: nixos-21.05: 6120ac5cd20.
-
-Cc @mcmtroffaes
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138703
+GitHub: https://github.com/NixOS/nixpkgs/pull/138704
+base-commit: 877f90019ab4ef6a6074862a016a55e55618c6e2
