@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] amber: init at 0.1.1
-Date: Mon, 20 Sep 2021 13:12:55 +0000
-Message-ID: <138159.merged.1632143575@nixpkgs.nixlore.dev>
-In-Reply-To: <138159@nixpkgs.nixlore.dev>
-References: <138159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lock-kernel-modules: reorder before/after
+Date: Mon, 20 Sep 2021 13:13:12 +0000
+Message-ID: <138516.merged.1632143592@nixpkgs.nixlore.dev>
+In-Reply-To: <138516@nixpkgs.nixlore.dev>
+References: <138516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138159
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138516
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23acc562d28bcffa29e66a83a85cfdc7158e852a.
+Merged into master as ea1eae5b47014d721080ec464fe44ff72f95467e.
