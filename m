@@ -1,27 +1,34 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.plyer: init at 2.0.0
-Date: Mon, 20 Sep 2021 15:36:30 +0000
-Message-ID: <136902.rc712285608@nixpkgs.nixlore.dev>
-In-Reply-To: <136902.rc705079692@nixpkgs.nixlore.dev>
-References: <136902@nixpkgs.nixlore.dev> <136902.rc705079692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Kernels 2021-09-03
+Date: Mon, 20 Sep 2021 16:47:10 +0000
+Message-ID: <136598.c923098672@nixpkgs.nixlore.dev>
+In-Reply-To: <136598@nixpkgs.nixlore.dev>
+References: <136598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136902#discussion_r712285608
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136598#issuecomment-923098672
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/plyer/default.nix b/pkgs/development/python-modules/plyer/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "Plyer is a platform-independent api to use features commonly found on various platforms";
-> +    homepage = "https://github.com/kivy/plyer";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ rski ];
-> +    broken = stdenv.isDarwin;
+this seems to have broken the hardened kernels, on staging next:
+```
+$ git bisect run nix-build -A linuxPackages_hardened.kernel
+error: 1 dependencies of derivation '/nix/store/3lpsg75rilxw9kv2yk4pdmjamppw5bgd-linux-5.10.62.drv' failed to build
+f57a2e0bed20c180aca22dae884c3965d70cb13f is the first bad commit
+commit f57a2e0bed20c180aca22dae884c3965d70cb13f
+Author: Tim Steinbach <tim@nequissimus.com>
+Date:   Fri Sep 3 06:53:20 2021 -0400
 
-it definitely is broken on Darwin, see https://github.com/NixOS/nixpkgs/pull/136902#issuecomment-913862312
+    linux: 5.10.61 -> 5.10.62
+
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+...
+```
+source of failure:
+```
+Hunk #1 FAILED at 2.
+1 out of 1 hunk FAILED -- saving rejects to file Makefile.rej
+```
