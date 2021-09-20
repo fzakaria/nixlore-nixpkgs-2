@@ -1,39 +1,36 @@
-From: "Ayush Karnawat" <ayush.karnawat97@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Apply suggestions from code review
-Date: Mon, 20 Sep 2021 16:37:35 +0000
-Message-ID: <138721.patch.2acc86a2f1e3@nixpkgs.nixlore.dev>
-In-Reply-To: <138721@nixpkgs.nixlore.dev>
-References: <138721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-cross: set meta.mainProgram
+Date: Mon, 20 Sep 2021 16:43:01 +0000
+Message-ID: <138722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138721/commits/2acc86a2f1e370424737f469d63f5d0441ba3974
-X-GitHub-Login: karnawhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138722
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/tools/profiling/pprof/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/profiling/pprof/default.nix b/pkgs/development/tools/profiling/pprof/default.nix
-index bffb42409ce9..03460f7f04c0 100644
---- a/pkgs/development/tools/profiling/pprof/default.nix
-+++ b/pkgs/development/tools/profiling/pprof/default.nix
-@@ -4,13 +4,13 @@
- }:
- 
- buildGoModule rec {
--  pname = "pprof-unstable";
-+  pname = "pprof";
-   version = "unstable-2021-09-30";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "pprof";
--    inherit rev;
-+    rev = "7fe48b4c820be13151ae35ce5a5e3f54f1b53eef";
-     sha256 = "05nr3igdigs1586qplwfm17hfw0v81jy745g6vayq7cbplljfjb1";
-   };
- 
+so that `nix run nixpkgs#cargo-cross` works
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138722
+base-commit: 2fcef20cb116a7e46c10cc94db40a6fa6ef3cc1b
