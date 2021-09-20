@@ -1,17 +1,22 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PipeWire status tracking issue
-Date: Sun, 19 Sep 2021 22:55:32 +0000
-Message-ID: <102547.c922549989@nixpkgs.nixlore.dev>
+Date: Mon, 20 Sep 2021 06:26:26 +0000
+Message-ID: <102547.c922665495@nixpkgs.nixlore.dev>
 In-Reply-To: <102547@nixpkgs.nixlore.dev>
 References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-922549989
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-922665495
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The DBus error on the first line of that log looks suspicious to me.
+Deleted `.config/pipewire` and `.local/state/pipewire`. Rebooted.
 
-It's a try to access bluez. Not a problem if you don't use bluetooth.
+```
+pw-play Downloads/file_example_WAV_1MG.wav
+stream node 4294967295 error: wrong resource type/version
+remote error: id=3 seq:4 res:-71 (Protocol error): wrong resource type/version
+remote error: id=0 seq:5 res:-2 (No such file or directory): unknown resource 3 op:2
+```
