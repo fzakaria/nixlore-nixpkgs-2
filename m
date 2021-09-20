@@ -1,15 +1,18 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdexExtractor: init at 0.6.0
-Date: Mon, 20 Sep 2021 13:23:43 +0000
-Message-ID: <138704.c922924723@nixpkgs.nixlore.dev>
-In-Reply-To: <138704@nixpkgs.nixlore.dev>
-References: <138704@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: go-1.16.8: 1 advisory [7.5]
+Date: Mon, 20 Sep 2021 13:24:49 +0000
+Message-ID: <138670.c922925603@nixpkgs.nixlore.dev>
+In-Reply-To: <138670@nixpkgs.nixlore.dev>
+References: <138670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138704#issuecomment-922924723
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138670#issuecomment-922925603
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are scripts in the upstream repo that I am unsure if we should package or not, what do you think @armijnhemel?
+
+> We will not be backporting this issue. We are treating the change as a robustness improvement and not a security fix due to its potential for breaking working use cases.
+
+@ckauhaus please don't create any further issues for this CVE.
