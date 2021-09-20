@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peco: 0.5.8 -> 0.5.10
-Date: Fri, 17 Sep 2021 02:17:10 +0000
-Message-ID: <134439.merged.1631845030@nixpkgs.nixlore.dev>
-In-Reply-To: <134439@nixpkgs.nixlore.dev>
-References: <134439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] particl-core: 0.19.2.5 -> 0.19.2.13
+Date: Mon, 20 Sep 2021 18:14:23 +0000
+Message-ID: <134426.merged.1632161663@nixpkgs.nixlore.dev>
+In-Reply-To: <134426@nixpkgs.nixlore.dev>
+References: <134426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134439
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134426
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a304d940fa4d2687594206ce1ddecece973b8b3.
+Merged into master as 0985ed6b41893a7e0b0697861527dbd057b51f13.
