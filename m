@@ -1,36 +1,44 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heisenbridge: 1.1.0 -> 1.1.1
-Date: Mon, 20 Sep 2021 13:20:10 +0000
-Message-ID: <138675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heisenbridge: 1.1.0 -> 1.1.1
+Date: Mon, 20 Sep 2021 13:20:11 +0000
+Message-ID: <138675.patch.21eb1407a354@nixpkgs.nixlore.dev>
+In-Reply-To: <138675@nixpkgs.nixlore.dev>
+References: <138675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138675/commits/21eb1407a35436c2fc711f69b2610555b2c45c3d
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/hifi/heisenbridge/releases/tag/v1.1.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138675
-base-commit: ea1eae5b47014d721080ec464fe44ff72f95467e
+ pkgs/servers/heisenbridge/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
+index a9c33a7a28f7..04748f49a4c8 100644
+--- a/pkgs/servers/heisenbridge/default.nix
++++ b/pkgs/servers/heisenbridge/default.nix
+@@ -1,14 +1,14 @@
+-{ lib, fetchFromGitHub, python3Packages }:
++{ lib, fetchurl, python3Packages }:
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "heisenbridge";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+-  src = fetchFromGitHub {
+-    owner = "hifi";
+-    repo = "heisenbridge";
+-    rev = "v${version}";
+-    sha256 = "sha256-7B4orrANb4hTXJ4cFYxhmrOgEIoU3TPmsR239JhIrTw=";
++  # Use the release tarball because it has the version set correctly using the
++  # version.txt file.
++  src = fetchurl {
++    url = "https://github.com/hifi/heisenbridge/releases/download/v${version}/heisenbridge-v${version}.tar.gz";
++    sha256 = "sha256-thI3NYYnLHmlfs5mmH2SQcREBLWtnilYlxriKWnamPM=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
