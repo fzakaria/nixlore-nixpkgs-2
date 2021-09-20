@@ -1,38 +1,38 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/panthoen: mention appcenter changes in manual
-Date: Mon, 20 Sep 2021 02:09:41 +0000
-Message-ID: <138599.patch.2610f6e0df09@nixpkgs.nixlore.dev>
-In-Reply-To: <138599@nixpkgs.nixlore.dev>
-References: <138599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/tpm2: define group, fix after #133166
+Date: Mon, 20 Sep 2021 02:59:16 +0000
+Message-ID: <138600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138599/commits/2610f6e0df09dd43bdc5da5b28674aa056e8a412
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138600
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/pantheon.xml | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
-index 3ae43b074ff2..fe0a1c496223 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.xml
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.xml
-@@ -105,8 +105,14 @@ switchboard-with-plugs.override {
-     </term>
-     <listitem>
-      <para>
--      AppCenter has been available since 20.03, but it is of little use. This is because there is no functioning PackageKit backend for Nix 2.0. In the near future you will be able to install Flatpak applications from AppCenter on NixOS. See this <link xlink:href="https://github.com/NixOS/nixpkgs/issues/70214">issue</link>.
-+      AppCenter has been available since 20.03, but it is of little use. This is because there is no functioning PackageKit backend for Nix 2.0. Starting from 21.11, the Flatpak backend should work so you can install some Flatpak applications using it. See this <link xlink:href="https://github.com/NixOS/nixpkgs/issues/70214">issue</link>.
-      </para>
-+     <para>
-+      To use AppCenter on NixOS, add <literal>pantheon.appcenter</literal> to <xref linkend="opt-environment.systemPackages" />, <link linkend="module-services-flatpak">enable Flatpak support</link> and optionally add the <literal>appcenter</literal> Flatpak remote:
-+     </para>
-+<screen>
-+<prompt>$ </prompt>flatpak remote-add --if-not-exists appcenter https://flatpak.elementary.io/repo.flatpakrepo
-+</screen>
-     </listitem>
-    </varlistentry>
-   </variablelist>
+https://github.com/NixOS/nixpkgs/pull/133166 broke tpm2 module. Also addresses https://github.com/NixOS/nixpkgs/issues/55370.
+
+I don't use `tcsd` nor have TPM 1.2, so would appreciate someone testing.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138600
+base-commit: b911ce7329efee138341fe318efa08e025481931
