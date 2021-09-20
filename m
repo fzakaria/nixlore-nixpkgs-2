@@ -1,282 +1,184 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/59] haskell.compiler.ghc*: Add `variantSuffix`.
-Date: Mon, 20 Sep 2021 00:50:28 +0000
-Message-ID: <138596.patch.998e40ce3895@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/59] haskell.compiler.ghc*: Use 8.10.7 bindist for bootstrapping.
+Date: Mon, 20 Sep 2021 00:50:29 +0000
+Message-ID: <138596.patch.c57ad7ccb90a@nixpkgs.nixlore.dev>
 In-Reply-To: <138596@nixpkgs.nixlore.dev>
 References: <138596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138596/commits/998e40ce389553bd3682386b8406dda406706ea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138596/commits/c57ad7ccb90a06c28e575c65f48d07c29b5aeeef
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When debugging musl builds, I often have to sift through thousands of lines
-of `nix-store -q --tree` or `nix-store -qR` output.
-Until now, `pkgsMusl` and normal `pkgs` GHCs looked exactly the same in
-there, making that task tough.
-
-Same for `integer-simple`, which makes debugging `gmp` issues easier.
-
-This commit introduces a suffix to tell them apart easily.
-
-Note that this is different from `targetPrefix` which is for
-cross-compilation, which `pkgsMusl` does not do.
-
-For GHC HEAD, integer-simple no longer exists, instead we now have a
-“bignum backend”, so we just call the integer-simple successor
-native-bignum.
+This fixes musl+integer-simple, see #130441.
 
 Co-Authored-By: sternenseemann <sternenseemann@systemli.org>
 ---
- pkgs/development/compilers/ghc/8.10.2-binary.nix | 8 +++++++-
- pkgs/development/compilers/ghc/8.10.7-binary.nix | 9 ++++++++-
- pkgs/development/compilers/ghc/8.10.7.nix        | 8 +++++++-
- pkgs/development/compilers/ghc/8.8.4.nix         | 8 +++++++-
- pkgs/development/compilers/ghc/9.0.1.nix         | 8 +++++++-
- pkgs/development/compilers/ghc/9.2.1.nix         | 8 +++++++-
- pkgs/development/compilers/ghc/head.nix          | 8 +++++++-
- 7 files changed, 50 insertions(+), 7 deletions(-)
+ pkgs/development/compilers/ghc/8.10.7.nix |  4 ---
+ pkgs/development/compilers/ghc/8.8.4.nix  |  4 ---
+ pkgs/development/compilers/ghc/9.0.1.nix  |  4 ---
+ pkgs/development/compilers/ghc/9.2.1.nix  |  4 ---
+ pkgs/top-level/haskell-packages.nix       | 38 +++++++++++------------
+ pkgs/top-level/release-haskell.nix        |  5 +--
+ 6 files changed, 19 insertions(+), 40 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-index aba238c1d069..bf909016ac22 100644
---- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-@@ -40,6 +40,7 @@ let
-     # nixpkgs uses for the respective system.
-     defaultLibc = {
-       i686-linux = {
-+        variantSuffix = "";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-i386-deb9-linux.tar.xz";
-           sha256 = "0bvwisl4w0z5z8z0da10m9sv0mhm9na2qm43qxr8zl23mn32mblx";
-@@ -54,6 +55,7 @@ let
-         ];
-       };
-       x86_64-linux = {
-+        variantSuffix = "";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-deb10-linux.tar.xz";
-           sha256 = "0chnzy9j23b2wa8clx5arwz8wnjfxyjmz9qkj548z14cqf13slcl";
-@@ -65,6 +67,7 @@ let
-         ];
-       };
-       armv7l-linux = {
-+        variantSuffix = "";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-armv7-deb10-linux.tar.xz";
-           sha256 = "1j41cq5d3rmlgz7hzw8f908fs79gc5mn3q5wz277lk8zdf19g75v";
-@@ -76,6 +79,7 @@ let
-         ];
-       };
-       aarch64-linux = {
-+        variantSuffix = "";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-aarch64-deb10-linux.tar.xz";
-           sha256 = "14smwl3741ixnbgi0l51a7kh7xjkiannfqx15b72svky0y4l3wjw";
-@@ -88,6 +92,7 @@ let
-         ];
-       };
-       x86_64-darwin = {
-+        variantSuffix = "";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-apple-darwin.tar.xz";
-           sha256 = "1hngyq14l4f950hzhh2d204ca2gfc98pc9xdasxihzqd1jq75dzd";
-@@ -103,6 +108,7 @@ let
-     # Binary distributions for the musl libc for the respective system.
-     musl = {
-       x86_64-linux = {
-+        variantSuffix = "-musl";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-alpine3.10-linux-integer-simple.tar.xz";
-           sha256 = "0xpcbyaxqyhbl6f0i3s4rp2jm67nqpkfh2qlbj3i2fiaix89ml0l";
-@@ -138,7 +144,7 @@ in
- 
- stdenv.mkDerivation rec {
-   inherit version;
--  pname = "ghc-binary";
-+  pname = "ghc-binary${binDistUsed.variantSuffix}";
- 
-   src = fetchurl binDistUsed.src;
- 
-diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
-index 7ae101a5f50c..58be16dc5693 100644
---- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
-@@ -41,6 +41,7 @@ let
-     # nixpkgs uses for the respective system.
-     defaultLibc = {
-       i686-linux = {
-+        variantSuffix = "";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-i386-deb9-linux.tar.xz";
-           sha256 = "fbfc1ef194f4e7a4c0da8c11cc69b17458a4b928b609b3622c97acc4acd5c5ab";
-@@ -55,6 +56,7 @@ let
-         ];
-       };
-       x86_64-linux = {
-+        variantSuffix = "";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-deb10-linux.tar.xz";
-           sha256 = "a13719bca87a0d3ac0c7d4157a4e60887009a7f1a8dbe95c4759ec413e086d30";
-@@ -66,6 +68,7 @@ let
-         ];
-       };
-       armv7l-linux = {
-+        variantSuffix = "";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-armv7-deb10-linux.tar.xz";
-           sha256 = "3949c31bdf7d3b4afb765ea8246bca4ca9707c5d988d9961a244f0da100956a2";
-@@ -77,6 +80,7 @@ let
-         ];
-       };
-       aarch64-linux = {
-+        variantSuffix = "";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-aarch64-deb10-linux.tar.xz";
-           sha256 = "fad2417f9b295233bf8ade79c0e6140896359e87be46cb61cd1d35863d9d0e55";
-@@ -89,6 +93,7 @@ let
-         ];
-       };
-       x86_64-darwin = {
-+        variantSuffix = "";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-apple-darwin.tar.xz";
-           sha256 = "287db0f9c338c9f53123bfa8731b0996803ee50f6ee847fe388092e5e5132047";
-@@ -101,6 +106,7 @@ let
-         ];
-       };
-       aarch64-darwin = {
-+        variantSuffix = "";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-aarch64-apple-darwin.tar.xz";
-           sha256 = "dc469fc3c35fd2a33a5a575ffce87f13de7b98c2d349a41002e200a56d9bba1c";
-@@ -116,6 +122,7 @@ let
-     # Binary distributions for the musl libc for the respective system.
-     musl = {
-       x86_64-linux = {
-+        variantSuffix = "-musl-integer-simple";
-         src = {
-           url = "${downloadsUrl}/${version}/ghc-${version}-x86_64-alpine3.10-linux-integer-simple.tar.xz";
-           sha256 = "16903df850ef73d5246f2ff169cbf57ecab76c2ac5acfa9928934282cfad575c";
-@@ -152,7 +159,7 @@ in
- 
- stdenv.mkDerivation rec {
-   inherit version;
--  pname = "ghc-binary";
-+  pname = "ghc-binary${binDistUsed.variantSuffix}";
- 
-   src = fetchurl binDistUsed.src;
- 
 diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index 1f8135a2954b..a670de00758c 100644
+index a670de00758c..7e59bd974a25 100644
 --- a/pkgs/development/compilers/ghc/8.10.7.nix
 +++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -141,10 +141,16 @@ let
-     targetPackages.stdenv.cc.bintools.bintools
-   ];
+@@ -347,10 +347,6 @@ stdenv.mkDerivation (rec {
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
+-
+-    # integer-simple builds are broken when GHC links against musl.
+-    # See https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-881323743.
+-    broken = enableIntegerSimple && hostPlatform.isMusl;
+   };
  
-+  # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
-+  variantSuffix = lib.concatStrings [
-+    (lib.optionalString stdenv.hostPlatform.isMusl "-musl")
-+    (lib.optionalString enableIntegerSimple "-integer-simple")
-+  ];
-+
- in
- stdenv.mkDerivation (rec {
-   version = "8.10.7";
--  pname = "${targetPrefix}ghc";
-+  pname = "${targetPrefix}ghc${variantSuffix}";
- 
-   src = fetchurl {
-     url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
-index 184102fb7610..b654150532e2 100644
+index b654150532e2..f205cbff7ee1 100644
 --- a/pkgs/development/compilers/ghc/8.8.4.nix
 +++ b/pkgs/development/compilers/ghc/8.8.4.nix
-@@ -149,10 +149,16 @@ let
-     targetPackages.stdenv.cc.bintools.bintools
-   ];
+@@ -346,10 +346,6 @@ stdenv.mkDerivation (rec {
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
+-
+-    # integer-simple builds are broken when GHC links against musl.
+-    # See https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-881323743.
+-    broken = enableIntegerSimple && hostPlatform.isMusl;
+   };
  
-+  # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
-+  variantSuffix = lib.concatStrings [
-+    (lib.optionalString stdenv.hostPlatform.isMusl "-musl")
-+    (lib.optionalString enableIntegerSimple "-integer-simple")
-+  ];
-+
- in
- stdenv.mkDerivation (rec {
-   version = "8.8.4";
--  pname = "${targetPrefix}ghc";
-+  pname = "${targetPrefix}ghc${variantSuffix}";
- 
-   src = fetchurl {
-     url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
+   dontStrip = (targetPlatform.useAndroidPrebuilt || targetPlatform.isWasm);
 diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
-index b629e386cc0b..4327153e33d4 100644
+index 4327153e33d4..a673276239a2 100644
 --- a/pkgs/development/compilers/ghc/9.0.1.nix
 +++ b/pkgs/development/compilers/ghc/9.0.1.nix
-@@ -135,10 +135,16 @@ let
-     targetPackages.stdenv.cc.bintools.bintools
-   ];
+@@ -309,10 +309,6 @@ stdenv.mkDerivation (rec {
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
+-
+-    # integer-simple builds are broken when GHC links against musl.
+-    # See https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-881323743.
+-    broken = enableIntegerSimple && hostPlatform.isMusl;
+   };
  
-+  # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
-+  variantSuffix = lib.concatStrings [
-+    (lib.optionalString stdenv.hostPlatform.isMusl "-musl")
-+    (lib.optionalString enableIntegerSimple "-integer-simple")
-+  ];
-+
- in
- stdenv.mkDerivation (rec {
-   version = "9.0.1";
--  pname = "${targetPrefix}ghc";
-+  pname = "${targetPrefix}ghc${variantSuffix}";
- 
-   src = fetchurl {
-     url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
-index f6c6520dfb4d..a904af5f658d 100644
+index a904af5f658d..703ba0a705c2 100644
 --- a/pkgs/development/compilers/ghc/9.2.1.nix
 +++ b/pkgs/development/compilers/ghc/9.2.1.nix
-@@ -134,10 +134,16 @@ let
-     targetPackages.stdenv.cc.bintools.bintools
-   ];
+@@ -322,10 +322,6 @@ stdenv.mkDerivation (rec {
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
+-
+-    # integer-simple builds are broken when GHC links against musl.
+-    # See https://github.com/NixOS/nixpkgs/pull/129606#issuecomment-881323743.
+-    broken = enableIntegerSimple && hostPlatform.isMusl;
+   };
  
-+  # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
-+  variantSuffix = lib.concatStrings [
-+    (lib.optionalString stdenv.hostPlatform.isMusl "-musl")
-+    (lib.optionalString enableIntegerSimple "-integer-simple")
-+  ];
-+
- in
- stdenv.mkDerivation (rec {
-   version = "9.2.0.20210821";
--  pname = "${targetPrefix}ghc";
-+  pname = "${targetPrefix}ghc${variantSuffix}";
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 159e846fc3af..f54dfe87854b 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -71,13 +71,12 @@ in {
+     };
  
-   src = fetchurl {
-     url = "https://downloads.haskell.org/ghc/9.2.1-rc1/ghc-${version}-src.tar.xz";
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index c34b0bbc190b..9cca803ab279 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -145,11 +145,17 @@ let
-     targetPackages.stdenv.cc.bintools.bintools
-   ];
+     ghc884 = callPackage ../development/compilers/ghc/8.8.4.nix {
+-      # the oldest ghc with aarch64-darwin support is 8.10.5
+-      bootPkgs = if stdenv.isDarwin && stdenv.isAarch64 then
+-          packages.ghc8107BinaryMinimal
++      bootPkgs =
+         # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
++        # the oldest ghc with aarch64-darwin support is 8.10.5
+         # Musl bindists do not exist for ghc 8.6.5, so we use 8.10.* for them
+-        else if stdenv.isAarch64 || stdenv.targetPlatform.isMusl then
+-          packages.ghc8102BinaryMinimal
++        if stdenv.isAarch64 || stdenv.hostPlatform.isMusl then
++          packages.ghc8107BinaryMinimal
+         else
+           packages.ghc865Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+@@ -85,13 +84,12 @@ in {
+       llvmPackages = pkgs.llvmPackages_7;
+     };
+     ghc8107 = callPackage ../development/compilers/ghc/8.10.7.nix {
+-      # the oldest ghc with aarch64-darwin support is 8.10.5
+-      bootPkgs = if stdenv.isDarwin && stdenv.isAarch64 then
+-          packages.ghc8107BinaryMinimal
++      bootPkgs =
+         # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
++        # the oldest ghc with aarch64-darwin support is 8.10.5
+         # Musl bindists do not exist for ghc 8.6.5, so we use 8.10.* for them
+-        else if stdenv.isAarch64 || stdenv.isAarch32 || stdenv.targetPlatform.isMusl then
+-          packages.ghc8102BinaryMinimal
++        if stdenv.isAarch64 || stdenv.isAarch32 || stdenv.targetPlatform.isMusl then
++          packages.ghc8107BinaryMinimal
+         else
+           packages.ghc865Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+@@ -103,24 +101,24 @@ in {
+       llvmPackages = pkgs.llvmPackages_9;
+     };
+     ghc901 = callPackage ../development/compilers/ghc/9.0.1.nix {
+-      # the oldest ghc with aarch64-darwin support is 8.10.5
+-      bootPkgs = if stdenv.isDarwin && stdenv.isAarch64 then
++      bootPkgs =
++        # aarch64 ghc8107Binary exceeds max output size on hydra
++        # the oldest ghc with aarch64-darwin support is 8.10.5
++        if stdenv.isAarch64 || stdenv.isAarch32 then
+           packages.ghc8107BinaryMinimal
+-        # aarch64 ghc8102Binary exceeds max output size on hydra
+-        else if stdenv.isAarch64 || stdenv.isAarch32 then
+-          packages.ghc8102BinaryMinimal
+         else
+-          packages.ghc8102Binary;
++          packages.ghc8107Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+       buildLlvmPackages = buildPackages.llvmPackages_10;
+       llvmPackages = pkgs.llvmPackages_10;
+     };
+     ghc921 = callPackage ../development/compilers/ghc/9.2.1.nix {
+-      # aarch64 ghc8102Binary exceeds max output size on hydra
+-      bootPkgs = if stdenv.isAarch64 || stdenv.isAarch32 then
+-          packages.ghc8102BinaryMinimal
++      bootPkgs =
++        # aarch64 ghc8107Binary exceeds max output size on hydra
++        if stdenv.isAarch64 || stdenv.isAarch32 then
++          packages.ghc8107BinaryMinimal
+         else
+-          packages.ghc8102Binary;
++          packages.ghc8107Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+       # Need to use apple's patched xattr until
+       # https://github.com/xattr/xattr/issues/44 and
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 8801fc5246c2..6c34e8993135 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -249,10 +249,6 @@ let
+         # TODO: remove ghc865Binary altogether and use ghc8102Binary
+         ghc865Binary = {};
  
-+  # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
-+  variantSuffix = lib.concatStrings [
-+    (lib.optionalString stdenv.hostPlatform.isMusl "-musl")
-+    (lib.optionalString enableNativeBignum "-native-bignum")
-+  ];
-+
- in
- stdenv.mkDerivation (rec {
-   inherit version;
-   inherit (src) rev;
--  pname = "${targetPrefix}ghc";
-+  pname = "${targetPrefix}ghc${variantSuffix}";
- 
-   src = fetchgit {
-     url = "https://gitlab.haskell.org/ghc/ghc.git/";
+-        # remove integer-simple because it appears to be broken with
+-        # musl and non-static-linking.
+-        integer-simple = {};
+-
+         ghcjs = {};
+         ghcjs810 = {};
+       };
+@@ -380,6 +376,7 @@ let
+         };
+         constituents = accumulateDerivations [
+           jobs.pkgsMusl.haskell.compiler.ghc8102Binary
++          jobs.pkgsMusl.haskell.compiler.ghc8107Binary
+           jobs.pkgsMusl.haskell.compiler.ghc884
+           jobs.pkgsMusl.haskell.compiler.ghc8107
+           jobs.pkgsMusl.haskell.compiler.ghc901
