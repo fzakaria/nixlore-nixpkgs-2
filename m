@@ -1,16 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/security/wrappers: make well-typed
-Date: Mon, 20 Sep 2021 18:16:18 +0000
-Message-ID: <126289.c923164475@nixpkgs.nixlore.dev>
+Date: Mon, 20 Sep 2021 20:41:53 +0000
+Message-ID: <126289.c923281529@nixpkgs.nixlore.dev>
 In-Reply-To: <126289@nixpkgs.nixlore.dev>
 References: <126289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126289#issuecomment-923164475
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126289#issuecomment-923281529
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke the `vmware-guest` module:
-> error: The option `security.wrappers.vmware-user-suid-wrapper.owner' is used but not defined.
+@dasJ where is that wrapper defined? I can't find it in Nixpkgs.
