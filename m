@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: go-1.15.15: 1 advisory [7.5]
-Date: Mon, 20 Sep 2021 13:15:35 +0000
-Message-ID: <138669@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: go-1.16.8: 1 advisory [7.5]
+Date: Mon, 20 Sep 2021 13:15:36 +0000
+Message-ID: <138670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138670
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -34,4 +34,4 @@ Cc @rvolosatovs
 Cc @zowoq
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138669
+GitHub: https://github.com/NixOS/nixpkgs/issues/138670
