@@ -1,17 +1,27 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: 10.2 -> 11.1
-Date: Mon, 20 Sep 2021 17:09:07 +0000
-Message-ID: <137628.c923115590@nixpkgs.nixlore.dev>
-In-Reply-To: <137628@nixpkgs.nixlore.dev>
-References: <137628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update mongodb to 4.4/5.0
+Date: Mon, 20 Sep 2021 18:17:14 +0000
+Message-ID: <137939.rc712405620@nixpkgs.nixlore.dev>
+In-Reply-To: <137939.rc712001658@nixpkgs.nixlore.dev>
+References: <137939@nixpkgs.nixlore.dev> <137939.rc712001658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137628#issuecomment-923115590
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137939#discussion_r712405620
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed working on x86_64-linux
+> diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+> @@ -1,27 +1,50 @@
+> [...]
+> +, openssl
+> +, libpcap
+> +, python3
+> +, curl
+> +, Security
+> +, CoreFoundation
+> +, cctools
+> +, lzma ? null
 
-Also fixes https://github.com/rust-lang/rust/issues/85267
+Fails basic evaluation test if I skip the `null`
