@@ -1,29 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs/servers: switch to fetchFromGitHub
-Date: Mon, 20 Sep 2021 11:00:58 +0000
-Message-ID: <138526.c922825060@nixpkgs.nixlore.dev>
-In-Reply-To: <138526@nixpkgs.nixlore.dev>
-References: <138526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] dotnetCorePackages.*_5*: 5.0.0 -> 5.0.10
+Date: Mon, 20 Sep 2021 11:03:06 +0000
+Message-ID: <138296.c922826720@nixpkgs.nixlore.dev>
+In-Reply-To: <138296@nixpkgs.nixlore.dev>
+References: <138296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526#issuecomment-922825060
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138296#issuecomment-922826720
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138526` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> We should probably make a proper way to automatically update the sdks
 
-  1 package failed to build:
+Yes, definitely. Will look into how to at least consolidate all the different create-deps scripts... when I find some time.
 
-- mod_fastcgi (apacheHttpdPackages.mod_fastcgi)
-
-  7 packages built:
-
-- mod_wsgi (apacheHttpdPackages.mod_wsgi)
-- apacheHttpdPackages.mod_wsgi3 (apacheHttpdPackages_2_4.mod_wsgi3)
-- beanstalkd
-- couchpotato
-- fcgiwrap
-- slimserver
-- ursadb
+Also, trying to create a backport of this PR... if nobody beats me to it.
