@@ -1,17 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deadlinks: init at 0.8.0
-Date: Mon, 20 Sep 2021 14:13:07 +0000
-Message-ID: <138558.c922967198@nixpkgs.nixlore.dev>
-In-Reply-To: <138558@nixpkgs.nixlore.dev>
-References: <138558@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: kitty-0.23.1: 1 advisory [9.8]
+Date: Mon, 20 Sep 2021 14:17:09 +0000
+Message-ID: <138677.c922970924@nixpkgs.nixlore.dev>
+In-Reply-To: <138677@nixpkgs.nixlore.dev>
+References: <138677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138558#issuecomment-922967198
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138677#issuecomment-922970924
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> darwin build fails, `Security` framework needs to be added to `buildInputs` on darwin
-
-Fixed, thanks!
+Oops, sorry for the noise. Whitelisted.
