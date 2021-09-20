@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: glibc-2.32-54: 3 advisories [9.8]
-Date: Mon, 20 Sep 2021 13:15:32 +0000
-Message-ID: <138666@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: glibc-2.33-49: 1 advisory [7.5]
+Date: Mon, 20 Sep 2021 13:15:33 +0000
+Message-ID: <138667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138667
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +12,19 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=glibc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=glibc+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-33574](https://nvd.nist.gov/vuln/detail/CVE-2021-33574) CVSSv3=9.8 (nixos-21.05)
-* [ ] [CVE-2021-38604](https://nvd.nist.gov/vuln/detail/CVE-2021-38604) CVSSv3=7.5 (nixos-21.05)
-* [ ] [CVE-2021-27645](https://nvd.nist.gov/vuln/detail/CVE-2021-27645) CVSSv3=2.5 (nixos-21.05)
+* [ ] [CVE-2021-38604](https://nvd.nist.gov/vuln/detail/CVE-2021-38604) CVSSv3=7.5 (nixos-unstable)
 
 ## CVE details
-
-### CVE-2021-33574
-
-The mq_notify function in the GNU C Library (aka glibc) versions 2.32 and 2.33 has a use-after-free. It may use the notification thread attributes object (passed through its struct sigevent parameter) after it has been freed by the caller, leading to a denial of service (application crash) or possibly unspecified other impact.
 
 ### CVE-2021-38604
 
 In librt in the GNU C Library (aka glibc) through 2.34, sysdeps/unix/sysv/linux/mq_notify.c mishandles certain NOTIFY_REMOVED data, leading to a NULL pointer dereference. NOTE: this vulnerability was introduced as a side effect of the CVE-2021-33574 fix.
 
-### CVE-2021-27645
-
-The nameserver caching daemon (nscd) in the GNU C Library (aka glibc or libc6) 2.29 through 2.33, when processing a request for netgroup lookup, may crash due to a double-free, potentially resulting in degraded service or Denial of Service on the local system. This is related to netgroupcache.c.
-
 -----
-Scanned versions: nixos-21.05: 6120ac5cd20.
+Scanned versions: nixos-unstable: bc9b956714e.
 
 Cc @edolstra
 Cc @ma27
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138666
+GitHub: https://github.com/NixOS/nixpkgs/issues/138667
