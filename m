@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cozy-drive: Add Cozy Drive package.
-Date: Mon, 20 Sep 2021 23:03:09 +0000
-Message-ID: <138730.rc712571853@nixpkgs.nixlore.dev>
-In-Reply-To: <138730.patch.dfd8ae950c3a@nixpkgs.nixlore.dev>
-References: <138730@nixpkgs.nixlore.dev> <138730.patch.dfd8ae950c3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] menumaker,gnome-doc-utils: switch to python3
+Date: Mon, 20 Sep 2021 23:03:50 +0000
+Message-ID: <138736.rc712572112@nixpkgs.nixlore.dev>
+In-Reply-To: <138736.rc712568206@nixpkgs.nixlore.dev>
+References: <138736@nixpkgs.nixlore.dev> <138736.rc712568206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138730#discussion_r712571853
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138736#discussion_r712572112
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-> @@ -264,6 +264,8 @@ subsonic-compatible api. Available as [navidrome](#opt-services.navidrome.enable
+> diff --git a/pkgs/development/tools/documentation/gnome-doc-utils/default.nix b/pkgs/development/tools/documentation/gnome-doc-utils/default.nix
+> @@ -12,28 +12,46 @@ python2Packages.buildPythonApplication rec {
+> [...]
+> +  propagatedBuildInputs = [ python3Packages.libxml2 ];
 >  
->  - The `isabelle` package has been upgraded from 2020 to 2021
+>    configureFlags = [ "--disable-scrollkeeper" ];
 >  
-> +- The `cozy-drive` package has been added. v3.29.0.
-> +
+>    preBuild = ''
+> -    substituteInPlace xml2po/xml2po/Makefile --replace '-e "s+^#!.*python.*+#!$(PYTHON)+"' '-e "s\"^#!.*python.*\"#!$(PYTHON)\""'
+> +    substituteInPlace xml2po/xml2po/Makefile \
+> +      --replace '-e "s+^#!.*python.*+#!$(PYTHON)+"' '-e "s\"^#!.*python.*\"#!$(PYTHON)\""'
 
-```suggestion
-```
-
-I don't think this change is significant to over 99% of the users and so does not require a changelog entry. Also we usually only announce new package if they are really important to a big group of users.
+i dont know
