@@ -1,32 +1,31 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libpsm2: disable blanket -Werror (gcc-11 fix)
-Date: Mon, 20 Sep 2021 19:17:01 +0000
-Message-ID: <138740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libpsm2: whitespace
+Date: Mon, 20 Sep 2021 19:17:02 +0000
+Message-ID: <138740.patch.6139dd3a1be8@nixpkgs.nixlore.dev>
+In-Reply-To: <138740@nixpkgs.nixlore.dev>
+References: <138740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138740/commits/6139dd3a1be86b198db12567b57b993914e51197
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138740
-base-commit: 21aa200f225e5649b637a72d2cffb1c6883d80b5
+ pkgs/os-specific/linux/libpsm2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/libpsm2/default.nix b/pkgs/os-specific/linux/libpsm2/default.nix
+index 1ac4580b13f1..1915326b7d89 100644
+--- a/pkgs/os-specific/linux/libpsm2/default.nix
++++ b/pkgs/os-specific/linux/libpsm2/default.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/intel/opa-psm2";
+     description = "The PSM2 library supports a number of fabric media and stacks";
+     license = with licenses; [ gpl2 bsd3 ];
+-   platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" ];
+     maintainers = [ maintainers.bzizou ];
+   };
+ }
