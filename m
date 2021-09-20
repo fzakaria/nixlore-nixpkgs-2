@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update mongodb to 4.4/5.0
-Date: Mon, 20 Sep 2021 22:52:37 +0000
-Message-ID: <137939.rc712567594@nixpkgs.nixlore.dev>
-In-Reply-To: <137939.rc712001658@nixpkgs.nixlore.dev>
-References: <137939@nixpkgs.nixlore.dev> <137939.rc712001658@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_submitting-changes.chapter.md:_add_rules_of_thu?= =?utf-8?q?mb_for_master/staging_=E2=80=A6?=
+Date: Mon, 20 Sep 2021 23:49:54 +0000
+Message-ID: <138052.rc712595370@nixpkgs.nixlore.dev>
+In-Reply-To: <138052.rc712103159@nixpkgs.nixlore.dev>
+References: <138052@nixpkgs.nixlore.dev> <138052.rc712103159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137939#discussion_r712567594
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052#discussion_r712595370
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-> @@ -1,27 +1,50 @@
+> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+> @@ -234,6 +234,17 @@ digraph {
 > [...]
-> +, openssl
-> +, libpcap
-> +, python3
-> +, curl
-> +, Security
-> +, CoreFoundation
-> +, cctools
-> +, lzma ? null
+>  The `master` branch is the main development branch. It should only see non-breaking commits that do not cause mass rebuilds.
+>  
+> +What is a mass rebuild? It's an update that takes Hydra build infrastructure long time to process (say, 8 hours).
+> +
+> +Here are rules of thumb that should help you decide if a change is reasonable for `master` branch:
+> +
+> +- Small update that rebuilds under 10 dependent packages unlikely to break users' systems. Examples are leaf package updates.
+> +- Important update with rebuild count less than 1000 dependent packages and does not contain heavyweight packages like `chromium` or `firefox`.
 
-This means there is something wrong here. lzma is an alias to xz. Either replace lzma with xz or remove it entirely if xz is already part of the inputs/buildInputs.
+Tried to clarify with:
+"""
+- Important update of heavyweight leaf package like `chromium` or `firefox`
+- Important update with rebuild count less than 1000 dependent packages. Batch close to 1000 should not contain heavyweight packages like `chromium` or `firefox`.
+"""
