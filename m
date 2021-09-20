@@ -1,29 +1,35 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kaldi fails to build on master
-Date: Mon, 20 Sep 2021 12:30:17 +0000
-Message-ID: <138597.c922884727@nixpkgs.nixlore.dev>
-In-Reply-To: <138597@nixpkgs.nixlore.dev>
-References: <138597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: 2021.9.0 -> 2021.9.1
+Date: Mon, 20 Sep 2021 12:33:31 +0000
+Message-ID: <138640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138597#issuecomment-922884727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138640
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected to
-```
-3c7fbeaf4ab650eab91a3f8d14b0a71858c55900 is the first bad commit
-commit 3c7fbeaf4ab650eab91a3f8d14b0a71858c55900
-Author: Tobias Mayer <tobim@fastmail.fm>
-Date:   Mon Aug 2 21:11:14 2021 +0200
+###### Motivation for this change
+https://github.com/esphome/esphome/releases/tag/2021.9.1
 
-    Revert "Revert "cmake: 3.19.7 -> 3.21.0""
-    
-    This reverts commit bd57a30d1ba907783e73fe1d887bf62b8a7c1760.
+###### Things done
 
- .../cmake/application-services.patch               | 26 ++++++++++------------
- .../tools/build-managers/cmake/default.nix         |  5 ++---
- 2 files changed, 14 insertions(+), 17 deletions(-)
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138640
+base-commit: f5d66f8fcf9fc6352f98b4b04bb0bc0907a67e2b
