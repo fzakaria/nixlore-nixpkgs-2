@@ -1,35 +1,41 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] menumaker,gnome-doc-utils: switch to python3
-Date: Mon, 20 Sep 2021 18:32:17 +0000
-Message-ID: <138736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] menumaker: 0.99.12 -> 0.99.13 and switch to python3
+Date: Mon, 20 Sep 2021 18:32:18 +0000
+Message-ID: <138736.patch.e2ccaaa9be38@nixpkgs.nixlore.dev>
+In-Reply-To: <138736@nixpkgs.nixlore.dev>
+References: <138736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138736/commits/e2ccaaa9be388a75c5022487b5585480a5cd08cc
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+according to the homepage the niminum python version is
+2.7 but it should also run on python3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138736
-base-commit: 5ea8aa9dfeb19ea72184d7fb199fc5d9f6ac611f
+ pkgs/applications/misc/menumaker/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/menumaker/default.nix b/pkgs/applications/misc/menumaker/default.nix
+index 8d018a67d371..0fa9ad5e7f0a 100644
+--- a/pkgs/applications/misc/menumaker/default.nix
++++ b/pkgs/applications/misc/menumaker/default.nix
+@@ -1,12 +1,12 @@
+-{ lib, fetchurl, python2Packages }:
++{ lib, fetchurl, python3Packages }:
+ 
+-python2Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "menumaker";
+-  version = "0.99.12";
++  version = "0.99.13";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/menumaker/${pname}-${version}.tar.gz";
+-    sha256 = "034v5204bsgkzzk6zfa5ia63q95gln47f7hwf96yvad5hrhmd8z3";
++    sha256 = "sha256-JBXs5hnt1snbnB1hi7q7HBI7rNp0OoalLeIM0uJCdkE=";
+   };
+ 
+   format = "other";
