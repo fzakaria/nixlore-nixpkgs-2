@@ -1,15 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages.*_5*: 5.0.0 -> 5.0.6
-Date: Fri, 17 Sep 2021 17:14:06 +0000
-Message-ID: <125736.c921954357@nixpkgs.nixlore.dev>
-In-Reply-To: <125736@nixpkgs.nixlore.dev>
-References: <125736@nixpkgs.nixlore.dev>
+Subject: Re: dotnetCorePackages.net_5_0 is out of date, and out of sync with sdk_5_0
+Date: Mon, 20 Sep 2021 09:01:34 +0000
+Message-ID: <125735.c922746251@nixpkgs.nixlore.dev>
+In-Reply-To: <125735@nixpkgs.nixlore.dev>
+References: <125735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125736#issuecomment-921954357
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125735#issuecomment-922746251
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#138296 was merged
+Fixed by https://github.com/NixOS/nixpkgs/pull/138296
+
+What's a bit confusing is that release 5.0.10 includes two SDKs (see https://dotnetcli.blob.core.windows.net/dotnet/checksums/5.0.10-sha.txt
+):
+
+- dotnet-sdk-5.0.207
+- dotnet-sdk-5.0.401
+
+I do not understand the difference nor why there are two inside the same release.
+
+I have upgraded the dotnet 5 sdk to the latter in nixpkgs.
