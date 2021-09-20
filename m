@@ -1,31 +1,77 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: exim-4.94.2: 1 advisory [7.5]
-Date: Mon, 20 Sep 2021 13:15:24 +0000
-Message-ID: <138658@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: exiv2-0.27.4: 11 advisories [5.5]
+Date: Mon, 20 Sep 2021 13:15:25 +0000
+Message-ID: <138659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138659
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=exim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=exim+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=exiv2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=exiv2+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-38371](https://nvd.nist.gov/vuln/detail/CVE-2021-38371) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32815](https://nvd.nist.gov/vuln/detail/CVE-2021-32815) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-34334](https://nvd.nist.gov/vuln/detail/CVE-2021-34334) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-34335](https://nvd.nist.gov/vuln/detail/CVE-2021-34335) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-37615](https://nvd.nist.gov/vuln/detail/CVE-2021-37615) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-37616](https://nvd.nist.gov/vuln/detail/CVE-2021-37616) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-37618](https://nvd.nist.gov/vuln/detail/CVE-2021-37618) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-37619](https://nvd.nist.gov/vuln/detail/CVE-2021-37619) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-37620](https://nvd.nist.gov/vuln/detail/CVE-2021-37620) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-37621](https://nvd.nist.gov/vuln/detail/CVE-2021-37621) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-37622](https://nvd.nist.gov/vuln/detail/CVE-2021-37622) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-37623](https://nvd.nist.gov/vuln/detail/CVE-2021-37623) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-38371
+### CVE-2021-32815
 
-The STARTTLS feature in Exim through 4.94.2 allows response injection (buffering) during MTA SMTP sending.
+Exiv2 is a command-line utility and C++ library for reading, writing, deleting, and modifying the metadata of image files. The assertion failure is triggered when Exiv2 is used to modify the metadata of a crafted image file. An attacker could potentially exploit the vulnerability to cause a denial of service, if they can trick the victim into running Exiv2 on a crafted image file. Note that this bug is only triggered when modifying the metadata, which is a less frequently used Exiv2 operation than reading the metadata. For example, to trigger the bug in the Exiv2 command-line application, you need to add an extra command-line argument such as `fi`. ### Patches The bug is fixed in version v0.27.5. ### References Regression test and bug fix: #1739 ### For more information Please see our [security policy](https://github.com/Exiv2/exiv2/security/policy) for information about Exiv2 security.
+
+### CVE-2021-34334
+
+Exiv2 is a command-line utility and C++ library for reading, writing, deleting, and modifying the metadata of image files. An infinite loop is triggered when Exiv2 is used to read the metadata of a crafted image file. An attacker could potentially exploit the vulnerability to cause a denial of service, if they can trick the victim into running Exiv2 on a crafted image file. The bug is fixed in version v0.27.5.
+
+### CVE-2021-34335
+
+Exiv2 is a command-line utility and C++ library for reading, writing, deleting, and modifying the metadata of image files. A floating point exception (FPE) due to an integer divide by zero was found in Exiv2 versions v0.27.4 and earlier. The FPE is triggered when Exiv2 is used to print the metadata of a crafted image file. An attacker could potentially exploit the vulnerability to cause a denial of service, if they can trick the victim into running Exiv2 on a crafted image file. Note that this bug is only triggered when printing the interpreted (translated) data, which is a less frequently used Exiv2 operation that requires an extra command line option (`-p t` or `-P t`). The bug is fixed in version v0.27.5.
+
+### CVE-2021-37615
+
+Exiv2 is a command-line utility and C++ library for reading, writing, deleting, and modifying the metadata of image files. A null pointer dereference was found in Exiv2 versions v0.27.4 and earlier. The null pointer dereference is triggered when Exiv2 is used to print the metadata of a crafted image file. An attacker could potentially exploit the vulnerability to cause a denial of service, if they can trick the victim into running Exiv2 on a crafted image file. Note that this bug is only triggered when printing the interpreted (translated) data, which is a less frequently used Exiv2 operation that requires an extra command line option (`-p t` or `-P t`). The bug is fixed in version v0.27.5.
+
+### CVE-2021-37616
+
+Exiv2 is a command-line utility and C++ library for reading, writing, deleting, and modifying the metadata of image files. A null pointer dereference was found in Exiv2 versions v0.27.4 and earlier. The null pointer dereference is triggered when Exiv2 is used to print the metadata of a crafted image file. An attacker could potentially exploit the vulnerability to cause a denial of service, if they can trick the victim into running Exiv2 on a crafted image file. Note that this bug is only triggered when printing the interpreted (translated) data, which is a less frequently used Exiv2 operation that requires an extra command line option (`-p t` or `-P t`). The bug is fixed in version v0.27.5.
+
+### CVE-2021-37618
+
+Exiv2 is a command-line utility and C++ library for reading, writing, deleting, and modifying the metadata of image files. An out-of-bounds read was found in Exiv2 versions v0.27.4 and earlier. The out-of-bounds read is triggered when Exiv2 is used to print the metadata of a crafted image file. An attacker could potentially exploit the vulnerability to cause a denial of service, if they can trick the victim into running Exiv2 on a crafted image file. Note that this bug is only triggered when printing the image ICC profile, which is a less frequently used Exiv2 operation that requires an extra command line option (`-p C`). The bug is fixed in version v0.27.5.
+
+### CVE-2021-37619
+
+Exiv2 is a command-line utility and C++ library for reading, writing, deleting, and modifying the metadata of image files. An out-of-bounds read was found in Exiv2 versions v0.27.4 and earlier. The out-of-bounds read is triggered when Exiv2 is used to write metadata into a crafted image file. An attacker could potentially exploit the vulnerability to cause a denial of service by crashing Exiv2, if they can trick the victim into running Exiv2 on a crafted image file. Note that this bug is only triggered when writing the metadata, which is a less frequently used Exiv2 operation than reading the metadata. For example, to trigger the bug in the Exiv2 command-line application, you need to add an extra command-line argument such as insert. The bug is fixed in version v0.27.5.
+
+### CVE-2021-37620
+
+Exiv2 is a command-line utility and C++ library for reading, writing, deleting, and modifying the metadata of image files. An out-of-bounds read was found in Exiv2 versions v0.27.4 and earlier. The out-of-bounds read is triggered when Exiv2 is used to read the metadata of a crafted image file. An attacker could potentially exploit the vulnerability to cause a denial of service, if they can trick the victim into running Exiv2 on a crafted image file. The bug is fixed in version v0.27.5.
+
+### CVE-2021-37621
+
+Exiv2 is a command-line utility and C++ library for reading, writing, deleting, and modifying the metadata of image files. An infinite loop was found in Exiv2 versions v0.27.4 and earlier. The infinite loop is triggered when Exiv2 is used to print the metadata of a crafted image file. An attacker could potentially exploit the vulnerability to cause a denial of service, if they can trick the victim into running Exiv2 on a crafted image file. Note that this bug is only triggered when printing the image ICC profile, which is a less frequently used Exiv2 operation that requires an extra command line option (`-p C`). The bug is fixed in version v0.27.5.
+
+### CVE-2021-37622
+
+Exiv2 is a command-line utility and C++ library for reading, writing, deleting, and modifying the metadata of image files. An infinite loop was found in Exiv2 versions v0.27.4 and earlier. The infinite loop is triggered when Exiv2 is used to modify the metadata of a crafted image file. An attacker could potentially exploit the vulnerability to cause a denial of service, if they can trick the victim into running Exiv2 on a crafted image file. Note that this bug is only triggered when deleting the IPTC data, which is a less frequently used Exiv2 operation that requires an extra command line option (`-d I rm`). The bug is fixed in version v0.27.5.
+
+### CVE-2021-37623
+
+Exiv2 is a command-line utility and C++ library for reading, writing, deleting, and modifying the metadata of image files. An infinite loop was found in Exiv2 versions v0.27.4 and earlier. The infinite loop is triggered when Exiv2 is used to modify the metadata of a crafted image file. An attacker could potentially exploit the vulnerability to cause a denial of service, if they can trick the victim into running Exiv2 on a crafted image file. Note that this bug is only triggered when deleting the IPTC data, which is a less frequently used Exiv2 operation that requires an extra command line option (`-d I rm`). The bug is fixed in version v0.27.5.
 
 -----
 Scanned versions: nixos-21.05: 6120ac5cd20; nixos-unstable: bc9b956714e.
 
-Cc @4z3
-Cc @ajs124
-Cc @dasJ
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138658
+GitHub: https://github.com/NixOS/nixpkgs/issues/138659
