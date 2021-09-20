@@ -1,51 +1,22 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/games: switch to fetchFromGitHub
-Date: Mon, 20 Sep 2021 15:48:27 +0000
-Message-ID: <138531.rc712296096@nixpkgs.nixlore.dev>
-In-Reply-To: <138531.rc712240712@nixpkgs.nixlore.dev>
-References: <138531@nixpkgs.nixlore.dev> <138531.rc712240712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.haskell.compiler.ghc8107Binary: Remove now-incorrect gmp dependency
+Date: Mon, 20 Sep 2021 15:57:26 +0000
+Message-ID: <138523.rc712303865@nixpkgs.nixlore.dev>
+In-Reply-To: <138523.patch.a51af7d41755@nixpkgs.nixlore.dev>
+References: <138523@nixpkgs.nixlore.dev> <138523.patch.a51af7d41755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138531#discussion_r712296096
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138523#discussion_r712303865
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/uqm/3dovideo.nix b/pkgs/games/uqm/3dovideo.nix
-> @@ -13,13 +13,15 @@ let
->      slides.intro = 3DOVID:addons/3dovideo/intro/intro.duk
->    '' + lib.concatMapStrings makeSpin (lib.range 0 24));
->  
-> -  helper = with haskellPackages; mkDerivation {
-> +  helper = with haskellPackages; mkDerivation rec {
->      pname = "uqm3donix";
+> diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+> @@ -140,20 +143,35 @@ stdenv.mkDerivation rec {
+> 
+>    src = fetchurl binDistUsed.src;
+> 
+> +  # Note that for GHC 8.10 versions <= 8.10.5, the GHC HQ musl bindist
 
-> @aszlig how to test if uqm3donix builds without having the CD?
-
-Unfortunately, the 3DO content is non-free, so I think there is no way to test it easily.
-
-Just tested this branch with the following diff applied and it works:
-
-```diff
-diff --git a/pkgs/games/uqm/default.nix b/pkgs/games/uqm/default.nix
-index a06c1b3b665..5b67b9bce94 100644
---- a/pkgs/games/uqm/default.nix
-+++ b/pkgs/games/uqm/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, pkg-config, libGLU, libGL
-+{ stdenv, lib, fetchurl, fetchFromGitHub, pkg-config, libGLU, libGL
- , SDL, SDL_image, libpng, libvorbis, libogg, libmikmod
- 
- , use3DOVideos ? false, requireFile ? null, writeText ? null
-@@ -12,7 +12,7 @@ assert use3DOVideos -> requireFile != null && writeText != null
- 
- let
-   videos = import ./3dovideo.nix {
--    inherit stdenv lib requireFile writeText fetchurl haskellPackages;
-+    inherit stdenv lib requireFile writeText fetchFromGitHub haskellPackages;
-   };
- 
-   remixPacks = lib.imap1 (num: sha256: fetchurl rec {
-
-```
+I think this sentence is missing a word.
