@@ -1,44 +1,31 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heisenbridge: 1.1.0 -> 1.1.1
-Date: Mon, 20 Sep 2021 13:20:11 +0000
-Message-ID: <138675.patch.21eb1407a354@nixpkgs.nixlore.dev>
-In-Reply-To: <138675@nixpkgs.nixlore.dev>
-References: <138675@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: jitsi-meet-1.0.5307: 1 advisory [7.5]
+Date: Mon, 20 Sep 2021 13:21:25 +0000
+Message-ID: <138676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138675/commits/21eb1407a35436c2fc711f69b2610555b2c45c3d
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138676
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/heisenbridge/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+[search](https://search.nix.gsc.io/?q=jitsi-meet&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=jitsi-meet+in%3Apath&type=Code)
 
-diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
-index a9c33a7a28f7..04748f49a4c8 100644
---- a/pkgs/servers/heisenbridge/default.nix
-+++ b/pkgs/servers/heisenbridge/default.nix
-@@ -1,14 +1,14 @@
--{ lib, fetchFromGitHub, python3Packages }:
-+{ lib, fetchurl, python3Packages }:
- 
- python3Packages.buildPythonPackage rec {
-   pname = "heisenbridge";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
--  src = fetchFromGitHub {
--    owner = "hifi";
--    repo = "heisenbridge";
--    rev = "v${version}";
--    sha256 = "sha256-7B4orrANb4hTXJ4cFYxhmrOgEIoU3TPmsR239JhIrTw=";
-+  # Use the release tarball because it has the version set correctly using the
-+  # version.txt file.
-+  src = fetchurl {
-+    url = "https://github.com/hifi/heisenbridge/releases/download/v${version}/heisenbridge-v${version}.tar.gz";
-+    sha256 = "sha256-thI3NYYnLHmlfs5mmH2SQcREBLWtnilYlxriKWnamPM=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+* [ ] [CVE-2021-33506](https://nvd.nist.gov/vuln/detail/CVE-2021-33506) CVSSv3=7.5 (nixos-unstable)
+
+## CVE details
+
+### CVE-2021-33506
+
+jitsi-meet-prosody in Jitsi Meet before 2.0.5963-1 does not ensure that restrict_room_creation is set by default. This can allow an attacker to circumvent conference moderation.
+
+-----
+Scanned versions: nixos-unstable: bc9b956714e.
+
+Cc @petabyteboy
+Cc @ryantm
+Cc @yu-re-ka
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138676
