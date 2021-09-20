@@ -1,49 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/smokeping: drop dangling fping6 suid swapper
-Date: Mon, 20 Sep 2021 06:59:19 +0000
-Message-ID: <138609.patch.900035099415@nixpkgs.nixlore.dev>
-In-Reply-To: <138609@nixpkgs.nixlore.dev>
-References: <138609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.11.1 -> 3.11.1
+Date: Mon, 20 Sep 2021 07:00:49 +0000
+Message-ID: <138604.c922677232@nixpkgs.nixlore.dev>
+In-Reply-To: <138604@nixpkgs.nixlore.dev>
+References: <138604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138609/commits/90003509941585339e9a1786446a36a0ce3fc149
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138604#issuecomment-922677232
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After recent change `services.smokeping.enable = true;` system
-started failing the build as:
+Result of `nixpkgs-review pr 138604` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-nixpkgs-master $ nix build --no-link -f nixos system --keep-going
-...
-Checking that Nix store paths of all wrapped programs exist... FAIL
-The path /nix/store/kr2sr80g9ny74im6m6dyh9v44hnzm261-fping-5.0/bin/fping6 does not exist!
-Please, check the value of `security.wrappers."fping6".source`.
-```
+  2 packages built:
 
-`fping` does not provide `fping6` binary for a while. Let's just remove it.
-
-Closes: https://github.com/NixOS/nixpkgs/issues/138581
----
- nixos/modules/services/networking/smokeping.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
-index 12d7ffe86758..0f123fd18776 100644
---- a/nixos/modules/services/networking/smokeping.nix
-+++ b/nixos/modules/services/networking/smokeping.nix
-@@ -284,12 +284,6 @@ in
-           group = "root";
-           source = "${pkgs.fping}/bin/fping";
-         };
--      fping6 =
--        { setuid = true;
--          owner = "root";
--          group = "root";
--          source = "${pkgs.fping}/bin/fping6";
--        };
-     };
-     environment.systemPackages = [ pkgs.fping ];
-     users.users.${cfg.user} = {
+- python38Packages.slack-sdk
+- python39Packages.slack-sdk
