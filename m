@@ -1,29 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: libspf2-1.2.10: 1 advisory [9.8]
-Date: Mon, 20 Sep 2021 13:21:32 +0000
-Message-ID: <138683@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: libssh-0.8.9: 1 advisory [6.5]
+Date: Mon, 20 Sep 2021 13:21:33 +0000
+Message-ID: <138684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138684
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libspf2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libspf2+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libssh&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libssh+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-20314](https://nvd.nist.gov/vuln/detail/CVE-2021-20314) CVSSv3=9.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-3634](https://nvd.nist.gov/vuln/detail/CVE-2021-3634) CVSSv3=6.5 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-20314
+### CVE-2021-3634
 
-Stack buffer overflow in libspf2 versions below 1.2.11 when processing certain SPF macros can lead to Denial of service and potentially code execution via malicious crafted SPF explanation messages.
+A flaw has been found in libssh in versions prior to 0.9.6. The SSH protocol keeps track of two shared secrets during the lifetime of the session. One of them is called secret_hash and the other session_id. Initially, both of them are the same, but after key re-exchange, previous session_id is kept and used as an input to new secret_hash. Historically, both of these buffers had shared length variable, which worked as long as these buffers were same. But the key re-exchange operation can also change the key exchange method, which can be based on hash of different size, eventually creating "secret_hash" of different size than the session_id has. This becomes an issue when the session_id memory is zeroed or when it is used again during second key re-exchange.
 
 -----
 Scanned versions: nixos-21.05: 6120ac5cd20; nixos-unstable: bc9b956714e.
 
-Cc @pacien
+Cc @svanderburg
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138683
+GitHub: https://github.com/NixOS/nixpkgs/issues/138684
