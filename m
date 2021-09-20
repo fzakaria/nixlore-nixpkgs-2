@@ -1,16 +1,40 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop 3.0.1 -> 3.1.0
-Date: Mon, 20 Sep 2021 13:00:10 +0000
-Message-ID: <138635.c922904332@nixpkgs.nixlore.dev>
-In-Reply-To: <138635@nixpkgs.nixlore.dev>
-References: <138635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixopsUnstable: fix version output
+Date: Mon, 20 Sep 2021 13:01:17 +0000
+Message-ID: <138643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138635#issuecomment-922904332
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138643
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos Thanks for your trust : )
-I will add myself to the maintainer list after finish this PR.
+###### Motivation for this change
+
+fixes #138575
+```
+nix run github:nixos/nixpkgs/pull/138643/head#nixopsUnstable -- --version
+```
+I typed in the wrong package name at first in the ofborg command, thats why there is failed nixops build attempts in checks
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138643
+base-commit: f5d66f8fcf9fc6352f98b4b04bb0bc0907a67e2b
