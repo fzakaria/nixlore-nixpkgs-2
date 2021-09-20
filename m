@@ -1,21 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghc: Add `variantSuffix`, fix `musl`+`integer-simple`
-Date: Mon, 20 Sep 2021 16:09:42 +0000
-Message-ID: <138524.rc712313755@nixpkgs.nixlore.dev>
-In-Reply-To: <138524.patch.8ec92c50a5e3@nixpkgs.nixlore.dev>
-References: <138524@nixpkgs.nixlore.dev> <138524.patch.8ec92c50a5e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apprise: 0.9.4 -> 0.9.5.1
+Date: Mon, 20 Sep 2021 16:55:25 +0000
+Message-ID: <138482.c923104506@nixpkgs.nixlore.dev>
+In-Reply-To: <138482@nixpkgs.nixlore.dev>
+References: <138482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138524#discussion_r712313755
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138482#issuecomment-923104506
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -108,19 +108,19 @@ in {
->            packages.ghc8107BinaryMinimal
-
-
-
-You can drop the aarch64-darwin condition above, since stdenv.isAarch64 will also catch that.
+@ofborg eval
