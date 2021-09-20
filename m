@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ChowCentaur: init at 1.4.0
-Date: Mon, 20 Sep 2021 19:16:54 +0000
-Message-ID: <136761.r759006274@nixpkgs.nixlore.dev>
-In-Reply-To: <136761@nixpkgs.nixlore.dev>
-References: <136761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Kernels 2021-09-03
+Date: Mon, 20 Sep 2021 21:47:47 +0000
+Message-ID: <136598.c923346065@nixpkgs.nixlore.dev>
+In-Reply-To: <136598@nixpkgs.nixlore.dev>
+References: <136598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136761#pullrequestreview-759006274
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136598#issuecomment-923346065
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://github.com/NixOS/nixpkgs/pull/134692#issuecomment-901364516
