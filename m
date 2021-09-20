@@ -1,37 +1,36 @@
-From: "Simarra" <loic.martel@protonmail.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] cozy-drive: v3.30.0>v3.30.1
-Date: Mon, 20 Sep 2021 17:54:54 +0000
-Message-ID: <138730.patch.f250d7808294@nixpkgs.nixlore.dev>
-In-Reply-To: <138730@nixpkgs.nixlore.dev>
-References: <138730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/malloc: add mimalloc
+Date: Mon, 20 Sep 2021 17:55:27 +0000
+Message-ID: <138731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138730/commits/f250d7808294535cf72bd0e775d4d4777e3e53ef
-X-GitHub-Login: Simarra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138731
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cozy-drive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cozy-drive/default.nix b/pkgs/applications/networking/cozy-drive/default.nix
-index 92447e2c7d58..75a11b0ea12c 100644
---- a/pkgs/applications/networking/cozy-drive/default.nix
-+++ b/pkgs/applications/networking/cozy-drive/default.nix
-@@ -5,12 +5,12 @@
- 
- let
-   pname = "cozydrive";
--  version = "3.30.0";
-+  version = "3.30.1";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/cozy-labs/cozy-desktop/releases/download/v${version}/Cozy-Drive-${version}-x86_64.AppImage";
--    sha256 = "1slgsjm616063kaz47437s2zaq9zl08239nwmrlgxf6873x1y33d";
-+    sha256 = "06w305l5iadd4k70jvrvw2scwlfxycign2nz0f2vrwwhqy8bpfqs";
-   };
-   appimageContents = appimageTools.extract { inherit name src; };
- 
+Allow the use of mimalloc, a compact and fast general purpose allocator, as system‐wide memory allocator.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138731
+base-commit: 6eef746c14e77c50ba532f8d1b955c87edab79e6
