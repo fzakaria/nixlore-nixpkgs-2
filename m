@@ -1,48 +1,37 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] ocamlPackages.containers: disable tests with OCaml < 4.08
-Date: Mon, 20 Sep 2021 16:19:53 +0000
-Message-ID: <138718.patch.16b9d7675e21@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] ocamlPackages.stdint: disable tests with OCaml < 4.08
+Date: Mon, 20 Sep 2021 16:19:54 +0000
+Message-ID: <138718.patch.75b0da3c9313@nixpkgs.nixlore.dev>
 In-Reply-To: <138718@nixpkgs.nixlore.dev>
 References: <138718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138718/commits/16b9d7675e21567d12c3afd0f122671725d4a690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138718/commits/75b0da3c93132a90f91cb0e5c526737e0107c8c4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/containers/data.nix    | 3 +--
- pkgs/development/ocaml-modules/containers/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/stdint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/containers/data.nix b/pkgs/development/ocaml-modules/containers/data.nix
-index 3694a7b2941b..29d7bbb26b05 100644
---- a/pkgs/development/ocaml-modules/containers/data.nix
-+++ b/pkgs/development/ocaml-modules/containers/data.nix
-@@ -6,10 +6,9 @@
- buildDunePackage {
-   pname = "containers-data";
+diff --git a/pkgs/development/ocaml-modules/stdint/default.nix b/pkgs/development/ocaml-modules/stdint/default.nix
+index 52d97e12998f..2a4bf2bb6335 100644
+--- a/pkgs/development/ocaml-modules/stdint/default.nix
++++ b/pkgs/development/ocaml-modules/stdint/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, fetchpatch, buildDunePackage, qcheck }:
++{ lib, fetchurl, fetchpatch, buildDunePackage, ocaml, qcheck }:
  
--  inherit (containers) src version useDune2;
-+  inherit (containers) src version doCheck useDune2;
- 
-   buildInputs = [ dune-configurator ];
--  doCheck = true;
-   checkInputs = [ gen iter qcheck ];
- 
-   propagatedBuildInputs = [ containers ];
-diff --git a/pkgs/development/ocaml-modules/containers/default.nix b/pkgs/development/ocaml-modules/containers/default.nix
-index b0df52061520..de6c8076ceda 100644
---- a/pkgs/development/ocaml-modules/containers/default.nix
-+++ b/pkgs/development/ocaml-modules/containers/default.nix
-@@ -22,7 +22,7 @@ buildDunePackage rec {
- 
-   checkInputs = [ gen iter ounit qcheck uutf ];
+ buildDunePackage rec {
+   pname = "stdint";
+@@ -35,7 +35,7 @@ buildDunePackage rec {
+                 'let pos_int = QCheck.int_range 0 maxi'
+   '';
  
 -  doCheck = true;
 +  doCheck = lib.versionAtLeast ocaml.version "4.08";
+   checkInputs = [ qcheck ];
  
    meta = {
-     homepage = "https://github.com/c-cube/ocaml-containers";
