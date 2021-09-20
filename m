@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: Remove maintainer baracoder
-Date: Mon, 20 Sep 2021 14:28:29 +0000
-Message-ID: <138571.merged.1632148109@nixpkgs.nixlore.dev>
-In-Reply-To: <138571@nixpkgs.nixlore.dev>
-References: <138571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deadlinks: init at 0.8.0
+Date: Mon, 20 Sep 2021 14:46:28 +0000
+Message-ID: <138558.c922995845@nixpkgs.nixlore.dev>
+In-Reply-To: <138558@nixpkgs.nixlore.dev>
+References: <138558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138571
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138558#issuecomment-922995845
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02aa7226758b4a2e5aa698d75cad28ef14b67637.
+Result of `nixpkgs-review pr 138558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-deadlinks
