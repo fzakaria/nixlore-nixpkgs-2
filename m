@@ -1,37 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyads: 3.3.7 -> 3.3.8
-Date: Mon, 20 Sep 2021 22:06:51 +0000
-Message-ID: <138756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyads: 3.3.7 -> 3.3.8
+Date: Mon, 20 Sep 2021 22:06:52 +0000
+Message-ID: <138756.patch.37e257b3cdab@nixpkgs.nixlore.dev>
+In-Reply-To: <138756@nixpkgs.nixlore.dev>
+References: <138756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138756/commits/37e257b3cdab995512ae819be89e4d951bcefc70
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.3.8
-
-Change log: https://github.com/stlehmann/pyads/releases/tag/3.3.8
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138756
-base-commit: 01a635f58bba461bc5668883610f420ab59498ed
+ pkgs/development/python-modules/pyads/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyads/default.nix b/pkgs/development/python-modules/pyads/default.nix
+index 5b710b0da156..232221365fa4 100644
+--- a/pkgs/development/python-modules/pyads/default.nix
++++ b/pkgs/development/python-modules/pyads/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyads";
+-  version = "3.3.7";
++  version = "3.3.8";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "stlehmann";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-h3c6z+dmrOc1Q7E8YVJZJD2FsxoxqQX5J92SEweIpto=";
++    sha256 = "sha256-jhEVBndUOKM8rBX0LEqPTMLqbpizCiD7T+OCzbVgLM8=";
+   };
+ 
+   buildInputs = [
