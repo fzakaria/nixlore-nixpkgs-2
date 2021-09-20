@@ -1,21 +1,16 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.mautrix-facebook: init module
-Date: Mon, 20 Sep 2021 00:38:07 +0000
-Message-ID: <137438.c922567579@nixpkgs.nixlore.dev>
-In-Reply-To: <137438@nixpkgs.nixlore.dev>
-References: <137438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitmask-vpn: init at 0.21.6
+Date: Mon, 20 Sep 2021 06:13:16 +0000
+Message-ID: <137247.c922660697@nixpkgs.nixlore.dev>
+In-Reply-To: <137247@nixpkgs.nixlore.dev>
+References: <137247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137438#issuecomment-922567579
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137247#issuecomment-922660697
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+I tried before to get the apple_11_0 sdk on x86_64 without success.
+only the "apple_sdk" attribute is available from `darwin` (can be verified in a repl), and that attribute resolve automatically to the old sdk for non aarch64 architecture. If I find a way to resolve this, I'll update here.
