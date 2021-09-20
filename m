@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgit: specify provided hash as refspec in `git fetch` invocation
-Date: Sun, 19 Sep 2021 01:23:38 +0000
-Message-ID: <112645.c922398150@nixpkgs.nixlore.dev>
-In-Reply-To: <112645@nixpkgs.nixlore.dev>
-References: <112645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.{aspnetcore,net,sdk}_5_0: 5.0 -> 5.0.102
+Date: Mon, 20 Sep 2021 08:41:33 +0000
+Message-ID: <112582.c922733180@nixpkgs.nixlore.dev>
+In-Reply-To: <112582@nixpkgs.nixlore.dev>
+References: <112582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112645#issuecomment-922398150
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112582#issuecomment-922733180
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Fixed by https://github.com/NixOS/nixpkgs/pull/138296
