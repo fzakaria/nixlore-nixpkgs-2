@@ -1,47 +1,34 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dbeaver: 21.2.1 -> 21.2.2
-Date: Mon, 20 Sep 2021 07:22:42 +0000
-Message-ID: <138613.patch.6c5d4a6e116f@nixpkgs.nixlore.dev>
-In-Reply-To: <138613@nixpkgs.nixlore.dev>
-References: <138613@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sslh:_1.21c_=E2=86=92_1.22c?=
+Date: Mon, 20 Sep 2021 07:23:01 +0000
+Message-ID: <138614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138613/commits/6c5d4a6e116fa57903c55a38838e9c8aefd62d15
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138614
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dbeaver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+[Changelog](https://github.com/yrutschle/sslh/blob/master/ChangeLog)
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 1e8d6de34c58..0e501135a98f 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dbeaver";
--  version = "21.2.1"; # When updating also update fetchedMavenDeps.sha256
-+  version = "21.2.2"; # When updating also update fetchedMavenDeps.sha256
- 
-   src = fetchFromGitHub {
-     owner = "dbeaver";
-     repo = "dbeaver";
-     rev = version;
--    sha256 = "cvO5wxbkXGaN/+H1bp/jQhabWK98/UGJlxqjcEP4zOE=";
-+    sha256 = "6FQd7UGX19Ez/updybia/tzl+9GYyPPzPGFsV67Enq0=";
-   };
- 
-   fetchedMavenDeps = stdenv.mkDerivation {
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-     dontFixup = true;
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "wNXpHSzFCo9QavbbyIj8Q/9IMxymG9A4dn3aZsyblYs=";
-+    outputHash = "VHOIK6sOAP+O9HicUiE2avLcppRzocPUf1XIcyuGw30=";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138614
+base-commit: bdd04deff52fd6eb0d34e08ac8193ddb96c84a96
