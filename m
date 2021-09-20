@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] importCargoLock: introduce alternative parameter `lockFileContents`
-Date: Mon, 20 Sep 2021 16:05:08 +0000
-Message-ID: <137395.merged.1632153908@nixpkgs.nixlore.dev>
-In-Reply-To: <137395@nixpkgs.nixlore.dev>
-References: <137395@nixpkgs.nixlore.dev>
+Subject: Re: services.wireless and services.hostapd should conflict?
+Date: Mon, 20 Sep 2021 19:29:10 +0000
+Message-ID: <137221.c923222924@nixpkgs.nixlore.dev>
+In-Reply-To: <137221@nixpkgs.nixlore.dev>
+References: <137221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137395
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137221#issuecomment-923222924
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24b50743482e51ad36da9368fafb5a0fe6f1ab27.
+iwd conflicts with wpa_supplicant: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/networking/iwd.nix#L34-L39
