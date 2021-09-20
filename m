@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: save as root fixed
-Date: Mon, 20 Sep 2021 22:14:51 +0000
-Message-ID: <137912.rc712550926@nixpkgs.nixlore.dev>
-In-Reply-To: <137912.rc710373191@nixpkgs.nixlore.dev>
-References: <137912@nixpkgs.nixlore.dev> <137912.rc710373191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update mongodb to 4.4/5.0
+Date: Mon, 20 Sep 2021 22:52:37 +0000
+Message-ID: <137939.rc712567594@nixpkgs.nixlore.dev>
+In-Reply-To: <137939.rc712001658@nixpkgs.nixlore.dev>
+References: <137939@nixpkgs.nixlore.dev> <137939.rc712001658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137912#discussion_r712550926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137939#discussion_r712567594
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -108,6 +111,18 @@ let
+> diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+> @@ -1,27 +1,50 @@
 > [...]
->      '';
->  
-> +    # See https://github.com/NixOS/nixpkgs/issues/49643#issuecomment-873853897
-> +    postPatch = ''
-> +      # this is a fix for "save as root" functionality
-> +      packed="resources/app/node_modules.asar"
-> +      unpacked="resources/app/node_modules"
-> +      ${nodePackages.asar}/bin/asar extract "$packed" "$unpacked"
+> +, openssl
+> +, libpcap
+> +, python3
+> +, curl
+> +, Security
+> +, CoreFoundation
+> +, cctools
+> +, lzma ? null
 
-Not using hardcored paths in build environments is preferred. Hardcore paths are more likely to break and slip by treewide changes related to buildInputs. It is totally fine to use absolute paths in patching/build scripts etc.
+This means there is something wrong here. lzma is an alias to xz. Either replace lzma with xz or remove it entirely if xz is already part of the inputs/buildInputs.
