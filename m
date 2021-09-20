@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixopsUnstable: fix version output
-Date: Mon, 20 Sep 2021 13:17:17 +0000
-Message-ID: <138643.c922919244@nixpkgs.nixlore.dev>
-In-Reply-To: <138643@nixpkgs.nixlore.dev>
-References: <138643@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: gitit-0.13.0.0: 1 advisory [7.5]
+Date: Mon, 20 Sep 2021 13:18:01 +0000
+Message-ID: <138664.c922919919@nixpkgs.nixlore.dev>
+In-Reply-To: <138664@nixpkgs.nixlore.dev>
+References: <138664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138643#issuecomment-922919244
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138664#issuecomment-922919919
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixopsUnstable
+Fixed in unstable, but does need a backport to stable, right. Update in unstable: 06274cd85ded.
