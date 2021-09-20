@@ -1,15 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vmware-guest: fix setuid wrapper
-Date: Mon, 20 Sep 2021 21:52:21 +0000
-Message-ID: <138754.c923351151@nixpkgs.nixlore.dev>
-In-Reply-To: <138754@nixpkgs.nixlore.dev>
-References: <138754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.05] qt5.qtbase: Enable parallel building
+Date: Mon, 20 Sep 2021 21:52:25 +0000
+Message-ID: <138755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138754#issuecomment-923351151
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138755
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related PRs: https://github.com/NixOS/nixpkgs/pull/131278 https://github.com/NixOS/nixpkgs/pull/126289
+Bot-based backport to `staging-21.05`, triggered by a label in #136493.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138755
+base-commit: efd7aed56a6c9e8c063da779fed1e7ab4343c180
