@@ -1,40 +1,31 @@
-From: "Jim Garrison" <jim@garrison.cc>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] capnproto: update homepage and correct license
-Date: Mon, 20 Sep 2021 08:41:20 +0000
-Message-ID: <138622.patch.00a66c45e59a@nixpkgs.nixlore.dev>
-In-Reply-To: <138622@nixpkgs.nixlore.dev>
-References: <138622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jackline: init
+Date: Mon, 20 Sep 2021 08:43:02 +0000
+Message-ID: <138576.rc711976947@nixpkgs.nixlore.dev>
+In-Reply-To: <138576.rc711867396@nixpkgs.nixlore.dev>
+References: <138576@nixpkgs.nixlore.dev> <138576.rc711867396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138622/commits/00a66c45e59ad9fa5cc7a37c31fc0245c09cb630
-X-GitHub-Login: garrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138576#discussion_r711976947
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See MIT License at https://github.com/capnproto/capnproto/blob/master/LICENSE
----
- pkgs/development/libraries/capnproto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/jackline.nix b/nixos/modules/services/misc/jackline.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +        By doing so, jackline will be run in a screen session. One can attach
+> +        this session via <literal>sudo -u jackline screen -x jackline-screen</literal>.
+> +      '';
+> +      type = types.bool;
+> +      default = false;
+> +      example = true;
+> +    };
 
-diff --git a/pkgs/development/libraries/capnproto/default.nix b/pkgs/development/libraries/capnproto/default.nix
-index a27a54b1eacb..3e5a22bf4c86 100644
---- a/pkgs/development/libraries/capnproto/default.nix
-+++ b/pkgs/development/libraries/capnproto/default.nix
-@@ -10,14 +10,14 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with lib; {
--    homepage    = "http://kentonv.github.io/capnproto";
-+    homepage    = "https://capnproto.org/";
-     description = "Cap'n Proto cerealization protocol";
-     longDescription = ''
-       Cap’n Proto is an insanely fast data interchange format and
-       capability-based RPC system. Think JSON, except binary. Or think Protocol
-       Buffers, except faster.
-     '';
--    license     = licenses.bsd2;
-+    license     = licenses.mit;
-     platforms   = platforms.all;
-     maintainers = with maintainers; [ cstrahan ];
-   };
+Your suggested change would result in a description of "Whether to enable Whether to enable jackline, a minimalistic secure XMPP client in OCaml. […] </literal>.."
+
+https://github.com/NixOS/nixpkgs/blob/a26de40d124cbe084aef15e92746bd26ef7b4e51/lib/options.nix#L93-L100
+
+I have chosen not to use `mkEnableOption`, as it is imho not really usable for multi-line descriptions.
