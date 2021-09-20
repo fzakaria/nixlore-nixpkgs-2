@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.amcrest: 1.9.2 -> 1.9.3
-Date: Mon, 20 Sep 2021 19:57:46 +0000
-Message-ID: <138461.merged.1632167866@nixpkgs.nixlore.dev>
-In-Reply-To: <138461@nixpkgs.nixlore.dev>
-References: <138461@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build 5.10.64-hardened kernel on 21.05
+Date: Mon, 20 Sep 2021 21:51:13 +0000
+Message-ID: <138203.c923349856@nixpkgs.nixlore.dev>
+In-Reply-To: <138203@nixpkgs.nixlore.dev>
+References: <138203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138461
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138203#issuecomment-923349856
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 962b854b116041fe9605d4bd8edb0184cd7adc04.
+https://github.com/NixOS/nixpkgs/pull/134692#issuecomment-901364516
