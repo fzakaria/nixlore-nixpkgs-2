@@ -1,36 +1,42 @@
-From: "j0xaf" <j0xaf@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rn_Gersdorf?= <joern.gersdorf@dwpbank.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fits-cloudctl: 0.9.11 -> 0.10.0
-Date: Mon, 20 Sep 2021 16:25:59 +0000
-Message-ID: <138720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fits-cloudctl: 0.9.11 -> 0.10.0
+Date: Mon, 20 Sep 2021 16:26:00 +0000
+Message-ID: <138720.patch.5237b5175451@nixpkgs.nixlore.dev>
+In-Reply-To: <138720@nixpkgs.nixlore.dev>
+References: <138720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138720/commits/5237b51754516e13fc6d392461bcab9024915310
 X-GitHub-Login: j0xaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`fits-cloudctl`: upgrade `0.9.11 -> 0.10.0`
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138720
-base-commit: d64c54199d33c57047c23ee5ca31a9fda28f3fd6
+ pkgs/tools/admin/fits-cloudctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/fits-cloudctl/default.nix b/pkgs/tools/admin/fits-cloudctl/default.nix
+index 96b07874df45..db04190a9bf1 100644
+--- a/pkgs/tools/admin/fits-cloudctl/default.nix
++++ b/pkgs/tools/admin/fits-cloudctl/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "fits-cloudctl";
+-  version = "0.9.11";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fi-ts";
+     repo = "cloudctl";
+     rev = "v${version}";
+-    sha256 = "1i9h96b0b69ib72b2ayp8mhgvkm21jbh8mf7wb1fp2gdzbxcgrhg";
++    sha256 = "09v5fgqf4c2d6k2z638g29mcsmdisg3zfq1g7330wsd7yaxv9m23";
+   };
+ 
+-  vendorSha256 = "1fs1jqxz36i25vyb0mznkjglz8wwq9a8884052cjpacvsgd3glkf";
++  vendorSha256 = "1rdqih04mlp33m69y9zxm4llx8cafwqhjhfxw873s8b35j0xz2m5";
+ 
+   meta = with lib; {
+     description = "Command-line client for FI-TS Finance Cloud Native services";
