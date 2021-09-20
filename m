@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: libgda-5.2.10: 1 advisory [5.9]
-Date: Mon, 20 Sep 2021 13:21:30 +0000
-Message-ID: <138681@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: libgda-6.0.0: 1 advisory [5.9]
+Date: Mon, 20 Sep 2021 13:21:31 +0000
+Message-ID: <138682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138682
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,4 +29,4 @@ Cc @jtojnar
 Cc @maxeaubrey
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138681
+GitHub: https://github.com/NixOS/nixpkgs/issues/138682
