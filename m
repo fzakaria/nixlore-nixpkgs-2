@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] kwin: fix build against libglvnd 1.3.4+
-Date: Mon, 20 Sep 2021 10:50:46 +0000
-Message-ID: <138559.merged.1632135046@nixpkgs.nixlore.dev>
-In-Reply-To: <138559@nixpkgs.nixlore.dev>
-References: <138559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] pipewire: 0.3.35 -> 0.3.36
+Date: Mon, 20 Sep 2021 10:51:29 +0000
+Message-ID: <138606.merged.1632135089@nixpkgs.nixlore.dev>
+In-Reply-To: <138606@nixpkgs.nixlore.dev>
+References: <138606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138559
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138606
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as a28ec7ed3af7f81d1242bace015ed6d0aeebd7ef.
+Merged into release-21.05 as 49c1d39164dc1ce982472f042da2a745ebad1d00.
