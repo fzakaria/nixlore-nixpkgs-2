@@ -1,41 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 106: kubernetes-1.22.1: 3 advisories [4.3]
-Date: Mon, 20 Sep 2021 13:21:27 +0000
-Message-ID: <138678@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 106: libarchive-3.5.2: 1 advisory [6.5]
+Date: Mon, 20 Sep 2021 13:21:28 +0000
+Message-ID: <138679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138679
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=kubernetes&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=kubernetes+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libarchive&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libarchive+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-2307](https://nvd.nist.gov/vuln/detail/CVE-2020-2307) CVSSv3=4.3 (nixos-unstable)
-* [ ] [CVE-2020-2308](https://nvd.nist.gov/vuln/detail/CVE-2020-2308) CVSSv3=4.3 (nixos-unstable)
-* [ ] [CVE-2020-2309](https://nvd.nist.gov/vuln/detail/CVE-2020-2309) CVSSv3=4.3 (nixos-unstable)
+* [ ] [CVE-2021-36976](https://nvd.nist.gov/vuln/detail/CVE-2021-36976) CVSSv3=6.5 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2020-2307
+### CVE-2021-36976
 
-Jenkins Kubernetes Plugin 1.27.3 and earlier allows low-privilege users to access possibly sensitive Jenkins controller environment variables.
-
-### CVE-2020-2308
-
-A missing permission check in Jenkins Kubernetes Plugin 1.27.3 and earlier allows attackers with Overall/Read permission to list global pod template names.
-
-### CVE-2020-2309
-
-A missing/An incorrect permission check in Jenkins Kubernetes Plugin 1.27.3 and earlier allows attackers with Overall/Read permission to enumerate credentials IDs of credentials stored in Jenkins.
+libarchive 3.4.1 through 3.5.1 has a use-after-free in copy_string (called from do_uncompress_block and process_block).
 
 -----
-Scanned versions: nixos-unstable: bc9b956714e.
+Scanned versions: nixos-21.05: 6120ac5cd20.
 
-Cc @johanot
-Cc @offlinehacker
-Cc @saschagrunert
+Cc @jcumming
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138678
+GitHub: https://github.com/NixOS/nixpkgs/issues/138679
