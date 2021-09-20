@@ -1,27 +1,18 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos test ref/05 class ify test driver
-Date: Fri, 10 Sep 2021 11:24:21 +0000
-Message-ID: <126713.rc706103870@nixpkgs.nixlore.dev>
-In-Reply-To: <126713.rc705698393@nixpkgs.nixlore.dev>
-References: <126713@nixpkgs.nixlore.dev> <126713.rc705698393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: add at-spi2-core to qtbase
+Date: Mon, 20 Sep 2021 19:14:40 +0000
+Message-ID: <126710.c923206175@nixpkgs.nixlore.dev>
+In-Reply-To: <126710@nixpkgs.nixlore.dev>
+References: <126710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126713#discussion_r706103870
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126710#issuecomment-923206175
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -1055,44 +1297,20 @@ def test_symbols() -> Dict[str, Any]:
-> [...]
-> +
-> +    if args.interactive:
-> +        ptpython.repl.embed(driver.test_symbols(), {})
-> +    else:
-> +        tic = time.time()
-> +        driver.start_all()
-> +        driver.run_tests()
-> +        driver.join_all()
+@jtojnar fedora has this in buildRequires https://src.fedoraproject.org/rpms/qt5-qtbase/blob/rawhide/f/qt5-qtbase.spec#_163
+and -core provides that https://src.fedoraproject.org/rpms/at-spi2-core/blob/rawhide/f/at-spi2-core.spec#_85
 
-please don't do this. let's keep the semantics, there is no need to change them in general and also there is no need to have semantic changes mixed with this MR.
+our configureFlags already have -accessibility so there is no need to add that
