@@ -1,51 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.env-canada: 0.5.1 -> 0.5.12
-Date: Mon, 20 Sep 2021 07:32:40 +0000
-Message-ID: <138615.patch.57070db5851b@nixpkgs.nixlore.dev>
-In-Reply-To: <138615@nixpkgs.nixlore.dev>
-References: <138615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] moodle: 3.11.2 -> 3.11.3
+Date: Mon, 20 Sep 2021 07:34:21 +0000
+Message-ID: <138616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138615/commits/57070db5851b8c547ab8988d0d33ae397aa45738
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138616
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/env-canada/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://docs.moodle.org/dev/Moodle_3.11.3_release_notes
 
-diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
-index 3591bbde5ec7..3b6ba03365a1 100644
---- a/pkgs/development/python-modules/env-canada/default.nix
-+++ b/pkgs/development/python-modules/env-canada/default.nix
-@@ -8,17 +8,18 @@
- , pillow
- , pytestCheckHook
- , python-dateutil
-+, voluptuous
- }:
- 
- buildPythonPackage rec {
-   pname = "env-canada";
--  version = "0.5.1";
-+  version = "0.5.12";
- 
-   src = fetchFromGitHub {
-     owner = "michaeldavie";
-     repo = "env_canada";
-     rev = "v${version}";
--    sha256 = "sha256-tafhOW1wd/D0ojRUdDzp62cQ8w7wgx5ITcWAcoY1i5Y=";
-+    sha256 = "sha256-yrvH0A/+QA9HiKa/ohw5q0IIyWff9s9zu6tT08mIT7w=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -28,6 +29,7 @@ buildPythonPackage rec {
-     lxml
-     pillow
-     python-dateutil
-+    voluptuous
-   ];
- 
-   checkInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138616
+base-commit: bdd04deff52fd6eb0d34e08ac8193ddb96c84a96
