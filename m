@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sslh:_1.21c_=E2=86=92_1.22c?=
-Date: Tue, 21 Sep 2021 03:04:01 +0000
-Message-ID: <138614.merged.1632193441@nixpkgs.nixlore.dev>
-In-Reply-To: <138614@nixpkgs.nixlore.dev>
-References: <138614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpsm2: disable blanket -Werror (gcc-11 fix)
+Date: Tue, 21 Sep 2021 03:42:51 +0000
+Message-ID: <138740.r759276102@nixpkgs.nixlore.dev>
+In-Reply-To: <138740@nixpkgs.nixlore.dev>
+References: <138740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138614
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138740#pullrequestreview-759276102
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83d5e25cf49ac266f2aa005112c50d470bbb4969.
+Approved.
+
+Built locally, LGTM
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
