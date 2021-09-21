@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia-mono: 0.042 -> 0.043
-Date: Tue, 21 Sep 2021 14:07:54 +0000
-Message-ID: <138782.merged.1632233274@nixpkgs.nixlore.dev>
-In-Reply-To: <138782@nixpkgs.nixlore.dev>
-References: <138782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfabric: meta.platforms = lib.platforms.all and 1.13.0 -> 1.13.1
+Date: Tue, 21 Sep 2021 14:12:01 +0000
+Message-ID: <138780.c924029410@nixpkgs.nixlore.dev>
+In-Reply-To: <138780@nixpkgs.nixlore.dev>
+References: <138780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138782
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138780#issuecomment-924029410
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1498a528f9ca38653c8d62dc8a9f07b3bd3e1a6f.
+Testing openmpi dependency runtime (with the use of libfabric).... in progress...
