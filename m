@@ -1,27 +1,16 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/htop: add module
-Date: Tue, 21 Sep 2021 15:53:08 +0000
-Message-ID: <138811.rc713181494@nixpkgs.nixlore.dev>
-In-Reply-To: <138811.rc713168080@nixpkgs.nixlore.dev>
-References: <138811@nixpkgs.nixlore.dev> <138811.rc713168080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfabric: meta.platforms = lib.platforms.all and 1.13.0 -> 1.13.1
+Date: Tue, 21 Sep 2021 15:58:29 +0000
+Message-ID: <138780.c924126891@nixpkgs.nixlore.dev>
+In-Reply-To: <138780@nixpkgs.nixlore.dev>
+References: <138780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138811#discussion_r713181494
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138780#issuecomment-924126891
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/htop.nix b/nixos/modules/programs/htop.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +        The htop package that should be used.
-> +      '';
-> +    };
-> +
-> +    enable = mkEnableOption "htop process monitor";
-> +
-> +    config = mkOption {
-> +      type = with types; attrsOf (oneOf [ str int bool (attrsOf (oneOf [ str int bool ])) ]);
-
-ah yes thx
+Amended ste above suggessions into the commits.
+The build result should not be affected.
