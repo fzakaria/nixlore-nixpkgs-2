@@ -1,39 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] matrix-synapse: enable parallel tests
-Date: Tue, 21 Sep 2021 12:16:45 +0000
-Message-ID: <138804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: enable parallel tests
+Date: Tue, 21 Sep 2021 12:16:46 +0000
+Message-ID: <138804.patch.5c7c36a4836c@nixpkgs.nixlore.dev>
+In-Reply-To: <138804@nixpkgs.nixlore.dev>
+References: <138804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138804/commits/5c7c36a4836c7a51a33804a853547987607dad61
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Backport for #138798
-
 (cherry picked from commit 7574cf28fefffa5b76dba22eb76e03dafd22aaca)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138804
-base-commit: cb996bbf842048b36115a43bbe02f3fd2bce0e3b
+ pkgs/servers/matrix-synapse/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index bc789dac9771..8417754abe3c 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -78,7 +78,7 @@ with py.pkgs; buildPythonApplication rec {
+   doCheck = !stdenv.isDarwin;
+ 
+   checkPhase = ''
+-    PYTHONPATH=".:$PYTHONPATH" ${python3.interpreter} -m twisted.trial tests
++    PYTHONPATH=".:$PYTHONPATH" ${python3.interpreter} -m twisted.trial -j $NIX_BUILD_CORES tests
+   '';
+ 
+   passthru.tests = { inherit (nixosTests) matrix-synapse; };
