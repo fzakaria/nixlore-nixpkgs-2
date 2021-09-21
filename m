@@ -1,48 +1,80 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "eunjibyte" <eunjibyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify-unwrapped: 1.1.68.628.geb44bd66 -> 1.1.68.632.g2b11de83
-Date: Tue, 21 Sep 2021 00:13:41 +0000
-Message-ID: <138768.patch.e24fac5fc0da@nixpkgs.nixlore.dev>
-In-Reply-To: <138768@nixpkgs.nixlore.dev>
-References: <138768@nixpkgs.nixlore.dev>
+Subject: Joplin fails to open and recognize URLs
+Date: Tue, 21 Sep 2021 00:21:30 +0000
+Message-ID: <138769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138768/commits/e24fac5fc0da2e024cae06f73ea1de9730469f0e
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138769
+X-GitHub-Login: eunjibyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/spotify/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+On NixOS stable with joplin-desktop unstable installed, Joplin fails to open URLs in Markdown and Rich Text editors. It also fails to recognize certain URLs in the Rich Text editor.
 
-diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index 48e6a85f5d25..c25276ff6e19 100644
---- a/pkgs/applications/audio/spotify/default.nix
-+++ b/pkgs/applications/audio/spotify/default.nix
-@@ -10,14 +10,14 @@ let
-   # If an update breaks things, one of those might have valuable info:
-   # https://aur.archlinux.org/packages/spotify/
-   # https://community.spotify.com/t5/Desktop-Linux
--  version = "1.1.68.628.geb44bd66";
-+  version = "1.1.68.632.g2b11de83";
-   # To get the latest stable revision:
-   # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
-   # To get general information:
-   # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
-   # More examples of api usage:
-   # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
--  rev = "52";
-+  rev = "53";
- 
-   deps = [
-     alsa-lib
-@@ -80,7 +80,7 @@ stdenv.mkDerivation {
-   # https://community.spotify.com/t5/Desktop-Linux/Redistribute-Spotify-on-Linux-Distributions/td-p/1695334
-   src = fetchurl {
-     url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${rev}.snap";
--    sha512 = "be6f1cb650924eb9e244497374d1dfe6136d28056dbecc7000a03341a4bb4c6ab2c83ec6c707bd6f57afde95262230eafbde08e9c7a7dfcacdf660eb10499f3a";
-+    sha512 = "ed991691c99fe97ed9ff5d0f5cc9a8883c176fa3b3054293c37d545abbb895c6260afdf1c8c0828d62c36ea7ab384e166b6151effb4614c93e4fa712319a08a3";
-   };
- 
-   nativeBuildInputs = [ makeWrapper wrapGAppsHook squashfsTools ];
+### Steps to reproduce
+1. View a note with an existing hyperlink.
+2. Enter the Markdown note view and:
+	a. Click a link. Nothing happens, even in console.
+	b. Ctrl-click a link. Nothing happens, even in console.
+3. Enter the Rich Text editor, then ctrl-click a link. Nothing happens, even in console.
+4. Stay in the Rich Text editor, then right-click a link and select "Open" from the context menu.
+	a. Links ending in backslashes (and sometimes a TLD) generate context menus with only "Paste" and "Copy link address" options.
+	b. Most links ending with a TLD only show the options above, plus "Cut" and "Copy".
+	c. If the link doesn't end with the TLD or a backslash, the developer tools console should generate the following error:
+```js
+/nix/store/i158r0lhz…s/contextMenu.js:53
+Uncaught (in promise) Error: No item with ID 51 // Note: ID = link text after the last backslash
+    at /nix/store/i158r0lhz…s/contextMenu.js:53
+    at Generator.next (<anonymous>)
+    at fulfilled (/nix/store/i158r0lhz…ls/contextMenu.js:5)Resources
+(anonymous)	@	/nix/store/i158r0lhz…s/contextMenu.js:53
+fulfilled	@	/nix/store/i158r0lhz…ls/contextMenu.js:5
+Promise.then (async)		
+step		@	/nix/store/i158r0lhz…ls/contextMenu.js:7
+(anonymous)	@	/nix/store/i158r0lhz…ls/contextMenu.js:8
+__awaiter	@	/nix/store/i158r0lhz…ls/contextMenu.js:4
+onAction	@	/nix/store/i158r0lhz…s/contextMenu.js:93
+click		@	/nix/store/i158r0lhz…seContextMenu.js:75
+apply		@	electron/js2c/renderer_init.js:107
+(anonymous)	@	electron/js2c/renderer_init.js:83
+(anonymous)	@	electron/js2c/renderer_init.js:83
+(anonymous)	@	electron/js2c/renderer_init.js:103
+emit		@	events.js:310
+EventEmitter.emit	@	domain.js:482
+onMessage	@	electron/js2c/renderer_init.js:91
+```
+### Expected behavior
+These actions should load the URL in a new tab of my system's default browser:
+
+1. Clicking a link in Markdown note view.
+2. Ctrl-clicking a link in the Markdown note view or Rich Text editor
+3. Opening a link via context menu in the Rich Text Editor
+
+All links in the Rich Text editor should be openable via context menu.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+in NixOS
+```console
+- system: `"x86_64-linux"`
+- host os: `Linux 5.4.122, NixOS, 20.09.4393.068984c00e0 (Nightingale)`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.3.11`
+- channels(user): `""`
+- channels(root): `"nixos-20.09.4393.068984c00e0, nixos-hardware"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+### Notify maintainers
+@hugoreeves
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: joplin-desktop
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138769
