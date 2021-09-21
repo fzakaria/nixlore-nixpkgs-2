@@ -1,15 +1,15 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sysz: init at 1.2.2
-Date: Tue, 21 Sep 2021 07:30:48 +0000
-Message-ID: <138507.c923715856@nixpkgs.nixlore.dev>
-In-Reply-To: <138507@nixpkgs.nixlore.dev>
-References: <138507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.trimesh: 3.9.29 -> 3.9.30
+Date: Tue, 21 Sep 2021 09:23:34 +0000
+Message-ID: <138383.merged.1632216214@nixpkgs.nixlore.dev>
+In-Reply-To: <138383@nixpkgs.nixlore.dev>
+References: <138383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138507#issuecomment-923715856
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138383
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thbkrshw Thank you for getting this going. Looks like [v1.3.0](https://github.com/joehillen/sysz/releases/tag/1.3.0) was release in the meantime, you might want to update the derivation accordingly.
+Merged into master as 92519b2f6404bb9c24ebde808936c3870328e6df.
