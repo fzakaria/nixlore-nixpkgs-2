@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitmask-vpn: init at 0.21.6
-Date: Tue, 21 Sep 2021 15:04:12 +0000
-Message-ID: <137247.merged.1632236652@nixpkgs.nixlore.dev>
-In-Reply-To: <137247@nixpkgs.nixlore.dev>
-References: <137247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: fix build by adding missing include
+Date: Tue, 21 Sep 2021 17:49:17 +0000
+Message-ID: <137385.c924218868@nixpkgs.nixlore.dev>
+In-Reply-To: <137385@nixpkgs.nixlore.dev>
+References: <137385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137247
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137385#issuecomment-924218868
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as def828bab67e682c14a6b4f59beb9a133fbc54ea.
+Too many darwin rebuilds. Rebased against `staging`.
