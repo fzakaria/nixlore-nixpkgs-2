@@ -1,52 +1,24 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 2.4pre20210908_3c56f62 -> 2.4pre20210922_bcd73eb
-Date: Tue, 21 Sep 2021 09:31:54 +0000
-Message-ID: <138623.c923804059@nixpkgs.nixlore.dev>
-In-Reply-To: <138623@nixpkgs.nixlore.dev>
-References: <138623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfabric: meta.platforms = lib.platforms.all and 1.13.0 -> 1.13.1
+Date: Tue, 21 Sep 2021 09:38:09 +0000
+Message-ID: <138780.c923808694@nixpkgs.nixlore.dev>
+In-Reply-To: <138780@nixpkgs.nixlore.dev>
+References: <138780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138623#issuecomment-923804059
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138780#issuecomment-923808694
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed update system if using custom buildMachines.
-My configuration:
-```
-  nix = {
-    distributedBuilds = true;
-    buildMachines = [
-      {
-        hostName = "aarch64.nixos.community";
-        maxJobs = 64;
-        sshKey = "/root/.ssh/id_ed2551_aarch64";
-        sshUser = "izorkin";
-        system = "aarch64-linux";
-        supportedFeatures = [ "big-parallel" ];
-      }
-    ];
-  };
-```
-Checking with this nix versions: 2.4pre20210917_37cc50f and 2.4pre20210908_3c56f62
+@bzizou Thank you a lot for reviewing this change.
 
-Build log:
-```
-...
-Failed to find a machine for remote build!
-derivation: xmycamdgf2rx7gdhffg022z7pqfv8zkz-curl-7.79.0.drv
-required (system, features): (x86_64-linux, )
-1 available machines:
-(systems, maxjobs, supportedFeatures, mandatoryFeatures)
-(aarch64-linux, 64, big-parallel, )
-...
-Failed to find a machine for remote build!
-derivation: dlfvvg65bg8zchn4l2015jylh2fvlbgp-git-2.33.0.drv
-required (system, features): (x86_64-linux, )
-1 available machines:
-(systems, maxjobs, supportedFeatures, mandatoryFeatures)
-(aarch64-linux, 64, big-parallel, )
-...
+I'm not familiar with it either, but I notice that Debian and RPM provides the aarch64 version of this package, and this library is also provided by Homebrew.
 
-```
+There is a dependency called `libpsm2` that only builds under `x86_64`. Debian seems to opt-in this dependency on the `x86-64` platform, and it doesn't appear inside the Homebrew formulae of libfabric.
+
+It would need more people to test it.
+
+https://packages.debian.org/source/bullseye/libfabric
+https://formulae.brew.sh/formula/libfabric#default
