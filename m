@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.ciso8601: 2.1.3 -> 2.2.0
-Date: Mon, 20 Sep 2021 21:46:02 +0000
-Message-ID: <133325.c923344336@nixpkgs.nixlore.dev>
+Date: Tue, 21 Sep 2021 00:03:48 +0000
+Message-ID: <133325.c923447757@nixpkgs.nixlore.dev>
 In-Reply-To: <133325@nixpkgs.nixlore.dev>
 References: <133325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133325#issuecomment-923344336
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133325#issuecomment-923447757
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 133325` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant
-
-  8 packages built:
-
-- python38Packages.aioinflux
-- python38Packages.ciso8601
-- python38Packages.dwdwfsapi
-- python38Packages.influxdb-client
-- python39Packages.aioinflux
-- python39Packages.ciso8601
-- python39Packages.dwdwfsapi
-- python39Packages.influxdb-client
+Add an override for home-assistant if it would otherwise break it.
