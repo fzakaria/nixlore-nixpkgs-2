@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mkdocs:_1.2.1_->_1.2.2_pymdown-extensions:_init?= =?utf-8?q?_at_8.2_mkdocs-materia=E2=80=A6?=
-Date: Tue, 21 Sep 2021 16:26:38 +0000
-Message-ID: <138807.rc713214522@nixpkgs.nixlore.dev>
-In-Reply-To: <138807.patch.8cf340a8e783@nixpkgs.nixlore.dev>
-References: <138807@nixpkgs.nixlore.dev> <138807.patch.8cf340a8e783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 1.8-814 -> 1.8-831
+Date: Tue, 21 Sep 2021 16:27:09 +0000
+Message-ID: <138819.c924151426@nixpkgs.nixlore.dev>
+In-Reply-To: <138819@nixpkgs.nixlore.dev>
+References: <138819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138807#discussion_r713214522
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138819#issuecomment-924151426
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs-material/default.nix b/pkgs/development/python-modules/mkdocs-material/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    jinja2
-> +  ];
-> +
-> +  checkBuildInputs = [ mkdocs-material-extensions ];
-> +
-> +  # Project has no tests
-> +  doCheck = false;
-> +
+Result of `nixpkgs-review pr 138819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please add `pythonImportsCheck`.
+  1 package built:
+
+- roon-server
