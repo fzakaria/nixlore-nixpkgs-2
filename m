@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/htop: add module
-Date: Tue, 21 Sep 2021 14:53:20 +0000
-Message-ID: <138811.c924067312@nixpkgs.nixlore.dev>
-In-Reply-To: <138811@nixpkgs.nixlore.dev>
-References: <138811@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_470.63.01_=E2=86=92_470.74?=
+Date: Tue, 21 Sep 2021 14:57:09 +0000
+Message-ID: <138773.c924070953@nixpkgs.nixlore.dev>
+In-Reply-To: <138773@nixpkgs.nixlore.dev>
+References: <138773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138811#issuecomment-924067312
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138773#issuecomment-924070953
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138811` at 05b7bb56 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- htop
-- nixos-install-tools
-
---------
-
-Result of `nixpkgs-review pr 138811` at 05b7bb56 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- htop
-- nixos-install-tools
+Note, seems like there is a g-sync issue on this latest release that will render some blank frames from time to time on games (disabling g-sync makes that go away)
