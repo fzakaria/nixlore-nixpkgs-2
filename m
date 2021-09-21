@@ -1,27 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linode-cli: add updateScript
-Date: Tue, 21 Sep 2021 21:21:28 +0000
-Message-ID: <138547.rc713428397@nixpkgs.nixlore.dev>
-In-Reply-To: <138547.rc713425968@nixpkgs.nixlore.dev>
-References: <138547@nixpkgs.nixlore.dev> <138547.rc713425968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Provide NSS modules globally, make nscd unnecessary
+Date: Tue, 21 Sep 2021 21:50:35 +0000
+Message-ID: <138178.rc713444728@nixpkgs.nixlore.dev>
+In-Reply-To: <138178.rc713122393@nixpkgs.nixlore.dev>
+References: <138178@nixpkgs.nixlore.dev> <138178.rc713122393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138547#discussion_r713428397
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#discussion_r713444728
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/linode-cli/update.sh b/pkgs/tools/virtualization/linode-cli/update.sh
-> @@ -0,0 +1,30 @@
+> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+> @@ -307,6 +307,23 @@ To be able to access the web UI this port needs to be opened in the firewall.
 > [...]
 > +
-> +cd "$(dirname "$0")"
+> +  While doing this upgrade, existing applications need to be restarted, so
+> +  they know how to pick up NSS modules from `/run/nss-modules`.
 > +
-> +SPEC_VERSION=$(curl -s https://www.linode.com/docs/api/openapi.yaml | yq eval '.info.version' -)
+> +  If you want to defer application restart to a later time, explicitly enable
+> +  `nscd` via `services.nscd.enable` until the application restart.
 > +
-> +SPEC_SHA256=$(nix-prefetch-url --quiet https://raw.githubusercontent.com/linode/linode-api-docs/v${SPEC_VERSION}/openapi.yaml)
-> +
-> +LATEST_VERSION=$(curl -s -u ":${GITHUB_TOKEN}" \
+> +  We can mix NSS modules from any version of glibc according to
 
-Thanks. Will fix.
+@q3k do you have a proposal on how to add this to the release notes?
