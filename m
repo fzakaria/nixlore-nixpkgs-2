@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rstudio-server: Initial commit for rstudio-server and associated wrapper
-Date: Sun, 19 Sep 2021 01:23:36 +0000
-Message-ID: <95831.c922398143@nixpkgs.nixlore.dev>
-In-Reply-To: <95831@nixpkgs.nixlore.dev>
-References: <95831@nixpkgs.nixlore.dev>
+Subject: Re: Lack of MSBuild inside the Mono6 package
+Date: Tue, 21 Sep 2021 19:25:29 +0000
+Message-ID: <95911.c924315205@nixpkgs.nixlore.dev>
+In-Reply-To: <95911@nixpkgs.nixlore.dev>
+References: <95911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#issuecomment-922398143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95911#issuecomment-924315205
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
