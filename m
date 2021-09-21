@@ -1,95 +1,38 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] zfs: Linux 5.14 compatibility
-Date: Tue, 21 Sep 2021 19:49:14 +0000
-Message-ID: <138828.c924331928@nixpkgs.nixlore.dev>
-In-Reply-To: <138828@nixpkgs.nixlore.dev>
-References: <138828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rhack: init at 0.1.0
+Date: Tue, 21 Sep 2021 19:49:32 +0000
+Message-ID: <138837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138828#issuecomment-924331928
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138837
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  5 packages marked as broken and skipped:
+rhack allows you to temporary edit external crates that your project depends on
 
-- bareos
-- linuxPackages-libre.zfs
-- linuxPackages-libre.zfsUnstable
-- linuxPackages_latest-libre.zfs
-- linuxPackages_latest-libre.zfsUnstable
+https://github.com/nakabonne/rhack
 
-  69 packages built:
+###### Things done
 
-- ceph
-- ceph-client
-- collectd
-- collectd-data
-- diffoscope
-- docker-machine-kvm
-- docker-machine-kvm2
-- easysnap
-- gnome.gnome-boxes
-- libceph
-- libguestfs
-- libguestfs-with-appliance
-- libvirt
-- libvirt-glib
-- libvmi
-- linuxPackages.zfs
-- linuxPackages.zfsUnstable
-- linuxPackages_4_14.zfs
-- linuxPackages_4_14.zfsUnstable
-- linuxPackages_4_19.zfs
-- linuxPackages_4_19.zfsUnstable
-- linuxPackages_4_4.zfs
-- linuxPackages_4_4.zfsUnstable
-- linuxPackages_4_9.zfs
-- linuxPackages_4_9.zfsUnstable
-- linuxPackages_5_13.zfs
-- linuxPackages_5_13.zfsUnstable
-- linuxPackages_5_14.zfs
-- linuxPackages_5_14.zfsUnstable
-- linuxPackages_5_4.zfs
-- linuxPackages_5_4.zfsUnstable
-- linuxPackages_hardened.zfs (linuxPackages_latest_hardened.zfs)
-- linuxPackages_hardened.zfsUnstable (linuxPackages_latest_hardened.zfsUnstable)
-- linuxPackages_lqx.zfs
-- linuxPackages_lqx.zfsUnstable
-- linuxPackages_testing_bcachefs.zfs
-- linuxPackages_testing_bcachefs.zfsUnstable
-- linuxPackages_xanmod.zfs
-- linuxPackages_xanmod.zfsUnstable
-- linuxPackages_zen.zfs
-- linuxPackages_zen.zfsUnstable
-- minikube
-- minishift
-- nixopsUnstable
-- ocamlPackages.ocaml_libvirt
-- partition-manager
-- perl530Packages.SysVirt
-- perl532Packages.SysVirt
-- python38Packages.guestfs
-- python38Packages.libvirt
-- python39Packages.guestfs
-- python39Packages.libvirt
-- qemu_full
-- rubyPackages.ruby-libvirt
-- rubyPackages_2_6.ruby-libvirt
-- rubyPackages_3_0.ruby-libvirt
-- samba4Full
-- sanoid
-- terraform-full
-- terraform-provider-libvirt (terraform-providers.libvirt)
-- vagrant
-- virtmanager (virt-manager)
-- virtmanager-qt (virt-manager-qt)
-- virt-top
-- virtviewer (virt-viewer)
-- virtlyst
-- zfs
-- zfsUnstable
-- zfstools
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138837
+base-commit: 563bb92d28a65a4063755532c59f58a84d1aeca1
