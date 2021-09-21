@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: add updateScript
-Date: Tue, 21 Sep 2021 19:09:28 +0000
-Message-ID: <138817.rc713342401@nixpkgs.nixlore.dev>
-In-Reply-To: <138817.patch.000ae6712876@nixpkgs.nixlore.dev>
-References: <138817@nixpkgs.nixlore.dev> <138817.patch.000ae6712876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: add optional withDiscordRPC
+Date: Tue, 21 Sep 2021 19:09:49 +0000
+Message-ID: <138765.merged.1632251389@nixpkgs.nixlore.dev>
+In-Reply-To: <138765@nixpkgs.nixlore.dev>
+References: <138765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138817#discussion_r713342401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138765
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/update.sh b/pkgs/applications/networking/cluster/k3s/update.sh
-> @@ -0,0 +1,54 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p curl jq gnugrep
-
-```suggestion
-#!nix-shell -i bash -p curl gnugrep gnused jq
-```
+Merged into master as 89393893ec3ef669d06217ed98d54034118c5734.
