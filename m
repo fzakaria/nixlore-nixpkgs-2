@@ -1,18 +1,25 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glibc: Add an environment variable for specifying an NSS search path
-Date: Fri, 17 Sep 2021 02:02:23 +0000
-Message-ID: <111194.c921396106@nixpkgs.nixlore.dev>
+Date: Tue, 21 Sep 2021 13:58:52 +0000
+Message-ID: <111194.c924017277@nixpkgs.nixlore.dev>
 In-Reply-To: <111194@nixpkgs.nixlore.dev>
 References: <111194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111194#issuecomment-921396106
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111194#issuecomment-924017277
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the patch doesn't apply anymore after glibc moved some stuff around: https://github.com/bminor/glibc/commit/f8847d83e17774ed5e9c0f75ef693680b91bcae4.
+https://github.com/NixOS/nixpkgs/pull/138178 re-rolls parts of this, by loading nss modules from `/run/nss-modules`. I didn't add the complicated "multiple paths, separated by colons, read from an environment variable".
 
-Moving the fallback module loading logic after this line seems to work:
-https://github.com/bminor/glibc/blob/f8847d83e17774ed5e9c0f75ef693680b91bcae4/nss/nss_module.c#L135
+We can probably get along with a static set of paths to look in.
+
+>  In particular it's intended for non-NixOS, non-nscd environments that require non-standard NSS modules.
+
+I'd propose adding a second path in a followup to https://github.com/NixOS/nixpkgs/pull/138178, that looks in `/usr/lib`, which is where other distros put their NSS modules.
+
+I don't think we should use `/nix/run` or anything like that on non-NixOS, as NSS modules are provided by the distribution, and already installed in `/usr/lib`.
+
+Using that approach, nix-built binaries running on non-NixOS, without nscd installed will just use whatever NSS modules are configured by the other distro itself, without the need to also manually install them through Nix.
