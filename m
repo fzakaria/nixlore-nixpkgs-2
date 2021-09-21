@@ -1,31 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update component packages
-Date: Tue, 21 Sep 2021 19:40:40 +0000
-Message-ID: <138833.patch.dc08bc825801@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: test maxcube component
+Date: Tue, 21 Sep 2021 19:40:41 +0000
+Message-ID: <138833.patch.c9520b0d1abf@nixpkgs.nixlore.dev>
 In-Reply-To: <138833@nixpkgs.nixlore.dev>
 References: <138833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138833/commits/dc08bc825801858d43f261b2462bd0685aba8729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138833/commits/c9520b0d1abf8605c9049f387e57579ff9f7c950
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 287f19e52bbc..b1363880f9f8 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -493,7 +493,7 @@
-     "marytts" = ps: with ps; [ ]; # missing inputs: speak2mary
-     "mastodon" = ps: with ps; [ mastodon-py ];
-     "matrix" = ps: with ps; [ matrix-client ];
--    "maxcube" = ps: with ps; [ ]; # missing inputs: maxcube-api
-+    "maxcube" = ps: with ps; [ maxcube-api ];
-     "mazda" = ps: with ps; [ pymazda ];
-     "mcp23017" = ps: with ps; [ ]; # missing inputs: RPi.GPIO adafruit-circuitpython-mcp230xx
-     "media_extractor" = ps: with ps; [ aiohttp-cors youtube-dl-light ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 70adadedc245..ed8d34db28b7 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -486,6 +486,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "mailbox"
+     "manual"
+     "manual_mqtt"
++    "maxcube"
+     "mazda"
+     "media_player"
+     "media_source"
