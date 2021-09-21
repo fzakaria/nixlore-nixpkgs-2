@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fits-cloudctl: set meta.mainProgram
-Date: Tue, 21 Sep 2021 23:34:45 +0000
-Message-ID: <138850.merged.1632267285@nixpkgs.nixlore.dev>
-In-Reply-To: <138850@nixpkgs.nixlore.dev>
-References: <138850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "[Backport staging-21.05] gd: 2.3.0 -> 2.3.3"
+Date: Tue, 21 Sep 2021 23:34:49 +0000
+Message-ID: <138851.r760337445@nixpkgs.nixlore.dev>
+In-Reply-To: <138851@nixpkgs.nixlore.dev>
+References: <138851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138850
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138851#pullrequestreview-760337445
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a403c08ee0811b6feea4a54d71d831c4dd83090f.
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
