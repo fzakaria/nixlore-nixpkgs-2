@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk2:_2.24.32_=E2=86=92_2.24.33?=
-Date: Tue, 21 Sep 2021 14:03:00 +0000
-Message-ID: <138797.rc713074196@nixpkgs.nixlore.dev>
-In-Reply-To: <138797.patch.44b931469510@nixpkgs.nixlore.dev>
-References: <138797@nixpkgs.nixlore.dev> <138797.patch.44b931469510@nixpkgs.nixlore.dev>
+Date: Tue, 21 Sep 2021 14:04:16 +0000
+Message-ID: <138797.rc713075443@nixpkgs.nixlore.dev>
+In-Reply-To: <138797.rc713074196@nixpkgs.nixlore.dev>
+References: <138797@nixpkgs.nixlore.dev> <138797.rc713074196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138797#discussion_r713074196
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138797#discussion_r713075443
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 >    src = fetchurl {
 >      url = "mirror://gnome/sources/gtk+/2.24/${pname}-${version}.tar.xz";
 
-```suggestion
-    url = "mirror://gnome/sources/gtk+/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-```
+This is the final release so I would not really bother.
