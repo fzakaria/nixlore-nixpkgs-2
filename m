@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni-plugin-flannel: unstable-2021-09-10 -> 1.0
-Date: Tue, 21 Sep 2021 08:59:50 +0000
-Message-ID: <138775.merged.1632214790@nixpkgs.nixlore.dev>
-In-Reply-To: <138775@nixpkgs.nixlore.dev>
-References: <138775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 1.2.0 -> 1.2.1
+Date: Tue, 21 Sep 2021 09:00:55 +0000
+Message-ID: <138781.r759484185@nixpkgs.nixlore.dev>
+In-Reply-To: <138781@nixpkgs.nixlore.dev>
+References: <138781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138775
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138781#pullrequestreview-759484185
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8c3e05e11679adb11e331a47337d43c4c031514.
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/138781#issuecomment-923777525)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-138781]$ ./results/cosign/bin/cosign version
+GitVersion:    (devel)
+GitCommit:     unknown
+GitTreeState:  unknown
+[...]
+```
+
+Change looks good to me. The `ldflags` no longer set the version. Not sure if that's a new issue.
