@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gnudatalanguage: Init at 1.0.0
-Date: Mon, 20 Sep 2021 16:31:57 +0000
-Message-ID: <107056.c923087510@nixpkgs.nixlore.dev>
-In-Reply-To: <107056@nixpkgs.nixlore.dev>
-References: <107056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] kernel/manual-config: prevent chmod errors when there is no arch specific Makefile
+Date: Tue, 21 Sep 2021 20:12:11 +0000
+Message-ID: <107525.merged.1632255131@nixpkgs.nixlore.dev>
+In-Reply-To: <107525@nixpkgs.nixlore.dev>
+References: <107525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107056#issuecomment-923087510
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107525
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-in-distress/3604/44
+Merged into staging as f0955beaff44eeb94e4741b79cec1d158d648443.
