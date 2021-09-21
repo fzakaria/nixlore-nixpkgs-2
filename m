@@ -1,15 +1,19 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
-Date: Tue, 21 Sep 2021 00:37:11 +0000
-Message-ID: <100120.merged.1632184631@nixpkgs.nixlore.dev>
+Date: Tue, 21 Sep 2021 18:24:17 +0000
+Message-ID: <100120.c924247194@nixpkgs.nixlore.dev>
 In-Reply-To: <100120@nixpkgs.nixlore.dev>
 References: <100120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#issuecomment-924247194
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b2440afd0c15954d8ac1b8a142dc6f23e3ea3cc.
+
+> Ah sorry, no I'm not familiar with those modules.
+> From the documentation it's also not clear, at the moment, how it relates with this PR.
+
+sent it so you could test the module if you hadn't tested it yet
