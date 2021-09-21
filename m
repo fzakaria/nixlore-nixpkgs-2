@@ -1,21 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_android-studio-canary:_2021.1.1.11_=E2=86=92_20?= =?utf-8?q?21.1.1.12?=
-Date: Tue, 21 Sep 2021 22:59:29 +0000
-Message-ID: <138333.c924448848@nixpkgs.nixlore.dev>
-In-Reply-To: <138333@nixpkgs.nixlore.dev>
-References: <138333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linode-cli: add updateScript
+Date: Tue, 21 Sep 2021 23:10:17 +0000
+Message-ID: <138547.rc713480146@nixpkgs.nixlore.dev>
+In-Reply-To: <138547.rc713425968@nixpkgs.nixlore.dev>
+References: <138547@nixpkgs.nixlore.dev> <138547.rc713425968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138333#issuecomment-924448848
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138547#discussion_r713480146
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/tools/virtualization/linode-cli/update.sh b/pkgs/tools/virtualization/linode-cli/update.sh
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +cd "$(dirname "$0")"
+> +
+> +SPEC_VERSION=$(curl -s https://www.linode.com/docs/api/openapi.yaml | yq eval '.info.version' -)
+> +
+> +SPEC_SHA256=$(nix-prefetch-url --quiet https://raw.githubusercontent.com/linode/linode-api-docs/v${SPEC_VERSION}/openapi.yaml)
+> +
+> +LATEST_VERSION=$(curl -s -u ":${GITHUB_TOKEN}" \
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Done.
