@@ -1,30 +1,84 @@
 From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] sabnzbd: add jojosch as maintainer
-Date: Tue, 21 Sep 2021 11:42:32 +0000
-Message-ID: <138800.patch.1eaed159a462@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] sabnzbd: add simple test
+Date: Tue, 21 Sep 2021 11:42:33 +0000
+Message-ID: <138800.patch.774c57e9af87@nixpkgs.nixlore.dev>
 In-Reply-To: <138800@nixpkgs.nixlore.dev>
 References: <138800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138800/commits/1eaed159a462de849dc958aac9c0b9c17b987916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138800/commits/774c57e9af87c7bfa3a53b211b09fb49179c9f9d
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sabnzbd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/all-tests.nix        |  1 +
+ nixos/tests/sabnzbd.nix          | 22 ++++++++++++++++++++++
+ pkgs/servers/sabnzbd/default.nix |  5 +++++
+ 3 files changed, 28 insertions(+)
+ create mode 100644 nixos/tests/sabnzbd.nix
 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 325caba07ea3..c4e39ff77432 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -389,6 +389,7 @@ in
+   rss2email = handleTest ./rss2email.nix {};
+   rsyslogd = handleTest ./rsyslogd.nix {};
+   rxe = handleTest ./rxe.nix {};
++  sabnzbd = handleTest ./sabnzbd.nix {};
+   samba = handleTest ./samba.nix {};
+   samba-wsdd = handleTest ./samba-wsdd.nix {};
+   sanoid = handleTest ./sanoid.nix {};
+diff --git a/nixos/tests/sabnzbd.nix b/nixos/tests/sabnzbd.nix
+new file mode 100644
+index 000000000000..fb35b212b493
+--- /dev/null
++++ b/nixos/tests/sabnzbd.nix
+@@ -0,0 +1,22 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }: {
++  name = "sabnzbd";
++  meta = with pkgs.lib; {
++    maintainers = with maintainers; [ jojosch ];
++  };
++
++  machine = { pkgs, ... }: {
++    services.sabnzbd = {
++      enable = true;
++    };
++
++    # unrar is unfree
++    nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "unrar" ];
++  };
++
++  testScript = ''
++    machine.wait_for_unit("sabnzbd.service")
++    machine.wait_until_succeeds(
++        "curl --fail -L http://localhost:8080/"
++    )
++  '';
++})
 diff --git a/pkgs/servers/sabnzbd/default.nix b/pkgs/servers/sabnzbd/default.nix
-index fc5061d75d56..9b391eac8e61 100644
+index 9b391eac8e61..d5be13bde378 100644
 --- a/pkgs/servers/sabnzbd/default.nix
 +++ b/pkgs/servers/sabnzbd/default.nix
-@@ -53,6 +53,6 @@ in stdenv.mkDerivation rec {
+@@ -6,6 +6,7 @@
+ , unrar
+ , p7zip
+ , makeWrapper
++, nixosTests
+ }:
+ 
+ let
+@@ -48,6 +49,10 @@ in stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = {
++    smoke-test = nixosTests.sabnzbd;
++  };
++
+   meta = with lib; {
+     description = "Usenet NZB downloader, par2 repairer and auto extracting server";
      homepage = "https://sabnzbd.org";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
--    maintainers = with lib.maintainers; [ fridh ];
-+    maintainers = with lib.maintainers; [ fridh jojosch ];
-   };
- }
