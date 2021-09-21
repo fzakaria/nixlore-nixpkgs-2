@@ -1,27 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitmask-vpn: init at 0.21.6
-Date: Tue, 21 Sep 2021 14:43:41 +0000
-Message-ID: <137247.rc713114663@nixpkgs.nixlore.dev>
-In-Reply-To: <137247.rc711911973@nixpkgs.nixlore.dev>
-References: <137247@nixpkgs.nixlore.dev> <137247.rc711911973@nixpkgs.nixlore.dev>
+Date: Tue, 21 Sep 2021 15:04:07 +0000
+Message-ID: <137247.c924077396@nixpkgs.nixlore.dev>
+In-Reply-To: <137247@nixpkgs.nixlore.dev>
+References: <137247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137247#discussion_r713114663
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137247#issuecomment-924077396
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/bitmask-vpn/default.nix b/pkgs/tools/networking/bitmask-vpn/default.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +      The <literal>${provider}-vpn</literal> executable should appear
-> +      in your desktop manager's XDG menu or could be launch in a terminal
-> +      to get an execution log. A new icon should then appear in your systray
-> +      to control the VPN and configure some options.
-> +    '';
-> +    homepage = "https://bitmask.net";
-> +    license = lib.licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [ julm ];
-
-Done
+Thank you!
