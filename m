@@ -1,80 +1,35 @@
-From: "eunjibyte" <eunjibyte@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Joplin fails to open and recognize URLs
-Date: Tue, 21 Sep 2021 00:21:30 +0000
-Message-ID: <138769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tdesktop: Add maintainer vanilla
+Date: Tue, 21 Sep 2021 00:40:26 +0000
+Message-ID: <138770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138769
-X-GitHub-Login: eunjibyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138770
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On NixOS stable with joplin-desktop unstable installed, Joplin fails to open URLs in Markdown and Rich Text editors. It also fails to recognize certain URLs in the Rich Text editor.
+###### Motivation for this change
+The maintainer invites me to join the maintainer list of tdesktop.
+see: https://github.com/NixOS/nixpkgs/pull/138635
 
-### Steps to reproduce
-1. View a note with an existing hyperlink.
-2. Enter the Markdown note view and:
-	a. Click a link. Nothing happens, even in console.
-	b. Ctrl-click a link. Nothing happens, even in console.
-3. Enter the Rich Text editor, then ctrl-click a link. Nothing happens, even in console.
-4. Stay in the Rich Text editor, then right-click a link and select "Open" from the context menu.
-	a. Links ending in backslashes (and sometimes a TLD) generate context menus with only "Paste" and "Copy link address" options.
-	b. Most links ending with a TLD only show the options above, plus "Cut" and "Copy".
-	c. If the link doesn't end with the TLD or a backslash, the developer tools console should generate the following error:
-```js
-/nix/store/i158r0lhz…s/contextMenu.js:53
-Uncaught (in promise) Error: No item with ID 51 // Note: ID = link text after the last backslash
-    at /nix/store/i158r0lhz…s/contextMenu.js:53
-    at Generator.next (<anonymous>)
-    at fulfilled (/nix/store/i158r0lhz…ls/contextMenu.js:5)Resources
-(anonymous)	@	/nix/store/i158r0lhz…s/contextMenu.js:53
-fulfilled	@	/nix/store/i158r0lhz…ls/contextMenu.js:5
-Promise.then (async)		
-step		@	/nix/store/i158r0lhz…ls/contextMenu.js:7
-(anonymous)	@	/nix/store/i158r0lhz…ls/contextMenu.js:8
-__awaiter	@	/nix/store/i158r0lhz…ls/contextMenu.js:4
-onAction	@	/nix/store/i158r0lhz…s/contextMenu.js:93
-click		@	/nix/store/i158r0lhz…seContextMenu.js:75
-apply		@	electron/js2c/renderer_init.js:107
-(anonymous)	@	electron/js2c/renderer_init.js:83
-(anonymous)	@	electron/js2c/renderer_init.js:83
-(anonymous)	@	electron/js2c/renderer_init.js:103
-emit		@	events.js:310
-EventEmitter.emit	@	domain.js:482
-onMessage	@	electron/js2c/renderer_init.js:91
-```
-### Expected behavior
-These actions should load the URL in a new tab of my system's default browser:
-
-1. Clicking a link in Markdown note view.
-2. Ctrl-clicking a link in the Markdown note view or Rich Text editor
-3. Opening a link via context menu in the Rich Text Editor
-
-All links in the Rich Text editor should be openable via context menu.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-in NixOS
-```console
-- system: `"x86_64-linux"`
-- host os: `Linux 5.4.122, NixOS, 20.09.4393.068984c00e0 (Nightingale)`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.3.11`
-- channels(user): `""`
-- channels(root): `"nixos-20.09.4393.068984c00e0, nixos-hardware"`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-### Notify maintainers
-@hugoreeves
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: joplin-desktop
-```
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/138769
+GitHub: https://github.com/NixOS/nixpkgs/pull/138770
+base-commit: 3b2440afd0c15954d8ac1b8a142dc6f23e3ea3cc
