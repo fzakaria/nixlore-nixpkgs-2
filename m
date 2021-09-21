@@ -1,38 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: add link to Hydra build report for haskell-updates branch to PR message
-Date: Tue, 21 Sep 2021 01:24:35 +0000
-Message-ID: <138772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell: add link to Hydra build report for haskell-updates branch to PR message
+Date: Tue, 21 Sep 2021 01:24:36 +0000
+Message-ID: <138772.patch.e2603c4db2dc@nixpkgs.nixlore.dev>
+In-Reply-To: <138772@nixpkgs.nixlore.dev>
+References: <138772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138772/commits/e2603c4db2dca7fd1174ec2304ce63ce29643fb8
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds a link to https://github.com/cdepillabout/nix-haskell-updates-status in the new PR message in `merge-and-open-pr.sh`.
-
-I think other people than just me are using https://github.com/cdepillabout/nix-haskell-updates-status now, so I thought it would make sense to point it out in the new PR comment.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138772
-base-commit: 853b7813ce48ce104d29eb2547b2bd3e086366b5
+ maintainers/scripts/haskell/merge-and-open-pr.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/scripts/haskell/merge-and-open-pr.sh b/maintainers/scripts/haskell/merge-and-open-pr.sh
+index 070d6c3cc8e3..18db1da0f2a5 100755
+--- a/maintainers/scripts/haskell/merge-and-open-pr.sh
++++ b/maintainers/scripts/haskell/merge-and-open-pr.sh
+@@ -97,7 +97,7 @@ new_pr_body=$(cat <<EOF
+ 
+ This PR is the regular merge of the \`haskell-updates\` branch into \`master\`.
+ 
+-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
++This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+ 
+ We roughly aim to merge these \`haskell-updates\` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
+ 
