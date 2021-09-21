@@ -1,15 +1,24 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigil: 1.5.1 -> 1.7.0
-Date: Thu, 16 Sep 2021 23:18:25 +0000
-Message-ID: <134567.merged.1631834305@nixpkgs.nixlore.dev>
-In-Reply-To: <134567@nixpkgs.nixlore.dev>
-References: <134567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] candle: write user settings to ~/.config/candle, not ${candle}/bin
+Date: Tue, 21 Sep 2021 21:54:09 +0000
+Message-ID: <134605.rc713446657@nixpkgs.nixlore.dev>
+In-Reply-To: <134605.rc693388569@nixpkgs.nixlore.dev>
+References: <134605@nixpkgs.nixlore.dev> <134605.rc693388569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134567
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134605#discussion_r713446657
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a608e684393c6e71c6bde5591db88a7b6b209139.
+> diff --git a/pkgs/applications/misc/candle/default.nix b/pkgs/applications/misc/candle/default.nix
+> @@ -24,9 +26,10 @@ mkDerivation rec {
+>    buildInputs = [ qtbase qtserialport ];
+>  
+>    meta = with lib; {
+> -    description = "GRBL controller application with G-Code visualizer written in Qt";
+> +    description =
+> +      "GRBL controller application with G-Code visualizer written in Qt";
+
+nixpkgs-fmt does not do such things. nixfmt is doing stupidly short lines.
