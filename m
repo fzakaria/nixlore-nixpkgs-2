@@ -1,21 +1,36 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
-Date: Tue, 21 Sep 2021 16:59:22 +0000
-Message-ID: <136039.c924177320@nixpkgs.nixlore.dev>
-In-Reply-To: <136039@nixpkgs.nixlore.dev>
-References: <136039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechatScripts.edit: init at 1.0.2
+Date: Tue, 21 Sep 2021 18:03:49 +0000
+Message-ID: <135786.rc713291432@nixpkgs.nixlore.dev>
+In-Reply-To: <135786.patch.950485ee1a2c@nixpkgs.nixlore.dev>
+References: <135786@nixpkgs.nixlore.dev> <135786.patch.950485ee1a2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#issuecomment-924177320
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135786#discussion_r713291432
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/applications/networking/irc/weechat/scripts/edit/default.nix b/pkgs/applications/networking/irc/weechat/scripts/edit/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  pname = "edit-weechat";
+> +  version = "1.0.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "keith";
+> +    repo = "edit-weechat";
+> +    rev = "1.0.2";
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+```suggestion
+stdenv.mkDerivation rec {
+  pname = "edit-weechat";
+  version = "1.0.2";
 
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+  src = fetchFromGitHub {
+    owner = "keith";
+    repo = "edit-weechat";
+    rev = version;
+```
