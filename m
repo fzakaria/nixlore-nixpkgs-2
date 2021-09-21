@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Tree-wide link fix on patchelf's documentation
-Date: Tue, 21 Sep 2021 10:50:12 +0000
-Message-ID: <138792.r759588731@nixpkgs.nixlore.dev>
-In-Reply-To: <138792@nixpkgs.nixlore.dev>
-References: <138792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfabric: meta.platforms = lib.platforms.all and 1.13.0 -> 1.13.1
+Date: Tue, 21 Sep 2021 10:51:58 +0000
+Message-ID: <138780.c923864745@nixpkgs.nixlore.dev>
+In-Reply-To: <138780@nixpkgs.nixlore.dev>
+References: <138780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138792#pullrequestreview-759588731
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138780#issuecomment-923864745
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please squash the commits into a single one and use the following commit message: `patchelf: fix homepage`
+@ofborg build libfabric mpich
