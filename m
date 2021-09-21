@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libbfd: add libintl dependency for darwin.
-Date: Tue, 21 Sep 2021 20:02:39 +0000
-Message-ID: <138545.rc713377447@nixpkgs.nixlore.dev>
-In-Reply-To: <138545.patch.dc032a866bbc@nixpkgs.nixlore.dev>
-References: <138545@nixpkgs.nixlore.dev> <138545.patch.dc032a866bbc@nixpkgs.nixlore.dev>
+Date: Tue, 21 Sep 2021 20:06:55 +0000
+Message-ID: <138545.rc713380157@nixpkgs.nixlore.dev>
+In-Reply-To: <138545.rc713377447@nixpkgs.nixlore.dev>
+References: <138545@nixpkgs.nixlore.dev> <138545.rc713377447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138545#discussion_r713377447
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138545#discussion_r713380157
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ libiberty zlib.dev ];
 > +  buildInputs = [ libiberty zlib.dev ] ++ lib.optionals stdenv.isDarwin [ gettext ];
 
-```suggestion
-  buildInputs = [ libiberty zlib ] ++ lib.optionals stdenv.isDarwin [ gettext ];
-```
+Done, force pushing
