@@ -1,15 +1,15 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PipeWire status tracking issue
-Date: Tue, 21 Sep 2021 15:07:18 +0000
-Message-ID: <102547.c924080402@nixpkgs.nixlore.dev>
-In-Reply-To: <102547@nixpkgs.nixlore.dev>
-References: <102547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Xsessions rework
+Date: Tue, 21 Sep 2021 19:24:47 +0000
+Message-ID: <102322.c924314679@nixpkgs.nixlore.dev>
+In-Reply-To: <102322@nixpkgs.nixlore.dev>
+References: <102322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-924080402
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102322#issuecomment-924314679
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the only attribute set under `pipepire` is `pipewire.enabled = true;` I get the same result. `pw-play` fails in the same way.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
