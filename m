@@ -1,17 +1,24 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Tree-wide link fix on patchelf's documentation
-Date: Tue, 21 Sep 2021 10:05:52 +0000
-Message-ID: <138792.c923828990@nixpkgs.nixlore.dev>
-In-Reply-To: <138792@nixpkgs.nixlore.dev>
-References: <138792@nixpkgs.nixlore.dev>
+Subject: Re: bisq-desktop: BUG: Could not connect to running Tor: Error reply: Invalid key type
+Date: Tue, 21 Sep 2021 10:09:27 +0000
+Message-ID: <138786.c923831775@nixpkgs.nixlore.dev>
+In-Reply-To: <138786@nixpkgs.nixlore.dev>
+References: <138786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138792#issuecomment-923828990
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138786#issuecomment-923831775
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be better to use just this link: https://github.com/NixOS/patchelf
+> What is the Nix expression you're using to install bisq?
 
-The contents of README.md are shown below anyway and this is much more future-proof.
+I'm installing from `configuration.nix` using Home manager module:
+```
+home.packages = with pkgs; [
+      hledger
+      tdesktop
+      unstable.bisq-desktop
+]
+```
