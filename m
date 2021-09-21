@@ -1,36 +1,35 @@
-From: "ilpianista" <ilpianista@users.noreply.github.com>
+From: "Andrea Scarpino" <andrea@scarpino.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python3Packages.molecule{,-docker}: init
-Date: Tue, 21 Sep 2021 22:41:34 +0000
-Message-ID: <138849@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] maintainers: add ilpianista
+Date: Tue, 21 Sep 2021 22:41:35 +0000
+Message-ID: <138849.patch.d6d3cb08d371@nixpkgs.nixlore.dev>
+In-Reply-To: <138849@nixpkgs.nixlore.dev>
+References: <138849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138849/commits/d6d3cb08d3711dee247ba8d483413e5f09608a41
 X-GitHub-Login: ilpianista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package Molecule from Ansible.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138849
-base-commit: b0e42edabf4d583855ddd5b0d5231b18a3bc57c1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 393be185b05a..cbb4b5732bce 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4677,6 +4677,12 @@
+     githubId = 3948275;
+     name = "Harikrishnan R";
+   };
++  ilpianista = {
++    email = "andrea@scarpino.dev";
++    github = "ilpianista";
++    githubId = 529436;
++    name = "Andrea Scarpino";
++  };
+   ilya-fedin = {
+     email = "fedin-ilja2010@ya.ru";
+     github = "ilya-fedin";
