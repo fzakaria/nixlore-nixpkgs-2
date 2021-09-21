@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] vimPlugins.vifm-vim: init at 2021-09-21
-Date: Tue, 21 Sep 2021 22:05:28 +0000
-Message-ID: <138848.patch.325c47d00e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vimPlugins.vim-fubitive: init at 2020-09-10
+Date: Tue, 21 Sep 2021 22:05:29 +0000
+Message-ID: <138848.patch.277d3f6545cc@nixpkgs.nixlore.dev>
 In-Reply-To: <138848@nixpkgs.nixlore.dev>
 References: <138848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138848/commits/325c47d00e30d4dd21128f231dba34ffefd4489c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138848/commits/277d3f6545cc887519dc70c58452ffa7ff545c62
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 411a8703ced6..f861d3f11307 100644
+index f861d3f11307..d9cd832b90ea 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -6100,6 +6100,18 @@ final: prev:
-     meta.homepage = "https://github.com/vhda/verilog_systemverilog.vim/";
+@@ -7468,6 +7468,18 @@ final: prev:
+     meta.homepage = "https://github.com/thinca/vim-ft-diff_fold/";
    };
  
-+  vifm-vim = buildVimPluginFrom2Nix {
-+    pname = "vifm.vim";
-+    version = "2021-09-21";
++  vim-fubitive = buildVimPluginFrom2Nix {
++    pname = "vim-fubitive";
++    version = "2020-09-10";
 +    src = fetchFromGitHub {
-+      owner = "vifm";
-+      repo = "vifm.vim";
-+      rev = "858ef2d7a637b1c50c9266806473d895829d0775";
-+      sha256 = "1fbnhcxwic629nz49vp8qdxr164dqnlp7gfdb4qngj2j2mv6g44r";
++      owner = "tommcdo";
++      repo = "vim-fubitive";
++      rev = "5717417ee75c39ea2f8f446a9491cdf99d5965e9";
++      sha256 = "0lkp5i8s1214b9b1q9mg3aq32cvqzfd8q0i90bx9nf6n42cg2kjn";
 +    };
-+    meta.homepage = "https://github.com/vifm/vifm.vim/";
++    meta.homepage = "https://github.com/tommcdo/vim-fubitive/";
 +  };
 +
-   vim-abolish = buildVimPluginFrom2Nix {
-     pname = "vim-abolish";
-     version = "2021-03-20";
+   vim-fugitive = buildVimPluginFrom2Nix {
+     pname = "vim-fugitive";
+     version = "2021-09-19";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 4902c305090c..89a0f5fd2f68 100644
+index 89a0f5fd2f68..eaee94f1d23f 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -803,6 +803,7 @@ urbit/hoon.vim
- Valloric/MatchTagAlways
- Valodim/deoplete-notmuch
- vhda/verilog_systemverilog.vim
-+vifm/vifm.vim
- vigoux/LanguageTool.nvim
- vim-airline/vim-airline
- vim-airline/vim-airline-themes
+@@ -745,6 +745,7 @@ tomasiser/vim-code-dark
+ tomasr/molokai
+ tomlion/vim-solidity
+ tommcdo/vim-exchange
++tommcdo/vim-fubitive
+ tommcdo/vim-lion
+ tommcdo/vim-ninja-feet
+ tomtom/tcomment_vim
