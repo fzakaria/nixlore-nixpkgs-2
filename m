@@ -1,38 +1,20 @@
-From: "toastal" <toastal@posteo.net>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] julia-mono: 0.042 -> 0.043
-Date: Tue, 21 Sep 2021 07:00:28 +0000
-Message-ID: <138782.patch.338011815169@nixpkgs.nixlore.dev>
-In-Reply-To: <138782@nixpkgs.nixlore.dev>
-References: <138782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbeaver: 21.2.0 -> 21.2.2
+Date: Tue, 21 Sep 2021 07:12:43 +0000
+Message-ID: <138613.c923703947@nixpkgs.nixlore.dev>
+In-Reply-To: <138613@nixpkgs.nixlore.dev>
+References: <138613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138782/commits/338011815169868714409726ee2636d49f6d7282
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138613#issuecomment-923703947
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/julia-mono/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Ci and nixpkgs-review fail
+> https://github.com/NixOS/nixpkgs/pull/138613/checks?check_run_id=3654848325
 
-diff --git a/pkgs/data/fonts/julia-mono/default.nix b/pkgs/data/fonts/julia-mono/default.nix
-index 5e1cd786534d..a1f8f316773e 100644
---- a/pkgs/data/fonts/julia-mono/default.nix
-+++ b/pkgs/data/fonts/julia-mono/default.nix
-@@ -1,13 +1,13 @@
- { lib, fetchzip }:
- 
- let
--  version = "0.042";
-+  version = "0.043";
- 
- in
- fetchzip {
-   name = "JuliaMono-ttf-${version}";
-   url = "https://github.com/cormullion/juliamono/releases/download/v${version}/JuliaMono-ttf.tar.gz";
--  sha256 = "sha256-oXODkeLDT5GXO4+r1fGaRrRS/SSBhzro5XE0GOwl4mQ=";
-+  sha256 = "sha256-oxQRrFhTf37OrJSbDlmzh/7xOuKrtxO7v2+j7QcsAmE=";
- 
-   postFetch = ''
-     mkdir -p $out/share/fonts/truetype
+hmm strange, now i get "wNXpHSzFCo9QavbbyIj8Q/9IMxymG9A4dn3aZsyblYs="/12wmkg66dnkxfqwd06x63hrlizs3zj4cinznd988y2n55hfykmf0 as the outputHash for the dependencies as well.
+
+comparing the "old" and "new" maven-deps output: [diff.txt](https://github.com/NixOS/nixpkgs/files/7200943/diff.txt)
