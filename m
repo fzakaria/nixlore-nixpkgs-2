@@ -1,48 +1,29 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heisenbridge: 1.1.1 -> 1.1.2
-Date: Tue, 21 Sep 2021 20:36:58 +0000
-Message-ID: <138841.patch.f661c05a11fe@nixpkgs.nixlore.dev>
-In-Reply-To: <138841@nixpkgs.nixlore.dev>
-References: <138841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: document branch-off procedure for maintainers
+Date: Tue, 21 Sep 2021 20:37:11 +0000
+Message-ID: <138831.rc713400264@nixpkgs.nixlore.dev>
+In-Reply-To: <138831.patch.c5711820ad10@nixpkgs.nixlore.dev>
+References: <138831@nixpkgs.nixlore.dev> <138831.patch.c5711820ad10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138841/commits/f661c05a11fe2984ecf8e2c50274ad58f9e301a6
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138831#discussion_r713400264
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/heisenbridge/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
+> @@ -274,6 +274,42 @@ version in NixOS for every individual package.  To do this you run
+> [...]
+> +a stable NixOS release. These releases don't benefit from our regular
+> +`haskell-updates` workflow since they *forbid breaking changes* which
+> +becomes unfeasible to manage at the scale of our package set. Instead
+> +we mostly rely on stable users spotting needed changes and proposing
+> +them as a PR.
+> +
+> +General information on the release process can be found in the
+> +[NixOS Releaes Wiki](https://nixos.github.io/release-wiki/Release-Process-Walkthrough.html).
 
-diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
-index 04748f49a4c8..620cf5209ee4 100644
---- a/pkgs/servers/heisenbridge/default.nix
-+++ b/pkgs/servers/heisenbridge/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "heisenbridge";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   # Use the release tarball because it has the version set correctly using the
-   # version.txt file.
-   src = fetchurl {
--    url = "https://github.com/hifi/heisenbridge/releases/download/v${version}/heisenbridge-v${version}.tar.gz";
--    sha256 = "sha256-thI3NYYnLHmlfs5mmH2SQcREBLWtnilYlxriKWnamPM=";
-+    url = "https://github.com/hifi/heisenbridge/releases/download/v${version}/heisenbridge-${version}.tar.gz";
-+    sha256 = "sha256-hY0dB4QT9W18ubUytvJwRUWKpNQMpyYdSLbmu+c8BCo=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -17,8 +17,6 @@ python3Packages.buildPythonPackage rec {
-     pyyaml
-   ];
- 
--  checkInputs = [ python3Packages.pytestCheckHook ];
--
-   meta = with lib; {
-     description = "A bouncer-style Matrix-IRC bridge.";
-     homepage = "https://github.com/hifi/heisenbridge";
+```suggestion
+[NixOS Release Wiki](https://nixos.github.io/release-wiki/Release-Process-Walkthrough.html).
+```
