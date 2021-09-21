@@ -1,15 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: enable parallel tests
-Date: Tue, 21 Sep 2021 12:02:05 +0000
-Message-ID: <138798.merged.1632225725@nixpkgs.nixlore.dev>
-In-Reply-To: <138798@nixpkgs.nixlore.dev>
-References: <138798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] document `cargoLock.lockFileContents`
+Date: Tue, 21 Sep 2021 12:05:10 +0000
+Message-ID: <138801.rc712971505@nixpkgs.nixlore.dev>
+In-Reply-To: <138801.patch.02e3cd013038@nixpkgs.nixlore.dev>
+References: <138801@nixpkgs.nixlore.dev> <138801.patch.02e3cd013038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138798
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138801#discussion_r712971505
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e390a2036963bbb460c3f4ea35d8196d15150151.
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -122,16 +122,38 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +
+> +```nix
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "myproject";
+> +  version = "1.0.0";
+> +
+> +  cargoLock = let
+> +    fixupLockFile = path: /* ... */;
+
+maybe this will be more clear that its a string?
+```suggestion
+    fixupLockFile = path: f (builtins.readFile path);
+```
