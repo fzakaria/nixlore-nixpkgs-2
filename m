@@ -1,24 +1,27 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Provide NSS modules globally, make nscd unnecessary
-Date: Tue, 21 Sep 2021 15:19:49 +0000
-Message-ID: <138178.c924092669@nixpkgs.nixlore.dev>
-In-Reply-To: <138178@nixpkgs.nixlore.dev>
-References: <138178@nixpkgs.nixlore.dev>
+Date: Tue, 21 Sep 2021 16:38:44 +0000
+Message-ID: <138178.rc713226344@nixpkgs.nixlore.dev>
+In-Reply-To: <138178.rc713122393@nixpkgs.nixlore.dev>
+References: <138178@nixpkgs.nixlore.dev> <138178.rc713122393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#issuecomment-924092669
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#discussion_r713226344
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm very happy to see this picked up again.
+> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+> @@ -307,6 +307,23 @@ To be able to access the web UI this port needs to be opened in the firewall.
+> [...]
+> +
+> +  While doing this upgrade, existing applications need to be restarted, so
+> +  they know how to pick up NSS modules from `/run/nss-modules`.
+> +
+> +  If you want to defer application restart to a later time, explicitly enable
+> +  `nscd` via `services.nscd.enable` until the application restart.
+> +
+> +  We can mix NSS modules from any version of glibc according to
 
-Minor [wording improvements](https://github.com/erikarvstedt/nixpkgs/commits/remove-nscd-ea).
-
-You've copied the additions to `rl-2111.section.md` to the commit message, which forces reviewers to read and compare both texts. I'd replace the commit message text with:
-```
-See the text added to `rl-2111.section.md` for further details.
-```
-
-Nit: I'd remove the formatting changes from `[]` to `[ ]`. `[]` is much more common in nixpkgs (11416 vs. 2784 instances) and in the manuals. I'd defer this issue to another PR/discussion and then do a treewide reformatting.
+Yes. But in that case, the NSS module will just fail, and things move on to the next NSS module in nsswitch.conf - which is probably less of a bitter pill to swallow than a somewhat flaky/sometimes caching/DNS leaking nscd.
