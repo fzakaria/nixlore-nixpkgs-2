@@ -1,26 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cve-bin-tool: unstable-2021-04-15 -> 2.2.1
-Date: Tue, 21 Sep 2021 19:05:42 +0000
-Message-ID: <138750.rc713339877@nixpkgs.nixlore.dev>
-In-Reply-To: <138750.rc712677807@nixpkgs.nixlore.dev>
-References: <138750@nixpkgs.nixlore.dev> <138750.rc712677807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfabric: meta.platforms = lib.platforms.all and 1.13.0 -> 1.13.1
+Date: Tue, 21 Sep 2021 19:06:24 +0000
+Message-ID: <138780.merged.1632251184@nixpkgs.nixlore.dev>
+In-Reply-To: <138780@nixpkgs.nixlore.dev>
+References: <138780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138750#discussion_r713339877
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138780
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4168,6 +4168,8 @@ with pkgs;
->  
->    cwebbin = callPackage ../development/tools/misc/cwebbin { };
->  
-> +  cve-bin-tool = callPackage ../tools/security/cve-bin-tool { };
-
-No need to use `with`.
-
-```suggestion
-  cve-bin-tool = python3Packages.callPackage ../tools/security/cve-bin-tool { };
-```
+Merged into master as c95fcfc6b3d2b02a2a8295d39460b05e4b0a221e.
