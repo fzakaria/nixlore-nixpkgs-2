@@ -1,25 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glibc: Add an environment variable for specifying an NSS search path
-Date: Tue, 21 Sep 2021 13:58:52 +0000
-Message-ID: <111194.c924017277@nixpkgs.nixlore.dev>
+Date: Tue, 21 Sep 2021 17:19:20 +0000
+Message-ID: <111194.c924194269@nixpkgs.nixlore.dev>
 In-Reply-To: <111194@nixpkgs.nixlore.dev>
 References: <111194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111194#issuecomment-924017277
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111194#issuecomment-924194269
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/138178 re-rolls parts of this, by loading nss modules from `/run/nss-modules`. I didn't add the complicated "multiple paths, separated by colons, read from an environment variable".
+> I'd propose adding a second path in a followup to #138178, that looks in /usr/lib, which is where other distros put their NSS modules.
 
-We can probably get along with a static set of paths to look in.
+Not necessarily, they might be in e.g. /lib/x86_64-linux-gnu.
 
->  In particular it's intended for non-NixOS, non-nscd environments that require non-standard NSS modules.
-
-I'd propose adding a second path in a followup to https://github.com/NixOS/nixpkgs/pull/138178, that looks in `/usr/lib`, which is where other distros put their NSS modules.
-
-I don't think we should use `/nix/run` or anything like that on non-NixOS, as NSS modules are provided by the distribution, and already installed in `/usr/lib`.
-
-Using that approach, nix-built binaries running on non-NixOS, without nscd installed will just use whatever NSS modules are configured by the other distro itself, without the need to also manually install them through Nix.
+I would say to stick to your guns and just do /run/nss-modules. Whatever solution non-NixOS users are using for /run/opengl-drivers/lib would apply here, whether that's manually creating the directory and symlinking the distro's files there, or mounting it with nix-user-chroot.
