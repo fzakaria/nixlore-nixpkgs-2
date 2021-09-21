@@ -1,13 +1,13 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 105: radare2-5.3.1: 1 advisory [7.5]
-Date: Mon, 20 Sep 2021 10:10:38 +0000
-Message-ID: <133972.closed.1632132638@nixpkgs.nixlore.dev>
-In-Reply-To: <133972@nixpkgs.nixlore.dev>
-References: <133972@nixpkgs.nixlore.dev>
+Subject: Re: Repeatable fetcher tests
+Date: Tue, 21 Sep 2021 12:50:29 +0000
+Message-ID: <133739.closed.1632228629@nixpkgs.nixlore.dev>
+In-Reply-To: <133739@nixpkgs.nixlore.dev>
+References: <133739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133972
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133739
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
