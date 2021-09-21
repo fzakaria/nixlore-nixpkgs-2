@@ -1,27 +1,38 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodePackages: update
-Date: Tue, 21 Sep 2021 18:22:09 +0000
-Message-ID: <138826.patch.58371e54a990@nixpkgs.nixlore.dev>
-In-Reply-To: <138826@nixpkgs.nixlore.dev>
-References: <138826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-supply-chain: init at 0.0.2
+Date: Tue, 21 Sep 2021 18:22:11 +0000
+Message-ID: <138827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138826/commits/58371e54a99046564bb019847662770179fdaa0f
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138827
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+
+cargo-supply-chain is a cargo subcommand to gather author, contributor and publisher data on crates in your dependency graph
+
+https://github.com/rust-secure-code/cargo-supply-chain
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../node-packages/node-packages.nix           | 5747 +++++++++--------
- .../vscode-lldb/build-deps/package.json       |    2 +-
- .../vscode-extensions/vscode-lldb/update.sh   |    3 -
- 3 files changed, 3176 insertions(+), 2576 deletions(-)
-
-[nixlore: this patch is 573387 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json b/pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json
-diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/update.sh b/pkgs/misc/vscode-extensions/vscode-lldb/update.sh
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/58371e54a99046564bb019847662770179fdaa0f.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/138827
+base-commit: 4a5b37d68a880bc35e8e853c449ca7100d81f84b
