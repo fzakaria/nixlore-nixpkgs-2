@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discrepency Between Node Application Package Level
-Date: Sun, 19 Sep 2021 01:24:15 +0000
-Message-ID: <117146.c922398233@nixpkgs.nixlore.dev>
-In-Reply-To: <117146@nixpkgs.nixlore.dev>
-References: <117146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/setup.sh: make sure $sourceRoot has +x before cd-ing
+Date: Tue, 21 Sep 2021 19:24:49 +0000
+Message-ID: <117357.c924314695@nixpkgs.nixlore.dev>
+In-Reply-To: <117357@nixpkgs.nixlore.dev>
+References: <117357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117146#issuecomment-922398233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117357#issuecomment-924314695
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
