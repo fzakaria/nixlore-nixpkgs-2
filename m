@@ -1,22 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluxcd: add updateScript
-Date: Tue, 21 Sep 2021 04:17:29 +0000
-Message-ID: <138776.rc712682906@nixpkgs.nixlore.dev>
-In-Reply-To: <138776.rc712681361@nixpkgs.nixlore.dev>
-References: <138776@nixpkgs.nixlore.dev> <138776.rc712681361@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_470.63.01_=E2=86=92_470.74?=
+Date: Tue, 21 Sep 2021 04:23:15 +0000
+Message-ID: <138773.c923611671@nixpkgs.nixlore.dev>
+In-Reply-To: <138773@nixpkgs.nixlore.dev>
+References: <138773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138776#discussion_r712682906
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138773#issuecomment-923611671
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-> @@ -50,6 +51,8 @@ buildGoModule rec {
->      done
->    '';
->  
-> +  passthru.updateScript = ./update.sh;
+I don't think so, I am waiting for GPU prices to come back down to MSRP to switch to AMD.
 
-Ah right, I would guess not.
+Well maybe on the mean time I could be a temp maintainer; will consider it and create a PR to add myself as a maintainer if so.
