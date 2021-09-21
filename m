@@ -1,15 +1,15 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ghcjs: init at 8.10.7
-Date: Tue, 21 Sep 2021 06:22:43 +0000
-Message-ID: <137066.c923676876@nixpkgs.nixlore.dev>
-In-Reply-To: <137066@nixpkgs.nixlore.dev>
-References: <137066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.tezos-lmdb: remove at 7.4
+Date: Tue, 21 Sep 2021 08:51:48 +0000
+Message-ID: <137217.c923772812@nixpkgs.nixlore.dev>
+In-Reply-To: <137217@nixpkgs.nixlore.dev>
+References: <137217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137066#issuecomment-923676876
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137217#issuecomment-923772812
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is in line with the 4G llvm-aarch64 build we had? I hope that the ghcjs-in-ghc will be smaller, as it will eventually drop some packages from the rather large dependency closure of ghcjs.
+I have opened a large PR #134424 to update all of the Tezos packages to the latest release including fixing `tezos-lmdb`. I think we can close this PR and just concentrate our efforts there instead.
