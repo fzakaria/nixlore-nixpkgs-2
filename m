@@ -1,25 +1,52 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aws-workspaces: fix patchelf for liblttng-ust
-Date: Tue, 21 Sep 2021 09:31:15 +0000
-Message-ID: <138734.rc712865772@nixpkgs.nixlore.dev>
-In-Reply-To: <138734.rc712573476@nixpkgs.nixlore.dev>
-References: <138734@nixpkgs.nixlore.dev> <138734.rc712573476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixUnstable: 2.4pre20210908_3c56f62 -> 2.4pre20210922_bcd73eb
+Date: Tue, 21 Sep 2021 09:31:54 +0000
+Message-ID: <138623.c923804059@nixpkgs.nixlore.dev>
+In-Reply-To: <138623@nixpkgs.nixlore.dev>
+References: <138623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138734#discussion_r712865772
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138623#issuecomment-923804059
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
-> @@ -45,6 +45,10 @@ stdenv.mkDerivation rec {
->      ${dpkg}/bin/dpkg -x $src $out
->    '';
->  
-> +  preFixup = ''
-> +    patchelf --replace-needed liblttng-ust.so.0 liblttng-ust.so $out/bin/libcoreclrtraceptprovider.so
+Failed update system if using custom buildMachines.
+My configuration:
+```
+  nix = {
+    distributedBuilds = true;
+    buildMachines = [
+      {
+        hostName = "aarch64.nixos.community";
+        maxJobs = 64;
+        sshKey = "/root/.ssh/id_ed2551_aarch64";
+        sshUser = "izorkin";
+        system = "aarch64-linux";
+        supportedFeatures = [ "big-parallel" ];
+      }
+    ];
+  };
+```
+Checking with this nix versions: 2.4pre20210917_37cc50f and 2.4pre20210908_3c56f62
 
-[No](https://github.com/NixOS/nixpkgs/pull/136544#issuecomment-916709726).
+Build log:
+```
+...
+Failed to find a machine for remote build!
+derivation: xmycamdgf2rx7gdhffg022z7pqfv8zkz-curl-7.79.0.drv
+required (system, features): (x86_64-linux, )
+1 available machines:
+(systems, maxjobs, supportedFeatures, mandatoryFeatures)
+(aarch64-linux, 64, big-parallel, )
+...
+Failed to find a machine for remote build!
+derivation: dlfvvg65bg8zchn4l2015jylh2fvlbgp-git-2.33.0.drv
+required (system, features): (x86_64-linux, )
+1 available machines:
+(systems, maxjobs, supportedFeatures, mandatoryFeatures)
+(aarch64-linux, 64, big-parallel, )
+...
 
-If programs don't care about the version of liblttng-ust at all, they should use the unversioned library.  If they do care, but are compatible with the new version regardless, they should be updated to look for that version.  If an update isn't forthcoming, it should be the packages that need the hacks that have the hacks applied to them — if we were to put a version hack in the lttng-ust package, that would risk breaking entirely correct applications that know they're not compatible with the old version and specifically ask for the new one.
+```
