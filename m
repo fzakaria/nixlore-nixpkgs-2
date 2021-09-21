@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s2n-tls: 1.0.16 -> 1.0.17
-Date: Tue, 21 Sep 2021 04:32:40 +0000
-Message-ID: <135901.merged.1632198760@nixpkgs.nixlore.dev>
-In-Reply-To: <135901@nixpkgs.nixlore.dev>
-References: <135901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Fetcher testing
+Date: Tue, 21 Sep 2021 07:55:16 +0000
+Message-ID: <136022.c923731417@nixpkgs.nixlore.dev>
+In-Reply-To: <136022@nixpkgs.nixlore.dev>
+References: <136022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135901
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136022#issuecomment-923731417
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 172b805f53d02bbc6bd29faa0a223ef4e22eaecf.
+@Artturin you generally wouldn't, if you mean literally all.
+
+@GrahamcOfBorg build packageTests.fetchgit
