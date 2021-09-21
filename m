@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubesec: 2.11.2 -> 2.11.3
-Date: Tue, 21 Sep 2021 08:22:16 +0000
-Message-ID: <138710.closed.1632212536@nixpkgs.nixlore.dev>
-In-Reply-To: <138710@nixpkgs.nixlore.dev>
-References: <138710@nixpkgs.nixlore.dev>
+Subject: Re: bisq-desktop: BUG: Could not connect to running Tor: Error reply: Invalid key type
+Date: Tue, 21 Sep 2021 08:31:13 +0000
+Message-ID: <138786.c923758235@nixpkgs.nixlore.dev>
+In-Reply-To: <138786@nixpkgs.nixlore.dev>
+References: <138786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138710
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138786#issuecomment-923758235
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What is the Nix expression you're using to install bisq?
