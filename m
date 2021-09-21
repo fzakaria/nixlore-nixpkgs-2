@@ -1,36 +1,67 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: document branch-off procedure for maintainers
-Date: Tue, 21 Sep 2021 19:17:20 +0000
-Message-ID: <138831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell: document branch-off procedure for maintainers
+Date: Tue, 21 Sep 2021 19:17:21 +0000
+Message-ID: <138831.patch.c5711820ad10@nixpkgs.nixlore.dev>
+In-Reply-To: <138831@nixpkgs.nixlore.dev>
+References: <138831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138831/commits/c5711820ad102e329a2f7f88f97280cfe7c8e68e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add documentation for the new frozen package workflow in relation to branch-off. This is added to haskell-updates since release-21.05 lacks HACKING.md. The actual changes will be forward ported to unstable after they are finalized and merged into release-21.05.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Initial documentation of the branch-off procedure with the changes
+in #138407 which are yet to be forward-ported.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138831
-base-commit: 27b4d7a8956e5044624a1f53b4c1ea0efc42b646
+ pkgs/development/haskell-modules/HACKING.md | 36 +++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
+index 51b0abb15524..f2acc5d07cee 100644
+--- a/pkgs/development/haskell-modules/HACKING.md
++++ b/pkgs/development/haskell-modules/HACKING.md
+@@ -274,6 +274,42 @@ version in NixOS for every individual package.  To do this you run
+ script for how to provide credentials. Once you have configured credentials,
+ running this takes only a few seconds.
+ 
++## Things to do after branch-off
++
++Twice a year a stable release branch is branched off from `master` to form
++a stable NixOS release. These releases don't benefit from our regular
++`haskell-updates` workflow since they *forbid breaking changes* which
++becomes unfeasible to manage at the scale of our package set. Instead
++we mostly rely on stable users spotting needed changes and proposing
++them as a PR.
++
++General information on the release process can be found in the
++[NixOS Releaes Wiki](https://nixos.github.io/release-wiki/Release-Process-Walkthrough.html).
++
++The main objective for `haskellPackages` in the context of stable release
++should be supporting packaged “end-user” software (pandoc, niv, ...), so
++Haskell maintainers should look out for changes to these packages and
++consider backporting them (especially bug fix and security-related releases).
++For a stable `haskellPackages` experience for development etc., a pinned
++revision of nixpkgs `master` is recommended.
++
++The following is a list of things to do and/or consider at branch-off:
++
++* On `master` and the release branch, update the `NEXT_NIXOS_RELEASE`
++  variable in `maintainers/scripts/haskell/regenerate-hackage-packages.sh`:
++  This value should always be the same as what the `.version` file at the
++  repository root of the `master` branch contains.
++
++* On the release branch, run `maintainers/scripts/haskell/freeze-packages.sh`
++  and delete `pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml`
++  which is no longer needed.
++
++* Make sure `maintainers/scripts/haskell/regenerate-hackage-packages.sh` works correctly.
++
++* Make sure the references to the stable release in the documentation are accurate.
++
++* Document any steps forgotten here!
++
+ ## Additional Info
+ 
+ Here are some additional tips that didn't fit in above.
