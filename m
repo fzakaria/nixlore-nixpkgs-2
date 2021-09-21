@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [DRAFT] onlyoffice-documentserver-bin: init at 7.0.1
-Date: Tue, 21 Sep 2021 18:26:50 +0000
-Message-ID: <138818.r760113037@nixpkgs.nixlore.dev>
-In-Reply-To: <138818@nixpkgs.nixlore.dev>
-References: <138818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-09-18 -> 2021-09-21
+Date: Tue, 21 Sep 2021 18:28:17 +0000
+Message-ID: <138824.merged.1632248897@nixpkgs.nixlore.dev>
+In-Reply-To: <138824@nixpkgs.nixlore.dev>
+References: <138824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138818#pullrequestreview-760113037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138824
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as e16e1511cf421fa7214ac00ccaf435e5edb0cfc5.
