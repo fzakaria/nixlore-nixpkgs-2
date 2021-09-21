@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin.adv_cmds: darwin.adv_cmds
-Date: Thu, 26 Aug 2021 16:31:36 +0000
-Message-ID: <103172.c906563904@nixpkgs.nixlore.dev>
-In-Reply-To: <103172@nixpkgs.nixlore.dev>
-References: <103172@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.dbus does not compile with x11Support = true
+Date: Tue, 21 Sep 2021 19:25:13 +0000
+Message-ID: <103279.c924315000@nixpkgs.nixlore.dev>
+In-Reply-To: <103279@nixpkgs.nixlore.dev>
+References: <103279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103172#issuecomment-906563904
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103279#issuecomment-924315000
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be related to https://github.com/Homebrew/legacy-homebrew/issues/14847
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
