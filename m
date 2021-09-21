@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechatScripts.edit: init at 1.0.2
-Date: Tue, 21 Sep 2021 18:29:16 +0000
-Message-ID: <135786.merged.1632248956@nixpkgs.nixlore.dev>
-In-Reply-To: <135786@nixpkgs.nixlore.dev>
-References: <135786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rover: init at 0.1.10
+Date: Tue, 21 Sep 2021 18:36:44 +0000
+Message-ID: <135778.rc713319705@nixpkgs.nixlore.dev>
+In-Reply-To: <135778.patch.d27aa5d17543@nixpkgs.nixlore.dev>
+References: <135778@nixpkgs.nixlore.dev> <135778.patch.d27aa5d17543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135778#discussion_r713319705
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13bb5bc9473fc313f4ecb6d1bf3a1e841c45a90e.
+> diff --git a/pkgs/development/web/rover/default.nix b/pkgs/development/web/rover/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    owner = "apollographql";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0vmm35b9d7xw160pn797z78vj8jaav0qb6dw7n4ld8ssj076dsrh";
+> +  };
+> +
+> +  nativeBuildInputs = [ perl pkg-config ];
+> +  buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
+
+```suggestion
+  buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
+```
