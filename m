@@ -1,36 +1,69 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/discourse: add discourse.admin.skipCreate option
-Date: Tue, 21 Sep 2021 23:44:23 +0000
-Message-ID: <138852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/discourse: add discourse.admin.skipCreate option
+Date: Tue, 21 Sep 2021 23:44:24 +0000
+Message-ID: <138852.patch.6a9003f31682@nixpkgs.nixlore.dev>
+In-Reply-To: <138852@nixpkgs.nixlore.dev>
+References: <138852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138852/commits/6a9003f31682e57a2a630f5cfdefa2969a64b1b1
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'd like to not be required to have a admin account and its corresponding password in my NixOS configuration.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138852
-base-commit: b8c97a0d972c4f8a2fe38b134dcdf9d969b87c5b
+ nixos/modules/services/web-apps/discourse.nix | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
+index 050e4ee3d329..93298af2e3ea 100644
+--- a/nixos/modules/services/web-apps/discourse.nix
++++ b/nixos/modules/services/web-apps/discourse.nix
+@@ -172,6 +172,15 @@ in
+       };
+ 
+       admin = {
++        skipCreate = lib.mkOption {
++          type = lib.types.bool;
++          default = false;
++          description = ''
++            Do not create the admin account, instead rely on other
++            existing admin accounts.
++          '';
++        };
++
+         email = lib.mkOption {
+           type = lib.types.str;
+           example = "admin@example.com";
+@@ -721,6 +730,16 @@ in
+             lib.optionalString (file != null) ''
+               replace-secret '${file}' '${file}' /run/discourse/config/discourse.conf
+             '';
++
++          mkAdmin = ''
++            export ADMIN_EMAIL="${cfg.admin.email}"
++            export ADMIN_NAME="${cfg.admin.fullName}"
++            export ADMIN_USERNAME="${cfg.admin.username}"
++            ADMIN_PASSWORD="$(<${cfg.admin.passwordFile})"
++            export ADMIN_PASSWORD
++            discourse-rake admin:create_noninteractively
++          '';
++
+         in ''
+           set -o errexit -o pipefail -o nounset -o errtrace
+           shopt -s inherit_errexit
+@@ -750,12 +769,7 @@ in
+           discourse-rake db:migrate >>/var/log/discourse/db_migration.log
+           chmod -R u+w /run/discourse/tmp/
+ 
+-          export ADMIN_EMAIL="${cfg.admin.email}"
+-          export ADMIN_NAME="${cfg.admin.fullName}"
+-          export ADMIN_USERNAME="${cfg.admin.username}"
+-          ADMIN_PASSWORD="$(<${cfg.admin.passwordFile})"
+-          export ADMIN_PASSWORD
+-          discourse-rake admin:create_noninteractively
++          ${lib.optionalString (!cfg.admin.skipCreate) mkAdmin}
+ 
+           discourse-rake themes:update
+           discourse-rake uploads:regenerate_missing_optimized
