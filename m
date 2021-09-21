@@ -1,15 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocrmypdf: move to python3Packages
-Date: Tue, 21 Sep 2021 23:44:30 +0000
-Message-ID: <138463.merged.1632267870@nixpkgs.nixlore.dev>
-In-Reply-To: <138463@nixpkgs.nixlore.dev>
-References: <138463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] proj: 7.2.1 -> 8.1.1
+Date: Tue, 21 Sep 2021 23:53:35 +0000
+Message-ID: <138479.rc713495296@nixpkgs.nixlore.dev>
+In-Reply-To: <138479.rc711997712@nixpkgs.nixlore.dev>
+References: <138479@nixpkgs.nixlore.dev> <138479.rc711997712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479#discussion_r713495296
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8c97a0d972c4f8a2fe38b134dcdf9d969b87c5b.
+> diff --git a/pkgs/development/libraries/proj/7.nix b/pkgs/development/libraries/proj/7.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  checkInputs = [ gtest ];
+> +
+> +  cmakeFlags = [
+> +    "-DUSE_EXTERNAL_GTEST=ON"
+> +  ];
+> +
+> +  doCheck = stdenv.is64bit;
+
+I don't know the reason.
