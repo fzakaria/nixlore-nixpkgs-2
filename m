@@ -1,15 +1,19 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.usernamehw.errorlens: 3.2.4 -> 3.4.0
-Date: Tue, 21 Sep 2021 01:41:20 +0000
-Message-ID: <138767.merged.1632188480@nixpkgs.nixlore.dev>
-In-Reply-To: <138767@nixpkgs.nixlore.dev>
-References: <138767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.17.1 -> 0.17.2
+Date: Tue, 21 Sep 2021 01:45:33 +0000
+Message-ID: <138717.c923510037@nixpkgs.nixlore.dev>
+In-Reply-To: <138717@nixpkgs.nixlore.dev>
+References: <138717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138717#issuecomment-923510037
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b979299808f23dea0ce8727109e4a02d7142fb20.
+Result of `nixpkgs-review pr 138717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fluxcd
