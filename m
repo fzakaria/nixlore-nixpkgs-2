@@ -1,31 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imap-tools: 0.47.0 -> 0.48.1
-Date: Tue, 21 Sep 2021 17:38:55 +0000
-Message-ID: <138820.c924210689@nixpkgs.nixlore.dev>
-In-Reply-To: <138820@nixpkgs.nixlore.dev>
-References: <138820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] nixos/mastodon: Fix sidekiq's DB pool size, make concurrency configurable
+Date: Tue, 21 Sep 2021 17:41:33 +0000
+Message-ID: <138814.merged.1632246093@nixpkgs.nixlore.dev>
+In-Reply-To: <138814@nixpkgs.nixlore.dev>
+References: <138814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138820#issuecomment-924210689
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138814
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138820` at 8fdbd06c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- paperless-ng
-- python38Packages.imap-tools
-- python39Packages.imap-tools
-
---------
-
-Result of `nixpkgs-review pr 138820` at 8fdbd06c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- paperless-ng
-- python38Packages.imap-tools
-- python39Packages.imap-tools
+Merged into release-21.05 as 04c2339cc1179cf8e0d70227f2272b1fcd94d09d.
