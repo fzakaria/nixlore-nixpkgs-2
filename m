@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gimp:_2.10.24_=E2=86=92_2.10.28?=
-Date: Tue, 21 Sep 2021 11:22:34 +0000
-Message-ID: <138410.c923886301@nixpkgs.nixlore.dev>
-In-Reply-To: <138410@nixpkgs.nixlore.dev>
-References: <138410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-image-renderer: 3.0.0 -> 3.2.0
+Date: Tue, 21 Sep 2021 12:02:49 +0000
+Message-ID: <138471.merged.1632225769@nixpkgs.nixlore.dev>
+In-Reply-To: <138471@nixpkgs.nixlore.dev>
+References: <138471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138410#issuecomment-923886301
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138471
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/NixOS/nixpkgs/pull/138797
+Merged into master as c15c531311b8744259fb945b25daff77fe5fa9b7.
