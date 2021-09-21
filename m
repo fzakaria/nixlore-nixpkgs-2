@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] vimPlugins.vim-fubitive: init at 2020-09-10
-Date: Tue, 21 Sep 2021 22:05:29 +0000
-Message-ID: <138848.patch.277d3f6545cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] vimPlugins.vim-textobj-entire: init at 2018-01-19
+Date: Tue, 21 Sep 2021 22:05:30 +0000
+Message-ID: <138848.patch.5740fd7f8982@nixpkgs.nixlore.dev>
 In-Reply-To: <138848@nixpkgs.nixlore.dev>
 References: <138848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138848/commits/277d3f6545cc887519dc70c58452ffa7ff545c62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138848/commits/5740fd7f8982141636235fc0dc94828048c1a46f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/overrides.nix    |  5 +++++
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ 3 files changed, 18 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index f861d3f11307..d9cd832b90ea 100644
+index d9cd832b90ea..f698bdd660bf 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -7468,6 +7468,18 @@ final: prev:
-     meta.homepage = "https://github.com/thinca/vim-ft-diff_fold/";
+@@ -9824,6 +9824,18 @@ final: prev:
+     meta.homepage = "https://github.com/glts/vim-textobj-comment/";
    };
  
-+  vim-fubitive = buildVimPluginFrom2Nix {
-+    pname = "vim-fubitive";
-+    version = "2020-09-10";
++  vim-textobj-entire = buildVimPluginFrom2Nix {
++    pname = "vim-textobj-entire";
++    version = "2018-01-19";
 +    src = fetchFromGitHub {
-+      owner = "tommcdo";
-+      repo = "vim-fubitive";
-+      rev = "5717417ee75c39ea2f8f446a9491cdf99d5965e9";
-+      sha256 = "0lkp5i8s1214b9b1q9mg3aq32cvqzfd8q0i90bx9nf6n42cg2kjn";
++      owner = "kana";
++      repo = "vim-textobj-entire";
++      rev = "64a856c9dff3425ed8a863b9ec0a21dbaee6fb3a";
++      sha256 = "0kv0s85wbcxn9hrvml4hdzbpf49b1wwr3nk6gsz3p5rvfs6fbvmm";
 +    };
-+    meta.homepage = "https://github.com/tommcdo/vim-fubitive/";
++    meta.homepage = "https://github.com/kana/vim-textobj-entire/";
 +  };
 +
-   vim-fugitive = buildVimPluginFrom2Nix {
-     pname = "vim-fugitive";
-     version = "2021-09-19";
+   vim-textobj-function = buildVimPluginFrom2Nix {
+     pname = "vim-textobj-function";
+     version = "2014-05-03";
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 02f093cf8af1..5cca9d3a02a5 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -836,6 +836,11 @@ self: super: {
+     dependencies = with self; [ vim-repeat ];
+   });
+ 
++  vim-textobj-entire = super.vim-textobj-entire.overrideAttrs (old: {
++    dependencies = with self; [ vim-textobj-user ];
++    meta.maintainers = with lib.maintainers; [ farlion ];
++  });
++
+   vim-unimpaired = super.vim-unimpaired.overrideAttrs (old: {
+     dependencies = with self; [ vim-repeat ];
+   });
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 89a0f5fd2f68..eaee94f1d23f 100644
+index eaee94f1d23f..3f3008f3daea 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -745,6 +745,7 @@ tomasiser/vim-code-dark
- tomasr/molokai
- tomlion/vim-solidity
- tommcdo/vim-exchange
-+tommcdo/vim-fubitive
- tommcdo/vim-lion
- tommcdo/vim-ninja-feet
- tomtom/tcomment_vim
+@@ -324,6 +324,7 @@ kana/vim-niceblock
+ kana/vim-operator-replace
+ kana/vim-operator-user
+ kana/vim-tabpagecd
++kana/vim-textobj-entire
+ kana/vim-textobj-function
+ kana/vim-textobj-user
+ karb94/neoscroll.nvim
