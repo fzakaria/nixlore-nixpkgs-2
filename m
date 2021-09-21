@@ -1,30 +1,26 @@
-From: "Bryan Richter" <bryan.richter@relexsolutions.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-generic-builder: Use default cabal verbosity
-Date: Tue, 21 Sep 2021 19:04:07 +0000
-Message-ID: <138829.patch.8a2d8de31281@nixpkgs.nixlore.dev>
-In-Reply-To: <138829@nixpkgs.nixlore.dev>
-References: <138829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cve-bin-tool: unstable-2021-04-15 -> 2.2.1
+Date: Tue, 21 Sep 2021 19:05:42 +0000
+Message-ID: <138750.rc713339877@nixpkgs.nixlore.dev>
+In-Reply-To: <138750.rc712677807@nixpkgs.nixlore.dev>
+References: <138750@nixpkgs.nixlore.dev> <138750.rc712677807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138829/commits/8a2d8de312814b0caff2e866bfad1e4ecb5c274d
-X-GitHub-Login: chreekat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138750#discussion_r713339877
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4168,6 +4168,8 @@ with pkgs;
+>  
+>    cwebbin = callPackage ../development/tools/misc/cwebbin { };
+>  
+> +  cve-bin-tool = callPackage ../tools/security/cve-bin-tool { };
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index e76f5012f957..41aea7eba945 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -190,7 +190,6 @@ let
-   buildFlagsString = optionalString (buildFlags != []) (" " + concatStringsSep " " buildFlags);
- 
-   defaultConfigureFlags = [
--    "--verbose"
-     "--prefix=$out"
-     "--libdir=\\$prefix/lib/\\$compiler"
-     "--libsubdir=\\$abi/\\$libname"
+No need to use `with`.
+
+```suggestion
+  cve-bin-tool = python3Packages.callPackage ../tools/security/cve-bin-tool { };
+```
