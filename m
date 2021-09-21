@@ -1,35 +1,52 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_5_14: add hardened kernel
-Date: Tue, 21 Sep 2021 08:44:00 +0000
-Message-ID: <138788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_5_14: add hardened kernel
+Date: Tue, 21 Sep 2021 08:44:01 +0000
+Message-ID: <138788.patch.29c07c62d72a@nixpkgs.nixlore.dev>
+In-Reply-To: <138788@nixpkgs.nixlore.dev>
+References: <138788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138788/commits/29c07c62d72a6d90b3ed2219de7c0338439198f4
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Needed to use latest stable hardened kernel with support zfs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138788
-base-commit: d6b683c0527a7f777b5f2b4db2555891cd5a85f5
+ pkgs/top-level/all-packages.nix  | 2 ++
+ pkgs/top-level/linux-kernels.nix | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dffd925fd794..b35a6d340530 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21471,6 +21471,8 @@ with pkgs;
+   linux_5_10_hardened = linuxKernel.kernels.linux_5_10_hardened;
+   linuxPackages_5_13_hardened = linuxKernel.packages.linux_5_13_hardened;
+   linux_5_13_hardened = linuxKernel.kernels.linux_5_13_hardened;
++  linuxPackages_5_14_hardened = linuxKernel.packages.linux_5_14_hardened;
++  linux_5_14_hardened = linuxKernel.kernels.linux_5_14_hardened;
+ 
+   # Hardkernel (Odroid) kernels.
+   linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index eb75ec193c93..82ad3ed0ff0b 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -221,6 +221,7 @@ in {
+     linux_5_4_hardened = hardenedKernelFor kernels.linux_5_4 { };
+     linux_5_10_hardened = hardenedKernelFor kernels.linux_5_10 { };
+     linux_5_13_hardened = hardenedKernelFor kernels.linux_5_13 { };
++    linux_5_14_hardened = hardenedKernelFor kernels.linux_5_14 { };
+ 
+   }));
+   /*  Linux kernel modules are inherently tied to a specific kernel.  So
+@@ -489,6 +490,7 @@ in {
+     linux_5_4_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_4 { });
+     linux_5_10_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_10 { });
+     linux_5_13_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_13 { });
++    linux_5_14_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_14 { });
+ 
+     linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
+     linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
