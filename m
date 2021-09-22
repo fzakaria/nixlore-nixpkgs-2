@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.05]_discord:_0.0.15_=E2=86=92_?= =?utf-8?q?0.0.16?=
-Date: Wed, 22 Sep 2021 19:35:33 +0000
-Message-ID: <138997@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_discord:_0.0.15_=E2=86=92_0.0.16?=
+Date: Wed, 22 Sep 2021 19:35:34 +0000
+Message-ID: <138987.c925263332@nixpkgs.nixlore.dev>
+In-Reply-To: <138987@nixpkgs.nixlore.dev>
+References: <138987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138987#issuecomment-925263332
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #138987.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/138997
-base-commit: e42f91e090e292e1d1ae9803c072376b4e28aae0
+Successfully created backport PR #138997 for `release-21.05`.
