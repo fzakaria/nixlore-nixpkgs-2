@@ -1,27 +1,15 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-native: init at 1.5.31
-Date: Wed, 22 Sep 2021 15:30:10 +0000
-Message-ID: <138343.rc714063666@nixpkgs.nixlore.dev>
-In-Reply-To: <138343.rc713751596@nixpkgs.nixlore.dev>
-References: <138343@nixpkgs.nixlore.dev> <138343.rc713751596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/servers: switch to fetchFromGitHub
+Date: Wed, 22 Sep 2021 15:43:57 +0000
+Message-ID: <138526.c925052267@nixpkgs.nixlore.dev>
+In-Reply-To: <138526@nixpkgs.nixlore.dev>
+References: <138526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138343#discussion_r714063666
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138526#issuecomment-925052267
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
-> @@ -1,43 +1,100 @@
-> [...]
-> -  installPhase = ''
-> -    mkdir -p $out
-> -    rm "bin/"*.bat
-> -    mv * $out
-> +    src = let
-> +      platform = if stdenv.isLinux then
-> +        "linux"
-> +      else if stdenv.isDarwin then
-
-If you wanna give it a shot, I can help test it
+should this be a separate PR? or is it fine like this?
