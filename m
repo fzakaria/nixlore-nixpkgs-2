@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.Theano: don't reference nvidia_x11
-Date: Wed, 22 Sep 2021 12:32:45 +0000
-Message-ID: <138875.rc713892863@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 12:32:55 +0000
+Message-ID: <138875.rc713892966@nixpkgs.nixlore.dev>
 In-Reply-To: <138875.patch.11bf0ac25ba3@nixpkgs.nixlore.dev>
 References: <138875@nixpkgs.nixlore.dev> <138875.patch.11bf0ac25ba3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138875#discussion_r713892863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138875#discussion_r713892966
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,9 @@ Content-Transfer-Encoding: 8bit
 >  
 >    libraryPath = lib.makeLibraryPath (
 >      []
+> -    ++ lib.optionals cudaSupport [ cudatoolkit.lib cudatoolkit.out nvidia_x11 ]
+> +    ++ lib.optionals cudaSupport [ cudatoolkit.lib cudatoolkit.out ]
 
 ```suggestion
-  libraryPath = lib.makeLibraryPath (
+    lib.optionals cudaSupport [ cudatoolkit.lib cudatoolkit.out ]
 ```
