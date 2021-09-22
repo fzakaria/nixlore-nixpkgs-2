@@ -1,41 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 2.5.2 -> 2.5.3
-Date: Wed, 22 Sep 2021 21:19:32 +0000
-Message-ID: <139015.patch.ba482884f4e3@nixpkgs.nixlore.dev>
-In-Reply-To: <139015@nixpkgs.nixlore.dev>
-References: <139015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Updated discord-ptb and discord-canary
+Date: Wed, 22 Sep 2021 21:19:57 +0000
+Message-ID: <139009.c925339185@nixpkgs.nixlore.dev>
+In-Reply-To: <139009@nixpkgs.nixlore.dev>
+References: <139009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139015/commits/ba482884f4e3d9c9419d67513c70df2d333eead8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139009#issuecomment-925339185
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/traefik/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-index 641554e1d6cb..fab7806bac53 100644
---- a/pkgs/servers/traefik/default.nix
-+++ b/pkgs/servers/traefik/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "traefik";
--  version = "2.5.2";
-+  version = "2.5.3";
- 
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
--    sha256 = "1q93l7jb0vs1d324453gk307hlhav2g0xjqkcz3f43rxhb0jbwpk";
-+    sha256 = "sha256-Bq7wuc127aC/GO5wsgNkwvZsRbxFnZk2fzTWTygl6Sw=";
-     stripRoot = false;
-   };
- 
--  vendorSha256 = "054l0b6xlbl9sh2bisnydm9dha30jrafybb06ggzbjffsqcgj7qw";
-+  vendorSha256 = "sha256-NyIPT2NmJFB1wjNNteAEpTPYSYQZtEWJBOvG0YtxUGc=";
- 
-   doCheck = false;
- 
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-139009-to-release-21.05 origin/release-21.05
+cd .worktree/backport-139009-to-release-21.05
+git checkout -b backport-139009-to-release-21.05
+ancref=$(git merge-base 81a4a694d141094540b08664f8229279658c3a95 70ba7942665635af97fb161c910d9b24cad8174e)
+git cherry-pick -x $ancref..70ba7942665635af97fb161c910d9b24cad8174e
+```
