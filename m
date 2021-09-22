@@ -1,17 +1,27 @@
-From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 92 on Sway - Menus are invisible and freeze the whole UI
-Date: Wed, 22 Sep 2021 07:54:28 +0000
-Message-ID: <137649.c924677608@nixpkgs.nixlore.dev>
-In-Reply-To: <137649@nixpkgs.nixlore.dev>
-References: <137649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
+Date: Wed, 22 Sep 2021 12:18:36 +0000
+Message-ID: <137601.rc713881469@nixpkgs.nixlore.dev>
+In-Reply-To: <137601.rc713389859@nixpkgs.nixlore.dev>
+References: <137601@nixpkgs.nixlore.dev> <137601.rc713389859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137649#issuecomment-924677608
-X-GitHub-Login: jmc-figueira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r713881469
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been running Firefox out of a local nixpkgs build but I haven't tried messing around with the system config yet since then, I'll try your suggestion.
+> diff --git a/doc/builders/packages/etc-files.section.md b/doc/builders/packages/etc-files.section.md
+> @@ -0,0 +1,17 @@
+> [...]
+> +❯ nix-shell -p iana-etc
+> +
+> +[nix-shell:~]$ env | grep NIX_ETC
+> +NIX_ETC_SERVICES=/nix/store/aj866hr8fad8flnggwdhrldm0g799ccz-iana-etc-20210225/etc/services
+> +NIX_ETC_PROTOCOLS=/nix/store/aj866hr8fad8flnggwdhrldm0g799ccz-iana-etc-20210225/etc/protocols
+> +```
+> +
+> +Nixpkg's version of [glibc](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.glibc.x86_64-linux) has been patched to check for the existence of these environment variables. If the environment variable are *not set*, then it will attempt to find the files at the default location within _/etc_.
 
-One thing of note is that some sites' dropdown boxes are still broken, even with the patches, while everything else has been working fine.
+yeah, I would do that.
