@@ -1,103 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.faraday-plugins: init at 1.5.3
-Date: Wed, 22 Sep 2021 13:21:27 +0000
-Message-ID: <138944.patch.59ff8e13b574@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.python-status: init at 1.0.1
+Date: Wed, 22 Sep 2021 13:21:28 +0000
+Message-ID: <138944.patch.7c04423e742f@nixpkgs.nixlore.dev>
 In-Reply-To: <138944@nixpkgs.nixlore.dev>
 References: <138944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138944/commits/59ff8e13b5741459ab8006eae567848d2a490047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138944/commits/7c04423e742f1ebdef67caecfcee1f666c90f7af
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../faraday-plugins/default.nix               | 64 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/faraday-plugins/default.nix
+ .../python-modules/python-status/default.nix  | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-status/default.nix
 
-diff --git a/pkgs/development/python-modules/faraday-plugins/default.nix b/pkgs/development/python-modules/faraday-plugins/default.nix
+diff --git a/pkgs/development/python-modules/python-status/default.nix b/pkgs/development/python-modules/python-status/default.nix
 new file mode 100644
-index 000000000000..3b6b42a7678e
+index 000000000000..2633d93c312f
 --- /dev/null
-+++ b/pkgs/development/python-modules/faraday-plugins/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/python-status/default.nix
+@@ -0,0 +1,26 @@
 +{ lib
-+, beautifulsoup4
 +, buildPythonPackage
-+, click
-+, colorama
-+, fetchFromGitHub
-+, html2text
-+, lxml
-+, pytestCheckHook
-+, python-dateutil
-+, pytz
-+, requests
-+, simplejson
-+, tabulate
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "faraday-plugins";
-+  version = "1.5.3";
++  pname = "python-status";
++  version = "1.0.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "infobyte";
-+    repo = "faraday_plugins";
-+    rev = "v${version}";
-+    sha256 = "0nyywpsyw7akwdah75s9mz5nz11y1hbynp08pvqifwdw49crih02";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0lryrvmi04g7d38ilm4wfw717m0ddhylrzb5cm59lrp3ai3q572f";
 +  };
 +
-+  propagatedBuildInputs = [
-+    beautifulsoup4
-+    click
-+    colorama
-+    html2text
-+    lxml
-+    python-dateutil
-+    pytz
-+    requests
-+    simplejson
-+    tabulate
-+  ];
++  # Project doesn't ship tests yet
++  doCheck = false;
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # faraday itself is currently not available
-+    "tests/test_report_collection.py"
-+  ];
-+
-+  disabledTests = [
-+    # Fail because of missing faraday
-+    "test_detect_report"
-+    "test_process_report_summary"
-+  ];
-+
-+  pythonImportsCheck = [ "faraday_plugins" ];
++  pythonImportsCheck = [ "status" ];
 +
 +  meta = with lib; {
-+    description = "Security tools report parsers for Faraday";
-+    homepage = "https://github.com/infobyte/faraday_plugins";
-+    license = with licenses; [ gpl3Only ];
++    description = "HTTP Status for Humans";
++    homepage = "https://github.com/avinassh/status/";
++    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c005de4611b..37d35ec139a8 100644
+index 37d35ec139a8..61cd9554abcf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2504,6 +2504,8 @@ in {
+@@ -7110,6 +7110,8 @@ in {
  
-   falcon = callPackage ../development/python-modules/falcon { };
+   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
  
-+  faraday-plugins = callPackage ../development/python-modules/faraday-plugins { };
++  python-status = callPackage ../development/python-modules/python-status { };
 +
-   fastapi = callPackage ../development/python-modules/fastapi { };
+   python-string-utils = callPackage ../development/python-modules/python-string-utils { };
  
-   fastcache = callPackage ../development/python-modules/fastcache { };
+   pytest-socket = callPackage ../development/python-modules/pytest-socket { };
