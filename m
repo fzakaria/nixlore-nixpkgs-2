@@ -1,17 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-machete: fix tests
-Date: Wed, 22 Sep 2021 16:16:37 +0000
-Message-ID: <138958.r761135588@nixpkgs.nixlore.dev>
-In-Reply-To: <138958@nixpkgs.nixlore.dev>
-References: <138958@nixpkgs.nixlore.dev>
+Subject: Re: Flatpaks with `DBusActivatable=true` fail to start through menu
+Date: Wed, 22 Sep 2021 16:19:41 +0000
+Message-ID: <138956.c925083433@nixpkgs.nixlore.dev>
+In-Reply-To: <138956@nixpkgs.nixlore.dev>
+References: <138956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138958#pullrequestreview-761135588
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138956#issuecomment-925083433
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Pre-requisite would be Flatpak linking D-Bus service files to a well-known location. Not sure if it currently does that.
 
-i would sort it like this, otherwise lgtm
+https://developer.gnome.org/documentation/guidelines/maintainer/integrating.html#d-bus-activation
