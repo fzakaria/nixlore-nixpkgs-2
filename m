@@ -1,36 +1,36 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oil: 0.9.0 -> 0.9.2
-Date: Wed, 22 Sep 2021 03:28:07 +0000
-Message-ID: <138878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oil: 0.9.0 -> 0.9.2
+Date: Wed, 22 Sep 2021 03:28:08 +0000
+Message-ID: <138878.patch.7dd6d9a8c168@nixpkgs.nixlore.dev>
+In-Reply-To: <138878@nixpkgs.nixlore.dev>
+References: <138878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138878/commits/7dd6d9a8c168edd95a692f490222a1521c63edba
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.oilshell.org/release/0.9.2/
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138878
-base-commit: 4f87457314fdcde15b0cb6cfb92300a19e536e09
+ pkgs/shells/oil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
+index 38ff6a76818a..48bd2fcd8382 100644
+--- a/pkgs/shells/oil/default.nix
++++ b/pkgs/shells/oil/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "oil";
+-  version = "0.9.0";
++  version = "0.9.2";
+ 
+   src = fetchurl {
+     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
+-    sha256 = "sha256-xk4io2ZXVupU6mCqmD94k1AaE8Kk0cf3PIx28X6gNjY=";
++    sha256 = "sha256-msPRus7J/qMfFFaayQfrjFFqhSvPuwpr6EaobOCBaUE=";
+   };
+ 
+   postPatch = ''
