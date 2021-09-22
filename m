@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.Theano: don't reference nvidia_x11
-Date: Wed, 22 Sep 2021 12:31:54 +0000
-Message-ID: <138875.rc713892185@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 12:31:58 +0000
+Message-ID: <138875.rc713892237@nixpkgs.nixlore.dev>
 In-Reply-To: <138875.patch.63391899a35d@nixpkgs.nixlore.dev>
 References: <138875@nixpkgs.nixlore.dev> <138875.patch.63391899a35d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138875#discussion_r713892185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138875#discussion_r713892237
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/Theano/default.nix b/pkgs/development/python-modules/Theano/default.nix
 > @@ -8,17 +8,16 @@
 > [...]
+>  , six
+>  , libgpuarray
+>  , cudaSupport ? false, cudatoolkit
+>  , cudnnSupport ? false, cudnn
+> -, nvidia_x11
 >  }:
 >  
 >  assert cudnnSupport -> cudaSupport;
->  
-> -assert cudaSupport -> nvidia_x11 != null
-> -                   && cudatoolkit != null
-> +assert cudaSupport -> cudatoolkit != null
->                     && cudnn != null;
 
 ```suggestion
 ```
