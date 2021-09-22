@@ -1,17 +1,24 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm_8, llvm_9, llvm_10: apply upstream fix for gcc-11
-Date: Wed, 22 Sep 2021 22:08:11 +0000
-Message-ID: <139022.c925365057@nixpkgs.nixlore.dev>
-In-Reply-To: <139022@nixpkgs.nixlore.dev>
-References: <139022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fpyutils: 2.0.0 -> 2.0.1
+Date: Wed, 22 Sep 2021 22:09:36 +0000
+Message-ID: <139016.c925365747@nixpkgs.nixlore.dev>
+In-Reply-To: <139016@nixpkgs.nixlore.dev>
+References: <139016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139022#issuecomment-925365057
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139016#issuecomment-925365747
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about `llvm_5`, `llvm_6`, `llvm_7`? Is this not required?
+Result of `nixpkgs-review pr 139016` at 24d13eb0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(For `llvm_12` and `llvm_13` I already checked these contain the patch).
+  6 packages built successfully:
+
+- python38Packages.fpyutils
+- python38Packages.md-toc
+- python38Packages.mypy-boto3-builder
+- python39Packages.fpyutils
+- python39Packages.md-toc
+- python39Packages.mypy-boto3-builder
