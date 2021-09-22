@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ec2-utils: Merge with / replace ec2-utils
-Date: Tue, 21 Sep 2021 15:40:12 +0000
-Message-ID: <110930.r759925119@nixpkgs.nixlore.dev>
-In-Reply-To: <110930@nixpkgs.nixlore.dev>
-References: <110930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] nixos/shells-pkgs: added environment.shellPkgs option
+Date: Wed, 22 Sep 2021 12:24:39 +0000
+Message-ID: <110762.c924880417@nixpkgs.nixlore.dev>
+In-Reply-To: <110762@nixpkgs.nixlore.dev>
+References: <110762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110930#pullrequestreview-759925119
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#issuecomment-924880417
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
