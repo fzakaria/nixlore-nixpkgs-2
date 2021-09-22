@@ -1,37 +1,37 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libstdc++.so.6 from GCC requires GLIBC_2.33 but gets linked with glibc-2.32
-Date: Wed, 22 Sep 2021 12:17:23 +0000
-Message-ID: <138821.c924875030@nixpkgs.nixlore.dev>
-In-Reply-To: <138821@nixpkgs.nixlore.dev>
-References: <138821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.slack-sdk: 3.11.1 -> 3.11.2
+Date: Wed, 22 Sep 2021 12:19:38 +0000
+Message-ID: <138938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138821#issuecomment-924875030
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138938
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unable to reproduce the problem directly in the shell:
+###### Motivation for this change
+Update to latest upstream release 3.11.2
 
-```
-~ on ☁️  (eu-west-1) took 1m47s
-❯ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/nix/store/0kiykyrnrpfhmjwxwx89kxr20hmf5304-gcc-10.3.0-lib/lib/
+Change log: https://github.com/slackapi/python-slack-sdk/releases/tag/v3.11.2
 
-~ on ☁️  (eu-west-1)
-❯ export _JAVA_OPTIONS="-Djava.library.path=`pwd`"
+###### Things done
 
-~ on ☁️  (eu-west-1)
-❯ jshell
-Picked up _JAVA_OPTIONS: -Djava.library.path=/home/pavel
-|  Welcome to JShell -- Version 11.0.12
-|  For an introduction type: /help intro
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-jshell> System.loadLibrary("rocksdbjni-linux64");
-
-jshell>
-```
-
-But a project under IDEA, doing exactly the same thing, fails. Possibly the issue is not related to IDEA itself but something is wrong with graalvm formula.
-
-I'll make a repro.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138938
+base-commit: bc7840e5e10c72086cb059dd83582a41145e4385
