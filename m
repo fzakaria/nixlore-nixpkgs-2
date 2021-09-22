@@ -1,18 +1,15 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oni2: init at 0.5.7
-Date: Wed, 22 Sep 2021 04:58:47 +0000
-Message-ID: <136101.c924584369@nixpkgs.nixlore.dev>
-In-Reply-To: <136101@nixpkgs.nixlore.dev>
-References: <136101@nixpkgs.nixlore.dev>
+Subject: Re: awscli2 build fails on nixpkgs-unstable on Darwin
+Date: Wed, 22 Sep 2021 08:53:47 +0000
+Message-ID: <136214.c924722403@nixpkgs.nixlore.dev>
+In-Reply-To: <136214@nixpkgs.nixlore.dev>
+References: <136214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136101#issuecomment-924584369
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136214#issuecomment-924722403
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build went just fine for me;
-NixOS 21.11.20210921.a403c08 (Porcupine)
-Wayland (Sway)
-tested execution of binary `Oni2`
+@vroad from `home-manager switch`, got `awscli2` among installed packages. I'll try using different installation method.
