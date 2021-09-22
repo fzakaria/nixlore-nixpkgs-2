@@ -1,44 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Fix several NixOS errors in Hydra evaluation
-Date: Wed, 22 Sep 2021 14:30:03 +0000
-Message-ID: <138918.c924987028@nixpkgs.nixlore.dev>
-In-Reply-To: <138918@nixpkgs.nixlore.dev>
-References: <138918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] skytemple: 1.3.0 -> 1.3.1
+Date: Wed, 22 Sep 2021 14:31:46 +0000
+Message-ID: <138951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138918#issuecomment-924987028
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138951
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After shaving off all unrelated or unavoidable warnings (testing if the warning works), what's left is:
-```
-# 1. ??
-error: attribute 'nixos.tests.installed-tests.recurseForDerivations' is a Boolean, which is not supported
-error: attribute 'nixos.tests.kernel-generic.testsForKernel' is a function, which is not supported
-error: attribute 'nixos.tests.kernel-generic.testsForLinuxPackages' is a function, which is not supported
+###### Motivation for this change
 
-# 2. ??
-error: value is a function while a set was expected
+###### Things done
 
-       at /nix/store/9c5skd55qq227fswpw7h7g6w2srvxzld-source/lib/attrsets.nix:381:46:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-          380|   */
-          381|   zipAttrsWith = f: sets: zipAttrsWithNames (concatMap attrNames sets) f sets;
-             |                                              ^
-          382|   /* Like `zipAttrsWith' with `(name: values: values)' as the function.
-
-# 3. nixos/tests/installer.nix
-error: Non-EFI boot methods are only supported on i686 / x86_64
-
-# 4. nixos/modules/services/web-servers/trafficserver.nix
-error: attempted to realize '/nix/store/cy1bhfwij3labr8lb0d7llwn3kjzpjpx-in.json.drv' during evaluation but 'allow-import-from-derivation' is false
-error: attempted to realize '/nix/store/aasc4xnqag4nl4z286v2bc3cf656q85c-in.json.drv' during evaluation but 'allow-import-from-derivation' is false
-error: attempted to realize '/nix/store/k7c0c7s1qxb1npwfzhd8d27jllw7iz0a-in.json.drv' during evaluation but 'allow-import-from-derivation' is false
-```
-
-1. I'm can't find the source of the error: who's assuming that every output in the test must be a derivation?
-2. No idea, way too many references
-3. who's trying to build the installer test on non-x86?
-4. Is this expected on hydra? I can build `nixos/tests/trafficserver.nix` locally
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138951
+base-commit: 6cc26a9a3437f42da76c0c841f063acda0e7bbac
