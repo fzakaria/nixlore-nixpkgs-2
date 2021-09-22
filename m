@@ -1,22 +1,41 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa (+stdenv / meson): fix cross-compilation support w/ llvm
-Date: Wed, 22 Sep 2021 15:58:56 +0000
-Message-ID: <138569.rc714090164@nixpkgs.nixlore.dev>
-In-Reply-To: <138569.rc714070701@nixpkgs.nixlore.dev>
-References: <138569@nixpkgs.nixlore.dev> <138569.rc714070701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/trafficserver: avoid builtins.readFile
+Date: Wed, 22 Sep 2021 16:01:07 +0000
+Message-ID: <138964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138569#discussion_r714090164
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138964
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -136,6 +136,7 @@ self = stdenv.mkDerivation {
->      meson pkg-config ninja
->      intltool bison flex file
->      python3Packages.python python3Packages.Mako
-> +    llvmPackages.llvm  # required for llvm-config-native
+###### Motivation for this change
 
-Oh! Yeah it's passed in top-level, should've thought about that. Not 100% sure how to correctly do this then?
+Using builtins.readFile to load upstream defaults is a clever trick, but
+it's not allowed in restricted evaluation mode: which means it fails on
+Hydra, for example. Besides - in Nixpkgs - depending on derivation as
+inputs is considered bad practice and should be avoided.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via `nixosTests.trafficserver` (the inputs seems to be identical)
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc: @lukegb @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138964
+base-commit: be362651cc0ba314db184e0450c6110bf4ec5daf
