@@ -1,18 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] faraday-cli: init at 2.0.2
-Date: Wed, 22 Sep 2021 21:21:31 +0000
-Message-ID: <138944.c925340152@nixpkgs.nixlore.dev>
-In-Reply-To: <138944@nixpkgs.nixlore.dev>
-References: <138944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.faraday-agent-parameters-types: init at 1.0.1
+Date: Wed, 22 Sep 2021 21:22:22 +0000
+Message-ID: <138948.c925340638@nixpkgs.nixlore.dev>
+In-Reply-To: <138948@nixpkgs.nixlore.dev>
+References: <138948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138944#issuecomment-925340152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138948#issuecomment-925340638
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> should this go into python-modules and be converted with `toPythonApplication` instead?
-> this way it is easier to override its dependencies
-
-but then we could end up in a situation where two different versions of the same library are in one python env.
+@fabaff merge conflict
