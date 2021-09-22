@@ -1,33 +1,32 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] nixos/tests/cntr: fix evaluation
-Date: Wed, 22 Sep 2021 07:57:19 +0000
-Message-ID: <138918.patch.169cd512d4cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] nixos/dnscrypt-wrapper: fix nogroup
+Date: Wed, 22 Sep 2021 07:57:20 +0000
+Message-ID: <138918.patch.56ad0a49c83e@nixpkgs.nixlore.dev>
 In-Reply-To: <138918@nixpkgs.nixlore.dev>
 References: <138918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138918/commits/169cd512d4cf2ec70e4631e7e4d89677a3cf262c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138918/commits/56ad0a49c83eabac02a4c4a24dc01bfb4f6681dc
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maintainer email address is srk@48.io, hence srk, but the attribute
-name in the maintainer list is actually sorki.
+The group was actually there but I didn't add it by mistake.
+This fixes the evaluation after for #133166.
 ---
- nixos/tests/cntr.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/networking/dnscrypt-wrapper.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/cntr.nix b/nixos/tests/cntr.nix
-index 8cffd97459d0..668470756209 100644
---- a/nixos/tests/cntr.nix
-+++ b/nixos/tests/cntr.nix
-@@ -9,7 +9,7 @@ let
-     makeTest {
-       name = "cntr-${backend}";
+diff --git a/nixos/modules/services/networking/dnscrypt-wrapper.nix b/nixos/modules/services/networking/dnscrypt-wrapper.nix
+index 89360f4bf373..400d6e67044e 100644
+--- a/nixos/modules/services/networking/dnscrypt-wrapper.nix
++++ b/nixos/modules/services/networking/dnscrypt-wrapper.nix
+@@ -217,6 +217,7 @@ in {
+       home = "${dataDir}";
+       createHome = true;
+       isSystemUser = true;
++      group = "dnscrypt-wrapper";
+     };
+     users.groups.dnscrypt-wrapper = { };
  
--      meta = { maintainers = with lib.maintainers; [ srk mic92 ]; };
-+      meta = { maintainers = with lib.maintainers; [ sorki mic92 ]; };
- 
-       nodes = {
-         ${backend} = { pkgs, ... }: {
