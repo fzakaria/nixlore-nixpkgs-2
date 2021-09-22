@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libbfd: add libintl dependency for darwin.
-Date: Wed, 22 Sep 2021 06:51:42 +0000
-Message-ID: <138545.rc713640691@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 06:53:10 +0000
+Message-ID: <138545.rc713641547@nixpkgs.nixlore.dev>
 In-Reply-To: <138545.rc713511521@nixpkgs.nixlore.dev>
 References: <138545@nixpkgs.nixlore.dev> <138545.rc713511521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138545#discussion_r713640691
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138545#discussion_r713641547
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ libiberty zlib.dev ];
 > +  buildInputs = [ libiberty zlib ] ++ lib.optionals stdenv.isDarwin [ gettext ];
 
-As I suggested above, with `libintl` you could even drop the conditional... but the end result will be conditional `gettext` anyway, so I personally don't care much.
+I kept the conditional because libintl doesn't seem to be needed on musl for some reason.
