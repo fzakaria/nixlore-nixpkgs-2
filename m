@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-resumable-media: 2.0.2 -> 2.0.3
-Date: Wed, 22 Sep 2021 11:51:35 +0000
-Message-ID: <138899.merged.1632311495@nixpkgs.nixlore.dev>
-In-Reply-To: <138899@nixpkgs.nixlore.dev>
-References: <138899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modules/nix-daemon: Replace daemon(IO)NiceLevel options
+Date: Wed, 22 Sep 2021 11:55:44 +0000
+Message-ID: <138741.c924859069@nixpkgs.nixlore.dev>
+In-Reply-To: <138741@nixpkgs.nixlore.dev>
+References: <138741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138899
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138741#issuecomment-924859069
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01105b057c0b5a93a7e08e2b2e14638ae46c85a6.
+> Perhaps add a sentence like this to the options:
+> 
+> While a lower priority can improve system responsiveness during updates, it comes at the risk of slowing down or potentially starving crucial configuration updates, limiting your ability to fix problems during load.
+
+I’ll add a note to the description.
+
+I also wonder whether it would make sense to not expose the real‐time scheduling variants. I can’t think of a use case where having the nix-daemon and its children always pre‐empt every other thread on a system has any benefit.
+
+For the CPU scheduling policy, the most useful variants in my opinion are `other`, `batch` and `idle`. For the I/O scheduling class it’s `best-effort` and `idle`. I could either add an explanation or warning to the description or simply remove the others.
