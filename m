@@ -1,27 +1,29 @@
 From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] resholve: 0.5.1 -> 0.6.0, refactor, +binlore
-Date: Wed, 22 Sep 2021 10:24:57 +0000
-Message-ID: <138080.rc713804265@nixpkgs.nixlore.dev>
-In-Reply-To: <138080.rc713611834@nixpkgs.nixlore.dev>
-References: <138080@nixpkgs.nixlore.dev> <138080.rc713611834@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 10:40:22 +0000
+Message-ID: <138080.rc713814671@nixpkgs.nixlore.dev>
+In-Reply-To: <138080.rc713615090@nixpkgs.nixlore.dev>
+References: <138080@nixpkgs.nixlore.dev> <138080.rc713615090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138080#discussion_r713804265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138080#discussion_r713814671
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/resholve/default.nix b/pkgs/development/misc/resholve/default.nix
-> @@ -1,9 +1,18 @@
->  { callPackage
-> -, doCheck ? true
-> +, ...
->  }:
->  
-> +let
-> +  source = callPackage ./source.nix { };
+> diff --git a/pkgs/development/misc/resholve/oildev.nix b/pkgs/development/misc/resholve/oildev.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +    patchSrc = fetchFromGitHub {
+> +      owner = "abathur";
+> +      repo = "nix-py-dev-oil";
+> +      rev = "v0.8.12";
+> +      hash = "sha256-/EvwxL201lGsioL0lIhzM8VTghe6FuVbc3PBJgY8c8E=";
+> +    };
+> +    patches = [
+> +      "${patchSrc}/0001-add_setup_py.patch"
 
-I'm still ~fumbling for/towards a workflow that is easy to manage for local/out-of-nixpkgs work and in-tree (i.e., I would like to eventually fully automate updating the nixpkgs copy, but for now I manually diff and port changes). 
+Good spot. It shouldn't. I've added a commit fixing this https://github.com/abathur/nix-py-dev-oil/commit/8c4243acb1701be335a18cbdacac4dc8f9335cf1
 
-`source.nix` differs in the resholve repo to aid local development, so I'm just ~abstracting that perpetual source of difference  out of default.nix to make it easier to compare the nixpkgs/resholve copies.
+I've already got another changeset underway in resholve to add additional `resholveScript` and `resholveScriptBin` functions, so I'll defer actually adopting the new version until then.
