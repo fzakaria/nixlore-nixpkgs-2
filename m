@@ -1,20 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] cups-filters: 1.25.12 -> 1.28.10
-Date: Wed, 22 Sep 2021 21:19:02 +0000
-Message-ID: <139014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angelfish: 21.06 -> 21.08
+Date: Wed, 22 Sep 2021 21:19:03 +0000
+Message-ID: <138954.merged.1632345543@nixpkgs.nixlore.dev>
+In-Reply-To: <138954@nixpkgs.nixlore.dev>
+References: <138954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139014
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138954
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #138853.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/139014
-base-commit: 5c8efd0034e2f7565ff81a8897ca9dd761889265
+Merged into master as 0be19aa51401df8700cd08102376c406c477295b.
