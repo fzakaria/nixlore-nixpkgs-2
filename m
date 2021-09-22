@@ -1,39 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xterm: 368 -> 369
-Date: Wed, 22 Sep 2021 18:29:44 +0000
-Message-ID: <138983.patch.8d3c52252c21@nixpkgs.nixlore.dev>
-In-Reply-To: <138983@nixpkgs.nixlore.dev>
-References: <138983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs/doc/glibc: better glibc link
+Date: Wed, 22 Sep 2021 18:31:15 +0000
+Message-ID: <138984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138983/commits/8d3c52252c21219899b8412cac824cbffda2b267
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138984
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/xterm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+also replace unicode symbol in case some environment cannot reproduce the
+encoding or font symbol.
 
-diff --git a/pkgs/applications/terminal-emulators/xterm/default.nix b/pkgs/applications/terminal-emulators/xterm/default.nix
-index 378fd7df01a6..4bb9386a112a 100644
---- a/pkgs/applications/terminal-emulators/xterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/xterm/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xterm";
--  version = "368";
-+  version = "369";
- 
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.invisible-island.net/xterm/${pname}-${version}.tgz"
-       "https://invisible-mirror.net/archives/xterm/${pname}-${version}.tgz"
-     ];
--    sha256 = "L/UWmTC2tJ7wuvteEzHJTxqYwxBEK7p3mK3YIcdq5xI=";
-+    sha256 = "ce1qSNBkiT0hSXQaACeBqXNJb9JNUtrdNk9jQ5p2TiY=";
-   };
- 
-   strictDeps = true;
+###### Motivation for this change
+
+follow up to https://github.com/NixOS/nixpkgs/pull/137601
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138984
+base-commit: 42ade1cfa39a191d3c71cd65581cdacfe01e1564
