@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "impl" <impl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] autoPatchelfHook: improve arch/ABI compatibility, fix packages that use stdenvNoCC
-Date: Wed, 22 Sep 2021 19:57:57 +0000
-Message-ID: <137886.rc714265612@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 20:16:48 +0000
+Message-ID: <137886.rc714278142@nixpkgs.nixlore.dev>
 In-Reply-To: <137886.rc714249296@nixpkgs.nixlore.dev>
 References: <137886@nixpkgs.nixlore.dev> <137886.rc714249296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137886#discussion_r714265612
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137886#discussion_r714278142
+X-GitHub-Login: impl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            fi
 > +        elif [ -f "$libcLib/$dep" ]; then
 
-NixOS's stdenv is guaranteed to use bash. I wouldn't worry personally about portability at all. You can keep it like it is for now but in the future I think it would be better to either fully use [ or [[ and not mix and match them.
+That makes sense, thanks for the clarification.
+
+I do want to introduce one more change to this script, which is to bring back #66620 (or #51588) so that packages that need `stdenv_32bit` will work on 64-bit. So when I get around to that I'll include these suggestions as well. Thanks again!
