@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.casbin: add missing dependency
-Date: Wed, 22 Sep 2021 21:30:17 +0000
-Message-ID: <139012.merged.1632346217@nixpkgs.nixlore.dev>
-In-Reply-To: <139012@nixpkgs.nixlore.dev>
-References: <139012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: fix tests
+Date: Wed, 22 Sep 2021 21:32:19 +0000
+Message-ID: <138958.rc714326359@nixpkgs.nixlore.dev>
+In-Reply-To: <138958.rc714303110@nixpkgs.nixlore.dev>
+References: <138958@nixpkgs.nixlore.dev> <138958.rc714303110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138958#discussion_r714326359
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12737460ec2971c4199f550ed129f4aab2d3c580.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+> @@ -16,10 +16,7 @@ buildPythonApplication rec {
+>  
+>    nativeBuildInputs = [ installShellFiles pbr ];
+>  
+> -  # TODO: Add missing check inputs (2019-11-22):
+> -  # - stestr
+> -  doCheck = false;
+> -  checkInputs = [ flake8 mock pycodestyle pylint tox ];
+> +  checkInputs = [ flake8 mock pycodestyle pylint stestr tox ];
+
+Just switch to the github download. We do that a lot.
