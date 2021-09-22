@@ -1,15 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.syslog-rfc5424-formatter: init at 1.2.2
-Date: Wed, 22 Sep 2021 20:47:49 +0000
-Message-ID: <138950.c925318165@nixpkgs.nixlore.dev>
-In-Reply-To: <138950@nixpkgs.nixlore.dev>
-References: <138950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: init at 2.2.0
+Date: Wed, 22 Sep 2021 20:48:29 +0000
+Message-ID: <138975.rc714299575@nixpkgs.nixlore.dev>
+In-Reply-To: <138975.patch.6e80ca346635@nixpkgs.nixlore.dev>
+References: <138975@nixpkgs.nixlore.dev> <138975.patch.6e80ca346635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138950#issuecomment-925318165
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138975#discussion_r714299575
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds, macos 10.15 & nixos x86_64
+> diff --git a/pkgs/os-specific/linux/sydbox/default.nix b/pkgs/os-specific/linux/sydbox/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  ]
+> +  ++ lib.optional debugBuild libunwind
+> +  ++ lib.optionals installTests [
+> +    gnumake
+> +    python3
+> +    perl
+> +    which
+> +  ];
+
+```suggestion
+  ] ++ lib.optional debugBuild libunwind
+  ++ lib.optionals installTests [
+    gnumake
+    python3
+    perl
+    which
+  ];
+```
