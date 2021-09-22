@@ -1,39 +1,51 @@
-From: "Divam" <dfordivam@gmail.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ghc: add the Cabal ghcjs support patch
-Date: Wed, 22 Sep 2021 23:52:17 +0000
-Message-ID: <139037.patch.b1814ba4b19b@nixpkgs.nixlore.dev>
-In-Reply-To: <139037@nixpkgs.nixlore.dev>
-References: <139037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_hardened: make hardened patchset less picky
+Date: Wed, 22 Sep 2021 23:57:33 +0000
+Message-ID: <139038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139037/commits/b1814ba4b19b2c12ca603647d80033b59bc26b67
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139038
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit feac31b1f05bf8be4681b461987f26a37a47c60f)
----
- pkgs/development/compilers/ghc/8.10.7.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index e3b09ecf155d..5badd8ca7e52 100644
---- a/pkgs/development/compilers/ghc/8.10.7.nix
-+++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -137,6 +137,15 @@ stdenv.mkDerivation (rec {
-             url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/122bd81150386867da07fdc9ad5096db6719545a/overlays/patches/ghc/cabal-host.patch";
-       sha256 = "sha256:0yd0sajgi24sc1w5m55lkg2lp6kfkgpp3lgija2c8y3cmkwfpdc1";
-     })
-+
-+    # In order to build ghcjs packages, the Cabal of the ghc used for the ghcjs
-+    # needs to be patched. Ref https://github.com/haskell/cabal/pull/7575
-+    (fetchpatch {
-+      url = "https://github.com/haskell/cabal/commit/369c4a0a54ad08a9e6b0d3bd303fedd7b5e5a336.patch";
-+      sha256 = "120f11hwyaqa0pq9g5l1300crqij49jg0rh83hnp9sa49zfdwx1n";
-+      stripLen = 3;
-+      extraPrefix = "libraries/Cabal/Cabal/";
-+    })
-   ] ++ lib.optionals stdenv.isDarwin [
-     # Make Block.h compile with c++ compilers. Remove with the next release
-     (fetchpatch {
+The hardened patches include the root Makefile, so they can add the
+-hardened1 string to the end of the version. Unfortunately, they include
+a context string which causes them to always fail to match if the minor
+version is bumped.
+
+In some cases, it's possible to fuzzy-apply the old patchset against a
+newer minor version of the kernel. To accommodate this, we use
+patchutils (as from e.g. fetchpatch) to strip all the context lines
+from the root Makefile's patch only. This is probably a little more
+aggressive than necessary: we only really want to do this for the first
+few lines in the Makefile, but this is easiest and there aren't usually
+any other changes to the file.
+
+We could also just drop the patch to the Makefile, but this would remove
+the -hardened string entirely from the kernel build, which probably
+isn't desirable.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139038
+base-commit: ed4f741c9c7ff7d2283d216debd3a721fd1b6ec2
