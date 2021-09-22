@@ -1,27 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npiet: init at 1.3f
-Date: Wed, 22 Sep 2021 20:38:06 +0000
-Message-ID: <139000.rc714292588@nixpkgs.nixlore.dev>
-In-Reply-To: <139000.patch.b23cf25c51f0@nixpkgs.nixlore.dev>
-References: <139000@nixpkgs.nixlore.dev> <139000.patch.b23cf25c51f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
+Date: Wed, 22 Sep 2021 20:40:28 +0000
+Message-ID: <138894.rc714294236@nixpkgs.nixlore.dev>
+In-Reply-To: <138894.patch.447e08c3dad8@nixpkgs.nixlore.dev>
+References: <138894@nixpkgs.nixlore.dev> <138894.patch.447e08c3dad8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139000#discussion_r714292588
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714294236
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/npiet/default.nix b/pkgs/development/interpreters/npiet/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
+> @@ -17,17 +55,34 @@ stdenv.mkDerivation rec {
 > [...]
-> +    sha256 = "sha256-Le2FYGKr1zWZ6F4edozmvGC6LbItx9aptidj3KBLhVo=";
-> +  };
-> +
-> +  buildInputs = [ gd giflib libpng ];
-> +
-> +  nativeBuildInputs = [ groff ];
-> +
-> +  prePatch = ''
+> +    cp -r ${rdeps}/bindings/java/lib source/bindings/java
+> +    chmod -R 755 source/bindings/java
+> +    mkdir -p source/case-uco/java
+> +    cp -r ${rdeps}/case-uco/java/lib source/case-uco/java
+> +    chmod -R 755 source/case-uco/java
+> +    mkdir -p $IVY_HOME
+> +    cp -r ${rdeps}/lib $IVY_HOME
+> +    chmod -R 755 $IVY_HOME
 
-We usually do manual hackery as a `postPatch` (because any `patches` anyone adds are presumably patches _against_ the distributed source.
+```suggestion
+    mkdir -p source/{bindings,case-uco}/java $IVY_HOME
+    cp -r ${rdeps}/bindings/java/lib source/bindings/java
+    chmod -R 755 source/bindings/java
+    cp -r ${rdeps}/case-uco/java/lib source/case-uco/java
+    chmod -R 755 source/case-uco/java
+    cp -r ${rdeps}/lib $IVY_HOME
+    chmod -R 755 $IVY_HOME
+```
