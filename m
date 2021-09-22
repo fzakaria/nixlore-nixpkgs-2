@@ -1,22 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpaks with `DBusActivatable=true` fail to start through menu
-Date: Wed, 22 Sep 2021 21:48:35 +0000
-Message-ID: <138956.c925355012@nixpkgs.nixlore.dev>
-In-Reply-To: <138956@nixpkgs.nixlore.dev>
-References: <138956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fpyutils: 2.0.0 -> 2.0.1
+Date: Wed, 22 Sep 2021 21:48:38 +0000
+Message-ID: <139016.c925355046@nixpkgs.nixlore.dev>
+In-Reply-To: <139016@nixpkgs.nixlore.dev>
+References: <139016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138956#issuecomment-925355012
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139016#issuecomment-925355046
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you try adding the path to `services.dbus.packages`?
+Result of `nixpkgs-review pr 139016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-yes 
-`/var/lib/flatpak/exports` 
+  6 packages built:
 
-`/var/lib/flatpak/exports/share/dbus-1/services`
-got added to /etc/dbus-1/session.conf
-doesn't work
+- python38Packages.fpyutils
+- python38Packages.md-toc
+- python38Packages.mypy-boto3-builder
+- python39Packages.fpyutils
+- python39Packages.md-toc
+- python39Packages.mypy-boto3-builder
