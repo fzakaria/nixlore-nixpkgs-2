@@ -1,19 +1,30 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] super-slicer.stable: 2.3.56.8 -> 2.3.56.9
-Date: Wed, 22 Sep 2021 11:45:33 +0000
-Message-ID: <136962.r760800649@nixpkgs.nixlore.dev>
-In-Reply-To: <136962@nixpkgs.nixlore.dev>
-References: <136962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: 5.13.0 -> 5.14.0
+Date: Wed, 22 Sep 2021 13:15:54 +0000
+Message-ID: <136701.c924920542@nixpkgs.nixlore.dev>
+In-Reply-To: <136701@nixpkgs.nixlore.dev>
+References: <136701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136962#pullrequestreview-760800649
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136701#issuecomment-924920542
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been thinking about having a seperate 'staging' package. The problem I see with this is that there don't seem to be no real release cycle, i.e. no dedicated staging/preview process. Early versions for a minor version (i.e. 2.3.57.0) seem to be more like an alpha or release candidate in other projects. I.e. after a release is considered stable, releases after that are stable as well for a time.
+`iproute_mptcp` seems to fail patching here in `staging` and `staging-next`
 
-This would lead to "staging" to potentially be an older versions than "stable". I think I'd be happier with naming it "*-latest" and keeping it always at the latest release.
-
-I'm not sure how other maintainers decide if a separate package for cutting edge releases is appropriate though.
+```
+$ nix-build -A iproute_mptcp
+this derivation will be built:
+  /nix/store/r46vyxaml48xi3frzwaxxj0k0my81r3j-iproute_mptcp-0.95.drv
+building '/nix/store/r46vyxaml48xi3frzwaxxj0k0my81r3j-iproute_mptcp-0.95.drv'...
+unpacking sources
+unpacking source archive /nix/store/j8lrhrhnryw0afvffk99h4rij9ca6ydq-source
+source root is source
+patching sources
+applying patch /nix/store/81fk97qrgpv21wniphr4yqj2jpb299sx-?id=a3272b93725a406bc98b67373da67a4bdf6fcdb0
+patching file configure
+Hunk #1 FAILED at 518.
+1 out of 1 hunk FAILED -- saving rejects to file configure.rej
+```
