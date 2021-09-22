@@ -1,17 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libstdc++.so.6 from GCC requires GLIBC_2.33 but gets linked with glibc-2.32
-Date: Wed, 22 Sep 2021 11:00:00 +0000
-Message-ID: <138821.c924821749@nixpkgs.nixlore.dev>
-In-Reply-To: <138821@nixpkgs.nixlore.dev>
-References: <138821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_12: 12.1.1 -> 12.1.2
+Date: Wed, 22 Sep 2021 11:04:37 +0000
+Message-ID: <138927.merged.1632308677@nixpkgs.nixlore.dev>
+In-Reply-To: <138927@nixpkgs.nixlore.dev>
+References: <138927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138821#issuecomment-924821749
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138927
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How to repro?
-
-Install intellij idea, create a simple java/kotlin/scala project trying to initialize rocksdb and run it. I may provide a test project if necessary.
+Merged into master as 49010ec5096afdb67784d02cd61274b3f50d9b49.
