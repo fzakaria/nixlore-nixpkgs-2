@@ -1,53 +1,27 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "gfrascadorio" <gfrascadorio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibcLocales: Fix build for duplicates in locales list
-Date: Wed, 22 Sep 2021 14:59:36 +0000
-Message-ID: <138955.patch.82590fed5fe0@nixpkgs.nixlore.dev>
-In-Reply-To: <138955@nixpkgs.nixlore.dev>
-References: <138955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
+Date: Wed, 22 Sep 2021 14:59:40 +0000
+Message-ID: <138894.rc714034275@nixpkgs.nixlore.dev>
+In-Reply-To: <138894.rc713708264@nixpkgs.nixlore.dev>
+References: <138894@nixpkgs.nixlore.dev> <138894.rc713708264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138955/commits/82590fed5fe04aa2503e36e81c84b1e3455780e5
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714034275
+X-GitHub-Login: gfrascadorio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this patch, setting the same locale twice, e.g. like this in
-NixOS:
+> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
+> @@ -1,9 +1,47 @@
+> [...]
+> +    };
+> +
+> +    IVY_HOME = "/build/.ant";
+> +    phases = "unpackPhase buildPhase installPhase";
+> +
+> +    buildPhase = ''
+> +        pushd bindings/java
+> +        ant retrieve-deps
 
-```nix
-{
-  i18n.supportedLocales = [
-    (config.i18n.defaultLocale + "/UTF-8")
-    (config.i18n.defaultLocale + "/UTF-8")
-  ];
-}
-```
-
-Would make the glibcLocales build fail with
-
-```
-Error: unsupported locales detected:
-en_US.UTF-8/UTF-8 \
-You should choose from the list above the error.
-```
----
- pkgs/development/libraries/glibc/locales.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/glibc/locales.nix b/pkgs/development/libraries/glibc/locales.nix
-index 325e0d09936b..208eedd71934 100644
---- a/pkgs/development/libraries/glibc/locales.nix
-+++ b/pkgs/development/libraries/glibc/locales.nix
-@@ -34,9 +34,9 @@ callPackage ./common.nix { inherit stdenv; } {
-       + lib.optionalString (!allLocales) ''
-       # Check that all locales to be built are supported
-       echo -n '${lib.concatMapStrings (s: s + " \\\n") locales}' \
--        | sort > locales-to-build.txt
-+        | sort -u > locales-to-build.txt
-       cat ../glibc-2*/localedata/SUPPORTED | grep ' \\' \
--        | sort > locales-supported.txt
-+        | sort -u > locales-supported.txt
-       comm -13 locales-supported.txt locales-to-build.txt \
-         > locales-unsupported.txt
-       if [[ $(wc -c locales-unsupported.txt) != "0 locales-unsupported.txt" ]]; then
+If the retrieved-deps do not match the expected outputHash (line 42) then the build will fail. This essentially locks the packages to those required by sleuthkit 4.11.0 at the time I coded the expected outputHash value.
