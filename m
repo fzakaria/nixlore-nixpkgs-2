@@ -1,15 +1,17 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cups crashing
-Date: Tue, 21 Sep 2021 20:28:41 +0000
-Message-ID: <107011.closed.1632256121@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 01:04:11 +0000
+Message-ID: <107011.c924498608@nixpkgs.nixlore.dev>
 In-Reply-To: <107011@nixpkgs.nixlore.dev>
 References: <107011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107011
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107011#issuecomment-924498608
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hello, this may help with the filter issue #138853
+
+You can test it by following the example here https://nixos.wiki/wiki/Nixpkgs/Reviewing_changes#Packages
