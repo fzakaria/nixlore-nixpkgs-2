@@ -1,17 +1,27 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: 0.5.1 -> 0.6.0, refactor, +binlore
-Date: Wed, 22 Sep 2021 15:10:49 +0000
-Message-ID: <138080.r761055693@nixpkgs.nixlore.dev>
-In-Reply-To: <138080@nixpkgs.nixlore.dev>
-References: <138080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-native: init at 1.5.31
+Date: Wed, 22 Sep 2021 15:30:10 +0000
+Message-ID: <138343.rc714063666@nixpkgs.nixlore.dev>
+In-Reply-To: <138343.rc713751596@nixpkgs.nixlore.dev>
+References: <138343@nixpkgs.nixlore.dev> <138343.rc713751596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138080#pullrequestreview-761055693
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138343#discussion_r714063666
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
+> @@ -1,43 +1,100 @@
+> [...]
+> -  installPhase = ''
+> -    mkdir -p $out
+> -    rm "bin/"*.bat
+> -    mv * $out
+> +    src = let
+> +      platform = if stdenv.isLinux then
+> +        "linux"
+> +      else if stdenv.isDarwin then
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+If you wanna give it a shot, I can help test it
