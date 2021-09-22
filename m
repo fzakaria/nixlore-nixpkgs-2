@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libstdc++.so.6 from GCC requires GLIBC_2.33 but gets linked with glibc-2.32
-Date: Wed, 22 Sep 2021 11:10:35 +0000
-Message-ID: <138821.c924828796@nixpkgs.nixlore.dev>
-In-Reply-To: <138821@nixpkgs.nixlore.dev>
-References: <138821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] electron_12: 12.1.1 -> 12.1.2
+Date: Wed, 22 Sep 2021 11:11:24 +0000
+Message-ID: <138930.r760770689@nixpkgs.nixlore.dev>
+In-Reply-To: <138930@nixpkgs.nixlore.dev>
+References: <138930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138821#issuecomment-924828796
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138930#pullrequestreview-760770689
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really sure if that'll trigger the problem. There is an [issue template](https://github.com/NixOS/nixpkgs/blob/master/.github/ISSUE_TEMPLATE/bug_report.md) for a reason though. Please provide the information that's requested in there.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
