@@ -1,36 +1,93 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.check-manifest: 0.46 -> 0.47
-Date: Wed, 22 Sep 2021 19:08:24 +0000
-Message-ID: <138991.patch.4f5c95bba176@nixpkgs.nixlore.dev>
-In-Reply-To: <138991@nixpkgs.nixlore.dev>
-References: <138991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argyllcms: 2.2.0 -> 2.2.1
+Date: Wed, 22 Sep 2021 19:09:18 +0000
+Message-ID: <138953.c925231000@nixpkgs.nixlore.dev>
+In-Reply-To: <138953@nixpkgs.nixlore.dev>
+References: <138953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138991/commits/4f5c95bba176ec54d5bccc678e9944bc54d5cc10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138953#issuecomment-925231000
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/check-manifest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 138953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/check-manifest/default.nix b/pkgs/development/python-modules/check-manifest/default.nix
-index de833e18be8e..608f3a0cac68 100644
---- a/pkgs/development/python-modules/check-manifest/default.nix
-+++ b/pkgs/development/python-modules/check-manifest/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "check-manifest";
--  version = "0.46";
-+  version = "0.47";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5895e42a012989bdc51854a02c82c8d6898112a4ab11f2d7878200520b49d428";
-+    sha256 = "56dadd260a9c7d550b159796d2894b6d0bcc176a94cbc426d9bb93e5e48d12ce";
-   };
- 
-   # Test requires filesystem access
+  3 packages marked as broken and skipped:
+
+- displaycal
+- libsForQt512.discover
+- libsForQt514.discover
+
+  69 packages built:
+
+- adapta-gtk-theme
+- argyllcms
+- chrome-gnome-shell
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.cinnamon-session
+- cinnamon.cinnamon-settings-daemon
+- colord
+- colord-gtk
+- darktable
+- diffoscope
+- eolie
+- fwupd
+- gnome-firmware-updater
+- gnome.gnome-color-manager
+- gnome.gnome-control-center (gnome.gnome_control_center)
+- gnome.gnome-disk-utility
+- gnome.gnome-session (gnome.gnome_session)
+- gnome.gnome-settings-daemon (gnome.gnome_settings_daemon)
+- gnome.gnome-settings-daemon338 (pantheon.gnome-settings-daemon)
+- gnome.gnome-shell (gnome.gnome_shell)
+- gnome.gnome-software
+- gnome.gnome-terminal (gnome.gnome_terminal)
+- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
+- gnome.gpaste
+- gnome.mutter
+- gnome.mutter338 (pantheon.mutter)
+- gnome.pomodoro
+- simple-scan (gnome.simple-scan)
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- gnomeExtensions.system-monitor
+- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
+- monitor
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-session-settings
+- pantheon.gala
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- phoc
+- phosh
+- vimix-gtk-themes
+- weston
+- westonLite
+- whitesur-gtk-theme
+- xdg-desktop-portal-gtk
+- xiccd
