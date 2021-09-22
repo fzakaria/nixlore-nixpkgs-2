@@ -1,13 +1,13 @@
-From: "gfrascadorio" <gfrascadorio@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
-Date: Wed, 22 Sep 2021 16:14:18 +0000
-Message-ID: <138894.rc714103221@nixpkgs.nixlore.dev>
-In-Reply-To: <138894.rc713708264@nixpkgs.nixlore.dev>
-References: <138894@nixpkgs.nixlore.dev> <138894.rc713708264@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 16:14:46 +0000
+Message-ID: <138894.rc714103635@nixpkgs.nixlore.dev>
+In-Reply-To: <138894.rc713707852@nixpkgs.nixlore.dev>
+References: <138894@nixpkgs.nixlore.dev> <138894.rc713707852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714103221
-X-GitHub-Login: gfrascadorio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714103635
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
 > @@ -1,9 +1,47 @@
 > [...]
+> +        owner = "sleuthkit";
+> +        repo = "sleuthkit";
+> +        rev = "${pname}-${version}";
+> +        sha256 = "sha256:1dh06k8grrj3wcx3h9m490p69bw41dz6cv8j5j1drpldmv67k3ki";
 > +    };
 > +
 > +    IVY_HOME = "/build/.ant";
 > +    phases = "unpackPhase buildPhase installPhase";
-> +
-> +    buildPhase = ''
-> +        pushd bindings/java
-> +        ant retrieve-deps
 
-I think the derivation's specification of 'rev' and 'sha256' in fetchFromGithub locks the deps to those specified in the build.xml(s) and the outputHash checks that those 'files' are unchanged.  This is the only way I know to do this in nix. Is there another way?
+If you do not want autoconf, maybe just leave out `autoreconfHook` from `nativeBuildInputs`?
