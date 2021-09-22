@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "haizaar" <haizaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-io: 0.9.1 -> 0.9.2
-Date: Fri, 17 Sep 2021 00:40:54 +0000
-Message-ID: <118958.closed.1631839254@nixpkgs.nixlore.dev>
-In-Reply-To: <118958@nixpkgs.nixlore.dev>
-References: <118958@nixpkgs.nixlore.dev>
+Subject: Re: Notifications and other popups are treated like "normal" windows on Plasma Wayland
+Date: Wed, 22 Sep 2021 15:03:49 +0000
+Message-ID: <118650.c925017861@nixpkgs.nixlore.dev>
+In-Reply-To: <118650@nixpkgs.nixlore.dev>
+References: <118650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118958
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118650#issuecomment-925017861
+X-GitHub-Login: haizaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Devs, how can we, community, help to give some traction to this issue?
+Judging by the complexity of the issue, will setting up a bounty through https://issuehunt.io/ help?
