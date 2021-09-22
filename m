@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kodi.packages: refactor, netflix: init at 1.14.1
-Date: Wed, 22 Sep 2021 21:25:48 +0000
-Message-ID: <116493.c925342571@nixpkgs.nixlore.dev>
-In-Reply-To: <116493@nixpkgs.nixlore.dev>
-References: <116493@nixpkgs.nixlore.dev>
+Subject: Re: Ledger Live Desktop does not work with Ledger HW devices due to use of fhsUserEnv
+Date: Wed, 22 Sep 2021 21:52:49 +0000
+Message-ID: <116361.c925357215@nixpkgs.nixlore.dev>
+In-Reply-To: <116361@nixpkgs.nixlore.dev>
+References: <116361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116493#issuecomment-925342571
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116361#issuecomment-925357215
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@livnev did this fix your problem? Are you able to make a quick PR and add this information to the release notes?
+@andresilva can you link to the patch? It would be great to be able to use my more-trusted nixos machines for these types of activities.
