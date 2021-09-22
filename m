@@ -1,37 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyspnego: 0.1.6 -> 0.2.0
-Date: Wed, 22 Sep 2021 08:44:58 +0000
-Message-ID: <138922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyspnego: 0.1.6 -> 0.2.0
+Date: Wed, 22 Sep 2021 08:44:59 +0000
+Message-ID: <138922.patch.cf8ce8f269d2@nixpkgs.nixlore.dev>
+In-Reply-To: <138922@nixpkgs.nixlore.dev>
+References: <138922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138922/commits/cf8ce8f269d2fb2ab17bf280ccc11f9120d59bfc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.2.0
-
-Change log: https://github.com/jborean93/pyspnego/releases/tag/v0.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138922
-base-commit: 8a9595cfc03e00c1b4883cb001c9ee63a18edc1e
+ .../python-modules/pyspnego/default.nix        | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyspnego/default.nix b/pkgs/development/python-modules/pyspnego/default.nix
+index 2f8e775e3404..a1793118d28d 100644
+--- a/pkgs/development/python-modules/pyspnego/default.nix
++++ b/pkgs/development/python-modules/pyspnego/default.nix
+@@ -2,6 +2,9 @@
+ , buildPythonPackage
+ , cryptography
+ , fetchFromGitHub
++, gssapi
++, krb5
++, ruamel-yaml
+ , pytest-mock
+ , pytestCheckHook
+ , pythonOlder
+@@ -10,18 +13,22 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyspnego";
+-  version = "0.1.6";
+-  disabled = pythonOlder "3.6";
++  version = "0.2.0";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "jborean93";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0pfh2x0539f0k2qi2pbjm64b2fqp64c63xxpinvg1yfaw915kgpb";
++    sha256 = "sha256-puv9aq53NbjSuN561XFou404N9pIxvvMjZMgnNx3SjM=";
+   };
+ 
+   propagatedBuildInputs = [
+     cryptography
++    gssapi
++    krb5
++    ruamel-yaml
+   ];
+ 
+   checkInputs = [
+@@ -30,6 +37,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # struct.error: unpack requires a buffer of 1 bytes
++    "test_credssp_invalid_client_authentication"
++  ];
++
+   LC_ALL = "en_US.UTF-8";
+ 
+   pythonImportsCheck = [ "spnego" ];
