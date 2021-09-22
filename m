@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Provide NSS modules globally, make nscd unnecessary
-Date: Wed, 22 Sep 2021 00:11:51 +0000
-Message-ID: <138178.rc713501747@nixpkgs.nixlore.dev>
-In-Reply-To: <138178.patch.82c748b8f954@nixpkgs.nixlore.dev>
-References: <138178@nixpkgs.nixlore.dev> <138178.patch.82c748b8f954@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 00:30:05 +0000
+Message-ID: <138178.rc713507928@nixpkgs.nixlore.dev>
+In-Reply-To: <138178.rc713501747@nixpkgs.nixlore.dev>
+References: <138178@nixpkgs.nixlore.dev> <138178.rc713501747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#discussion_r713501747
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#discussion_r713507928
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > ++      {
 > ++        const char *nix_glibc_nss_path = "/run/nss-modules/";
 
-Could this not just use:
+Not necessarily, some machines use /lib/x86_64-linux-gnu.
 
-```suggestion
-+        const char *nix_glibc_nss_path = "/usr/lib";
-```
-
-Than it would work everywhere not just nixos.
+Personally, I'd rather not have this pull in all of the host machine's modules - I'd prefer to be able to pick and choose which ones are picked up by Nix packages.
