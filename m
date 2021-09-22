@@ -1,38 +1,73 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htop: 3.0.5 -> 3.1.0
-Date: Wed, 22 Sep 2021 23:41:51 +0000
-Message-ID: <139036.patch.c1313e30fb12@nixpkgs.nixlore.dev>
-In-Reply-To: <139036@nixpkgs.nixlore.dev>
-References: <139036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pytest-doctestplus: 0.10.1 -> 0.11.0
+Date: Wed, 22 Sep 2021 23:48:26 +0000
+Message-ID: <139028.c925407935@nixpkgs.nixlore.dev>
+In-Reply-To: <139028@nixpkgs.nixlore.dev>
+References: <139028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139036/commits/c1313e30fb12bec0e06a5460ef2a57e28707ea8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139028#issuecomment-925407935
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/htop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 139028` at 93e1419f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
-index 9c254ab33d81..350c20ae101d 100644
---- a/pkgs/tools/system/htop/default.nix
-+++ b/pkgs/tools/system/htop/default.nix
-@@ -11,13 +11,13 @@ assert systemdSupport -> stdenv.isLinux;
- 
- stdenv.mkDerivation rec {
-   pname = "htop";
--  version = "3.0.5";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "htop-dev";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-9zecDd3oZ24RyOLnKdJmR29Chx6S24Kvuf/F7RYzl4I=";
-+    sha256 = "sha256-/48Ca7JPzhPS4eYsPbwbSVcx9aS1f0LHcqsbNVWL+9k=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+  24 packages built successfully:
+
+- python38Packages.aplpy
+- python38Packages.asdf
+- python38Packages.astropy-healpix
+- python38Packages.drms
+- python38Packages.pyregion
+- python38Packages.pytest-astropy
+- python38Packages.pytest-doctestplus
+- python38Packages.pytest-filter-subpackage
+- python38Packages.radio_beam
+- python38Packages.reproject
+- python38Packages.spectral-cube
+- python38Packages.sunpy
+- python39Packages.aplpy
+- python39Packages.asdf
+- python39Packages.astropy-healpix
+- python39Packages.drms
+- python39Packages.pyregion
+- python39Packages.pytest-astropy
+- python39Packages.pytest-doctestplus
+- python39Packages.pytest-filter-subpackage
+- python39Packages.radio_beam
+- python39Packages.reproject
+- python39Packages.spectral-cube
+- python39Packages.sunpy
+
+--------
+
+Result of `nixpkgs-review pr 139028` at 93e1419f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  24 packages built successfully:
+
+- python38Packages.aplpy
+- python38Packages.asdf
+- python38Packages.astropy-healpix
+- python38Packages.drms
+- python38Packages.pyregion
+- python38Packages.pytest-astropy
+- python38Packages.pytest-doctestplus
+- python38Packages.pytest-filter-subpackage
+- python38Packages.radio_beam
+- python38Packages.reproject
+- python38Packages.spectral-cube
+- python38Packages.sunpy
+- python39Packages.aplpy
+- python39Packages.asdf
+- python39Packages.astropy-healpix
+- python39Packages.drms
+- python39Packages.pyregion
+- python39Packages.pytest-astropy
+- python39Packages.pytest-doctestplus
+- python39Packages.pytest-filter-subpackage
+- python39Packages.radio_beam
+- python39Packages.reproject
+- python39Packages.spectral-cube
+- python39Packages.sunpy
