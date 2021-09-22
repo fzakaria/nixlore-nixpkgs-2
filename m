@@ -1,23 +1,37 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Provide NSS modules globally, make nscd unnecessary
-Date: Wed, 22 Sep 2021 17:01:39 +0000
-Message-ID: <138178.c925113542@nixpkgs.nixlore.dev>
-In-Reply-To: <138178@nixpkgs.nixlore.dev>
-References: <138178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pkgs/tools: switch to fetchFromGitHub part 1
+Date: Wed, 22 Sep 2021 18:01:57 +0000
+Message-ID: <138551.c925157734@nixpkgs.nixlore.dev>
+In-Reply-To: <138551@nixpkgs.nixlore.dev>
+References: <138551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#issuecomment-925113542
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138551#issuecomment-925157734
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To be pedantic the entire interface is completely ABI stable
+Result of `nixpkgs-review pr 138551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think the issue is that a module like `libnss_mymachine` causes libraries from another glibc to be loaded into the same process. It may be possible to fix this (maybe by removing glibc from the `RUNPATH` of those modules so that it will have to use the glibc from the executable).
+  1 package marked as broken and skipped:
 
-> But there are tons of problems at the moment.
+- openssh_hpn
 
-Maybe but I think the ABI problems caused by having a global NSS directory will be bigger. See the experiences with incompatible OpenGL libraries and locale_archives.
+  3 packages blacklisted:
 
-Some of our nscd problems might be fixed by switching to unscd.
+- tests.nixos-functions.nixos-test
+- tests.nixos-functions.nixosTest-test
+- tests.trivial
+
+  9 packages built:
+
+- bcache-tools
+- dir2opus
+- jbig2enc
+- ocrmypdf (python39Packages.ocrmypdf)
+- paperless-ng
+- python38Packages.ocrmypdf
+- sipsak
+- tcptraceroute
+- zbackup
