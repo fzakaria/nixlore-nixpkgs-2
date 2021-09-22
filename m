@@ -1,31 +1,44 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 14.2.0 -> 14.3.0
-Date: Wed, 22 Sep 2021 09:10:29 +0000
-Message-ID: <138919.c924735309@nixpkgs.nixlore.dev>
-In-Reply-To: <138919@nixpkgs.nixlore.dev>
-References: <138919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upx: disable blanket -Werror (fix gcc-11 build)
+Date: Wed, 22 Sep 2021 09:14:26 +0000
+Message-ID: <138920.c924738559@nixpkgs.nixlore.dev>
+In-Reply-To: <138920@nixpkgs.nixlore.dev>
+References: <138920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138919#issuecomment-924735309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138920#issuecomment-924738559
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138919` at 57331741 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 138920` at eb49b17a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  1 package failed to build:
 
-- gitlab-runner
+- teensyduino <https://gist.github.com/2e34b0a7b1b7bcad7744948ae7a56fd7>
 
-  1 suggestion:
+  4 packages built successfully:
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- hdl-dump
+- libtcod
+- upx
+- vlang
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/tools/continuous-integration/gitlab-runner/default.nix:35:15:
-```
-   |
-35 |   patches = [ ./fix-shell-path.patch ];
-   |               ^
-```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 138920` at eb49b17a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built successfully:
+
+- brogue
+- hdl-dump
+- libtcod
+- retdec
+- retdec-full
+- teensyduino
+- upx
+- vlang
