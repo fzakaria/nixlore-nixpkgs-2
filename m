@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluxcd: add updateScript
-Date: Wed, 22 Sep 2021 19:23:27 +0000
-Message-ID: <138776.rc714242858@nixpkgs.nixlore.dev>
-In-Reply-To: <138776.patch.36aac6338762@nixpkgs.nixlore.dev>
-References: <138776@nixpkgs.nixlore.dev> <138776.patch.36aac6338762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/trafficserver: avoid builtins.readFile
+Date: Wed, 22 Sep 2021 19:24:35 +0000
+Message-ID: <138964.c925249019@nixpkgs.nixlore.dev>
+In-Reply-To: <138964@nixpkgs.nixlore.dev>
+References: <138964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138776#discussion_r714242858
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138964#issuecomment-925249019
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-> @@ -2,24 +2,25 @@
-> [...]
-> +  inherit version;
->  
->    src = fetchFromGitHub {
->      owner = "fluxcd";
->      repo = "flux2";
->      rev = "v${version}";
-> -    sha256 = "0kcdx4ldnshk4pqq37a7p08xr5cpsjrbrifk9fc3jbiw39m09mhf";
-> +    sha256 = sha256;
+Maybe converting the YAML configuration to JSON beforehand and importing it as a file bundled in Nixpkgs would make future updates easier and also avoid creating a derivation? But it's currently only a few lines of configuration, so it could be dealt with at a later point in time.
 
-```suggestion
-    inherit sha256;
-```
+Leaving the settings unspecified shouldn't result in an error, but would still be undesirable because it would deviate from the defaults. For `logging.yaml`, it would disable logging. As for `ip_allow.yaml`, it would allow anyone to send requests that manipulate HTTP caches on the server.
