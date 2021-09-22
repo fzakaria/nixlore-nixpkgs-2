@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluxcd: add updateScript
+Subject: Re: [PATCH 0/1] dolt: 0.27.4.2 -> 0.28.4
 Date: Wed, 22 Sep 2021 12:14:23 +0000
-Message-ID: <138776.rc713878244@nixpkgs.nixlore.dev>
-In-Reply-To: <138776.patch.36aac6338762@nixpkgs.nixlore.dev>
-References: <138776@nixpkgs.nixlore.dev> <138776.patch.36aac6338762@nixpkgs.nixlore.dev>
+Message-ID: <138893.c924872851@nixpkgs.nixlore.dev>
+In-Reply-To: <138893@nixpkgs.nixlore.dev>
+References: <138893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138776#discussion_r713878244
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138893#issuecomment-924872851
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-> @@ -2,24 +2,25 @@
->  
->  let
->    version = "0.17.2";
-> +  pkgSha256 = "0kcdx4ldnshk4pqq37a7p08xr5cpsjrbrifk9fc3jbiw39m09mhf";
+Result of `nixpkgs-review pr 138893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  sha256 = "0kcdx4ldnshk4pqq37a7p08xr5cpsjrbrifk9fc3jbiw39m09mhf";
-```
+  1 package built:
+
+- dolt
