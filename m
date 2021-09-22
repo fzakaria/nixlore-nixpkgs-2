@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs/doc/glibc: better glibc link
-Date: Wed, 22 Sep 2021 18:31:15 +0000
-Message-ID: <138984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs/doc/glibc: better glibc link
+Date: Wed, 22 Sep 2021 18:31:16 +0000
+Message-ID: <138984.patch.e6c02cc4b4c9@nixpkgs.nixlore.dev>
+In-Reply-To: <138984@nixpkgs.nixlore.dev>
+References: <138984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138984/commits/e6c02cc4b4c96207661c722f24667a8ab3607ce2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,28 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 also replace unicode symbol in case some environment cannot reproduce the
 encoding or font symbol.
-
-###### Motivation for this change
-
-follow up to https://github.com/NixOS/nixpkgs/pull/137601
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138984
-base-commit: 42ade1cfa39a191d3c71cd65581cdacfe01e1564
+ doc/builders/packages/etc-files.section.md | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/doc/builders/packages/etc-files.section.md b/doc/builders/packages/etc-files.section.md
+index 0b8379383591..2405a54634d8 100644
+--- a/doc/builders/packages/etc-files.section.md
++++ b/doc/builders/packages/etc-files.section.md
+@@ -6,12 +6,13 @@ On non-NixOS distributions these files are typically provided by packages (i.e.
+ 
+ If [iana-etc](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.iana-etc.x86_64-linux) is part of your _buildInputs_ then it will set the environment varaibles `NIX_ETC_PROTOCOLS` and `NIX_ETC_SERVICES` to the corresponding files in the package through a _setup-hook_.
+ 
++
+ ```bash
+-❯ nix-shell -p iana-etc
++> nix-shell -p iana-etc
+ 
+ [nix-shell:~]$ env | grep NIX_ETC
+ NIX_ETC_SERVICES=/nix/store/aj866hr8fad8flnggwdhrldm0g799ccz-iana-etc-20210225/etc/services
+ NIX_ETC_PROTOCOLS=/nix/store/aj866hr8fad8flnggwdhrldm0g799ccz-iana-etc-20210225/etc/protocols
+ ```
+ 
+-Nixpkg's version of [glibc](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.glibc.x86_64-linux) has been patched to check for the existence of these environment variables. If the environment variable are *not set*, then it will attempt to find the files at the default location within _/etc_.
++Nixpkg's version of [glibc](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/glibc/default.nix) has been patched to check for the existence of these environment variables. If the environment variable are *not set*, then it will attempt to find the files at the default location within _/etc_.
