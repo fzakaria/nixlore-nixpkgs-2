@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rendering issues with anki/anki-bin
-Date: Tue, 21 Sep 2021 16:57:11 +0000
-Message-ID: <131063.c924175602@nixpkgs.nixlore.dev>
-In-Reply-To: <131063@nixpkgs.nixlore.dev>
-References: <131063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryen: 99 -> 101
+Date: Wed, 22 Sep 2021 16:49:29 +0000
+Message-ID: <131158.closed.1632329369@nixpkgs.nixlore.dev>
+In-Reply-To: <131158@nixpkgs.nixlore.dev>
+References: <131158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131063#issuecomment-924175602
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131158
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running i3, so that should be a fairly similar environment. I don't often run anki any more sadly.
+Closed without merging.
