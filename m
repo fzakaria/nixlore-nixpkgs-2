@@ -1,46 +1,17 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] skytemple: 1.3.0 -> 1.3.1
-Date: Wed, 22 Sep 2021 14:31:48 +0000
-Message-ID: <138951.patch.1c0d8b479803@nixpkgs.nixlore.dev>
-In-Reply-To: <138951@nixpkgs.nixlore.dev>
-References: <138951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-generic-builder: Use default cabal verbosity
+Date: Wed, 22 Sep 2021 14:33:49 +0000
+Message-ID: <138829.c924990387@nixpkgs.nixlore.dev>
+In-Reply-To: <138829@nixpkgs.nixlore.dev>
+References: <138829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138951/commits/1c0d8b479803a3642a85f778017c0554d229d008
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138829#issuecomment-924990387
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/skytemple/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for the feedback! I agree that @maralorn gives good rationale for keeping the extra verbosity.
 
-diff --git a/pkgs/applications/misc/skytemple/default.nix b/pkgs/applications/misc/skytemple/default.nix
-index a242a520fc45..7e27acbeff70 100644
---- a/pkgs/applications/misc/skytemple/default.nix
-+++ b/pkgs/applications/misc/skytemple/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "skytemple";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "SkyTemple";
-     repo = pname;
-     rev = version;
--    sha256 = "03qmjp257rk4p1zkz89cv26awdgngvakqyg6jc3g6xrhmsvr4r2p";
-+    sha256 = "13vvsp47frgq5c2wfllkg4lmsy5vxl53j5rw9c84d5xix5bisk1n";
-   };
- 
-   buildInputs = [
-@@ -41,6 +41,6 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://github.com/SkyTemple/skytemple";
-     description = "ROM hacking tool for Pokémon Mystery Dungeon Explorers of Sky";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ xfix ];
-+    maintainers = with maintainers; [ xfix marius851000 ];
-   };
- }
+Creating a configuration option isn't a bad idea, but I myself probably wouldn't use it --- I prefer to use upstream defaults whenever possible. (That's part of the reason I opened this PR in the first place, I guess.) Maybe someone else will add it. :)
