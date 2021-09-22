@@ -1,40 +1,22 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lutris: propagate important meta attrs to FHSEnv wrapper
-Date: Wed, 22 Sep 2021 20:26:38 +0000
-Message-ID: <139004.patch.1fc860b9ede1@nixpkgs.nixlore.dev>
-In-Reply-To: <139004@nixpkgs.nixlore.dev>
-References: <139004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eccodes: 2.12.5 -> 2.23.0
+Date: Wed, 22 Sep 2021 20:26:52 +0000
+Message-ID: <138706.rc714284869@nixpkgs.nixlore.dev>
+In-Reply-To: <138706.patch.ce598b2dd104@nixpkgs.nixlore.dev>
+References: <138706@nixpkgs.nixlore.dev> <138706.patch.ce598b2dd104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139004/commits/1fc860b9ede1dfa95a7eefdc34e890e822006d4f
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138706#discussion_r714284869
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/pull/81107
----
- pkgs/applications/misc/lutris/fhsenv.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
+> @@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
+>                    openjpeg
+>                    libpng
+>                    gfortran
+> +                  perl
 
-diff --git a/pkgs/applications/misc/lutris/fhsenv.nix b/pkgs/applications/misc/lutris/fhsenv.nix
-index 38513937d01f..bd35d44b7ccc 100644
---- a/pkgs/applications/misc/lutris/fhsenv.nix
-+++ b/pkgs/applications/misc/lutris/fhsenv.nix
-@@ -121,4 +121,16 @@ in buildFHSUserEnv {
-     ln -sf ${lutris-unwrapped}/share/applications $out/share
-     ln -sf ${lutris-unwrapped}/share/icons $out/share
-   '';
-+
-+  meta = {
-+    inherit (lutris-unwrapped.meta)
-+      homepage
-+      description
-+      platforms
-+      license
-+      maintainers
-+      broken;
-+
-+    mainProgram = "lutris";
-+  };
- }
+Is it possible this is just used at build-time and should therefore be in `nativeBuildInputs`?
