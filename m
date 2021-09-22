@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Fix several NixOS errors in Hydra evaluation
-Date: Wed, 22 Sep 2021 20:42:59 +0000
-Message-ID: <138918.c925315142@nixpkgs.nixlore.dev>
-In-Reply-To: <138918@nixpkgs.nixlore.dev>
-References: <138918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
+Date: Wed, 22 Sep 2021 20:43:29 +0000
+Message-ID: <138894.rc714296288@nixpkgs.nixlore.dev>
+In-Reply-To: <138894.rc713707852@nixpkgs.nixlore.dev>
+References: <138894@nixpkgs.nixlore.dev> <138894.rc713707852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138918#issuecomment-925315142
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714296288
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm, looks like it: the only related [changes](https://hydra.nixos.org/api/scmdiff?rev2=a930f7da84786807bb105df40e76b541604c3e72&type=git&branch=&rev1=bc9b956714ed6eac5f8888322aac5bc41389defa&uri=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs.git) seem to be my commit and a minor kubernetes update.
+> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
+> @@ -1,9 +1,47 @@
+> [...]
+> +        owner = "sleuthkit";
+> +        repo = "sleuthkit";
+> +        rev = "${pname}-${version}";
+> +        sha256 = "sha256:1dh06k8grrj3wcx3h9m490p69bw41dz6cv8j5j1drpldmv67k3ki";
+> +    };
+> +
+> +    IVY_HOME = "/build/.ant";
+> +    phases = "unpackPhase buildPhase installPhase";
+
+Overwriting phases like this is forbidden. Please use dontPHASE to disable unwanted phases.
