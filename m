@@ -1,32 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport 137264 to release 21.05
-Date: Wed, 22 Sep 2021 13:38:41 +0000
-Message-ID: <138941.c924939950@nixpkgs.nixlore.dev>
-In-Reply-To: <138941@nixpkgs.nixlore.dev>
-References: <138941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.maxcube-api: init at 0.4.3
+Date: Wed, 22 Sep 2021 13:39:57 +0000
+Message-ID: <138833.r760921534@nixpkgs.nixlore.dev>
+In-Reply-To: <138833@nixpkgs.nixlore.dev>
+References: <138833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138941#issuecomment-924939950
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138833#pullrequestreview-760921534
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138941` at 71675179 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built successfully:
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/138833#issuecomment-924934644)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-- gen-oath-safe
-- yubikey-manager
-- yubikey-manager-qt
-- yubioath-desktop
+Looks good to me beside the comments.
 
---------
-
-Result of `nixpkgs-review pr 138941` at 71675179 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- gen-oath-safe
-- yubikey-manager
-- yubikey-manager-qt
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
