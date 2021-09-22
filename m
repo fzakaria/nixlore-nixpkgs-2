@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Docker plugin support
-Date: Fri, 03 Sep 2021 01:14:27 +0000
-Message-ID: <109372.c912176033@nixpkgs.nixlore.dev>
-In-Reply-To: <109372@nixpkgs.nixlore.dev>
-References: <109372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flent: 1.3.2 -> 2.0.0
+Date: Wed, 22 Sep 2021 16:55:55 +0000
+Message-ID: <109488.closed.1632329755@nixpkgs.nixlore.dev>
+In-Reply-To: <109488@nixpkgs.nixlore.dev>
+References: <109488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109372#issuecomment-912176033
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109488
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
