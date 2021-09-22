@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-containerinstance: 8.0.0 -> 9.0.0
-Date: Wed, 22 Sep 2021 20:14:44 +0000
-Message-ID: <138990.merged.1632341684@nixpkgs.nixlore.dev>
-In-Reply-To: <138990@nixpkgs.nixlore.dev>
-References: <138990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyp: init at 0.3.4
+Date: Wed, 22 Sep 2021 20:14:48 +0000
+Message-ID: <138998.c925296027@nixpkgs.nixlore.dev>
+In-Reply-To: <138998@nixpkgs.nixlore.dev>
+References: <138998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138990
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138998#issuecomment-925296027
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f1b4416c6121b9bdeb19b21dd65e44fb5a44695.
+Result of `nixpkgs-review pr 138998` at 0a192fa3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pyp
+- python39Packages.pyp
+
+--------
+
+Result of `nixpkgs-review pr 138998` at 0a192fa3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pyp
+- python39Packages.pyp
