@@ -1,37 +1,36 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Provide NSS modules globally, make nscd unnecessary
-Date: Wed, 22 Sep 2021 16:42:52 +0000
-Message-ID: <138178.rc714126155@nixpkgs.nixlore.dev>
-In-Reply-To: <138178.rc713501747@nixpkgs.nixlore.dev>
-References: <138178@nixpkgs.nixlore.dev> <138178.rc713501747@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 16:48:57 +0000
+Message-ID: <138178.c925104467@nixpkgs.nixlore.dev>
+In-Reply-To: <138178@nixpkgs.nixlore.dev>
+References: <138178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#discussion_r714126155
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#issuecomment-925104467
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/0001-nss_module.c-try-loading-NSS-modules-from-run-nss-mo.patch b/pkgs/development/libraries/glibc/0001-nss_module.c-try-loading-NSS-modules-from-run-nss-mo.patch
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +     handle = __libc_dlopen (shlib_name);
-> ++
-> ++    /* After loading from the default locations, try loading from
-> ++       /run/nss-modules, to allow loading NixOS-provided NSS modules. */
-> ++    if(handle == NULL)
-> ++      {
-> ++        const char *nix_glibc_nss_path = "/run/nss-modules/";
+Here is an example of the kind of segfault you get mixing NSS modules from different glibc releases. Running `getent` with `libnss_mymachine` from the same glibc, I get:
 
-> How would you do that with this design though?
+```
+$ LD_LIBRARY_PATH=$(nix build --json nixpkgs/nixos-20.03#systemd | jq -r .[].outputs.out)/lib nix shell nixpkgs/nixos-20.03#glibc.bin -c getent hosts homepage
+fe80::88eb:9ff:fe83:2e09 homepage
+```
 
-I would symlink the modules I want into a private dir, which is
-* made available at /run/nss-modules/lib via the host OS for multi-user non-NixOS, or
-* mounted to /run/nss-modules/lib via nix-user-chroot for single-user non-NixOS (happy to contribute this to nix-user-chroot).
+But using `getent` from 20.03 and `libnss_mymachine` from 21.05 crashes:
 
-I can't think of any situation where someone would be able to create /nix for their nix installation, but be unable to create /run/nss-modules using the same mechanism.
+```
+$ LD_LIBRARY_PATH=$(nix build --json nixpkgs/nixos-21.05#systemd | jq -r .[].outputs.out)/lib nix shell nixpkgs/nixos-20.03#glibc.bin -c getent hosts homepage
+Segmentation fault (core dumped)
+```
 
-> Let's leave the discussion on how the situation on non-NixOS can be improved for a followup PR/issue. This doesn't change behaviour on non-NixOS right now.
+But with some combos, the NSS module silently fails to load:
 
-Whether or not this was your intent, this PR is scratching a big itch for non-NixOS. The path you use for nss-module loading is going to be used on non-NixOS (because it's very useful!) and will be depended on. The choice of path deserves careful consideration IMHO.
+```
+$ LD_LIBRARY_PATH=$(nix build --json nixpkgs/nixos-21.05#systemd | jq -r .[].outputs.out)/lib nix shell nixpkgs/nixos-20.09#glibc.bin -c getent hosts homepage
+(no output)
+```
+
+So a global NSS directory will basically make it impossible to use older binaries on NixOS. We already encounter that problem with OpenGL, but I would prefer not to make this problem bigger...
