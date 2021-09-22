@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bespokesynth: init at 1.0.0
-Date: Wed, 22 Sep 2021 21:51:09 +0000
-Message-ID: <138859.rc714336752@nixpkgs.nixlore.dev>
-In-Reply-To: <138859.patch.d06d273721d3@nixpkgs.nixlore.dev>
-References: <138859@nixpkgs.nixlore.dev> <138859.patch.d06d273721d3@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia: driver/library version mismatch
+Date: Wed, 22 Sep 2021 21:51:11 +0000
+Message-ID: <138943.c925356315@nixpkgs.nixlore.dev>
+In-Reply-To: <138943@nixpkgs.nixlore.dev>
+References: <138943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138859#discussion_r714336752
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138943#issuecomment-925356315
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +, libGL, python3, ncurses, libusb
-> +, gtk3, webkitgtk, curl, xvfb-run, makeWrapper
-> +  # "Debug", or "Release"
-> +, buildType ? "Release"
-> +}:
-> +
-> +let
-> +  projucer = stdenv.mkDerivation rec {
+In my experience this means "time to reboot". This happens when your running kernel is using a different nvidia driver than the driver you have most recently done a nixos-rebuild with.
 
-Maybe we should move projucer to top-level.
+Alternatively we could make nvidia-smi pick up the cuda driver from /run/opengl-driver/lib using addOpenGLRunpath. I am not sure if this is the correct behavior in this case, as nvidia-smi ships with the driver.
+
+Note that this is not NixOS-specific, and is the same as what you'd get on any other distro. If you apt-get upgrade, the nvidia-smi executable updates to use the new driver, but the kernel (and nvidia driver) are still the old one until you reboot. So nvidia-smi fails with the same message.
