@@ -1,49 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.cli-helpers: 2.1.0 -> 2.2.0
-Date: Wed, 22 Sep 2021 03:03:53 +0000
-Message-ID: <138865.c924542708@nixpkgs.nixlore.dev>
-In-Reply-To: <138865@nixpkgs.nixlore.dev>
-References: <138865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.Theano: don't reference nvidia_x11
+Date: Wed, 22 Sep 2021 03:10:24 +0000
+Message-ID: <138875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138865#issuecomment-924542708
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138875
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138865` at e966f95d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Noticed this while reviewing nvidia_x11 bumps. This shouldn't directly refer to nvidia_x11, it should pick up the cuda driver from /run/opengl-driver/lib.
 
-  2 packages failed to build:
+###### Motivation for this change
 
-- pgcli <https://gist.github.com/93ff58c4aeee2b5c0f9135f0b3329797> (python39Packages.pgcli)
-- python38Packages.pgcli <https://gist.github.com/98def4c81bdb229a6a17ae6713a55f63>
+###### Things done
 
-  4 packages built successfully:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- litecli
-- mycli
-- python38Packages.cli-helpers
-- python39Packages.cli-helpers
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 138865` at e966f95d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- pgcli <https://gist.github.com/2700afdcff14bb813bfd805218e651f2> (python39Packages.pgcli)
-- python38Packages.pgcli <https://gist.github.com/8ad4534dd0a7d27bc09008f8650525e9>
-
-  4 packages built successfully:
-
-- litecli
-- mycli
-- python38Packages.cli-helpers
-- python39Packages.cli-helpers
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138875
+base-commit: da84d9e7195b80a13dea3dd785ee2f42802057e8
