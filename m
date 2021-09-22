@@ -1,32 +1,28 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/22] nixos/tests/systemd-networkd-ipv6-prefix-delegation: fix wrapper
-Date: Wed, 22 Sep 2021 07:57:32 +0000
-Message-ID: <138918.patch.c744ecb69fe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/22] nixos/tests/pantheon: fix missing lib
+Date: Wed, 22 Sep 2021 07:57:33 +0000
+Message-ID: <138918.patch.df49f6565ca0@nixpkgs.nixlore.dev>
 In-Reply-To: <138918@nixpkgs.nixlore.dev>
 References: <138918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138918/commits/c744ecb69fe7ec6b0d07697a782a61873148c184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138918/commits/df49f6565ca0039da31d0c34bec9320bfbfec535
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The owner,group options are mandatory after #126289.
 ---
- nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/pantheon.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix b/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
-index 94f17605e001..68836c730729 100644
---- a/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
-+++ b/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
-@@ -42,6 +42,8 @@ import ./make-test-python.nix ({pkgs, ...}: {
-       # DO NOT COPY THIS TO PRODUCTION AS IS. Think about it at least twice.
-       # Everyone on the "isp" machine will be able to add routes to the kernel.
-       security.wrappers.add-dhcpd-lease = {
-+        owner = "root";
-+        group = "root";
-         source = pkgs.writeShellScript "add-dhcpd-lease" ''
-           exec ${pkgs.iproute2}/bin/ip -6 route replace "$1" via "$2"
-         '';
+diff --git a/nixos/tests/pantheon.nix b/nixos/tests/pantheon.nix
+index 07588ddc3176..20aee2eb7a4c 100644
+--- a/nixos/tests/pantheon.nix
++++ b/nixos/tests/pantheon.nix
+@@ -1,4 +1,4 @@
+-import ./make-test-python.nix ({ pkgs, ...} :
++import ./make-test-python.nix ({ pkgs, lib, ...} :
+ 
+ {
+   name = "pantheon";
