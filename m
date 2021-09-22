@@ -1,27 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
-Date: Wed, 22 Sep 2021 20:52:07 +0000
-Message-ID: <138894.rc714302185@nixpkgs.nixlore.dev>
-In-Reply-To: <138894.rc713707852@nixpkgs.nixlore.dev>
-References: <138894@nixpkgs.nixlore.dev> <138894.rc713707852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: fix tests
+Date: Wed, 22 Sep 2021 20:53:31 +0000
+Message-ID: <138958.rc714303110@nixpkgs.nixlore.dev>
+In-Reply-To: <138958.patch.240faba8b9ce@nixpkgs.nixlore.dev>
+References: <138958@nixpkgs.nixlore.dev> <138958.patch.240faba8b9ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714302185
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138958#discussion_r714303110
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
-> @@ -1,9 +1,47 @@
-> [...]
-> +        owner = "sleuthkit";
-> +        repo = "sleuthkit";
-> +        rev = "${pname}-${version}";
-> +        sha256 = "sha256:1dh06k8grrj3wcx3h9m490p69bw41dz6cv8j5j1drpldmv67k3ki";
-> +    };
-> +
-> +    IVY_HOME = "/build/.ant";
-> +    phases = "unpackPhase buildPhase installPhase";
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+> @@ -16,10 +16,7 @@ buildPythonApplication rec {
+>  
+>    nativeBuildInputs = [ installShellFiles pbr ];
+>  
+> -  # TODO: Add missing check inputs (2019-11-22):
+> -  # - stestr
+> -  doCheck = false;
+> -  checkInputs = [ flake8 mock pycodestyle pylint tox ];
+> +  checkInputs = [ flake8 mock pycodestyle pylint stestr tox ];
 
-Given the current state of https://nixos.org/manual/nixpkgs/unstable/#sec-stdenv-phases I would ask for a prooflink to say it is _forbidden_, but indeed here it does not seem to be justified.
+Why do we need tox here? Also running linting tests does not add much. We want to run integration tests.
