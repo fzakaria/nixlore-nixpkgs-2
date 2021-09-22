@@ -1,19 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sydbox: init at 2.2.0
-Date: Wed, 22 Sep 2021 17:55:49 +0000
-Message-ID: <138975.r761236683@nixpkgs.nixlore.dev>
-In-Reply-To: <138975@nixpkgs.nixlore.dev>
-References: <138975@nixpkgs.nixlore.dev>
+Subject: Re: Underscores in `networking.hostName` leads to `nixos-rebuild switch` breaking X11 session
+Date: Wed, 22 Sep 2021 18:00:21 +0000
+Message-ID: <138962.c925156435@nixpkgs.nixlore.dev>
+In-Reply-To: <138962@nixpkgs.nixlore.dev>
+References: <138962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138975#pullrequestreview-761236683
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138962#issuecomment-925156435
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and at least the help message runs (`x86_64-linux` (nixos)).
-
-Reviewed-by: kloenk <kloenk@users.noreply.github.com>
+... so if the underscores cause practical problems, let's be stricter and drop it from the regexp above?
