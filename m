@@ -1,38 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/safeeyes: misc improvements
-Date: Wed, 22 Sep 2021 11:15:18 +0000
-Message-ID: <138931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] safeeyes: install .desktop file and icons
+Date: Wed, 22 Sep 2021 11:15:19 +0000
+Message-ID: <138931.patch.fa7c1141966f@nixpkgs.nixlore.dev>
+In-Reply-To: <138931@nixpkgs.nixlore.dev>
+References: <138931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138931/commits/fa7c1141966f830153f65355b69d177bdfb4b5cf
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Install icons and .desktop file into the derivation's `$out`
-* Make sure that `safeeyes` is available globally when enabling the module to e.g. use the settings dialog.
-* Add `alsa-utils` to the path of `safeeyes.service` to use the `audiblealert`-feature.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+With the icons at the correct location, you'll even get a correct tray
+icon.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138931
-base-commit: 9dafa439bca3a9959428169f63a621e8ced6c977
+ pkgs/applications/misc/safeeyes/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/misc/safeeyes/default.nix b/pkgs/applications/misc/safeeyes/default.nix
+index 179ebd33d856..c188e5f78532 100644
+--- a/pkgs/applications/misc/safeeyes/default.nix
++++ b/pkgs/applications/misc/safeeyes/default.nix
+@@ -57,6 +57,9 @@ in buildPythonApplication rec {
+       # safeeyes images
+       --prefix XDG_DATA_DIRS : "$out/lib/${python.libPrefix}/site-packages/usr/share"
+     )
++    mkdir -p $out/share/applications
++    cp -r safeeyes/platform/icons $out/share/
++    cp safeeyes/platform/safeeyes.desktop $out/share/applications/
+   '';
+ 
+   doCheck = false; # no tests
