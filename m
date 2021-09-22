@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Provide NSS modules globally, make nscd unnecessary
-Date: Wed, 22 Sep 2021 15:55:56 +0000
-Message-ID: <138178.rc714087225@nixpkgs.nixlore.dev>
-In-Reply-To: <138178.rc713501747@nixpkgs.nixlore.dev>
-References: <138178@nixpkgs.nixlore.dev> <138178.rc713501747@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 15:57:04 +0000
+Message-ID: <138178.rc714088271@nixpkgs.nixlore.dev>
+In-Reply-To: <138178.rc714083100@nixpkgs.nixlore.dev>
+References: <138178@nixpkgs.nixlore.dev> <138178.rc714083100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#discussion_r714087225
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#discussion_r714088271
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,10 +22,12 @@ Content-Transfer-Encoding: 8bit
 > ++       /run/nss-modules, to allow loading NixOS-provided NSS modules. */
 > ++    if(handle == NULL)
 > ++      {
-> ++        const char *nix_glibc_nss_path = "/run/nss-modules/";
+> ++        const char *nix_glibc_nss_path = "/run/nss-modules/lib/";
 
-> Not necessarily, some machines use /lib/x86_64-linux-gnu.
-> 
-> Personally, I'd rather not have this pull in all of the host machine's modules - I'd prefer to be able to pick and choose which ones are picked up by Nix packages.
+This PR doesn't change anything for non-NixOS.
 
-How would you do that with this design though?
+As already discussed in https://github.com/NixOS/nixpkgs/pull/111194#issuecomment-924017277, let's not introduce another path convention here.
+
+Using `/run/nss-modules` is no problem on NIxOS, and symmetrical with how it's done for OpenGL drivers.
+
+We can talk about how it can be solved for non-NixOS in a followup. As written there, it's probably a bad idea to have Nix manage NSS modules in first place, but we should load those provided by the distro (as they're considered system configuration).
