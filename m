@@ -1,15 +1,29 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: enable more features
-Date: Wed, 22 Sep 2021 04:37:21 +0000
-Message-ID: <138641.c924576985@nixpkgs.nixlore.dev>
-In-Reply-To: <138641@nixpkgs.nixlore.dev>
-References: <138641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-runtimeconfig: 0.32.4 -> 0.32.5
+Date: Wed, 22 Sep 2021 04:45:16 +0000
+Message-ID: <138885.c924579648@nixpkgs.nixlore.dev>
+In-Reply-To: <138885@nixpkgs.nixlore.dev>
+References: <138885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138641#issuecomment-924576985
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138885#issuecomment-924579648
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So... should I leave it as is or should I enable more options? One reason I did not change the base unbound is that changing it will cause a mass rebuild (since systemd depends on it).
+Result of `nixpkgs-review pr 138885` at 394ef2f8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.google-cloud-runtimeconfig
+- python39Packages.google-cloud-runtimeconfig
+
+--------
+
+Result of `nixpkgs-review pr 138885` at 394ef2f8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.google-cloud-runtimeconfig
+- python39Packages.google-cloud-runtimeconfig
