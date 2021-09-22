@@ -1,15 +1,15 @@
-From: "shepting" <shepting@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: awscli2 build fails on nixpkgs-unstable on Darwin
-Date: Wed, 22 Sep 2021 15:59:08 +0000
-Message-ID: <136214.c925065540@nixpkgs.nixlore.dev>
-In-Reply-To: <136214@nixpkgs.nixlore.dev>
-References: <136214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nimpackages / buildNimPackage
+Date: Wed, 22 Sep 2021 18:35:38 +0000
+Message-ID: <136489.merged.1632335738@nixpkgs.nixlore.dev>
+In-Reply-To: <136489@nixpkgs.nixlore.dev>
+References: <136489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136214#issuecomment-925065540
-X-GitHub-Login: shepting
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136489
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've been seeing this error as well.
+Merged into master as 4bc83aaffa715e2bc34842c9516b68debff03cd6.
