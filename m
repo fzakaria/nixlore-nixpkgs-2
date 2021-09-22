@@ -1,29 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Xmgplays" <Xmgplays@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wsgiprox: init at 1.5.2
-Date: Wed, 22 Sep 2021 11:18:03 +0000
-Message-ID: <138929.c924833925@nixpkgs.nixlore.dev>
-In-Reply-To: <138929@nixpkgs.nixlore.dev>
-References: <138929@nixpkgs.nixlore.dev>
+Subject: SPARK 2014
+Date: Wed, 22 Sep 2021 11:24:29 +0000
+Message-ID: <138932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138929#issuecomment-924833925
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138932
+X-GitHub-Login: Xmgplays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138929` at 456ec790 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+ SPARK 2014 is the new version of SPARK, a software development technology specifically designed for engineering high-reliability applications.
 
-  2 packages built successfully:
+SPARK is an extension to / subset of the Ada programming language and provides formal verification among other things
 
-- python38Packages.wsgiprox
-- python39Packages.wsgiprox
+**Metadata**
 
---------
+* homepage URL: https://github.com/AdaCore/spark2014/
+* source URL: https://github.com/AdaCore/spark2014/
+* license: gpl3
+* platforms: linux, darwin
 
-Result of `nixpkgs-review pr 138929` at 456ec790 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.wsgiprox
-- python39Packages.wsgiprox
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/138932
