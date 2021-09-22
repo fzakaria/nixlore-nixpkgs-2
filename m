@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libstdc++.so.6 from GCC requires GLIBC_2.33 but gets linked with glibc-2.32
-Date: Wed, 22 Sep 2021 12:06:32 +0000
-Message-ID: <138821.c924866815@nixpkgs.nixlore.dev>
-In-Reply-To: <138821@nixpkgs.nixlore.dev>
-References: <138821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.Theano: don't reference nvidia_x11
+Date: Wed, 22 Sep 2021 12:07:11 +0000
+Message-ID: <138875.c924867387@nixpkgs.nixlore.dev>
+In-Reply-To: <138875@nixpkgs.nixlore.dev>
+References: <138875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138821#issuecomment-924866815
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138875#issuecomment-924867387
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I see :) Would you mind creating such a simple project if possible? That'd speed up the reproduction significantly for me :)
+As a follow up maybe we can also add nccl dependency to libgpuarray. (I have something WIP here https://github.com/knedlsepp/nixpkgs/commit/df0fb245a0710f65bd2246774de58ace4b68950b and it seems for libgpuarray to fully function we need more than just libcuda )
