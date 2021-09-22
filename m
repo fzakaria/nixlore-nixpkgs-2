@@ -1,23 +1,35 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modules/nix-daemon: Replace daemon(IO)NiceLevel options
-Date: Wed, 22 Sep 2021 11:55:44 +0000
-Message-ID: <138741.c924859069@nixpkgs.nixlore.dev>
-In-Reply-To: <138741@nixpkgs.nixlore.dev>
-References: <138741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cmd2: add license
+Date: Wed, 22 Sep 2021 11:56:19 +0000
+Message-ID: <138934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138741#issuecomment-924859069
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138934
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps add a sentence like this to the options:
-> 
-> While a lower priority can improve system responsiveness during updates, it comes at the risk of slowing down or potentially starving crucial configuration updates, limiting your ability to fix problems during load.
+###### Motivation for this change
+License is [MIT](https://github.com/python-cmd2/cmd2/blob/master/LICENSE).
 
-I’ll add a note to the description.
+###### Things done
 
-I also wonder whether it would make sense to not expose the real‐time scheduling variants. I can’t think of a use case where having the nix-daemon and its children always pre‐empt every other thread on a system has any benefit.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-For the CPU scheduling policy, the most useful variants in my opinion are `other`, `batch` and `idle`. For the I/O scheduling class it’s `best-effort` and `idle`. I could either add an explanation or warning to the description or simply remove the others.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138934
+base-commit: 01105b057c0b5a93a7e08e2b2e14638ae46c85a6
