@@ -1,22 +1,20 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/snapper: change timer wantedBy to timers.target & add snapshotOnBoot
-Date: Wed, 22 Sep 2021 09:25:27 +0000
-Message-ID: <136925.rc713759425@nixpkgs.nixlore.dev>
-In-Reply-To: <136925.patch.7001a46766ee@nixpkgs.nixlore.dev>
-References: <136925@nixpkgs.nixlore.dev> <136925.patch.7001a46766ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apktool: 2.5.0 -> 2.6.0
+Date: Wed, 22 Sep 2021 09:52:18 +0000
+Message-ID: <136826.c924768650@nixpkgs.nixlore.dev>
+In-Reply-To: <136826@nixpkgs.nixlore.dev>
+References: <136826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136925#discussion_r713759425
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136826#issuecomment-924768650
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
-> @@ -9,6 +9,14 @@ in
->  {
->    options.services.snapper = {
->  
-> +    snapshotOnBoot = mkOption {
+Result of `nixpkgs-review pr 136826` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why not snapshot all existing configs at boot? Doing only a root snapshot on boot seems to be very specific. The name of the config also does not reflect properly that this is only applies to root.
+  2 packages built:
+
+- apktool
+- diffoscope
