@@ -1,27 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
-Date: Wed, 22 Sep 2021 16:14:46 +0000
-Message-ID: <138894.rc714103635@nixpkgs.nixlore.dev>
-In-Reply-To: <138894.rc713707852@nixpkgs.nixlore.dev>
-References: <138894@nixpkgs.nixlore.dev> <138894.rc713707852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: fix tests
+Date: Wed, 22 Sep 2021 16:15:59 +0000
+Message-ID: <138958.rc714104597@nixpkgs.nixlore.dev>
+In-Reply-To: <138958.patch.240faba8b9ce@nixpkgs.nixlore.dev>
+References: <138958@nixpkgs.nixlore.dev> <138958.patch.240faba8b9ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714103635
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138958#discussion_r714104597
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
-> @@ -1,9 +1,47 @@
-> [...]
-> +        owner = "sleuthkit";
-> +        repo = "sleuthkit";
-> +        rev = "${pname}-${version}";
-> +        sha256 = "sha256:1dh06k8grrj3wcx3h9m490p69bw41dz6cv8j5j1drpldmv67k3ki";
-> +    };
-> +
-> +    IVY_HOME = "/build/.ant";
-> +    phases = "unpackPhase buildPhase installPhase";
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib, buildPythonApplication, fetchPypi
+>  , installShellFiles, pbr
+> -, flake8, mock, pycodestyle, pylint, tox
+> +, flake8, mock, pycodestyle, pylint, tox, stestr
 
-If you do not want autoconf, maybe just leave out `autoreconfHook` from `nativeBuildInputs`?
+```suggestion
+, flake8, mock, pycodestyle, pylint, stestr, tox
+```
