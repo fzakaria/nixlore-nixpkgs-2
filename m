@@ -1,15 +1,17 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cliphist: init at 0.1.0
-Date: Wed, 22 Sep 2021 18:23:35 +0000
-Message-ID: <138752.c925176556@nixpkgs.nixlore.dev>
-In-Reply-To: <138752@nixpkgs.nixlore.dev>
-References: <138752@nixpkgs.nixlore.dev>
+Subject: Re: SPARK 2014
+Date: Wed, 22 Sep 2021 18:23:46 +0000
+Message-ID: <138932.c925176723@nixpkgs.nixlore.dev>
+In-Reply-To: <138932@nixpkgs.nixlore.dev>
+References: <138932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138752#issuecomment-925176556
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138932#issuecomment-925176723
+X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@figsoda Thanks, should I do a new PR or force push to this one?
+@Xmgplays, I suspect you suggest to include SPARK 2014 as a package in nixpkgs? If so, you can try writing default.nix which will help you in systematizing the dependencies. You can use existing nixpkgs packages as a reference and read [nixpkgs manual](https://nixos.org/nixpkgs/manual/).
+
+_It would be better to describe what the intention really is in the issue description._
