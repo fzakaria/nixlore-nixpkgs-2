@@ -1,13 +1,13 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {pv,mosh}: fix on aarch64-darwin
-Date: Wed, 22 Sep 2021 14:50:46 +0000
-Message-ID: <137605.rc714025186@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 15:11:39 +0000
+Message-ID: <137605.rc714046209@nixpkgs.nixlore.dev>
 In-Reply-To: <137605.rc710483663@nixpkgs.nixlore.dev>
 References: <137605@nixpkgs.nixlore.dev> <137605.rc710483663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137605#discussion_r714025186
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137605#discussion_r714046209
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      sha256 = "1yyh6d07y9zbdx4fb0r56zkq9nd9knwzj22v4dfi55k4k42qxapd";
 > +    }}
 
-I'm doing the same thing and have the same problem.
+Sure, you can do whatever you want. I think the best change would be to allow for per-patch `patchFlags`; there's a lot of other packages using this pattern if you grep, so the inability to override flags per-patch is a persistent problem.
