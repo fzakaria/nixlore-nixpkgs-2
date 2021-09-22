@@ -1,42 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 1.0.77 -> 1.0.85
-Date: Wed, 22 Sep 2021 12:12:05 +0000
-Message-ID: <138936.patch.8f7978fb9f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <138936@nixpkgs.nixlore.dev>
-References: <138936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: 4.3 -> 4.5
+Date: Wed, 22 Sep 2021 12:12:10 +0000
+Message-ID: <138905.c924871164@nixpkgs.nixlore.dev>
+In-Reply-To: <138905@nixpkgs.nixlore.dev>
+References: <138905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138936/commits/8f7978fb9f2b34b9340cd8227354dab63a935bb5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138905#issuecomment-924871164
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubescape/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 138905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
-index 4863cd36ad14..2bf6bb8cad66 100644
---- a/pkgs/tools/security/kubescape/default.nix
-+++ b/pkgs/tools/security/kubescape/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "kubescape";
--  version = "1.0.77";
-+  version = "1.0.85";
- 
-   src = fetchFromGitHub {
-     owner = "armosec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-g2Mco4NuPVjS4/6KNhtb8864e7RiuzlrdIbM6NLJK7I=";
-+    sha256 = "19r7dgr0y1k9qa4llxbgaf69j88vs9h2gx29bwbh6dq17q58sfdl";
-   };
- 
--  vendorSha256 = "sha256-FtglYTCLjQfDKxdnQZnpWm3QjJCiHGsPC/gW88DZu6I=";
-+  vendorSha256 = "18mvv70g65pq1c7nn752j26d0vasx6cl2rqp5g1hg3cb61hjbn0n";
- 
-   # One test is failing, disabling for now
-   doCheck = false;
+  1 package built:
+
+- svtplay-dl
