@@ -1,15 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shotcut: 21.03.21 -> 21.09.20 and clarify license
-Date: Wed, 22 Sep 2021 14:08:30 +0000
-Message-ID: <138015.c924967641@nixpkgs.nixlore.dev>
-In-Reply-To: <138015@nixpkgs.nixlore.dev>
-References: <138015@nixpkgs.nixlore.dev>
+Subject: Re: nixopsUnstable: error: while evaluating 'zipAttrs'
+Date: Wed, 22 Sep 2021 14:28:12 +0000
+Message-ID: <137674.c924985399@nixpkgs.nixlore.dev>
+In-Reply-To: <137674@nixpkgs.nixlore.dev>
+References: <137674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138015#issuecomment-924967641
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137674#issuecomment-924985399
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, export is working. I'd suggest to update to 21.09.20 and then let it be merged.
+cc @edolstra @adisbladis
