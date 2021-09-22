@@ -1,12 +1,12 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.d-bus: Fix for GHC 8.10.1+
-Date: Wed, 22 Sep 2021 12:39:08 +0000
-Message-ID: <138937.rc713898163@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 12:39:24 +0000
+Message-ID: <138937.rc713898388@nixpkgs.nixlore.dev>
 In-Reply-To: <138937.patch.2a194d990f76@nixpkgs.nixlore.dev>
 References: <138937@nixpkgs.nixlore.dev> <138937.patch.2a194d990f76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138937#discussion_r713898163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138937#discussion_r713898388
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,7 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  d-bus = let
 > +    # Unreleased version for reasons...
+> +    newer = overrideSrc super.d-bus {
+> +      src = final.fetchFromGitHub {
 
-Can you please specify those reasons, e.g. by linking to an issue?
+There is no final variable in this file.
