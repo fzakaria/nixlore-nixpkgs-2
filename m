@@ -1,23 +1,24 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbfd: add libintl dependency for darwin.
-Date: Wed, 22 Sep 2021 06:53:10 +0000
-Message-ID: <138545.rc713641547@nixpkgs.nixlore.dev>
-In-Reply-To: <138545.rc713511521@nixpkgs.nixlore.dev>
-References: <138545@nixpkgs.nixlore.dev> <138545.rc713511521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/games: switch to fetchFromGitHub
+Date: Wed, 22 Sep 2021 07:06:51 +0000
+Message-ID: <138531.rc713649805@nixpkgs.nixlore.dev>
+In-Reply-To: <138531.rc712240712@nixpkgs.nixlore.dev>
+References: <138531@nixpkgs.nixlore.dev> <138531.rc712240712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138545#discussion_r713641547
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138531#discussion_r713649805
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libbfd/default.nix b/pkgs/development/libraries/libbfd/default.nix
-> @@ -32,7 +32,7 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/games/uqm/3dovideo.nix b/pkgs/games/uqm/3dovideo.nix
+> @@ -13,13 +13,15 @@ let
+>      slides.intro = 3DOVID:addons/3dovideo/intro/intro.duk
+>    '' + lib.concatMapStrings makeSpin (lib.range 0 24));
 >  
->    strictDeps = true;
->    nativeBuildInputs = [ autoreconfHook bison ];
-> -  buildInputs = [ libiberty zlib.dev ];
-> +  buildInputs = [ libiberty zlib ] ++ lib.optionals stdenv.isDarwin [ gettext ];
+> -  helper = with haskellPackages; mkDerivation {
+> +  helper = with haskellPackages; mkDerivation rec {
+>      pname = "uqm3donix";
 
-I kept the conditional because libintl doesn't seem to be needed on musl for some reason.
+@Stunkymonkey can you apply that change too?
