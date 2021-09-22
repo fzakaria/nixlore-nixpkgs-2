@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
-Date: Wed, 22 Sep 2021 20:43:29 +0000
-Message-ID: <138894.rc714296288@nixpkgs.nixlore.dev>
-In-Reply-To: <138894.rc713707852@nixpkgs.nixlore.dev>
-References: <138894@nixpkgs.nixlore.dev> <138894.rc713707852@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 20:43:51 +0000
+Message-ID: <138894.rc714296525@nixpkgs.nixlore.dev>
+In-Reply-To: <138894.patch.447e08c3dad8@nixpkgs.nixlore.dev>
+References: <138894@nixpkgs.nixlore.dev> <138894.patch.447e08c3dad8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714296288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714296525
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
 > @@ -1,9 +1,47 @@
 > [...]
+> +    src = fetchFromGitHub {
 > +        owner = "sleuthkit";
 > +        repo = "sleuthkit";
 > +        rev = "${pname}-${version}";
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +
 > +    IVY_HOME = "/build/.ant";
-> +    phases = "unpackPhase buildPhase installPhase";
 
-Overwriting phases like this is forbidden. Please use dontPHASE to disable unwanted phases.
+Either use ``$(mktemp -d)`` or $NIX_BUILD_TOP.
