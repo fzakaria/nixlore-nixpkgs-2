@@ -1,26 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mrckndt" <mrckndt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-machete: fix tests
-Date: Wed, 22 Sep 2021 16:21:55 +0000
-Message-ID: <138958.rc714109587@nixpkgs.nixlore.dev>
-In-Reply-To: <138958.rc714104734@nixpkgs.nixlore.dev>
-References: <138958@nixpkgs.nixlore.dev> <138958.rc714104734@nixpkgs.nixlore.dev>
+Subject: Re: Flatpaks with `DBusActivatable=true` fail to start through menu
+Date: Wed, 22 Sep 2021 16:25:25 +0000
+Message-ID: <138956.c925087855@nixpkgs.nixlore.dev>
+In-Reply-To: <138956@nixpkgs.nixlore.dev>
+References: <138956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138958#discussion_r714109587
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138956#issuecomment-925087855
+X-GitHub-Login: mrckndt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-> @@ -16,10 +16,7 @@ buildPythonApplication rec {
->  
->    nativeBuildInputs = [ installShellFiles pbr ];
->  
-> -  # TODO: Add missing check inputs (2019-11-22):
-> -  # - stestr
-> -  doCheck = false;
-> -  checkInputs = [ flake8 mock pycodestyle pylint tox ];
-> +  checkInputs = [ flake8 mock pycodestyle pylint tox stestr ];
+> Try this, maybe it'll give a error or something
+> `nix run nixos.gnome.gtk -c gtk-launch foot`
+> foot terminal used as a example desktop file in share/applications
 
-Done
+@Artturin there is nothing. Tbh i don't get how this helps. FWIW gnome-maps (also with dbus actication) installed with nix works; the gnome-maps flatpak not.
