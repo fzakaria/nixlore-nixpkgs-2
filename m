@@ -1,19 +1,31 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vieb: 6.0.0 -> 6.1.0
-Date: Wed, 22 Sep 2021 13:08:22 +0000
-Message-ID: <138872.c924913517@nixpkgs.nixlore.dev>
-In-Reply-To: <138872@nixpkgs.nixlore.dev>
-References: <138872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.molecule{,-docker}: init
+Date: Wed, 22 Sep 2021 13:08:23 +0000
+Message-ID: <138849.rc713923707@nixpkgs.nixlore.dev>
+In-Reply-To: <138849.patch.07a666040bf0@nixpkgs.nixlore.dev>
+References: <138849@nixpkgs.nixlore.dev> <138849.patch.07a666040bf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138872#issuecomment-924913517
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138849#discussion_r713923707
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    subprocess-tee
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    setuptools-scm
+> +  ];
+> +
+> +  checkPhase = "true";
 
-  1 package built:
+```suggestion
+  dontCheck = false;
+```
 
-- vieb
+Why are those disabled? Please add an pythonImportsCheck instead.
