@@ -1,78 +1,54 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.html5-parser: 0.4.9 -> 0.4.10
-Date: Wed, 22 Sep 2021 21:59:43 +0000
-Message-ID: <139019.c925360705@nixpkgs.nixlore.dev>
-In-Reply-To: <139019@nixpkgs.nixlore.dev>
-References: <139019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: init at 1.0.5
+Date: Wed, 22 Sep 2021 22:00:49 +0000
+Message-ID: <139018.c925361255@nixpkgs.nixlore.dev>
+In-Reply-To: <139018@nixpkgs.nixlore.dev>
+References: <139018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139019#issuecomment-925360705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139018#issuecomment-925361255
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139019` at 06893ada run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 139018` at 703ab9f1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built successfully:
+  1 package built successfully:
 
-- calibre
-- grab-site
-- python38Packages.html5-parser
-- python39Packages.html5-parser
+- btop
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Package does not have a maintainer. Consider adding yourself?
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/development/python-modules/html5-parser/default.nix:17:3:
+Near pkgs/tools/system/btop/default.nix:17:3:
 ```
    |
-17 |   meta = with lib; {
+17 |   installPhase = ''
    |   ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/html5-parser/default.nix:18:0:
-```
-   |
-18 |     description = "Fast C based HTML 5 parsing for python";
-   | ^
 ```
 --------
 
-Result of `nixpkgs-review pr 139019` at 06893ada run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 139018` at 703ab9f1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built successfully:
+  1 package failed to build:
 
-- calibre
-- grab-site
-- python38Packages.html5-parser
-- python39Packages.html5-parser
+- btop <https://gist.github.com/23318ddac0270305b5174eb07f130994>
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/development/python-modules/html5-parser/default.nix:18:0:
+Near pkgs/tools/system/btop/default.nix:17:3:
 ```
    |
-18 |     description = "Fast C based HTML 5 parsing for python";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/html5-parser/default.nix:17:3:
-```
-   |
-17 |   meta = with lib; {
+17 |   installPhase = ''
    |   ^
 ```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
