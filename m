@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Underscores in `networking.hostName` leads to `nixos-rebuild switch` breaking X11 session
-Date: Wed, 22 Sep 2021 15:50:12 +0000
-Message-ID: <138962.c925057284@nixpkgs.nixlore.dev>
-In-Reply-To: <138962@nixpkgs.nixlore.dev>
-References: <138962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.redis: fix build
+Date: Wed, 22 Sep 2021 15:52:12 +0000
+Message-ID: <138961.merged.1632325932@nixpkgs.nixlore.dev>
+In-Reply-To: <138961@nixpkgs.nixlore.dev>
+References: <138961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138962#issuecomment-925057284
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138961
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally wasn't aware of that, I've been using underscores in my kernel hostnames for many years now without incident until this as far as I'm aware.
+Merged into master as 738f09e9625690b8fd03c8e3dfeebe591aa7150e.
