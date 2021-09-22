@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] transmission: use freeformType on settings and various fixes
-Date: Fri, 10 Sep 2021 15:08:26 +0000
-Message-ID: <96655.c916977315@nixpkgs.nixlore.dev>
-In-Reply-To: <96655@nixpkgs.nixlore.dev>
-References: <96655@nixpkgs.nixlore.dev>
+Subject: Re: No internet via IPv6 in containers
+Date: Wed, 22 Sep 2021 03:57:53 +0000
+Message-ID: <96566.c924561776@nixpkgs.nixlore.dev>
+In-Reply-To: <96566@nixpkgs.nixlore.dev>
+References: <96566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96655#issuecomment-916977315
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96566#issuecomment-924561776
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@malte-v Could you post your fix? I'd rather not disable IPv6 completely.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/585
+@Ma27 Do you have a reference for the current IPv4 NAT configuration? In the unlikely scenario that I'm unable to help get the IPv6 configuration over the line.
