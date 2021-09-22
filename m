@@ -1,31 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.maxcube-api: init at 0.4.3
-Date: Wed, 22 Sep 2021 13:37:45 +0000
-Message-ID: <138833.rc713951483@nixpkgs.nixlore.dev>
-In-Reply-To: <138833.patch.bc68bde97401@nixpkgs.nixlore.dev>
-References: <138833@nixpkgs.nixlore.dev> <138833.patch.bc68bde97401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport 137264 to release 21.05
+Date: Wed, 22 Sep 2021 13:38:41 +0000
+Message-ID: <138941.c924939950@nixpkgs.nixlore.dev>
+In-Reply-To: <138941@nixpkgs.nixlore.dev>
+References: <138941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138833#discussion_r713951483
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138941#issuecomment-924939950
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/maxcube-api/default.nix b/pkgs/development/python-modules/maxcube-api/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    substituteInPlace setup.py --replace "license=license" "license='MIT'"
-> +  '';
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    ${python.interpreter} -m unittest discover
-> +    runHook postCheck
-> +  '';
+Result of `nixpkgs-review pr 138941` at 71675179 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  '';
+  4 packages built successfully:
 
-  pythonImportsCheck = [ "maxcube" ];
-```
+- gen-oath-safe
+- yubikey-manager
+- yubikey-manager-qt
+- yubioath-desktop
+
+--------
+
+Result of `nixpkgs-review pr 138941` at 71675179 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- gen-oath-safe
+- yubikey-manager
+- yubikey-manager-qt
