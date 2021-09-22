@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.swell-foop: 40.1 -> 41.0.1
-Date: Wed, 22 Sep 2021 06:55:14 +0000
-Message-ID: <138913.patch.154867d7e477@nixpkgs.nixlore.dev>
-In-Reply-To: <138913@nixpkgs.nixlore.dev>
-References: <138913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.tali: 40.2 -> 40.3
+Date: Wed, 22 Sep 2021 07:00:42 +0000
+Message-ID: <138904.merged.1632294042@nixpkgs.nixlore.dev>
+In-Reply-To: <138904@nixpkgs.nixlore.dev>
+References: <138904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138913/commits/154867d7e4776a5b9b23245445790660360e225d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138904
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/games/swell-foop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/games/swell-foop/default.nix b/pkgs/desktops/gnome/games/swell-foop/default.nix
-index 50fab598153a..b36f273f6d2f 100644
---- a/pkgs/desktops/gnome/games/swell-foop/default.nix
-+++ b/pkgs/desktops/gnome/games/swell-foop/default.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "swell-foop";
--  version = "40.1";
-+  version = "41.0.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "17r4b0g8s7z872wdd7ngk248z7fqx43vm2sym1bdqhzsi250s1y1";
-+    sha256 = "YEL/MTxsh9VkgnxwNpazsgkTbD/Dn+Jkpu+k4wWTg9g=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as d5867acf94e2f63d828b2034234a1ac0523d67bb.
