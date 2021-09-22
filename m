@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch anthy to maintained fork
-Date: Tue, 21 Sep 2021 19:25:15 +0000
-Message-ID: <117562.c924315020@nixpkgs.nixlore.dev>
-In-Reply-To: <117562@nixpkgs.nixlore.dev>
-References: <117562@nixpkgs.nixlore.dev>
+Subject: Re: Custom xkb layouts with xkeyboard-config v2.33
+Date: Wed, 22 Sep 2021 07:24:41 +0000
+Message-ID: <117657.c924658809@nixpkgs.nixlore.dev>
+In-Reply-To: <117657@nixpkgs.nixlore.dev>
+References: <117657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117562#issuecomment-924315020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117657#issuecomment-924658809
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
