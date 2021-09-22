@@ -1,36 +1,42 @@
-From: "ilpianista" <ilpianista@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Backport 137264 to release 21.05
-Date: Wed, 22 Sep 2021 12:54:09 +0000
-Message-ID: <138941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubikey-manager: patch path of pkill binary
+Date: Wed, 22 Sep 2021 12:54:10 +0000
+Message-ID: <138941.patch.71675179f0b7@nixpkgs.nixlore.dev>
+In-Reply-To: <138941@nixpkgs.nixlore.dev>
+References: <138941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138941/commits/71675179f0b794acaa10dba90743a6780c17b627
 X-GitHub-Login: ilpianista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There was a conflict and the [automatic cherry-picking failed](https://github.com/NixOS/nixpkgs/pull/137264#issuecomment-916868117).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 36304fc89dffe99fc1e05e2b9865fbf562d43650)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138941
-base-commit: e42f91e090e292e1d1ae9803c072376b4e28aae0
+ pkgs/tools/misc/yubikey-manager/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
+index 12b3aa0f05f6..c50100eeb84c 100644
+--- a/pkgs/tools/misc/yubikey-manager/default.nix
++++ b/pkgs/tools/misc/yubikey-manager/default.nix
+@@ -1,5 +1,5 @@
+ { python3Packages, fetchurl, lib,
+-  yubikey-personalization, libu2f-host, libusb1 }:
++  yubikey-personalization, libu2f-host, libusb1, procps }:
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "yubikey-manager";
+@@ -10,6 +10,11 @@ python3Packages.buildPythonPackage rec {
+     hash = "sha256-OxbKo5vwOBabU6/2hO4RMWiifo4IVIxz+DlcwP9xO/E=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace "ykman/pcsc/__init__.py" \
++      --replace '/usr/bin/pkill' '${procps}/bin/pkill'
++  '';
++
+   propagatedBuildInputs =
+     with python3Packages; [
+       click
