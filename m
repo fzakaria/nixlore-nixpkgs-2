@@ -1,31 +1,27 @@
 From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] resholve: 0.5.1 -> 0.6.0, refactor, +binlore
-Date: Wed, 22 Sep 2021 10:19:14 +0000
-Message-ID: <138080.rc713800326@nixpkgs.nixlore.dev>
-In-Reply-To: <138080.rc713618060@nixpkgs.nixlore.dev>
-References: <138080@nixpkgs.nixlore.dev> <138080.rc713618060@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 10:24:57 +0000
+Message-ID: <138080.rc713804265@nixpkgs.nixlore.dev>
+In-Reply-To: <138080.rc713611834@nixpkgs.nixlore.dev>
+References: <138080@nixpkgs.nixlore.dev> <138080.rc713611834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138080#discussion_r713800326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138080#discussion_r713804265
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/resholve/resholve-package.nix b/pkgs/development/misc/resholve/resholve-package.nix
-> @@ -87,10 +88,19 @@ let
-> [...]
-> -      pushd "$out"
-> -      ${builtins.concatStringsSep "\n" (makeCommands solutions)}
-> -      popd
-> +      (
-> +        cd "$out"
-> +        PS4=$'\x1f'"\033[33m[resholve context]\033[0m "
-> +        set -x
-> +        : changing directory to $PWD
+> diff --git a/pkgs/development/misc/resholve/default.nix b/pkgs/development/misc/resholve/default.nix
+> @@ -1,9 +1,18 @@
+>  { callPackage
+> -, doCheck ? true
+> +, ...
+>  }:
+>  
+> +let
+> +  source = callPackage ./source.nix { };
 
-because I'm using `set -x`, it'll show up in the trace output. Along with the `PS4` set here it ends up looking like:
+I'm still ~fumbling for/towards a workflow that is easy to manage for local/out-of-nixpkgs work and in-tree (i.e., I would like to eventually fully automate updating the nixpkgs copy, but for now I manually diff and port changes). 
 
-```console
-[resholve context] : changing directory to /nix/store/f1kc91yzrz5iwhagg9nigp0fwqy4a4j7-shunit2-2019-08-10
-```
+`source.nix` differs in the resholve repo to aid local development, so I'm just ~abstracting that perpetual source of difference  out of default.nix to make it easier to compare the nixpkgs/resholve copies.
