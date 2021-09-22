@@ -1,35 +1,23 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add mvs
-Date: Wed, 22 Sep 2021 17:15:38 +0000
-Message-ID: <138973.patch.3812e53ba1e0@nixpkgs.nixlore.dev>
-In-Reply-To: <138973@nixpkgs.nixlore.dev>
-References: <138973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/trafficserver: avoid builtins.readFile
+Date: Wed, 22 Sep 2021 17:18:20 +0000
+Message-ID: <138964.r761199723@nixpkgs.nixlore.dev>
+In-Reply-To: <138964@nixpkgs.nixlore.dev>
+References: <138964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138973/commits/3812e53ba1e0e2c27e53a5ab80a5b5218b1bdfb4
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138964#pullrequestreview-761199723
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 393be185b05a..47b4be66bf49 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7667,6 +7667,12 @@
-     githubId = 6455574;
-     name = "Matt Votava";
-   };
-+  mvs = {
-+    email = "mvs@nya.yt";
-+    github = "illdefined";
-+    githubId = 772914;
-+    name = "Mikael Voss";
-+  };
-   maxwilson = {
-     email = "nixpkgs@maxwilson.dev";
-     github = "mwilsoncoding";
+Thanks.
+
+> depending on derivation as inputs is considered bad practice and should be avoided.
+
+Embarrassingly, it's the first I've heard of this issue. I assume the reason for this is to avoid triggering builds when running checks and generating docs for the module?
+
+Reviewed-by: midchildan <midchildan@users.noreply.github.com>
