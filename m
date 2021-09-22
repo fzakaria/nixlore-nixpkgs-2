@@ -1,87 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.nltk: 3.6.2 -> 3.6.3
-Date: Wed, 22 Sep 2021 23:48:48 +0000
-Message-ID: <139034.c925408069@nixpkgs.nixlore.dev>
-In-Reply-To: <139034@nixpkgs.nixlore.dev>
-References: <139034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [backport release-21.05] ghc 8.10.7: init
+Date: Wed, 22 Sep 2021 23:52:12 +0000
+Message-ID: <139037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139034#issuecomment-925408069
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139037
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139034` at 4ad87fd6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages failed to build:
+I want to backport GHCJS to stable release(s), and that requires this version. Making it and additional version rather than update so as not to break anything.
 
-- python38Packages.scancode-toolkit
-- python39Packages.scancode-toolkit
+###### Things done
 
-  2 packages built successfully:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python38Packages.nltk
-- python39Packages.nltk
-
-  2 suggestions:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/nltk/default.nix:34:0:
-```
-   |
-34 |     description = "Natural Language Processing ToolKit";
-   | ^
-```
-- warning: unused-argument
-
-Unused argument: `six`.
-Near pkgs/development/python-modules/nltk/default.nix:1:39:
-```
-  |
-1 | { fetchPypi, buildPythonPackage, lib, six, singledispatch ? null, isPy3k
-  |                                       ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 139034` at 4ad87fd6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python38Packages.scancode-toolkit
-- python39Packages.scancode-toolkit
-
-  2 packages built successfully:
-
-- python38Packages.nltk
-- python39Packages.nltk
-
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `six`.
-Near pkgs/development/python-modules/nltk/default.nix:1:39:
-```
-  |
-1 | { fetchPypi, buildPythonPackage, lib, six, singledispatch ? null, isPy3k
-  |                                       ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/nltk/default.nix:34:0:
-```
-   |
-34 |     description = "Natural Language Processing ToolKit";
-   | ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139037
+base-commit: 5c8efd0034e2f7565ff81a8897ca9dd761889265
