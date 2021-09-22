@@ -1,31 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
-Date: Wed, 22 Sep 2021 20:44:14 +0000
-Message-ID: <138894.rc714296758@nixpkgs.nixlore.dev>
-In-Reply-To: <138894.patch.447e08c3dad8@nixpkgs.nixlore.dev>
-References: <138894@nixpkgs.nixlore.dev> <138894.patch.447e08c3dad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm_5: disable print_context.c (fails on gcc-11 / dwarf-5)
+Date: Wed, 22 Sep 2021 20:44:52 +0000
+Message-ID: <139008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714296758
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139008
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
-> @@ -1,9 +1,47 @@
-> [...]
->  stdenv.mkDerivation rec {
->    version = "4.11.0";
->    pname = "sleuthkit";
->  
-> +  rdeps = stdenv.mkDerivation rec {
-> +    # Fetch libraries using a fixed output derivation
-> +
-> +    version = "1.0";
+gcc-11 defaults to -gdwarf-5 and makes llvm symbolizer test fail.
+As it's the only failing test let's just skip it for llvm-5.
 
-```suggestion
-  # Fetch libraries using a fixed output derivation
-  rdeps = stdenv.mkDerivation rec {
-    version = "1.0";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139008
+base-commit: f1f61e836663c012980bc43d9cd6750f4ae4bb04
