@@ -1,128 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "gfrascadorio" <gfrascadorio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: patch CVE-2021-38171 and CVE-2021-38291
-Date: Wed, 22 Sep 2021 16:05:08 +0000
-Message-ID: <138952.c925070465@nixpkgs.nixlore.dev>
-In-Reply-To: <138952@nixpkgs.nixlore.dev>
-References: <138952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
+Date: Wed, 22 Sep 2021 16:06:55 +0000
+Message-ID: <138894.rc714096820@nixpkgs.nixlore.dev>
+In-Reply-To: <138894.rc713707852@nixpkgs.nixlore.dev>
+References: <138894@nixpkgs.nixlore.dev> <138894.rc713707852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138952#issuecomment-925070465
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714096820
+X-GitHub-Login: gfrascadorio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138952` at b1f41c91 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
+> @@ -1,9 +1,47 @@
+> [...]
+> +        owner = "sleuthkit";
+> +        repo = "sleuthkit";
+> +        rev = "${pname}-${version}";
+> +        sha256 = "sha256:1dh06k8grrj3wcx3h9m490p69bw41dz6cv8j5j1drpldmv67k3ki";
+> +    };
+> +
+> +    IVY_HOME = "/build/.ant";
+> +    phases = "unpackPhase buildPhase installPhase";
 
-  24 packages marked as broken and skipped:
+Yes because the default phase list and phase declarations invoke the sleuthkit build process before the jars have been downloaded. Thus I had to override the three phase declarations (unpack build install) shown. I notice that if I leave the phase list itself (phase=..) alone, this build still works, but I think that is unsafe since it invokes configure/autoconf and possibly other steps that the inner stage is not using.  
 
-- betaflight-configurator
-- devede
-- easyeffects
-- emuflight-configurator
-- gmtk
-- gnome_mplayer
-- gopro
-- gtkd
-- libgroove
-- obs-studio-plugins.obs-ndi
-- odpdown
-- poedit
-- processing
-- pulseeffects-legacy
-- python38Packages.caffe
-- python38Packages.foxdot
-- python39Packages.caffe
-- python39Packages.foxdot
-- siril
-- sonic-pi
-- spotifywm
-- tilix
-- vbam
-- vcs
+Here are some options
+a. do what I did:  phases = "unpackPhase buildPhase installPhase";
+b. leave phases alone and set: configurePhase = "";
+c. leave both phases and configurePhase alone and allow configure to do an unused bootstrap/autoconf/configure
 
-  5 packages failed to build:
-
-- docear <https://gist.github.com/6be1b3b4897f8894ef8fdb8d026d9bf1>
-- jrePlugin <https://gist.github.com/8a0e00a7bdf73b727562f592ee938c98> (jre8Plugin)
-- ocrmypdf <https://gist.github.com/e585e46cf5a04c30ad2a743467fb762c> (python39Packages.ocrmypdf)
-- oraclejre <https://gist.github.com/f11670baeba1ee0ae5d1cc7e5beca6a5> (oraclejre8)
-- roon-server <https://gist.github.com/7d6e0b1b89c56361a8d71df152154fd9>
-
-  990 packages skipped due to time constraints:
-
-- MIDIVisualizer
-- acoustidFingerprinter
-- adapta-gtk-theme
-- adoptopenjdk-icedtea-web
-- ahoviewer
-- alass
-- alephone
-- alfis
-- almanah
-- anki
-- ...
-
-  58 packages built successfully:
-
-- archivebox
-- catt
-- chromaprint
-- coretoppings
-- cyanrip
-- dr14_tmeter
-- ffmpeg (ffmpeg_4)
-- get_iplayer
-- gif-for-cli
-- giph
-- gst_all_1.gst-libav
-- gtk-pipe-viewer
-- janus-gateway
-- keyfinder-cli
-- kodi-cli
-- libsForQt5.kfilemetadata (libsForQt515.kfilemetadata ,plasma5Packages.kfilemetadata)
-- lidarr
-- mkchromecast
-- mpvScripts.mpv-playlistmanager
-- navidrome
-- octoprint
-- pdfsandwich
-- persepolis
-- pianobar
-- pipe-viewer
-- pipewire
-- pipewire_0_2
-- puddletag
-- python38Packages.imageio-ffmpeg
-- python38Packages.pafy
-- python38Packages.pyacoustid
-- python38Packages.tubeup
-- python38Packages.youtube-dl
-- python38Packages.yt-dlp
-- python39Packages.ffmpeg-python
-- python39Packages.imageio
-- python39Packages.imageio-ffmpeg
-- python39Packages.moviepy
-- python39Packages.pafy
-- python39Packages.pyacoustid
-- python39Packages.tubeup
-- youtube-dl (python39Packages.youtube-dl)
-- yt-dlp (python39Packages.yt-dlp)
-- r128gain
-- replay-sorcery
-- songrec
-- srtrelay
-- survex
-- svtplay-dl
-- tauon
-- unpaper
-- vcsi
-- vgmstream
-- wf-recorder
-- xine-lib
-- yle-dl
-- ytcc
-- ytmdl
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Thoughts?
