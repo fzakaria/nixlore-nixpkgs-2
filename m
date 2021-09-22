@@ -1,37 +1,25 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pkgs/tools: switch to fetchFromGitHub part 1
-Date: Wed, 22 Sep 2021 18:01:57 +0000
-Message-ID: <138551.c925157734@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 18:08:26 +0000
+Message-ID: <138551.r761249078@nixpkgs.nixlore.dev>
 In-Reply-To: <138551@nixpkgs.nixlore.dev>
 References: <138551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138551#issuecomment-925157734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138551#pullrequestreview-761249078
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+Change looks good
 
-- openssh_hpn
+Builds, runs
 
-  3 packages blacklisted:
+ocrmypdf fails to run, but it does not even build on unstable, so this is an improvement
 
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test
-- tests.trivial
+Thanks for doing this cleanup work!
 
-  9 packages built:
-
-- bcache-tools
-- dir2opus
-- jbig2enc
-- ocrmypdf (python39Packages.ocrmypdf)
-- paperless-ng
-- python38Packages.ocrmypdf
-- sipsak
-- tcptraceroute
-- zbackup
+Reviewed-by: davidak <davidak@users.noreply.github.com>
