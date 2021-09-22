@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vroad" <vroad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-crc32c: 1.1.2 -> 1.1.3
-Date: Tue, 21 Sep 2021 21:57:07 +0000
-Message-ID: <136323.merged.1632261427@nixpkgs.nixlore.dev>
-In-Reply-To: <136323@nixpkgs.nixlore.dev>
-References: <136323@nixpkgs.nixlore.dev>
+Subject: Re: awscli2 build fails on nixpkgs-unstable on Darwin
+Date: Wed, 22 Sep 2021 00:10:27 +0000
+Message-ID: <136214.c924477863@nixpkgs.nixlore.dev>
+In-Reply-To: <136214@nixpkgs.nixlore.dev>
+References: <136214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136323
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136214#issuecomment-924477863
+X-GitHub-Login: vroad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60c12b7013fe80c7902d0dea395931869cd079a6.
+@cptMikky Where did you get it?
+
+I've just went through the log and found that some tests are failing (such as `test_download_sync_using_crt_client`)
+https://hydra.nixos.org/build/152940542/nixlog/1
