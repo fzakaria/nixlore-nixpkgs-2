@@ -1,31 +1,36 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-machete: switch to github version to enable tests
-Date: Wed, 22 Sep 2021 22:29:29 +0000
-Message-ID: <139021.rc714354767@nixpkgs.nixlore.dev>
-In-Reply-To: <139021.rc714349988@nixpkgs.nixlore.dev>
-References: <139021@nixpkgs.nixlore.dev> <139021.rc714349988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/kubernetes: fix containerd settings
+Date: Wed, 22 Sep 2021 22:30:13 +0000
+Message-ID: <139026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139021#discussion_r714354767
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139026
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-> @@ -1,26 +1,36 @@
-> [...]
-> +    stestr run
-> +  '';
->  
->    postInstall = ''
-> -      installShellCompletion --bash --name git-machete completion/git-machete.completion.bash
-> -      installShellCompletion --zsh --name _git-machete completion/git-machete.completion.zsh
-> +    installShellCompletion --bash --name git-machete completion/git-machete.completion.bash
-> +    installShellCompletion --zsh --name _git-machete completion/git-machete.completion.zsh
+###### Motivation for this change
 
-pretty sure it is intended, usually the zsh completion files have a `_` in the front
+Fix kubernetes NixOS tests (broken since https://github.com/NixOS/nixpkgs/pull/138918)
 
+###### Things done
 
-also see [nixpkgs doc](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/build-support/setup-hooks/install-shell-files.sh#L88)
-> `installShellCompletion --zsh --name _foobar share/completions.zsh`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via `nixosTests.kubernetes`
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139026
+base-commit: ed4f741c9c7ff7d2283d216debd3a721fd1b6ec2
