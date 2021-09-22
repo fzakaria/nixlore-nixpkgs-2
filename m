@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/trafficserver: avoid builtins.readFile
-Date: Wed, 22 Sep 2021 18:33:14 +0000
-Message-ID: <138964.c925185876@nixpkgs.nixlore.dev>
-In-Reply-To: <138964@nixpkgs.nixlore.dev>
-References: <138964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cliphist: init at 0.1.0
+Date: Wed, 22 Sep 2021 18:34:46 +0000
+Message-ID: <138752.c925187456@nixpkgs.nixlore.dev>
+In-Reply-To: <138752@nixpkgs.nixlore.dev>
+References: <138752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138964#issuecomment-925185876
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138752#issuecomment-925187456
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main reason is that Hydra performs all evaluations in restricted mode (for security and purity reasons), so the module fails to evaluate. This means the `nixosTests.trafficserver` was never run automatically and (hypotetically) it could not have been included into the `tested` jobset.
+Force push to this one, please
