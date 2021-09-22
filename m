@@ -1,32 +1,29 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/safeeyes: add `safeeyes` to the global path
-Date: Wed, 22 Sep 2021 11:15:21 +0000
-Message-ID: <138931.patch.f59c862770b6@nixpkgs.nixlore.dev>
-In-Reply-To: <138931@nixpkgs.nixlore.dev>
-References: <138931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wsgiprox: init at 1.5.2
+Date: Wed, 22 Sep 2021 11:18:03 +0000
+Message-ID: <138929.c924833925@nixpkgs.nixlore.dev>
+In-Reply-To: <138929@nixpkgs.nixlore.dev>
+References: <138929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138931/commits/f59c862770b68756f3248b85870fc2179e2a4c82
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138929#issuecomment-924833925
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be needed for e.g. the settings dialog to work properly.
----
- nixos/modules/services/misc/safeeyes.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 138929` at 456ec790 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/misc/safeeyes.nix b/nixos/modules/services/misc/safeeyes.nix
-index ed2dae69a9fe..638218d8bb00 100644
---- a/nixos/modules/services/misc/safeeyes.nix
-+++ b/nixos/modules/services/misc/safeeyes.nix
-@@ -26,6 +26,8 @@ in
- 
-   config = mkIf cfg.enable {
- 
-+    environment.systemPackages = [ pkgs.safeeyes ];
-+
-     systemd.user.services.safeeyes = {
-       description = "Safeeyes";
- 
+  2 packages built successfully:
+
+- python38Packages.wsgiprox
+- python39Packages.wsgiprox
+
+--------
+
+Result of `nixpkgs-review pr 138929` at 456ec790 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.wsgiprox
+- python39Packages.wsgiprox
