@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yq-go: 4.13.0 -> 4.13.2
-Date: Wed, 22 Sep 2021 01:25:55 +0000
-Message-ID: <138861.patch.5d3f726f0bab@nixpkgs.nixlore.dev>
-In-Reply-To: <138861@nixpkgs.nixlore.dev>
-References: <138861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] menumaker,gnome-doc-utils: switch to python3
+Date: Wed, 22 Sep 2021 01:31:30 +0000
+Message-ID: <138736.rc713526561@nixpkgs.nixlore.dev>
+In-Reply-To: <138736.rc712568499@nixpkgs.nixlore.dev>
+References: <138736@nixpkgs.nixlore.dev> <138736.rc712568499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138861/commits/5d3f726f0bab0fc367b30f6183a80542bdc5bd84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138736#discussion_r713526561
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/yq-go/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/documentation/gnome-doc-utils/default.nix b/pkgs/development/tools/documentation/gnome-doc-utils/default.nix
+> @@ -12,28 +12,46 @@ python2Packages.buildPythonApplication rec {
+> [...]
+>  
+> -  propagatedBuildInputs = [ libxml2Python ];
+> +  # patchShebags didn't work on these
+> +  postFixup = ''
+> +    substituteInPlace $out/bin/gnome-doc-prepare \
+> +      --replace " /bin/sh" "${bash}/bin/bash"
+> +    substituteInPlace $out/bin/gnome-doc-tool \
+> +      --replace "/bin/bash" "${bash}/bin/bash"
 
-diff --git a/pkgs/development/tools/yq-go/default.nix b/pkgs/development/tools/yq-go/default.nix
-index 89844763514d..038fe25fec35 100644
---- a/pkgs/development/tools/yq-go/default.nix
-+++ b/pkgs/development/tools/yq-go/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "yq-go";
--  version = "4.13.0";
-+  version = "4.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "mikefarah";
-     repo = "yq";
-     rev = "v${version}";
--    sha256 = "sha256-9yKCFEtGg6TiHo3PGobVzQSbqc27ptKhH+2WgbLKXRI=";
-+    sha256 = "sha256-manTuR7/3FE+q08WTVAtKilPCQBK136O8w1r5OX9T08=";
-   };
- 
-   vendorSha256 = "sha256-u7elWOW/tz1ISM/KC1njkZmPi8AEEssZ5QtxK/+1/1I=";
+i added bash to buildInputs and it works now
