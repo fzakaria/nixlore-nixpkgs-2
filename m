@@ -1,27 +1,24 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wsgiprox: init at 1.5.2
-Date: Wed, 22 Sep 2021 18:22:09 +0000
-Message-ID: <138929.rc714200775@nixpkgs.nixlore.dev>
-In-Reply-To: <138929.rc713895480@nixpkgs.nixlore.dev>
-References: <138929@nixpkgs.nixlore.dev> <138929.rc713895480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc48, gcc49: apply upstream fix for gcc-11
+Date: Wed, 22 Sep 2021 18:22:31 +0000
+Message-ID: <138979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138929#discussion_r714200775
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138979
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wsgiprox/default.nix b/pkgs/development/python-modules/wsgiprox/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    six
-> +    certauth
-> +  ];
-> +
-> +  pythonImportsCheck = [ "wsgiprox" ];
-> +
-> +  # See https://github.com/webrecorder/wsgiprox/issues/6
-> +  doCheck = false;
+Without the change build fails against gcc-11 as:
 
-After replacing `--doctest-module` with `--doctest-modules` in setup.py, removing the https tests and using the checkPhase from 967e8cdde5a2e03d7de3edc236032179d4222781, I'm back to the point where some tests hang indefinitely. I don't find it easy enough to figure out which ones hang and I'd rather not spend any more time on this.
+```
+../../gcc-4.8.5/gcc/reload1.c:89:24:
+  error: use of an operand of type 'bool' in 'operator++' is forbidden in C++17
+   89 |   (this_target_reload->x_spill_indirect_levels)
+      |   ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138979
+base-commit: f1f61e836663c012980bc43d9cd6750f4ae4bb04
