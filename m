@@ -1,34 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm_5: disable print_context.c (fails on gcc-11 / dwarf-5)
-Date: Wed, 22 Sep 2021 20:44:53 +0000
-Message-ID: <139008.patch.02310b34b5ef@nixpkgs.nixlore.dev>
-In-Reply-To: <139008@nixpkgs.nixlore.dev>
-References: <139008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: init at 2.2.0
+Date: Wed, 22 Sep 2021 20:47:04 +0000
+Message-ID: <138975.rc714298655@nixpkgs.nixlore.dev>
+In-Reply-To: <138975.patch.6e80ca346635@nixpkgs.nixlore.dev>
+References: <138975@nixpkgs.nixlore.dev> <138975.patch.6e80ca346635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139008/commits/02310b34b5ef5286a7a8d9eafd302cea9f9819e7
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138975#discussion_r714298655
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc-11 defaults to -gdwarf-5 and makes llvm symbolizer test fail.
-As it's the only failing test let's just skip it for llvm-5.
----
- pkgs/development/compilers/llvm/5/llvm/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/os-specific/linux/sydbox/default.nix b/pkgs/os-specific/linux/sydbox/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "sydbox-1";
+> +  version = "2.2.0";
+> +
+> +  outputs = [ "out" "dev" "man" "doc" ]
+> +  ++ lib.optional installTests "installedTests";
 
-diff --git a/pkgs/development/compilers/llvm/5/llvm/default.nix b/pkgs/development/compilers/llvm/5/llvm/default.nix
-index 54fd783a7c2d..6388cd65fbf4 100644
---- a/pkgs/development/compilers/llvm/5/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/5/llvm/default.nix
-@@ -82,6 +82,9 @@ stdenv.mkDerivation ({
-     substituteInPlace unittests/Support/CMakeLists.txt \
-       --replace "Path.cpp" ""
-     rm unittests/Support/Path.cpp
-+
-+    # llvm-5 does not support dwarf-5 style info, fails on gcc-11.
-+    rm test/tools/llvm-symbolizer/print_context.c
-   '' + optionalString stdenv.isAarch64 ''
-     patch -p0 < ${../../aarch64.patch}
-   '' + optionalString stdenv.hostPlatform.isMusl ''
+```suggestion
+    ++ lib.optional installTests "installedTests";
+```
