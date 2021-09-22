@@ -1,29 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
-Date: Wed, 22 Sep 2021 19:49:30 +0000
-Message-ID: <138894.rc714260149@nixpkgs.nixlore.dev>
-In-Reply-To: <138894.rc713707852@nixpkgs.nixlore.dev>
-References: <138894@nixpkgs.nixlore.dev> <138894.rc713707852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc48, gcc49: apply upstream fix for gcc-11
+Date: Wed, 22 Sep 2021 19:49:32 +0000
+Message-ID: <138979.rc714260177@nixpkgs.nixlore.dev>
+In-Reply-To: <138979.patch.1db5bd741232@nixpkgs.nixlore.dev>
+References: <138979@nixpkgs.nixlore.dev> <138979.patch.1db5bd741232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714260149
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138979#discussion_r714260177
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
-> @@ -1,9 +1,47 @@
-> [...]
-> +        owner = "sleuthkit";
-> +        repo = "sleuthkit";
-> +        rev = "${pname}-${version}";
-> +        sha256 = "sha256:1dh06k8grrj3wcx3h9m490p69bw41dz6cv8j5j1drpldmv67k3ki";
-> +    };
-> +
-> +    IVY_HOME = "/build/.ant";
-> +    phases = "unpackPhase buildPhase installPhase";
+> diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+> @@ -86,7 +86,9 @@ let majorVersion = "4";
+>          ../struct-ucontext-4.8.patch
+>          ../sigsegv-not-declared.patch
+>          ../res_state-not-declared.patch
+> -      ];
+> +      ]
+> +      # gcc-11 compatibility
+> +      ++ [ ../char-reload-4.patch ];
 
-On the other hand, it could become necessary! `configurePhase` will run `./configure` if it exists and do nothing otherwise. if you realy want to avoid that, there is `dontConfigure`. I have see some mass-fixing to reduce unnecessary use of `phases`, and `fixupPhase` is often useful in subtle ways, so if the phase list is not immediately necessary, maybe it should be omitted.
-
-Just so that it is said: it looks like the build is special-case enough that supporting `preBuild`/`postBuild` hooks might indeed be unnecessary (for non-fixed-output builds the advice is to invoke `runHook` in the redefined phases, but I don't think it makes sense here).
+```suggestion
+        # gcc-11 compatibility
+        (fetchpatch {
+          name = "gcc4-char-reload.patch";
+          url = "https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff_plain;h=d57c99458933a21fdf94f508191f145ad8d5ec58";
+          includes = [ "gcc/reload.h" ];
+          sha256 = "sha256-66AMP7/ajunGKAN5WJz/yPn42URZ2KN51yPrFdsxEuM=";
+        })
+      ];
+```
