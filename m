@@ -1,15 +1,28 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc48, gcc49: apply upstream fix for gcc-11
-Date: Wed, 22 Sep 2021 20:57:32 +0000
-Message-ID: <138979.c925324353@nixpkgs.nixlore.dev>
-In-Reply-To: <138979@nixpkgs.nixlore.dev>
-References: <138979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Updated discord-ptb and discord-canary
+Date: Wed, 22 Sep 2021 20:59:33 +0000
+Message-ID: <139009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138979#issuecomment-925324353
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139009
+X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`git rm pkgs/development/compilers/gcc/char-reload-4.patch` please
+###### Motivation for this change
+Doesn't start otherwise.
+
+###### Things done
+Removed note as `nix-shell maintainers/scripts/update.nix --argstr package discord --argstr commit true` can be used now.
+
+* Built on platform(s)
+  
+  * [x]  x86_64-linux
+* [x]  Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+* [x]  Tested execution of all binary files (usually in `./result/bin/`)
+* [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139009
+base-commit: 81a4a694d141094540b08664f8229279658c3a95
