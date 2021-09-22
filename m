@@ -1,19 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 1.0.77 -> 1.0.85
-Date: Wed, 22 Sep 2021 12:16:59 +0000
-Message-ID: <138936.c924874737@nixpkgs.nixlore.dev>
-In-Reply-To: <138936@nixpkgs.nixlore.dev>
-References: <138936@nixpkgs.nixlore.dev>
+Subject: Re: libstdc++.so.6 from GCC requires GLIBC_2.33 but gets linked with glibc-2.32
+Date: Wed, 22 Sep 2021 12:17:23 +0000
+Message-ID: <138821.c924875030@nixpkgs.nixlore.dev>
+In-Reply-To: <138821@nixpkgs.nixlore.dev>
+References: <138821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138936#issuecomment-924874737
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138821#issuecomment-924875030
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm unable to reproduce the problem directly in the shell:
 
-  1 package built:
+```
+~ on ☁️  (eu-west-1) took 1m47s
+❯ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/nix/store/0kiykyrnrpfhmjwxwx89kxr20hmf5304-gcc-10.3.0-lib/lib/
 
-- kubescape
+~ on ☁️  (eu-west-1)
+❯ export _JAVA_OPTIONS="-Djava.library.path=`pwd`"
+
+~ on ☁️  (eu-west-1)
+❯ jshell
+Picked up _JAVA_OPTIONS: -Djava.library.path=/home/pavel
+|  Welcome to JShell -- Version 11.0.12
+|  For an introduction type: /help intro
+
+jshell> System.loadLibrary("rocksdbjni-linux64");
+
+jshell>
+```
+
+But a project under IDEA, doing exactly the same thing, fails. Possibly the issue is not related to IDEA itself but something is wrong with graalvm formula.
+
+I'll make a repro.
